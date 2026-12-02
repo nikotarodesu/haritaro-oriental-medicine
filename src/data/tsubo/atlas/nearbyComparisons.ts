@@ -31,6 +31,7 @@ type ComparisonPoint = {
   button: Position;
   leader: Position;
   difference: string;
+  contrast: string;
 };
 
 export type NearbyComparison = {
@@ -49,15 +50,15 @@ export type NearbyComparison = {
 const { ear, palm, back, ankle, shin, forearm, shoulder, elbow } = comparisonTransforms;
 const wristProximalY = 208;
 const shinPoints = [
-  { code: "st36", button: [45, 101], leader: [111, 101], difference: "犢鼻のくぼみから下へ3寸。3穴のうち、最もひざに近い場所です。" },
-  { code: "st37", button: [249, 139], leader: [228, 139], difference: "犢鼻のくぼみから下へ6寸。足三里より足首側にあり、条口よりひざ側です。" },
-  { code: "st38", button: [45, 174], leader: [111, 174], difference: "犢鼻のくぼみから下へ8寸。くぼみと足首の前の中央を結ぶ線のちょうど中間です。" },
+  { code: "st36", button: [45, 101], leader: [111, 101], contrast: "上巨虚より3寸ひざ側にあります。", difference: "犢鼻のくぼみから下へ3寸。3穴のうち、最もひざに近い場所です。" },
+  { code: "st37", button: [249, 139], leader: [228, 139], contrast: "足三里より3寸足首側、条口より2寸ひざ側にあります。", difference: "犢鼻のくぼみから下へ6寸。足三里より足首側にあり、条口よりひざ側です。" },
+  { code: "st38", button: [45, 174], leader: [111, 174], contrast: "上巨虚より2寸足首側にあります。", difference: "犢鼻のくぼみから下へ8寸。くぼみと足首の前の中央を結ぶ線のちょうど中間です。" },
 ] as const;
 
 const forearmPoints = [
-  { code: "pc6", button: [249, 195], leader: [231, 195], difference: "手首のしわからひじへ2寸。間使より1寸、手首側です。" },
-  { code: "pc5", button: [45, 168], leader: [112, 168], difference: "手首のしわからひじへ3寸。手首とひじのしわの間の4分の1の高さです。" },
-  { code: "pc4", button: [249, 128], leader: [231, 128], difference: "手首のしわからひじへ5寸。3穴のうち、最もひじ寄りです。" },
+  { code: "pc6", button: [249, 195], leader: [231, 195], contrast: "間使より1寸手首側にあります。", difference: "手首のしわからひじへ2寸。間使より1寸、手首側です。" },
+  { code: "pc5", button: [45, 168], leader: [112, 168], contrast: "内関より1寸ひじ側にあります。", difference: "手首のしわからひじへ3寸。手首とひじのしわの間の4分の1の高さです。" },
+  { code: "pc4", button: [249, 128], leader: [231, 128], contrast: "間使より2寸ひじ側にあります。", difference: "手首のしわからひじへ5寸。3穴のうち、最もひじ寄りです。" },
 ] as const;
 
 export const NEARBY_COMPARISONS: readonly NearbyComparison[] = [
@@ -67,9 +68,9 @@ export const NEARBY_COMPARISONS: readonly NearbyComparison[] = [
     figureLabel: "耳を横から見た図。耳の前に、上から耳門、聴宮、聴会が並びます。",
     quizFigureLabel: "耳を横から見た図。耳の前の三つの丸印は、上から1番、2番、3番です。",
     points: [
-      { code: "te21", position: project(headPoints.te21, ear), button: [38, 51], leader: [134, 51], difference: "耳の入口の前にある突起より上、小さな切れ込みのすぐ前です。" },
-      { code: "si19", position: project(headPoints.si19, ear), button: [38, 111], leader: [134, 111], difference: "耳の入口の前にある突起と同じ高さで、その突起のすぐ前です。" },
-      { code: "gb2", position: project(headPoints.gb2, ear), button: [38, 171], leader: [134, 171], difference: "耳の入口の前にある突起より下、下側の切れ込みのすぐ前です。" },
+      { code: "te21", position: project(headPoints.te21, ear), button: [38, 51], leader: [134, 51], contrast: "聴宮より上で、耳の入口にある突起の上の切れ込みが目印です。", difference: "耳の入口の前にある突起より上、小さな切れ込みのすぐ前です。" },
+      { code: "si19", position: project(headPoints.si19, ear), button: [38, 111], leader: [134, 111], contrast: "耳門と聴会の間で、耳の入口にある突起と同じ高さです。", difference: "耳の入口の前にある突起と同じ高さで、その突起のすぐ前です。" },
+      { code: "gb2", position: project(headPoints.gb2, ear), button: [38, 171], leader: [134, 171], contrast: "聴宮より下で、耳の入口にある突起の下の切れ込みが目印です。", difference: "耳の入口の前にある突起より下、下側の切れ込みのすぐ前です。" },
     ],
     question: {
       prompt: "耳の入口の前にある小さな突起と同じ高さで、上下に並ぶ3穴の真ん中にあるのはどれですか？",
@@ -83,10 +84,10 @@ export const NEARBY_COMPARISONS: readonly NearbyComparison[] = [
     figureLabel: "ひじを上にした手首の模式図。左が手のひら側、右が手の甲側です。破線は手首のしわです。",
     quizFigureLabel: "ひじを上にした手首の図。左は手のひら側で上に1番、下に2番。右は手の甲側で上に3番、下に4番。破線は手首のしわです。",
     points: [
-      { code: "pc6", position: project({ x: 114.5, y: wristProximalY }, palm), button: [27, 83], leader: [97, 83], difference: "手のひら側の手首のしわからひじへ2寸で、二本のすじの間です。" },
-      { code: "pc7", position: project({ x: 114.5, y: forearmWristCreaseY }, palm), button: [27, 158], leader: [97, 158], difference: "内関と同じ二本のすじの間で、手のひら側の手首のしわに沿った位置です。" },
-      { code: "te5", position: project({ x: 114.5, y: wristProximalY }, back), button: [197, 83], leader: [267, 83], difference: "手の甲側の手首のしわからひじへ2寸で、前腕に並ぶ二本の骨の間です。三焦経では陽池の次に並びます。" },
-      { code: "te4", position: project({ x: 118, y: forearmWristCreaseY }, back), button: [197, 158], leader: [267, 158], difference: "手の甲側の手首のしわで、指を伸ばすときに動くすじの小指側です。三焦経では外関の手前に並びます。" },
+      { code: "pc6", position: project({ x: 114.5, y: wristProximalY }, palm), button: [27, 83], leader: [97, 83], contrast: "大陵と同じ二本のすじの間で、大陵より2寸ひじ側です。", difference: "手のひら側の手首のしわからひじへ2寸で、二本のすじの間です。" },
+      { code: "pc7", position: project({ x: 114.5, y: forearmWristCreaseY }, palm), button: [27, 158], leader: [97, 158], contrast: "内関より2寸手首側で、手のひら側の手首のしわの上です。", difference: "内関と同じ二本のすじの間で、手のひら側の手首のしわに沿った位置です。" },
+      { code: "te5", position: project({ x: 114.5, y: wristProximalY }, back), button: [197, 83], leader: [267, 83], contrast: "陽池より2寸ひじ側で、手の甲側の二本の骨の間です。", difference: "手の甲側の手首のしわからひじへ2寸で、前腕に並ぶ二本の骨の間です。三焦経では陽池の次に並びます。" },
+      { code: "te4", position: project({ x: 118, y: forearmWristCreaseY }, back), button: [197, 158], leader: [267, 158], contrast: "外関より2寸手首側で、手の甲側の手首のしわの上です。", difference: "手の甲側の手首のしわで、指を伸ばすときに動くすじの小指側です。三焦経では外関の手前に並びます。" },
     ],
     question: {
       prompt: "手のひら側で、手首のしわの高さにあるのはどれですか？",
@@ -100,9 +101,9 @@ export const NEARBY_COMPARISONS: readonly NearbyComparison[] = [
     figureLabel: "足首を内側から見た図。内くるぶしの後ろに太谿、真下に照海、前に中封があります。",
     quizFigureLabel: "足首を内側から見た図。内くるぶしの後ろに1番、下に2番、前に3番の丸印があります。",
     points: [
-      { code: "ki3", position: project(footLandmarks.ki3, ankle), button: [28, 92], leader: [97, 92], difference: "内くるぶしの後ろで、骨の出っ張りとアキレス腱の間です。" },
-      { code: "ki6", position: project(footLandmarks.ki6, ankle), button: [141, 183], leader: [151, 160], difference: "内くるぶしの出っ張りから、足裏のほうへ真下に進んだくぼみです。" },
-      { code: "lr4", position: project(footLandmarks.lr4, ankle), button: [249, 73], leader: [229, 73], difference: "内くるぶしの前で、足首を起こしたときに見えるすじの内くるぶし側です。" },
+      { code: "ki3", position: project(footLandmarks.ki3, ankle), button: [28, 92], leader: [97, 92], contrast: "内くるぶしを目印にすると、太谿は照海より後ろにあり、アキレス腱との間です。", difference: "内くるぶしの後ろで、骨の出っ張りとアキレス腱の間です。" },
+      { code: "ki6", position: project(footLandmarks.ki6, ankle), button: [141, 183], leader: [151, 160], contrast: "内くるぶしを目印にすると、照海は太谿より下にあり、骨の出っ張りの真下です。", difference: "内くるぶしの出っ張りから、足裏のほうへ真下に進んだくぼみです。" },
+      { code: "lr4", position: project(footLandmarks.lr4, ankle), button: [249, 73], leader: [229, 73], contrast: "内くるぶしの前が中封、後ろが太谿です。", difference: "内くるぶしの前で、足首を起こしたときに見えるすじの内くるぶし側です。" },
     ],
     question: {
       prompt: "内くるぶしの出っ張りから足裏のほうへ、真下に進んだくぼみにあるのはどれですか？",
@@ -153,8 +154,8 @@ export const NEARBY_COMPARISONS: readonly NearbyComparison[] = [
     introduction: "肩の外にある骨（肩峰）の下にできる二つのくぼみを比べます。左が胸側、右が背中側です。",
     size: { width: 344, height: 276 },
     points: [
-      { code: "li15", position: project(armPoints.li15, shoulder), button: [36, 148], leader: [106, 148], difference: "肩の外の骨の下にできる二つのくぼみのうち、胸に近い方です。" },
-      { code: "te14", position: project(armPoints.te14, shoulder), button: [267, 148], leader: [250, 148], difference: "肩の外の骨の下にできる二つのくぼみのうち、背中に近い方です。" },
+      { code: "li15", position: project(armPoints.li15, shoulder), button: [36, 148], leader: [106, 148], contrast: "肩髎より胸側で、肩の外の骨の下に並ぶ二つのくぼみのうち前の方です。", difference: "肩の外の骨の下にできる二つのくぼみのうち、胸に近い方です。" },
+      { code: "te14", position: project(armPoints.te14, shoulder), button: [267, 148], leader: [250, 148], contrast: "肩髃より背中側で、肩の外の骨の下に並ぶ二つのくぼみのうち後ろの方です。", difference: "肩の外の骨の下にできる二つのくぼみのうち、背中に近い方です。" },
     ],
     question: {
       prompt: "肩の外側の骨の下にある二つのくぼみのうち、背中側にあるのはどれですか？",
@@ -170,9 +171,9 @@ export const NEARBY_COMPARISONS: readonly NearbyComparison[] = [
     quizFigureLabel: "ひじを前から見た図。親指側の左から1番、2番、3番の丸印が並び、2番と3番の間に力こぶから続く腱があります。",
     introduction: "手のひらを上にしたときの、ひじの横じわを拡大しました。骨の出っ張りと、力こぶから続くすじ（腱）が目印です。",
     points: [
-      { code: "li11", position: project(armPoints.li11, elbow), button: [30, 94], leader: [94, 94], difference: "ひじの外側に出ている骨と尺沢の中間です。図では三つのツボのうち最も親指側にあります。" },
-      { code: "lu5", position: project(armPoints.lu5, elbow), button: [30, 164], leader: [94, 164], difference: "ひじの横じわに沿って、力こぶから続くすじ（腱）のすぐ親指側にあるくぼみです。" },
-      { code: "pc3", position: project(armPoints.pc3, elbow), button: [265, 111], leader: [246, 111], difference: "ひじの横じわの上で、力こぶから続くすじ（腱）のすぐ小指側にあるくぼみです。" },
+      { code: "li11", position: project(armPoints.li11, elbow), button: [30, 94], leader: [94, 94], contrast: "尺沢より親指側で、尺沢とひじの外側に出ている骨の中間です。", difference: "ひじの外側に出ている骨と尺沢の中間です。図では三つのツボのうち最も親指側にあります。" },
+      { code: "lu5", position: project(armPoints.lu5, elbow), button: [30, 164], leader: [94, 164], contrast: "曲沢より親指側で、力こぶから続く腱のすぐ親指側にあります。", difference: "ひじの横じわに沿って、力こぶから続くすじ（腱）のすぐ親指側にあるくぼみです。" },
+      { code: "pc3", position: project(armPoints.pc3, elbow), button: [265, 111], leader: [246, 111], contrast: "尺沢より小指側で、力こぶから続く腱のすぐ小指側にあります。", difference: "ひじの横じわの上で、力こぶから続くすじ（腱）のすぐ小指側にあるくぼみです。" },
     ],
     question: {
       prompt: "手のひらを上にしたひじの図で、力こぶから続くすじのすぐ親指側にあるのはどれですか？",
@@ -189,9 +190,9 @@ export const NEARBY_COMPARISONS: readonly NearbyComparison[] = [
     introduction: "ひざの内側を横から見た模式図です。お皿の上、ひざ裏のしわ、すねの骨の角を目印にします。",
     size: { width: 344, height: 264 },
     points: [
-      { code: "sp10", position: [146, 84], button: [36, 76], leader: [111, 76], difference: "お皿の上縁の内端から上へ2寸。太ももの前内側の筋肉が盛り上がるところです。" },
-      { code: "lr8", position: [207, 139], button: [260, 150], leader: [249, 150], difference: "ひざ裏の横じわの内側端で、太ももの裏から続くすじ（腱）より内側のくぼみです。" },
-      { code: "sp9", position: [174, 168], button: [36, 184], leader: [116, 184], difference: "ひざのすぐ下で、すねの骨が内ひざへ広がる部分の下にあるくぼみです。" },
+      { code: "sp10", position: [146, 84], button: [36, 76], leader: [111, 76], contrast: "陰陵泉より太もも側で、ひざのお皿の内側の上端から上へ2寸です。", difference: "お皿の上縁の内端から上へ2寸。太ももの前内側の筋肉が盛り上がるところです。" },
+      { code: "lr8", position: [207, 139], button: [260, 150], leader: [249, 150], contrast: "血海よりひざの後ろ側で、ひざ裏のしわの内側の端にあります。", difference: "ひざ裏の横じわの内側端で、太ももの裏から続くすじ（腱）より内側のくぼみです。" },
+      { code: "sp9", position: [174, 168], button: [36, 184], leader: [116, 184], contrast: "血海より下で、ひざの内側のすねの骨が広がる部分のすぐ下です。", difference: "ひざのすぐ下で、すねの骨が内ひざへ広がる部分の下にあるくぼみです。" },
     ],
     question: {
       prompt: "すねの骨が内ひざへ広がる部分のすぐ下にあるのは、図の何番ですか？",
@@ -212,6 +213,10 @@ export function getNearbyComparisons(code: string) {
   return NEARBY_COMPARISONS.filter(group =>
     group.referenceCodes?.includes(code) || group.points.some(point => point.code === code),
   );
+}
+
+export function comparisonDistance(id: NearbyComparison["id"], code: string) {
+  return id === "forearm" || id === "shin" ? ATLAS_POINT_MARKERS[code]?.boneCun : undefined;
 }
 
 export function nearbyComparisonAnchor(code: string, id: NearbyComparison["id"]) {

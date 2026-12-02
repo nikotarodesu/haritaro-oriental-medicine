@@ -30,8 +30,10 @@ export default function HeguHandDiagram({ thumbnail = false }: { thumbnail?: boo
         <path d="M125 228l3-105-4-30-3-31-5-30M138 229l12-102v-29l-2-29 1-25M150 231l17-82 3-24 2-25 1-21" />
       </g>
       <g fill="none" stroke="#B86A38" strokeLinecap="round" strokeLinejoin="round" strokeWidth="8">
-        <path d={`${indexBone}l-4-28-4-19-2-18`} />
-        <path d={`M${handDorsum.thumbBase.x} ${handDorsum.thumbBase.y}L${handDorsum.thumbKnuckle.x} ${handDorsum.thumbKnuckle.y}l-13-15-11-11`} />
+        <path d={indexBone} data-landmark-structure="index-bone" />
+        <path d={`M${handDorsum.indexKnuckle.x} ${handDorsum.indexKnuckle.y}l-4-28-4-19-2-18`} />
+        <path d={`M${handDorsum.thumbBase.x} ${handDorsum.thumbBase.y}L${handDorsum.thumbKnuckle.x} ${handDorsum.thumbKnuckle.y}`} data-landmark-structure="thumb-bone" />
+        <path d={`M${handDorsum.thumbKnuckle.x} ${handDorsum.thumbKnuckle.y}l-13-15-11-11`} />
       </g>
       <g fill="#F9F5ED" stroke="#B86A38" strokeWidth="2">
         <circle cx="99" cy="98" r="3.5" />

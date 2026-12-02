@@ -5,6 +5,7 @@ const { earApex, posteriorEarRootX, mastoidCentre, mastoidTip, templeEdge, masse
 const { mouthCorner, upperGumJunction, innerCanthus, outerCanthus, medialOrbitalWall, medialOrbitalRoof, innerBrow, outerBrow } = faceLandmarks;
 const faceOutline = "M105 22Q177 22 183 88Q187 108 183 130Q187 169 165 204Q143 233 106 249Q67 235 42 208Q21 179 24 134Q21 96 30 65Q50 24 105 22Z";
 const profileOutline = "M152 37Q184 55 187 92Q192 130 177 152Q164 171 170 227L115 232Q112 220 102 206Q93 214 75 218Q58 215 58 201L57 190Q48 187 54 176L48 172Q47 166 57 159L45 154Q39 149 45 143L64 116Q64 79 90 51Q114 22 152 37Z";
+export const profileBrowOutline = "M68 119Q86 109 101 115";
 const upperEar = `M128 112Q135 108 ${earApex.join(" ")}Q151 108 155 117`;
 const earOutline = `${upperEar}Q161 134 147 153Q143 169 133 170Q123 169 124 159L121 151Q117 147 123 144L124 130Q120 120 128 112Z`;
 const scalpOutline = "M106 25C155 25 187 64 192 125Q198 174 168 222Q145 255 106 265Q66 255 44 222Q15 174 20 125C23 64 57 25 106 25Z";
@@ -39,7 +40,7 @@ export const headViews = {
   },
   profile: {
     name: "頭の横・正面は左", direction: "side", area: "head", outline: profileOutline,
-    details: ["M68 119Q86 109 101 115", "M66 172Q77 173 84 175", earOutline],
+    details: [profileBrowOutline, "M66 172Q77 173 84 175", earOutline],
     features: {
       jawSide: f("下あごの骨・関節", 91, 229, `M117 142Q124 164 116 190Q101 210 ${anteriorMandible.join(" ")}L72 208`),
       masseter: f("かむ筋肉の縁", 114, 184, `M100 148Q127 158 116 196L${masseterAttachment.join(" ")}`, "soft"),

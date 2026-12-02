@@ -15,16 +15,105 @@
   stroke: var(--atlas-line);
 }
 
-.figure :global(.atlas-comparison-figure) svg text {
+.figure .plate svg text { font-size: 17.5px; }
+.plate svg .label {
+  fill: var(--atlas-ink);
+  font-weight: 700;
   font-size: 17.5px;
 }
 
-.figure svg .label {
-  fill: var(--atlas-ink);
+.plate svg .distance {
+  fill: var(--atlas-accent);
   font-weight: 700;
 }
 
-.figure svg .distance {
-  fill: var(--atlas-accent);
-  font-weight: 700;
+.picker {
+  width: 100%;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+.instruction {
+  margin-bottom: .375rem;
+  color: var(--atlas-muted);
+  font-size: .875rem;
+}
+.plate {
+  overflow: clip;
+}
+.marker path,
+.marker circle,
+.marker rect {
+  vector-effect: non-scaling-stroke;
+}
+.marker path { fill: none; stroke: var(--border-control); }
+.dot { fill: var(--atlas-paper); stroke: var(--atlas-accent); stroke-width: 1.5px; }
+.ring { fill: none; stroke: var(--atlas-accent); stroke-width: 1.5px; visibility: hidden; }
+.targets { display: contents; }
+.radio,
+.dotTarget {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  margin: 0;
+  cursor: pointer;
+}
+.radio {
+  z-index: 1;
+  appearance: none;
+  height: max(44px, 10%);
+  min-width: 44px;
+  border: 0;
+  border-radius: .375rem;
+  background: transparent;
+}
+.radio:focus-visible { outline: 3px solid var(--atlas-accent); outline-offset: -3px; }
+.notes {
+  margin-top: .45rem;
+  font-size: .9375rem;
+  line-height: 1.65;
+}
+.notes p {
+  display: none;
+  align-items: baseline;
+  gap: .5em;
+  margin: 0;
+  padding-inline-start: .7rem;
+  border-inline-start: 2px solid var(--atlas-accent);
+}
+.notes strong { flex: none; }
+.picker:has(.radio[data-slot="0"]:checked) [data-slot="0"],
+.picker:has(.radio[data-slot="1"]:checked) [data-slot="1"],
+.picker:has(.radio[data-slot="2"]:checked) [data-slot="2"],
+.picker:has(.radio[data-slot="3"]:checked) [data-slot="3"] {
+  &.marker .ring { visibility: visible; }
+  &.marker .dot { fill: var(--atlas-accent); }
+  &.marker path, &.marker .labelBox { stroke: var(--atlas-accent); stroke-width: 2px; }
+  &[data-comparison-note] { display: flex; }
+}
+@media print {
+  .instruction, .radio, .dotTarget { display: none; }
+  .picker .marker .dot { fill: currentColor; }
+  .picker .marker .ring { visibility: hidden; }
+  .picker .notes p { display: flex; border: 0; padding: 0; }
+  .picker { break-inside: avoid; }
+}
+@media (scripting: none) {
+  .articleContent :global(.atlas-comparison-actions) { display: none; }
+  .articleContent :global(.atlas-comparison-reading) li[data-selected] {
+    border-color: var(--atlas-line);
+    background: transparent;
+  }
+  .articleContent :global(.atlas-comparison-reading) li[data-selected] :global(.atlas-comparison-number) {
+    background: var(--atlas-paper);
+    color: var(--atlas-accent);
+  }
+  .articleContent:has(.radio[data-slot="0"]:checked) li[data-reading-slot="0"],
+  .articleContent:has(.radio[data-slot="1"]:checked) li[data-reading-slot="1"],
+  .articleContent:has(.radio[data-slot="2"]:checked) li[data-reading-slot="2"],
+  .articleContent:has(.radio[data-slot="3"]:checked) li[data-reading-slot="3"] {
+    background: var(--atlas-soft);
+    border-color: var(--atlas-accent);
+    & :global(.atlas-comparison-number) { color: var(--atlas-paper); background: var(--atlas-accent); }
+  }
 }

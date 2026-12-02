@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import type { LandmarkLabel } from "@/data/tsubo/atlas/landmarkLabels";
+import { landmarkChoice } from "./LandmarkInteraction";
 
 const artworkWidth = 207;
 const rowLineHeight = 18;
@@ -80,8 +81,8 @@ export default function LandmarkCloseUp({ marker, pointLabel, landmarks, descrip
 }) {
   const hasExplicitNumbers = landmarks.some(({ number }) => number !== undefined);
   const callouts: Callout[] = [
-    ...landmarks.map(({ name, position: [x, y], number }, index): Callout => ({
-      name, position: [x - left, y], number: hasExplicitNumbers ? number : index + 1, isLandmark: true,
+    ...landmarks.map(({ name, position: [x, y], number, featureKey }, index): Callout => ({
+      name, position: [x - left, y], number: hasExplicitNumbers ? number : index + 1, isLandmark: true, featureKey,
     })),
     { name: pointLabel, position: [marker.x - left, marker.y], isLandmark: false },
   ];
@@ -95,14 +96,18 @@ export default function LandmarkCloseUp({ marker, pointLabel, landmarks, descrip
       <svg width={artworkWidth} height="300" viewBox={`${left} 0 ${artworkWidth} 300`} overflow="hidden" aria-hidden="true">
         {children}
       </svg>
-      <g className="atlas-landmark-overlay" aria-hidden="true">
-        {rows.map(({ name, number, isLandmark, position: [x, y], entryY, y: labelY, lines }) => {
+      <g className="atlas-landmark-overlay">
+        {rows.map(({ name, number, isLandmark, featureKey, position: [x, y], entryY, y: labelY, lines }, index) => {
           const leader = `M${x} ${y}L${elbow} ${entryY.toFixed(2)}L203 ${labelY}H${number && numbered ? 204 : 208}`;
+          // A named point, web or interspace can have a calibrated dot but no anatomical stroke of its own.
+          const target = featureKey ?? `reference-${index}`;
+          const choiceName = numbered && number ? `${String.fromCodePoint(0x2460 + number - 1)} ${name}` : name;
           return (
-            <g key={name} data-landmark-label={isLandmark ? name : undefined} className={isLandmark ? undefined : "atlas-landmark-point"}>
+            <g key={name} data-landmark-label={isLandmark ? name : undefined} {...(isLandmark ? landmarkChoice(target, choiceName) : {})} className={isLandmark ? undefined : "atlas-landmark-point"}>
+              {isLandmark && <rect x="202" y={labelY - lines.length * rowLineHeight / 2 - 3} width="136" height={lines.length * rowLineHeight + 6} fill="transparent" />}
               <path d={leader} className="atlas-landmark-halo" />
               <path d={leader} className="atlas-landmark-leader" data-landmark-leader={isLandmark ? "" : undefined} />
-              {isLandmark && <circle cx={x} cy={y} r="2.8" className="atlas-landmark-anchor" />}
+              {isLandmark && <circle cx={x} cy={y} r="2.8" className="atlas-landmark-anchor" data-landmark-structure={!featureKey ? target : undefined} />}
               <circle cx="213" cy={labelY} r={isLandmark ? (number && numbered ? 9.5 : 2.6) : 4.5} className="atlas-landmark-badge" />
               {number && numbered && <text x="213" y={labelY} className="atlas-landmark-number" data-landmark-number={number}>{number}</text>}
               <text x="224" y={labelY} className="atlas-landmark-name" data-landmark-name="">

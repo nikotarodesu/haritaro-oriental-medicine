@@ -1,5 +1,6 @@
+import { landmarkChoice } from "./LandmarkInteraction";
 import { AtlasPenSurface } from "../AtlasPenArt";
-import { digitGeometry } from "@/data/tsubo/atlas/digits";
+import { digitGeometry, digitContour } from "@/data/tsubo/atlas/digits";
 import type { AtlasCloseUpProps } from "@/data/tsubo/atlas/types";
 
 // Dorsal view of the right hand/foot. Each line follows one ray to its tip.
@@ -24,10 +25,10 @@ export default function DigitRegion({ marker, label }: AtlasCloseUpProps) {
   // Metacarpal/metatarsal followed by two phalanges in digit 1, three in the others.
   const firstRaySegments = isHand ? "40 8 26 8 18" : "53 8 17 8 14";
   const otherRaySegments = isHand ? "37 7 21 7 11 7 10" : "52 7 12 7 6 7 9";
-  const { centre, halfWidth, tipY, left, right, nailBase } = digitGeometry(digit);
+  const { centre, halfWidth, tipY, nailBase } = digitGeometry(digit);
   const side = centre - halfWidth;
   const farSide = centre + halfWidth;
-  const base = nailBase + (isHand ? 74 : 48);
+  const { outline: tipOutline, nail, base } = digitContour(digit);
   const names = isHand ? ["親指", "人差し指", "中指", "薬指", "小指"] : ["親指", "第2趾", "第3趾", "第4趾", "小指"];
   const digitName = names[digit.number - 1];
 
@@ -40,17 +41,17 @@ export default function DigitRegion({ marker, label }: AtlasCloseUpProps) {
       <g transform="translate(9 69)">
         <AtlasPenSurface profile={isHand ? "hand" : "foot"} scale={.5} d={outline} />
         {rays.map((d, index) => (
-          <path key={d} d={d} fill="none" pathLength="100" strokeDasharray={index === 0 ? firstRaySegments : otherRaySegments}
+          <path key={d} data-landmark-structure={index + 1 === digit.number ? "digitBone" : undefined} d={d} fill="none" pathLength="100" strokeDasharray={index === 0 ? firstRaySegments : otherRaySegments}
             stroke={index + 1 === digit.number ? "#BB6534" : "#D2C4B3"} strokeWidth={index + 1 === digit.number ? 5.5 : 4} strokeLinecap="round" strokeLinejoin="round" />
         ))}
         <circle cx={badgeX} cy={badgeY} r="7" fill="#9E4B20" />
         <text x={badgeX} y={badgeY + 3.5} textAnchor="middle" fontSize="10" fontWeight="bold" fill="white">1</text>
       </g>
       <g fontSize="12" fill="#7F3520" fontWeight="bold">
-        <text x="12" y="216">① {digitName}の骨</text>
+        <text {...landmarkChoice("digitBone", `① ${digitName}の骨`)} x="12" y="216">① {digitName}の骨</text>
       </g>
-      <AtlasPenSurface profile="limb" d={`M${side} ${base}Q${side + 3} ${nailBase + 17} ${side} ${tipY + 41}Q${side - 1} ${tipY} ${centre} ${tipY}Q${farSide + 1} ${tipY} ${farSide} ${tipY + 41}L${farSide} ${base}Q${centre} ${base + 7} ${side} ${base}Z`} />
-      <path d={`M${left} ${tipY + 30} Q${left} ${tipY + 12} ${centre} ${tipY + 12} T${right} ${tipY + 30} V${nailBase - 12} Q${right} ${nailBase} ${centre} ${nailBase} T${left} ${nailBase - 12}Z`}
+      <AtlasPenSurface profile="limb" d={tipOutline} />
+      <path data-landmark-structure="nail" d={nail}
         fill="#FDF7EE" stroke="#AB8475" strokeWidth="2" />
       <path d={`M${side + 8} ${base - 17}q${halfWidth - 8} 7 ${2 * halfWidth - 16} 0`} fill="none" stroke="#C6B6A5" strokeWidth="1.5" />
       {!isTip && <g stroke="#817B68" strokeWidth="1.3" strokeDasharray="3 3">
@@ -58,8 +59,8 @@ export default function DigitRegion({ marker, label }: AtlasCloseUpProps) {
       </g>}
       <path d={`M${marker.x} ${marker.y}L217 ${isTip ? 58 : 101}h9`} fill="none" stroke="#884B34" strokeWidth="1.6" />
       <text x="229" y={isTip ? 62 : 105} fill="#74391F" fontSize="14" fontWeight="bold">{label}</text>
-      <text x="224" y="153" fill="#51463B" fontSize="12">{isTip ? "中指の先の中央" : "爪の横の縁と"}</text>
-      {!isTip && <text x="224" y="170" fill="#51463B" fontSize="12">根元の線の交点</text>}
+      <text {...(!isTip ? landmarkChoice("nail", "爪の横の縁と根元") : {})} x="224" y="153" fill="#51463B" fontSize="12">{isTip ? "中指の先の中央" : "爪の横の縁と"}</text>
+      {!isTip && <text {...landmarkChoice("nail", "爪の横の縁と根元")} x="224" y="170" fill="#51463B" fontSize="12">根元の線の交点</text>}
       <g fill="#51463B" fontSize="13">
         <text x="14" y="260">← {digit.number === 1 ? "親指の外縁" : "親指側"}</text>
         <text x="218" y="260">{digit.number === 5 ? "小指の外縁" : "小指側"} →</text>

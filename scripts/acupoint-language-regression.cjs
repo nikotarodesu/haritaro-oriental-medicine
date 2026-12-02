@@ -126,6 +126,9 @@ for (const group of NEARBY_COMPARISONS) {
     assert(ATLAS_ARTICLES[point.code], point.code + ' has a public atlas article');
     assert(getNearbyComparisons(point.code).includes(group), point.code + ' displays this comparison');
     assert(point.difference.length > 0, point.code + ' has a short distinguishing landmark');
+    assert.match(point.contrast, /^[^。]+。$/, point.code + ' has one sentence below its selected dot');
+    assert(group.points.some(other => other.code !== point.code && point.contrast.includes(points.getAcupointByCode(other.code).name)),
+      point.code + ' distinguishes the selected point from a named neighbour in this diagram');
     for (const [x, y] of [point.position, point.button, point.leader]) {
       assert(x > 0 && x < width && y > 0 && y < height, point.code + ' is inside the figure');
     }
@@ -400,6 +403,19 @@ function checkBuiltPointPages(buildDir) {
     }
     const primaryLocation = `id="${extra ? 'extra-point-location' : 'acupoint-location'}"`;
     const visiblePosition = location.slice(0, location.indexOf(appendix.markup));
+    const structures = new Set([...visiblePosition.matchAll(/data-landmark-structure="([^"]+)"/g)].flatMap(match => match[1].split(/\s+/)));
+    const selectable = new Set([...visiblePosition.matchAll(/data-landmark-choice="([^"]+)"/g)].map(match => match[1]));
+    assert(selectable.size && visiblePosition.includes('data-landmark-viewer='), `${route}: the diagram exposes calibrated landmarks`);
+    for (const key of selectable) assert(structures.has(key), `${route}: every interactive label points to a drawn structure (${key})`);
+    for (const match of appendix.markup.matchAll(/<a\b[^>]+data-landmark-choice="([^"]+)"[^>]+data-landmark-passage=/g)) {
+      assert(structures.has(match[1]), `${route}: cited landmarks resolve in the main position figure`);
+    }
+    if (code === 'pc6') {
+      for (const key of ['palmarisLongus', 'flexorCarpiRadialis']) {
+        assert.match(visiblePosition, new RegExp(`<path[^>]*data-landmark-structure="${key}"`), `${route}: each tendon uses its own anatomical stroke`);
+        assert(appendix.markup.includes(`data-landmark-choice="${key}"`), `${route}: the existing reading links to each depicted tendon`);
+      }
+    }
     assert(visiblePosition.includes(primaryLocation) && !appendix.markup.includes(primaryLocation), `${route}: the main position remains outside and before the disclosure`);
     if (extra) {
       assert(visiblePosition.includes('id="extra-point-location-heading"') && visiblePosition.includes('<figcaption>'), `${route}: main figure and caption stay visible`);
@@ -604,11 +620,19 @@ function checkBuiltComparisonGuides(buildDir) {
     const comparison = NEARBY_COMPARISONS.find(({ id }) => id === guide.id);
     assert(figure?.includes(`data-atlas-comparison-figure="${guide.id}"`), `${guide.id}: dedicated comparison has an initial SVG`);
     assert.equal([...figure.matchAll(/\bdata-comparison-point=/g)].length, comparison.points.length, `${guide.id}: one marker per compared point`);
+    const choices = [...content.matchAll(/<input\b[^>]*type="radio"[^>]*>/g)].map(match => match[0]);
     for (const { code } of comparison.points) {
       const amount = ATLAS_POINT_MARKERS[code]?.boneCun;
       const marker = figure.match(new RegExp(`<g[^>]*data-comparison-point="${code}"[\\s\\S]*?</g>`))?.[0];
       assert(marker?.includes(`>${points.getAcupointByCode(code).name}</tspan>`), `${code}: the SVG marker identifies the point`);
       if (amount !== undefined) assert(marker.includes(`>${amount}寸</tspan>`), `${code}: the distance is labelled on the SVG`);
+      const choice = choices.find(tag => tag.includes(`value="${code}"`));
+      assert(choice, `${code}: a native keyboard choice is available before hydration`);
+      const inputId = choice.match(/\bid="([^"]+)"/)?.[1];
+      const noteId = choice.match(/\baria-describedby="([^"]+)"/)?.[1];
+      assert(inputId && content.includes(`for="${inputId}"`), `${code}: the dot activates the same choice as its name`);
+      assert(noteId && content.includes(`id="${noteId}"`) && content.includes(comparison.points.find(point => point.code === code).contrast),
+        `${code}: the selected difference is part of the initial document`);
       assert(content.includes(`href="/tsubo/${code}#acupoint-location"`), `${code}: the full location diagram stays reachable`);
     }
     if (guide.id === 'elbow') assert(figure.includes('data-comparison-landmark="lateral-epicondyle"'), 'Elbow: the outer bone has a visible label');

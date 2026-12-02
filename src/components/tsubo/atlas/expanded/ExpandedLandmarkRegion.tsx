@@ -2,6 +2,7 @@ import type { AtlasCloseUpProps } from "@/data/tsubo/atlas/types";
 import { AtlasPenSurface, type PenPlate } from "../../AtlasPenArt";
 import type { ExpandedView } from "@/data/tsubo/atlas/expanded/types";
 import { wrapLandmarkName } from "../LandmarkCloseUp";
+import { landmarkChoice } from "../LandmarkInteraction";
 import { armViews } from "./armViews";
 import { backViews } from "./backViews";
 import { headViews } from "./headViews";
@@ -30,7 +31,7 @@ const detailPlates: Partial<Record<ExpandedView, PenPlate>> = {
   palm: "palm", handBack: "dorsal-hand",
 };
 
-function FeaturePath({ feature, active = false }: { feature: Feature; active?: boolean }) {
+function FeaturePath({ feature, id, active = false }: { feature: Feature; id: string; active?: boolean }) {
   const colors = {
     bone: active ? "#C26D3C" : "#CBC0AC",
     soft: active ? "#8D6654" : "#D5BAAB",
@@ -39,6 +40,7 @@ function FeaturePath({ feature, active = false }: { feature: Feature; active?: b
 
   return (
     <path
+      data-landmark-structure={id}
       d={feature.path}
       stroke={colors[feature.kind]}
       strokeWidth={feature.kind === "bone" ? (active ? 3.7 : 2.4) : (active ? 2.2 : 1.3)}
@@ -69,9 +71,9 @@ export default function ExpandedLandmarkRegion({ marker, label, measured, labell
       <g fill="none" strokeLinecap="round" strokeLinejoin="round">
         {view.details.map((path) => <path key={path} d={path} stroke="#9e8167" strokeWidth="1.1" />)}
         {visibleFeatures.map(([id, feature]) => (
-          <FeaturePath key={id} feature={feature} />
+          <FeaturePath key={id} id={id} feature={feature} />
         ))}
-        {picked.map((feature) => <FeaturePath key={feature.name} feature={feature} active />)}
+        {picked.map((feature, index) => <FeaturePath key={ids[index]} id={ids[index]} feature={feature} active />)}
         {!measured && point.measurement && (
           <path d={point.measurement} stroke="#8D6654" strokeWidth="1.4" strokeDasharray="3 3" />
         )}
@@ -89,7 +91,8 @@ export default function ExpandedLandmarkRegion({ marker, label, measured, labell
 
         <g fill="#3B3229" fontSize="15">
           {picked.map(({ name }, index) => (
-            <g key={name} transform={`translate(213 ${106 + index * 64})`}>
+            <g key={name} {...landmarkChoice(ids[index], `${String.fromCodePoint(0x2460 + index)} ${name.replaceAll("／", "")}`)} transform={`translate(213 ${106 + index * 64})`}>
+              <rect x="-10" y="-12" width="135" height={name.includes("／") ? 50 : 27} fill="transparent" />
               <circle r="9" fill="#8C4A2C" />
               <text dominantBaseline="central" fill="white" fontWeight="bold" textAnchor="middle">{index + 1}</text>
               {name.split("／").flatMap(wrapLandmarkName)

@@ -14,6 +14,21 @@ const { prepareAcupointSearch, getAcupointMatchReason } = load('src/utils/acupoi
 const { meridianReadings } = load('src/data/tsubo/meridianReadings');
 const { belongsToAtlasClassification, getAtlasClassification } = load('src/utils/atlasClassificationSearch');
 const points = Array.from(data.getAllAcupoints());
+const { resultThumbnail } = load('src/data/tsubo/atlas/resultThumbnail');
+const { ATLAS_POINT_MARKERS } = load('src/data/tsubo/atlas/markers');
+const { ATLAS_ARTICLES } = load('src/data/tsubo/atlas/articles');
+const { getAnnotatedCloseUp } = load('src/data/tsubo/atlas/closeUpMeasurements');
+const portraits = new Set(['li4', 'pc6', 'st36', 'lr3']);
+const illustrated = points.filter(point => !portraits.has(point.codeLower));
+assert.equal(illustrated.length, 357, '357 outline images complement the four dedicated portraits');
+for (const { codeLower } of illustrated) {
+  const thumb = resultThumbnail(codeLower);
+  const { marker } = getAnnotatedCloseUp(codeLower, ATLAS_POINT_MARKERS[codeLower], ATLAS_ARTICLES[codeLower].illustration.region);
+  assert.deepEqual([thumb.x, thumb.y], [marker.x, marker.y], codeLower + ': card uses the position shown in the detailed location figure');
+  assert(thumb.outline.startsWith('M'), codeLower + ': local outline available');
+  const [left, top, width, height] = thumb.viewBox.split(' ').map(Number);
+  assert(thumb.x >= left && thumb.x <= left + width && thumb.y >= top && thumb.y <= top + height, codeLower + ': the registered dot fits the image');
+}
 const indices = points.map(point => ({ point, search: prepareAcupointSearch(point) }));
 const codes = query => indices.filter(({ search }) => getAcupointMatchReason(search, getPointSearchTopic(normalizeSearchText(query)))).map(({ point }) => point.code);
 const toKatakana = value => value.replace(/[ぁ-ゖ]/g, character => String.fromCharCode(character.charCodeAt(0) + 0x60));

@@ -8,14 +8,12 @@ import { useLearningSync } from "@/contexts/LearningSyncContext";
 import type { NearbyComparison } from "@/data/tsubo/atlas/nearbyComparisons";
 import { trackEvent } from "@/utils/analytics";
 import { PRACTICE_REVIEW_HREF, practiceReviewAnchor, recordPracticeReviewAnswer, type PracticeReviewQuestion } from "@/utils/practiceReview";
+import ComparisonPointPicker from "./ComparisonPointPicker";
+import styles from "./ComparisonGuideFigure.module.css";
 
-type PointChoice = {
-  code: string;
+type PointChoice = NearbyComparison["points"][number] & {
   name: string;
-  position: readonly [number, number];
-  button: readonly [number, number];
-  leader: readonly [number, number];
-  difference: string;
+  distance?: number;
   anatomyHref?: string;
   comparisonLink?: { href: string; label: string };
 };
@@ -121,72 +119,67 @@ export default function NearbyComparisonControls({
       open={initiallyOpen}
       summary={<>{isQuiz ? "図で位置を当てる" : (heading ?? "近くのツボを図で比べる")}<span>{region}</span></>}
     >
-      <div id={anchorId} className="atlas-target atlas-comparison-content">
+      <div id={anchorId} className={`atlas-target atlas-comparison-content ${styles.articleContent}`}>
         {!isQuiz && introduction}
         <div id={reviewAnchor} tabIndex={-1} className="atlas-target atlas-comparison-actions print:hidden">
           <button type="button" onClick={toggleQuiz}>
             {isQuiz ? "比較に戻る" : "図で位置を当てる"}
           </button>
         </div>
-        {isQuiz ? (
+        {isQuiz && (
           <div className="atlas-comparison-question">
             <p id={questionId} className="font-semibold">{question.prompt}</p>
             <p>図の丸印か番号を選んでください。</p>
           </div>
-        ) : (
-          <p className="atlas-muted">ツボ名を選ぶと、図の丸印と下の行が強調されます。</p>
         )}
-        <div
-          className="atlas-comparison-figure"
-          role={isQuiz ? "group" : undefined}
-          aria-labelledby={isQuiz ? questionId : undefined}
-        >
+        {isQuiz ? <div className="atlas-comparison-figure" role="group" aria-labelledby={questionId}>
           <svg
             viewBox={`0 0 ${width} ${height}`}
             role="img"
-            aria-label={isQuiz ? quizFigureLabel : figureLabel}
+            aria-label={quizFigureLabel}
             focusable="false"
-            onClick={isQuiz && !isSolved ? chooseDot : undefined}
+            onClick={!isSolved ? chooseDot : undefined}
           >
             {children}
             {points.map(({ code, position: [x, y], leader: [endX, endY] }, index) => (
               <g key={code} className="atlas-comparison-marker" data-selected={code === markedCode || undefined}>
                 <path d={`M${x} ${y}L${endX} ${endY}`} />
-                <circle cx={x} cy={y} r="4.5" data-quiz-dot={isQuiz && !isSolved ? index + 1 : undefined} />
+                <circle cx={x} cy={y} r="4.5" data-quiz-dot={!isSolved ? index + 1 : undefined} />
                 <text x={endX} y={endY} dy=".3em" textAnchor="middle" className="atlas-comparison-figure-number" aria-hidden="true">{index + 1}</text>
               </g>
             ))}
           </svg>
-          {points.map(({ code, name, button: [x, y] }, index) => (
+          {points.map(({ code, button: [x, y] }, index) => (
             <button
               key={code}
               type="button"
               className="atlas-comparison-choice"
-              data-quiz-choice={isQuiz || undefined}
+              data-quiz-choice
               style={{
-                left: isQuiz ? `clamp(1.5rem, ${x / width * 100}%, calc(100% - 1.5rem))` : `${x / width * 100}%`,
+                left: `clamp(1.5rem, ${x / width * 100}%, calc(100% - 1.5rem))`,
                 top: `${y / height * 100}%`,
               }}
-              aria-label={isQuiz ? `位置 ${index + 1}` : `${name}の位置`}
+              aria-label={`位置 ${index + 1}`}
               aria-pressed={code === markedCode}
               aria-disabled={isSolved || undefined}
-              disabled={isQuiz && !ready}
+              disabled={!ready}
               onClick={() => choosePosition(code)}
             >
-              <span aria-hidden="true">{index + 1}</span>{!isQuiz && name}
+              <span aria-hidden="true">{index + 1}</span>
             </button>
           ))}
-        </div>
-        {isQuiz ? (
+        </div> : (
+          <ComparisonPointPicker id={id} label={figureLabel} points={points} width={width} height={height}
+            initialCode={selected.code} onSelect={setSelectedCode}>
+            {children}
+          </ComparisonPointPicker>
+        )}
+        {isQuiz && (
           <p role="status" className={answer ? "atlas-comparison-feedback" : "sr-only"}>
             {isSolved
               ? `正解。${question.explanation}`
               : answer && `不正解。ここは${answer.name}です。${answer.difference} 問題の目印を確認して、もう一度選べます。`}
           </p>
-        ) : (
-          <div className="sr-only" role="status">
-            {selected.name}。{selected.difference}
-          </div>
         )}
         {isQuiz && (reviewing || (answer && !isSolved)) && (
           <Link href={PRACTICE_REVIEW_HREF} className="ui-text-link inline-flex min-h-11 items-center">
@@ -196,7 +189,7 @@ export default function NearbyComparisonControls({
         {(!isQuiz || isSolved) && (
           <ol className="atlas-comparison-reading" role="list" aria-label="ツボごとの位置と詳しい図">
             {points.map(({ code, name, difference, anatomyHref, comparisonLink }, index) => (
-              <li key={code} data-selected={code === markedCode || undefined}>
+              <li key={code} data-reading-slot={index} data-selected={code === markedCode || undefined}>
                 <span className="atlas-comparison-number" aria-hidden="true">{index + 1}</span>
                 <div>
                   <div className="atlas-comparison-links">

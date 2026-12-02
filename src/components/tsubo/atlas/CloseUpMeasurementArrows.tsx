@@ -1,4 +1,5 @@
 import type { CloseUpMeasurement } from "@/data/tsubo/atlas/closeUpMeasurements";
+import { landmarkChoice } from "./LandmarkInteraction";
 
 const markerLetters = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
 const diagramWidth = 340;
@@ -22,7 +23,7 @@ function rulerEndpoints({ origin, destination, rail }: CloseUpMeasurement) {
   return [origin, destination];
 }
 
-function MeasurementArrow({ measurement, letter }: { measurement: CloseUpMeasurement; letter?: string }) {
+function MeasurementArrow({ measurement, index, letter }: { measurement: CloseUpMeasurement; index: number; letter?: string }) {
   const { origin, destination, rail, label, measure, alternative } = measurement;
   const [from, to] = rulerEndpoints(measurement);
   const dx = to[0] - from[0];
@@ -54,11 +55,11 @@ function MeasurementArrow({ measurement, letter }: { measurement: CloseUpMeasure
       <path className="atlas-dimension-leader" d={leaders} />
       <g transform={`translate(${from.join(" ")}) rotate(${angle})`}>
         <path className="atlas-dimension-halo" d={`M0 0H${length}${ticks}${ends}`} />
-        <path className="atlas-dimension-stroke" d={`M0 0H${length}${ticks}${ends}`} />
+        <path className="atlas-dimension-stroke" data-landmark-structure={`measure-${index}`} d={`M0 0H${length}${ticks}${ends}`} />
       </g>
-      <circle className="atlas-dimension-origin" cx={origin[0]} cy={origin[1]} r="3.5" />
+      <circle className="atlas-dimension-origin" data-landmark-structure={`measure-${index}`} cx={origin[0]} cy={origin[1]} r="3.5" />
       {alternative && <path className="atlas-dimension-alternative" d={`M${targetX} ${targetY - 6}l6 6-6 6-6-6Z`} />}
-      <text className="atlas-dimension-text" x={labelX} y={labelY} textAnchor={textAnchor} dominantBaseline="central">
+      <text {...landmarkChoice(`measure-${index}`, `${measurement.originLabel}から${measure.direction}${measure.token}`)} className="atlas-dimension-text" x={labelX} y={labelY} textAnchor={textAnchor} dominantBaseline="central">
         {letter && <tspan>{letter} </tspan>}{measure.token}
       </text>
     </g>
@@ -67,9 +68,9 @@ function MeasurementArrow({ measurement, letter }: { measurement: CloseUpMeasure
 
 export default function CloseUpMeasurementArrows({ measurements }: { measurements: readonly CloseUpMeasurement[] }) {
   return (
-    <g className="atlas-dimension-overlay" aria-hidden="true">
+    <g className="atlas-dimension-overlay">
       {measurements.map((measurement, index) => (
-        <MeasurementArrow key={index} measurement={measurement} letter={measurements.length > 1 ? markerLetters[index] : undefined} />
+        <MeasurementArrow key={index} measurement={measurement} index={index} letter={measurements.length > 1 ? markerLetters[index] : undefined} />
       ))}
     </g>
   );
@@ -81,7 +82,7 @@ export function CloseUpMeasurementKey({ measurements }: { measurements: readonly
       {measurements.map(({ measure, originLabel, alternative, condition, level }, index) => (
         <li key={index}>
           {measurements.length > 1 && <span className="atlas-dimension-key-letter">{markerLetters[index]}</span>}
-          <span className="atlas-dimension-key-location">
+          <span {...landmarkChoice(`measure-${index}`, `${originLabel}から${measure.direction}${measure.token}`)} className="atlas-dimension-key-location">
             <strong>{originLabel}</strong>
             {level && <span>{level}の高さ</span>}
             {(alternative || condition) && <span>{condition ?? "WHOの代替位置"}</span>}

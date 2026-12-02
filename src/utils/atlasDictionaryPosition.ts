@@ -26,7 +26,7 @@ function parsePosition(value: Partial<AtlasDictionaryPosition> | null): AtlasDic
   const openIndexGroups = Array.isArray(value.openIndexGroups)
     ? value.openIndexGroups.filter((id): id is string => typeof id === "string" && /^atlas-group-(region|meridian)-[a-z-]+$/.test(id)).slice(0, 20)
     : undefined;
-  const pointLinkId = typeof value.pointLinkId === "string" && /^atlas-(region|meridian|similar|map)-[a-z]{2}\d{1,2}$/.test(value.pointLinkId)
+  const pointLinkId = typeof value.pointLinkId === "string" && /^(?:atlas-(?:region|meridian|similar|map)|tsubo-card)-[a-z]{2}\d{1,2}$/.test(value.pointLinkId)
     ? value.pointLinkId : undefined;
   return {
     ...position, bodyMapOpen: value.bodyMapOpen, filtersOpen: value.filtersOpen, resultsOpen: value.resultsOpen,

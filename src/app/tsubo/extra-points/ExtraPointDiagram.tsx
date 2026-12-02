@@ -1,4 +1,5 @@
-import { headViews } from "@/components/tsubo/atlas/expanded/headViews";
+import { headViews, profileBrowOutline } from "@/components/tsubo/atlas/expanded/headViews";
+import { landmarkChoice } from "@/components/tsubo/atlas/LandmarkInteraction";
 import { AtlasPenSurface } from "@/components/tsubo/AtlasPenArt";
 import { faceLandmarks } from "@/data/tsubo/atlas/expanded/head";
 import type { ExtraPoint } from "@/data/tsubo/extraPoints";
@@ -14,11 +15,11 @@ const browMidpoint = [
 const templeLandmarks = [[101, 115], [99, 129]] as const;
 const templePoint = [120, 122] as const;
 
-function LocationMarks({ landmarks, point }: { landmarks: readonly Position[]; point: Position }) {
+function LocationMarks({ landmarks, point, frontal }: { landmarks: readonly Position[]; point: Position; frontal?: boolean }) {
   return (
     <>
-      {landmarks.map(([x, y]) => (
-        <circle key={`${x}-${y}`} data-extra-point-landmark="" className={styles.landmarkMark} cx={x} cy={y} r="2.8" />
+      {landmarks.map(([x, y], index) => (
+        <circle key={`${x}-${y}`} data-extra-point-landmark="" data-landmark-structure={frontal || index === 0 ? "brow" : "eye"} className={styles.landmarkMark} cx={x} cy={y} r="2.8" />
       ))}
       <circle className={styles.pointHalo} cx={point[0]} cy={point[1]} r="7.7" />
       <circle data-extra-point-marker="" className={styles.pointMark} cx={point[0]} cy={point[1]} r="4.2" />
@@ -44,16 +45,16 @@ export default function ExtraPointDiagram({ point, decorative = false, annotated
     >
       <AtlasPenSurface d={view.outline} profile="head" detail={frontal ? "face" : "profile"} className={styles.faceOutline} />
       <g className={styles.faceDetails}>
-        {view.details.map(path => <path key={path} d={path} />)}
+        {view.details.map(path => <path key={path} d={path} data-landmark-structure={path === profileBrowOutline ? "brow" : undefined} />)}
         {frontal ? (
           <>
-            <path d={headViews.face.features.brow.path} />
+            <path data-landmark-structure="brow" d={headViews.face.features.brow.path} />
             <path d={headViews.face.features.innerEye.path} />
             <path d="M74 96v5m64-5v5" />
           </>
         ) : (
           <>
-            <path d="M68 129Q84 121 99 129Q85 136 68 129Z" />
+            <path data-landmark-structure="eye" d="M68 129Q84 121 99 129Q85 136 68 129Z" />
             <path d="M79 126v5" />
           </>
         )}
@@ -61,7 +62,7 @@ export default function ExtraPointDiagram({ point, decorative = false, annotated
       {frontal ? (
         <>
           <path className={styles.guideLine} d="M91 82L115 83" />
-          <LocationMarks landmarks={browEnds} point={browMidpoint} />
+          <LocationMarks landmarks={browEnds} point={browMidpoint} frontal />
         </>
       ) : (
         <>
@@ -73,16 +74,16 @@ export default function ExtraPointDiagram({ point, decorative = false, annotated
         {frontal ? (
           <>
             <path d="M87 81L57 58H-30" />
-            <text x="-36" y="52">眉頭</text>
+            <text {...landmarkChoice("brow", "眉頭")} x="-36" y="52">眉頭</text>
             <path d={`M${browMidpoint[0] + 6} ${browMidpoint[1] - 2}L162 58H191`} />
             <text x="196" y="64">{point.name}</text>
           </>
         ) : (
           <>
             <path d="M97 114L55 93H-30" />
-            <text x="-36" y="87">眉尻</text>
+            <text {...landmarkChoice("brow", "眉尻")} x="-36" y="87">眉尻</text>
             <path d="M95 130L49 149H-30" />
-            <text x="-36" y="170">目尻</text>
+            <text {...landmarkChoice("eye", "目尻")} x="-36" y="170">目尻</text>
             <path d={`M${templePoint[0] + 6} ${templePoint[1] - 2}L168 91H191`} />
             <text x="196" y="97">{point.name}</text>
           </>

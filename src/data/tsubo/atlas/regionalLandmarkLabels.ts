@@ -7,72 +7,72 @@ import type { AtlasMarker } from "./types";
 const { malleolus, navicular } = medialFootLandmarks;
 const { secondMetatarsalBase, intermediateCuneiformFront, fifthExtensor, fourthMetatarsal, fifthMetatarsal } = dorsalFootLandmarks;
 
-function label(name: string, x: number, y: number): LandmarkLabel {
-  return { name, position: [x, y] };
+function label(name: string, x: number, y: number, featureKey?: string): LandmarkLabel {
+  return { name, position: [x, y], featureKey };
 }
 
-const innerAnkle = label("内くるぶし", malleolus.x, malleolus.y);
-const outerAnkle = label("外くるぶし", malleolus.x, malleolus.y);
-const navicularBone = label("舟状骨の出っ張り", navicular.x, navicular.y);
-const heelBone = label("かかとの骨（踵骨）", 85, 193);
-const achilles = label("アキレス腱", 68, 119);
-const bigToeJoint = label("親指の付け根の関節", 244, 182);
-const littleToeJoint = label("小指の付け根の関節", 244, 183);
-const fifthMetatarsalBase = label("第5中足骨の出っ張り", 158, 165);
-const betweenKnee = label("ひざ裏の横じわ", 126, poplitealY);
-const semitendinosus = label("半腱様筋の腱", 90, poplitealY);
-const skinEdge = (x: number, y: number) => label("足の甲と足裏の境", x, y);
+const innerAnkle = label("内くるぶし", malleolus.x, malleolus.y, "malleolus");
+const outerAnkle = label("外くるぶし", malleolus.x, malleolus.y, "malleolus");
+const navicularBone = label("舟状骨の出っ張り", navicular.x, navicular.y, "navicular");
+const heelBone = label("かかとの骨（踵骨）", 85, 193, "heel");
+const achilles = label("アキレス腱", 68, 119, "achilles");
+const bigToeJoint = label("親指の付け根の関節", 244, 182, "joint1");
+const littleToeJoint = label("小指の付け根の関節", 244, 183, "joint5");
+const fifthMetatarsalBase = label("第5中足骨の出っ張り", 158, 165, "ray5");
+const betweenKnee = label("ひざ裏の横じわ", 126, poplitealY, "kneeCrease");
+const semitendinosus = label("半腱様筋の腱", 90, poplitealY, "semitendinosus");
+const skinEdge = (x: number, y: number) => label("足の甲と足裏の境", x, y, "skinEdge");
 
 const footLabels: Readonly<Partial<Record<FootCode, readonly LandmarkLabel[]>>> = {
-  st41: [label("長母趾伸筋腱", 118, 257), label("長趾伸筋腱", 139, 258),
-    label("内くるぶし", 103, 239), label("外くるぶし", 161, 239)],
-  st42: [label("第2中足骨の根元", ...secondMetatarsalBase), label("中間楔状骨", ...intermediateCuneiformFront),
-    label("足の甲の動脈", 130, 228)],
-  st43: [label("第2趾の付け根", 120, 100), label("第2中足骨", 124, 142), label("第3中足骨", 158, 151)],
-  st44: [label("第2趾と第3趾のまた", 138, 97), label("第2趾の付け根", 120, 100), label("第3趾の付け根", 159, 104)],
-  lr2: [label("親指と第2趾のまた", 100, 100), label("親指の付け根", 75, 101), label("第2趾の付け根", 120, 100)],
-  gb41: [label("第4中足骨の根元", ...fourthMetatarsal.base), label("第5中足骨の根元", ...fifthMetatarsal.base),
-    label("小指を伸ばす腱", ...fifthExtensor.middle)],
-  gb42: [label("第4趾の付け根", 186, 118), label("第4中足骨", 176, 160), label("第5中足骨", 197, 180)],
-  gb43: [label("第4趾と小指のまた", 199, 127), label("第4趾の付け根", 186, 118), label("小指の付け根", 210, 141)],
-  lr4: [innerAnkle, label("前脛骨筋の腱", 125, 113)],
+  st41: [label("長母趾伸筋腱", 118, 257, "halluxExtensor"), label("長趾伸筋腱", 139, 258, "toeExtensor"),
+    label("内くるぶし", 103, 239, "medialMalleolus"), label("外くるぶし", 161, 239, "lateralMalleolus")],
+  st42: [label("第2中足骨の根元", ...secondMetatarsalBase, "ray2"), label("中間楔状骨", ...intermediateCuneiformFront, "midfoot"),
+    label("足の甲の動脈", 130, 228, "dorsalArtery")],
+  st43: [label("第2趾の付け根", 120, 100, "joint2"), label("第2中足骨", 124, 142, "ray2"), label("第3中足骨", 158, 151, "ray3")],
+  st44: [label("第2趾と第3趾のまた", 138, 97, "web23"), label("第2趾の付け根", 120, 100, "joint2"), label("第3趾の付け根", 159, 104, "joint3")],
+  lr2: [label("親指と第2趾のまた", 100, 100, "web12"), label("親指の付け根", 75, 101, "joint1"), label("第2趾の付け根", 120, 100, "joint2")],
+  gb41: [label("第4中足骨の根元", ...fourthMetatarsal.base, "ray4"), label("第5中足骨の根元", ...fifthMetatarsal.base, "ray5"),
+    label("小指を伸ばす腱", ...fifthExtensor.middle, "fifthExtensor")],
+  gb42: [label("第4趾の付け根", 186, 118, "joint4"), label("第4中足骨", 176, 160, "ray4"), label("第5中足骨", 197, 180, "ray5")],
+  gb43: [label("第4趾と小指のまた", 199, 127, "web45"), label("第4趾の付け根", 186, 118, "joint4"), label("小指の付け根", 210, 141, "joint5")],
+  lr4: [innerAnkle, label("前脛骨筋の腱", 125, 113, "tibialisAnterior")],
   sp2: [bigToeJoint, skinEdge(273, 193)],
   sp3: [bigToeJoint, skinEdge(199, 179)],
-  sp4: [label("第1中足骨の根元", 155, 155), skinEdge(184, 174)],
+  sp4: [label("第1中足骨の根元", 155, 155, "ray1"), skinEdge(184, 174)],
   sp5: [innerAnkle, navicularBone],
   ki2: [navicularBone, skinEdge(159, 165)],
   ki3: [innerAnkle, achilles],
-  ki4: [innerAnkle, label("アキレス腱の付着部", 76, 175), heelBone],
-  gb40: [outerAnkle, label("長趾伸筋腱", 145, 144)],
+  ki4: [innerAnkle, label("アキレス腱の付着部", 76, 175, "achilles"), heelBone],
+  gb40: [outerAnkle, label("長趾伸筋腱", 145, 144, "toeExtensor")],
   bl60: [outerAnkle, achilles],
   bl61: [heelBone, skinEdge(102, 184)],
-  bl62: [label("外くるぶしの下縁", malleolus.x, 115), heelBone],
-  bl63: [label("立方骨", 145, 151), fifthMetatarsalBase, outerAnkle],
+  bl62: [label("外くるぶしの下縁", malleolus.x, 115, "malleolus"), heelBone],
+  bl63: [label("立方骨", 145, 151, "cuboid"), fifthMetatarsalBase, outerAnkle],
   bl64: [fifthMetatarsalBase, skinEdge(192, 183)],
   bl65: [littleToeJoint, skinEdge(199, 185)],
   bl66: [littleToeJoint, skinEdge(277, 196)],
 };
 
 const regionalLabels: Readonly<Partial<Record<string, readonly LandmarkLabel[]>>> = {
-  pc7: [label("長掌筋の腱", 128, 206), label("橈側手根屈筋腱", 111, 205), label("手首のしわ", 144, 223)],
-  lr3: [label("第1中足骨", 99, 157), label("第2中足骨", 133, 159),
-    label("中足骨の根元が接する所", 126, 200), label("足の甲の動脈", 126, 183)],
-  st35: [label("ひざのお皿（膝蓋骨）", 136, 131), label("膝蓋靱帯", 138, 171)],
-  lr8: [betweenKnee, semitendinosus, label("半膜様筋の腱", 104, poplitealY)],
+  pc7: [label("長掌筋の腱", 128, 206, "palmarisLongus"), label("橈側手根屈筋腱", 111, 205, "flexorCarpiRadialis"), label("手首のしわ", 144, 223, "wristCrease")],
+  lr3: [label("第1中足骨", 99, 157, "ray1"), label("第2中足骨", 133, 159, "ray2"),
+    label("中足骨の根元が接する所", 126, 200, "baseJunction"), label("足の甲の動脈", 126, 183, "dorsalArtery")],
+  st35: [label("ひざのお皿（膝蓋骨）", 136, 131, "patella"), label("膝蓋靱帯", 138, 171, "patellarLigament")],
+  lr8: [betweenKnee, semitendinosus, label("半膜様筋の腱", 104, poplitealY, "semimembranosus")],
   ki10: [betweenKnee, semitendinosus],
-  bl39: [betweenKnee, label("大腿二頭筋の腱", posteriorKnee.lateralTendon, poplitealY)],
-  bl40: [label("ひざ裏の横じわ", 151, poplitealY)],
-  sp9: [label("脛骨（すねの骨）の内側", 120, 128), label("脛骨の丸い上端の下縁", 110, 90)],
-  gb34: [label("腓骨頭（外側の骨）", 127, 62)],
-  bl57: [label("ふくらはぎの腓腹筋", 143, 122), label("アキレス腱", 125, 190)],
-  ki1: [label("第2趾と第3趾のまた", soleEndpoints.web.x, soleEndpoints.web.y),
-    label("かかとの中央", soleEndpoints.heel.x, soleEndpoints.heel.y)],
+  bl39: [betweenKnee, label("大腿二頭筋の腱", posteriorKnee.lateralTendon, poplitealY, "bicepsFemoris")],
+  bl40: [label("ひざ裏の横じわ", 151, poplitealY, "kneeCrease")],
+  sp9: [label("脛骨（すねの骨）の内側", 120, 128, "tibia"), label("脛骨の丸い上端の下縁", 110, 90, "tibialCondyle")],
+  gb34: [label("腓骨頭（外側の骨）", 127, 62, "fibularHead")],
+  bl57: [label("ふくらはぎの腓腹筋", 143, 122, "gastrocnemius"), label("アキレス腱", 125, 190, "achilles")],
+  ki1: [label("第2趾と第3趾のまた", soleEndpoints.web.x, soleEndpoints.web.y, "toeWeb"),
+    label("かかとの中央", soleEndpoints.heel.x, soleEndpoints.heel.y, "heelCentre")],
 };
 
 const { indexBone, thumbBone } = sharedAnatomyLandmarks.li4;
 export const heguLandmarkLabels = [
-  { ...label(indexBone.name, 108, 201), number: indexBone.number },
-  { ...label(thumbBone.name, 73, 194), number: thumbBone.number },
+  { ...label(indexBone.name, 108, 201, "index-bone"), number: indexBone.number },
+  { ...label(thumbBone.name, 73, 194, "thumb-bone"), number: thumbBone.number },
 ];
 
 export function regionalLandmarkLabels(code: string, marker: AtlasMarker): readonly LandmarkLabel[] {

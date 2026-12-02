@@ -211,6 +211,20 @@
   line-height: 1.75;
 }
 
+.inlineLandmark[role="button"] {
+  cursor: pointer;
+  text-decoration: underline dotted;
+  text-underline-offset: .22em;
+}
+
+.inlineLandmark[aria-pressed="true"],
+.inlineLandmark:focus-visible {
+  color: var(--extra-accent);
+  outline: 2px solid currentColor;
+  outline-offset: 2px;
+  border-radius: 2px;
+}
+
 .labels path { fill: none; stroke: var(--atlas-muted); stroke-width: 1.5; }
 .labels text { fill: var(--atlas-ink); font-size: 17px; font-weight: 700; }
 

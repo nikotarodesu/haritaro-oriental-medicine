@@ -8,6 +8,8 @@ import { AcupointLocationDetails, AcupointLocationRows, AcupointTopic } from "@/
 import AcupointUses, { AcupointTraditionalUses } from "@/components/tsubo/AcupointUses";
 import RegionalPointAnatomy from "@/components/tsubo/RegionalPointAnatomy";
 import AcupointIntroDetails from "@/components/tsubo/AcupointIntroDetails";
+import AtlasLandmarkInteraction from "@/components/tsubo/atlas/AtlasLandmarkInteraction";
+import { landmarkChoice } from "@/components/tsubo/atlas/LandmarkInteraction";
 import { pageSocialMetadata, seriesPageTitle, SITE_AUTHOR, SITE_ORIGIN } from "@/config/seo";
 import { EXTRA_POINTS, EXTRA_POINTS_PATH, EXTRA_POINTS_REVISED_AT } from "@/data/tsubo/extraPoints";
 import { getRegionalSection } from "@/data/tsubo/regionalSections";
@@ -15,6 +17,21 @@ import ExtraPointDiagram from "../ExtraPointDiagram";
 import styles from "../extra-points.module.css";
 
 type Props = { params: Promise<{ slug: string }> };
+
+const positionLandmarks: Record<string, [string, string]> = {
+  眉の内側の端: ["brow", "眉頭"],
+  眉尻: ["brow", "眉尻"],
+  目尻: ["eye", "目尻"],
+};
+
+function PositionText({ position }: { position: string }) {
+  return position.split(/(眉の内側の端|眉尻|目尻)/u).map((part, index) => {
+    const landmark = positionLandmarks[part];
+    return landmark
+      ? <span key={index} {...landmarkChoice(...landmark)} className={styles.inlineLandmark}>{part}</span>
+      : part;
+  });
+}
 
 export const dynamicParams = false;
 
@@ -89,15 +106,17 @@ export default async function ExtraPointPage({ params }: Props) {
       </AcupointIntroDetails>
 
       <AcupointTopic topic="location">
-        <div id="extra-point-location" tabIndex={-1} className={`atlas-target ${styles.location}`}>
-          <figure id="extra-point-location-heading" className={`atlas-target ${styles.figure}`}>
-            <ExtraPointDiagram point={point} annotated />
-            <figcaption>{point.figureCaption}</figcaption>
-          </figure>
-          <div className={styles.locationCopy}>
-            <p className={styles.position}>{point.position}</p>
+        <AtlasLandmarkInteraction>
+          <div id="extra-point-location" tabIndex={-1} className={`atlas-target ${styles.location}`}>
+            <figure id="extra-point-location-heading" className={`atlas-target ${styles.figure}`}>
+              <ExtraPointDiagram point={point} annotated />
+              <figcaption>{point.figureCaption}</figcaption>
+            </figure>
+            <div className={styles.locationCopy}>
+              <p className={styles.position}><PositionText position={point.position} /></p>
+            </div>
           </div>
-        </div>
+        </AtlasLandmarkInteraction>
         <AcupointLocationRows>
           <AcupointLocationDetails>
             <p><a href={positionSource.href} className="atlas-source-link">{positionSource.title}（PDF）</a></p>

@@ -1,3 +1,5 @@
+import { regionalOutlines } from "@/data/tsubo/atlas/regionalOutlines";
+import { landmarkChoice } from "./LandmarkInteraction";
 import { AtlasPenDetail, AtlasPenSurface } from "../AtlasPenArt";
 import type { AtlasCloseUpProps } from "@/data/tsubo/atlas/types";
 
@@ -12,11 +14,7 @@ export function LowerLegArtwork() {
   return (
     <>
       <AtlasPenSurface profile="limb"
-        d="M105 35 C97 50 93 65 95 88 C92 110 91 134 96 154 C100 178 105 201 106 228
-           C106 239 102 250 95 259 C87 268 85 275 91 279 C95 282 102 283 108 281
-           C114 284 120 283 125 281 C132 284 142 282 145 277 C149 270 145 259 141 251
-           C137 242 138 230 142 216 C149 196 160 168 165 144 C171 120 169 98 163 85
-           C164 65 160 50 156 35 Z"
+        d={regionalOutlines.frontShin}
       />
       <path
         d="M105 36 Q131 31 156 36 M110 60 Q133 52 156 60
@@ -34,6 +32,7 @@ export function LowerLegArtwork() {
         strokeWidth="1.5"
       />
       <path
+        data-landmark-structure="tibialisAnterior"
         d={`M119 93C106 116 104 141 ${outerMuscleEdge.x} ${outerMuscleEdge.y}
            Q108 198 120 238L123 247L128 246Q133 232 130 213
            C127 186 123 163 125 139C126 119 128 103 124 98Z`}
@@ -42,6 +41,7 @@ export function LowerLegArtwork() {
         strokeWidth="1.5"
       />
       <path
+        data-landmark-structure="tibia"
         d="M125 94 Q134 89 150 93 Q156 100 151 110 C148 135 145 162 141 186
            C139 207 135 223 137 239 Q133 245 128 241 C125 231 130 215 130 196
            C131 165 129 143 129 118 Q128 108 123 103 Z"
@@ -50,6 +50,7 @@ export function LowerLegArtwork() {
         strokeWidth="2"
       />
       <path
+        data-landmark-structure="tibialRidge"
         d="M130 107 C134 126 133 155 134 178 Q135 203 131 227"
         fill="none"
         stroke="#9E4B20"
@@ -63,6 +64,7 @@ export function LowerLegArtwork() {
         strokeWidth="1.5"
       />
       <path
+        data-landmark-structure="patella"
         d="M120 65 Q121 54 132 53 Q145 52 149 64 Q148 72 136 82
            Q126 77 120 65 Z"
         fill="#E9BD9A"
@@ -100,11 +102,11 @@ export default function LowerLegRegion({ marker, label, pointCode }: AtlasCloseU
       </g>
 
       <g fill="#FAF6EE" stroke="#686D60" strokeWidth="1.5">
-        <circle cx={kneeLandmark.x} cy={kneeLandmark.y} r="3" />
-        <circle cx={ankleLandmark.x} cy={ankleLandmark.y} r="3" />
+        <circle data-landmark-structure="kneeOrigin" cx={kneeLandmark.x} cy={kneeLandmark.y} r="3" />
+        <circle data-landmark-structure="ankleOrigin" cx={ankleLandmark.x} cy={ankleLandmark.y} r="3" />
         {showOuterEdge && <>
-          <circle cx={outerShinAnkle.x} cy={outerShinAnkle.y} r="3" />
-          <circle cx={tiaokouReference.x} cy={tiaokouReference.y} r="3" />
+          <circle data-landmark-structure="outerAnkle" cx={outerShinAnkle.x} cy={outerShinAnkle.y} r="3" />
+          <circle data-landmark-structure="tiaokou" cx={tiaokouReference.x} cy={tiaokouReference.y} r="3" />
         </>}
       </g>
       <g fill="#9E4B20">
@@ -119,25 +121,25 @@ export default function LowerLegRegion({ marker, label, pointCode }: AtlasCloseU
       <g fill="#51463B" fontSize="11">
         <text x="25" y="23">脚の外側 ←</text>
         <text x="194" y="23">→ 体の中心側</text>
-        <text x="83" y="70" textAnchor="end">ひざの外側の</text>
-        <text x="83" y="84" textAnchor="end">くぼみ（ST35）</text>
-        <text x="206" y="177">すねの前の稜</text>
-        <text x="206" y="199" fontSize="15" fontWeight="700" data-landmark-number={showMuscleNumber ? tibialisAnterior.number : undefined}>
+        <text {...landmarkChoice("kneeOrigin", "ひざの外側のくぼみ（ST35）")} x="83" y="70" textAnchor="end">ひざの外側の</text>
+        <text {...landmarkChoice("kneeOrigin", "ひざの外側のくぼみ（ST35）")} x="83" y="84" textAnchor="end">くぼみ（ST35）</text>
+        <text {...landmarkChoice("tibialRidge", "すねの前の稜")} x="206" y="177">すねの前の稜</text>
+        <text {...landmarkChoice("tibialisAnterior", showMuscleNumber ? `③ ${tibialisAnterior.name}` : tibialisAnterior.name)} x="206" y="199" fontSize="15" fontWeight="700" data-landmark-number={showMuscleNumber ? tibialisAnterior.number : undefined}>
           {showMuscleNumber && `${circledLandmarkNumber(tibialisAnterior.number)} `}{tibialisAnterior.name}
         </text>
-        <text x="206" y="220" fontSize="13">つま先を上げる筋肉</text>
-        <text x="209" y="251">足首の前（ST41）</text>
+        <text {...landmarkChoice("tibialisAnterior", "前脛骨筋")} x="206" y="220" fontSize="13">つま先を上げる筋肉</text>
+        <text {...landmarkChoice("ankleOrigin", "足首の前（ST41）")} x="209" y="251">足首の前（ST41）</text>
         <text x="206" y="275">右脚を正面から見た図</text>
         {showOuterEdge && <>
-          <text x="207" y="123">条口（ST38）</text>
-          <text x="82" y="265" textAnchor="end">外くるぶし</text>
+          <text {...landmarkChoice("tiaokou", "条口（ST38）")} x="207" y="123">条口（ST38）</text>
+          <text {...landmarkChoice("outerAnkle", "外くるぶし")} x="82" y="265" textAnchor="end">外くるぶし</text>
         </>}
       </g>
       <g fill="#7F3520" fontSize="12" fontWeight="700">
-        <text x="208" y="53" fontSize="15">① 膝蓋骨</text>
-        <text x="208" y="73" fontSize="13" fontWeight="400">ひざのお皿</text>
-        <text x="207" y="141" fontSize="15" data-landmark-number={tibia.number}>{circledLandmarkNumber(tibia.number)} {tibia.name}</text>
-        <text x="207" y="161" fontSize="13" fontWeight="400">すねの骨</text>
+        <text {...landmarkChoice("patella", "① 膝蓋骨")} x="208" y="53" fontSize="15">① 膝蓋骨</text>
+        <text {...landmarkChoice("patella", "① 膝蓋骨")} x="208" y="73" fontSize="13" fontWeight="400">ひざのお皿</text>
+        <text {...landmarkChoice("tibia", "② 脛骨")} x="207" y="141" fontSize="15" data-landmark-number={tibia.number}>{circledLandmarkNumber(tibia.number)} {tibia.name}</text>
+        <text {...landmarkChoice("tibia", "② 脛骨")} x="207" y="161" fontSize="13" fontWeight="400">すねの骨</text>
         <text x="82" y={marker.y + 25} textAnchor="end" fontSize="13">{label}</text>
       </g>
     </>

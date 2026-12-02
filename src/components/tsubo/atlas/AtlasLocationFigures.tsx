@@ -1,6 +1,8 @@
 import type { ReactNode } from "react";
 import type { AcupointMaster } from "@/data/tsubo/types";
 import styles from "./AtlasLocationFigures.module.css";
+import AtlasLandmarkInteraction from "./AtlasLandmarkInteraction";
+import LandmarkPassage from "./LandmarkPassage";
 
 export function MeridianSequence({ point, points, caption }: {
   point: AcupointMaster;
@@ -26,7 +28,11 @@ export function MeridianSequence({ point, points, caption }: {
 }
 
 export function AtlasLocationFigure({ children }: { children: ReactNode }) {
-  return <div id="acupoint-diagram" role="group" aria-label="経穴の位置図" tabIndex={-1} className={`atlas-target atlas-location-figure ${styles.mainFigure}`}>{children}</div>;
+  return (
+    <AtlasLandmarkInteraction id="acupoint-diagram" role="group" aria-label="経穴の位置図" tabIndex={-1} className={`atlas-target atlas-location-figure ${styles.mainFigure}`}>
+      {children}
+    </AtlasLandmarkInteraction>
+  );
 }
 
 export function AtlasLocationDiagram({ pointName, children }: { pointName: string; children: ReactNode }) {
@@ -38,7 +44,8 @@ export function AtlasLocationDiagram({ pointName, children }: { pointName: strin
   );
 }
 
-export function AtlasLocationSupplement({ notes, finding = [], children }: {
+export function AtlasLocationSupplement({ notes, finding = [], children, code }: {
+  code?: string;
   notes?: ReactNode;
   finding?: readonly string[];
   children: ReactNode;
@@ -49,7 +56,7 @@ export function AtlasLocationSupplement({ notes, finding = [], children }: {
         <div className="atlas-location-expert">
           <h3>図を見ながら探す</h3>
           <div className="space-y-2">
-            {finding.map(paragraph => <p key={paragraph}>{paragraph}</p>)}
+            {finding.map(paragraph => <p key={paragraph}><LandmarkPassage code={code} text={paragraph} /></p>)}
           </div>
         </div>
       )}

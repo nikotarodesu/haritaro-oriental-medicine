@@ -15,13 +15,14 @@ export default function FootDorsumRegion({ marker }: AtlasCloseUpProps) {
       </g>
 
       <g fill="none" stroke="#B86A38" strokeLinecap="round" strokeLinejoin="round">
-        <path data-foot-landmark="first-metatarsal" d="M120 199C101 174 96 138 77 107" strokeWidth="8" />
-        <path data-foot-landmark="second-metatarsal" d="M133 200C145 168 121 140 121 107" strokeWidth="8" />
+        <path data-foot-landmark="first-metatarsal" data-landmark-structure="ray1" d="M120 199C101 174 96 138 77 107" strokeWidth="8" />
+        <path data-foot-landmark="second-metatarsal" data-landmark-structure="ray2" d="M133 200C145 168 121 140 121 107" strokeWidth="8" />
         <path d="M73 93l-7-25m-3-13V32m57 63V74m0-11 1-13m1-10 1-19" strokeWidth="8" />
       </g>
 
-      <path d="M120 199Q126 201 133 200" fill="none" stroke="#82725B" strokeWidth="1.5" strokeDasharray="3 4" strokeLinecap="round" />
+      <path data-landmark-structure="baseJunction" d="M120 199Q126 201 133 200" fill="none" stroke="#82725B" strokeWidth="1.5" strokeDasharray="3 4" strokeLinecap="round" />
       <path
+        data-landmark-structure="dorsalArtery"
         d={`M139 253C129 232 132 203 127 189Q124 181 ${marker.x} ${marker.y}Q115 142 102 114`}
         fill="none"
         stroke="#99524C"

@@ -37,3 +37,15 @@ export function digitGeometry(digit: DigitLandmark) {
   const y = digit.position === "tip" ? tipY : nailBase;
   return { centre, halfWidth, tipY, left, right, nailBase, x, y };
 }
+
+export function digitContour(digit: DigitLandmark) {
+  const { centre, halfWidth, tipY, left, right, nailBase } = digitGeometry(digit);
+  const side = centre - halfWidth;
+  const farSide = centre + halfWidth;
+  const base = nailBase + (digit.part === "hand" ? 74 : 48);
+  return {
+    base,
+    outline: `M${side} ${base}Q${side + 3} ${nailBase + 17} ${side} ${tipY + 41}Q${side - 1} ${tipY} ${centre} ${tipY}Q${farSide + 1} ${tipY} ${farSide} ${tipY + 41}L${farSide} ${base}Q${centre} ${base + 7} ${side} ${base}Z`,
+    nail: `M${left} ${tipY + 30} Q${left} ${tipY + 12} ${centre} ${tipY + 12} T${right} ${tipY + 30} V${nailBase - 12} Q${right} ${nailBase} ${centre} ${nailBase} T${left} ${nailBase - 12}Z`,
+  };
+}

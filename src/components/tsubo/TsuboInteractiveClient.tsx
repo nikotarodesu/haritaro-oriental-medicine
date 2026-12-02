@@ -24,6 +24,7 @@ import {
   X 
 } from "lucide-react";
 import BodyMapSvg, { type BodyMapChoice } from "@/components/tsubo/BodyMapSvg";
+import ResultThumbnail from "@/components/tsubo/ResultThumbnail";
 import PosteriorNeckIndexLink from "@/components/tsubo/PosteriorNeckIndexLink";
 import HashTargetDetails from "@/components/common/HashTargetDetails";
 import { getPointSearchTopic, normalizeSearchText } from "@/utils/search";
@@ -528,9 +529,11 @@ export default function TsuboInteractiveClient({ bodyMapChoices, featuredPoints,
                   href={`/tsubo/${point.codeLower}#acupoint-location`}
                   prefetch={false}
                   id={`tsubo-card-${point.codeLower}`}
+                  data-atlas-point={point.codeLower}
                   className="dictionary-result-card atlas-result-card"
                   data-selected={selectedTsubo?.id === point.id ? true : undefined}
                 >
+                  <ResultThumbnail code={point.codeLower} />
                   <div className="atlas-result-title">
                     <h3>{point.name} <span>{point.kana}</span></h3>
                     <span className="atlas-code">{point.code}</span>

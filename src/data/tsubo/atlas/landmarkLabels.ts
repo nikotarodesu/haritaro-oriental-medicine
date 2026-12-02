@@ -7,7 +7,7 @@ import { whoLocations } from "./whoLocations";
 import { elbowSurfaceLandmarks } from "./sharedAnatomyLandmarks";
 
 export type LandmarkPosition = readonly [x: number, y: number];
-export type LandmarkLabel = { name: string; position: LandmarkPosition; number?: number };
+export type LandmarkLabel = { name: string; position: LandmarkPosition; number?: number; featureKey?: string };
 type Anchor = readonly [x: number, y: number, name?: string];
 
 export function isElbowSurfacePoint(code: string) {
@@ -16,9 +16,9 @@ export function isElbowSurfacePoint(code: string) {
 
 const elbowLandmarkIds = ["bicepsTendon", "outerElbow", "elbowCrease"] as const;
 const elbowLabels: readonly LandmarkLabel[] = [
-  { ...elbowSurfaceLandmarks.bicepsTendon, position: [105, 80] },
-  { ...elbowSurfaceLandmarks.lateralEpicondyle, position: [67, 58] },
-  { name: "ひじの横じわ", position: [137, 59] },
+  { ...elbowSurfaceLandmarks.bicepsTendon, position: [105, 80], featureKey: "bicepsTendon" },
+  { ...elbowSurfaceLandmarks.lateralEpicondyle, position: [67, 58], featureKey: "outerElbow" },
+  { name: "ひじの横じわ", position: [137, 59], featureKey: "elbowCrease" },
 ];
 
 const { earApex, mastoidTip, masseterAttachment, templeEdge, posteriorEarRootX } = profileLandmarks;
@@ -274,7 +274,7 @@ const pointGuides = {
 
 const arcLandmarks: Readonly<Partial<Record<string, LandmarkLabel[]>>> = {
   gb4: pointGuides.temple, gb5: pointGuides.temple, gb6: pointGuides.temple,
-  te18: [...pointGuides.ear, { name: "耳の後ろの骨（乳様突起）", position: mastoidTip }],
+  te18: [...pointGuides.ear, { name: "耳の後ろの骨（乳様突起）", position: mastoidTip, featureKey: "mastoid" }],
   te19: pointGuides.ear,
   gb10: pointGuides.mastoid, gb11: pointGuides.mastoid,
 };
@@ -296,6 +296,6 @@ export function expandedLandmarkLabels(point: ExpandedPoint, code: string, names
       return { name, position: [155, point.y] };
     }
     if (!anchor || !landmark) throw new Error(`${code} is missing a visual anchor for ${id}`);
-    return { name: anchor[2] ?? landmark.name.replaceAll("／", ""), position: [anchor[0], anchor[1]] };
+    return { name: anchor[2] ?? landmark.name.replaceAll("／", ""), position: [anchor[0], anchor[1]], featureKey: id };
   });
 }

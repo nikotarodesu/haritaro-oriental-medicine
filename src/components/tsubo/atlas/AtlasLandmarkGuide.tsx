@@ -1,5 +1,6 @@
 import { useId, type ReactNode } from "react";
 import styles from "./AtlasLandmarkGuide.module.css";
+import LandmarkPassage from "./LandmarkPassage";
 
 const choices = [
   { value: "all", label: "全体" },
@@ -69,7 +70,9 @@ export default function AtlasLandmarkGuide({ code, children, controlsFirst = fal
         <div className={styles.descriptions}>
           {choices.map(({ value }) => (
             <p key={value} id={`${id}-${value}`} data-landmark-description={value}>
-              {descriptions[value]}
+              {typeof descriptions[value] === "string"
+                ? <LandmarkPassage code={code} text={descriptions[value]} />
+                : descriptions[value]}
             </p>
           ))}
         </div>

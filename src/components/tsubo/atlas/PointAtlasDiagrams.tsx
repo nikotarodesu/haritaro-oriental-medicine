@@ -18,6 +18,7 @@ import VolarForearmRegion from "./VolarForearmRegion";
 import ExpandedLandmarkRegion, { expandedViews } from "./expanded/ExpandedLandmarkRegion";
 import { AtlasLocationDiagram, AtlasLocationFigure, AtlasLocationSupplement, MeridianSequence } from "./AtlasLocationFigures";
 import AtlasLandmarkGuide from "./AtlasLandmarkGuide";
+import LandmarkPassage from "./LandmarkPassage";
 import type { BodyArea } from "./expanded/views";
 
 const figureClass = "atlas-figure";
@@ -144,7 +145,7 @@ export function PointAtlasLocationFigure({ point, illustration, marker }: PointL
         {(surfaceCaption || caption || measured) && (
           <figcaption>
             {surfaceCaption && <span className="block text-sm font-semibold">{surfaceCaption}</span>}
-            {caption}
+            {caption && <LandmarkPassage code={code} text={caption} />}
             {measured && <>
               <p className="atlas-dimension-guide">白丸が起点、矢印が測る方向です。{measurements.some(({ alternative }) => alternative) && "ひし形は代替位置です。"}</p>
               <CloseUpMeasurementKey measurements={measurements} />
@@ -171,7 +172,7 @@ export function PointAtlasLocationSupplement({ point, meridianPoints, illustrati
   );
 
   return (
-    <AtlasLocationSupplement notes={children} finding={finding}>
+    <AtlasLocationSupplement notes={children} finding={finding} code={point.codeLower}>
       <figure className={`${figureClass} atlas-figure--overview`}>
         <svg viewBox="0 0 200 272" role="img" aria-label={`全身${bodyDirection}のシルエット。${bodyLabel}をオレンジで示しています。`} className="mx-auto block max-h-64 w-full">
           <AtlasBodySilhouette back={back} />

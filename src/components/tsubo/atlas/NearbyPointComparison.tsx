@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { comparisonSelectionHref } from "@/app/tsubo/compare/selection";
 import { DETAILED_ACUPOINTS, getAcupointByCode } from "@/data/tsubo";
-import { comparisonSize, type NearbyComparison } from "@/data/tsubo/atlas/nearbyComparisons";
+import { comparisonDistance, comparisonSize, type NearbyComparison } from "@/data/tsubo/atlas/nearbyComparisons";
 import { getAtlasComparisonGuide } from "@/data/tsubo/atlas/nearbyComparisonGuides";
 import { nearbyPracticeReview } from "@/data/tsubo/atlas/practiceReviews";
 import { getRegionalSection } from "@/data/tsubo/regionalSections";
@@ -25,7 +25,8 @@ export default function NearbyPointComparison({ comparison, code, anchorId, init
       href: comparisonSelectionHref([code, point.codeLower]),
       label: `${current.name}と${point.name}の位置を並べて見る`,
     } : undefined;
-    return [{ ...position, name: point.name, anatomyHref, comparisonLink }];
+    return [{ ...position, name: point.name, anatomyHref, comparisonLink,
+      distance: comparisonDistance(comparison.id, position.code) }];
   });
   if (points.length < 2) return null;
   const { id, region, heading, figureLabel, quizFigureLabel, question } = comparison;
