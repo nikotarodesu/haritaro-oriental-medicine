@@ -17,9 +17,12 @@
 .studyRows strong { color: var(--atlas-accent); text-decoration: underline; text-underline-offset: .22em; }
 .studyRows span { color: var(--atlas-muted); font-size: .875rem; }
 
-.directoryLink {
-  justify-self: start;
-  margin-block-end: -.5rem;
+.previewHeading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0 .75rem;
 }
 
 .filter,

@@ -5,8 +5,8 @@ import { pageSocialMetadata, seriesPageTitle } from "@/config/seo";
 import { getAcupointByCode } from "@/data/tsubo";
 import { EXTRA_POINTS_PATH } from "@/data/tsubo/extraPoints";
 import { ATLAS_STUDY_ROUTES, atlasStudyExercise } from "@/data/tsubo/atlas/studyRoutes";
+import FiveTransportGuide from "./FiveTransportGuide";
 import {
-  FIVE_TRANSPORT_STAGES,
   FOUR_COMMAND_REVIEW_HREF,
   KEY_POINT_TYPES,
   KEY_POINT_TYPES_GUIDE,
@@ -84,6 +84,7 @@ export default function KeyPointTypesPage() {
             <section id={id} key={id} aria-labelledby={`${id}-heading`} className={`atlas-target min-w-0 space-y-2 rounded-xl border border-frame bg-panel p-4 ${id === "five-transport" ? "sm:col-span-2" : ""}`}>
               <h2 id={`${id}-heading`} className="atlas-section-title">{label}<span className="ml-2 text-sm font-normal ui-muted">（{reading}）</span></h2>
               <p>{description}</p>
+              {id === "five-transport" && <FiveTransportGuide />}
               {id === "four-command" && (
                 <>
                   <ul className="flex flex-wrap gap-x-4" aria-label="四総穴の図鑑リンク">
@@ -108,18 +109,6 @@ export default function KeyPointTypesPage() {
               </Link>
               {exercise && (
                 <div><Link href={exercise.href} prefetch={false} className="page-secondary-action">{exercise.label}<ArrowRight aria-hidden="true" size={16} /></Link></div>
-              )}
-              {id === "five-transport" && (
-                <ul className="grid gap-2 sm:grid-cols-2 lg:grid-cols-3" aria-label="五輸穴の内訳">
-                  {FIVE_TRANSPORT_STAGES.map(stage => (
-                    <li id={stage.id} className="atlas-target min-w-0 rounded-lg border border-frame px-3 py-2" key={stage.id}>
-                      <h3 className="font-semibold">{stage.stem}穴<span className="ml-1 text-sm font-normal ui-muted">（{stage.reading}）</span></h3>
-                      <p className="text-sm">{stage.image}にたとえます。</p>
-                      <p className="text-sm ui-muted">陰経は{stage.yin}、陽経は{stage.yang}</p>
-                      <Link href={keyPointFilterHref(stage.label)} prefetch={false} className="atlas-text-action">{stage.stem}穴の一覧 <ArrowRight aria-hidden="true" size={15} /></Link>
-                    </li>
-                  ))}
-                </ul>
               )}
             </section>
           );

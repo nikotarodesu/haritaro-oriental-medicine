@@ -183,10 +183,14 @@ export default function FeaturedAcupointPairs({ directory = false }: {
   return (
     <div id={FEATURED_ACUPOINT_PAIRS_ANCHOR} className="atlas-target">
       <div className={styles.groups}>
-        <a href={ACUPOINT_PAIRS_PATH} className={`atlas-text-action ${styles.directoryLink}`}>ツボの組み合わせを見る<ArrowRight size={16} aria-hidden="true" /></a>
-        {sections.map(({ id, label, pairs }) => (
+        {sections.map(({ id, label, pairs }, index) => (
           <section key={id} id={id} className="atlas-target" aria-label={label}>
-            <h2 className="atlas-section-title">{label}</h2>
+            <div className={styles.previewHeading}>
+              <h2 className="atlas-section-title">{label}</h2>
+              {index === 0 && <a href={ACUPOINT_PAIRS_PATH} className="atlas-text-action" aria-label="ツボの組み合わせ一覧を開く">
+                全{getFeaturedPairs().length}件の一覧へ<ArrowRight size={16} aria-hidden="true" />
+              </a>}
+            </div>
             <div className={styles.cards}>
               {pairs.map(pair => <PairCard key={pair.id} pair={pair} />)}
             </div>

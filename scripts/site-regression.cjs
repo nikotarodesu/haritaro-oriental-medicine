@@ -101,7 +101,8 @@ for (const unit of readingUnits) assert.equal(dateAt(unit.href), revisedLectureP
 assert.equal(dateAt('/tsubo/sp11'), '2026-11-25', 'The shared acupoint page copy was revised');
 const { KEY_POINT_TYPES_GUIDE } = load('src/data/tsubo/keyPointTypes');
 const { EXTRA_POINTS, EXTRA_POINTS_PATH } = load('src/data/tsubo/extraPoints');
-const searchRevised = new Set(['/tsubo', '/tsubo/li10', '/tsubo/st37', '/tsubo/lu7', KEY_POINT_TYPES_GUIDE]);
+const searchRevised = new Set(['/tsubo/li10', '/tsubo/st37', '/tsubo/lu7']);
+for (const pathname of ['/tsubo', KEY_POINT_TYPES_GUIDE]) assert.equal(dateAt(pathname), '2026-12-02', pathname);
 const { ACUPOINT_PAIRS_PATH, featuredPairs, featuredPairPreview } = load('src/data/tsubo/atlas/featuredPairs');
 const { ATLAS_POINT_MARKERS } = load('src/data/tsubo/atlas/markers');
 const { ATLAS_ARTICLES } = load('src/data/tsubo/atlas/articles');
@@ -125,7 +126,7 @@ const { KIKEI_VESSELS } = load('src/data/kikeiData');
 const revisedThisRound = new Set([
   '/', '/symptoms', '/clinical', '/cases', '/cases/case-01-headache-liver-fire',
   '/learn', '/learn/essentials', '/curriculum', '/learn/review', '/library',
-  '/tsubo', '/tsubo/compare', ACUPOINT_PAIRS_PATH, '/tsubo/li4', '/tsubo/st36', '/tsubo/lu7', '/tsubo/bl23', '/tsubo/sp6',
+  '/tsubo/compare', ACUPOINT_PAIRS_PATH, '/tsubo/li4', '/tsubo/st36', '/tsubo/lu7', '/tsubo/bl23', '/tsubo/sp6',
   '/articles', '/updates', ...KIKEI_VESSELS.map(vessel => '/kikei/' + vessel.slug),
 ]);
 for (const pathname of revisedThisRound) assert.equal(dateAt(pathname), '2026-11-27', pathname);

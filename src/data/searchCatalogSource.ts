@@ -288,6 +288,7 @@ export function buildSearchCatalog(): SearchResultItem[] {
       list.push({
         id: `tsubo-${pt.codeLower}`,
         type: "acupoint",
+        bodyPart: pt.bodyPart,
         title: `${pt.name}（${pt.code}）`,
         context: `${pt.meridian}・${pt.bodyPart}`,
         subtitle: atlasLocationWithoutUnitNote(pt.locationSimple),

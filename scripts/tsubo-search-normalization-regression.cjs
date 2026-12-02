@@ -91,6 +91,20 @@ function dictionary(params = '') {
     change(value) { const input = nodes(tree).find(node => node.props?.id === 'tsubo-search'); input.props.onChange({ target: { value } }); render(); },
     click(label) { nodes(tree).find(node => node.type === 'button' && text(node) === label).props.onClick(); render(); },
     resultCodes() { return nodes(tree).filter(node => String(node.props?.id || '').startsWith('tsubo-card-')).map(node => node.props.id.slice('tsubo-card-'.length).toUpperCase()); },
+    similarCodes() {
+      const disclosure = nodes(tree).find(node => node.type === 'details' && node.props['data-atlas-similar-codes']);
+      if (!disclosure) return [];
+      assert(!disclosure.props.open, 'Similar codes start collapsed');
+      return nodes(disclosure).filter(node => node.type === 'a').map(node => {
+        const code = node.props['data-atlas-point'];
+        assert.equal(node.props.href, '/tsubo/' + code + '#acupoint-location');
+        return code.toUpperCase();
+      });
+    },
+    tableCodes() {
+      const table = nodes(tree).find(node => node.type === 'table');
+      return nodes(table).filter(node => node.type === 'a').map(node => node.props.href.split('/').at(-1).split('#')[0].toUpperCase());
+    },
     locationPreview() { return text(nodes(tree).find(node => node.props?.className === 'atlas-result-location')); },
     url: () => location.href,
     hasSearchForm: () => nodes(tree).some(node => node.type === 'form' && node.props.action === '/search'),
@@ -141,8 +155,28 @@ for (const query of ['ゴウコク', 'ｺﾞｳｺｸ', 'ＬＩ ４', 'ごうこ
   const view = dictionary(); view.change(query);
   assert.deepEqual(view.resultCodes(), ['LI4'], 'Actual dictionary onChange: ' + query);
   assert(view.text().includes(query), 'Keep the user’s original spelling in the input status');
-  assert(view.text().includes(query.includes('Ｌ') ? '番号が一致' : '読み方に含まれる'));
+  assert(view.text().includes(query.includes('Ｌ') ? '完全一致 1穴' : '読み方に含まれる'));
 }
+const codeResults = dictionary();
+const blAlternatives = Array.from({ length: 8 }, (_, index) => 'BL' + (index + 60));
+for (const query of ['BL6', 'bl6', 'ＢＬ－６', 'ＢＬ ６', 'BL6のツボ']) {
+  codeResults.change(query);
+  assert.deepEqual(codeResults.resultCodes(), ['BL6'], query + ': only the exact point appears in the main list');
+  assert.deepEqual(codeResults.similarCodes(), blAlternatives, query + ': the remaining numbers form a separate list');
+}
+codeResults.navigate('/tsubo?q=BL6&view=table&sort=kana&page=3');
+assert.deepEqual(codeResults.tableCodes(), ['BL6'], 'Sorting and an old page parameter do not displace the exact result');
+assert.deepEqual(codeResults.similarCodes(), blAlternatives);
+codeResults.navigate('/tsubo?q=BL6&bodyPart=' + encodeURIComponent('足・脚'));
+assert.deepEqual(codeResults.resultCodes(), [], 'A named code cannot bypass the selected body region');
+assert(codeResults.text().includes('BL6は選択中の条件に含まれません'));
+assert.deepEqual(codeResults.similarCodes(), blAlternatives);
+codeResults.change('BL67');
+assert.deepEqual(codeResults.resultCodes(), ['BL67']);
+assert.deepEqual(codeResults.similarCodes(), []);
+codeResults.navigate('/tsubo?q=BL68');
+assert.deepEqual(codeResults.resultCodes(), []);
+assert.deepEqual(codeResults.similarCodes(), []);
 const restored = dictionary('q=' + encodeURIComponent('ﾀｲｼｮｳ'));
 assert.deepEqual(restored.resultCodes(), ['LR3'], 'An existing search bookmark accepts half-width kana');
 assert(restored.comparisonFollowsResults(), 'A filtered list shows results before the comparison index');

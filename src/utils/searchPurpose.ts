@@ -1,6 +1,7 @@
 import { getPointSearchTopic, normalizeSearchText, prepareSearchItem, prepareSearchQuery, scoreSearchItem, searchMatchHint, type SearchableItem, type SearchItemType } from "./search";
 
 import { normalizeSearchAliases } from "./searchAliases";
+import { getAtlasClassification } from "./atlasClassificationSearch";
 
 export type SearchPurpose = "auto" | "guide" | "research";
 export const SEARCH_PURPOSES: ReadonlyArray<{ id: SearchPurpose; label: string }> = [
@@ -11,6 +12,7 @@ export const SEARCH_PURPOSES: ReadonlyArray<{ id: SearchPurpose; label: string }
 
 export interface PurposeSearchItem extends SearchableItem {
   type: SearchItemType;
+  bodyPart?: string;
   searchRole?: "professional-guide";
   reviewStatus?: "source-checked" | "needs-review" | "do-not-use";
   comparisonCodes?: readonly string[];
@@ -98,10 +100,12 @@ export function preparePurposeSearchQuery(query: string, requestedPurpose: Searc
     ? prepareSearchQuery(topicTokens.join(" ")) : originalQuery;
   // Match the topic of a question so results can point to a relevant guide.
   const bareTopic = getPointSearchTopic(topicQuery.normalized);
-  const searchTopic = SPOKEN_TOPICS.get(bareTopic) ?? bareTopic;
+  const classification = getAtlasClassification(bareTopic);
+  const searchTopic = classification?.name ?? SPOKEN_TOPICS.get(bareTopic) ?? bareTopic;
   return {
     purpose,
-    matchedTopic: searchTopic !== bareTopic || normalizeSearchAliases(query.trim()) !== query.trim() ? searchTopic : undefined,
+    classification,
+    matchedTopic: !classification && (searchTopic !== bareTopic || normalizeSearchAliases(query.trim()) !== query.trim()) ? searchTopic : undefined,
     researchFocus,
     learningFocus,
     query: searchTopic && searchTopic !== topicQuery.normalized ? prepareSearchQuery(searchTopic) : topicQuery,
@@ -113,10 +117,19 @@ export function rankPurposeSearchResults<T extends PurposeSearchItem>(
   indexes: Array<ReturnType<typeof prepareSearchItem<T>>>,
   context: ReturnType<typeof preparePurposeSearchQuery>,
 ) {
-  const pointLookup = context.purpose === "research" ? undefined : pointLookupResult(indexes, context.query.normalized);
+  const { classification } = context;
+  const pointLookup = classification || context.purpose === "research" ? undefined : pointLookupResult(indexes, context.query.normalized);
   const matches = indexes
     .filter(index => index.item.reviewStatus !== "do-not-use")
-    .map(index => ({ index, item: index.item, score: scoreSearchItem(index, context.query), hint: index.item.type === "case" ? null : searchMatchHint(index, context.query) }))
+    .map(index => {
+      const { item } = index;
+      if (classification && item.type === "acupoint") {
+        const belongs = classification.type === "region" ? item.bodyPart === classification.name
+          : Boolean(item.bodyPart) && index.code.startsWith(classification.codePrefix.toLowerCase());
+        return { index, item, score: belongs ? 125 : 0, hint: null };
+      }
+      return { index, item, score: scoreSearchItem(index, context.query), hint: item.type === "case" ? null : searchMatchHint(index, context.query) };
+    })
     .filter(result => result.score > 0);
 
   const isSymptomQuery = matches.some(({ index, item }) =>
@@ -135,6 +148,7 @@ export function rankPurposeSearchResults<T extends PurposeSearchItem>(
       if (item.type === "classic") return context.researchFocus === "classic" ? 95 : context.researchFocus === "paper" ? 70 : 85;
       return 60;
     }
+    if (classification && item.type === "acupoint") return 95;
     if (item.type === "article" && index.exactTerms.includes(context.query.normalized)) return 99;
     if (item.type === "tool" && index.exactTerms.includes(context.query.normalized)) return 99;
     if (isSymptomQuery && item.type === "symptom") return 99;

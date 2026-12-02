@@ -1,254 +1,100 @@
 "use client";
 
-import React, { useState } from "react";
+import { useState, type ReactNode } from "react";
 import { BODY_REGIONS } from "@/data/tsubo/regionsData";
+import type { BodyPart } from "@/data/tsubo/types";
 
-interface BodyMapSvgProps {
+type View = "front" | "back";
+const trunk = { front: "胸・腹", back: "背中・腰" } as const;
+const arm = "M42 51 Q36 52 34 64 L28 88 Q26 94 24 104 L19 121 Q17 125 20 128 Q23 129 25 125 L28 119 Q30 118 30 115 L31 111 L39 94 Q41 90 41 85 L47 65Z";
+const leg = "M46 125 Q42 140 45 160 L47 181 Q45 197 49 213 L51 228 L47 235 Q45 239 49 240 L56 239 Q60 238 59 233 L58 226 L59 204 L60 182 Q64 166 65 147 L65 135Z";
+
+function Region({ name, selected, select, children }: {
+  name: BodyPart;
+  selected: string;
+  select: (name: BodyPart) => void;
+  children: ReactNode;
+}) {
+  return <g data-region={name} data-selected={selected === name} onClick={() => select(name)}>{children}</g>;
+}
+
+export default function BodyMapSvg({ selectedBodyPart, showCounts, onSelectBodyPart }: {
   selectedBodyPart: string;
   showCounts: boolean;
   onSelectBodyPart: (part: string) => void;
-}
+}) {
+  const [view, setView] = useState<View>("front");
+  const [notice, setNotice] = useState("");
+  const visibleView = selectedBodyPart === trunk.back ? "back" : selectedBodyPart === trunk.front ? "front" : view;
+  const visibleTrunk = trunk[visibleView];
 
-export default function BodyMapSvg({
-  selectedBodyPart,
-  showCounts,
-  onSelectBodyPart,
-}: BodyMapSvgProps) {
-  const [viewMode, setViewMode] = useState<"front" | "back">("front");
-  const [noticeMessage, setNoticeMessage] = useState<string | null>(null);
-  const displayedView = selectedBodyPart === "胸・腹" ? "front" : selectedBodyPart === "背中・腰" ? "back" : viewMode;
+  function selectRegion(name: string) {
+    setView(name === trunk.back ? "back" : name === trunk.front ? "front" : visibleView);
+    setNotice("");
+    onSelectBodyPart(name);
+  }
 
-
-
-  // 前面・背面切替時の整合性処理
-  const handleSwitchView = (newView: "front" | "back") => {
-    setViewMode(newView);
-    if (newView === "back" && selectedBodyPart === "胸・腹") {
+  function changeView(next: View) {
+    setView(next);
+    if (selectedBodyPart === visibleTrunk && selectedBodyPart !== trunk[next]) {
       onSelectBodyPart("すべて");
-      setNoticeMessage("背面視に切り替えたため、「胸・腹」の選択を解除しました");
-      setTimeout(() => setNoticeMessage(null), 3500);
-    } else if (newView === "front" && selectedBodyPart === "背中・腰") {
-      onSelectBodyPart("すべて");
-      setNoticeMessage("前面視に切り替えたため、「背中・腰」の選択を解除しました");
-      setTimeout(() => setNoticeMessage(null), 3500);
+      setNotice(`「${selectedBodyPart}」の絞り込みを解除しました。`);
+    } else {
+      setNotice("");
     }
-  };
+  }
 
-  // 部位選択時の前面・背面自動連動
-  const handleSelectRegion = (part: string) => {
-    if (part === "胸・腹" && displayedView === "back") {
-      setViewMode("front");
-    } else if (part === "背中・腰" && displayedView === "front") {
-      setViewMode("back");
-    }
-    setNoticeMessage(null);
-    onSelectBodyPart(part);
-  };
-
+  const regionProps = { selected: selectedBodyPart, select: selectRegion };
   return (
     <div className="tsubo-body-map">
       <div className="tsubo-map-header">
         <span>人体図</span>
-        <div>
-          <div className="inline-flex rounded-xl bg-[#FAF8F5] dark:bg-[#10171F] p-0.5 border border-[#E5DEC9] dark:border-[#263542] text-xs">
-            <button
-              type="button"
-              onClick={() => handleSwitchView("front")}
-              aria-pressed={displayedView === "front"}
-              className={`px-3 py-1 rounded-lg font-medium transition-all ${
-                displayedView === "front"
-                  ? "bg-[#1E3D34] text-white dark:bg-[#2B6958] shadow-xs"
-                  : "text-[#59615D] dark:text-[#A0B0BC] hover:text-[#1E3D34]"
-              }`}
-            >
-              前面視
-            </button>
-            <button
-              type="button"
-              onClick={() => handleSwitchView("back")}
-              aria-pressed={displayedView === "back"}
-              className={`px-3 py-1 rounded-lg font-medium transition-all ${
-                displayedView === "back"
-                  ? "bg-[#1E3D34] text-white dark:bg-[#2B6958] shadow-xs"
-                  : "text-[#59615D] dark:text-[#A0B0BC] hover:text-[#1E3D34]"
-              }`}
-            >
-              背面視
-            </button>
-          </div>
-
-
+        <div role="group" aria-label="図の向き" className="tsubo-map-views">
+          <button type="button" aria-pressed={visibleView === "front"} onClick={() => changeView("front")}>前から</button>
+          <button type="button" aria-pressed={visibleView === "back"} onClick={() => changeView("back")}>後ろから</button>
         </div>
       </div>
-
-      {/* 通知バー（視点切替時の自動解除案内など） */}
-      {noticeMessage && (
-        <div role="status" className="p-2.5 rounded-xl bg-[#FFF8E6] dark:bg-[#282210] border border-[#F2DEB0] dark:border-[#42381C] text-xs text-[#B86924] dark:text-[#E6C387] flex items-center justify-between">
-          <span>{noticeMessage}</span>
-          <button
-            type="button"
-            onClick={() => setNoticeMessage(null)}
-            className="text-[10px] text-[#737C77] hover:underline ml-2"
-          >
-            閉じる
-          </button>
-        </div>
-      )}
-
-      {/* SVG人体図 ＆ ボタンセレクター */}
+      <p aria-live="polite" className="tsubo-map-notice">{notice}</p>
       <div className="tsubo-map-picker">
-        
-        {/* SVG人体図（5カラム） */}
-        <div className="tsubo-map-art">
-          <div className="tsubo-map-figure">
-            
-            <svg viewBox="0 0 160 250" className="w-full h-full" aria-hidden="true" focusable="false">
-              {/* 頭部・顔面 */}
-              <g
-                onClick={() => handleSelectRegion("頭部・顔面")}
-                className="cursor-pointer group"
-              >
-                <circle
-                  cx="80"
-                  cy="26"
-                  r="18"
-                  className={`transition-all duration-200 ${
-                    selectedBodyPart === "頭部・顔面"
-                      ? "fill-[#1E3D34] dark:fill-[#74BA9E] stroke-[#1E3D34] stroke-2"
-                      : "fill-[#E5DEC9] dark:fill-[#263542] hover:fill-[#C5DED4] dark:hover:fill-[#385348]"
-                  }`}
-                />
-              </g>
-
-              {/* 首・肩 */}
-              <g
-                onClick={() => handleSelectRegion("首・肩")}
-                className="cursor-pointer group"
-              >
-                <path
-                  d="M 50,48 L 110,48 L 120,62 L 40,62 Z"
-                  className={`transition-all duration-200 ${
-                    selectedBodyPart === "首・肩"
-                      ? "fill-[#1E3D34] dark:fill-[#74BA9E]"
-                      : "fill-[#D8CFC0] dark:fill-[#2D3E50] hover:fill-[#C5DED4] dark:hover:fill-[#385348]"
-                  }`}
-                />
-              </g>
-
-              {/* 胸・腹（前面）または 背中・腰（背面） */}
-              {displayedView === "front" ? (
-                <g
-                  onClick={() => handleSelectRegion("胸・腹")}
-                  className="cursor-pointer group"
-                >
-                  <path
-                    d="M 50,65 L 110,65 L 105,120 L 55,120 Z"
-                    className={`transition-all duration-200 ${
-                      selectedBodyPart === "胸・腹"
-                        ? "fill-[#1E3D34] dark:fill-[#74BA9E]"
-                        : "fill-[#E5DEC9] dark:fill-[#263542] hover:fill-[#C5DED4] dark:hover:fill-[#385348]"
-                    }`}
-                  />
-                </g>
-              ) : (
-                <g
-                  onClick={() => handleSelectRegion("背中・腰")}
-                  className="cursor-pointer group"
-                >
-                  <path
-                    d="M 50,65 L 110,65 L 105,120 L 55,120 Z"
-                    className={`transition-all duration-200 ${
-                      selectedBodyPart === "背中・腰"
-                        ? "fill-[#1E3D34] dark:fill-[#74BA9E]"
-                        : "fill-[#E5DEC9] dark:fill-[#263542] hover:fill-[#C5DED4] dark:hover:fill-[#385348]"
-                    }`}
-                  />
-                </g>
-              )}
-
-              {/* 手・腕（両側） */}
-              <g
-                onClick={() => handleSelectRegion("手・腕")}
-                className="cursor-pointer group"
-              >
-                {/* 左上肢 */}
-                <path
-                  d="M 48,65 L 38,65 L 22,135 L 32,135 Z"
-                  className={`transition-all duration-200 ${
-                    selectedBodyPart === "手・腕"
-                      ? "fill-[#1E3D34] dark:fill-[#74BA9E]"
-                      : "fill-[#D8CFC0] dark:fill-[#2D3E50] hover:fill-[#C5DED4] dark:hover:fill-[#385348]"
-                  }`}
-                />
-                {/* 右上肢 */}
-                <path
-                  d="M 112,65 L 122,65 L 138,135 L 128,135 Z"
-                  className={`transition-all duration-200 ${
-                    selectedBodyPart === "手・腕"
-                      ? "fill-[#1E3D34] dark:fill-[#74BA9E]"
-                      : "fill-[#D8CFC0] dark:fill-[#2D3E50] hover:fill-[#C5DED4] dark:hover:fill-[#385348]"
-                  }`}
-                />
-              </g>
-
-              {/* 骨盤・臀部 */}
-              <path
-                d="M 55,122 L 105,122 L 95,138 L 65,138 Z"
-                fill="#D0C7B6"
-                className="cursor-pointer hover:opacity-80"
-                onClick={() => handleSelectRegion(viewMode === "back" ? "背中・腰" : "胸・腹")}
-              />
-
-              {/* 足・脚（両側） */}
-              <g
-                onClick={() => handleSelectRegion("足・脚")}
-                className="cursor-pointer group"
-              >
-                {/* 左下肢 */}
-                <path
-                  d="M 58,138 L 78,138 L 74,235 L 56,235 Z"
-                  className={`transition-all duration-200 ${
-                    selectedBodyPart === "足・脚"
-                      ? "fill-[#1E3D34] dark:fill-[#74BA9E]"
-                      : "fill-[#E5DEC9] dark:fill-[#263542] hover:fill-[#C5DED4] dark:hover:fill-[#385348]"
-                  }`}
-                />
-                {/* 右下肢 */}
-                <path
-                  d="M 82,138 L 102,138 L 104,235 L 86,235 Z"
-                  className={`transition-all duration-200 ${
-                    selectedBodyPart === "足・脚"
-                      ? "fill-[#1E3D34] dark:fill-[#74BA9E]"
-                      : "fill-[#E5DEC9] dark:fill-[#263542] hover:fill-[#C5DED4] dark:hover:fill-[#385348]"
-                  }`}
-                />
-              </g>
-            </svg>
-
-          </div>
-
+        <svg viewBox="15 2 100 242" className="tsubo-map-figure" data-view={visibleView} aria-hidden="true" focusable="false">
+          <Region name="足・脚" {...regionProps}>
+            <path d={leg} /><path d={leg} transform="translate(130 0) scale(-1 1)" />
+            <path className="tsubo-map-landmark" d={visibleView === "front"
+              ? "M49 178 Q53 183 58 179 M72 179 Q77 183 81 178"
+              : "M48 181 Q52 178 58 182 M72 182 Q78 178 82 181"} />
+          </Region>
+          <Region name="手・腕" {...regionProps}>
+            <path d={arm} /><path d={arm} transform="translate(130 0) scale(-1 1)" />
+          </Region>
+          <Region name={visibleTrunk} {...regionProps}>
+            <path d="M42 55 Q50 54 65 56 Q80 54 88 55 Q87 67 85 77 Q82 95 84 104 Q89 117 86 129 Q77 129 65 137 Q53 129 44 129 Q41 117 46 104 Q48 95 45 77 Q43 67 42 55Z" />
+            {visibleView === "front" ? <path className="tsubo-map-landmark" d="M47 59 Q56 58 63 63 M67 63 Q74 58 83 59 M63 100 Q65 103 67 100 M49 116 Q58 118 62 124 M81 116 Q72 118 68 124" /> :
+              <path className="tsubo-map-landmark" d="M65 59 Q67 76 65 90 L65 109 M48 62 Q57 63 59 68 L55 80 Q51 76 49 70 M82 62 Q73 63 71 68 L75 80 Q79 76 81 70 M49 116 Q55 114 61 118 M69 118 Q75 114 81 116 M65 123 L65 132" />}
+          </Region>
+          <Region name="首・肩" {...regionProps}>
+            <path d="M58 34 L57 43 Q52 47 44 48 Q37 49 34 55 Q40 59 47 58 Q55 55 65 59 Q75 55 83 58 Q90 59 96 55 Q93 49 86 48 Q78 47 73 43 L72 34Z" />
+          </Region>
+          <Region name="頭部・顔面" {...regionProps}>
+            <path d="M53 18 Q53 5 65 5 Q77 5 77 18 L76 26 Q74 34 69 37 Q65 40 61 37 Q56 34 54 26Z" />
+            <path className="tsubo-map-landmark" d={visibleView === "front"
+              ? "M57 20 L60 20 M70 20 L73 20 M65 21 L64 27 L66 27 M62 31 Q65 32 68 31"
+              : "M55 27 Q57 27 59 31 Q65 27 71 31 Q73 27 75 27"} />
+          </Region>
+        </svg>
+        <div className="tsubo-map-regions" role="group" aria-label="部位を選ぶ">
+          {BODY_REGIONS.map(({ id, name, totalPoints }) => (
+            <button key={id} type="button" aria-pressed={selectedBodyPart === name} className="tsubo-map-choice"
+              onClick={() => {
+                if (selectedBodyPart !== name) return selectRegion(name);
+                setView(visibleView);
+                setNotice("");
+                onSelectBodyPart("すべて");
+              }}>
+              {name}{showCounts && <small>{totalPoints}穴</small>}
+            </button>
+          ))}
         </div>
-
-        {/* ボタン一覧セレクター（7カラム） */}
-        <div className="tsubo-map-regions">
-          {BODY_REGIONS.map(({ id, name, totalPoints }) => {
-            const isSelected = selectedBodyPart === name;
-            return (
-              <button
-                key={id}
-                type="button"
-                onClick={() => handleSelectRegion(isSelected ? "すべて" : name)}
-                aria-pressed={isSelected}
-                className="tsubo-map-choice"
-              >
-                {name}{showCounts && <small>{totalPoints}穴</small>}
-              </button>
-            );
-          })}
-        </div>
-
       </div>
-
     </div>
   );
 }

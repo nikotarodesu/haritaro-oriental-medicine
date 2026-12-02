@@ -70,7 +70,7 @@ export const KEY_POINT_TYPES: readonly KeyPointType[] = [
   },
   {
     id: "five-transport", label: "五輸穴", reading: "ごゆけつ",
-    description: "十二経脈にそれぞれある井・滎・兪・経・合の五つです。指先や足先から肘や膝の方へ向かう並びを水の流れにたとえます。「五兪穴」とも書きます。",
+    description: "十二の経脈に五つずつあり、「五兪穴」とも書きます。手足の先からひじやひざに向かう並びを、水の流れにたとえます。",
     codes: fiveTransportMeridians.flatMap(({ codes }) => codes),
     exampleCode: "st36",
   },

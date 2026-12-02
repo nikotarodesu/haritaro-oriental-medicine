@@ -297,13 +297,12 @@ export const PAGE_REVISIONS: Record<string, string> = {
     '/articles/science-of-yinyang-gogyo', '/articles/science-of-pulse-diagnosis',
     ...SYMPTOMS.map(guide => `/symptoms/${guide.id}`),
   ].map(route => [route, PUBLIC_VISUALS_REVISED_AT])),
-  '/tsubo': '2026-11-25',
   [ACUPOINT_PAIRS_PATH]: '2026-11-25',
   ...Object.fromEntries(featuredPairs.flatMap(({ pointIds }) => pointIds.map(code => [`/tsubo/${code}`, '2026-11-25']))),
   ...Object.fromEntries(Object.keys(ATLAS_SELF_CARE).map(code => [`/tsubo/${code}`, '2026-11-25'])),
   '/tsubo/st37': '2026-11-25',
   '/tsubo/lu7': '2026-11-25',
-  [KEY_POINT_TYPES_GUIDE]: '2026-11-25',
+  [KEY_POINT_TYPES_GUIDE]: '2026-12-02',
   '/learn/lectures/reading-evidence': '2026-11-25',
   [MIGRAINE_RESEARCH_HREF]: '2026-11-25',
   [acupunctureResearchHref('postoperative-nausea')]: '2026-11-25',
@@ -336,9 +335,10 @@ export const PAGE_REVISIONS: Record<string, string> = {
   ...Object.fromEntries([
     '/', '/symptoms', '/clinical', '/cases', '/cases/case-01-headache-liver-fire',
     '/learn', '/learn/essentials', '/curriculum', '/learn/review', '/library',
-    '/tsubo', '/tsubo/compare', ACUPOINT_PAIRS_PATH, '/tsubo/li4', '/tsubo/st36', '/tsubo/lu7', '/tsubo/bl23', '/tsubo/sp6',
+    '/tsubo/compare', ACUPOINT_PAIRS_PATH, '/tsubo/li4', '/tsubo/st36', '/tsubo/lu7', '/tsubo/bl23', '/tsubo/sp6',
     '/articles', '/updates', ...KIKEI_VESSELS.map(vessel => '/kikei/' + vessel.slug),
   ].map(route => [route, '2026-11-27'])),
+  '/tsubo': '2026-12-02',
 };
 export const SITE_UPDATES: readonly {
   date: string;

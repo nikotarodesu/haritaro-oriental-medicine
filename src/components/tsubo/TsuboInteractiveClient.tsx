@@ -24,6 +24,7 @@ import {
   X 
 } from "lucide-react";
 import BodyMapSvg from "@/components/tsubo/BodyMapSvg";
+import PosteriorNeckIndexLink from "@/components/tsubo/PosteriorNeckIndexLink";
 import HashTargetDetails from "@/components/common/HashTargetDetails";
 import { getPointSearchTopic, normalizeSearchText } from "@/utils/search";
 import { belongsToAtlasClassification, getAtlasClassification } from "@/utils/atlasClassificationSearch";
@@ -205,6 +206,7 @@ export default function TsuboInteractiveClient({ featuredPoints, nearbyCompariso
   const normalizedQuery = normalizeSearchText(searchQuery);
   const searchTopic = getPointSearchTopic(normalizedQuery);
   const classification = getAtlasClassification(searchTopic);
+  const exactCode = searchIndex.has(searchTopic.toUpperCase()) ? searchTopic : undefined;
 
   // 検索・フィルタリング・並び替え処理
   const filteredTsubos = useMemo(() => {
@@ -221,6 +223,7 @@ export default function TsuboInteractiveClient({ featuredPoints, nearbyCompariso
 
         if (!searchTopic) return true;
         if (classification) return belongsToAtlasClassification(t, classification);
+        if (exactCode) return t.codeLower.startsWith(exactCode);
 
         const indexed = searchIndex.get(t.code);
         return indexed ? getAcupointMatchReason(indexed, searchTopic) !== null : false;
@@ -251,14 +254,16 @@ export default function TsuboInteractiveClient({ featuredPoints, nearbyCompariso
 
         return compareAcupointsByMeridianOrder(a, b);
       });
-  }, [allPoints, searchIndex, searchTopic, classification, selectedBodyPart, selectedMeridian, selectedCategory, onlyPublished, sortOption]);
+  }, [allPoints, searchIndex, searchTopic, classification, exactCode, selectedBodyPart, selectedMeridian, selectedCategory, onlyPublished, sortOption]);
 
   // ページネーション計算
-  const totalItems = filteredTsubos.length;
+  const primaryResults = exactCode ? filteredTsubos.filter(point => point.codeLower === exactCode) : filteredTsubos;
+  const similarCodes = exactCode ? filteredTsubos.filter(point => point.codeLower !== exactCode).sort(compareAcupointsByMeridianOrder) : [];
+  const totalItems = primaryResults.length;
   const totalPages = Math.max(1, Math.ceil(totalItems / PAGE_SIZE));
   const currentPage = Math.min(filters.currentPage, totalPages);
   const pageStart = (currentPage - 1) * PAGE_SIZE;
-  const paginatedTsubos = filteredTsubos.slice(pageStart, pageStart + PAGE_SIZE);
+  const paginatedTsubos = primaryResults.slice(pageStart, pageStart + PAGE_SIZE);
 
   // 検索語を保って、部位・経脈などの条件だけを解除する。
   const resetSelectionFilters = () => {
@@ -441,10 +446,11 @@ export default function TsuboInteractiveClient({ featuredPoints, nearbyCompariso
           <div className="min-w-0 space-y-1">
             <p role="status" aria-live="polite" aria-atomic="true" className="tsubo-result-count">
               {showResults && <>
-                {resultLabel ? `${resultLabel}　` : "全"}<strong>{totalItems}</strong>穴
+                {resultLabel ? `${resultLabel}　` : "全"}{exactCode && "完全一致 "}<strong>{totalItems}</strong>穴
               </>}
               {searchTopic !== normalizedQuery && !classification && <span className="block text-sm">「{searchTopic}」で検索</span>}
             </p>
+            {resultTerms.length === 1 && resultLabel === "首・肩" && <PosteriorNeckIndexLink />}
             {hasSelectionFilters && <div className="tsubo-reset-actions">
               {hasSearchQuery && <button type="button" onClick={resetSelectionFilters}>検索語を保って条件を解除</button>}
               <button type="button" onClick={resetAllFilters}><RotateCcw aria-hidden="true" className="h-4 w-4" />
@@ -455,7 +461,7 @@ export default function TsuboInteractiveClient({ featuredPoints, nearbyCompariso
 
           <div className="flex items-center gap-2 text-xs">
             {/* 並び順 */}
-            <select
+            {!exactCode && <select
               value={sortOption}
               aria-label="経穴の並び順"
               onChange={event => updateFilters({ sortOption: event.target.value as SortOption, currentPage: 1 })}
@@ -464,7 +470,7 @@ export default function TsuboInteractiveClient({ featuredPoints, nearbyCompariso
               <option value="meridian">{searchTopic && !classification ? "一致を優先" : "経絡順（流注順）"}</option>
               <option value="kana">五十音順</option>
               <option value="detailed">主要経穴を先に表示</option>
-            </select>
+            </select>}
 
             {/* 表示モード（グリッド／テーブル） */}
             <div className="flex items-center border border-[#D8CFC0] dark:border-[#2A3B4A] rounded-lg overflow-hidden bg-white dark:bg-[#17212A]">
@@ -494,20 +500,26 @@ export default function TsuboInteractiveClient({ featuredPoints, nearbyCompariso
         {totalItems === 0 ? (
           <div className="rounded-2xl border border-[#E5DEC9] bg-white px-4 py-8 text-center dark:border-[#2A3B4A] dark:bg-[#17212A]">
             <Search aria-hidden="true" className="mx-auto h-7 w-7 text-[#737C77] dark:text-[#8899A6]" />
-            <h3 className="mt-3 text-lg font-bold text-[#232826] dark:text-[#FAF8F5]">条件に合う経穴が見つかりませんでした</h3>
-            <p className="mt-2 text-sm leading-relaxed text-muted">名前・部位・番号のいずれかで探せます。</p>
-            <div className="mt-4 flex flex-wrap justify-center gap-2">
-              {!hasSelectionFilters && <button type="button" onClick={clearSearchQuery} className="min-h-11 rounded-xl bg-[#1E3D34] px-4 py-2 text-sm font-semibold text-white hover:bg-[#2B5A46] focus-visible:outline-2 focus-visible:outline-offset-2 dark:bg-[#2B6958]">検索語をクリア</button>}
-              {EXAMPLE_SEARCH_TERMS.map(term => (
-                <button key={term} type="button" onClick={() => searchExample(term)} className="ui-button ui-button-outline text-sm">「{term}」で探す</button>
-              ))}
-            </div>
+            <h3 className="mt-3 text-lg font-bold text-[#232826] dark:text-[#FAF8F5]">
+              {exactCode ? `${exactCode.toUpperCase()}は選択中の条件に含まれません` : "条件に合う経穴が見つかりませんでした"}
+            </h3>
+            {!exactCode && (
+              <>
+                <p className="mt-2 text-sm leading-relaxed text-muted">名前・部位・番号のいずれかで探せます。</p>
+                <div className="mt-4 flex flex-wrap justify-center gap-2">
+                  {!hasSelectionFilters && <button type="button" onClick={clearSearchQuery} className="min-h-11 rounded-xl bg-[#1E3D34] px-4 py-2 text-sm font-semibold text-white hover:bg-[#2B5A46] focus-visible:outline-2 focus-visible:outline-offset-2 dark:bg-[#2B6958]">検索語をクリア</button>}
+                  {EXAMPLE_SEARCH_TERMS.map(term => (
+                    <button key={term} type="button" onClick={() => searchExample(term)} className="ui-button ui-button-outline text-sm">「{term}」で探す</button>
+                  ))}
+                </div>
+              </>
+            )}
           </div>
         ) : viewMode === "grid" ? (
           <div className="atlas-result-grid">
             {paginatedTsubos.map((point) => {
               const indexed = searchIndex.get(point.code);
-              const matchReason = indexed && !classification ? getAcupointMatchReason(indexed, searchTopic) : null;
+              const matchReason = indexed && !classification && !exactCode ? getAcupointMatchReason(indexed, searchTopic) : null;
               const locationPreview = point.locationSimple.match(/^[^。]+。?/)?.[0] ?? point.locationSimple;
               return (
                 <Link
@@ -567,6 +579,22 @@ export default function TsuboInteractiveClient({ featuredPoints, nearbyCompariso
               </tbody>
             </table>
           </div>
+        )}
+
+        {similarCodes.length > 0 && (
+          <details key={exactCode} className="atlas-disclosure atlas-region-index" data-atlas-similar-codes>
+            <summary>番号が似ているツボ（{similarCodes.length}穴）</summary>
+            <ul className="flex flex-wrap gap-2 pb-3">
+              {similarCodes.map(point => (
+                <li key={point.code}>
+                  <Link id={`atlas-similar-${point.codeLower}`} data-atlas-point={point.codeLower}
+                    href={`/tsubo/${point.codeLower}#acupoint-location`} prefetch={false} className="atlas-index-point">
+                    {point.name}<span>{point.code}</span>
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </details>
         )}
 
         {/* ページネーション */}

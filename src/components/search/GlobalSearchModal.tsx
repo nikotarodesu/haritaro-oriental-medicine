@@ -21,6 +21,7 @@ import {
   Trash2,
 } from "lucide-react";
 import { trackEvent } from "@/utils/analytics";
+import { atlasClassificationHref } from "@/utils/atlasClassificationSearch";
 import { SEARCH_CATEGORIES, matchesSearchCategory, nextSearchResultIndex, prepareSearchItem, searchResultsHref, type SearchCategory } from "@/utils/search";
 import { SEARCH_PURPOSES, preparePurposeSearchQuery, rankPurposeSearchResults, type SearchPurpose } from "@/utils/searchPurpose";
 import { GLOBAL_SEARCH_HISTORY_KEY, type GlobalSearchHistory } from "@/utils/globalSearchHistory";
@@ -127,6 +128,7 @@ export default function GlobalSearchModal({
   };
 
   const searchContext = useMemo(() => preparePurposeSearchQuery(query, searchPurpose), [query, searchPurpose]);
+  const atlasGroup = searchContext.purpose !== "research" && (activeCategory === "all" || activeCategory === "atlas") ? searchContext.classification : undefined;
   // The whole matching set is retained so users can continue past the first page.
   const matchingResults = useMemo(() => {
     if (!searchContext.query.normalized) return [];
@@ -315,7 +317,12 @@ export default function GlobalSearchModal({
           <p id={statusId} role="status" aria-live="polite" aria-atomic="true" className={hasQuery ? "px-3 py-1 text-sm font-semibold text-[var(--text-secondary)]" : "sr-only"}>
             {hasQuery ? `${activeCategoryLabel}：${filteredResults.length}件${filteredResults.length > visibleResults.length ? `（${visibleResults.length}件を表示）` : ""}` : "検索語を入力してください。"}
           </p>
-          {hasQuery && searchContext.matchedTopic && <p className="px-3 text-sm text-muted">索引では「{searchContext.matchedTopic}」で照合しました。</p>}
+          {hasQuery && searchContext.matchedTopic && <p className="px-3 text-sm text-muted">「{searchContext.matchedTopic}」で検索しました。</p>}
+          {atlasGroup && <Link href={atlasClassificationHref(atlasGroup)} prefetch={false}
+            onClick={() => saveRecentSearch(query)}
+            onNavigate={() => { rememberBeforeNavigation(atlasClassificationHref(atlasGroup)); onClose(); }}
+            className="ui-text-link inline-flex min-h-11 items-center gap-2 px-3 font-semibold"
+          >{atlasGroup.name}の{atlasGroup.count}穴を図鑑で見る <ArrowRight size={16} aria-hidden="true" /></Link>}
           {hasQuery && activeCategory === "all" && filteredResults.some(result => result.item.type === "symptom") && filteredResults.some(result => result.item.type === "acupoint") && <p className="px-3 text-sm text-muted">ツボ図鑑の結果では、ツボの位置や注意点を確認できます。</p>}
           <p id={helpId} className="sr-only">複数のキーワードは空白で区切れます。上下の矢印キーで結果を選び、Enterで移動します。選択前にEnterを押すと先頭の結果へ移動します。</p>
           {/* 未入力時：最近の検索 ＆ クイック検索候補 */}

@@ -541,6 +541,14 @@ function checkBuiltAtlasIndexes(buildDir) {
     ...Array.from(points.MERIDIANS, ({ id }) => ({ id, kind: 'meridian', members: points.ALL_ACUPOINTS.filter(point => point.meridianId === id) })),
   ];
   assert.equal(groups.size, expected.length, 'All six regions and fourteen meridians are rendered');
+  const neck = groups.get('neck-shoulder').markup;
+  const head = groups.get('head-face').markup;
+  const relatedSection = neck.match(/href="#([^"]+)"[^>]*>後頭部・首の後ろも見る/)?.[1];
+  assert(relatedSection, 'The neck and shoulder index points directly to the posterior neck');
+  const posteriorGroup = head.match(new RegExp(`<h3 id="${relatedSection}"[^>]*>後頭部・首の後ろ</h3>[\\s\\S]*?</ul>`))?.[0];
+  for (const code of ['bl10', 'gb20']) {
+    assert(posteriorGroup?.includes(`data-atlas-point="${code}"`), `${code}: linked posterior neck group contains the named point`);
+  }
   for (const { id, kind, members } of expected) {
     const group = groups.get(id);
     assert(group?.opening.includes(`data-atlas-index="${kind}"`), `${id}: public index with the correct type`);
@@ -581,6 +589,24 @@ function checkBuiltComparisonGuides(buildDir) {
   }
 }
 
+function checkBuiltFiveTransportGuide(buildDir) {
+  const { FIVE_TRANSPORT_STAGES, KEY_POINT_TYPES_GUIDE, keyPointFilterHref } = load('src/data/tsubo/keyPointTypes');
+  const html = fs.readFileSync(path.join(buildDir, 'server', 'app', KEY_POINT_TYPES_GUIDE.slice(1) + '.html'), 'utf8');
+  const content = html.replace(/<!--[\s\S]*?-->|<script\b[^>]*>[\s\S]*?<\/script>/g, '');
+  const guide = readContainers(content, 'section', 'id').get('five-transport').markup;
+  const fig = guide.match(/<svg\b[^>]*role="img"[^>]*>[\s\S]*?<\/svg>/)?.[0];
+  assert(fig?.includes('五輸穴の並びと水の流れのたとえ') && fig.includes('指先・足先') && fig.includes('ひじ・ひざ'), 'Accessible figure shows the direction from the digits to the elbow and knee');
+  const stageLabels = [...fig.matchAll(/<text\b[^>]*>([^<]+穴)<\/text>/g)].map(match => match[1]);
+  assert.deepEqual(stageLabels, Array.from(FIVE_TRANSPORT_STAGES, stage => stage.stem + '穴'));
+  const rows = readContainers(guide, 'tr', 'id');
+  assert.equal(rows.size, FIVE_TRANSPORT_STAGES.length, 'One linked table row for every original stage');
+  for (const stage of FIVE_TRANSPORT_STAGES) {
+    const row = rows.get(stage.id)?.markup;
+    assert(row?.includes(`href="${keyPointFilterHref(stage.label)}"`) && row.includes(stage.reading), `${stage.id}: stage bookmark, reading and correct atlas filter`);
+    assert(row.includes(`<td>${stage.yin}</td><td>${stage.yang}</td>`), `${stage.id}: elements stay in Yin and Yang order`);
+  }
+}
+
 function checkBuiltPairDirectory(buildDir) {
   const html = fs.readFileSync(path.join(buildDir, 'server', 'app', ACUPOINT_PAIRS_PATH.slice(1) + '.html'), 'utf8');
   const content = html.replace(/<script\b[^>]*>[\s\S]*?<\/script>/g, '');
@@ -611,6 +637,7 @@ if (process.argv.includes('--build-output')) {
   const buildDir = path.resolve(__dirname, '..', option?.slice('--build-dir='.length) || '.next');
   checkBuiltPointPages(buildDir);
   checkBuiltAtlasIndexes(buildDir);
+  checkBuiltFiveTransportGuide(buildDir);
   checkBuiltTraditionalSymptoms(buildDir);
   checkBuiltComparisonGuides(buildDir);
   checkBuiltPairDirectory(buildDir);

@@ -1,4 +1,5 @@
 import Link from "next/link";
+import PosteriorNeckIndexLink from "@/components/tsubo/PosteriorNeckIndexLink";
 import { ALL_ACUPOINTS, BODY_REGIONS, MERIDIANS, type AcupointMaster } from "@/data/tsubo";
 import { meridianSections, regionSections } from "./directorySections";
 import styles from "./atlas-index.module.css";
@@ -90,6 +91,7 @@ export default function AtlasPointIndexes() {
           {regionIndex.map(({ region, groups, count }) => (
             <details key={region.id} id={`atlas-group-region-${region.id}`} data-atlas-index="region" data-atlas-group={region.id} className="atlas-disclosure atlas-region-index">
               <summary>{region.name}<span className={styles.groupCount}>{count}穴</span></summary>
+              {region.id === "neck-shoulder" && <PosteriorNeckIndexLink />}
               <GroupedPointLinks kind="region" name={region.name} groups={groups} />
             </details>
           ))}

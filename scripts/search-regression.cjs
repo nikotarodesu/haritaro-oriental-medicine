@@ -243,6 +243,39 @@ assert(absent.includes('一致する候補はありません'));
 assert(absent.includes('href="/search?q=zzzz-not-found-2026"'));
 assert(!absent.includes('role="option"'));
 const { findPublicReadingResults } = load('src/data/publicReadingSearch');
+const { BODY_REGIONS } = load('src/data/tsubo/regionsData');
+const { MERIDIANS } = load('src/data/tsubo/meridiansData');
+const { meridianReadings } = load('src/data/tsubo/meridianReadings');
+const { atlasClassificationHref } = load('src/utils/atlasClassificationSearch');
+for (const { name, aliases, members } of [
+  ...BODY_REGIONS.map(region => ({ name: region.name, aliases: [region.name, region.id], members: ACUPOINTS_MASTER.filter(point => point.bodyPart === region.name) })),
+  ...MERIDIANS.map(meridian => ({
+    name: meridian.shortName, aliases: [meridian.shortName, meridian.name, meridian.codePrefix, meridianReadings[meridian.id]],
+    members: ACUPOINTS_MASTER.filter(point => point.meridianId === meridian.id),
+  })),
+]) {
+  for (const alias of aliases) {
+    const context = preparePurposeSearchQuery(alias);
+    assert.equal(context.classification?.name, name, alias);
+    assert.equal(context.classification.count, members.length, alias);
+    const expected = Array.from(members, point => point.codeLower);
+    const entries = rankPurposeSearchResults(publicIndex, context).filter(result => result.item.type === 'acupoint');
+    assert.deepEqual(Array.from(entries, row => row.item.exactCode), expected, alias + ' returns exactly the atlas group in directory order');
+  }
+}
+const lungHref = atlasClassificationHref(preparePurposeSearchQuery('はいけい').classification);
+assert.equal(lungHref, '/tsubo?' + new URLSearchParams({ meridian: '肺経' }) + '#tsubo-list');
+for (const q of ['肺経', 'はいけい', 'ハイケイ', 'ﾊｲｹｲ', 'ＬＵ', 'はいけいのツボはどこ？']) {
+  const modal = render(q);
+  assert.equal(modal.split('href="' + lungHref + '"').length - 1, 1, q + ' offers one link to the exact atlas listing');
+  assert(modal.indexOf('href="' + lungHref + '"') < modal.indexOf('role="listbox"'), q + ' offers the group before individual points');
+  assert.deepEqual(Array.from(findPublicReadingResults(q).filter(({ item }) => item.type === 'acupoint'), ({ href }) => href),
+    Array.from({ length: 11 }, (_, index) => '/tsubo/lu' + (index + 1)), q + ' same 11 points on the full results page');
+}
+for (const props of [{ initialCategory: 'reading' }, { initialPurpose: 'research' }]) {
+  const modal = renderToStaticMarkup(React.createElement(GlobalSearchModal, { isOpen: true, initialQuery: '肺経', onClose() {}, ...props }));
+  assert(!modal.includes('href="' + lungHref + '"'), 'Atlas links respect the selected search scope');
+}
 assert.equal(findPublicReadingResults('？？').length, 0);
 assert(findPublicReadingResults('13,447,563').some(result =>
   result.href === '/learn/acupuncture/research/anticoagulants-and-bleeding#insurance-claims'));

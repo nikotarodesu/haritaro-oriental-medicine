@@ -26,7 +26,7 @@ function parsePosition(value: Partial<AtlasDictionaryPosition> | null): AtlasDic
   const openIndexGroups = Array.isArray(value.openIndexGroups)
     ? value.openIndexGroups.filter((id): id is string => typeof id === "string" && /^atlas-group-(region|meridian)-[a-z-]+$/.test(id)).slice(0, 20)
     : undefined;
-  const pointLinkId = typeof value.pointLinkId === "string" && /^atlas-(region|meridian)-[a-z]{2}\d{1,2}$/.test(value.pointLinkId)
+  const pointLinkId = typeof value.pointLinkId === "string" && /^atlas-(region|meridian|similar)-[a-z]{2}\d{1,2}$/.test(value.pointLinkId)
     ? value.pointLinkId : undefined;
   return {
     ...position, bodyMapOpen: value.bodyMapOpen, filtersOpen: value.filtersOpen, resultsOpen: value.resultsOpen,
@@ -54,7 +54,7 @@ export function focusAtlasIndexPoint(id?: string) {
   if (!id) return;
   const point = document.getElementById(id);
   if (!point?.matches("a[data-atlas-point]")) return;
-  const group = point.closest<HTMLDetailsElement>(indexGroupSelector);
+  const group = point.closest<HTMLDetailsElement>("details");
   if (group) group.open = true;
   point.focus({ preventScroll: true });
   const rect = point.getBoundingClientRect();
@@ -71,7 +71,8 @@ export function revealAtlasIndexFragment() {
     group.open = true;
     target.scrollIntoView({ block: "center", behavior: "instant" });
   }
-  focusAtlasIndexPoint(target.id);
+  if (target.matches("h3[tabindex]")) target.focus({ preventScroll: true });
+  else focusAtlasIndexPoint(target.id);
 }
 
 export function rememberAtlasDictionaryPosition(browser: Window, position: AtlasDictionaryPosition) {

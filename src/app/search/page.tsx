@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import PlatformSearchForm from "@/components/search/PlatformSearchForm";
 import { preparePurposeSearchQuery } from "@/utils/searchPurpose";
+import { atlasClassificationHref } from "@/utils/atlasClassificationSearch";
 import { findPublicReadingResults } from "@/data/publicReadingSearch";
 import { getPointSearchTopic, matchesSearchCategory, normalizeSearchText, parseSearchCategory, SEARCH_CATEGORIES, searchResultsHref } from "@/utils/search";
 
@@ -19,7 +20,7 @@ export default async function SearchPage({ searchParams }: {
   const params = await searchParams;
   const query = typeof params.q === "string" ? params.q.trim().slice(0, 100) : "";
   const category = parseSearchCategory(params.category);
-  const matchedTopic = preparePurposeSearchQuery(query).matchedTopic;
+  const { matchedTopic, classification, purpose } = preparePurposeSearchQuery(query);
   const normalizedQuery = normalizeSearchText(query.replace(/[?？。!！]+\s*$/, ""));
   const dictionaryHref = getPointSearchTopic(normalizedQuery) !== normalizedQuery
     ? `/tsubo?${new URLSearchParams({ q: query })}` : null;
@@ -39,9 +40,11 @@ export default async function SearchPage({ searchParams }: {
         <nav className="platform-search-categories" aria-label="検索結果の種類で絞り込む">
           {SEARCH_CATEGORIES.map(filter => <Link key={filter.id} href={searchResultsHref(query, filter.id)} aria-current={filter.id === category ? "true" : undefined} prefetch={false}>{filter.label}</Link>)}
         </nav>
-        {matchedTopic && <p className="ui-muted text-sm">索引では「{matchedTopic}」で照合しました。</p>}
+        {matchedTopic && <p className="ui-muted text-sm">「{matchedTopic}」で検索しました。</p>}
         <p className="ui-muted" role="status" aria-live="polite" aria-atomic="true">{results.length === 0 ? "0件。見つかりませんでした。" : totalPages === 1 ? `${results.length}件` : `全${results.length}件のうち${(page - 1) * PAGE_SIZE + 1}〜${Math.min(page * PAGE_SIZE, results.length)}件目`}</p>
-        {category === "all" && dictionaryHref && <Link href={dictionaryHref} className="page-secondary-action">この検索語でツボ図鑑を絞り込む</Link>}
+        {classification && purpose !== "research" && (category === "all" || category === "atlas")
+          ? <Link href={atlasClassificationHref(classification)} prefetch={false} className="page-secondary-action">{classification.name}の{classification.count}穴を図鑑で見る</Link>
+          : !classification && category === "all" && dictionaryHref && <Link href={dictionaryHref} className="page-secondary-action">この検索語でツボ図鑑を絞り込む</Link>}
         {hasAtlasPoints && results.some(result => result.item.type === "symptom" || result.item.searchRole === "professional-guide") && <p className="ui-muted text-sm">ツボ図鑑の結果では、ツボの位置や注意点を確認できます。</p>}
         {results.length === 0 ? <div className="space-y-2 rounded-xl border border-frame px-4 py-3"><p className="ui-muted">ツボは名前（合谷）、読み方（ごうこく）、経穴コード（LI4）で検索できます。症状は「肩こり」のように短く入力するか、<Link href="/symptoms" className="ui-text-link">症状別ガイド</Link>から探してください。</p><a href="/search#platform-query" className="ui-text-link inline-flex min-h-11 items-center">条件をクリア</a></div> : (
           <ul className="platform-result-list">

@@ -43,7 +43,26 @@
 .atlas-other-filters input { width: 1.1rem; height: 1.1rem; }
 .tsubo-map-header { display: flex; align-items: center; flex-wrap: wrap; gap: .5rem 1rem; color: var(--atlas-muted); font-size: .875rem; }
 .tsubo-map-picker { display: grid; grid-template-columns: minmax(3.5rem, 6.5rem) minmax(0, 1fr); align-items: center; gap: .5rem; max-width: 34rem; margin-block: .375rem; }
-.tsubo-map-figure { width: 100%; aspect-ratio: 16 / 25; max-height: 11rem; color: var(--atlas-ink); }
+.tsubo-map-views { display: inline-flex; padding: 2px; border: 1px solid var(--atlas-line); border-radius: .6rem; }
+.tsubo-map-views button { padding-inline: .65rem; border-radius: .45rem; color: var(--atlas-muted); font-weight: 600; }
+.tsubo-map-views button[aria-pressed="true"] { background: var(--atlas-accent); color: var(--atlas-paper); }
+.tsubo-map-notice { color: var(--atlas-muted); font-size: .8125rem; }
+.tsubo-map-notice:not(:empty) { margin-block: .3rem; }
+.tsubo-map-figure { display: block; width: 100%; height: 10.75rem; }
+.tsubo-map-figure [data-region] {
+  fill: color-mix(in srgb, var(--atlas-paper), var(--atlas-muted) 20%);
+  stroke: var(--atlas-muted);
+  stroke-width: 1.35;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+  cursor: pointer;
+}
+.tsubo-map-landmark { fill: none; stroke: var(--atlas-muted); stroke-width: 1.55; pointer-events: none; }
+.tsubo-map-figure [data-selected="true"] { fill: var(--atlas-accent); stroke: var(--atlas-ink); stroke-width: 2; }
+.tsubo-map-figure [data-selected="true"] .tsubo-map-landmark { stroke: var(--atlas-paper); }
+@media (hover: hover) {
+  .tsubo-map-figure [data-selected="false"]:hover { stroke: var(--atlas-accent); fill: color-mix(in srgb, var(--atlas-paper), var(--atlas-accent) 32%); }
+}
 .tsubo-map-regions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .375rem; }
 .tsubo-map-choice { min-width: 0; padding: .25rem; border: 1px solid var(--atlas-line); border-radius: .5rem; background: var(--atlas-paper); color: var(--atlas-ink); font-size: .875rem; line-height: 1.35; }
 .tsubo-map-choice[aria-pressed="true"] { background: var(--atlas-soft); border-color: var(--atlas-accent); color: var(--atlas-accent); font-weight: 700; }

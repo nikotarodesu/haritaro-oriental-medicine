@@ -8,7 +8,7 @@ function generateSearchCatalog() {
   const { buildSearchCatalog } = load('src/data/searchCatalogSource');
   const items = buildSearchCatalog();
   const ids = new Set();
-  const allowedKeys = new Set(['id', 'type', 'title', 'subtitle', 'context', 'relatedQueryNote', 'badge', 'url', 'tags', 'exactCode', 'exactTerms', 'searchRole', 'reviewStatus', 'comparisonCodes']);
+  const allowedKeys = new Set(['id', 'type', 'title', 'subtitle', 'context', 'relatedQueryNote', 'badge', 'url', 'tags', 'exactCode', 'exactTerms', 'searchRole', 'reviewStatus', 'comparisonCodes', 'bodyPart']);
   for (const item of items) {
     if (!item.id || ids.has(item.id)) throw new Error(`Duplicate or missing search ID: ${item.id}`);
     ids.add(item.id);

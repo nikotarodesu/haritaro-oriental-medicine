@@ -88,9 +88,11 @@ const types = ['article', 'acupoint', 'lecture', 'case', 'tool', 'glossary', 'cl
 for (const type of types) assert(SEARCH_CATALOG.some(item => item.type === type), `${type}: search category retained`);
 assert.deepEqual([...new Set(SEARCH_CATALOG.map(item => item.type))].sort(), [...types].sort(), 'Exactly nine public search types remain');
 
-const allowedKeys = new Set(['id', 'type', 'title', 'subtitle', 'context', 'relatedQueryNote', 'badge', 'url', 'tags', 'exactCode', 'exactTerms', 'searchRole', 'reviewStatus', 'comparisonCodes']);
+const allowedKeys = new Set(['id', 'type', 'title', 'subtitle', 'context', 'relatedQueryNote', 'badge', 'url', 'tags', 'exactCode', 'exactTerms', 'searchRole', 'reviewStatus', 'comparisonCodes', 'bodyPart']);
+const regionByPoint = new Map(ACUPOINTS_MASTER.map(point => ['tsubo-' + point.codeLower, point.bodyPart]));
 const textValues = [];
 for (const item of SEARCH_CATALOG) {
+  assert.equal(item.bodyPart, regionByPoint.get(item.id), item.id + ': bodyPart only contains the public directory classification');
   for (const [key, value] of Object.entries(item)) {
     assert(allowedKeys.has(key), `Do not send source bodies, patient records or answers: ${item.id}.${key}`);
     if (typeof value === 'string') textValues.push(value);

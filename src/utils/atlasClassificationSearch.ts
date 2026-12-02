@@ -4,7 +4,9 @@ import { meridianReadings } from "@/data/tsubo/meridianReadings";
 import { BODY_REGIONS } from "@/data/tsubo/regionsData";
 import { normalizeSearchText } from "./search";
 
-type AtlasClassification = { type: "region" | "meridian"; name: string };
+export type AtlasClassification =
+  | { type: "region"; name: string; count: number }
+  | { type: "meridian"; name: string; count: number; codePrefix: string };
 
 const regionReadings: Record<string, string> = {
   "頭部・顔面": "とうぶがんめん",
@@ -21,17 +23,17 @@ function classificationKey(term: string) {
   return normalizeSearchText(term).replace(/[・\s-]/gu, "");
 }
 
-for (const { name, id } of BODY_REGIONS) {
-  const category = { type: "region", name } as const;
+for (const { name, id, totalPoints } of BODY_REGIONS) {
+  const category = { type: "region", name, count: totalPoints } as const;
   for (const alias of [name, id, regionReadings[name]]) {
     classifications.set(classificationKey(alias), category);
   }
 }
 
-for (const { id, name, shortName, codePrefix, englishName } of MERIDIANS) {
+for (const { id, name, shortName, codePrefix, englishName, totalPoints } of MERIDIANS) {
   const reading = meridianReadings[id];
   const shortReading = reading.replace(/^(?:て|あし)の(?:たいいん|しょういん|けついん|ようめい|たいよう|しょうよう)/u, "");
-  const category = { type: "meridian", name: shortName } as const;
+  const category = { type: "meridian", name: shortName, count: totalPoints, codePrefix } as const;
   for (const alias of [shortName, name, name.replace("の", ""), reading, shortReading, codePrefix, id, englishName]) {
     classifications.set(classificationKey(alias), category);
   }
@@ -40,6 +42,11 @@ for (const { id, name, shortName, codePrefix, englishName } of MERIDIANS) {
 /** A complete directory label refers to membership. Other words use the atlas text search. */
 export function getAtlasClassification(term: string) {
   return classifications.get(classificationKey(term));
+}
+
+export function atlasClassificationHref(group: AtlasClassification) {
+  const key = group.type === "region" ? "bodyPart" : "meridian";
+  return `/tsubo?${new URLSearchParams({ [key]: group.name })}#tsubo-list`;
 }
 
 export function belongsToAtlasClassification(point: AcupointMaster, category: AtlasClassification) {
