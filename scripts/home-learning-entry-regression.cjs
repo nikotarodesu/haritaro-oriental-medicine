@@ -65,7 +65,9 @@ assert.match(home, /<h1[^>]*><span>東洋医学を、<\/span><span>図から学�
 assert(home.includes('href="/learn/acupuncture"'), 'The acupuncture guide remains available from home');
 assert(home.indexOf('role="search"') < home.indexOf('href="/symptoms"'));
 assert(home.indexOf('href="/symptoms"') < home.indexOf('class="platform-series-grid"'), 'The general guide follows search and precedes the learning paths');
-assert(home.indexOf('class="platform-series-grid"') < home.indexOf('href="/tsubo/li4#acupoint-location"'), 'The featured figure follows the learning paths in DOM order');
+const figure = home.match(/<a[^>]+href="\/tsubo\/li4#acupoint-location"[^>]*>[\s\S]*?<\/a>/)?.[0];
+assert(figure?.includes('hegu-pen.webp') && figure.includes('platform-hand-point'), 'The cover links the marked hand illustration to the position diagram');
+assert(home.indexOf(figure) < home.indexOf('role="search"'), 'The featured hand opens the homepage before search and the learning paths');
 const collection = JSON.parse(home.match(/<script type="application\/ld\+json">(.*?)<\/script>/)[1]);
 assert.equal(collection.name, '東洋医学を学ぶ');
 assert.match(home, /361のツボを図で調べ、講義と模擬症例で学べます。/);
