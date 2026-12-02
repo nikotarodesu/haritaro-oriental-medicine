@@ -13,21 +13,21 @@ function DiagramConnector({ directional, className }: { directional: boolean; cl
   );
 }
 
-function DiagramMatrix({ diagram }: { diagram: Extract<LectureDiagram, { layout: "matrix" }> }) {
+function DiagramMatrix({ diagram, id }: { diagram: Extract<LectureDiagram, { layout: "matrix" }>; id: string }) {
   return (
-    <table className="study-diagram-matrix">
-      <thead>
-        <tr>
-          <td />
-          {diagram.columns.map(label => <th key={label} scope="col">{label}</th>)}
+    <table className="study-diagram-matrix" role="table" aria-labelledby={`${id}-title`} data-columns={diagram.columns.length}>
+      <thead role="rowgroup">
+        <tr role="row">
+          <td aria-hidden="true" />
+          {diagram.columns.map((label, index) => <th key={label} scope="col" role="columnheader" id={`${id}-col-${index}`}>{label}</th>)}
         </tr>
       </thead>
-      <tbody>
-        {diagram.rows.map(({ label, cells }) => (
-          <tr key={label}>
-            <th scope="row">{label}</th>
+      <tbody role="rowgroup">
+        {diagram.rows.map(({ label, cells }, row) => (
+          <tr key={label} role="row">
+            <th scope="row" role="rowheader" id={`${id}-row-${row}`}>{label}</th>
             {cells.map((cell, index) => (
-              <td key={diagram.columns[index]}>
+              <td key={diagram.columns[index]} role="cell" headers={`${id}-row-${row} ${id}-col-${index}`}>
                 {typeof cell === "string" ? cell : (
                   <span className="study-diagram-matrix-chips">
                     {cell.map(({ label: chip, tone }) => (
@@ -74,7 +74,7 @@ export default function StudyDiagram({ diagram, id }: { diagram: LectureDiagram;
       {diagram.layout === "bars" ? (
         <DiagramBars rows={diagram.rows} />
       ) : diagram.layout === "matrix" ? (
-        <DiagramMatrix diagram={diagram} />
+        <DiagramMatrix diagram={diagram} id={id} />
       ) : diagram.layout === "relations" ? (
         <ul className={diagram.illustration ? "sr-only" : "study-diagram-relations"} role="list">
           {diagram.items.map(([from, to, label]) => (

@@ -18,7 +18,6 @@ export interface ArticleListItem {
   readTime: string;
   summary: string;
   tags: readonly string[];
-  authorName: string;
   readingRevision: string;
   readingHeadingIds: readonly string[];
 }
@@ -44,7 +43,7 @@ export default function ArticlesListClient({ articles }: ArticlesListClientProps
   const categories = ["すべて", ...new Set(articles.map(article => article.category))];
   const filteredArticles = articles.filter(article =>
     (selectedCategory === "すべて" || article.category === selectedCategory) &&
-    matchesSearchText(searchQuery, [article.title, article.summary, article.category, ...article.tags]));
+    matchesSearchText(searchQuery, [article.title, article.subtitle || "", article.summary, article.category, CATEGORY_LABELS[article.category] || "", ...article.tags]));
   const hasFilters = selectedCategory !== "すべて" || searchQuery.trim().length > 0;
   const searchInput = useRef<HTMLInputElement>(null);
   const clearSearch = () => { setSearchQuery(""); searchInput.current?.focus(); };
@@ -55,12 +54,12 @@ export default function ArticlesListClient({ articles }: ArticlesListClientProps
       <PageIntro title="東洋医学の解説記事" description="陰陽・経絡・脈診などをテーマ別に読めます。" art="reading" compact />
 
       {ready && !hasFilters && recentPositions.length > 0 && <section aria-labelledby="article-resume-title" className="space-y-3">
-        <div><h2 id="article-resume-title" className="font-serif text-lg font-bold text-ink">保存した位置から読み直す</h2><p className="mt-1 text-sm leading-relaxed text-muted">最近スクロールした記事です。途中の節から続けられます。</p></div>
+        <h2 id="article-resume-title" className="font-serif text-lg font-bold text-ink">前回の続きから読む</h2>
         <div className="grid gap-3 md:grid-cols-3">{recentPositions.map(position => {
           const article = articles.find(item => item.id === position.articleId)!;
           const metadata = readingCatalog.find(item => item.articleId === position.articleId)!;
           return <Link key={position.articleId} href={articleReadingResumeHref(position, metadata)} onClick={() => trackEvent("context_link_click", { placement: "articles_resume", article_id: article.id })} className="flex min-h-11 min-w-0 flex-col gap-2 rounded-xl border border-frame bg-panel-selected p-4 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent">
-            <h3 className="font-bold leading-relaxed text-ink [overflow-wrap:anywhere]">{article.title}</h3><span className="text-sm text-muted">閲覧位置 {position.progress}% · 約 {article.readTime}</span><span className="mt-auto inline-flex min-h-11 items-center justify-between gap-2 text-sm font-bold text-accent">保存した節を開く<ArrowRight aria-hidden="true" className="h-4 w-4 shrink-0" /></span>
+            <h3 className="font-bold leading-relaxed text-ink [overflow-wrap:anywhere]">{article.title}</h3><span className="inline-flex items-center justify-between gap-2 text-sm text-muted">前回の位置　本文の{position.progress}%<ArrowRight aria-hidden="true" className="h-4 w-4 shrink-0 text-accent" /></span>
           </Link>;
         })}</div>
       </section>}
@@ -97,14 +96,12 @@ export default function ArticlesListClient({ articles }: ArticlesListClientProps
           <button type="button" onClick={resetFilters} className="page-primary-action">条件をクリア</button>
         </div> : <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">{filteredArticles.map(article => <Link key={article.id} href={`/articles/${article.id}`} aria-labelledby={`article-list-${article.id}`} onClick={() => trackEvent("context_link_click", { placement: "article_list", article_id: article.id })} className="article-cover-card group flex flex-col gap-3 rounded-2xl border border-frame p-5 hover:border-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent">
           <ArticleCover articleId={article.id} />
-          <div className="flex flex-wrap items-center justify-between gap-2 text-sm text-muted"><span className="font-semibold text-accent">{CATEGORY_LABELS[article.category] || article.category}</span><span className="inline-flex items-center gap-1"><Clock aria-hidden="true" className="h-4 w-4" />約 {article.readTime}</span></div>
-          <div className="space-y-2">
-            <div id={`article-action-${article.id}`} className="flex items-start justify-between gap-3">
+          <div className="article-card-meta flex flex-wrap items-center justify-between gap-2 text-sm text-muted"><span className="font-semibold text-accent">{CATEGORY_LABELS[article.category] || article.category}</span><span className="inline-flex items-center gap-1"><Clock aria-hidden="true" className="h-4 w-4" />約{article.readTime}</span></div>
+            <div id={`article-action-${article.id}`} className="article-card-heading flex items-start justify-between gap-3">
               <h3 id={`article-list-${article.id}`} className="min-w-0 text-lg leading-[1.5] font-semibold group-hover:text-accent">{article.title}</h3>
               <ArrowRight aria-hidden="true" className="mt-1.5 h-4 w-4 shrink-0 text-accent" />
             </div>
-            <p className="text-sm leading-[1.7] text-muted line-clamp-2">{article.summary}</p>
-          </div>
+            <p className="article-card-summary text-sm leading-[1.7] text-muted line-clamp-2">{article.summary}</p>
         </Link>)}</div>}
       </section>
       <Link href="/learn#learn-courses-heading" className="ui-text-link">講義の目次へ<ArrowRight aria-hidden="true" className="h-4 w-4" /></Link>

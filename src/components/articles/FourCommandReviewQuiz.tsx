@@ -36,7 +36,7 @@ export default function FourCommandReviewQuiz() {
 
   return (
     <div className="not-prose my-4 space-y-4 rounded-xl border border-frame bg-panel p-3 sm:p-5">
-      <p className="text-sm ui-muted">「四総穴歌」は、体の部位とツボの対応を覚えるための短い詩です。2問とも選ぶと答え合わせできます。</p>
+      <p className="text-sm ui-muted">2問の答えを選んでから「答え合わせ」を押してください。</p>
       {questions.map(({ id, prompt, options }, index) => (
         <fieldset className="min-w-0 space-y-1 rounded-lg border border-frame px-3 pb-2" key={id}>
           <legend className="px-1 text-base font-semibold">{index + 1}. {prompt}</legend>

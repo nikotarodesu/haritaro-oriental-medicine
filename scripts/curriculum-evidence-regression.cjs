@@ -57,7 +57,7 @@ assert.match(verifiedLi4.note, /35ページ.*合谷（LI4）の体表での位�
 const pointScope = fs.readFileSync(path.resolve(__dirname, '../src/components/tsubo/AcupointInformationScope.tsx'), 'utf8');
 const pointDiagram = fs.readFileSync(path.resolve(__dirname, '../src/components/tsubo/CrossSectionViewer.tsx'), 'utf8');
 assert.match(pointScope, /個別の画像検証や査読の完了を意味しません/, 'the visible source note describes the scope of the review');
-assert.match(pointDiagram, /刺鍼の安全域や経路の決定には使用できません/, 'the diagram displays its limits beside the anatomy model');
+assert.match(pointDiagram, /刺鍼の安全な範囲や経路は判断できません/, 'the diagram displays its limits beside the anatomy model');
 for (const model of Object.values(CROSS_SECTIONS)) {
   assert.equal(model.procedureReviewStatus, 'pending_expert_review', `${model.id}: anatomy/procedure review remains pending`);
 }
@@ -81,8 +81,19 @@ for (const lecture of lectures) {
   assert(html.includes('id="article-references-section"'));
   assert(html.includes('data-reference-scope'));
   assert(html.includes(lecture.evidenceScope));
+  assert.match(html, /<details[^>]* open=""/, 'sources open by default');
+  const collapsed = renderToStaticMarkup(React.createElement(ArticleReferences, { references: refs, defaultExpanded: false }));
+  assert.doesNotMatch(collapsed, /<details[^>]* open/);
+  const dates = new Set(refs.map(ref => ref.sourceCheckedAt));
+  if (dates.size === 1 && refs[0].sourceCheckedAt) {
+    assert.equal((html.match(/<time /g) || []).length, 1, lecture.id + ': shared date shown once');
+  }
   for (const ref of refs) {
     references += 1;
+    assert(collapsed.includes('id="' + ref.anchorId + '"'), lecture.id + ': collapsed list retains citation targets');
+    if (ref.bibliographyStatus === 'unverified' && ref.claimsStatus !== 'do-not-use') {
+      assert(html.includes('書誌情報は未確認'), ref.id + ': pending source check stays visible');
+    }
     assert(ref.bibliographyStatus && ref.claimsStatus, `${lecture.id}/${ref.id}: no unlabelled provenance`);
     if (ref.claimsStatus === 'source-checked') assert(/^\d{4}-\d{2}-\d{2}$/.test(ref.sourceCheckedAt), `${ref.id}: source-check date`);
     if (['classic-reisu-30-jueqi', 'book-kiketsusui-standard'].includes(ref.id)) {

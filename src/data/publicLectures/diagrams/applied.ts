@@ -36,7 +36,7 @@ export const appliedDiagrams = {
     note: "矢印は起きた順番です。眠った時間や、似た日にどうだったかを次に聞けます。",
   },
   "lecture-pathomechanism-3": {
-    title: "気虚・気滞・気逆・気陥の違い",
+    title: "気の働きが足りないときと、動きに偏りがあるとき",
     layout: "matrix",
     columns: ["着目する点", "伝統医学での説明"],
     rows: [

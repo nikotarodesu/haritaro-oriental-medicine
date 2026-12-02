@@ -239,7 +239,7 @@ export default async function ReadingLecturePage({ params }: Props) {
               <span className="lecture-check-count">{questions.length}問</span>
               <ChevronDown aria-hidden="true" />
             </summary>
-            <p className="text-sm ui-muted">講義「{unit.title}」の確認問題です。答えを選ぶと解説が表示されます。</p>
+            <p className="text-sm ui-muted">答えを選ぶと解説を読めます。</p>
             <ReadingUnitCheck key={unit.slug} unitId={unit.slug} questions={questions} />
           </details>
         </section>
@@ -266,9 +266,8 @@ export default async function ReadingLecturePage({ params }: Props) {
 
       {citations.length > 0 && (
         <details id="lecture-resources" className="page-help">
-          <summary>参考資料</summary>
-          <section className="lecture-citations" aria-labelledby="lecture-citations-heading">
-            <h2 id="lecture-citations-heading" className="lecture-resources-heading">講義で参照した資料</h2>
+          <summary id="lecture-citations-heading">参考資料</summary>
+          <div className="lecture-citations">
             <ul className="lecture-unit-resources">
               {citations.map(({ name, url, scopes }) => (
                 <li key={name}>
@@ -277,7 +276,7 @@ export default async function ReadingLecturePage({ params }: Props) {
                 </li>
               ))}
             </ul>
-          </section>
+          </div>
         </details>
       )}
       <details className="page-help print:hidden">

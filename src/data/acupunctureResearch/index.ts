@@ -19,7 +19,7 @@ export const ACUPUNCTURE_RESEARCH_TOPICS = [
       { article: BACK_PAIN_RESEARCH, summary: "腰や脚の痛みの点数と、日常動作の変化を調べた試験。" },
       { article: KNEE_OSTEOARTHRITIS_RESEARCH, summary: "膝の痛み・動作を測った試験と、英国・シンガポールの指針。" },
       { article: MOXIBUSTION_KNEE_PAIN_RESEARCH, summary: "膝の痛みの変化と、やけどを数えた方法。" },
-      { article: MIGRAINE_RESEARCH, summary: "片頭痛があった日数と発作の回数を、比較相手ごとに確認。" },
+      { article: MIGRAINE_RESEARCH, summary: "頭痛日記で数えた片頭痛の日数と発作の回数。" },
     ],
   },
   {
@@ -42,7 +42,7 @@ export const ACUPUNCTURE_RESEARCH_TOPICS = [
     id: "research-safety",
     title: "施術の安全性",
     entries: [
-      { article: SAFETY_RESEARCH, summary: "施術100回あたりの不調の報告件数と、不調を経験した人の割合を比較。" },
+      { article: SAFETY_RESEARCH, summary: "施術100回あたりの報告件数と、1回以上不調を経験した人の割合。" },
       { article: ANTICOAGULANTS_AND_BLEEDING_RESEARCH, summary: "抗凝固薬を使う人の出血を、保険記録と病院での観察から確認。" },
     ],
   },

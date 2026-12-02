@@ -183,7 +183,7 @@ export default async function ArticleDetailPage({ params }: Props) {
               </span>
               <span className="flex items-center gap-1 text-sm text-muted">
                 <Clock aria-hidden="true" className="h-3.5 w-3.5" />
-                <span>読了約 {article.readTime}</span>
+                <span>約{article.readTime}</span>
               </span>
             </div>
 
@@ -191,20 +191,15 @@ export default async function ArticleDetailPage({ params }: Props) {
               {article.title}
             </h1>
 
-            {article.subtitle && (
-              <p className="reader-lead">
-                {article.subtitle}
-              </p>
-            )}
+            <p className="reader-lead"><InlineTextRenderer text={article.summary} /></p>
 
             <div className="article-byline">
-              <span className="font-semibold">{article.author.name}</span>
+              <span className="font-semibold">{article.author.name}（{article.author.role}）</span>
               <span>{article.updatedAt ? "更新" : "公開"} <time dateTime={article.updatedAt || article.publishedAt}>{article.updatedAt || article.publishedAt}</time></span>
             </div>
             <details className="reference-disclosure article-information">
               <summary>記事情報</summary>
               <div className="reference-disclosure-body">
-                <p>{article.author.name}（{article.author.role}）</p>
                 <p>公開：<time dateTime={article.publishedAt}>{article.publishedAt}</time></p>
                 <ul className="article-information-tags" aria-label="記事のタグ">
                   {article.tags.map(tag => <li key={tag}>#{tag}</li>)}
@@ -220,7 +215,7 @@ export default async function ArticleDetailPage({ params }: Props) {
             {firstFigure && (
               <a href={`#reading-figure-${firstFigure.id}`} className="page-secondary-action">
                 <Network aria-hidden="true" className="h-4 w-4 shrink-0" />
-                <span>図で見る · {firstFigure.title}</span>
+                <span>{firstFigure.title}</span>
               </a>
             )}
             {nineNeedlesAfter >= 0 && <a href={`#${NINE_NEEDLES_GUIDE.anchor}`} className="page-secondary-action">古代の九鍼</a>}
@@ -228,19 +223,6 @@ export default async function ArticleDetailPage({ params }: Props) {
             {resolvedReferences.length > 0 && <a href="#article-references-section" className="page-secondary-action"><Bookmark aria-hidden="true" className="h-4 w-4" />出典</a>}
           </nav>
           <ReadingContents label="記事の目次" headings={headings} />
-          <details className="page-help text-base leading-relaxed text-muted"><summary>この記事の要点</summary><div className="space-y-3">
-            <p><InlineTextRenderer text={article.summary} /></p>
-            {learningGuide && <div className="space-y-2 border-s-2 border-frame ps-4 text-sm">
-              <p>{learningGuide.focus}</p>
-            </div>}
-            <section className="text-sm">
-              <h2 className="font-semibold text-accent">古典・研究・たとえの読み方</h2>
-              <p className="pt-2">
-                古典に書かれた説明、研究で測った結果、筆者が理解を助けるために使うたとえを分けて読みます。伝統理論が現代の生理学とどこまで対応するか、治療に効果があるかは、それぞれ研究で確かめる必要があります。論文を読むときは、誰を調べ、何を比べ、どこまで分かったかを確認します。
-              </p>
-              {resolvedReferences.length > 0 && <a href="#article-references-section" className="ui-text-link">この記事が参照した資料を見る</a>}
-            </section>
-          </div></details>
           {/* 本文 */}
           <div id="article-content" tabIndex={-1} className="reader-content">
           {learningGuide && <p className="mb-5 text-sm leading-relaxed text-muted">{learningGuide.limitation}</p>}

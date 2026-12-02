@@ -96,22 +96,25 @@ export default function MarkdownBody({
                 {renderText(block.content)}
               </blockquote>
             );
-          case "table":
+          case "table": {
+            const articleTable = idPrefix === "article-heading";
+            const labelledRows = articleTable && block.headers.length >= 3;
             return (
               <div
                 key={index}
-                className="reading-table my-6 max-w-full overflow-x-auto rounded-lg border border-frame bg-panel focus-visible:outline-2 focus-visible:outline-accent"
+                className={`reading-table my-6 max-w-full overflow-x-auto rounded-lg border border-frame bg-panel focus-visible:outline-2 focus-visible:outline-accent${articleTable ? " article-reading-table" : ""}${labelledRows ? " article-reading-table--labelled" : ""}`}
                 role="region"
                 aria-label="本文の表"
                 tabIndex={0}
               >
-                <table className="w-full min-w-[285px] border-collapse text-left text-sm">
-                  <thead className="border-b border-frame bg-panel-selected text-accent">
-                    <tr>
+                <table role={labelledRows ? "table" : undefined} className={`w-full border-collapse text-left text-sm${articleTable ? "" : " min-w-[285px]"}`}>
+                  <thead role={labelledRows ? "rowgroup" : undefined} className="border-b border-frame bg-panel-selected text-accent">
+                    <tr role={labelledRows ? "row" : undefined}>
                       {block.headers.map((h, hIdx) => (
                         <th
                           key={hIdx}
                           scope="col"
+                          role={labelledRows ? "columnheader" : undefined}
                           className="px-2.5 py-2.5 text-sm leading-relaxed font-semibold sm:px-4"
                         >
                           {renderText(h)}
@@ -119,30 +122,37 @@ export default function MarkdownBody({
                       ))}
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-divider">
+                  <tbody role={labelledRows ? "rowgroup" : undefined} className="divide-y divide-divider">
                     {block.rows.map((row, rIdx) => (
                       <tr
                         key={rIdx}
+                        role={labelledRows ? "row" : undefined}
                         className="even:bg-page"
                       >
-                        {row.map((cell, cIdx) => (
-                          <td
+                        {row.map((cell, cIdx) => {
+                          const rowHeading = articleTable && cIdx === 0;
+                          const Cell = rowHeading ? "th" : "td";
+                          return <Cell
                             key={cIdx}
+                            scope={rowHeading ? "row" : undefined}
+                            role={labelledRows ? (rowHeading ? "rowheader" : "cell") : undefined}
                             className={`px-2.5 py-2.5 align-top leading-[1.75] sm:px-4 ${
                               cIdx === 0
                                 ? "border-e border-divider font-medium"
                                 : ""
                             }`}
                           >
+                            {labelledRows && <span className="article-column-label" aria-hidden="true">{block.headers[cIdx]}</span>}
                             {renderText(cell)}
-                          </td>
-                        ))}
+                          </Cell>;
+                        })}
                       </tr>
                     ))}
                   </tbody>
                 </table>
               </div>
             );
+          }
           case "list": {
             const ListTag = block.ordered ? "ol" : "ul";
             return (

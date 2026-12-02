@@ -10,10 +10,12 @@ import PedestalMoxaDiagram from "@/components/learning/PedestalMoxaDiagram";
 import SeirinNeedleDiagram from "@/components/learning/SeirinNeedleDiagram";
 import HeguHandDiagram from "@/components/tsubo/atlas/HeguHandDiagram";
 import { ACUPUNCTURE_GUIDE, ACUPUNCTURE_RESEARCH, acupunctureResearchHref, AROMATASE_JOINT_PAIN_RESEARCH_HREF, MOXIBUSTION_KNEE_RESEARCH_HREF, NINE_NEEDLES_GUIDE } from "@/config/acupunctureLearning";
+import { PAGE_REVISIONS } from "@/config/contentUpdates";
 import { pageSocialMetadata } from "@/config/seo";
 import { ACUPUNCTURE_GUIDE_SOURCES, ACUPUNCTURE_LOW_BACK_PAIN_STUDY, ACUPUNCTURE_STUDY_EXAMPLES } from "@/data/acupunctureGuide";
 
-const { href, label, title, description, revisedAt } = ACUPUNCTURE_GUIDE;
+const { href, label, title, description } = ACUPUNCTURE_GUIDE;
+const revisedAt = PAGE_REVISIONS[href] ?? ACUPUNCTURE_GUIDE.revisedAt;
 const pageTitle = `${title}｜はり太郎の東洋医学`;
 const needleExample = "seirin-no3";
 const moxaExample = "indirect-moxa";
@@ -110,7 +112,7 @@ export default function AcupunctureGuidePage() {
             <section id={needleExample} className="acupuncture-tool-example" aria-labelledby="seirin-no3-title">
               <header>
                 <h4 id="seirin-no3-title">セイリン Jタイプの3番鍼</h4>
-                <p>鍼管付きの「寸3」を例に、鍼の長さと各部の名前を確認します。</p>
+                <p>「3番」は鍼の太さ、「寸3」は鍼体の長さを表します。</p>
               </header>
               <figure>
                 <SeirinNeedleDiagram />
@@ -286,8 +288,8 @@ export default function AcupunctureGuidePage() {
             <div className="acupuncture-study-feature-body">
               <figure className="acupuncture-study-chart">
                 <figcaption>
-                  <strong>8週間後までに下がった点数（各組の平均）</strong>
-                  <p>歩く、服を着るなどの動作でどれくらい困るかを質問票で調べました。0〜23点で、点数が低いほど困りごとが少ないことを示します。棒の長さは、試験前からの点数の減り幅です。</p>
+                  <strong>8週後の点数の下がり幅（各群の平均）</strong>
+                  <p>歩く、服を着るといった日常動作の支障を0〜23点で評価しました。棒が長いほど、試験前からの改善が大きかったことを示します。</p>
                 </figcaption>
                 <ul role="list">
                   {backPainStudy.outcomes.map(({ label, change }) => (

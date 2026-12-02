@@ -55,7 +55,7 @@ function FigureGraphic({ graphic, items }: { graphic: NonNullable<ReadingFigure[
   const List = graphic === "comparison" ? "ul" : "ol";
   return (
     <>
-      <svg viewBox={`0 0 ${trackWidth} 82`} className="block w-full text-accent" aria-hidden="true" focusable="false">
+      <svg viewBox={`0 0 ${trackWidth} 82`} className="reading-graphic-track w-full text-accent" aria-hidden="true" focusable="false">
         <g fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
           {graphic === "comparison" && (
             <path d={`M${positions[0]} 26V12H${positions.at(-1)}V26 ${positions.slice(1, -1).map(x => `M${x} 12V26`).join(" ")}`} />
@@ -78,11 +78,14 @@ function FigureGraphic({ graphic, items }: { graphic: NonNullable<ReadingFigure[
           ))}
         </g>
       </svg>
-      <List className="grid gap-2 sm:gap-4" role="list" style={{ gridTemplateColumns: `repeat(${items.length}, minmax(0, 1fr))` }}>
-        {items.map(({ label, description }) => (
-          <li key={label} className="min-w-0 border-t border-frame pt-2 [overflow-wrap:anywhere]">
-            <strong className="block text-sm leading-snug text-ink sm:text-base">{label}</strong>
-            <p className="mt-1 text-sm leading-relaxed text-muted">{description}</p>
+      <List className="reading-graphic-items" role="list">
+        {items.map(({ label, description, icon }) => (
+          <li key={label}>
+            <span className="reading-graphic-icon text-accent" aria-hidden="true"><ConceptGlyph icon={icon} /></span>
+            <div className="min-w-0">
+              <strong className="block text-base leading-snug text-ink">{label}</strong>
+              <p className="mt-1 text-sm leading-relaxed text-muted">{description}</p>
+            </div>
           </li>
         ))}
       </List>
@@ -114,11 +117,11 @@ export default function InlineConceptFigure({ figure }: { figure: ReadingFigure 
       <figcaption className="mb-4">
         <strong id={titleId} className="block font-serif text-lg leading-relaxed font-semibold text-ink sm:text-xl">{figure.title}</strong>
       </figcaption>
-      {figure.graphic ? <FigureGraphic graphic={figure.graphic} items={figure.items} /> : <List className={`grid ${simpleComparison ? "grid-cols-2 gap-2 sm:gap-4" : `gap-x-8 sm:gap-y-3 ${grid}`}`}>
+      {figure.graphic ? <FigureGraphic graphic={figure.graphic} items={figure.items} /> : <List className={`grid ${simpleComparison ? "reading-figure-pair gap-2" : `gap-x-8 sm:gap-y-3 ${grid}`}`}>
         {figure.items.map((item, index) => (
           <li key={item.label} className="relative min-w-0">
             <div className={`rounded-lg border border-frame bg-panel sm:p-4 ${simpleComparison ? "h-full px-2.5 py-3" : "p-3 sm:h-full"}`}>
-              <div className={simpleComparison ? "grid gap-1.5 sm:flex sm:items-center sm:gap-3" : "flex items-center gap-3"}>
+              <div className="flex items-center gap-3">
                 <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-panel-selected text-accent"><ConceptGlyph icon={item.icon} /></span>
                 <strong className="min-w-0 text-base leading-relaxed font-semibold">{figure.layout === "steps" ? <span className="mr-2 text-sm font-semibold text-muted tabular-nums">{index + 1}.</span> : null}{item.label}</strong>
               </div>

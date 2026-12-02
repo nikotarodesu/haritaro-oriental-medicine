@@ -24,9 +24,8 @@ export default async function ArticlesPage({ searchParams }: Props) {
     }
   }
 
-  const articles = ARTICLES.map(({ id, title, subtitle, category, readTime, summary, tags, author, contentMarkdown }) => ({
+  const articles = ARTICLES.map(({ id, title, subtitle, category, readTime, summary, tags, contentMarkdown }) => ({
     id, title, subtitle, category, readTime, summary, tags,
-    authorName: author.name,
     readingRevision: articleReadingRevision(contentMarkdown),
     readingHeadingIds: parseMarkdownBlocks(contentMarkdown).flatMap((block, index) => block.type === "h2" ? [`article-heading-${index}`] : []),
   }));

@@ -47,12 +47,12 @@ export default function LearnGuidePage() {
           <PublicReadingStart firstHref={readingUnits[0].href} className={`learning-option ${styles.primaryOption}`} />
           <a href="#learn-courses-heading" className={`learning-option ${styles.secondaryOption}`}>
             <span className="learning-option-icon"><List size={21} aria-hidden="true" /></span>
-            <span className="learning-option-label"><strong>講義から選ぶ</strong><span>全{readingUnits.length}講の目次</span></span>
+            <span className="learning-option-label"><strong>講義から選ぶ</strong><span>テーマ別の目次</span></span>
             <ArrowDown size={18} aria-hidden="true" />
           </a>
           <Link href="/learn/essentials" className={`learning-option ${styles.secondaryOption}`}>
             <span className="learning-option-icon"><LibraryBig size={21} aria-hidden="true" /></span>
-            <span className="learning-option-label"><strong>要点を図で見る</strong><span>陰陽や気・血・津液の要点</span></span>
+            <span className="learning-option-label"><strong>要点を図で見る</strong><span>陰陽・気血津液・五行など</span></span>
             <ArrowRight size={18} aria-hidden="true" />
           </Link>
         </nav>

@@ -22,7 +22,7 @@ export default function PedestalMoxaDiagram() {
       <path d="M143 33q-5-5 0-10t0-10m12 18q-5-6 0-11t0-11m12 24q-5-5 0-10t0-10" className="moxa-diagram-smoke" />
       <path d="M155 105v61m-6-7 6 7 6-7" className="moxa-diagram-heat" />
 
-      <path d="M188 70h35m-6 65h32M94 100h23l31 31m108 41h12l7 6" className="moxa-diagram-leaders" />
+      <path d="M188 70h35m-6 65h32M108 100h9l31 31m108 41h12l7 6" className="moxa-diagram-leaders" />
       <g className="moxa-diagram-labels">
         <text x="229" y="75">巻きもぐさ</text>
         <text x="255" y="140">紙の台座</text>

@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-require-imports -- This regression script runs in CommonJS. */
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
@@ -45,10 +46,17 @@ assert.throws(() => reading.articleReadingKey('https://example.com'));
 assert.equal(reading.readArticleReadingPosition({ 'settings:article-reading:other': position }, meta), null);
 
 const unchangedHeadings = [
-  ['science-of-meridians-network', '0a1b6846', '1f65844e', 'article-heading-6'],
-  ['science-of-qi-blood-fluid', 'ab46bfd6', '7b115f29', 'article-heading-31'],
+  ['science-of-meridians-network', '0a1b6846', 'fb409aae', 'article-heading-6'],
+  ['science-of-meridians-network', '1f65844e', 'fb409aae', 'article-heading-11'],
+  ['science-of-qi-blood-fluid', 'ab46bfd6', 'ac8de3f6', 'article-heading-31'],
+  ['science-of-qi-blood-fluid', '7b115f29', 'ac8de3f6', 'article-heading-12'],
   ['science-of-yinyang-gogyo', '9315f92e', '5a9674cb', 'article-heading-50'],
-  ['east-west-integrative-gerd-gastric', '49b7c9e3', '2fa667c0', 'article-heading-13'],
+  ['east-west-integrative-gerd-gastric', '49b7c9e3', 'a26ee6e3', 'article-heading-13'],
+  ['east-west-integrative-gerd-gastric', '2fa667c0', 'a26ee6e3', 'article-heading-6'],
+  ['science-of-abdominal-diagnosis', '2e1f70e6', '9083fe3e', 'article-heading-7'],
+  ['science-of-oriental-medicine-history', '4a9426c3', '3dc35e22', 'article-heading-22'],
+  ['science-of-pulse-diagnosis', '090fd1cc', '13eb8df2', 'article-heading-7'],
+  ['east-west-integrative-unified-theory', '69ae1aee', 'b61727c6', 'article-heading-6'],
 ];
 const savedBeforeCopyEdit = {};
 for (const [articleId, previousRevision, currentRevision, headingId] of unchangedHeadings) {
@@ -71,7 +79,7 @@ for (const [articleId, previousRevision, currentRevision, headingId] of unchange
   assert.equal(reading.validArticleReadingPosition({ ...previous, headingId: 'article-heading-99999' }, current), false, 'Unknown headings are rejected');
 }
 const migratedList = reading.readArticleReadingPositions(savedBeforeCopyEdit, catalog);
-assert.equal(migratedList.length, unchangedHeadings.length, 'The article list recovers all compatible positions');
+assert.equal(migratedList.length, Object.keys(savedBeforeCopyEdit).length, 'The article list recovers all compatible positions');
 for (const entry of migratedList) {
   const current = catalog.find(article => article.articleId === entry.articleId);
   assert.equal(entry.revision, current.revision);

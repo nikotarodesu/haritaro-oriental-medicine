@@ -113,6 +113,15 @@
 .study-diagram-matrix thead th { background: var(--accent-soft); }
 .study-diagram-matrix tbody th { background: var(--bg-washi); }
 
+@container (max-width: 23rem) {
+  .study-diagram-matrix, .study-diagram-matrix thead, .study-diagram-matrix tbody { display: block; }
+  .study-diagram-matrix tr { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .study-diagram-matrix[data-columns="3"] tr { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .study-diagram-matrix thead td { display: none; }
+  .study-diagram-matrix tbody th { grid-column: 1 / -1; padding-block: .3rem; }
+  .study-diagram-matrix tr > :nth-child(2) { border-inline-start: 0; }
+}
+
 .study-diagram-matrix-chips { display: grid; justify-items: start; gap: .3rem; }
 
 .study-diagram-chip {

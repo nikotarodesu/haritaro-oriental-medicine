@@ -69,12 +69,12 @@ export const ARTICLE_READING_GUIDES: Record<string, ArticleReadingGuide> = {
           title: "寒・熱と虚・実は別々に考える",
           layout: "triad",
           items: [
-            { label: "性質：寒・熱", description: "この学習例では、寒熱の観点では「寒」に分類します。", icon: "balance" },
+            { label: "性質：寒・熱", description: "この例で分かっているのは「寒」に当たることです。", icon: "balance" },
             { label: "病位：表・裏", description: "病位についての情報は、まだ示されていない。", icon: "compass" },
             { label: "盛衰：虚・実", description: "正気と邪気の盛衰についても、追加の所見が必要。", icon: "book" },
           ],
           caption: "伝統モデルの分類です。検査値や病名の対応表ではなく、症状の原因・緊急性は医学的に評価します。",
-          exercise: { prompt: "『寒』と整理しただけで、『表』『虚』も決まりますか？", answer: "決まりません。寒熱は性質、表裏は病位、虚実は盛衰という異なる観点です。三つの軸をそれぞれ確認し、同じ情報から一括して埋めないことが要点です。" },
+          exercise: { prompt: "『寒』と整理しただけで、『表』『虚』も決まりますか？", answer: "決まりません。寒熱は症状の性質、表裏は病位、虚実は正気と邪気の盛衰を表します。表裏と虚実を判断するには、それぞれに関わる所見が必要です。" },
         },
       },
       {

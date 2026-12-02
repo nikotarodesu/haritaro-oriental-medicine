@@ -24,7 +24,7 @@ export const ARTICLE_LEARNING_GUIDES: Record<string, ArticleLearningGuide> = {
     lectureId: 'lecture-yinyang-3', caseId: 'mixed-temperature',
     focus: '陰陽では何を比べるか、五行ではどの分類が支え合い、抑え合うかを確かめる。',
     limitation: '制御工学との対比は理解のための比喩であり、生理学的な同一性を示しません。',
-    summary: '陰陽は何を比べて決めるのか、五行ではどの要素が支え合い、抑え合うと考えるのかを、寒熱や相生・相剋の例で説明します。臓器の働きに関する現代医学の説明も区別して掲載しています。',
+    summary: '何を基準に「陰」や「陽」と呼ぶのでしょうか。寒と熱の例から考えます。五行では、木・火・土・金・水が互いを助ける「相生」と、抑える「相剋」の関係を図でたどります。',
   },
   'science-of-qi-blood-fluid': {
     lectureId: 'lecture-qiblood-1', caseId: 'fatigue-reasoning',
@@ -36,7 +36,7 @@ export const ARTICLE_LEARNING_GUIDES: Record<string, ArticleLearningGuide> = {
     lectureId: 'lecture-diagnosis-9', caseId: 'back-pain-referral',
     focus: '経絡図では道筋をたどります。論文では、体のどの部位で何を測ったかを確認します。',
     limitation: '神経や筋膜との類似だけで、経絡の走行や機能が実証されたとは言えません。',
-    summary: '十二正経・奇経八脈・絡脈の違いを図で確認します。腕などの上肢で、ツボと結合組織の境目が重なるかを調べた研究を読み、実際に観察した範囲と著者が立てた仮説を比べます。',
+    summary: '十二正経・奇経八脈・絡脈の違いを図で確認します。次に、腕のツボと結合組織の境目がどの程度重なるかを調べた研究を読み、観察の結果から著者がどんな仮説を立てたかを見ていきます。',
   },
   'science-of-acupoints-mechanotransduction': {
     lectureId: 'lecture-treatment-8', caseId: 'back-pain-referral',
@@ -48,7 +48,7 @@ export const ARTICLE_LEARNING_GUIDES: Record<string, ArticleLearningGuide> = {
     lectureId: 'lecture-diagnosis-6', caseId: 'mixed-temperature',
     focus: '同じ人の脈を診た二人が同じ特徴を記録したかと、その記録で病気を見分けられるかは、それぞれ調べ方が違います。',
     limitation: '脈の特徴だけでは個人の疾患や証を確定できません。',
-    summary: '脈の速さ、規則性、指を当てる強さなど、触れたときの条件と特徴をどう記録するか説明します。2人の評価者の記録を比べた原著を例に、記録の一致と診断の正確さを分けて考えます。',
+    summary: '脈の速さやリズムのほかに、指を当てた強さも記録します。同じ人の脈を診た2人の記録がどの程度一致したかを研究で確かめ、病気を見分けられるかを調べるには何が必要かを考えます。',
   },
   'science-of-abdominal-diagnosis': {
     lectureId: 'lecture-diagnosis-6', caseId: 'fatigue-reasoning',
@@ -72,13 +72,13 @@ export const ARTICLE_LEARNING_GUIDES: Record<string, ArticleLearningGuide> = {
     lectureId: 'lecture-treatment-1', caseId: 'fatigue-reasoning',
     focus: '生薬の働きの予測、漢方製剤を使った試験の結果、添付文書に載る注意点を読み分けます。',
     limitation: '成分の働きを予測するモデルだけでは、その製剤に効果があるか、個人に適した処方かは判断できません。',
-    summary: '漢方でいう証と、甘草などの生薬が処方の中でどう扱われるかを読みます。成分の作用を予測した研究、製剤を使った試験、添付文書で分かることを分け、同じ生薬の重複や副作用の確認につなげます。',
+    summary: '漢方の「証」とは何かを押さえ、生薬の成分がどう働くかを予測した研究と、漢方製剤を患者に使った試験を読みます。甘草を例に、複数の薬で同じ生薬が重ならないか、どんな副作用に注意するかを添付文書で確認します。',
   },
   'east-west-integrative-unified-theory': {
     lectureId: 'lecture-diagnosis-10', caseId: 'mixed-temperature',
     focus: '「夕方に首が重い」という訴えから、観察したこと、考えた原因、あとで比べる項目を書き分ける。',
     limitation: '原因を説明できそうでも、診断の正確さや治療の効果を知るには、それぞれを確かめる研究が必要です。',
-    summary: '症状や所見を記録すること、病名や証を考えること、治療後の変化を測ることを分けて説明します。同じ結果が得られるか、病気を見分けられるか、治療に役立つかを比べるための筆者の学習例です。',
+    summary: '「夕方に首が重い」という訴えを例に、本人の言葉、考えられる原因、次に確かめたいことを書き分けます。同じ所見を見た人の判断が一致するか、病気を見分けられるか、治療後に何が変わったかを確かめる方法も紹介します。',
   },
   'east-west-integrative-gerd-gastric': {
     lectureId: 'lecture-diagnosis-2', caseId: 'fatigue-reasoning',

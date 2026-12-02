@@ -74,7 +74,8 @@ for (const lectureId of publicLectures) {
     assert(diagram.columns.length >= 2 && diagram.columns.length <= 3, lectureId + ' readable matrix width');
     assert(diagram.columns.every(label => label.trim()), lectureId + ' names each column');
     assert(diagram.rows.every(row => row.label.trim() && row.cells.length === diagram.columns.length), lectureId + ' aligns each named row with the columns');
-    assert(html.includes('<table') && html.includes('<thead>') && html.includes('<tbody>'), lectureId + ' renders a semantic table');
+    assert(html.includes('<table') && html.includes('<thead role="rowgroup">') && html.includes('<tbody role="rowgroup">'), lectureId + ' renders a semantic table at narrow widths');
+    assert.equal((html.match(/<td\b[^>]*headers="/g) || []).length, diagram.rows.length * diagram.columns.length, lectureId + ' keeps row and column labels associated when rows reflow');
     assert.equal((html.match(/<th\b[^>]*scope="col"/g) || []).length, diagram.columns.length, lectureId + ' semantic column headers');
     assert.equal((html.match(/<th\b[^>]*scope="row"/g) || []).length, diagram.rows.length, lectureId + ' semantic row headers');
   } else if (diagram.layout === 'bars') {

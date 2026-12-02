@@ -1,3 +1,37 @@
+.not-prose[data-reading-figure] { container: reading-figure / inline-size; }
+.reading-graphic-track { display: none; }
+.reading-graphic-items { display: grid; gap: .65rem; }
+.reading-graphic-items > li { position: relative; display: grid; grid-template-columns: 2rem minmax(0, 1fr); align-items: start; gap: .65rem; }
+.reading-graphic-icon { display: grid; width: 2rem; height: 2rem; place-items: center; border: 1px solid var(--border-washi); border-radius: 50%; background: var(--bg-card); }
+[data-reading-graphic="timeline"] .reading-graphic-items > li:not(:last-child)::after,
+[data-reading-graphic="flow"] .reading-graphic-items > li:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  left: 1rem;
+  top: 2rem;
+  bottom: -.65rem;
+  border-inline-start: 1px solid var(--border-control);
+}
+[data-reading-graphic="timeline"] .reading-graphic-items > li:not(:last-child)::after { border-inline-start-style: dashed; }
+[data-reading-graphic="flow"] .reading-graphic-items > li:not(:last-child)::before {
+  content: "";
+  position: absolute;
+  left: calc(1rem - 2px);
+  bottom: -.4rem;
+  width: 5px;
+  height: 5px;
+  border-inline-end: 1px solid var(--border-control);
+  border-block-end: 1px solid var(--border-control);
+  transform: rotate(45deg);
+}
+@container reading-figure (min-width: 29rem) {
+  .reading-graphic-track { display: block; }
+  .reading-graphic-items { grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: .75rem; }
+  .reading-graphic-items > li { display: block; border-top: 1px solid var(--border-washi); padding-top: .5rem; }
+  .reading-graphic-icon, .reading-graphic-items > li::before, .reading-graphic-items > li::after { display: none; }
+  .reading-figure-pair { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
+}
+
 .reader-article {
   display: grid;
   gap: clamp(1rem, 2.8vw, 1.75rem);

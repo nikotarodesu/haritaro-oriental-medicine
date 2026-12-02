@@ -38,7 +38,12 @@ export default function PublicLectureReader({ id, article, series, references, r
   const diagram = getPublicLectureDiagram(id);
   const unit = getReadingUnitForLecture(id);
   const authoredLinks = article.links ?? [];
-  const links = [...authoredLinks, ...related.filter(link => !authoredLinks.some(authored => authored.href === link.href))];
+  const linkedInBody = new Set(article.sections.flatMap(section => section.links?.map(link => link.href) ?? []));
+  const links = [...authoredLinks, ...related].filter(({ href }) => {
+    if (linkedInBody.has(href)) return false;
+    linkedInBody.add(href);
+    return true;
+  });
 
   return (
     <article data-public-lecture={id} data-lecture-series={series} className="reader-article reader-article--lecture">
@@ -50,8 +55,9 @@ export default function PublicLectureReader({ id, article, series, references, r
         {unit && <Link href={readingPartHref(id)} className="ui-text-link">この節を含む講義を読む<ArrowRight aria-hidden="true" /></Link>}
       </header>
       <ReadingContents label="講義の目次" headings={[
-        ...contents,
-        ...(diagram ? [{ id: "lecture-diagram", label: "図解" }] : []),
+        ...contents.map((entry, index) => diagram && (diagram.afterSection ?? 1) === index + 1
+          ? { ...entry, diagram: { id: "lecture-diagram", label: diagram.title } }
+          : entry),
         ...(hasExercises ? [{ id: "lecture-supplements", label: "確認問題" }] : []),
         ...(id === approvedIntroId || references.length > 0 ? [{ id: "article-references-section", label: "出典" }] : []),
       ]} />
@@ -85,10 +91,7 @@ export default function PublicLectureReader({ id, article, series, references, r
           </ul>
         </section>
       ) : (
-        <ArticleReferences
-          references={references}
-          scopeNote="用語の定義、学習例の背景、研究結果は、資料ごとの参照範囲を確認してください。"
-        />
+        <ArticleReferences references={references} />
       )}
       <AuthorSupervisorCard />
     </article>

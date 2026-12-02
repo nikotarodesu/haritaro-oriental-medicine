@@ -1,9 +1,6 @@
-"use client";
-
-import React, { useState } from "react";
 import Link from "next/link";
-import { BookOpen, ExternalLink, ChevronDown, ChevronUp, FileText } from "lucide-react";
-import { ResolvedReference } from "@/types/references";
+import { ChevronDown, ExternalLink } from "lucide-react";
+import type { ResolvedReference } from "@/types/references";
 
 interface ArticleReferencesProps {
   references: ResolvedReference[];
@@ -12,219 +9,89 @@ interface ArticleReferencesProps {
   scopeNote?: string;
 }
 
-export default function ArticleReferences({
-  references,
-  title = "参考文献・出典と確認範囲",
-  defaultExpanded = true,
-  scopeNote,
-}: ArticleReferencesProps) {
-  const [isExpanded, setIsExpanded] = useState(defaultExpanded);
+const referenceTypes = {
+  paper: "研究論文",
+  classic: "古典・伝統資料",
+  guideline: "公的資料・診療指針",
+  book: "書籍",
+  review: "レビュー論文",
+};
 
-  if (!references || references.length === 0) {
-    return null;
-  }
+function referenceStatus(ref: ResolvedReference) {
+  if (ref.bibliographyStatus === "retracted") return "撤回された論文";
+  if (ref.claimsStatus === "do-not-use") return "本文の根拠としては使用していません";
+  if (ref.bibliographyStatus === "conflict") return "書誌情報に不一致あり";
+  if (ref.bibliographyStatus === "unverified") return "書誌情報は未確認";
+  if (ref.claimsStatus === "source-checked") return "参照箇所を確認";
+  if (ref.bibliographyStatus === "matched") return "書誌情報を照合";
+}
+
+export default function ArticleReferences({
+  references, title = "参考文献", defaultExpanded = true, scopeNote,
+}: ArticleReferencesProps) {
+  if (!references?.length) return null;
+  const firstStatus = referenceStatus(references[0]);
+  const firstDate = references[0].sourceCheckedAt;
+  const commonStatus = references.length > 1 && (firstStatus === "参照箇所を確認" || firstStatus === "書誌情報を照合")
+    && references.every(ref => referenceStatus(ref) === firstStatus) ? firstStatus : undefined;
+  const commonDate = references.length > 1 && firstDate && references.every(ref => ref.sourceCheckedAt === firstDate)
+    ? firstDate : undefined;
 
   return (
-    <section
-      id="article-references-section"
-      className="scroll-mt-28 mt-12 pt-8 border-t-2 border-[#E5DEC9] dark:border-[#263542] transition-colors"
-      aria-labelledby="references-heading"
-    >
-      <div className="bg-panel rounded-2xl border border-frame overflow-hidden">
-        {/* ヘッダー */}
-        <div
-          role="button"
-          tabIndex={0}
-          aria-expanded={isExpanded}
-          onKeyDown={(event) => { if (event.key === "Enter" || event.key === " ") { event.preventDefault(); setIsExpanded(!isExpanded); } }}
-          onClick={() => setIsExpanded(!isExpanded)}
-          className="p-3.5 sm:p-5 flex items-center justify-between cursor-pointer select-none bg-page hover:bg-panel-selected transition-colors"
-        >
-          <div className="min-w-0 flex items-center gap-2 sm:gap-2.5">
-            <div className="w-7 h-7 sm:w-8 sm:h-8 rounded-xl bg-panel-selected text-accent flex items-center justify-center shrink-0">
-              <BookOpen className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
-            </div>
-            <div className="min-w-0">
-              <div className="flex items-center gap-2">
-                <h3
-                  id="references-heading"
-                  className="font-serif text-base sm:text-lg font-bold text-ink"
-                >
-                  {title}
-                </h3>
-                <span className="shrink-0 text-sm tabular-nums text-muted">
-                  {references.length}件
-                </span>
-              </div>
-              <p className="text-sm leading-relaxed text-muted mt-1">
-                論文・古典・診療指針では根拠の種類と適用範囲が異なります
-              </p>
-            </div>
-          </div>
-
-          <div className="shrink-0 flex items-center gap-2 text-sm font-semibold text-muted">
-            <span className="hidden sm:inline">{isExpanded ? "閉じる" : "一覧を表示"}</span>
-            {isExpanded ? (
-              <ChevronUp className="w-4 h-4 text-accent" />
-            ) : (
-              <ChevronDown className="w-4 h-4 text-accent" />
-            )}
-          </div>
-        </div>
-
-        {/* 参考文献カード一覧 */}
-        {isExpanded && (
-          <div className="p-3 sm:p-6 space-y-3 sm:space-y-4 divide-y divide-[#EBE4D5] dark:divide-[#22303D]">
-            {scopeNote && <p className="text-sm leading-relaxed text-muted" data-reference-scope>{scopeNote}</p>}
-            {references.map((ref) => {
-              const authorsText = Array.isArray(ref.authors)
-                ? ref.authors.length > 3
-                  ? `${ref.authors[0]} et al.`
-                  : ref.authors.join(", ")
-                : ref.authors;
-
-              return (
-                <article
-                  key={ref.id}
-                  id={ref.anchorId}
-                  className="pt-4 sm:pt-5 first:pt-0 scroll-mt-28"
-                >
-                  <div className="flex items-start gap-3">
-                    {/* 番号バッジ */}
-                    <div className="shrink-0 mt-0.5">
-                      <span className="inline-flex items-center justify-center w-7 h-7 rounded-lg bg-panel-selected text-accent font-mono font-bold text-sm">
-                        {ref.index}
-                      </span>
-                    </div>
-
-                    {/* 文献詳細情報 */}
-                    <div className="min-w-0 flex-1 space-y-3 text-sm [overflow-wrap:anywhere]">
-                      {/* タグと種別 */}
-                      <div className="flex flex-wrap items-center gap-2">
-                        {ref.type && (
-                          <span className="text-sm px-2.5 py-1 rounded-full bg-page text-muted font-medium">
-                            {ref.type === "paper"
-                              ? "研究論文"
-                              : ref.type === "classic"
-                              ? "古典・伝統資料"
-                              : ref.type === "guideline"
-                              ? "公的資料・ガイドライン"
-                              : ref.type === "book"
-                              ? "書籍・成書"
-                              : ref.type}
-                          </span>
-                        )}
-
-                        {ref.studyDesign && (
-                          <span className="text-sm px-2.5 py-1 rounded-full bg-[#FCF4EB] dark:bg-[#2A2117] text-warm font-medium">
-                            {ref.studyDesign}
-                          </span>
-                        )}
-
-                        {ref.sampleSize && (
-                          <span className="text-sm text-muted">
-                            n={ref.sampleSize.toLocaleString()}
-                          </span>
-                        )}
-                      </div>
-
-                      {/* タイトル */}
-                      {ref.bibliographyStatus && <p className="text-sm leading-relaxed text-muted">
-                        {ref.bibliographyStatus === 'matched'
-                          ? (ref.claimsStatus === 'source-checked' ? '参照した内容を下に記載しています。' : '著者・題名・掲載先を確認した資料です。')
-                          : (ref.bibliographyStatus === 'retracted' ? '撤回された論文です。' : '書誌情報は出典側でご確認ください。')}
-                      </p>}
-                      {ref.sourceCheckedAt && <p className="text-sm text-muted">資料確認日：<time dateTime={ref.sourceCheckedAt}>{ref.sourceCheckedAt}</time></p>}
-                      <div>
-                        <h4 className="font-serif text-base font-bold text-ink leading-relaxed">
-                          {ref.title}
-                        </h4>
-                        {ref.originalTitle && ref.originalTitle !== ref.title && (
-                          <p className="font-sans text-sm leading-relaxed text-muted italic mt-1">
-                            {ref.originalTitle}
-                          </p>
-                        )}
-                      </div>
-
-                      {/* 著者・ジャーナル・出版社・年 */}
-                      <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-muted text-sm leading-relaxed">
-                        {authorsText && <span>著者: {authorsText}</span>}
-                        <span className="font-semibold text-[#232826] dark:text-[#E6EFEA]">
-                          {ref.source}
-                        </span>
-                        {ref.year && <span>({ref.year}{typeof ref.year === "number" ? "年" : ""})</span>}
-                        {ref.pmid && (
-                          <span className="font-mono text-accent">
-                            PMID: {ref.pmid}
-                          </span>
-                        )}
-                        {ref.doi && (
-                          <span className="font-mono text-muted">
-                            DOI: {ref.doi}
-                          </span>
-                        )}
-                        {ref.isbn && (
-                          <span className="font-mono text-muted">
-                            ISBN: {ref.isbn}
-                          </span>
-                        )}
-                      </div>
-
-                      {/* 臨床知見・エビデンス要約 */}
-                      {ref.note && (
-                        <div className="pl-3 border-l-2 border-frame text-base text-ink leading-relaxed">
-                          <span className="font-bold text-accent inline-flex items-center gap-1 mr-1">
-                            <BookOpen className="w-3.5 h-3.5" />
-                            <span>参照した内容・適用範囲:</span>
-                          </span>
-                          <span>{ref.note}</span>
-                        </div>
-                      )}
-
-                      {/* 出典への外部リンクと古典ライブラリ */}
-                      <div className="pt-1 flex flex-wrap items-center gap-2">
-                        {ref.libraryUrl && (
-                          <Link
-                            href={ref.libraryUrl}
-                            style={{ minHeight: 44 }}
-                            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-panel-selected border border-frame hover:border-accent text-accent hover:bg-[#DCECE5] dark:hover:bg-[#1E362D] text-sm font-bold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 group"
-                            title="古典ライブラリで掲載条文・解説と確認状況を読む"
-                          >
-                            <BookOpen className="w-3.5 h-3.5 text-accent" />
-                            <span>古典の掲載文・確認状況を見る</span>
-                            <ExternalLink className="w-3 h-3 group-hover:translate-x-0.5 transition-transform" />
-                          </Link>
-                        )}
-
-                        {ref.url && (
-                          <a
-                            href={ref.url}
-                            style={{ minHeight: 44 }}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#FAF8F5] dark:bg-[#1C2834] border border-[#D8CFC0] dark:border-[#2E4254] hover:border-accent text-accent hover:bg-[#EBF3EF] dark:hover:bg-[#15232F] text-sm font-bold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 group"
-                          >
-                            <FileText className="w-3.5 h-3.5" />
-                            <span>
-                              {ref.pmid
-                                ? "PubMed で論文詳細を見る"
-                                : ref.doi
-                                ? "DOI 論文原著を開く"
-                                : "出典文献を開く"}
-                            </span>
-                            <ExternalLink className="w-3 h-3 group-hover:translate-x-0.5 transition-transform" />
-                          </a>
-                        )}
-                      </div>
-                    </div>
-                  </div>
-                </article>
-              );
-            })}
-          </div>
-        )}
-
-      </div>
+    <section id="article-references-section" className="scroll-mt-28 border-t border-frame pt-4" aria-labelledby="references-heading">
+      <details className="group" open={defaultExpanded}>
+        <summary className="cursor-pointer list-none text-accent focus-visible:outline-2">
+          <h2 id="references-heading" className="flex min-h-11 items-center gap-2 py-2 font-serif text-lg font-bold text-ink">
+            {title}<span className="font-sans text-sm font-normal tabular-nums text-muted">{references.length}件</span>
+            <ChevronDown aria-hidden="true" size={18} className="ms-auto shrink-0 group-open:rotate-180" />
+          </h2>
+        </summary>
+        {scopeNote && <p className="my-2 text-sm leading-relaxed text-muted" data-reference-scope>{scopeNote}</p>}
+        {(commonStatus || commonDate) && <p className="my-2 flex flex-wrap gap-x-2 text-sm text-muted">
+          <span>全{references.length}件</span>{commonStatus && <span>{commonStatus}</span>}
+          {commonDate && <span>確認日 <time dateTime={commonDate}>{commonDate}</time></span>}
+        </p>}
+        <ol className="divide-y divide-frame">
+          {references.map(ref => {
+            const authors = Array.isArray(ref.authors)
+              ? ref.authors.length > 3 ? ref.authors[0] + " et al." : ref.authors.join(", ")
+              : ref.authors;
+            const status = commonStatus ? undefined : referenceStatus(ref);
+            const date = commonDate ? undefined : ref.sourceCheckedAt;
+            return (
+              <li id={ref.anchorId} key={ref.id} className="scroll-mt-28 space-y-2 py-4 [overflow-wrap:anywhere]">
+                <div className="flex items-baseline gap-2">
+                  <span className="shrink-0 font-mono text-sm tabular-nums text-muted">{ref.index}.</span>
+                  <h3 className="min-w-0 font-serif text-base font-bold leading-relaxed text-ink">
+                    {ref.url ? <a href={ref.url} target="_blank" rel="noopener noreferrer" className="text-accent underline decoration-1 underline-offset-4">
+                      {ref.title}<ExternalLink aria-hidden="true" size={14} className="ms-1 inline" />
+                    </a> : ref.title}
+                  </h3>
+                </div>
+                {ref.originalTitle && ref.originalTitle !== ref.title && (
+                  <p className="text-sm italic leading-relaxed text-muted">{ref.originalTitle}</p>
+                )}
+                <div className="flex flex-wrap items-baseline gap-x-2 gap-y-1 text-sm leading-relaxed text-muted">
+                  {ref.type && <span>{referenceTypes[ref.type] ?? ref.type}</span>}
+                  {ref.studyDesign && <span>{ref.studyDesign}</span>}
+                  {ref.sampleSize != null && <span>n={ref.sampleSize.toLocaleString()}</span>}
+                  {authors && <span>{authors}</span>}
+                  {ref.source && ref.source !== ref.title && <span>{ref.source}</span>}
+                  {ref.year && <span>{ref.year}{typeof ref.year === "number" ? "年" : ""}</span>}
+                </div>
+                {ref.note && <p className="border-s-2 border-frame ps-3 leading-relaxed text-ink">{ref.note}</p>}
+                {(status || date) && <p className="flex flex-wrap gap-x-2 text-sm text-muted">
+                  {status && <span>{status}</span>}{date && <span>確認日 <time dateTime={date}>{date}</time></span>}
+                </p>}
+                {(ref.pmid || ref.doi || ref.isbn) && <div className="flex flex-wrap gap-x-3 text-sm text-muted">
+                  {ref.pmid && <span>PMID {ref.pmid}</span>}{ref.doi && <span>DOI {ref.doi}</span>}{ref.isbn && <span>ISBN {ref.isbn}</span>}
+                </div>}
+                {ref.libraryUrl && <Link href={ref.libraryUrl} className="ui-text-link min-h-11">古典ライブラリで該当箇所を読む</Link>}
+              </li>
+            );
+          })}
+        </ol>
+      </details>
     </section>
   );
 }

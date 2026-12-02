@@ -23,7 +23,7 @@ export const supportingLectureDiagrams: Readonly<Partial<Record<string, Supporti
     title: "同じ肩のつらさでも、戻りたい場面は違う",
     illustration: "daily-goals",
     layout: "compare",
-    items: [["眠る", "夜中に目が覚める人は、夜に眠れるようになりたい。"], ["会議に出る", "途中で立ちたくなる人は、最後まで座って会議に出たい。"]],
+    items: [["眠る", "肩のつらさで夜中に目が覚めず、朝まで眠りたい。"], ["会議に出る", "肩がつらくて席を立つことなく、最後まで会議に出たい。"]],
   },
   "lecture-intro-3": {
     anchor: "intro-finding-and-interpretation",

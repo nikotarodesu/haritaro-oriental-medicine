@@ -17,17 +17,21 @@ const PREFIX = 'settings:article-reading:';
 const ARTICLE_ID = /^[a-z0-9-]{1,80}$/;
 const HEADING_ID = /^article-heading-\d{1,5}$/;
 // These exact editorial revisions preserve the existing heading anchors.
-const compatibleRevisions: ReadonlyMap<string, readonly [previous: string, current: string]> = new Map([
-  ['science-of-meridians-network', ['0a1b6846', '1f65844e']],
-  ['science-of-qi-blood-fluid', ['ab46bfd6', '7b115f29']],
-  ['science-of-yinyang-gogyo', ['9315f92e', '5a9674cb']],
-  ['east-west-integrative-gerd-gastric', ['49b7c9e3', '2fa667c0']],
+const compatibleRevisions: ReadonlyMap<string, { current: string; previous: readonly string[] }> = new Map([
+  ['science-of-meridians-network', { current: 'fb409aae', previous: ['0a1b6846', '1f65844e'] }],
+  ['science-of-qi-blood-fluid', { current: 'ac8de3f6', previous: ['ab46bfd6', '7b115f29'] }],
+  ['science-of-yinyang-gogyo', { current: '5a9674cb', previous: ['9315f92e'] }],
+  ['east-west-integrative-gerd-gastric', { current: 'a26ee6e3', previous: ['49b7c9e3', '2fa667c0'] }],
+  ['science-of-abdominal-diagnosis', { current: '9083fe3e', previous: ['2e1f70e6'] }],
+  ['science-of-oriental-medicine-history', { current: '3dc35e22', previous: ['4a9426c3'] }],
+  ['science-of-pulse-diagnosis', { current: '13eb8df2', previous: ['090fd1cc'] }],
+  ['east-west-integrative-unified-theory', { current: 'b61727c6', previous: ['69ae1aee'] }],
 ]);
 
 function acceptsRevision(saved: unknown, metadata: ArticleReadingMetadata): boolean {
   if (saved === metadata.revision) return true;
-  const pair = compatibleRevisions.get(metadata.articleId);
-  return pair !== undefined && saved === pair[0] && metadata.revision === pair[1];
+  const revisions = compatibleRevisions.get(metadata.articleId);
+  return revisions?.current === metadata.revision && typeof saved === 'string' && revisions.previous.includes(saved);
 }
 
 /** Compute on the server; only the short revision and public heading IDs enter client props. */

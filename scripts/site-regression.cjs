@@ -36,23 +36,13 @@ const { CURRICULUM_DATA } = load('src/data/curriculumData');
 const { CURRICULUM_QUIZZES } = load('src/data/curriculumQuizzes');
 const { PROGRESSIVE_CASES } = load('src/data/progressiveCases');
 const lectureIds=new Set(CURRICULUM_DATA.flatMap(chapter=>chapter.lectures).map(lecture=>lecture.id));
-const additionalResearchArticles = new Set(['science-of-pulse-diagnosis', 'science-of-abdominal-diagnosis', 'science-of-tongue-diagnosis', 'science-of-kampo-network-pharmacology', 'east-west-integrative-gerd-gastric']);
-const updatedArticleComparisons = new Set(['science-of-yinyang-gogyo', 'science-of-pulse-diagnosis']);
 const fourCommandReview = 'four-command-points-review';
-const copyRevisedArticles = [fourCommandReview, 'science-of-pulse-diagnosis', 'science-of-abdominal-diagnosis',
-  'science-of-acupoints-mechanotransduction', 'science-of-meridians-network', 'east-west-integrative-unified-theory'];
-const articleRevisions = new Map([
-  ...Array.from(additionalResearchArticles, id => [id, '2026-11-23']),
-  ...Array.from(updatedArticleComparisons, id => [id, '2026-11-24']),
-  ...copyRevisedArticles.map(id => [id, '2026-11-25']),
-  ...['science-of-meridians-network', 'science-of-qi-blood-fluid', 'science-of-yinyang-gogyo', 'east-west-integrative-gerd-gastric'].map(id => [id, '2026-11-26']),
-]);
 for(const article of ARTICLES) {
  const guide=ARTICLE_LEARNING_GUIDES[article.id]; assert(guide,article.id);
  assert(lectureIds.has(guide.lectureId),article.id+' lecture'); assert(CURRICULUM_QUIZZES[guide.lectureId],article.id+' quiz');
  assert(PROGRESSIVE_CASES.some(c=>c.id===guide.caseId),article.id+' case');
  assert.equal(article.summary,guide.summary);
- assert.equal(article.updatedAt, articleRevisions.get(article.id) ?? '2026-11-20', article.id);
+ assert.equal(article.updatedAt, '2026-12-02', article.id);
 }
 const { GLOSSARY_TERMS } = load('src/data/glossaryData');
 const terms=Object.values(GLOSSARY_TERMS); assert.equal(new Set(terms.map(term=>term.term)).size,terms.length);
@@ -83,21 +73,15 @@ assert.equal(new Set(NATURAL_JAPANESE_EDITORIAL_REVISIONS).size, 93);
 for(const lectureId of NATURAL_JAPANESE_EDITORIAL_REVISIONS) assert(lectureIds.has(lectureId), lectureId);
 const dateAt = pathname => sitemap.find(page=>new URL(page.url).pathname===pathname)?.lastModified.toISOString().slice(0,10);
 const { getPublicLectureSeries } = load('src/data/publicLectures/index');
-const { READING_LECTURES_REVISED_AT, readingUnits } = load('src/data/publicLectures/readingUnits');
+const { readingUnits } = load('src/data/publicLectures/readingUnits');
 for (const lectureId of lectureIds) {
   const date = dateAt(`/curriculum/${lectureId}`);
-  const expected = ['lecture-diagnosis-11', 'lecture-practice-8'].includes(lectureId) ? '2026-11-25'
-    : lectureId === 'lecture-treatment-9' ? '2026-11-23' : '2026-11-20';
-  assert.equal(date, getPublicLectureSeries(lectureId) === 'reading' ? undefined : expected, lectureId);
+  assert.equal(date, getPublicLectureSeries(lectureId) === 'reading' ? undefined : '2026-12-02', lectureId);
 }
-const revisedLecturePaths = {
-  '/learn/lectures/body-functions': '2026-11-24',
-  '/learn/lectures/meridians-and-points': '2026-11-24',
-  '/learn/lectures/reading-evidence': '2026-11-25',
-  ...Object.fromEntries(['yin-yang-basics', 'zangfu-basics', 'five-elements', 'qi-blood-and-patterns', 'assessment-frameworks'].map(slug => ['/learn/lectures/' + slug, '2026-11-25'])),
-  ...Object.fromEntries(['daily-and-seasonal-changes', 'qi-blood-and-patterns', 'how-patterns-change', 'assessment-basics', 'assessment-frameworks', 'principles-and-goals'].map(slug => ['/learn/lectures/' + slug, '2026-11-26'])),
-};
-for (const unit of readingUnits) assert.equal(dateAt(unit.href), revisedLecturePaths[unit.href] ?? READING_LECTURES_REVISED_AT, unit.href);
+for (const unit of readingUnits) assert.equal(dateAt(unit.href), '2026-12-02', unit.href);
+for (const path of ['/learn', '/curriculum', '/articles', '/learn/acupuncture', '/learn/acupuncture/research']) {
+  assert.equal(dateAt(path), '2026-12-02', path);
+}
 const { KEY_POINT_TYPES_GUIDE } = load('src/data/tsubo/keyPointTypes');
 const { EXTRA_POINTS, EXTRA_POINTS_PATH } = load('src/data/tsubo/extraPoints');
 const { ALL_ACUPOINTS } = load('src/data/tsubo/index');
@@ -126,8 +110,8 @@ for (const pair of featuredPairs) {
 const { KIKEI_VESSELS } = load('src/data/kikeiData');
 const revisedThisRound = new Set([
   '/', '/symptoms', '/clinical', '/cases', '/cases/case-01-headache-liver-fire',
-  '/learn', '/learn/essentials', '/curriculum', '/learn/review', '/library',
-  '/articles', '/updates', ...KIKEI_VESSELS.map(vessel => '/kikei/' + vessel.slug),
+  '/learn/essentials', '/learn/review', '/library',
+  '/updates', ...KIKEI_VESSELS.map(vessel => '/kikei/' + vessel.slug),
 ]);
 for (const pathname of revisedThisRound) assert.equal(dateAt(pathname), '2026-11-27', pathname);
 const { SYMPTOMS } = load('src/data/symptomData');
@@ -135,17 +119,15 @@ for (const pathname of ['/glossary', '/kikei', '/diagnosis', ...SYMPTOMS.map(gui
   assert.equal(dateAt(pathname), '2026-11-26', pathname);
 }
 for (const pathname of [
-  '/about', '/clinical/symptoms/headache', '/learn/acupuncture', '/learn/acupuncture/research',
+  '/about', '/clinical/symptoms/headache',
   '/simulator', '/safety', '/practice/haiketsu',
 ]) assert.equal(dateAt(pathname), '2026-11-25', pathname);
-const { ACUPUNCTURE_RESEARCH, acupunctureResearchHref } = load('src/config/acupunctureLearning');
+const { acupunctureResearchHref } = load('src/config/acupunctureLearning');
 const { ACUPUNCTURE_RESEARCH_ARTICLES } = load('src/data/acupunctureResearch');
 for (const article of ACUPUNCTURE_RESEARCH_ARTICLES) {
   const route = acupunctureResearchHref(article.slug);
   const knownSources = new Set(article.sources.map(source => source.id));
-  const revisedSources = ['migraine-prevention', 'postoperative-nausea', 'pattern-diagnosis-agreement'].includes(article.slug);
-  const revisedText = ['anticoagulants-and-bleeding', 'knee-osteoarthritis', 'urinary-incontinence'].includes(article.slug);
-  assert.equal(dateAt(route), revisedText ? '2026-11-26' : revisedSources ? '2026-11-25' : ACUPUNCTURE_RESEARCH.revisedAt, route + ' sitemap revision');
+  assert.equal(dateAt(route), '2026-12-02', route + ' sitemap revision');
   assert.equal(knownSources.size, article.sources.length, route + ' source IDs are unique');
   assert(article.sources.every(source => new URL(source.url).protocol === 'https:' && source.scope), route + ' direct sources and their scope');
   assert(article.sections.every(section => (section.sources.length > 0 || section.exercise) && section.sources.every(id => knownSources.has(id))), route + ' evidence sections cite originals and uncovered fictional exercises stay distinct');
@@ -154,9 +136,6 @@ assert(!sitemap.some(page => ['/pricing','/notes','/auth/login','/account/subscr
 assert(!sitemap.some(page => new URL(page.url).pathname === '/learn/courses'), 'The merged course index redirects to the learning home instead of appearing in the sitemap');
 assert(!sitemap.some(page => new URL(page.url).pathname === '/kokushi'), 'The retired exam landing page is no longer an indexable sitemap destination');
 for(const article of ARTICLES) assert.equal(sitemap.find(page=>new URL(page.url).pathname===`/articles/${article.id}`).lastModified.toISOString().slice(0,10),article.updatedAt);
-for (const articleId of additionalResearchArticles) {
-  assert.equal(dateAt(`/articles/${articleId}`), articleRevisions.get(articleId), articleId + ' reflects the latest revision in the public sitemap');
-}
 const { LEARNING_COURSES, getCourseProgress } = load('src/data/learningCourses');
 const { CURRICULUM_TOTAL_CHAPTERS } = load('src/data/curriculumOutline');
 assert.equal(new Set(LEARNING_COURSES.map(course=>course.slug)).size, CURRICULUM_TOTAL_CHAPTERS);

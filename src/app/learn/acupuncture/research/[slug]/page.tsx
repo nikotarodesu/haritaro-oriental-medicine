@@ -45,36 +45,30 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   };
 }
 
-function ResearchComparison({ comparison, sources }: {
+function ResearchComparison({ comparison }: {
   comparison: NonNullable<AcupunctureResearchArticle["comparison"]>;
-  sources: AcupunctureResearchArticle["sources"];
 }) {
   return (
     <figure id="study-comparison" className={styles.comparison}>
-      <table aria-describedby="study-comparison-note">
+      <table role="table" aria-describedby="study-comparison-note">
         <caption>{comparison.caption}</caption>
-        <thead>
-          <tr><th scope="col">対象</th><th scope="col">測ったもの</th><th scope="col">評価時点</th></tr>
+        <thead role="rowgroup">
+          <tr role="row"><th role="columnheader" scope="col">対象</th><th role="columnheader" scope="col">測ったもの</th><th role="columnheader" scope="col">評価時点</th></tr>
         </thead>
-        <tbody>
+        <tbody role="rowgroup">
           {comparison.rows.map(row => (
-            <tr key={row.sectionId}>
-              <th scope="row">
+            <tr role="row" key={row.sectionId}>
+              <th role="rowheader" scope="row">
                 <a href={`#${row.sectionId}`} className="ui-text-link">{row.participants}</a>
               </th>
-              <td>{row.measure}</td>
-              <td>{row.time}</td>
+              <td role="cell"><span className={styles.mobileColumn} aria-hidden="true">測ったもの</span>{row.measure}</td>
+              <td role="cell"><span className={styles.mobileColumn} aria-hidden="true">評価時点</span>{row.time}</td>
             </tr>
           ))}
         </tbody>
       </table>
       <figcaption>
         <p id="study-comparison-note">{comparison.note}</p>
-        <ul className={styles.sourceLinks} aria-label="表の出典">
-          {sources.filter(source => comparison.rows.some(row => row.sourceId === source.id)).map(source => (
-            <li key={source.id}><a href={source.url} className="ui-text-link" data-analytics-action="topic_source">{source.label}<ExternalLink size={14} aria-hidden="true" /></a></li>
-          ))}
-        </ul>
       </figcaption>
     </figure>
   );
@@ -137,7 +131,7 @@ export default async function AcupunctureResearchPage({ params }: Props) {
           </ul>
         </nav>
         <div className={styles.articleBody}>
-          {article.comparison && <ResearchComparison comparison={article.comparison} sources={article.sources} />}
+          {article.comparison && <ResearchComparison comparison={article.comparison} />}
           {article.sections.map(section => (
             <section key={section.id} id={section.id} className={styles.studySection} aria-labelledby={`${section.id}-title`}>
               <h2 id={`${section.id}-title`}>{section.title}</h2>
@@ -159,24 +153,28 @@ export default async function AcupunctureResearchPage({ params }: Props) {
                 </div>
               )}
               {section.sources.length > 0 && (
-                <ul className={styles.sourceLinks} aria-label="この節の出典">
-                  {article.sources.filter(source => section.sources.includes(source.id)).map(source => (
-                    <li key={source.id}><a href={source.url} className="ui-text-link" data-analytics-action="topic_source">{source.label}<ExternalLink size={14} aria-hidden="true" /></a></li>
-                  ))}
-                </ul>
+                <div className={styles.citations}>
+                  <span aria-hidden="true">出典</span>
+                  <ul aria-label="この節の出典">
+                    {article.sources.map((source, index) => section.sources.includes(source.id) && (
+                      <li key={source.id}><a href={`#source-${source.id}`} aria-label={`出典${index + 1}　${source.label}`}>{index + 1}</a></li>
+                    ))}
+                  </ul>
+                </div>
               )}
             </section>
           ))}
           <section id="sources" className={`${styles.studySection} ${styles.sourceSection}`} aria-labelledby="research-sources-title">
             <h2 id="research-sources-title"><BookOpen size={20} aria-hidden="true" />出典と確認した範囲</h2>
-            <ul className={styles.sources}>
-              {article.sources.map(source => (
-                <li id={`source-${source.id}`} key={source.id}>
+            <ol className={styles.sources}>
+              {article.sources.map((source, index) => (
+                <li id={`source-${source.id}`} key={source.id} tabIndex={-1}>
+                  <span className={styles.refNumber} aria-hidden="true">{index + 1}</span>
                   <a href={source.url} className="ui-text-link break-words" data-analytics-action="topic_source">{source.label}<ExternalLink size={15} aria-hidden="true" /></a>
                   <p className="page-muted">{source.scope}</p>
                 </li>
               ))}
-            </ul>
+            </ol>
           </section>
           <section className={styles.studySection} aria-labelledby="research-related-title">
             <h2 id="research-related-title">あわせて読む</h2>

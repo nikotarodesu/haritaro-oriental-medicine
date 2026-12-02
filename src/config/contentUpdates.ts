@@ -1,4 +1,5 @@
 import { CURRICULUM_CHAPTERS_META } from '@/data/curriculumOutline';
+import { readingUnits } from '@/data/publicLectures/readingUnitCatalog';
 import { LEARNING_COURSES } from '@/data/learningCourses';
 import { KIKEI_VESSELS } from '@/data/kikeiData';
 import { SYMPTOMS } from '@/data/symptomData';
@@ -342,6 +343,15 @@ export const PAGE_REVISIONS: Record<string, string> = {
   ...Object.fromEntries([
     '/tsubo', '/tsubo/compare', ACUPOINT_PAIRS_PATH, '/tsubo/names', '/tsubo/practice', '/tsubo/basics/bone-cun',
   ].map(route => [route, ATLAS_READABILITY_REVISED_AT])),
+  ...Object.fromEntries([
+    '/learn', '/curriculum', '/articles', ACUPUNCTURE_GUIDE.href, ACUPUNCTURE_RESEARCH.href,
+    ...CURRICULUM_CHAPTERS_META.flatMap(chapter => chapter.lectureIds.map(id => '/curriculum/' + id)),
+    ...readingUnits.map(unit => unit.href),
+    ...ARTICLE_EDITORIAL_REVISIONS.map(id => '/articles/' + id), FOUR_COMMAND_REVIEW_HREF,
+    ...['low-back-pain-sciatica', 'postoperative-nausea', 'adverse-events', 'pattern-diagnosis-agreement',
+      'knee-osteoarthritis', 'migraine-prevention', 'anticoagulants-and-bleeding', 'radiation-dry-mouth',
+      'urinary-incontinence', 'moxibustion-knee-pain', 'aromatase-inhibitor-joint-pain'].map(acupunctureResearchHref),
+  ].map(route => [route, '2026-12-02'])),
 };
 export const SITE_UPDATES: readonly {
   date: string;

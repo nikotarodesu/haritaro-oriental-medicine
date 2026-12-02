@@ -3,7 +3,7 @@ import { Metadata } from "next";
 import React from "react";
 
 const title = seriesPageTitle("東洋医学の図解記事｜陰陽五行・気血津液・経絡・四診", "reading");
-const description = "陰陽五行、気・血・津液、経絡・経穴、脈診・舌診などを図解で学ぶ12の解説記事。要点から本文、関連講義と確認クイズへ進めます。伝統的な説明と研究知見を区別し、出典と確認範囲を掲載しています。";
+const description = "陰陽五行、気・血・津液、経絡・経穴、脈診・舌診を図で学べます。古典ではどう説明されているのか、研究では誰を対象に何を測ったのかを、記事ごとに出典とともに紹介します。";
 
 export const metadata: Metadata = {
   title,

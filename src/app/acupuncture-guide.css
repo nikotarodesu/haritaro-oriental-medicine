@@ -150,7 +150,7 @@
 .acupuncture-tool-parts dt { color: var(--tool-accent); }
 .acupuncture-tool-parts rt { color: var(--text-secondary); font-size: .63em; }
 .acupuncture-tool-example .acupuncture-section-sources { row-gap: .35rem; }
-.needle-diagram-labels, .needle-diagram-dimension { fill: var(--text-sumi); font-size: 16px; font-weight: 700; text-anchor: middle; }
+.needle-diagram-labels, .needle-diagram-dimension { fill: var(--text-sumi); font-size: 20px; font-weight: 700; text-anchor: middle; }
 .needle-diagram-dimension { fill: var(--guide-green); font-variant-numeric: tabular-nums; }
 .needle-diagram-leaders, .needle-diagram-measure, .needle-diagram-divider, .needle-diagram-tube-inner, .needle-diagram-handle-detail { fill: none; stroke-linecap: round; stroke-linejoin: round; }
 .needle-diagram-leaders { stroke: var(--text-secondary); stroke-width: 1.1; stroke-dasharray: 2 3; }
@@ -176,7 +176,7 @@
 .moxa-diagram-smoke { stroke: var(--text-secondary); stroke-width: 1.7; opacity: .7; }
 .moxa-diagram-heat { stroke: var(--guide-rose); stroke-width: 2.4; }
 .moxa-diagram-leaders { stroke: var(--text-secondary); stroke-width: 1.1; stroke-dasharray: 2 3; }
-.moxa-diagram-labels, .moxa-diagram-heat-label { fill: var(--text-sumi); font-size: 16px; font-weight: 700; }
+.moxa-diagram-labels, .moxa-diagram-heat-label { fill: var(--text-sumi); font-size: 20px; font-weight: 700; }
 .moxa-diagram-heat-label { fill: var(--guide-rose); }
 
 .acupuncture-detail { min-width: 0; border: 1px solid var(--border-washi); border-radius: .7rem; background: var(--bg-card); }
@@ -229,6 +229,13 @@
 .acupuncture-study-chart svg { width: 100%; height: .45rem; border-radius: .25rem; fill: var(--guide-green-soft); }
 .acupuncture-study-chart svg rect + rect { fill: var(--guide-green); }
 .acupuncture-study-chart li > strong { font-variant-numeric: tabular-nums; text-align: end; }
+@media (max-width: 32rem) {
+  .acupuncture-study-chart ul { gap: .75rem; }
+  .acupuncture-study-chart :is(li, .acupuncture-study-chart-axis) { grid-template-columns: minmax(0, 1fr) auto; row-gap: .2rem; }
+  .acupuncture-study-chart li > strong { grid-area: 1 / 2; }
+  .acupuncture-study-chart li > svg { grid-column: 1 / -1; }
+  .acupuncture-study-chart .acupuncture-study-chart-axis { display: block; }
+}
 .acupuncture-study-reading { display: grid; gap: .65rem; min-width: 0; }
 .acupuncture-study-reading dt { color: var(--guide-green); font-size: .85rem; }
 .acupuncture-research-list { display: grid; column-gap: 1.2rem; }
