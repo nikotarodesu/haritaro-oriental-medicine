@@ -1,8 +1,7 @@
 import Link from "next/link";
+import Image from "next/image";
 import { ArrowRight } from "lucide-react";
 import PlatformSearchForm from "@/components/search/PlatformSearchForm";
-import { PageSymbol, type PageArtKind } from "@/components/design/PageArtwork";
-import HeguHandDiagram from "@/components/tsubo/atlas/HeguHandDiagram";
 import FootDorsumRegion from "@/components/tsubo/atlas/FootDorsumRegion";
 import LowerLegRegion from "@/components/tsubo/atlas/LowerLegRegion";
 import VolarForearmRegion from "@/components/tsubo/atlas/VolarForearmRegion";
@@ -13,11 +12,11 @@ import { PLATFORM_DESCRIPTION, SERIES } from "@/config/series";
 
 const SERIES_ENTRIES = Object.values(SERIES);
 const SERIES_ACTIONS = {
-  "/tsubo": { label: "ツボを調べる", description: "位置と目印を図で見る", analytics: "home_atlas", art: "points" },
-  "/learn": { label: "講義を読む", description: "陰陽や経絡を図で学ぶ", analytics: "home_reading", art: "study" },
-  "/clinical": { label: "症例で練習する", description: "訴えと所見から見立てる", analytics: "home_clinical", art: "practice" },
+  "/tsubo": { label: "ツボを調べる", description: "位置と目印を図で見る", analytics: "home_atlas" },
+  "/learn": { label: "講義を読む", description: "陰陽や経絡を図で学ぶ", analytics: "home_reading" },
+  "/clinical": { label: "症例で練習する", description: "訴えと所見から見立てる", analytics: "home_clinical" },
 } satisfies Record<(typeof SERIES_ENTRIES)[number]["href"], {
-  label: string; description: string; analytics: string; art: PageArtKind;
+  label: string; description: string; analytics: string;
 }>;
 const POINTS = [
   { code: "st36", label: "足三里", location: "ひざの下", art: pointThumbnail("st36", "足三里", LowerLegRegion) },
@@ -41,30 +40,44 @@ export default function HomePage() {
     <div className="platform-home">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: collectionPageJsonLd("/", HOME_HEADING, PLATFORM_DESCRIPTION, "目的から探す", SERIES_ENTRIES) }} />
       <section className="platform-container platform-hero-grid" aria-labelledby="platform-title">
-        <div className="platform-hero-copy">
-          <div>
-            <h1 id="platform-title" className="platform-title"><span>東洋医学を、</span><span>図から学ぶ。</span></h1>
-            <p className="platform-intro-text">361のツボを図で調べ、講義と模擬症例で学べます。</p>
-          </div>
+        <h1 id="platform-title" className="platform-title"><span>東洋医学を、</span><span>図から学ぶ。</span></h1>
+        <Link href="/tsubo/li4#acupoint-location" className="platform-feature" aria-labelledby="platform-feature-name platform-feature-action">
+          <span className="platform-feature-art">
+            <span className="platform-hand-art">
+              <Image src="/illustrations/hegu-pen.webp" alt="右手の甲。人差し指につながる骨の中央から少し親指側にある合谷を朱の点で示しています。" width={768} height={1152} sizes="(max-width: 700px) 39vw, (max-width: 1150px) 23vw, 300px" loading="eager" fetchPriority="high" />
+              <span className="platform-hand-point" aria-hidden="true" />
+            </span>
+          </span>
+          <span className="platform-feature-label">
+            <span className="platform-feature-code">LI4</span>
+            <strong id="platform-feature-name" className="platform-feature-name">合谷</strong>
+            <span className="platform-feature-reading">ごうこく</span>
+          </span>
+          <span className="platform-feature-caption">
+            <span>親指と人差し指の骨の間に、谷を見つける。</span>
+            <span id="platform-feature-action" className="platform-feature-link">位置図を見る <ArrowRight aria-hidden="true" /></span>
+          </span>
+        </Link>
+        <div className="platform-hero-tools">
+          <p className="platform-intro-text">361のツボを図で調べ、講義と模擬症例で学べます。</p>
           <PlatformSearchForm placeholder="合谷、肩こり、陰陽" />
           <Link href="/symptoms" className="platform-general-guide">
-            <span className="platform-general-copy">
-              <span className="platform-general-label">一般向け</span>
-              <span>症状から受診の目安を探す</span>
-            </span>
+            <span className="platform-general-label">一般向け</span>
+            <span>症状から受診の目安を探す</span>
             <ArrowRight size={18} aria-hidden="true" />
           </Link>
         </div>
+      </section>
 
-        <nav className="platform-series" aria-labelledby="platform-series-title">
+      <nav className="platform-series" aria-labelledby="platform-series-title">
+        <div className="platform-container">
           <h2 id="platform-series-title">目的から探す</h2>
           <ul className="platform-series-grid">
             {SERIES_ENTRIES.map(({ href }) => {
-              const { label, description, analytics, art } = SERIES_ACTIONS[href];
+              const { label, description, analytics } = SERIES_ACTIONS[href];
               return (
                 <li key={href} className="platform-series-card">
                   <Link href={href} className="platform-series-action" data-analytics-action={analytics} aria-labelledby={analytics + "-title"} aria-describedby={analytics + "-description"}>
-                    <span className="platform-series-icon" aria-hidden="true"><PageSymbol kind={art} /></span>
                     <div className="platform-series-copy">
                       <h3 id={analytics + "-title"} className="platform-series-label">{label}</h3>
                       <p id={analytics + "-description"} className="platform-series-description">{description}</p>
@@ -75,20 +88,8 @@ export default function HomePage() {
               );
             })}
           </ul>
-        </nav>
-
-        <Link href="/tsubo/li4#acupoint-location" className="platform-feature" aria-labelledby="platform-feature-name platform-feature-action">
-          <span className="platform-feature-meta" aria-hidden="true"><span>手の甲</span><span>LI4</span></span>
-          <span className="platform-feature-art"><HeguHandDiagram thumbnail /></span>
-          <span className="platform-feature-copy">
-            <span className="platform-feature-label">
-              <strong id="platform-feature-name" className="platform-feature-name">合谷</strong>
-              <span className="platform-feature-reading">ごうこく</span>
-            </span>
-            <span id="platform-feature-action" className="platform-feature-link">位置図を見る <ArrowRight aria-hidden="true" /></span>
-          </span>
-        </Link>
-      </section>
+        </div>
+      </nav>
 
       <section className="platform-container platform-index" aria-labelledby="platform-index-title">
         <div className="platform-index-heading">
