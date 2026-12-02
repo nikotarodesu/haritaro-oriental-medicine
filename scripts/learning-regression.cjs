@@ -130,6 +130,7 @@ for (const skill of ['location_to_name','puncture_method','five_elements_shu','g
       assert(q.options.every(option => canonicalTransportLabels.has(option.text) && option.id === option.text));
     }
     if (q.skill === 'category_of_point') {
+      assert(!['LI10', 'GV4', 'CV6'].includes(q.acupointCode), `${q.id}: general descriptions and alternate point names are not categories`);
       assert(q.options.every(option => option.id === q.correctOptionId || !isAcupointInKeyPointType(q.acupointCode, option.text)),
         `${q.id}: a verified second membership is never offered as a distractor`);
     }
@@ -137,6 +138,8 @@ for (const skill of ['location_to_name','puncture_method','five_elements_shu','g
       const p = ACUPOINTS_MASTER.find(p=>p.code===q.acupointCode);
       assert(p.goldenPairs?.some(pair=>pair.partnerCode===q.correctOptionId),`${q.id}: invented pair`);
       assert.equal(q.options.filter(o=>p.goldenPairs?.some(pair=>pair.partnerCode===o.id)).length,1,`${q.id}: multiple registered pairs`);
+      assert(q.options.every(option => option.id === q.correctOptionId || !ACUPOINTS_MASTER.find(candidate => candidate.code === option.id)
+        .goldenPairs?.some(pair => pair.partnerCode === p.code)), `${q.id}: pairs listed in reverse are not distractors`);
     }
   }
 }

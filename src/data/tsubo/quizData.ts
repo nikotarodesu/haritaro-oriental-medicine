@@ -1,6 +1,6 @@
 import { ALL_ACUPOINTS, MERIDIANS } from "./index";
 import { getAtlasLocationSimple } from "./friendlyLocations";
-import { FIVE_TRANSPORT_STAGES, getFiveTransportLabel, isAcupointInKeyPointType } from "./keyPointTypes";
+import { FIVE_TRANSPORT_STAGES, getAcupointKeyPointTypes, getFiveTransportLabel, isAcupointInKeyPointType } from "./keyPointTypes";
 import { AcupointMaster, QuizQuestion, StudySkillType } from "./types";
 
 export interface CourseUnitDefinition {
@@ -164,6 +164,9 @@ export function generateQuestionsForPoints(
     const itemSeed = `${baseSeed}_${pt.code}_${idx}`;
     const position = getAtlasLocationSimple(pt.codeLower) ?? pt.locationSimple;
     const transportLabel = getFiveTransportLabel(pt.codeLower);
+    const categories = getAcupointKeyPointTypes(pt.codeLower).map(({ label }) => label);
+    const meetingPoint = pt.categories.find(tag => tag.includes("交会穴") && !tag.includes("八脈交会穴"));
+    if (meetingPoint) categories.push(meetingPoint);
 
     // mixedモードの場合は穴の適性に応じてスキルを選択
     let targetSkill: StudySkillType;
@@ -172,7 +175,7 @@ export function generateQuestionsForPoints(
       if (pt.punctureMethod) availableSkills.push("puncture_method");
       if (transportLabel) availableSkills.push("five_elements_shu");
       if (pt.goldenPairs && pt.goldenPairs.length > 0) availableSkills.push("golden_pairs");
-      if (pt.categories.length > 0) availableSkills.push("category_of_point");
+      if (categories.length > 0) availableSkills.push("category_of_point");
 
       const rand = createPrng(itemSeed);
       const chosenIdx = Math.floor(rand() * availableSkills.length);
@@ -209,7 +212,7 @@ export function generateQuestionsForPoints(
         explanation: [
           `${pt.name}（${pt.code}）は${pt.meridian}に属します。`,
           position,
-          pt.categories.length > 0 && `要穴の分類は「${pt.categories.join("、")}」です。`,
+          categories.length > 0 && `要穴の分類は「${categories.join("、")}」です。`,
         ].filter(Boolean).join("\n"),
         meridianName: pt.meridian,
         locationReference: pt.locationDetail,
@@ -257,11 +260,12 @@ export function generateQuestionsForPoints(
       if (!partnerPt) continue;
       const knownPartners = new Set((pt.goldenPairs || []).map(pair => pair.partnerCode.toUpperCase()));
 
-      const prompt = `この教材に載せた伝統的な配穴の例で、「${pt.name}（${pt.code}）」と組み合わせるツボはどれですか？`;
+      const prompt = `「${pair.prescriptionName}」で${pt.name}（${pt.code}）と組み合わせるツボはどれですか？`;
 
       // 誤答穴（遠隔や全く無関係な部位のツボをシャッフル）
       const distractors = seededShuffle(
-        allMaster.filter((p) => p.code !== pt.code && !knownPartners.has(p.code.toUpperCase())),
+        allMaster.filter(p => p.code !== pt.code && !knownPartners.has(p.code)
+          && !p.goldenPairs?.some(pair => pair.partnerCode.toUpperCase() === pt.code)),
         `${itemSeed}_gpair`
       ).slice(0, 3);
 
@@ -320,8 +324,8 @@ export function generateQuestionsForPoints(
 
     // ========== 6. 要穴分類当て ==========
     else if (targetSkill === "category_of_point") {
-      if (pt.categories.length === 0) continue;
-      const primaryCategory = pt.categories[0];
+      if (!categories.length) continue;
+      const primaryCategory = categories[0];
       const prompt = `要穴は、伝統医学でツボを役割などで分けるときに使う呼び名です。「${pt.name}（${pt.code}）」が当てはまる分類はどれですか？`;
 
       const allCategories = [
@@ -346,7 +350,7 @@ export function generateQuestionsForPoints(
         prompt,
         options: seededShuffle(options, `${itemSeed}_opt_cat`),
         correctOptionId: primaryCategory,
-        explanation: `${pt.name}（${pt.code}）の要穴の分類は「${pt.categories.join("、")}」です。\n${position}`,
+        explanation: `${pt.name}（${pt.code}）の要穴の分類は「${categories.join("、")}」です。\n${position}`,
         meridianName: pt.meridian,
         locationReference: pt.locationDetail,
       });
