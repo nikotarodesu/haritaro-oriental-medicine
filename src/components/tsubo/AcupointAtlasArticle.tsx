@@ -57,7 +57,6 @@ export default function AcupointAtlasArticle({ point, article, marker, meridianP
   return (
     <article data-atlas-point={point.code} className="page-layout atlas-page atlas-entry">
       <AcupointArticleHeader point={point} />
-      <AcupointNameGuide code={point.codeLower} />
       <AcupointTopic topic="location">
         <div id="acupoint-location" tabIndex={-1} className="atlas-target">
           <PointAtlasLocationFigure point={point} illustration={article.illustration} marker={marker} />
@@ -81,6 +80,7 @@ export default function AcupointAtlasArticle({ point, article, marker, meridianP
         </AcupointLocationRows>
       </AcupointTopic>
 
+      <AcupointNameGuide code={point.codeLower} />
       {hasTraditional && (
         <AcupointTopic topic="uses">
           <AcupointTraditionalUses code={point.codeLower} />

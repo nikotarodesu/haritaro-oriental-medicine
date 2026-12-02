@@ -23,6 +23,7 @@ import { NEARBY_COMPARISON_LINKS } from "@/data/tsubo/atlas/nearbyComparisonLink
 import { comparisonSize, NEARBY_COMPARISONS } from "@/data/tsubo/atlas/nearbyComparisons";
 import styles from "./atlas-index.module.css";
 import AtlasPointIndexes from "./AtlasPointIndexes";
+import { bodyMapChoices } from "./bodyMapChoices";
 
 const flagshipCodes = ["li4", "st36", "lr3", "pc6", "sp6", "gv20", "lu7", "ki1", "bl23", "cv12", "gb20", "ht7"];
 const flagshipPoints = flagshipCodes.map(code => ALL_ACUPOINTS.find(point => point.codeLower === code)).filter(point => !!point);
@@ -82,7 +83,7 @@ export default function TsuboPage() {
         <AtlasOverviewArt />
       </header>
 
-      <TsuboInteractiveClient indexLinks={indexLinks} symptomSearch={
+      <TsuboInteractiveClient bodyMapChoices={bodyMapChoices} indexLinks={indexLinks} symptomSearch={
         <Link href={TSUBO_SYMPTOM_INDEX_PATH} className="dictionary-comparison-link">
           <span>症状からツボを探す</span><small>伝統資料の記載を調べる</small>
         </Link>

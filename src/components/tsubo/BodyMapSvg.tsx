@@ -1,13 +1,22 @@
 "use client";
 
-import { useState } from "react";
-import { BODY_REGIONS } from "@/data/tsubo/regionsData";
+import { useState, type ReactNode } from "react";
+import Link from "next/link";
+import { ArrowRight, ChevronRight } from "lucide-react";
 import type { BodyPart } from "@/data/tsubo/types";
 import { bodyPlateRegions } from "./bodyPlateRegions";
 
 type View = "front" | "back";
 const trunk = { front: "胸・腹", back: "背中・腰" } as const;
-export default function BodyMapSvg({ selectedBodyPart, showCounts, onSelectBodyPart }: {
+export type BodyMapChoice = {
+  id: string;
+  name: BodyPart;
+  count: number;
+  examples: { slug: string; name: string; kana: string; code: string; art: ReactNode }[];
+};
+
+export default function BodyMapSvg({ choices, selectedBodyPart, showCounts, onSelectBodyPart }: {
+  choices: BodyMapChoice[];
   selectedBodyPart: string;
   showCounts: boolean;
   onSelectBodyPart: (part: string) => void;
@@ -33,6 +42,7 @@ export default function BodyMapSvg({ selectedBodyPart, showCounts, onSelectBodyP
     }
   }
 
+  const selected = choices.find(region => region.name === selectedBodyPart);
   const shapes = bodyPlateRegions[visibleView];
   const zones: readonly [BodyPart, string][] = [
     ["頭部・顔面", shapes.head], ["首・肩", shapes.shoulders], [visibleTrunk, shapes.trunk],
@@ -41,24 +51,28 @@ export default function BodyMapSvg({ selectedBodyPart, showCounts, onSelectBodyP
   return (
     <div className="tsubo-body-map">
       <div className="tsubo-map-header">
-        <span>人体図</span>
+        <h2>人体図で部位を選ぶ</h2>
         <div role="group" aria-label="図の向き" className="tsubo-map-views">
           <button type="button" aria-pressed={visibleView === "front"} onClick={() => changeView("front")}>前から</button>
           <button type="button" aria-pressed={visibleView === "back"} onClick={() => changeView("back")}>後ろから</button>
         </div>
       </div>
-      <p aria-live="polite" className="tsubo-map-notice">{notice}</p>
+      <p role="status" className={notice ? "tsubo-map-notice" : "sr-only"}>
+        {notice || (selected ? `${selected.name}を選択。代表的なツボ2穴と、全${selected.count}穴の一覧を表示できます。` : "")}
+      </p>
       <div className="tsubo-map-picker">
-        <svg viewBox="0 0 192 288" className="tsubo-map-figure" data-view={visibleView} aria-hidden="true" focusable="false">
-          <image href={`/illustrations/body-${visibleView}-pen.webp`} width="192" height="288" pointerEvents="none" />
-          {zones.map(([name, outline]) => (
-            <g key={name} data-region={name} data-selected={selectedBodyPart === name} onClick={() => selectRegion(name)}>
-              <path d={outline} fillRule="evenodd" />
-            </g>
-          ))}
-        </svg>
+        <div className="tsubo-map-plate">
+          <svg viewBox="0 0 192 288" className="tsubo-map-figure" data-view={visibleView} aria-hidden="true" focusable="false">
+            <image href={`/illustrations/body-${visibleView}-ink.webp`} width="192" height="288" pointerEvents="none" />
+            {zones.map(([name, outline]) => (
+              <g key={name} data-region={name} data-selected={selectedBodyPart === name} onClick={() => selectRegion(name)}>
+                <path d={outline} fillRule="evenodd" />
+              </g>
+            ))}
+          </svg>
+        </div>
         <div className="tsubo-map-regions" role="group" aria-label="部位を選ぶ">
-          {BODY_REGIONS.map(({ id, name, totalPoints }) => (
+          {choices.map(({ id, name, count }) => (
             <button key={id} type="button" aria-pressed={selectedBodyPart === name} className="tsubo-map-choice"
               onClick={() => {
                 if (selectedBodyPart !== name) return selectRegion(name);
@@ -66,10 +80,29 @@ export default function BodyMapSvg({ selectedBodyPart, showCounts, onSelectBodyP
                 setNotice("");
                 onSelectBodyPart("すべて");
               }}>
-              {name}{showCounts && <small>{totalPoints}穴</small>}
+              <span>{name}</span>{showCounts && <small>{count}穴</small>}
             </button>
           ))}
         </div>
+        {selected && (
+          <nav className="tsubo-map-examples" aria-label={`${selected.name}のツボ`}>
+            <h3>{selected.name}の代表的なツボ</h3>
+            <div className="tsubo-map-example-list">
+              {selected.examples.map(point => (
+                <Link key={point.slug} href={`/tsubo/${point.slug}`} prefetch={false}
+                  id={`atlas-map-${point.slug}`} data-atlas-point={point.slug} className="tsubo-map-example">
+                  <span className="tsubo-map-thumbnail" aria-hidden="true">{point.art}</span>
+                  <span className="tsubo-map-example-label"><strong>{point.name}</strong><small>{point.kana}</small></span>
+                  <span className="tsubo-map-code">{point.code}</span>
+                  <ChevronRight size={15} aria-hidden="true" />
+                </Link>
+              ))}
+            </div>
+            <a href={showCounts ? "#tsubo-list" : `#atlas-group-region-${selected.id}`} className="tsubo-map-all">
+              {selected.name}の全{selected.count}穴を見る <ArrowRight size={16} aria-hidden="true" />
+            </a>
+          </nav>
+        )}
       </div>
     </div>
   );

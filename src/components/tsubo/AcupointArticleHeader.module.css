@@ -1,0 +1,84 @@
+.plain,
+.identity {
+  display: grid;
+  min-width: 0;
+  gap: .35rem;
+}
+
+.spread {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 38%);
+  grid-template-areas: "identity plate" "location plate";
+  gap: .75rem clamp(1rem, 4vw, 3rem);
+  align-items: start;
+  min-width: 0;
+}
+
+.spread .identity {
+  grid-area: identity;
+  align-self: end;
+}
+
+.spread .location {
+  grid-area: location;
+  min-width: 0;
+}
+
+.plate {
+  grid-area: plate;
+  display: grid;
+  place-items: center;
+  align-self: stretch;
+  isolation: isolate;
+  min-width: 0;
+  position: relative;
+}
+
+.plate::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  width: min(105%, 15.5rem);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: #eee7d5;
+}
+
+:global(.dark) .plate::before { background: #645e4c; }
+
+.plate .drawing { width: min(100%, 15rem); }
+
+.drawing:global(.point-pen-portrait) :global(.platform-hand-point) {
+  width: clamp(.5rem, 5%, .8rem);
+  border-width: 1.5px;
+}
+
+.landmarks {
+  display: inline-flex;
+  align-items: center;
+  gap: .5rem;
+  min-height: 2.75rem;
+  margin-block-start: .55rem;
+  color: var(--atlas-accent);
+  font-size: .9375rem;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: .3em;
+}
+
+.landmarks > svg { flex: none; }
+
+@media (max-width: 32rem) {
+  .spread {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 40%);
+    grid-template-areas: "identity identity" "location plate";
+    gap: .5rem .75rem;
+  }
+  .spread .location { align-self: center; }
+}
+
+@media print {
+  .header:global(.atlas-point-header) { display: block !important; }
+  .spread { display: block; }
+  .plate, .landmarks { display: none; }
+}

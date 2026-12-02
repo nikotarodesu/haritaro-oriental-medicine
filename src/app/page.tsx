@@ -15,9 +15,9 @@ const SERIES_ACTIONS = {
   label: string; description: string; analytics: string;
 }>;
 const POINTS = [
-  { code: "st36", label: "足三里", location: "ひざの下" },
-  { code: "pc6", label: "内関", location: "手首の近く" },
-  { code: "lr3", label: "太衝", location: "足の甲" },
+  { code: "st36", label: "足三里", reading: "あしさんり", location: "ひざの下" },
+  { code: "pc6", label: "内関", reading: "ないかん", location: "手首の近く" },
+  { code: "lr3", label: "太衝", reading: "たいしょう", location: "足の甲" },
 ] as const;
 
 export default function HomePage() {
@@ -26,7 +26,7 @@ export default function HomePage() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: collectionPageJsonLd("/", HOME_HEADING, PLATFORM_DESCRIPTION, "目的から探す", SERIES_ENTRIES) }} />
       <section className="platform-container platform-hero-grid" aria-labelledby="platform-title">
         <h1 id="platform-title" className="platform-title"><span>東洋医学を、</span><span>図から学ぶ。</span></h1>
-        <Link href="/tsubo/li4#acupoint-location" className="platform-feature" aria-labelledby="platform-feature-name platform-feature-action">
+        <Link href="/tsubo/li4" className="platform-feature" aria-labelledby="platform-feature-name platform-feature-action">
           <span className="platform-feature-art">
             <PointPenPortrait code="li4" className="platform-hand-art" cover
               sizes="(max-width: 700px) 39vw, (max-width: 1150px) 23vw, 300px"
@@ -85,8 +85,10 @@ export default function HomePage() {
             <li key={point.code}>
               <Link href={`/tsubo/${point.code}`}>
                 <PointPenPortrait code={point.code} className="platform-point-art" sizes="(min-width: 704px) 96px, 72px" />
-                <span className="platform-point-location"><span className="platform-point-code">{point.code.toUpperCase()}</span>{point.location}</span>
-                <strong>{point.label}</strong>
+                <span className="platform-point-copy">
+                  <span className="platform-point-title"><strong>{point.label}</strong><span>{point.reading}</span></span>
+                  <span className="platform-point-meta">{point.location}<small>{point.code.toUpperCase()}</small></span>
+                </span>
                 <ArrowRight aria-hidden="true" />
               </Link>
             </li>

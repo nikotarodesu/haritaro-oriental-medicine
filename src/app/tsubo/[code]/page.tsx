@@ -424,7 +424,6 @@ export default async function AcupointDetailPage({ params }: Props) {
 
         </div>
 
-        <AcupointNameGuide code={point.codeLower} />
         <AcupointTopic topic="location">
           <div id="acupoint-location" tabIndex={-1} className="atlas-target space-y-4">
             {illustration && atlasMarker && (
@@ -483,6 +482,7 @@ export default async function AcupointDetailPage({ params }: Props) {
           </AcupointLocationRows>
         </AcupointTopic>
 
+        <AcupointNameGuide code={point.codeLower} />
         <AcupointTopic topic="uses">
           <div id="acupoint-traditional" className="scroll-mt-28 bg-[#FFFFFF] dark:bg-[#17212A] rounded-2xl sm:rounded-3xl border border-[#E5DEC9] dark:border-[#2A3B4A] p-4 sm:p-8 shadow-sm space-y-6 transition-colors">
             {/* 主治症タグ一覧 */}

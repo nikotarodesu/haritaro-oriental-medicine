@@ -2,10 +2,10 @@ import Image from "next/image";
 
 // Percentages refer to the full, uncropped 2:3 drawing, including its transparent margin.
 const portraits = {
-  li4: { file: "hegu-pen.webp", x: "42.5%", y: "59.25%" },
-  st36: { file: "st36-pen.webp", x: "43.6%", y: "39%" },
-  pc6: { file: "pc6-pen.webp", x: "52.4%", y: "33.1%" },
-  lr3: { file: "lr3-pen.webp", x: "38.8%", y: "51.8%" },
+  li4: { file: "hegu-ink.webp", x: "42.5%", y: "59.25%" },
+  st36: { file: "st36-ink.webp", x: "43.6%", y: "39%" },
+  pc6: { file: "pc6-ink.webp", x: "51.7%", y: "33.1%" },
+  lr3: { file: "lr3-ink.webp", x: "35.6%", y: "51.8%" },
 } as const;
 
 type PortraitCode = keyof typeof portraits;

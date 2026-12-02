@@ -26,7 +26,7 @@ export function MeridianSequence({ point, points, caption }: {
 }
 
 export function AtlasLocationFigure({ children }: { children: ReactNode }) {
-  return <div id="acupoint-diagram" className="atlas-target atlas-location-figure">{children}</div>;
+  return <div id="acupoint-diagram" role="group" aria-label="経穴の位置図" tabIndex={-1} className={`atlas-target atlas-location-figure ${styles.mainFigure}`}>{children}</div>;
 }
 
 export function AtlasLocationDiagram({ pointName, children }: { pointName: string; children: ReactNode }) {

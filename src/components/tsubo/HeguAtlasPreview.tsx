@@ -32,7 +32,6 @@ export default function HeguAtlasPreview({ point }: { point: AcupointDetail }) {
   return (
     <article data-atlas-point={point.code} className={`page-layout atlas-page atlas-entry ${styles.folio}`}>
       <AcupointArticleHeader point={point} folio />
-      <AcupointNameGuide code={point.codeLower} />
       <AcupointTopic topic="location">
         <div id="acupoint-location" tabIndex={-1} className="atlas-target">
           <AcupointAtlasDiagrams point={point} />
@@ -47,6 +46,7 @@ export default function HeguAtlasPreview({ point }: { point: AcupointDetail }) {
         </AcupointLocationRows>
       </AcupointTopic>
 
+      <AcupointNameGuide code={point.codeLower} />
       <AcupointTopic topic="uses">
         <AcupointTraditionalUses code={point.codeLower} />
       </AcupointTopic>

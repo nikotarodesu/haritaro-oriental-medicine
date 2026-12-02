@@ -334,7 +334,24 @@ function checkBuiltPointPages(buildDir) {
     assert.match(notation.markup, /<summary>表記と出典<\/summary>/, `${route}: notation names the additional details`);
     assert(notation.markup.includes('lang="zh-Latn-pinyin"') && notation.markup.includes('href="https://'), `${route}: pinyin and source links remain available`);
     assert(name.markup.indexOf('<p>') > 0 && name.markup.indexOf('<p>') < name.markup.indexOf(notation.markup), `${route}: the explanation is visible before the optional details`);
-    assert(name.index + name.markup.length <= topics.get('location').index, `${route}: the name precedes the location chapter`);
+    const locationChapter = topics.get('location');
+    if (extra) {
+      assert(name.index + name.markup.length <= locationChapter.index, `${route}: the name precedes the location chapter`);
+    } else {
+      assert(locationChapter.index + locationChapter.markup.length <= name.index, `${route}: the calibrated position diagram comes before the name history`);
+      const header = markup.match(/<header\b[^>]*class="atlas-point-header[^"]*"[^>]*>[\s\S]*?<\/header>/)?.[0];
+      assert(header, `${route}: the point introduction is present`);
+      const hasPortrait = ['li4', 'st36', 'pc6', 'lr3'].includes(code);
+      assert.equal(header.includes('data-portrait='), hasPortrait, `${route}: the header shows an original portrait when available`);
+      assert.equal(header.includes('href="#acupoint-diagram"'), hasPortrait, `${route}: a portrait links directly to the single calibrated diagram`);
+      if (hasPortrait) {
+        assert.equal(header.split(`data-portrait="${code}"`).length, 2, `${route}: one portrait of the current point`);
+        assert.match(header, /<img\b[^>]*alt="[^"]*朱の丸[^"]+"[^>]*>/, `${route}: the portrait identifies its marker without relying on colour alone`);
+        assert(header.includes(code === 'pc6' ? '手首と腱の目印を見る' : '骨の目印を見る'), `${route}: the link names the landmarks in this drawing`);
+      }
+      assert.equal(sectionIds.get('acupoint-diagram'), 1, `${route}: one shared diagram and print target`);
+      assert.match(locationChapter.markup, /<div\b[^>]*id="acupoint-diagram"[^>]*tabindex="-1"[^>]*>/, `${route}: native fragment navigation can focus the diagram`);
+    }
     const wantPairs = !extra && hasPublishedPairs(code);
     if (wantPairs) paired++;
     const traditionalUse = TRADITIONAL_POINT_USES[code];

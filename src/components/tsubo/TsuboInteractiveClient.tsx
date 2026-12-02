@@ -23,7 +23,7 @@ import {
   ChevronRight, 
   X 
 } from "lucide-react";
-import BodyMapSvg from "@/components/tsubo/BodyMapSvg";
+import BodyMapSvg, { type BodyMapChoice } from "@/components/tsubo/BodyMapSvg";
 import PosteriorNeckIndexLink from "@/components/tsubo/PosteriorNeckIndexLink";
 import HashTargetDetails from "@/components/common/HashTargetDetails";
 import { getPointSearchTopic, normalizeSearchText } from "@/utils/search";
@@ -66,19 +66,20 @@ function TsuboUrlSync({ restore }: { restore: (query: string) => void | (() => v
   return null;
 }
 
-export default function TsuboInteractiveClient({ featuredPoints, nearbyComparisons, indexLinks, symptomSearch }: {
+export default function TsuboInteractiveClient({ bodyMapChoices, featuredPoints, nearbyComparisons, indexLinks, symptomSearch }: {
+  bodyMapChoices: BodyMapChoice[];
   featuredPoints?: ReactNode;
   nearbyComparisons?: ReactNode;
   indexLinks?: ReactNode;
   symptomSearch?: ReactNode;
-} = {}) {
+}) {
   const allPoints = useMemo(() => getAllAcupoints(), []);
   const publishedCount = useMemo(() => getPublishedAcupoints().length, []);
   const searchIndex = useMemo(() => new Map(allPoints.map(point => [point.code, prepareAcupointSearch(point)])), [allPoints]);
   const [filters, setFilters] = useState<Filters>(DEFAULT_FILTERS);
   const { searchQuery, selectedBodyPart, selectedMeridian, selectedCategory, onlyPublished, sortOption, viewMode } = filters;
   const [selectedTsubo, setSelectedTsubo] = useState<AcupointMaster | null>(null);
-  const [showBodyMap, setShowBodyMap] = useState(false);
+  const [showBodyMap, setShowBodyMap] = useState(true);
   const [showFilters, setShowFilters] = useState(false);
   const [returnPosition, setReturnPosition] = useState<AtlasDictionaryPosition | null>(null);
   const lastQuery = useRef("");
@@ -107,7 +108,9 @@ export default function TsuboInteractiveClient({ featuredPoints, nearbyCompariso
     setFilters(restored);
     const openMeridians = position?.filtersOpen ?? (restored.selectedMeridian !== DEFAULT_SELECTION.selectedMeridian);
     setShowFilters(openMeridians);
-    setShowBodyMap(!openMeridians && (position?.bodyMapOpen ?? (restored.selectedBodyPart !== DEFAULT_SELECTION.selectedBodyPart && !restored.searchQuery)));
+    const enteringRegion = restored.selectedBodyPart !== DEFAULT_SELECTION.selectedBodyPart;
+    const enteringAtlas = !["q", "meridian", "category", "published", "page", "sort", "view", "id", "highlight"].some(key => params.has(key));
+    setShowBodyMap(!openMeridians && (position?.bodyMapOpen ?? (enteringAtlas || (enteringRegion && !restored.searchQuery))));
     setReturnPosition(position);
 
     const id = (params.get("id") || params.get("highlight") || "").replace(/^tsubo-/i, "").toLowerCase();
@@ -301,6 +304,7 @@ export default function TsuboInteractiveClient({ featuredPoints, nearbyCompariso
   const hasRegion = selectedBodyPart !== "すべて";
   const hasMeridian = selectedMeridian !== "すべて";
   const hasOtherFilters = selectedCategory !== "すべて" || onlyPublished;
+  const regionalBrowse = !hasSearchQuery && !hasMeridian && !hasOtherFilters;
   const resultTerms = [...new Set([classification?.name ?? searchQuery.trim(), ...selectedFilters].filter(Boolean))];
   const resultLabel = resultTerms.join("・");
   const resultsLinkText = resultTerms.length === 1 ? `${resultLabel}の${totalItems}穴を見る` : `該当する${totalItems}穴を見る`;
@@ -388,11 +392,11 @@ export default function TsuboInteractiveClient({ featuredPoints, nearbyCompariso
           </button>
         </div>
         <section id="tsubo-body-filter" hidden={!showBodyMap} aria-label="部位を選択">
-          <BodyMapSvg selectedBodyPart={selectedBodyPart} showCounts={!hasSearchQuery && !hasMeridian && !hasOtherFilters}
+          <BodyMapSvg choices={bodyMapChoices} selectedBodyPart={selectedBodyPart} showCounts={regionalBrowse}
             onSelectBodyPart={part => updateFilters({ selectedBodyPart: part, currentPage: 1 })} />
           <div className="atlas-filter-destinations">
-            {hasRegion && <a href="#tsubo-list" className="tsubo-result-jump">{resultsLinkText}<ArrowRight aria-hidden="true" size={16} /></a>}
-            <a href="#illustrated-points" className="atlas-search-index-link">部位別の索引</a>
+            {hasRegion && !regionalBrowse && <a href="#tsubo-list" className="tsubo-result-jump">{resultsLinkText}<ArrowRight aria-hidden="true" size={16} /></a>}
+            {!hasRegion && <a href="#illustrated-points" className="atlas-search-index-link">部位別の索引</a>}
           </div>
         </section>
         <section id="tsubo-detail-filters" hidden={!showFilters} aria-label="経絡を選択">

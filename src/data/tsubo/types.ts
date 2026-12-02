@@ -312,7 +312,7 @@ export interface CategoryInfo {
 
 export interface RegionInfo {
   id: string;
-  name: string;
+  name: BodyPart;
   subRegions: string[];
   landmarks: string[];
   anatomicalHazards: string[];
