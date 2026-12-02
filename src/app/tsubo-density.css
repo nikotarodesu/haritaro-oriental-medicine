@@ -134,7 +134,12 @@
 .tsubo-reset-actions { display: flex; flex-wrap: wrap; gap: 0 18px; }
 .tsubo-reset-actions button { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; text-align: left; font-size: .875rem; color: var(--accent-readable); text-decoration: underline; text-underline-offset: 4px; }
 .tsubo-results-toolbar :is(select, button) { min-height: 44px; }
-.tsubo-results-toolbar button[title] { min-width: 44px; }
+.tsubo-view-switch { display: inline-flex; color: var(--atlas-accent); background: var(--atlas-paper); border: 1px solid var(--atlas-line); border-radius: .5rem; }
+.tsubo-view-switch button { display: inline-flex; align-items: center; justify-content: center; gap: .25rem; padding-inline: .5rem; min-width: 44px; font-size: .875rem; }
+.tsubo-view-switch button:first-child { border-radius: .45rem 0 0 .45rem; }
+.tsubo-view-switch button:last-child { border-radius: 0 .45rem .45rem 0; }
+.tsubo-view-switch button[aria-pressed="true"] { background: var(--atlas-accent); color: var(--atlas-paper); font-weight: 700; }
+.tsubo-view-switch button:focus-visible { outline: 2px solid var(--atlas-accent); outline-offset: 2px; }
 .tsubo-results-toolbar select { max-width: 100%; font-size: .875rem; }
 .tsubo-static-index { border-top: 1px solid var(--border-washi); padding-top: 12px; }
 .tsubo-static-index a { display: inline-flex; align-items: center; min-height: 44px; }

@@ -1,4 +1,4 @@
-import { PAGE_REVISIONS, SITE_REVISED_AT, ACUPOINT_PAGE_REVISED_AT, PUBLIC_COPY_REVISED_AT, PUBLIC_VISUALS_REVISED_AT } from "@/config/contentUpdates";
+import { ATLAS_READABILITY_REVISED_AT, PAGE_REVISIONS, SITE_REVISED_AT, ACUPOINT_PAGE_REVISED_AT, PUBLIC_COPY_REVISED_AT, PUBLIC_VISUALS_REVISED_AT } from "@/config/contentUpdates";
 import { ACUPUNCTURE_GUIDE, ACUPUNCTURE_RESEARCH, acupunctureResearchHref } from "@/config/acupunctureLearning";
 import { SITE_ORIGIN } from "@/config/seo";
 import type { MetadataRoute } from "next";
@@ -154,7 +154,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     const image = ACUPOINT_LOCATION_IMAGES[point.codeLower];
     return {
       url: `${baseUrl}/tsubo/${point.codeLower}`,
-      lastModified: new Date(PUBLIC_COPY_REVISED_AT),
+      lastModified: new Date(ATLAS_READABILITY_REVISED_AT),
       ...(image && { images: [baseUrl + image.src] }),
     };
   });
@@ -179,7 +179,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   return [
     { url: baseUrl + TSUBO_SYMPTOM_INDEX_PATH },
-    ...TRADITIONAL_SYMPTOMS.map(({ href }) => ({ url: baseUrl + href })),
+    ...TRADITIONAL_SYMPTOMS.map(({ href }) => ({ url: baseUrl + href, lastModified: new Date(ATLAS_READABILITY_REVISED_AT) })),
     ...SYMPTOMS.map(guide => ({ url: `${baseUrl}${symptomGuidePath(guide)}`, lastModified: new Date(SYMPTOM_GUIDES_REVISED_AT) })),
     ...CLINICAL_COMPLAINTS.map(item => ({ url: `${baseUrl}/clinical/symptoms/${item.slug}`, lastModified: new Date('2026-10-04') })),
     { url: `${baseUrl}/glossary`, lastModified: new Date(SITE_REVISED_AT) },

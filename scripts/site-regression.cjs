@@ -98,17 +98,18 @@ const revisedLecturePaths = {
   ...Object.fromEntries(['daily-and-seasonal-changes', 'qi-blood-and-patterns', 'how-patterns-change', 'assessment-basics', 'assessment-frameworks', 'principles-and-goals'].map(slug => ['/learn/lectures/' + slug, '2026-11-26'])),
 };
 for (const unit of readingUnits) assert.equal(dateAt(unit.href), revisedLecturePaths[unit.href] ?? READING_LECTURES_REVISED_AT, unit.href);
-assert.equal(dateAt('/tsubo/sp11'), '2026-11-25', 'The shared acupoint page copy was revised');
 const { KEY_POINT_TYPES_GUIDE } = load('src/data/tsubo/keyPointTypes');
 const { EXTRA_POINTS, EXTRA_POINTS_PATH } = load('src/data/tsubo/extraPoints');
-const searchRevised = new Set(['/tsubo/li10', '/tsubo/st37', '/tsubo/lu7']);
-for (const pathname of ['/tsubo', KEY_POINT_TYPES_GUIDE]) assert.equal(dateAt(pathname), '2026-12-02', pathname);
+const { ALL_ACUPOINTS } = load('src/data/tsubo/index');
+const { TRADITIONAL_SYMPTOMS } = load('src/data/tsubo/atlas/traditionalSymptomIndex');
 const { ACUPOINT_PAIRS_PATH, featuredPairs, featuredPairPreview } = load('src/data/tsubo/atlas/featuredPairs');
 const { ATLAS_POINT_MARKERS } = load('src/data/tsubo/atlas/markers');
 const { ATLAS_ARTICLES } = load('src/data/tsubo/atlas/articles');
-const { ATLAS_SELF_CARE } = load('src/data/tsubo/atlas/selfCare');
-const pairRevised = new Set(featuredPairs.flatMap(pair => pair.pointIds.map(code => `/tsubo/${code}`)));
-const selfCareRevised = new Set(Object.keys(ATLAS_SELF_CARE).map(code => `/tsubo/${code}`));
+for (const pathname of [
+  '/tsubo', KEY_POINT_TYPES_GUIDE, '/tsubo/basics/bone-cun', '/tsubo/compare', ACUPOINT_PAIRS_PATH, '/tsubo/names', '/tsubo/practice',
+  ...ALL_ACUPOINTS.map(point => '/tsubo/' + point.codeLower), ...TRADITIONAL_SYMPTOMS.map(group => group.href),
+  EXTRA_POINTS_PATH, ...EXTRA_POINTS.map(point => point.href),
+]) assert.equal(dateAt(pathname), '2026-12-02', pathname);
 assert.equal(featuredPairPreview.length, 4);
 assert(featuredPairs.length > featuredPairPreview.length, 'The directory includes more examples than the atlas preview');
 assert.equal(new Set(featuredPairs.map(pair => pair.id)).size, featuredPairs.length, 'Pair anchors are unique');
@@ -126,20 +127,16 @@ const { KIKEI_VESSELS } = load('src/data/kikeiData');
 const revisedThisRound = new Set([
   '/', '/symptoms', '/clinical', '/cases', '/cases/case-01-headache-liver-fire',
   '/learn', '/learn/essentials', '/curriculum', '/learn/review', '/library',
-  '/tsubo/compare', ACUPOINT_PAIRS_PATH, '/tsubo/li4', '/tsubo/st36', '/tsubo/lu7', '/tsubo/bl23', '/tsubo/sp6',
   '/articles', '/updates', ...KIKEI_VESSELS.map(vessel => '/kikei/' + vessel.slug),
 ]);
 for (const pathname of revisedThisRound) assert.equal(dateAt(pathname), '2026-11-27', pathname);
-for (const pathname of new Set([...searchRevised, ...pairRevised, ...selfCareRevised, EXTRA_POINTS_PATH, ...EXTRA_POINTS.map(point => point.href)])) {
-  if (!revisedThisRound.has(pathname)) assert.equal(dateAt(pathname), '2026-11-25', pathname);
-}
 const { SYMPTOMS } = load('src/data/symptomData');
 for (const pathname of ['/glossary', '/kikei', '/diagnosis', ...SYMPTOMS.map(guide => '/symptoms/' + guide.id)]) {
   assert.equal(dateAt(pathname), '2026-11-26', pathname);
 }
 for (const pathname of [
   '/about', '/clinical/symptoms/headache', '/learn/acupuncture', '/learn/acupuncture/research',
-  '/simulator', '/safety', '/practice/haiketsu', '/tsubo/cv21',
+  '/simulator', '/safety', '/practice/haiketsu',
 ]) assert.equal(dateAt(pathname), '2026-11-25', pathname);
 const { ACUPUNCTURE_RESEARCH, acupunctureResearchHref } = load('src/config/acupunctureLearning');
 const { ACUPUNCTURE_RESEARCH_ARTICLES } = load('src/data/acupunctureResearch');

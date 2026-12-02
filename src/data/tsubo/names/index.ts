@@ -11,7 +11,7 @@ type NameHistory = { text: string; source: string; url: string };
 
 const NAME_HISTORY: Readonly<Partial<Record<string, NameHistory>>> = {
   lu7: {
-    text: "李白の漢詩にも「列缺」が出てきます。雷が鳴り、山が崩れる場面で使われていて、昔の人がこの二字から思い浮かべた光景を想像できます。",
+    text: "李白の漢詩では、雷が鳴り、山が崩れる場面に「列缺」の二字が出てきます。",
     source: "李白『夢遊天姥吟留別』",
     url: "https://zh.wikisource.org/wiki/夢遊天姥吟留別",
   },
@@ -46,7 +46,7 @@ const NAME_HISTORY: Readonly<Partial<Record<string, NameHistory>>> = {
     url: jiayiJing,
   },
   cv19: {
-    text: "『漢書』の天文志では、北の空の中心を囲む星々を「紫宮」と呼んでいます。胸に並ぶ「華蓋」や「璇璣」とあわせて読むと、古い天文学とのつながりが見えてきます。",
+    text: "『漢書』の天文志では、北の空の中心を囲む星々を「紫宮」と呼んでいます。胸に並ぶ「華蓋」や「璇璣」も、古い天文学にゆかりのある名前です。",
     source: "『漢書』天文志",
     url: "https://ctext.org/wiki.pl?chapter=329786&if=gb",
   },

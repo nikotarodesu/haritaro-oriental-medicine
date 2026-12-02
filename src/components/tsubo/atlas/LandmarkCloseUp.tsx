@@ -4,7 +4,7 @@ import type { LandmarkLabel } from "@/data/tsubo/atlas/landmarkLabels";
 const artworkWidth = 207;
 const rowLineHeight = 18;
 
-function wrapName(name: string) {
+export function wrapLandmarkName(name: string) {
   const lines: string[] = [];
   let remaining = name;
   while (remaining) {
@@ -53,7 +53,7 @@ function placeCallouts(callouts: Callout[], elbow: number) {
   const slope = leaderSlope(callouts, elbow);
   const rows = callouts
     .map((callout) => {
-      const lines = wrapName(callout.name);
+      const lines = wrapLandmarkName(callout.name);
       const [x, y] = callout.position;
       const entryY = y + (elbow - x) * slope;
       return { ...callout, lines, entryY, height: lines.length * rowLineHeight + 10 };
@@ -103,7 +103,7 @@ export default function LandmarkCloseUp({ marker, pointLabel, landmarks, descrip
               <path d={leader} className="atlas-landmark-halo" />
               <path d={leader} className="atlas-landmark-leader" data-landmark-leader={isLandmark ? "" : undefined} />
               {isLandmark && <circle cx={x} cy={y} r="2.8" className="atlas-landmark-anchor" />}
-              <circle cx="213" cy={labelY} r={isLandmark ? (number && numbered ? 7.5 : 2.6) : 4.5} className="atlas-landmark-badge" />
+              <circle cx="213" cy={labelY} r={isLandmark ? (number && numbered ? 9.5 : 2.6) : 4.5} className="atlas-landmark-badge" />
               {number && numbered && <text x="213" y={labelY} className="atlas-landmark-number" data-landmark-number={number}>{number}</text>}
               <text x="224" y={labelY} className="atlas-landmark-name" data-landmark-name="">
                 {lines.map((line, i) => <tspan key={i} x="224" y={labelY + (i - (lines.length - 1) / 2) * rowLineHeight}>{line}</tspan>)}

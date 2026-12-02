@@ -244,7 +244,7 @@ function PracticePageContent() {
   const startReviewSession = () => {
     const due = getDueReviewRecords(todayStr);
     if (due.length === 0) {
-      alert("本日復習予定の経穴はありません。経脈別コースで新しい経穴を学びましょう！");
+      alert("今日の復習予定はありません。経脈別コースから問題を選べます。");
       return;
     }
 
@@ -263,17 +263,17 @@ function PracticePageContent() {
       const questions = generateQuestionsForPoints(targetPoints, selectedSkill, 10, `mer_${course.id}_${Date.now()}`);
       startNewSession(course.id, `${course.title}（${questions.length}問）`, questions, "batch");
     } else if (courseId === "five_shu") {
-      const targetPoints = allPoints.filter((p) => p.categories.some((c) => c.includes("穴") && (c.includes("井") || c.includes("滎") || c.includes("輸") || c.includes("経") || c.includes("合"))));
+      const targetPoints = allPoints.filter((p) => p.fiveElementsCategory);
       const questions = generateQuestionsForPoints(targetPoints, "five_elements_shu", 10, `five_shu_${Date.now()}`);
-      startNewSession("five_shu", "五兪穴・五行マスター特訓", questions, "batch");
+      startNewSession(course.id, course.title, questions, "batch");
     } else if (courseId === "puncture") {
       const targetPoints = allPoints.filter((p) => p.punctureMethod);
       const questions = generateQuestionsForPoints(targetPoints, "puncture_method", 10, `punc_${Date.now()}`);
-      startNewSession("puncture", "刺鍼の安全確認特訓", questions, "batch");
+      startNewSession(course.id, course.title, questions, "batch");
     } else if (courseId === "golden_pairs") {
       const targetPoints = allPoints.filter((p) => p.goldenPairs && p.goldenPairs.length > 0);
       const questions = generateQuestionsForPoints(targetPoints, "golden_pairs", 10, `gp_${Date.now()}`);
-      startNewSession("golden_pairs", "伝統的なツボの組み合わせ", questions, "batch");
+      startNewSession(course.id, course.title, questions, "batch");
     }
   };
 
@@ -584,26 +584,21 @@ function PracticePageContent() {
             ) : (
               <div className="p-3 rounded-2xl bg-[#EBF3EF] text-[#1E3D34] font-bold text-xs flex items-center justify-center gap-2">
                 <CheckCircle2 className="w-4 h-4" />
-                <span>全問正解！素晴らしい理解度です。次回の復習予定日に再度確認しましょう。</span>
+                <span>全問正解です。</span>
               </div>
             )}
 
             {/* アクション */}
-            <div className="rounded-2xl border border-[#E5DEC9] p-4 text-left space-y-2 dark:border-[#2A3B4A]">
-              <h3 className="text-sm font-bold">次回は、今日の復習から</h3>
-              <p className="text-sm text-[#59615D] dark:text-[#AFBDC8]">{learningStatus === 'memory' ? '保存を確認できません。画面を閉じる前にブラウザーの保存設定をご確認ください。' : continuation.nextDate ? `${practiceDateLabel(continuation.nextDate)}の復習予定を、経穴辞典やホームから確認できます。` : '復習ホームで、途中の学習や次に取り組む問題を選べます。'}</p>
-              <p className="text-xs text-[#737C77] dark:text-[#A0B0BC]">復習ホームをブラウザーにブックマークしておくと、次回も開きやすくなります。途中の問題は同じ端末で再開できます。</p>
-              <button type="button" onClick={handleExitSession} className="ui-text-link min-h-11 text-sm">次回用の復習ホームを開く<ArrowRight aria-hidden="true" className="h-4 w-4" /></button>
-            </div>
+            {learningStatus === 'memory' && <p role="status" className="text-sm text-[#59615D] dark:text-[#AFBDC8]">学習記録の保存を確認できません。画面を閉じる前にブラウザーの保存設定を確認してください。</p>}
             <div className="flex flex-col sm:flex-row items-center justify-center gap-3 pt-4">
               <button
                 type="button"
                 onClick={handleExitSession}
                 className="w-full sm:w-auto px-6 py-3 rounded-2xl bg-[#1E3D34] text-white font-bold text-xs sm:text-sm hover:bg-[#162E27] transition-all shadow-md"
               >
-                学習ホームに戻る
+                復習ホームに戻る
               </button>
-              <Link href="/tsubo" className="ui-text-link min-h-11">経穴辞典に戻る<ArrowRight aria-hidden="true" className="h-4 w-4" /></Link>
+              <Link href="/tsubo" className="ui-text-link min-h-11">ツボ図鑑に戻る<ArrowRight aria-hidden="true" className="h-4 w-4" /></Link>
             </div>
           </div>
         </div>
@@ -907,19 +902,18 @@ function PracticePageContent() {
           </Link>
           <span>/</span>
           <Link href="/tsubo" className="hover:text-[#1E3D34] dark:hover:text-[#74BA9E] transition-colors">
-            経穴辞典
+            ツボ図鑑
           </Link>
           <span>/</span>
           <span className="text-[#232826] dark:text-[#FAF8F5] font-bold">経穴学習・復習ホーム</span>
         </nav>
 
-        <PageIntro compact headingLevel="h2" eyebrow="短い問題で、少しずつ身につける" title="経穴を学ぶ・復習する" art="study" description="経穴の部位・要穴・経脈を、小テストと間隔反復で確認します。" />
+        <PageIntro compact headingLevel="h2" title="ツボの復習" art="study" description="経脈や部位を選んで、ツボの位置と分類を小テストで確かめられます。" />
 
         {learningStatus !== 'memory' && returnPlan.hasHistory && returnPlan.dueCount === 0 && returnPlan.nextDate && (
           <aside aria-label="次の経穴復習" className="ui-card space-y-2">
             <p className="font-semibold">次の復習予定：{practiceDateLabel(returnPlan.nextDate)}</p>
             <p className="text-sm ui-muted">予定日になったら、このページの「今日の復習」から取り組めます。予定日前も、下の小テストから学べます。</p>
-            <p className="text-xs ui-muted">この復習ホームをブックマークすると、次回も開きやすくなります。</p>
           </aside>
         )}
 
@@ -932,7 +926,6 @@ function PracticePageContent() {
         {requestedCourse && (
           <section aria-labelledby="requested-practice-heading" className="rounded-3xl border border-[#184F49]/30 bg-[#F6F4EE] p-5 space-y-4 dark:border-[#74BA9E]/40 dark:bg-[#162720]">
             <div className="space-y-2">
-              <p className="text-xs font-bold text-[#184F49] dark:text-[#74BA9E]">指定された学習</p>
               <h2 id="requested-practice-heading" className="font-serif text-xl font-bold text-[#232826] dark:text-[#FAF8F5]">{requestedCourse.title}</h2>
               <p className="text-sm leading-relaxed text-[#59615D] dark:text-[#C5D2DB]">
                 {resumeSession ? '途中の学習を再開するか、指定したコースを新しく始めるか選べます。途中の回答と現在位置は、この端末に残ります。' : 'このコースで新しい問題に取り組めます。'}
@@ -947,8 +940,6 @@ function PracticePageContent() {
                 </div>
               )}
               <div className="min-w-0 rounded-2xl border border-[#D8CFC0] bg-white p-4 space-y-3 dark:border-[#2A3B4A] dark:bg-[#17212A]">
-                <p className="text-sm font-bold text-[#232826] dark:text-[#FAF8F5]">{requestedCourse.title}</p>
-                <p className="text-xs leading-relaxed text-[#737C77] dark:text-[#A0B0BC]">現在選択している出題スキルで、新しい学習を始めます。</p>
                 <button type="button" onClick={() => startCourseSession(requestedCourse.id)} className="min-h-11 min-w-0 w-full rounded-xl border border-[#184F49] px-4 py-3 text-sm font-bold text-[#184F49] hover:bg-[#EBF3EF] dark:border-[#74BA9E] dark:text-[#74BA9E] dark:hover:bg-[#203D31] transition-colors">指定のコースを新しく始める</button>
               </div>
             </div>
@@ -974,9 +965,6 @@ function PracticePageContent() {
         {/* メインアクションCTA（優先順位：復習 ➜ 再開 ➜ 今日の10問） */}
         <div className="p-6 sm:p-8 rounded-3xl bg-gradient-to-br from-[#1E3D34] to-[#162A24] text-white shadow-md flex flex-col sm:flex-row sm:items-center justify-between gap-5">
           <div className="space-y-1">
-            <span className="text-xs font-bold text-[#E6C387] uppercase tracking-wider block">
-              おすすめの次のアクション
-            </span>
             <h2 className="text-xl sm:text-2xl font-serif font-bold">
               {summary.dueReviewCount > 0
                 ? `今日の復習に取り組む（${summary.dueReviewCount}件）`
@@ -984,8 +972,8 @@ function PracticePageContent() {
             </h2>
             <p className="text-xs text-white/80 max-w-md">
               {summary.dueReviewCount > 0
-                ? "以前学んだ経穴を復習する日です。答えを見ずに思い出せるか、問題で確かめましょう。"
-                : "手の太陰肺経など、5〜10穴の小ユニットから手軽にスタートできます。"}
+                ? "復習日を迎えたツボと、「要復習」に追加したツボから出題します。"
+                : "最初の範囲は、中府から孔最までの6穴です。"}
             </p>
           </div>
 
@@ -1005,7 +993,7 @@ function PracticePageContent() {
               className="px-7 py-3.5 rounded-2xl bg-[#E6C387] text-[#1E3D34] font-bold text-sm hover:bg-[#F2DEB0] transition-all shadow-md shrink-0 flex items-center justify-center gap-2"
             >
               <Play className="w-4 h-4 fill-current" />
-              <span>肺経基礎から始める（6問）</span>
+              <span>肺経の基礎から始める</span>
             </button>
           )}
         </div>
@@ -1013,7 +1001,7 @@ function PracticePageContent() {
         <dl aria-label="学習の進捗" className="practice-progress-strip">
           <div><dt>今日の目標</dt><dd>{summary.todayAnswered} / {summary.todayGoal}問 <span>（{summary.progressPercent}%）</span>{summary.streakDays > 0 && <span> · {summary.streakDays}日連続</span>}</dd></div>
           <div><dt>今日の復習</dt><dd>{summary.dueReviewCount}件待ち</dd></div>
-          <div><dt>全361穴の習得状況</dt><dd>取組 {summary.totalPracticedPoints}穴 · 定着の目安達成 {summary.totalMasteredPoints}穴</dd></div>
+          <div><dt>全361穴の学習状況</dt><dd>学習済み {summary.totalPracticedPoints}穴 · 別の日に3回以上連続正解 {summary.totalMasteredPoints}穴</dd></div>
         </dl>
 
         <LearningSyncStatus compact />
@@ -1021,7 +1009,7 @@ function PracticePageContent() {
         <div className="practice-study-options">
           <details className="practice-skill-picker">
             <summary><span><Target aria-hidden="true" />出題：{PRACTICE_SKILLS.find(skill => skill.id === selectedSkill)?.label}</span><span className="practice-skill-change">変更</span></summary>
-            <p>選択したスキルで、経脈別コースや復習の問題を出します。</p>
+            <p>経脈別の小テストと「今日の復習」で出す問題の種類を選べます。</p>
             <div className="grid grid-cols-2 sm:grid-cols-3 gap-2">
               {PRACTICE_SKILLS.map((sk) => {
                 const isSelected = selectedSkill === sk.id;
@@ -1039,10 +1027,10 @@ function PracticePageContent() {
           <div className="flex items-center justify-between">
             <div>
               <h3 className="font-serif text-lg font-bold text-[#232826] dark:text-[#FAF8F5]">
-                十四経脈別コース（5〜10穴の小単位）
+                十四経脈別の出題範囲
               </h3>
               <p className="text-xs text-[#737C77] dark:text-[#8899A6]">
-                学校の授業や試験範囲に合わせて、好きな経脈から自由に学べます
+                「まとめて解く」では、最後にまとめて採点します。「1問ずつ」では、答えた直後に解説を読めます。
               </p>
             </div>
           </div>
@@ -1072,7 +1060,7 @@ function PracticePageContent() {
                     onClick={() => startUnitSession(unit, "batch")}
                     className="flex-1 py-2 rounded-xl bg-[#1E3D34] text-white text-xs font-bold hover:bg-[#162E27] transition-all flex items-center justify-center gap-1"
                   >
-                    <span>まとめ出題</span>
+                    <span>まとめて解く</span>
                   </button>
                   <button
                     type="button"
@@ -1090,16 +1078,16 @@ function PracticePageContent() {
         {/* 補助コース：要穴別・保存穴 */}
         <div className="space-y-4 pt-4 border-t border-[#F2ECE0] dark:border-[#22303D]">
           <h3 className="font-serif text-base font-bold text-[#232826] dark:text-[#FAF8F5]">
-            テーマ別・特別コース
+            テーマ別の小テスト
           </h3>
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
             <button
               type="button"
               onClick={() => startCourseSession("five_shu")}
               className="p-4 rounded-2xl bg-white dark:bg-[#17212A] border border-[#E5DEC9] dark:border-[#2A3B4A] hover:border-[#B86924] text-left transition-all space-y-1"
             >
-              <strong className="text-xs font-bold text-[#B86924] block">五兪穴・五行特訓</strong>
-              <p className="text-[11px] text-[#737C77]">井・滎・輸・経・合穴と五行属性</p>
+              <strong className="text-sm font-bold text-[#B86924] block">五輸穴と五行</strong>
+              <p className="text-xs text-[#737C77]">井・滎・兪・経・合と、木・火・土・金・水の対応</p>
             </button>
 
             <button
@@ -1107,8 +1095,8 @@ function PracticePageContent() {
               onClick={() => startCourseSession("puncture")}
               className="p-4 rounded-2xl bg-white dark:bg-[#17212A] border border-[#E5DEC9] dark:border-[#2A3B4A] hover:border-[#1E3D34] text-left transition-all space-y-1"
             >
-              <strong className="text-xs font-bold text-[#1E3D34] dark:text-[#74BA9E] block">施術前の安全確認特訓</strong>
-              <p className="text-[11px] text-[#737C77]">個別の深度を決める問題ではありません</p>
+              <strong className="text-sm font-bold text-[#1E3D34] dark:text-[#74BA9E] block">施術前の安全確認</strong>
+              <p className="text-xs text-[#737C77]">ツボの周囲の組織と、施術を控える条件</p>
             </button>
 
             <button
@@ -1116,18 +1104,8 @@ function PracticePageContent() {
               onClick={() => startCourseSession("golden_pairs")}
               className="p-4 rounded-2xl bg-white dark:bg-[#17212A] border border-[#E5DEC9] dark:border-[#2A3B4A] hover:border-[#1E3D34] text-left transition-all space-y-1"
             >
-              <strong className="text-xs font-bold text-[#1E3D34] dark:text-[#74BA9E] block">ツボの組み合わせを練習</strong>
-              <p className="text-[11px] text-[#737C77]">四関など、伝統的なツボの組み合わせを確認</p>
-            </button>
-
-
-            <button
-              type="button"
-              onClick={startReviewSession}
-              className="p-4 rounded-2xl bg-white dark:bg-[#17212A] border border-[#E5DEC9] dark:border-[#2A3B4A] hover:border-[#B86924] text-left transition-all space-y-1"
-            >
-              <strong className="text-xs font-bold text-[#B86924] block">要復習・苦手特訓</strong>
-              <p className="text-[11px] text-[#737C77]">間違えた経穴・フラグ穴の集中復習</p>
+              <strong className="text-sm font-bold text-[#1E3D34] dark:text-[#74BA9E] block">伝統的なツボの組み合わせ</strong>
+              <p className="text-xs text-[#737C77]">四関穴などの配穴に使うツボ</p>
             </button>
           </div>
         </div>

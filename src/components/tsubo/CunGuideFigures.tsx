@@ -21,17 +21,22 @@ const bodyExamples = {
   },
 } as const;
 
-export function BoneCunExampleFigure({ area, span, amount }: {
+export function BoneCunExampleFigure({ area, span, amount, name, startLabel, endLabel }: {
   area: keyof typeof bodyExamples;
   span: number;
   amount: number;
+  name: string;
+  startLabel: string;
+  endLabel: string;
 }) {
   const { outline, details, from, to } = bodyExamples[area];
   const length = Math.abs(to[1] - from[1]);
   const rotation = to[1] > from[1] ? 90 : -90;
+  const pointY = from[1] + (to[1] - from[1]) * amount / span;
 
   return (
-    <svg className="cun-body-figure" viewBox="0 0 143 136" aria-hidden="true" focusable="false">
+    <svg className="cun-body-figure" viewBox="0 0 295 136" role="img"
+      aria-label={`${startLabel}から${endLabel}までを${span}等分し、${startLabel}から${amount}目盛り進むと${name}の高さです。`}>
       <path d={outline} className="cun-anatomy-outline" />
       <path d={details} className="cun-anatomy-detail" />
       <path d={`M${from.join(" ")}H112M${to.join(" ")}H112`} className="cun-anatomy-guide" />
@@ -40,9 +45,11 @@ export function BoneCunExampleFigure({ area, span, amount }: {
       <g transform={`translate(110 ${from[1]}) rotate(${rotation})`}>
         <CunRulerMarks length={length} span={span} amount={amount} />
       </g>
-      <g className="cun-axis-label" fontSize="13" fontWeight="700">
-        <text x="122" y={from[1] + 4}>0</text>
-        <text x="122" y={to[1] + 4}>{span}</text>
+      <path d={`M117 ${pointY} L139 63 H147`} className="cun-rail-active" strokeWidth="1.6" fill="none" />
+      <g className="cun-example-label" fontSize="15.5">
+        <text x="120" y={from[1] + 5}>{startLabel}（0寸）</text>
+        <text x="120" y={to[1] + 5}>{endLabel}（{span}寸）</text>
+        <text x="152" y="68" className="cun-axis-label" fontSize="17" fontWeight="700">{name}　{amount}寸</text>
       </g>
     </svg>
   );

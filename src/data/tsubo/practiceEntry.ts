@@ -3,9 +3,9 @@ import type { StudySession } from './types';
 
 const SPECIAL_COURSES = {
   saved: '保存した経穴',
-  five_shu: '五兪穴・五行特訓',
-  puncture: '施術前の安全確認特訓',
-  golden_pairs: '伝統名配穴ペア特訓',
+  five_shu: '五輸穴と五行',
+  puncture: '施術前の安全確認',
+  golden_pairs: '伝統的なツボの組み合わせ',
 } as const;
 
 export interface RequestedPracticeCourse {
@@ -46,5 +46,6 @@ export function getPracticeEntryAction(
 
 export function getPracticeSessionTitle(session: StudySession): string {
   const course = resolvePracticeCourse(session.courseId);
-  return course?.meridianId ? `${course.title}（${session.questions.length}問）` : session.courseTitle;
+  if (course?.meridianId) return `${course.title}（${session.questions.length}問）`;
+  return course?.title ?? session.courseTitle;
 }

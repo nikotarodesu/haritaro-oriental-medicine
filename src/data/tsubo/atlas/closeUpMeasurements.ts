@@ -73,6 +73,10 @@ function horizontal(origin: Position, lane: number, destination?: Position): Pla
 }
 
 const fromMidline = ({ y }: AtlasMarker) => horizontal([centerX, y], y - 14);
+const fromSpine = (marker: AtlasMarker): Placement => ({
+  ...fromMidline(marker),
+  label: [marker.x + 26, marker.y - 24],
+});
 const xy = ({ x, y }: { x: number; y: number }): Position => [x, y];
 
 type Place = (marker: AtlasMarker, measure: WhoMeasurement, code: string) => Placement | undefined;
@@ -88,8 +92,8 @@ const expandedPlacements: Partial<Record<ExpandedView, Place>> = {
     if (code === "cv15") return vertical([centerX, 32], 49);
     return vertical(navel, 65, code === "gb27" ? undefined : [centerX, marker.y]);
   },
-  back: fromMidline,
-  sacrum: fromMidline,
+  back: fromSpine,
+  sacrum: fromSpine,
   groin: fromMidline,
   neck: ({ y }) => horizontal([100, y], y - 16),
   nape: (marker, _measure, code) => code === "gv15" ? vertical([centerX, 123], 58, undefined, "after") : fromMidline(marker),
@@ -108,7 +112,7 @@ const expandedPlacements: Partial<Record<ExpandedView, Place>> = {
     return vertical(start, 53);
   },
   armBack: (_marker, measure) => vertical(measure.start === "肩峰角" ? [150, 57] : [119, 232], 55),
-  flank: ({ y }) => horizontal([flankLandmarks.midaxillaryX, y], y - 17),
+  flank: ({ x, y }) => ({ ...horizontal([flankLandmarks.midaxillaryX, y], y - 17), label: [x + 10, y - 30] }),
   thighFront: (marker, measure, code) => {
     if (measure.start === "気衝（ST30）") return vertical([151, 51], 176, undefined, "before");
     return vertical([code === "lr9" ? 132 : 88, 231], code === "lr9" ? 173 : 52);
@@ -145,7 +149,7 @@ const expandedPlacements: Partial<Record<ExpandedView, Place>> = {
 const legPlacements: Partial<Record<LegView, Place>> = {
   knee: (_marker, _measure, code) => vertical([code === "sp10" ? 149 : 124, 125], code === "sp10" ? 183 : 56),
   shinFront: (_marker, measure) => measure.unit === "指幅"
-    ? horizontal(xy(tiaokouReference), tiaokouReference.y - 25)
+    ? { ...horizontal(xy(tiaokouReference), tiaokouReference.y - 25), label: [99, tiaokouReference.y - 41] }
     : vertical(xy(outerShinAnkle), 48),
   medial: (_marker, _measure, code) => {
     if (code === "lr7") return horizontal(xy(legLandmarks.sp9), legLandmarks.sp9.y - 25);

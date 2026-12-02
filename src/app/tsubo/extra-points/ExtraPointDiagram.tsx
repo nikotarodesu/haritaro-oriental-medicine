@@ -25,13 +25,17 @@ function LocationMarks({ landmarks, point }: { landmarks: readonly Position[]; p
   );
 }
 
-export default function ExtraPointDiagram({ point, decorative = false }: { point: ExtraPoint; decorative?: boolean }) {
+export default function ExtraPointDiagram({ point, decorative = false, annotated = false }: {
+  point: ExtraPoint;
+  decorative?: boolean;
+  annotated?: boolean;
+}) {
   const frontal = point.slug === "yintang";
   const view = frontal ? headViews.face : headViews.profile;
   return (
     <svg
       className={styles.diagram}
-      viewBox="16 15 180 242"
+      viewBox={annotated ? "-44 13 292 242" : "16 15 180 242"}
       role={decorative ? undefined : "img"}
       aria-label={decorative ? undefined : point.figureDescription}
       aria-hidden={decorative || undefined}
@@ -64,6 +68,25 @@ export default function ExtraPointDiagram({ point, decorative = false }: { point
           <LocationMarks landmarks={templeLandmarks} point={templePoint} />
         </>
       )}
+      {annotated && <g className={styles.labels}>
+        {frontal ? (
+          <>
+            <path d="M87 81L57 58H-30" />
+            <text x="-36" y="52">眉頭</text>
+            <path d={`M${browMidpoint[0] + 6} ${browMidpoint[1] - 2}L162 58H191`} />
+            <text x="196" y="64">{point.name}</text>
+          </>
+        ) : (
+          <>
+            <path d="M97 114L55 93H-30" />
+            <text x="-36" y="87">眉尻</text>
+            <path d="M95 130L49 149H-30" />
+            <text x="-36" y="170">目尻</text>
+            <path d={`M${templePoint[0] + 6} ${templePoint[1] - 2}L168 91H191`} />
+            <text x="196" y="97">{point.name}</text>
+          </>
+        )}
+      </g>}
     </svg>
   );
 }

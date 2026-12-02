@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { BoneCunExampleFigure, FingerCunFigure } from "@/components/tsubo/CunGuideFigures";
-import { ACUPOINT_PAGE_REVISED_AT } from "@/config/contentUpdates";
+import { PAGE_REVISIONS } from "@/config/contentUpdates";
 import { pageSocialMetadata, seriesPageTitle, SITE_AUTHOR } from "@/config/seo";
 import { WHO_ATLAS_PDF } from "@/data/tsubo/atlas/whoAtlasPages";
 import { boneCunSpans } from "@/data/tsubo/atlas/whoMeasurements";
@@ -27,7 +27,7 @@ const structuredData = {
       description,
       url: siteUrl + path,
       inLanguage: "ja",
-      dateModified: ACUPOINT_PAGE_REVISED_AT,
+      dateModified: PAGE_REVISIONS[path],
       author: SITE_AUTHOR,
       publisher: { "@id": siteUrl + "/#organization" },
       citation: {
@@ -48,9 +48,9 @@ const structuredData = {
 };
 
 const examples = [
-  { area: "forearm", code: "pc6", name: "内関", from: "手首のしわ", to: "ひじの横じわ", direction: "ひじ側", span: boneCunSpans.forearm, amount: 2 },
-  { area: "lowerLeg", code: "sp6", name: "三陰交", from: "内くるぶしの頂点", to: "陰陵泉の高さ", direction: "ひざ側", span: boneCunSpans.innerShin, amount: 3 },
-  { area: "abdomen", code: "cv4", name: "関元", from: "へその中央", to: "恥骨結合の上縁", direction: "下", span: boneCunSpans.lowerAbdomen, amount: 3 },
+  { area: "forearm", code: "pc6", name: "内関", from: "手首のしわ", to: "ひじの横じわ", span: boneCunSpans.forearm, amount: 2 },
+  { area: "lowerLeg", code: "sp6", name: "三陰交", from: "内くるぶしの頂点", to: "陰陵泉の高さ", span: boneCunSpans.innerShin, amount: 3 },
+  { area: "abdomen", code: "cv4", name: "関元", from: "へその中央", to: "恥骨結合の上縁", span: boneCunSpans.lowerAbdomen, amount: 3 },
 ] as const;
 
 const boneSpans = [
@@ -109,23 +109,21 @@ export default function BoneCunPage() {
         <h2 className="atlas-section-title">寸（骨度法・B-cun）</h2>
         <p>骨の出っ張りや関節のしわなど、決められた二つの目印の間を等分します。その一区切りが、その区間での1寸です。</p>
         <div className="cun-examples" role="group" aria-label="骨度法を使う3つの例">
-          {examples.map(({ area, code, name, from, to, direction, span, amount }) => (
+          {examples.map(({ area, code, name, from, to, span, amount }) => (
             <figure key={code} className="cun-example">
-              <BoneCunExampleFigure area={area} span={span} amount={amount} />
+              <BoneCunExampleFigure area={area} span={span} amount={amount} name={name} startLabel={from} endLabel={to} />
               <figcaption>
-                <Link href={`/tsubo/${code}#acupoint-who-location`} className="cun-guide-link">{name}</Link>
-                <strong>{amount}<small>寸</small></strong>
-                <p>{from}から{to}までを{span}等分します。{name}は、{from}から{direction}へ{amount}区切り分です。</p>
+                <Link href={`/tsubo/${code}#acupoint-who-location`} className="cun-guide-link">{name}の位置を見る</Link>
               </figcaption>
             </figure>
           ))}
         </div>
-        <p className="cun-example-note">太い線は目印からツボまでの距離です。三陰交と関元はどちらも3寸で、等分する区間が異なります。</p>
+        <p className="cun-example-note">三陰交と関元はどちらも3寸です。脚では内くるぶし、お腹ではへそを起点に測ります。</p>
         <h3 className="cun-spans-heading">部位別の基準表</h3>
         <div className="cun-spans">
           {boneSpans.map(({ region, rows }) => (
             <section className="cun-span" key={region}>
-              <h3>{region}</h3>
+              <h4>{region}</h4>
               <dl>
                 {rows.map(([landmarks, distance]) => (
                   <div key={landmarks}><dt>{landmarks}</dt><dd>{distance}寸</dd></div>
@@ -147,7 +145,7 @@ export default function BoneCunPage() {
           </div>
           <div>
             <dt>中指で1指寸</dt>
-            <dd><FingerCunFigure kind="middle" /><p>親指と中指で輪を作り、中指の親指側で、二つの指関節のしわの端から端まで。</p></dd>
+            <dd><FingerCunFigure kind="middle" /><p>親指と中指で輪を作ります。中指の親指側にある、二つの関節のしわの端から端までを測ります。</p></dd>
           </div>
           <div>
             <dt>4本で3指寸</dt>

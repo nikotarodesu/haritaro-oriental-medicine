@@ -112,6 +112,8 @@ for (const skill of ['location_to_name','puncture_method','five_elements_shu','g
     assert.equal(q.options.filter(o=>o.id===q.correctOptionId).length,1, `${q.id}: answer missing`);
     assert(!q.options.some(o=>/適応経穴|他穴の手技例/.test(o.subtext || '')),`${q.id}: answer leak`);
     assert(!q.explanation.includes('穴穴'),`${q.id}: doubled suffix`);
+    assert(!/要穴分類：(。|\n|$)|特記なし|本サイトに登録した配穴例|掲載を保留/.test(q.explanation),
+      `${q.id}: feedback contains only populated learner-facing fields`);
     assert(!q.explanation.includes('。。'),`${q.id}: doubled punctuation`);
     if (q.skill === 'five_elements_shu') assert(ACUPOINTS_MASTER.find(p=>p.code===q.acupointCode).fiveElementsCategory);
     if (q.skill === 'golden_pairs') {

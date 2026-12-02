@@ -162,7 +162,6 @@ export default function TsuboPage() {
               ))}
             </ul>
           </div>
-          <a href="#illustrated-points" className="atlas-text-action">全361穴を部位から探す</a>
         </div>
       </HashTargetDetails>
 
@@ -191,10 +190,9 @@ export default function TsuboPage() {
         ))}
         <HashTargetDetails id="atlas-research-search" className="atlas-disclosure atlas-target" summary="文献の調べ方">
           <div className="atlas-study-details">
-            <p><time dateTime={ATLAS_LITERATURE_SEARCH_DATE}>{ATLAS_LITERATURE_SEARCH_DATE}</time> に、当時まだ研究を載せていなかった{Object.keys(ATLAS_LITERATURE_SEARCH_COUNTS).length}穴を検索しました。</p>
-            <p>経穴名とコードで、PubMedの題名・抄録などと、PubMed Centralの本文の方法欄を検索しました。人を対象とした比較試験のうち、実際に使われた経穴と結果を原典で確認できたものを紹介しています。</p>
-            <p>追加調査では、Sciteで引用をたどり、研究で使った経穴と、選べる候補に挙がった経穴を原著で確認しました。比較群だけの経穴や、実際に使った人数が分からない候補は、各図鑑ページにその区別を記載しています。</p>
-            <p><time dateTime="2026-11-23">2026-11-23</time> の再調査では、研究が未掲載だった38穴を和名、ローマ字表記、経穴コードで調べ直しました。試験計画だけに記載された経穴は掲載を見送り、結果が公表された論文で役割を確認できた経穴を追加しました。</p>
+            <p>人を対象とした比較試験を取り上げ、どの群でどのツボを使い、何を測ったかを原著論文で確認しています。比較群だけで使ったツボや、候補に挙がっても使用人数が分からないツボは、各ページにその旨を記しています。</p>
+            <p><time dateTime={ATLAS_LITERATURE_SEARCH_DATE}>{ATLAS_LITERATURE_SEARCH_DATE}</time> に、研究が未掲載だった{Object.keys(ATLAS_LITERATURE_SEARCH_COUNTS).length}穴を経穴名とコードで調べました。PubMedでは題名や抄録を、PubMed Centralでは本文の方法欄を検索しました。追加調査ではSciteで引用文献をたどりました。</p>
+            <p><time dateTime="2026-11-23">2026-11-23</time> には、なお未掲載だった38穴を和名・ローマ字表記・コードで再検索し、結果が公表された論文から経穴を追加しました。</p>
             <ul className="atlas-source-links" aria-label="文献検索で使用したデータベース">
               <li><a href="https://pubmed.ncbi.nlm.nih.gov/help/">PubMedの検索方法</a></li>
               <li><a href="https://pmc.ncbi.nlm.nih.gov/about/userguide/">PubMed Centralの検索方法</a></li>
@@ -226,10 +224,10 @@ export default function TsuboPage() {
           掲載範囲と参照資料
         </h2>
         <p>
-          正経十二経脈・任脈・督脈の全361穴に、WHO標準経穴部位（2009年改訂再版）と照合した位置の日本語要約と原本へのリンクを掲載しています。図鑑の基本情報は『新版 東洋医学概論』『経絡経穴概論』も参照しています。断面図は学習用の模式図であり、個人の刺入経路や安全な深度を示すものではありません。
+          正経十二経脈・任脈・督脈の全361穴を収録しています。各ツボの「位置の資料」から、WHO標準経穴部位（2009年改訂再版）の該当ページを開けます。経穴の解説には『新版 東洋医学概論』『経絡経穴概論』も参照しています。
         </p>
         <p>
-          ※本辞典は学習および臨床推論の補助を目的としており、個別診断や医療行為を代替するものではありません。
+          断面図は骨や筋の位置関係を学ぶための模式図です。個人の診断や、鍼を刺す方向・深さの判断には使えません。
         </p>
       </footer>
     </div>

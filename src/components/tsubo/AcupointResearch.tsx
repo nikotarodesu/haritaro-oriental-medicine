@@ -57,7 +57,9 @@ export function AtlasStudyCard({ study, currentCode }: { study: AtlasStudy; curr
   return (
     <article className="atlas-study-card atlas-target" id={study.id}>
       <p className="atlas-study-kind"><FlaskConical size={16} aria-hidden="true" />{label}</p>
-      <h3>{study.topic}</h3>
+      <h3>{showFullMethod ? study.topic : (
+        <Link href={`/tsubo/${mainPoint}#${study.id}`} className="atlas-source-link" prefetch={false}>{study.topic}</Link>
+      )}</h3>
       <dl className="atlas-study-findings">
         <div><dt>結果</dt><dd>{study.result}</dd></div>
         <div className="atlas-study-limit"><dt>この研究の限界</dt><dd>{study.limits}</dd></div>
@@ -69,7 +71,7 @@ export function AtlasStudyCard({ study, currentCode }: { study: AtlasStudy; curr
         </ul>
       </div>
       {reading && <p><Link href={reading.href} className="atlas-source-link">{reading.label}</Link></p>}
-      {showFullMethod ? <details className="atlas-disclosure atlas-study-method">
+      {showFullMethod && <details className="atlas-disclosure atlas-study-method">
         <summary>{detailsLabel}</summary>
         <div className="atlas-study-details">
           <p>{study.design}</p>
@@ -93,9 +95,7 @@ export function AtlasStudyCard({ study, currentCode }: { study: AtlasStudy; curr
             </div>
           ))}
         </div>
-      </details> : (
-        <p><Link href={`/tsubo/${mainPoint}#${study.id}`} className="atlas-source-link" prefetch={false}>研究方法・使われたツボを読む</Link></p>
-      )}
+      </details>}
     </article>
   );
 }

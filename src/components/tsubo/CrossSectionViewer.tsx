@@ -77,7 +77,7 @@ export default function CrossSectionViewer({
 
   return (
     <section 
-      aria-label={regional ? `${pointName}周辺の断面解剖` : `${pointName}の局所深浅・断面解剖モデル`}
+      aria-label={regional ? `${pointName}周辺の断面図` : `${pointName}の断面図`}
       className="anatomy-viewer bg-[#FFFFFF] dark:bg-[#15202B] rounded-2xl sm:rounded-3xl border border-[#E5DEC9] dark:border-[#2A3B4A] p-2.5 sm:p-5 shadow-sm space-y-5 transition-colors"
     >
       <div className="flex flex-wrap items-center justify-between gap-2">
@@ -103,14 +103,14 @@ export default function CrossSectionViewer({
             <div className="flex items-center gap-2">
               <BookOpen className="w-4 h-4 text-[#1E3D34] dark:text-[#74BA9E]" />
               <h4 className="font-bold text-sm text-[#1E3D34] dark:text-[#74BA9E]">
-                根拠解剖資料台帳 ＆ 編集方針
+                この図の出典
               </h4>
             </div>
             <button
               type="button"
               onClick={() => setIsReferenceLedgerOpen(false)}
               className="text-[#737C77] hover:text-[#232826] dark:hover:text-white text-xs p-1"
-              aria-label="資料台帳を閉じる"
+              aria-label="参照資料を閉じる"
             >
               <X className="w-4 h-4" />
             </button>
@@ -146,20 +146,17 @@ export default function CrossSectionViewer({
                       </a>
                     )}
                   </div>
-                  <div className="text-[#59615D] dark:text-[#A0B0BC] text-[11px]">
-                    著者: {item.authors || item.author} ({item.year}) — {item.publisherOrJournal || item.journal}
+                  <div className="text-[#59615D] dark:text-[#A0B0BC] text-sm">
+                    {[item.authors || item.author, item.publisherOrJournal || item.journal, item.year && `${item.year}年`].filter(Boolean).join("、")}
                   </div>
                   {item.confirmedItems && item.confirmedItems.length > 0 && (
-                    <div className="pt-1 text-[11px] text-[#404743] dark:text-[#C5D2DB]">
-                      <span className="font-semibold text-[#1E3D34] dark:text-[#74BA9E]">台帳に記載された構造：</span>
+                    <div className="pt-1 text-sm text-[#404743] dark:text-[#C5D2DB]">
+                      <span className="font-semibold text-[#1E3D34] dark:text-[#74BA9E]">図に関連する記載：</span>
                       {item.confirmedItems.join("、")}
                     </div>
                   )}
                   {item.unconfirmedOrReserved && (
-                    <div className="text-[11px] text-[#A83629] dark:text-[#E57373]">
-                      <span className="font-semibold">図に反映していない項目：</span>
-                      {item.unconfirmedOrReserved}
-                    </div>
+                    <p className="text-sm text-[#59615D] dark:text-[#A0B0BC]">{item.unconfirmedOrReserved}</p>
                   )}
                 </div>
               ))
@@ -171,9 +168,6 @@ export default function CrossSectionViewer({
               </ul>
             )}
 
-            <div className="p-2.5 rounded-lg bg-[#F2EDE4] dark:bg-[#17232F] text-[11px] text-[#59615D] dark:text-[#9FB1C1] leading-relaxed">
-              <strong>【資料の扱い】</strong> 台帳はモデルが参照する資料と記述の範囲を示します。参照資料の存在だけで、この経穴の全層構造や表示位置が個別に検証されたことにはなりません。WHOの位置標準、解剖資料、研究結果の適用範囲を分けて確認してください。
-            </div>
           </div>
         </div>
       )}
@@ -285,13 +279,13 @@ export default function CrossSectionViewer({
         <figcaption className="mt-2 flex items-start gap-2 border-t border-[#E8E1D1] pt-2.5 text-sm leading-relaxed text-[#59615D] dark:border-[#22303D] dark:text-[#A0B0BC]">
           <HelpCircle aria-hidden="true" className="mt-1 h-3.5 w-3.5 shrink-0 text-[#B86924]" />
           <div className="min-w-0 space-y-1">
-            {!regional && <p>{individualModel ? "このツボの教育用模式図です。" : "部位別の共通模式図です。"}組織の配置は専門家による確認前です。刺鍼の安全域や経路の決定には使用できません。</p>}
+            {!regional && <p>{individualModel ? "このツボの断面を模式的に示しています。" : "この部位に共通する組織の並びです。"}組織の位置は専門家による確認前です。刺鍼の安全な範囲や経路は判断できません。</p>}
             {surfacePoint && <p id={surfacePointId}>
               <strong>二重丸は{pointName}の体表での位置です。</strong>
               {surfacePoint.description && ` ${surfacePoint.description}`}
               {surfacePoint.diagramNote && ` ${surfacePoint.diagramNote}`}
             </p>}
-            {pairedSurface && <p id={surfacePointId}>体表図の丸印が{pointName}です。断面図では、周辺の組織の並びを示しています。</p>}
+            {pairedSurface && <p id={surfacePointId}>この断面は周辺の組織の一例です。{pointName}の位置は体表図の丸印で示しています。</p>}
             {!regional && numberedLandmarks.length > 0 && <p id={landmarkSummaryId}>
               <span className="sr-only">位置図と同じ目印は、{numberedLandmarks.map(({ number, name }) => `${number}番の${name}`).join("と")}です。</span>
               <a href={locationHref} className="atlas-source-link inline-flex min-h-11 items-center">同じ目印を位置図で見る</a>
@@ -357,7 +351,6 @@ export default function CrossSectionViewer({
             {getPublicAnatomyDescription(activeStructure)}
           </p>
 
-          {!regional && <p className="text-xs leading-relaxed text-[#59615D] dark:text-[#A0B0BC]">実技・刺激の説明は専門家確認待ちです。参照資料の掲載だけで、この模式図の位置や手技が検証されたことにはなりません。</p>}
         </div>
       )}
     </section>

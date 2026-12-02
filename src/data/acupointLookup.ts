@@ -75,14 +75,14 @@ export const ACUPOINT_LOOKUP = [
     "name": "少商",
     "code": "LU11",
     "meridianShort": "肺経",
-    "locationSimple": "手の親指の、人差し指と反対の側にある、爪の根元の角のきわ。"
+    "locationSimple": "手の親指の爪の根元で、人差し指と反対側の角のすぐそば。"
   },
   {
     "id": "li1",
     "name": "商陽",
     "code": "LI1",
     "meridianShort": "大腸経",
-    "locationSimple": "手の人差し指の、親指に向いた側にある、爪の根元の角のきわ。"
+    "locationSimple": "手の人差し指の爪の根元で、親指側の角のすぐそば。"
   },
   {
     "id": "li2",
@@ -313,21 +313,21 @@ export const ACUPOINT_LOOKUP = [
     "name": "庫房",
     "code": "ST14",
     "meridianShort": "胃経",
-    "locationSimple": "胸の中央線から横へ4寸で、上から数えて第1肋間（第1肋骨と第2肋骨の間）。寸は体の区間を等分した位置の目安です。"
+    "locationSimple": "胸の中央線から横へ4寸、第1肋骨と第2肋骨の間。寸は体の区間を等分した位置の目安です。"
   },
   {
     "id": "st15",
     "name": "屋翳",
     "code": "ST15",
     "meridianShort": "胃経",
-    "locationSimple": "胸の中央線から横へ4寸で、上から数えて第2肋間（第2肋骨と第3肋骨の間）。寸は体の区間を等分した位置の目安です。"
+    "locationSimple": "胸の中央線から横へ4寸、第2肋骨と第3肋骨の間。寸は体の区間を等分した位置の目安です。"
   },
   {
     "id": "st16",
     "name": "膺窓",
     "code": "ST16",
     "meridianShort": "胃経",
-    "locationSimple": "胸の中央線から横へ4寸で、上から数えて第3肋間（第3肋骨と第4肋骨の間）。寸は体の区間を等分した位置の目安です。"
+    "locationSimple": "胸の中央線から横へ4寸、第3肋骨と第4肋骨の間。寸は体の区間を等分した位置の目安です。"
   },
   {
     "id": "st17",
@@ -341,84 +341,84 @@ export const ACUPOINT_LOOKUP = [
     "name": "乳根",
     "code": "ST18",
     "meridianShort": "胃経",
-    "locationSimple": "胸の中央線から横へ4寸で、上から数えて第5肋間（第5肋骨と第6肋骨の間）。寸は体の区間を等分した位置の目安です。"
+    "locationSimple": "胸の中央線から横へ4寸、第5肋骨と第6肋骨の間。寸は体の区間を等分した位置の目安です。"
   },
   {
     "id": "st19",
     "name": "不容",
     "code": "ST19",
     "meridianShort": "胃経",
-    "locationSimple": "おへその中心から上へ6寸で、そこからおなかの中央線の横へ2寸。寸は体の区間を等分した位置の目安です。"
+    "locationSimple": "おへその中心から上へ6寸、おなかの中央線から横へ2寸。寸は体の区間を等分した位置の目安です。"
   },
   {
     "id": "st20",
     "name": "承満",
     "code": "ST20",
     "meridianShort": "胃経",
-    "locationSimple": "おへその中心から上へ5寸で、そこからおなかの中央線の横へ2寸。寸は体の区間を等分した位置の目安です。"
+    "locationSimple": "おへその中心から上へ5寸、おなかの中央線から横へ2寸。寸は体の区間を等分した位置の目安です。"
   },
   {
     "id": "st21",
     "name": "梁門",
     "code": "ST21",
     "meridianShort": "胃経",
-    "locationSimple": "おへその中心から上へ4寸で、そこからおなかの中央線の横へ2寸。寸は体の区間を等分した位置の目安です。"
+    "locationSimple": "おへその中心から上へ4寸、おなかの中央線から横へ2寸。寸は体の区間を等分した位置の目安です。"
   },
   {
     "id": "st22",
     "name": "関門",
     "code": "ST22",
     "meridianShort": "胃経",
-    "locationSimple": "おへその中心から上へ3寸で、そこからおなかの中央線の横へ2寸。寸は体の区間を等分した位置の目安です。"
+    "locationSimple": "おへその中心から上へ3寸、おなかの中央線から横へ2寸。寸は体の区間を等分した位置の目安です。"
   },
   {
     "id": "st23",
     "name": "太乙",
     "code": "ST23",
     "meridianShort": "胃経",
-    "locationSimple": "おへその中心から上へ2寸で、そこからおなかの中央線の横へ2寸。寸は体の区間を等分した位置の目安です。"
+    "locationSimple": "おへその中心から上へ2寸、おなかの中央線から横へ2寸。寸は体の区間を等分した位置の目安です。"
   },
   {
     "id": "st24",
     "name": "滑肉門",
     "code": "ST24",
     "meridianShort": "胃経",
-    "locationSimple": "おへその中心から上へ1寸で、そこからおなかの中央線の横へ2寸。寸は体の区間を等分した位置の目安です。"
+    "locationSimple": "おへその中心から上へ1寸、おなかの中央線から横へ2寸。寸は体の区間を等分した位置の目安です。"
   },
   {
     "id": "tensu",
     "name": "天枢",
     "code": "ST25",
     "meridianShort": "胃経",
-    "locationSimple": "おへその中心と同じ高さで、そこからおなかの中央線の横へ2寸。寸は体の区間を等分した位置の目安です。"
+    "locationSimple": "おへその中心と同じ高さ、おなかの中央線から横へ2寸。寸は体の区間を等分した位置の目安です。"
   },
   {
     "id": "st26",
     "name": "外陵",
     "code": "ST26",
     "meridianShort": "胃経",
-    "locationSimple": "おへその中心から下へ1寸で、そこからおなかの中央線の横へ2寸。寸は体の区間を等分した位置の目安です。"
+    "locationSimple": "おへその中心から下へ1寸、おなかの中央線から横へ2寸。寸は体の区間を等分した位置の目安です。"
   },
   {
     "id": "st27",
     "name": "大巨",
     "code": "ST27",
     "meridianShort": "胃経",
-    "locationSimple": "おへその中心から下へ2寸で、そこからおなかの中央線の横へ2寸。寸は体の区間を等分した位置の目安です。"
+    "locationSimple": "おへその中心から下へ2寸、おなかの中央線から横へ2寸。寸は体の区間を等分した位置の目安です。"
   },
   {
     "id": "st28",
     "name": "水道",
     "code": "ST28",
     "meridianShort": "胃経",
-    "locationSimple": "おへその中心から下へ3寸で、そこからおなかの中央線の横へ2寸。寸は体の区間を等分した位置の目安です。"
+    "locationSimple": "おへその中心から下へ3寸、おなかの中央線から横へ2寸。寸は体の区間を等分した位置の目安です。"
   },
   {
     "id": "st29",
     "name": "帰来",
     "code": "ST29",
     "meridianShort": "胃経",
-    "locationSimple": "おへその中心から下へ4寸で、そこからおなかの中央線の横へ2寸。寸は体の区間を等分した位置の目安です。"
+    "locationSimple": "おへその中心から下へ4寸、おなかの中央線から横へ2寸。寸は体の区間を等分した位置の目安です。"
   },
   {
     "id": "st30",
@@ -530,14 +530,14 @@ export const ACUPOINT_LOOKUP = [
     "name": "厲兌",
     "code": "ST45",
     "meridianShort": "胃経",
-    "locationSimple": "足の第2趾の、第3趾に向いた側にある、爪の根元の角のきわ。"
+    "locationSimple": "足の第2趾の爪の根元で、第3趾側の角のすぐそば。"
   },
   {
     "id": "sp1",
     "name": "隠白",
     "code": "SP1",
     "meridianShort": "脾経",
-    "locationSimple": "足の親指の、第2趾から遠い側にある、爪の根元の角のきわ。"
+    "locationSimple": "足の親指の爪の根元で、第2趾と反対側の角のすぐそば。"
   },
   {
     "id": "sp2",
@@ -621,56 +621,56 @@ export const ACUPOINT_LOOKUP = [
     "name": "府舎",
     "code": "SP13",
     "meridianShort": "脾経",
-    "locationSimple": "おへその中心から下へ4.3寸で、そこからおなかの中央線の横へ4寸。寸は体の区間を等分した位置の目安です。"
+    "locationSimple": "おへその中心から下へ4.3寸、おなかの中央線から横へ4寸。寸は体の区間を等分した位置の目安です。"
   },
   {
     "id": "sp14",
     "name": "腹結",
     "code": "SP14",
     "meridianShort": "脾経",
-    "locationSimple": "おへその中心から下へ1.3寸で、そこからおなかの中央線の横へ4寸。寸は体の区間を等分した位置の目安です。"
+    "locationSimple": "おへその中心から下へ1.3寸、おなかの中央線から横へ4寸。寸は体の区間を等分した位置の目安です。"
   },
   {
     "id": "sp15",
     "name": "大横",
     "code": "SP15",
     "meridianShort": "脾経",
-    "locationSimple": "おへその中心と同じ高さで、そこからおなかの中央線の横へ4寸。寸は体の区間を等分した位置の目安です。"
+    "locationSimple": "おへその中心と同じ高さ、おなかの中央線から横へ4寸。寸は体の区間を等分した位置の目安です。"
   },
   {
     "id": "sp16",
     "name": "腹哀",
     "code": "SP16",
     "meridianShort": "脾経",
-    "locationSimple": "おへその中心から上へ3寸で、そこからおなかの中央線の横へ4寸。寸は体の区間を等分した位置の目安です。"
+    "locationSimple": "おへその中心から上へ3寸、おなかの中央線から横へ4寸。寸は体の区間を等分した位置の目安です。"
   },
   {
     "id": "sp17",
     "name": "食竇",
     "code": "SP17",
     "meridianShort": "脾経",
-    "locationSimple": "胸の中央線から横へ6寸で、上から数えて第5肋間（第5肋骨と第6肋骨の間）。寸は体の区間を等分した位置の目安です。"
+    "locationSimple": "胸の中央線から横へ6寸、第5肋骨と第6肋骨の間。寸は体の区間を等分した位置の目安です。"
   },
   {
     "id": "sp18",
     "name": "天渓",
     "code": "SP18",
     "meridianShort": "脾経",
-    "locationSimple": "胸の中央線から横へ6寸で、上から数えて第4肋間（第4肋骨と第5肋骨の間）。寸は体の区間を等分した位置の目安です。"
+    "locationSimple": "胸の中央線から横へ6寸、第4肋骨と第5肋骨の間。寸は体の区間を等分した位置の目安です。"
   },
   {
     "id": "sp19",
     "name": "胸郷",
     "code": "SP19",
     "meridianShort": "脾経",
-    "locationSimple": "胸の中央線から横へ6寸で、上から数えて第3肋間（第3肋骨と第4肋骨の間）。寸は体の区間を等分した位置の目安です。"
+    "locationSimple": "胸の中央線から横へ6寸、第3肋骨と第4肋骨の間。寸は体の区間を等分した位置の目安です。"
   },
   {
     "id": "sp20",
     "name": "周栄",
     "code": "SP20",
     "meridianShort": "脾経",
-    "locationSimple": "胸の中央線から横へ6寸で、上から数えて第2肋間（第2肋骨と第3肋骨の間）。寸は体の区間を等分した位置の目安です。"
+    "locationSimple": "胸の中央線から横へ6寸、第2肋骨と第3肋骨の間。寸は体の区間を等分した位置の目安です。"
   },
   {
     "id": "sp21",
@@ -740,14 +740,14 @@ export const ACUPOINT_LOOKUP = [
     "name": "少衝",
     "code": "HT9",
     "meridianShort": "心経",
-    "locationSimple": "手の小指の、薬指に向いた側にある、爪の根元の角のきわ。"
+    "locationSimple": "手の小指の爪の根元で、薬指側の角のすぐそば。"
   },
   {
     "id": "si1",
     "name": "少沢",
     "code": "SI1",
     "meridianShort": "小腸経",
-    "locationSimple": "手の小指の、薬指から遠い側にある、爪の根元の角のきわ。"
+    "locationSimple": "手の小指の爪の根元で、薬指と反対側の角のすぐそば。"
   },
   {
     "id": "si2",
@@ -1342,7 +1342,7 @@ export const ACUPOINT_LOOKUP = [
     "name": "至陰",
     "code": "BL67",
     "meridianShort": "膀胱経",
-    "locationSimple": "足の小指の、第4趾から遠い側にある、爪の根元の角のきわ。"
+    "locationSimple": "足の小指の爪の根元で、第4趾と反対側の角のすぐそば。"
   },
   {
     "id": "yusen",
@@ -1419,112 +1419,112 @@ export const ACUPOINT_LOOKUP = [
     "name": "横骨",
     "code": "KI11",
     "meridianShort": "腎経",
-    "locationSimple": "おへその中心から下へ5寸で、そこからおなかの中央線の横へ0.5寸。寸は体の区間を等分した位置の目安です。"
+    "locationSimple": "おへその中心から下へ5寸、おなかの中央線から横へ0.5寸。寸は体の区間を等分した位置の目安です。"
   },
   {
     "id": "ki12",
     "name": "大赫",
     "code": "KI12",
     "meridianShort": "腎経",
-    "locationSimple": "おへその中心から下へ4寸で、そこからおなかの中央線の横へ0.5寸。寸は体の区間を等分した位置の目安です。"
+    "locationSimple": "おへその中心から下へ4寸、おなかの中央線から横へ0.5寸。寸は体の区間を等分した位置の目安です。"
   },
   {
     "id": "ki13",
     "name": "気穴",
     "code": "KI13",
     "meridianShort": "腎経",
-    "locationSimple": "おへその中心から下へ3寸で、そこからおなかの中央線の横へ0.5寸。寸は体の区間を等分した位置の目安です。"
+    "locationSimple": "おへその中心から下へ3寸、おなかの中央線から横へ0.5寸。寸は体の区間を等分した位置の目安です。"
   },
   {
     "id": "ki14",
     "name": "四満",
     "code": "KI14",
     "meridianShort": "腎経",
-    "locationSimple": "おへその中心から下へ2寸で、そこからおなかの中央線の横へ0.5寸。寸は体の区間を等分した位置の目安です。"
+    "locationSimple": "おへその中心から下へ2寸、おなかの中央線から横へ0.5寸。寸は体の区間を等分した位置の目安です。"
   },
   {
     "id": "ki15",
     "name": "中注",
     "code": "KI15",
     "meridianShort": "腎経",
-    "locationSimple": "おへその中心から下へ1寸で、そこからおなかの中央線の横へ0.5寸。寸は体の区間を等分した位置の目安です。"
+    "locationSimple": "おへその中心から下へ1寸、おなかの中央線から横へ0.5寸。寸は体の区間を等分した位置の目安です。"
   },
   {
     "id": "ki16",
     "name": "肓兪",
     "code": "KI16",
     "meridianShort": "腎経",
-    "locationSimple": "おへその中心と同じ高さで、そこからおなかの中央線の横へ0.5寸。寸は体の区間を等分した位置の目安です。"
+    "locationSimple": "おへその中心と同じ高さ、おなかの中央線から横へ0.5寸。寸は体の区間を等分した位置の目安です。"
   },
   {
     "id": "ki17",
     "name": "商曲",
     "code": "KI17",
     "meridianShort": "腎経",
-    "locationSimple": "おへその中心から上へ2寸で、そこからおなかの中央線の横へ0.5寸。寸は体の区間を等分した位置の目安です。"
+    "locationSimple": "おへその中心から上へ2寸、おなかの中央線から横へ0.5寸。寸は体の区間を等分した位置の目安です。"
   },
   {
     "id": "ki18",
     "name": "石関",
     "code": "KI18",
     "meridianShort": "腎経",
-    "locationSimple": "おへその中心から上へ3寸で、そこからおなかの中央線の横へ0.5寸。寸は体の区間を等分した位置の目安です。"
+    "locationSimple": "おへその中心から上へ3寸、おなかの中央線から横へ0.5寸。寸は体の区間を等分した位置の目安です。"
   },
   {
     "id": "ki19",
     "name": "陰都",
     "code": "KI19",
     "meridianShort": "腎経",
-    "locationSimple": "おへその中心から上へ4寸で、そこからおなかの中央線の横へ0.5寸。寸は体の区間を等分した位置の目安です。"
+    "locationSimple": "おへその中心から上へ4寸、おなかの中央線から横へ0.5寸。寸は体の区間を等分した位置の目安です。"
   },
   {
     "id": "ki20",
     "name": "腹通谷",
     "code": "KI20",
     "meridianShort": "腎経",
-    "locationSimple": "おへその中心から上へ5寸で、そこからおなかの中央線の横へ0.5寸。寸は体の区間を等分した位置の目安です。"
+    "locationSimple": "おへその中心から上へ5寸、おなかの中央線から横へ0.5寸。寸は体の区間を等分した位置の目安です。"
   },
   {
     "id": "ki21",
     "name": "幽門",
     "code": "KI21",
     "meridianShort": "腎経",
-    "locationSimple": "おへその中心から上へ6寸で、そこからおなかの中央線の横へ0.5寸。寸は体の区間を等分した位置の目安です。"
+    "locationSimple": "おへその中心から上へ6寸、おなかの中央線から横へ0.5寸。寸は体の区間を等分した位置の目安です。"
   },
   {
     "id": "ki22",
     "name": "歩廊",
     "code": "KI22",
     "meridianShort": "腎経",
-    "locationSimple": "胸の中央線から横へ2寸で、上から数えて第5肋間（第5肋骨と第6肋骨の間）。寸は体の区間を等分した位置の目安です。"
+    "locationSimple": "胸の中央線から横へ2寸、第5肋骨と第6肋骨の間。寸は体の区間を等分した位置の目安です。"
   },
   {
     "id": "ki23",
     "name": "神封",
     "code": "KI23",
     "meridianShort": "腎経",
-    "locationSimple": "胸の中央線から横へ2寸で、上から数えて第4肋間（第4肋骨と第5肋骨の間）。寸は体の区間を等分した位置の目安です。"
+    "locationSimple": "胸の中央線から横へ2寸、第4肋骨と第5肋骨の間。寸は体の区間を等分した位置の目安です。"
   },
   {
     "id": "ki24",
     "name": "霊墟",
     "code": "KI24",
     "meridianShort": "腎経",
-    "locationSimple": "胸の中央線から横へ2寸で、上から数えて第3肋間（第3肋骨と第4肋骨の間）。寸は体の区間を等分した位置の目安です。"
+    "locationSimple": "胸の中央線から横へ2寸、第3肋骨と第4肋骨の間。寸は体の区間を等分した位置の目安です。"
   },
   {
     "id": "ki25",
     "name": "神蔵",
     "code": "KI25",
     "meridianShort": "腎経",
-    "locationSimple": "胸の中央線から横へ2寸で、上から数えて第2肋間（第2肋骨と第3肋骨の間）。寸は体の区間を等分した位置の目安です。"
+    "locationSimple": "胸の中央線から横へ2寸、第2肋骨と第3肋骨の間。寸は体の区間を等分した位置の目安です。"
   },
   {
     "id": "ki26",
     "name": "彧中",
     "code": "KI26",
     "meridianShort": "腎経",
-    "locationSimple": "胸の中央線から横へ2寸で、上から数えて第1肋間（第1肋骨と第2肋骨の間）。寸は体の区間を等分した位置の目安です。"
+    "locationSimple": "胸の中央線から横へ2寸、第1肋骨と第2肋骨の間。寸は体の区間を等分した位置の目安です。"
   },
   {
     "id": "ki27",
@@ -1538,7 +1538,7 @@ export const ACUPOINT_LOOKUP = [
     "name": "天池",
     "code": "PC1",
     "meridianShort": "心包経",
-    "locationSimple": "胸の中央線から横へ5寸で、上から数えて第4肋間（第4肋骨と第5肋骨の間）。寸は体の区間を等分した位置の目安です。"
+    "locationSimple": "胸の中央線から横へ5寸、第4肋骨と第5肋骨の間。寸は体の区間を等分した位置の目安です。"
   },
   {
     "id": "pc2",
@@ -1594,14 +1594,14 @@ export const ACUPOINT_LOOKUP = [
     "name": "中衝",
     "code": "PC9",
     "meridianShort": "心包経",
-    "locationSimple": "手の中指の先端中央。"
+    "locationSimple": "手の中指の先端の中央。"
   },
   {
     "id": "te1",
     "name": "関衝",
     "code": "TE1",
     "meridianShort": "三焦経",
-    "locationSimple": "手の薬指の、小指に向いた側にある、爪の根元の角のきわ。"
+    "locationSimple": "手の薬指の爪の根元で、小指側の角のすぐそば。"
   },
   {
     "id": "te2",
@@ -1923,7 +1923,7 @@ export const ACUPOINT_LOOKUP = [
     "name": "日月",
     "code": "GB24",
     "meridianShort": "胆経",
-    "locationSimple": "胸の中央線から横へ4寸で、上から数えて第7肋間（第7肋骨と第8肋骨の間）。寸は体の区間を等分した位置の目安です。"
+    "locationSimple": "胸の中央線から横へ4寸、第7肋骨と第8肋骨の間。寸は体の区間を等分した位置の目安です。"
   },
   {
     "id": "gb25",
@@ -2063,14 +2063,14 @@ export const ACUPOINT_LOOKUP = [
     "name": "足竅陰",
     "code": "GB44",
     "meridianShort": "胆経",
-    "locationSimple": "足の第4趾の、小指に向いた側にある、爪の根元の角のきわ。"
+    "locationSimple": "足の第4趾の爪の根元で、小指側の角のすぐそば。"
   },
   {
     "id": "lr1",
     "name": "大敦",
     "code": "LR1",
     "meridianShort": "肝経",
-    "locationSimple": "足の親指の、第2趾に向いた側にある、爪の根元の角のきわ。"
+    "locationSimple": "足の親指の爪の根元で、第2趾側の角のすぐそば。"
   },
   {
     "id": "koukan",
@@ -2161,7 +2161,7 @@ export const ACUPOINT_LOOKUP = [
     "name": "期門",
     "code": "LR14",
     "meridianShort": "肝経",
-    "locationSimple": "胸の中央線から横へ4寸で、上から数えて第6肋間（第6肋骨と第7肋骨の間）。寸は体の区間を等分した位置の目安です。"
+    "locationSimple": "胸の中央線から横へ4寸、第6肋骨と第7肋骨の間。寸は体の区間を等分した位置の目安です。"
   },
   {
     "id": "gv1",
@@ -2378,35 +2378,35 @@ export const ACUPOINT_LOOKUP = [
     "name": "中極",
     "code": "CV3",
     "meridianShort": "任脈",
-    "locationSimple": "おへその中心から下へ4寸で、おなかの中央線上。寸は体の区間を等分した位置の目安です。"
+    "locationSimple": "おなかの中央線上で、おへその中心から下へ4寸。寸は体の区間を等分した位置の目安です。"
   },
   {
     "id": "kangen",
     "name": "関元",
     "code": "CV4",
     "meridianShort": "任脈",
-    "locationSimple": "おへその中心から下へ3寸で、おなかの中央線上。寸は体の区間を等分した位置の目安です。"
+    "locationSimple": "おなかの中央線上で、おへその中心から下へ3寸。寸は体の区間を等分した位置の目安です。"
   },
   {
     "id": "cv5",
     "name": "石門",
     "code": "CV5",
     "meridianShort": "任脈",
-    "locationSimple": "おへその中心から下へ2寸で、おなかの中央線上。寸は体の区間を等分した位置の目安です。"
+    "locationSimple": "おなかの中央線上で、おへその中心から下へ2寸。寸は体の区間を等分した位置の目安です。"
   },
   {
     "id": "cv6",
     "name": "気海",
     "code": "CV6",
     "meridianShort": "任脈",
-    "locationSimple": "おへその中心から下へ1.5寸で、おなかの中央線上。寸は体の区間を等分した位置の目安です。"
+    "locationSimple": "おなかの中央線上で、おへその中心から下へ1.5寸。寸は体の区間を等分した位置の目安です。"
   },
   {
     "id": "cv7",
     "name": "陰交",
     "code": "CV7",
     "meridianShort": "任脈",
-    "locationSimple": "おへその中心から下へ1寸で、おなかの中央線上。寸は体の区間を等分した位置の目安です。"
+    "locationSimple": "おなかの中央線上で、おへその中心から下へ1寸。寸は体の区間を等分した位置の目安です。"
   },
   {
     "id": "cv8",
@@ -2420,42 +2420,42 @@ export const ACUPOINT_LOOKUP = [
     "name": "水分",
     "code": "CV9",
     "meridianShort": "任脈",
-    "locationSimple": "おへその中心から上へ1寸で、おなかの中央線上。寸は体の区間を等分した位置の目安です。"
+    "locationSimple": "おなかの中央線上で、おへその中心から上へ1寸。寸は体の区間を等分した位置の目安です。"
   },
   {
     "id": "cv10",
     "name": "下脘",
     "code": "CV10",
     "meridianShort": "任脈",
-    "locationSimple": "おへその中心から上へ2寸で、おなかの中央線上。寸は体の区間を等分した位置の目安です。"
+    "locationSimple": "おなかの中央線上で、おへその中心から上へ2寸。寸は体の区間を等分した位置の目安です。"
   },
   {
     "id": "cv11",
     "name": "建里",
     "code": "CV11",
     "meridianShort": "任脈",
-    "locationSimple": "おへその中心から上へ3寸で、おなかの中央線上。寸は体の区間を等分した位置の目安です。"
+    "locationSimple": "おなかの中央線上で、おへその中心から上へ3寸。寸は体の区間を等分した位置の目安です。"
   },
   {
     "id": "chukan",
     "name": "中脘",
     "code": "CV12",
     "meridianShort": "任脈",
-    "locationSimple": "おへその中心から上へ4寸で、おなかの中央線上。寸は体の区間を等分した位置の目安です。"
+    "locationSimple": "おなかの中央線上で、おへその中心から上へ4寸。寸は体の区間を等分した位置の目安です。"
   },
   {
     "id": "cv13",
     "name": "上脘",
     "code": "CV13",
     "meridianShort": "任脈",
-    "locationSimple": "おへその中心から上へ5寸で、おなかの中央線上。寸は体の区間を等分した位置の目安です。"
+    "locationSimple": "おなかの中央線上で、おへその中心から上へ5寸。寸は体の区間を等分した位置の目安です。"
   },
   {
     "id": "cv14",
     "name": "巨闕",
     "code": "CV14",
     "meridianShort": "任脈",
-    "locationSimple": "おへその中心から上へ6寸で、おなかの中央線上。寸は体の区間を等分した位置の目安です。"
+    "locationSimple": "おなかの中央線上で、おへその中心から上へ6寸。寸は体の区間を等分した位置の目安です。"
   },
   {
     "id": "cv15",
@@ -2476,28 +2476,28 @@ export const ACUPOINT_LOOKUP = [
     "name": "膻中",
     "code": "CV17",
     "meridianShort": "任脈",
-    "locationSimple": "胸の中央線で、左右の上から数えて第4肋間（第4肋骨と第5肋骨の間）を結ぶ高さ。"
+    "locationSimple": "胸骨の中央で、左右の第4肋間と同じ高さ。"
   },
   {
     "id": "cv18",
     "name": "玉堂",
     "code": "CV18",
     "meridianShort": "任脈",
-    "locationSimple": "胸の中央線で、左右の上から数えて第3肋間（第3肋骨と第4肋骨の間）を結ぶ高さ。"
+    "locationSimple": "胸骨の中央で、左右の第3肋間と同じ高さ。"
   },
   {
     "id": "cv19",
     "name": "紫宮",
     "code": "CV19",
     "meridianShort": "任脈",
-    "locationSimple": "胸の中央線で、左右の上から数えて第2肋間（第2肋骨と第3肋骨の間）を結ぶ高さ。"
+    "locationSimple": "胸骨の中央で、左右の第2肋間と同じ高さ。"
   },
   {
     "id": "cv20",
     "name": "華蓋",
     "code": "CV20",
     "meridianShort": "任脈",
-    "locationSimple": "胸の中央線で、左右の上から数えて第1肋間（第1肋骨と第2肋骨の間）を結ぶ高さ。"
+    "locationSimple": "胸骨の中央で、左右の第1肋間と同じ高さ。"
   },
   {
     "id": "cv21",

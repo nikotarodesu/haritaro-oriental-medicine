@@ -1,4 +1,29 @@
 import type { ReactNode } from "react";
+import type { AcupointMaster } from "@/data/tsubo/types";
+import styles from "./AtlasLocationFigures.module.css";
+
+export function MeridianSequence({ point, points, caption }: {
+  point: AcupointMaster;
+  points: readonly AcupointMaster[];
+  caption: string;
+}) {
+  return (
+    <figure className={`atlas-figure atlas-figure--meridian ${styles.sequence}`}>
+      <figcaption>
+        <strong>{point.meridian}のツボの並び</strong>
+        <span>{caption}</span>
+      </figcaption>
+      <ol className={styles.stops} aria-label={`${point.meridian}の経穴番号順`}>
+        {points.map(entry => (
+          <li key={entry.code} aria-current={entry.code === point.code ? "true" : undefined}>
+            <span className={styles.name}>{entry.name}</span>
+            <span className={styles.code}>{entry.code}</span>
+          </li>
+        ))}
+      </ol>
+    </figure>
+  );
+}
 
 export function AtlasLocationFigure({ children }: { children: ReactNode }) {
   return <div id="acupoint-diagram" className="atlas-target atlas-location-figure">{children}</div>;

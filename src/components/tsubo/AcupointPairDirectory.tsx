@@ -126,8 +126,8 @@ export default function AcupointPairDirectory({ sections }: {
           )}
         </div>
         <p role="status">
-          {count === 0 ? "該当 0件。ツボ名や経穴コード（LI4など）に変えてお試しください。"
-            : terms.length > 0 ? `該当 ${count}件` : `全${count}件`}
+          {count === 0 ? "一致する組み合わせがありません。ツボ名やコード（例：LI4）でも探せます。"
+            : terms.length > 0 ? `${count}件の組み合わせ` : `全${count}件`}
         </p>
       </div>
 

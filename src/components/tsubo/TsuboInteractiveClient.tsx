@@ -33,6 +33,7 @@ import { getKeyPointFilterLabel, isAcupointInKeyPointType, KEY_POINT_FILTER_LABE
 import { setAnalyticsDisabled, trackAtlasIndexAction } from "@/utils/analytics";
 import { atlasDictionaryHref, readAtlasIndexPosition, restoreAtlasIndexGroups, focusAtlasIndexPoint, revealAtlasIndexFragment, rememberAtlasDictionaryPosition, takeAtlasDictionaryRestore, type AtlasDictionaryPosition } from "@/utils/atlasDictionaryPosition";
 import { EXTRA_POINTS } from "@/data/tsubo/extraPoints";
+import { atlasLocationWithoutUnitNote } from "@/data/tsubo/friendlyLocations";
 
 type SortOption = "meridian" | "kana" | "detailed";
 type ViewMode = "grid" | "table";
@@ -473,24 +474,20 @@ export default function TsuboInteractiveClient({ featuredPoints, nearbyCompariso
             </select>}
 
             {/* 表示モード（グリッド／テーブル） */}
-            <div className="flex items-center border border-[#D8CFC0] dark:border-[#2A3B4A] rounded-lg overflow-hidden bg-white dark:bg-[#17212A]">
+            <div role="group" aria-label="検索結果の表示形式" className="tsubo-view-switch">
               <button
                 type="button"
                 onClick={() => updateFilters({ viewMode: "grid" })}
-                className={`p-1.5 ${viewMode === "grid" ? "bg-[#1E3D34] text-white" : "text-[#737C77]"}`}
-                title="グリッド表示"
                 aria-pressed={viewMode === "grid"}
               >
-                <LayoutGrid className="w-3.5 h-3.5" />
+                <LayoutGrid size={15} aria-hidden="true" />カード
               </button>
               <button
                 type="button"
                 onClick={() => updateFilters({ viewMode: "table" })}
-                className={`p-1.5 ${viewMode === "table" ? "bg-[#1E3D34] text-white" : "text-[#737C77]"}`}
-                title="テーブル表示"
                 aria-pressed={viewMode === "table"}
               >
-                <List className="w-3.5 h-3.5" />
+                <List size={15} aria-hidden="true" />表
               </button>
             </div>
           </div>
@@ -540,7 +537,7 @@ export default function TsuboInteractiveClient({ featuredPoints, nearbyCompariso
                       {[showRegionOnCard && point.bodyPart, showMeridianOnCard && point.meridian].filter(Boolean).join(" · ")}
                       {matchReason && <span className="atlas-result-match">{matchReason}</span>}
                     </p>
-                    <span className="dictionary-result-action">場所を見る<ArrowRight aria-hidden="true" size={15} /></span>
+                    <ArrowRight aria-hidden="true" size={16} />
                   </div>
                 </Link>
               );
@@ -550,6 +547,12 @@ export default function TsuboInteractiveClient({ featuredPoints, nearbyCompariso
           /* テーブル表示 */
           <div className="overflow-x-auto rounded-2xl border border-[#E5DEC9] dark:border-[#2A3B4A] bg-white dark:bg-[#17212A]">
             <table className="tsubo-point-table w-full text-left text-sm" aria-label="経穴と位置の一覧">
+              {paginatedTsubos.some(point => /\d寸/.test(point.locationSimple)) && (
+                <caption className="px-3 py-2 text-left font-normal">
+                  寸は、体の二つの目印の間を等分して表す長さです。{" "}
+                  <Link href="/tsubo/basics/bone-cun" className="atlas-source-link">寸の測り方</Link>
+                </caption>
+              )}
               <thead className="bg-[#FAF8F5] dark:bg-[#121920] border-b border-[#E5DEC9] dark:border-[#2A3B4A] text-[#737C77]">
                 <tr>
                   <th scope="col" className="tsubo-table-wide p-3">コード</th>
@@ -575,7 +578,7 @@ export default function TsuboInteractiveClient({ featuredPoints, nearbyCompariso
                     {showMeridianOnCard && <td className="tsubo-table-wide p-3 text-[#59615D] dark:text-[#A0B0BC]">{point.meridian}</td>}
                     {showRegionOnCard && <td className="tsubo-table-wide p-3 text-[#59615D] dark:text-[#A0B0BC]">{point.bodyPart}</td>}
                     <td className="tsubo-table-location p-3">
-                      {point.locationSimple}
+                      {atlasLocationWithoutUnitNote(point.locationSimple)}
                       {(showRegionOnCard || showMeridianOnCard) && <small className="tsubo-table-context">
                         {[showRegionOnCard && point.bodyPart, showMeridianOnCard && point.meridianShort].filter(Boolean).join(" · ")}
                       </small>}

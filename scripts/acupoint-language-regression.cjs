@@ -419,6 +419,11 @@ function checkBuiltPointPages(buildDir) {
     if (!extra) {
       assert(appendix.markup.includes('id="acupoint-who-location"'), `${route}: WHO citation inside the same disclosure`);
       assert(appendix.markup.includes('atlas-figure--overview') && appendix.markup.includes('atlas-figure--meridian'), `${route}: body map and meridian view inside the same disclosure`);
+      const sequence = appendix.markup.match(/<ol\b[^>]*aria-label="[^"]*経穴番号順"[^>]*>([\s\S]*?)<\/ol>/)?.[1];
+      assert(sequence, `${route}: meridian sequence is a reflowable ordered list`);
+      const currentStops = [...sequence.matchAll(/<li\b[^>]*aria-current="true"[^>]*>([\s\S]*?)<\/li>/g)];
+      assert.equal(currentStops.length, 1, `${route}: one current point in the sequence`);
+      assert(currentStops[0][1].includes(`>${code.toUpperCase()}</span>`), `${route}: the current stop names the page's point`);
       const reading = details.get('acupoint-related-reading');
       assert(reading && reading.index > topics.get(order.at(-1)).index, `${route}: related reading follows the topic chapters`);
       assert(!/\sopen(?:=|\s|>)/.test(reading.opening), `${route}: related reading starts closed`);

@@ -6,7 +6,7 @@ interface DigitCopy {
   name: string;
   titleTopic?: string;
   meridianReading: string;
-  regionLabel: string;
+  landmark: readonly [digit: string, side: string];
   lead: string;
   location: string[];
   traditional?: string;
@@ -54,15 +54,16 @@ const symptomIndex = { href: "/symptoms", label: "気になる症状から受診
 function digitArticle(code: DigitCode, copy: DigitCopy): AcupointAtlasArticle {
   const { part, position, pdfPage } = digitLandmarks[code];
   const number = Number(code.slice(2));
-  const side = copy.regionLabel;
+  const [digit, direction] = copy.landmark;
+  const side = `${digit}の${direction}`;
   const tip = position === "tip";
   const standard = tip
     ? "WHO標準の主たる位置は、中指の先端の中央です。"
-    : `WHO標準の目安は、${side}の爪の角から根元寄りに0.1指寸（しすん）です。指寸はその人の指を基準にした単位です。図では爪の横の縁を延ばした線と、爪の根元を通る横線の交わる位置を示しました。`;
+    : `WHO標準では、${direction}の爪の角から根元寄りに0.1指寸（しすん）です。指寸は本人の指を基準にした単位です。図では爪の側縁を延ばした線と、爪の根元を通る横線が交わる位置を示します。`;
   return {
     titleTopic: copy.titleTopic ?? (tip ? "指先での場所と注意点" : "爪を目印にした探し方と注意点"),
     description: copy.lead,
-    locationSummary: tip ? `${side}。` : `${side}にある、爪の根元の角のきわ。`,
+    locationSummary: tip ? `${side}。` : `${digit}の爪の根元で、${direction}の角のすぐそば。`,
     meridianReading: copy.meridianReading,
     regionLabel: side,
     lead: copy.lead,
@@ -98,7 +99,7 @@ function digitArticle(code: DigitCode, copy: DigitCopy): AcupointAtlasArticle {
 
 export const digitArticles = {
   lu11: digitArticle("lu11", {
-    name: "少商", meridianReading: "てのたいいんはいけい", regionLabel: "手の親指の、人差し指と反対の側",
+    name: "少商", meridianReading: "てのたいいんはいけい", landmark: ["手の親指", "人差し指と反対側"],
     lead: "少商（しょうしょう・LU11）は、手の親指の爪の根元にあるツボです。二つある爪の角のうち、人差し指から遠いほうを探します。小指にある少衝と同じ読みなので、名前と一緒に指も確かめましょう。",
     location: ["手を楽にして、親指の爪が正面に見える向きにします。最初に見るのは、切るときに白く見える爪先ではなく、皮膚から爪が生え始める根元です。親指と人差し指で丸を作ると内側に隠れるほうとは反対の、外に見える縁をたどります。",
       "その縁と爪の根元が出会う角の、すぐきわの皮膚が目印です。図では親指を伸ばした向きで拡大しています。親指は手の甲に対して横を向きやすいので、自分の手の左右が図と合わないときも「人差し指から遠い側」を基準にできます。"],
@@ -111,7 +112,7 @@ export const digitArticles = {
     meridianCaption: "肺経は太淵（LU9）、魚際（LU10）、少商（LU11）と親指の先へ続きます。",
   }),
   li1: digitArticle("li1", {
-    name: "商陽", meridianReading: "てのようめいだいちょうけい", regionLabel: "手の人差し指の、親指に向いた側",
+    name: "商陽", meridianReading: "てのようめいだいちょうけい", landmark: ["手の人差し指", "親指側"],
     lead: "商陽（しょうよう・LI1）は、人差し指の爪の根元、親指に近い角にあるツボです。手の甲の合谷と同じ経絡に属します。親指と人差し指のどちらの爪を見るかで、少商と見分けられます。",
     location: ["手の甲を上にして人差し指を楽に伸ばします。人差し指の爪には、親指を向いた縁と中指を向いた縁があります。親指を少し動かしてみて、それに近いほうの縁を選びます。左右どちらの手でもこの関係は同じです。",
       "親指側の縁を指先から手の甲の方へ目でたどると、爪が皮膚から出てくる角に着きます。その角のきわ、爪から少し手の甲寄りの皮膚を確かめます。人差し指の第一関節まで戻ると行き過ぎです。"],
@@ -124,7 +125,7 @@ export const digitArticles = {
     meridianCaption: "商陽（LI1）から、二間（LI2）、三間（LI3）へと番号が続きます。",
   }),
   ht9: digitArticle("ht9", {
-    name: "少衝", meridianReading: "てのしょういんしんけい", regionLabel: "手の小指の、薬指に向いた側",
+    name: "少衝", meridianReading: "てのしょういんしんけい", landmark: ["手の小指", "薬指側"],
     lead: "少衝（しょうしょう・HT9）は、小指の爪の根元のうち、薬指と向かい合う角にあります。同じ小指の反対側には少沢、親指には名前の読みが同じ少商があります。",
     location: ["机に手を置き、甲の側から薬指と小指を並べて見ます。二本を少し離したとき、すき間から見える小指の側面が目印です。その側の爪の縁を先端から根元へたどってください。",
       "小指の爪の根元で、薬指に近い角のすぐきわが少衝です。自分の左手を見ながら右手の図を読むと左右が逆になるので、「薬指を向く」という関係で確かめます。小指の外縁まで回り込むと別のツボになります。"],
@@ -137,7 +138,7 @@ export const digitArticles = {
     sources: [fingerCare, urgency], meridianCaption: "神門（HT7）、少府（HT8）に続く少衝（HT9）が、心経の最後です。",
   }),
   si1: digitArticle("si1", {
-    name: "少沢", meridianReading: "てのたいようしょうちょうけい", regionLabel: "手の小指の、薬指から遠い側",
+    name: "少沢", meridianReading: "てのたいようしょうちょうけい", landmark: ["手の小指", "薬指と反対側"],
     lead: "少沢（しょうたく・SI1）は、小指の外縁にあるツボです。爪の根元に二つある角のうち、隣の薬指から遠いほうを見ます。反対の角にある少衝との違いが分かると、自分の手でも探しやすくなります。",
     location: ["手の甲と五本の爪が見えるようにします。小指の外側は、手を軽く閉じたときに薬指と触れ合わず、手の輪郭として残る側です。小指の腹をのぞき込まず、爪のある面からその縁を見ます。",
       "爪の外側の縁に沿って根元へ向かうと、皮膚と爪が接する角が見つかります。その角のすぐ外にある皮膚が少沢です。小指全体を曲げたときにできる関節のしわより、ずっと指先寄りにあります。"],
@@ -150,7 +151,7 @@ export const digitArticles = {
     meridianCaption: "少沢（SI1）、前谷（SI2）、後渓（SI3）と、小指から手の外縁に沿って並びます。",
   }),
   pc9: digitArticle("pc9", {
-    name: "中衝", meridianReading: "てのけついんしんぽうけい", regionLabel: "手の中指の先端中央",
+    name: "中衝", meridianReading: "てのけついんしんぽうけい", landmark: ["手の中指", "先端の中央"],
     lead: "中衝（ちゅうしょう・PC9）は、中指のいちばん先、指の幅の中央にあるツボです。このページの図は、WHO（世界保健機関）の位置の基準で先に挙げられている、指の先端中央を示します。",
     location: ["中指を軽く伸ばし、まず手の甲から見ます。爪を左右半分に分けるように、指の中心を通る線を思い描きましょう。その線を、手の甲から離れる方向へたどり、指そのものが終わるところを見ます。",
       "次に、指先を少し自分に向けて丸みを確かめます。爪の白い部分が皮膚より先まで伸びていても、見るのは爪の端でなく皮膚の先端です。指の腹の広い中央や第一関節のしわまで戻る必要はありません。拡大図の丸印は、爪より先の輪郭にあります。"],
@@ -163,7 +164,7 @@ export const digitArticles = {
     sources: [fingerCare, urgency], meridianCaption: "大陵（PC7）から労宮（PC8）を経て、中指の中衝（PC9）に至ります。",
   }),
   te1: digitArticle("te1", {
-    name: "関衝", meridianReading: "てのしょうようさんしょうけい", regionLabel: "手の薬指の、小指に向いた側",
+    name: "関衝", meridianReading: "てのしょうようさんしょうけい", landmark: ["手の薬指", "小指側"],
     lead: "関衝（かんしょう・TE1）は、薬指の爪の根元にあるツボです。目印は、小指と向かい合うほうの爪の角。隣の中指の先にある中衝とは、指も、指先のどこを見るかも違います。",
     location: ["手の甲を上にして、まず小指を見つけます。そのすぐ隣が薬指です。薬指と小指を少しだけ離し、すき間ができた側の薬指の爪を見ます。中指に触れている側は、今回の目印とは反対です。",
       "薬指の爪の横の縁を、小指側のまま手の甲へ向けてたどります。爪が皮膚から出てくる根元の高さで、横の縁と出会う角を確かめます。図は右手ですが、左手も「小指に近い角」を選べば同じ位置を見られます。"],
@@ -177,7 +178,7 @@ export const digitArticles = {
     meridianCaption: "薬指の関衝（TE1）から、液門（TE2）、中渚（TE3）と手の甲に続きます。",
   }),
   st45: digitArticle("st45", {
-    name: "厲兌", meridianReading: "あしのようめいいけい", regionLabel: "足の第2趾の、第3趾に向いた側",
+    name: "厲兌", meridianReading: "あしのようめいいけい", landmark: ["足の第2趾", "第3趾側"],
     lead: "厲兌（れいだ・ST45）は、足の親指のすぐ隣にある指のツボです。その爪の根元のうち、親指から離れたほうを見ます。足三里と同じ胃経のいちばん端に位置します。",
     location: ["椅子に腰かけて足の甲と爪を上から見ます。趾（し）は足の指のこと。親指を1番と数えると、隣が第2趾、その次が第3趾です。いちばん長く見える指は人によって違うので、長さを比べるより親指から数えると迷いません。",
       "第2趾の爪で、第3趾に近い縁を選びます。爪先から足の甲に向かってその縁をたどり、根元の角のすぐきわで止まります。第2趾と第3趾の間の水かきや、指の付け根まで奥に入る必要はありません。"],
@@ -191,7 +192,7 @@ export const digitArticles = {
     sources: [nailCare, urgency], meridianCaption: "陥谷（ST43）、内庭（ST44）から、第2趾の厲兌（ST45）へ進みます。",
   }),
   sp1: digitArticle("sp1", {
-    name: "隠白", meridianReading: "あしのたいいんひけい", regionLabel: "足の親指の、第2趾から遠い側",
+    name: "隠白", meridianReading: "あしのたいいんひけい", landmark: ["足の親指", "第2趾と反対側"],
     lead: "隠白（いんぱく・SP1）は、足の親指の爪の根元にあるツボです。右足と左足を並べると、もう片方の足を向く側の角にあります。隣の指に近いほうの角には大敦があります。",
     location: ["両足を平行にして、五本の指を前に向けます。二本の親指が向かい合ったところで爪を見ると、すき間をはさんで近くにある縁がそれぞれの足の内側です。片足だけを見るときは、親指の隣の指から遠い縁を選びます。",
       "その縁を足の甲へ向けて目でたどり、爪の根元とぶつかる角を見つけます。巻き込んだ爪の下をのぞき込む必要はありません。両側の角を見比べて、隣の指との間に隠れないほう、と覚えることもできます。"],
@@ -204,7 +205,7 @@ export const digitArticles = {
     sources: [nailCare, unusualBleeding], meridianCaption: "隠白（SP1）から大都（SP2）、太白（SP3）へ、足の内側に沿って並びます。",
   }),
   lr1: digitArticle("lr1", {
-    name: "大敦", meridianReading: "あしのけついんかんけい", regionLabel: "足の親指の、第2趾に向いた側",
+    name: "大敦", meridianReading: "あしのけついんかんけい", landmark: ["足の親指", "第2趾側"],
     lead: "大敦（だいとん・LR1）は、足の親指の爪のうち、第2趾に向いた根元の角にあるツボです。足の甲にある太衝と同じ肝経に属します。親指の反対側にある隠白と対にして探せます。",
     location: ["親指と隣の指が少し離れて見える向きで、足の甲を上から見ます。第2趾とは、親指から数えて二番目の足の指のことです。二本の指の間に視線を置き、まず親指の爪の側面を見つけてください。",
       "隣の指に面した縁を、爪が皮膚に隠れる側までたどります。横の縁と根元の境目が合わさる角が大敦の目印です。角は親指の上にあります。二本の指にはさまれた足の甲のくぼみや、親指の腹を探す必要はありません。"],
@@ -217,7 +218,7 @@ export const digitArticles = {
     sources: [nailCare, unusualBleeding], meridianCaption: "親指の大敦（LR1）から行間（LR2）、太衝（LR3）へと続きます。",
   }),
   gb44: digitArticle("gb44", {
-    name: "足竅陰", meridianReading: "あしのしょうようたんけい", regionLabel: "足の第4趾の、小指に向いた側",
+    name: "足竅陰", meridianReading: "あしのしょうようたんけい", landmark: ["足の第4趾", "小指側"],
     lead: "足竅陰（あしのきょういん・GB44）は、足の小指のすぐ隣の指にあるツボです。爪の根元のうち、小指と向かい合う角を選びます。",
     location: ["足を楽に置き、小指を最初に見つけます。小指から親指の方に一つ戻った指が第4趾（だいよんし）です。足先が横からしか見えないときは、小指の陰に隠れやすいので、甲の側から二本の指を見下ろします。",
       "第4趾の爪で、小指に近い縁を根元までたどります。図の丸印は、その縁が爪の根元の線に達するところです。小指との間のすき間そのものに点があるわけではありません。角が小さく見えるときは無理に指を広げず、皮膚の上から位置を確かめます。"],
@@ -231,7 +232,7 @@ export const digitArticles = {
     sources: [nailCare, urgency], meridianCaption: "地五会（GB42）、侠渓（GB43）に続く足竅陰（GB44）が胆経の最後です。",
   }),
   bl67: digitArticle("bl67", {
-    name: "至陰", titleTopic: "場所と逆子・妊娠中の注意点", meridianReading: "あしのたいようぼうこうけい", regionLabel: "足の小指の、第4趾から遠い側",
+    name: "至陰", titleTopic: "場所と逆子・妊娠中の注意点", meridianReading: "あしのたいようぼうこうけい", landmark: ["足の小指", "第4趾と反対側"],
     lead: "至陰（しいん・BL67）は、足の小指の外縁にあるツボです。隣の指から離れたほうの爪の根元が目印です。逆子とお灸の記事で名前を見かけますが、妊娠中に試す前には産科の担当者への相談が必要です。",
     location: ["足の甲から小指を見ると、爪の横には隣の第4趾に接する側と、靴の外側に向く側があります。至陰の目印は後者です。爪が小さいときは、まず小指の外の輪郭を見つけ、そこから爪へ視線を移すと向きが分かります。",
       "外側の縁を足の甲の方へたどったところで、爪の根元の横の線と出会う角を見ます。隣の第4趾の爪も近くに見えますが、図の①で示しているのは一番外側の小指です。足を持ち上げなくても、図で場所を確認できます。"],

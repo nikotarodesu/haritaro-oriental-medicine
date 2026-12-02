@@ -51,14 +51,14 @@ const COMPARISON_FIELDS = [
     ) : "特記なし",
   },
   {
-    label: "伝統的な使われ方と研究の出典",
+    label: "伝統的な使われ方・関連研究",
     content: (point: ComparisonPoint) => (
       <>
-        {point.traditional && <p>古典に記された例　{point.traditional}</p>}
+        {point.traditional && <p>伝統資料に記された症状：{point.traditional}</p>}
         {point.hasResearch && (
           <Link href={`/tsubo/${point.code.toLowerCase()}#acupoint-research`} className="tsubo-compare-detail-link" data-analytics-action="compare_atlas">研究の範囲と出典</Link>
         )}
-        {!point.traditional && !point.hasResearch && "図鑑に掲載資料なし"}
+        {!point.traditional && !point.hasResearch && "この図鑑で紹介している資料はありません。"}
       </>
     ),
   },
@@ -125,7 +125,6 @@ export default function CompareClient({ choices, selectedTsubos, origin, unavail
   const pickerLabel = selectedCodes.length === 0 ? "比べるツボを選ぶ"
     : selectedCodes.length < 3 ? "比べるツボを追加・変更"
     : "比べるツボを変更";
-  const separateLocationNotes = !sharedDiagram && selectedTsubos.length === 3;
   const sharedMeridian = selectedTsubos.length > 1 && selectedTsubos.every(point => point.meridian === selectedTsubos[0].meridian);
   const fields = sharedMeridian ? COMPARISON_FIELDS : [
     { label: "所属経絡", content: (point: ComparisonPoint) => <strong>{point.meridian}</strong> },
@@ -213,7 +212,7 @@ export default function CompareClient({ choices, selectedTsubos, origin, unavail
             </div>
             {searchQuery.trim() && searchResults.length === 0 && (
               <div className="text-sm">
-                <p role="status">比較に追加できるツボの中に、一致するものがありません。名前、読み、経穴コードを変えて検索できます。</p>
+                <p role="status">一致するツボが見つかりません。名前・読み・経穴コードで探せます。</p>
                 <a href={`/tsubo?q=${encodeURIComponent(searchQuery.trim())}`} className="inline-flex min-h-11 items-center font-semibold underline underline-offset-4">
                   全361穴の図鑑で探す
                 </a>
@@ -284,7 +283,7 @@ export default function CompareClient({ choices, selectedTsubos, origin, unavail
             {learningPair && <p className="tsubo-compare-position-key">{learningPair.comparisonPrompt}</p>}
             {sharedDiagram?.figure}
             <ul className="tsubo-compare-position-grid" data-points={selectedTsubos.length}
-              data-shared={sharedDiagram ? "" : undefined} data-compact={separateLocationNotes ? "" : undefined} role="list" aria-label="ツボの位置を見比べる">
+              data-shared={sharedDiagram ? "" : undefined} role="list" aria-label="ツボの位置を見比べる">
               {selectedTsubos.map(point => (
                 <li className="tsubo-compare-position" key={point.id}>
                   <Link
@@ -300,18 +299,13 @@ export default function CompareClient({ choices, selectedTsubos, origin, unavail
                       {!sharedDiagram && <small>{point.figureRegion ?? point.bodyPart}</small>}
                     </div>
                     {!sharedDiagram && point.locationFigure && <div className="tsubo-compare-location-figure">{point.locationFigure}</div>}
-                    {!sharedDiagram && !separateLocationNotes && <p>{point.locationSimple}</p>}
-                    {sharedDiagram || separateLocationNotes ? <ArrowRight className="tsubo-compare-position-arrow" aria-hidden="true" size={15} />
+                    {!sharedDiagram && <p>{point.locationSimple}</p>}
+                    {sharedDiagram ? <ArrowRight className="tsubo-compare-position-arrow" aria-hidden="true" size={15} />
                       : <span className="tsubo-compare-detail-link">詳しい位置図<ArrowRight aria-hidden="true" size={15} /></span>}
                   </Link>
                 </li>
               ))}
             </ul>
-            {separateLocationNotes && (
-              <dl className="tsubo-compare-location-notes" aria-label="ツボごとの目印">
-                {selectedTsubos.map(point => <div key={point.id}><dt>{point.name}</dt><dd>{point.locationSimple}</dd></div>)}
-              </dl>
-            )}
             {sharedDiagram && <Link href={sharedDiagram.guideHref} className="tsubo-compare-guide-link atlas-text-action">{sharedDiagram.guideLabel}<ArrowRight aria-hidden="true" size={15} /></Link>}
             <details className="tsubo-compare-facts atlas-disclosure">
               <summary id="tsubo-compare-facts-title">注意点・経絡・出典を比べる</summary>

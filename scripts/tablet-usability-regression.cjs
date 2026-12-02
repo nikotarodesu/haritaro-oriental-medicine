@@ -282,6 +282,10 @@ assert(comparePicker().props.open);
 
 renderComparison('/tsubo/compare?code=LI4&b=LR3&c=ＳＴ３６');
 assert.equal(nodes(scroll()).filter(node => node.type === 'th' && node.props.scope === 'col').length, 4, 'URL synchronization displays all three points without an account');
+for (const point of TSUBOS) {
+  const card = nodes(positionGrid()).find(node => node.type === Link && node.props.href === '/tsubo/' + point.id + '#acupoint-location');
+  assert(card && text(card).includes(point.locationSimple), 'Each separate diagram keeps its own landmark text beside it');
+}
 assert(itemRows().every(row => mobilePointNames(row) === '合谷,太衝,足三里'), 'Each item stays labeled when three points stack');
 assert.equal(caseLinks().length, 0);
 renderComparison('/tsubo/compare?a=lr3&b=li4');
@@ -437,6 +441,7 @@ assert(declares('.tsubo-compare-page :is(button, input), .anatomy-viewer :is(but
 async function checkComparisonHeader() {
   const emptyComponent = { __esModule: true, default: () => null };
   const DictionaryReturnLink = () => null;
+  const choices = [...TSUBOS, tsubo('LI15', '肩髃'), tsubo('TE14', '肩髎')];
   const page = client('src/app/tsubo/compare/page.tsx', {
     '@/config/seo': { pageSocialMetadata: () => ({}), seriesPageTitle: title => title },
     '@/components/tsubo/AtlasDictionaryReturnLink': { __esModule: true, default: DictionaryReturnLink },
@@ -445,10 +450,10 @@ async function checkComparisonHeader() {
     '@/components/tsubo/atlas/HeguHandDiagram': emptyComponent,
     '@/components/tsubo/atlas/PointAtlasDiagrams': { PointAtlasThumbnail: () => null },
     '@/data/tsubo': {
-      ALL_ACUPOINTS: TSUBOS.map(point => ({ ...point, codeLower: point.id, legacyId: point.id, categories: point.category })),
+      ALL_ACUPOINTS: choices.map(point => ({ ...point, codeLower: point.id, legacyId: point.id, categories: point.category })),
       DETAILED_ACUPOINTS: {},
     },
-    '@/data/tsubo/atlas/articles': { ATLAS_ARTICLES: Object.fromEntries(TSUBOS.map(point => [point.id, { traditional: [''], cautions: [''] }])) },
+    '@/data/tsubo/atlas/articles': { ATLAS_ARTICLES: Object.fromEntries(choices.map(point => [point.id, { traditional: [''], cautions: [''] }])) },
     '@/data/tsubo/atlas/evidence': { getAcupointStudies: () => [] },
     '@/data/tsubo/atlas/featuredPairs': { ACUPOINT_PAIRS_PATH: '/tsubo/pairs', featuredPairAnchor: id => 'featured-acupoint-pair-' + id, featuredPairs: [{ id: 'four-gates' }] },
     '@/data/tsubo/friendlyLocations': atlasLocations,
@@ -470,6 +475,10 @@ async function checkComparisonHeader() {
     const links = nodes(header).filter(node => node.props?.['data-analytics-action'] === 'compare_case');
     assert.equal(links.length, 0, 'Case links follow the diagrams rather than appearing in the heading');
   }
+  const shoulder = await page.render({ searchParams: Promise.resolve({ a: 'te14', b: 'li15' }) });
+  const group = nodes(shoulder).find(node => node.props?.sharedDiagram)?.props.sharedDiagram;
+  assert.equal(group?.figure.props.comparison.id, 'shoulder', 'The same-region shoulder pair shares one diagram in either selection order');
+  assert.equal(group.guideHref, '/tsubo/li15#acupoint-nearby', 'A comparison without a standalone guide links to the point-specific landmarks');
 }
 
 checkComparisonHeader().then(() => {

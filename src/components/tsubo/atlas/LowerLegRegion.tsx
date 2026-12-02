@@ -112,9 +112,9 @@ export default function LowerLegRegion({ marker, label, pointCode }: AtlasCloseU
         <circle cx="133" cy="65" r="8" />
         <circle cx="141" cy="144" r="8" />
       </g>
-      <g fill="white" fontSize="10" fontWeight="700" textAnchor="middle">
-        <text x="133" y="68.5">1</text>
-        <text x="141" y="147.5">{tibia.number}</text>
+      <g fill="white" fontSize="14" fontWeight="700" textAnchor="middle" dominantBaseline="central">
+        <text x="133" y="65">1</text>
+        <text x="141" y="144">{tibia.number}</text>
       </g>
 
       <g fill="#51463B" fontSize="11">
@@ -123,10 +123,10 @@ export default function LowerLegRegion({ marker, label, pointCode }: AtlasCloseU
         <text x="83" y="70" textAnchor="end">ひざの外側の</text>
         <text x="83" y="84" textAnchor="end">くぼみ（ST35）</text>
         <text x="206" y="177">すねの前の稜</text>
-        <text x="206" y="201" data-landmark-number={showMuscleNumber ? tibialisAnterior.number : undefined}>
+        <text x="206" y="199" fontSize="15" fontWeight="700" data-landmark-number={showMuscleNumber ? tibialisAnterior.number : undefined}>
           {showMuscleNumber && `${circledLandmarkNumber(tibialisAnterior.number)} `}{tibialisAnterior.name}
         </text>
-        <text x="206" y="216">つま先を上げる筋肉</text>
+        <text x="206" y="220" fontSize="13">つま先を上げる筋肉</text>
         <text x="209" y="251">足首の前（ST41）</text>
         <text x="206" y="275">右脚を正面から見た図</text>
         {showOuterEdge && <>
@@ -135,10 +135,10 @@ export default function LowerLegRegion({ marker, label, pointCode }: AtlasCloseU
         </>}
       </g>
       <g fill="#7F3520" fontSize="12" fontWeight="700">
-        <text x="208" y="57">① 膝蓋骨</text>
-        <text x="208" y="72" fontSize="11" fontWeight="400">ひざのお皿</text>
-        <text x="207" y="137" data-landmark-number={tibia.number}>{circledLandmarkNumber(tibia.number)} {tibia.name}</text>
-        <text x="207" y="152" fontSize="11" fontWeight="400">すねの骨</text>
+        <text x="208" y="53" fontSize="15">① 膝蓋骨</text>
+        <text x="208" y="73" fontSize="13" fontWeight="400">ひざのお皿</text>
+        <text x="207" y="141" fontSize="15" data-landmark-number={tibia.number}>{circledLandmarkNumber(tibia.number)} {tibia.name}</text>
+        <text x="207" y="161" fontSize="13" fontWeight="400">すねの骨</text>
         <text x="82" y={marker.y + 25} textAnchor="end" fontSize="13">{label}</text>
       </g>
     </>

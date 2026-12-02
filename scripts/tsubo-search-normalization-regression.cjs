@@ -102,8 +102,8 @@ function dictionary(params = '') {
       });
     },
     tableCodes() {
-      const table = nodes(tree).find(node => node.type === 'table');
-      return nodes(table).filter(node => node.type === 'a').map(node => node.props.href.split('/').at(-1).split('#')[0].toUpperCase());
+      const body = nodes(tree).find(node => node.type === 'tbody');
+      return nodes(body).filter(node => node.type === 'a').map(node => node.props.href.split('/').at(-1).split('#')[0].toUpperCase());
     },
     firstTableRow() { return nodes(nodes(tree).find(node => node.type === 'tbody')).find(node => node.type === 'tr'); },
     locationPreview() { return text(nodes(tree).find(node => node.props?.className === 'atlas-result-location')); },
@@ -160,11 +160,16 @@ for (const params of ['', 'meridian=肺経', 'bodyPart=胸・腹', 'meridian=肺
   assert.equal(link.props.href, '/tsubo/' + firstPoint.codeLower + '#acupoint-location');
   for (const item of [firstPoint.name, firstPoint.kana, firstPoint.code]) assert(text(link).includes(item));
   const location = cells.at(-1);
-  assert(text(location).startsWith(firstPoint.locationSimple), 'The table gives the full position description');
+  assert(text(location).startsWith(data.atlasLocationWithoutUnitNote(firstPoint.locationSimple)), 'The table preserves the position without repeating the unit definition in each row');
+  assert(!text(location).includes('寸は体の区間'));
   const context = text(nodes(location).find(node => node.type === 'small'));
   assert.equal(context.includes(firstPoint.bodyPart), !params.includes('bodyPart'), 'Repeat only the region still needed to distinguish rows');
   assert.equal(context.includes(firstPoint.meridianShort), !params.includes('meridian'), 'Repeat only the meridian still needed to distinguish rows');
 }
+assert(dictionary('view=table&q=LU1').text().includes('寸の測り方'));
+assert(!dictionary('view=table&q=BL1').text().includes('寸の測り方'));
+const gv26Row = dictionary('view=table&q=GV26').firstTableRow();
+assert(text(gv26Row).includes('WHOの代替位置'), 'Keep the WHO alternative position in the table');
 for (const query of ['ゴウコク', 'ｺﾞｳｺｸ', 'ＬＩ ４', 'ごうこく']) {
   const view = dictionary(); view.change(query);
   assert.deepEqual(view.resultCodes(), ['LI4'], 'Actual dictionary onChange: ' + query);

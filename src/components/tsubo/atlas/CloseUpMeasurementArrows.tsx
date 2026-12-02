@@ -5,10 +5,8 @@ const diagramWidth = 340;
 const diagramHeight = 300;
 const labelMargin = 5;
 
-function labelWidth(token: string) {
-  // Allow for the 11-unit letter and space, followed by the 16-unit distance.
-  // The margin reserves room for the text's outline and font fallback.
-  return 13 + [...token].reduce((width, character) => {
+function labelWidth(token: string, hasLetter: boolean) {
+  return (hasLetter ? 16 : 0) + [...token].reduce((width, character) => {
     const advance = character === "." ? 5 : /[0-9]/.test(character) ? 10 : 16;
     return width + advance;
   }, 0);
@@ -24,7 +22,7 @@ function rulerEndpoints({ origin, destination, rail }: CloseUpMeasurement) {
   return [origin, destination];
 }
 
-function MeasurementArrow({ measurement, letter }: { measurement: CloseUpMeasurement; letter: string }) {
+function MeasurementArrow({ measurement, letter }: { measurement: CloseUpMeasurement; letter?: string }) {
   const { origin, destination, rail, label, measure, alternative } = measurement;
   const [from, to] = rulerEndpoints(measurement);
   const dx = to[0] - from[0];
@@ -44,7 +42,7 @@ function MeasurementArrow({ measurement, letter }: { measurement: CloseUpMeasure
   const textAnchor = isVertical ? (textBefore ? "end" : "start") : "middle";
   const preferredX = label?.[0] ?? (from[0] + to[0]) / 2 + (isVertical ? (textBefore ? -9 : 9) : 0);
   const preferredY = label?.[1] ?? (from[1] + to[1]) / 2 - (isVertical ? 0 : 10);
-  const width = labelWidth(measure.token);
+  const width = labelWidth(measure.token, Boolean(letter));
   const widthBefore = textAnchor === "end" ? width : textAnchor === "middle" ? width / 2 : 0;
   const labelX = Math.min(diagramWidth - labelMargin - (width - widthBefore), Math.max(labelMargin + widthBefore, preferredX));
   const labelY = Math.min(diagramHeight - 14, Math.max(14, preferredY));
@@ -61,7 +59,7 @@ function MeasurementArrow({ measurement, letter }: { measurement: CloseUpMeasure
       <circle className="atlas-dimension-origin" cx={origin[0]} cy={origin[1]} r="3.5" />
       {alternative && <path className="atlas-dimension-alternative" d={`M${targetX} ${targetY - 6}l6 6-6 6-6-6Z`} />}
       <text className="atlas-dimension-text" x={labelX} y={labelY} textAnchor={textAnchor} dominantBaseline="central">
-        <tspan fontSize="11" fontWeight="700">{letter} </tspan>{measure.token}
+        {letter && <tspan>{letter} </tspan>}{measure.token}
       </text>
     </g>
   );
@@ -71,7 +69,7 @@ export default function CloseUpMeasurementArrows({ measurements }: { measurement
   return (
     <g className="atlas-dimension-overlay" aria-hidden="true">
       {measurements.map((measurement, index) => (
-        <MeasurementArrow key={index} measurement={measurement} letter={markerLetters[index]} />
+        <MeasurementArrow key={index} measurement={measurement} letter={measurements.length > 1 ? markerLetters[index] : undefined} />
       ))}
     </g>
   );
@@ -82,7 +80,7 @@ export function CloseUpMeasurementKey({ measurements }: { measurements: readonly
     <ol className="atlas-dimension-key" aria-label="拡大図の矢印と目盛り">
       {measurements.map(({ measure, originLabel, alternative, condition, level }, index) => (
         <li key={index}>
-          <span className="atlas-dimension-key-letter">{markerLetters[index]}</span>
+          {measurements.length > 1 && <span className="atlas-dimension-key-letter">{markerLetters[index]}</span>}
           <span className="atlas-dimension-key-location">
             <strong>{originLabel}</strong>
             {level && <span>{level}の高さ</span>}

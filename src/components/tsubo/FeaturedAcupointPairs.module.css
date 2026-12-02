@@ -245,7 +245,7 @@
   display: block;
   width: 100%;
   max-width: 11rem;
-  height: clamp(4.8rem, 18vw, 6rem);
+  height: clamp(6.75rem, 29vw, 8rem);
 }
 
 .points .figure [data-point-marker] {

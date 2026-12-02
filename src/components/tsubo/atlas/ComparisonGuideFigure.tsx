@@ -1,32 +1,26 @@
 import { getAcupointByCode } from "@/data/tsubo";
 import { ATLAS_POINT_MARKERS } from "@/data/tsubo/atlas/markers";
-import { comparisonSize, NEARBY_COMPARISONS } from "@/data/tsubo/atlas/nearbyComparisons";
+import { comparisonSize, type NearbyComparison } from "@/data/tsubo/atlas/nearbyComparisons";
 import type { AtlasComparisonGuide } from "@/data/tsubo/atlas/nearbyComparisonGuides";
 import NearbyComparisonArtwork from "./NearbyComparisonArtwork";
 import styles from "./ComparisonGuideFigure.module.css";
 
-export function ComparisonGuideFigure({ guide }: { guide: AtlasComparisonGuide }) {
-  const comparison = NEARBY_COMPARISONS.find(({ id }) => id === guide.id);
-  if (!comparison) return null;
-
+export function ComparisonGuideFigure({ comparison, guide }: { comparison: NearbyComparison; guide?: AtlasComparisonGuide }) {
+  const showDistances = comparison.id === "forearm" || comparison.id === "shin";
   const points = comparison.points.flatMap(position => {
     const point = getAcupointByCode(position.code);
-    return point ? [{ ...position, name: point.name, distance: ATLAS_POINT_MARKERS[position.code]?.boneCun }] : [];
+    return point ? [{ ...position, name: point.name, distance: showDistances ? ATLAS_POINT_MARKERS[position.code]?.boneCun : undefined }] : [];
   });
-  const distances = points.flatMap(({ name, distance }) => distance == null ? [] : [`${name}${distance}寸`]);
   const { width, height } = comparison.size ?? comparisonSize;
-  const description = guide.id === "elbow"
-    ? `${comparison.figureLabel}曲池は外側の骨と尺沢の中間です。`
-    : `${comparison.figureLabel}${distances.length ? `目印から${distances.join("、")}です。` : ""}`;
 
   return (
     <figure className={styles.figure}>
       <div className="atlas-comparison-figure">
-        <svg viewBox={`0 0 ${width} ${height}`} role="img" aria-label={description} data-atlas-comparison-figure={comparison.id}>
+        <svg viewBox={`0 0 ${width} ${height}`} role="img" aria-label={guide?.cardSummary ?? `${comparison.region}のツボの位置図`} data-atlas-comparison-figure={comparison.id}>
           <NearbyComparisonArtwork id={comparison.id} showElbowBoneLabel />
           {points.map(({ code, position: [x, y], leader: [endX], button: [labelX, labelY], name, distance }) => {
             const hasDistance = distance != null;
-            const labelWidth = hasDistance ? 86 : 60;
+            const labelWidth = hasDistance ? 92 : 66;
             const labelHeight = 28;
             const center = labelX + labelWidth / 2;
             const connectorX = endX < x ? labelX + labelWidth : labelX;
@@ -45,7 +39,7 @@ export function ComparisonGuideFigure({ guide }: { guide: AtlasComparisonGuide }
           })}
         </svg>
       </div>
-      <figcaption>{guide.caption}</figcaption>
+      <figcaption>{guide?.caption ?? comparison.figureLabel}</figcaption>
     </figure>
   );
 }

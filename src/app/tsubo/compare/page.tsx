@@ -12,7 +12,7 @@ import { getAcupointStudies } from "@/data/tsubo/atlas/evidence";
 import { ACUPOINT_PAIRS_PATH, featuredPairAnchor, featuredPairs } from "@/data/tsubo/atlas/featuredPairs";
 import { ATLAS_POINT_MARKERS } from "@/data/tsubo/atlas/markers";
 import { getAtlasComparisonGuide } from "@/data/tsubo/atlas/nearbyComparisonGuides";
-import { findNearbyComparison } from "@/data/tsubo/atlas/nearbyComparisons";
+import { findNearbyComparison, nearbyComparisonAnchor } from "@/data/tsubo/atlas/nearbyComparisons";
 import { TRADITIONAL_POINT_USES } from "@/data/tsubo/atlas/traditionalUses";
 import { getAtlasSafetyNotices } from "@/data/tsubo/atlas/safetyNotices";
 import { getAcupointKeyPointTypes } from "@/data/tsubo/keyPointTypes";
@@ -117,10 +117,10 @@ export default async function TsuboComparePage({ searchParams }: { searchParams:
         selectedTsubos={selectedTsubos}
         origin={origin}
         unavailableCount={unavailableCount}
-        sharedDiagram={guide ? {
-          figure: <ComparisonGuideFigure guide={guide} />,
-          guideHref: guide.href,
-          guideLabel: "この図の目印・出典を見る",
+        sharedDiagram={matchingComparison ? {
+          figure: <ComparisonGuideFigure comparison={matchingComparison} guide={guide} />,
+          guideHref: guide?.href ?? `/tsubo/${matchingComparison.points[0].code}#${nearbyComparisonAnchor(matchingComparison.points[0].code, matchingComparison.id)}`,
+          guideLabel: guide ? "この図の目印・出典を見る" : "ツボごとの目印を読む",
         } : undefined}
         sharedForearmNotices={shareForearmNotices ? { ...commonForearmNotices, codes: forearmCodes } : undefined}
       />

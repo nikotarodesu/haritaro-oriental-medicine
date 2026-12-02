@@ -1,4 +1,5 @@
 import { ALL_ACUPOINTS, MERIDIANS } from "./index";
+import { getAtlasLocationSimple } from "./friendlyLocations";
 import { AcupointMaster, QuizQuestion, StudySkillType } from "./types";
 
 export interface CourseUnitDefinition {
@@ -166,6 +167,7 @@ export function generateQuestionsForPoints(
   for (let idx = 0; idx < points.length; idx++) {
     const pt = points[idx];
     const itemSeed = `${baseSeed}_${pt.code}_${idx}`;
+    const position = getAtlasLocationSimple(pt.codeLower) ?? pt.locationSimple;
 
     // mixedモードの場合は穴の適性に応じてスキルを選択
     let targetSkill: StudySkillType;
@@ -208,7 +210,11 @@ export function generateQuestionsForPoints(
         prompt,
         options: shuffledOptions,
         correctOptionId: pt.code,
-        explanation: `【正解】${pt.name}（${pt.code}）：${pt.meridian}。\n【解剖部位】${pt.locationDetail}\n【要穴分類】${pt.categories.join("、") || "特記なし"}\n【学習上の補足】${pt.clinicalNote}`,
+        explanation: [
+          `${pt.name}（${pt.code}）は${pt.meridian}に属します。`,
+          position,
+          pt.categories.length > 0 && `要穴の分類は「${pt.categories.join("、")}」です。`,
+        ].filter(Boolean).join("\n"),
         meridianName: pt.meridian,
         locationReference: pt.locationDetail,
       });
@@ -257,7 +263,7 @@ export function generateQuestionsForPoints(
           prompt,
           options: shuffledOptions,
           correctOptionId: correctAttr,
-          explanation: `【正解】${pt.name}（${pt.code}）は${pt.meridian}の「${correctAttr.endsWith("穴") ? correctAttr : `${correctAttr}穴`}」です。\n部位：${pt.locationDetail}\n要穴分類：${pt.categories.join("、")}`,
+          explanation: `${pt.name}（${pt.code}）は${pt.meridian}の${correctAttr.endsWith("穴") ? correctAttr : `${correctAttr}穴`}です。\n${position}`,
           meridianName: pt.meridian,
           locationReference: pt.locationDetail,
         });
@@ -266,15 +272,9 @@ export function generateQuestionsForPoints(
 
     // ========== 4. 伝統的名配穴（ゴールデンペア・相乗効果） ==========
     else if (targetSkill === "golden_pairs") {
-      let partnerPt: AcupointMaster | null = null;
-      let pairDesc = "";
-
-      if (pt.goldenPairs && pt.goldenPairs.length > 0) {
-        const gp = pt.goldenPairs[0];
-        pairDesc = `${gp.partnerName}（${gp.partnerCode}）- 【${gp.prescriptionName}】`;
-        partnerPt = allMaster.find((p) => p.code.toUpperCase() === gp.partnerCode.toUpperCase()) || null;
-      }
-
+      const pair = pt.goldenPairs?.[0];
+      if (!pair) continue;
+      const partnerPt = allMaster.find(p => p.code.toUpperCase() === pair.partnerCode.toUpperCase());
       if (!partnerPt) continue;
       const knownPartners = new Set((pt.goldenPairs || []).map(pair => pair.partnerCode.toUpperCase()));
 
@@ -308,7 +308,7 @@ export function generateQuestionsForPoints(
         prompt,
         options: shuffledOptions,
         correctOptionId: partnerPt.code,
-        explanation: `【本サイトに登録した配穴例】${pairDesc}\n${pt.name}の所属：${pt.meridian}。要穴分類：${pt.categories.join("、")}。\n伝統的な配穴の組合せを学ぶ問題です。個人への適応・効果・相乗作用を保証するものではありません。`,
+        explanation: `「${pair.prescriptionName}」では、${pt.name}（${pt.code}）と${partnerPt.name}（${partnerPt.code}）を組み合わせます。\n配穴名だけで、個人への効果や適応は判断できません。`,
         meridianName: pt.meridian,
         locationReference: pt.locationDetail,
       });
@@ -333,7 +333,7 @@ export function generateQuestionsForPoints(
         prompt,
         options: seededShuffle(options, `${itemSeed}_opt_mer`),
         correctOptionId: correctMeridian,
-        explanation: `${pt.name}（${pt.code}）は${pt.meridian}に属します。部位：${pt.locationSimple}`,
+        explanation: `${pt.name}（${pt.code}）は${pt.meridian}に属します。\n${position}`,
         meridianName: pt.meridian,
         locationReference: pt.locationDetail,
       });
@@ -365,7 +365,7 @@ export function generateQuestionsForPoints(
         prompt,
         options: seededShuffle(options, `${itemSeed}_opt_cat`),
         correctOptionId: primaryCategory,
-        explanation: `${pt.name}（${pt.code}）の要穴分類は「${pt.categories.join("、")}」です。部位：${pt.locationSimple}`,
+        explanation: `${pt.name}（${pt.code}）の要穴の分類は「${pt.categories.join("、")}」です。\n${position}`,
         meridianName: pt.meridian,
         locationReference: pt.locationDetail,
       });

@@ -151,9 +151,13 @@ async function main() {
     const method = code === mainPoint ? html.indexOf('<details') : html.indexOf(`href="/tsubo/${mainPoint}#${study.id}"`);
     assert(method > 0 && study.sources.every(source => {
       const link = html.indexOf(source.url);
-      return link > html.indexOf(study.limits) && link < method;
-    }), `${code}: direct sources follow the limits and stay visible before the research method or link`);
-    if (code !== mainPoint) assert(!html.includes('atlas-study-method'), `${code}: related point links to the full method without duplicating it`);
+      return link > html.indexOf(study.limits) && (code !== mainPoint || link < method);
+    }), `${code}: direct sources follow the limits and are visible outside the research method disclosure`);
+    if (code !== mainPoint) {
+      assert(!html.includes('atlas-study-method'), `${code}: related point links to the full method without duplicating it`);
+      assert(html.slice(html.indexOf('<h3>'), html.indexOf('</h3>')).includes(`href="/tsubo/${mainPoint}#${study.id}"`),
+        `${code}: the study title identifies the link to its full method`);
+    }
     if (code === 'bl45') {
       const mainHtml = renderToStaticMarkup(React.createElement(AtlasStudyCard, { study, currentCode: mainPoint }));
       const disclosure = mainHtml.indexOf('<details');

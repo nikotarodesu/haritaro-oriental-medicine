@@ -101,16 +101,16 @@
 .cun-scale-labels small { display: inline-block; margin-inline-start: .35rem; color: var(--atlas-muted); font-size: .75rem; white-space: nowrap; }
 .cun-examples, .cun-spans, .cun-finger-methods { display: grid; gap: .75rem; }
 .cun-examples { margin-block: .9rem .6rem; }
-.cun-example { display: grid; grid-template-columns: minmax(0, 6.8rem) minmax(0, 1fr); align-items: center; gap: .65rem; padding: .75rem; border: 1px solid var(--atlas-line); border-radius: .65rem; background: var(--atlas-paper); }
-.cun-example figcaption { display: grid; gap: .25rem; font-size: .875rem; line-height: 1.55; }
-.cun-example figcaption > a { width: fit-content; font-weight: 700; }
-.cun-example figcaption strong { color: var(--atlas-accent); font-size: 1.6rem; line-height: 1.15; font-variant-numeric: tabular-nums; }
-.cun-example figcaption strong small { font-size: .95rem; margin-inline-start: .125rem; }
+.cun-examples { grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr)); }
+.cun-example { display: grid; align-content: start; justify-items: center; min-width: 0; padding: .5rem; border: 1px solid var(--atlas-line); border-radius: .65rem; background: var(--atlas-paper); }
+.cun-example-label { fill: var(--atlas-ink, currentColor); }
+.cun-example .cun-body-figure { max-width: 21rem; }
+.cun-example figcaption a { display: inline-flex; min-height: 2.75rem; align-items: center; font-size: .875rem; font-weight: 650; }
 .cun-example-note { margin-block: .5rem; color: var(--atlas-muted); font-size: .875rem; }
 .cun-spans-heading { margin-block: 1.25rem .55rem; font-weight: 700; }
 .cun-body-figure, .cun-finger-figure { display: block; width: 100%; }
 .cun-span { border: 1px solid var(--atlas-line); border-radius: .65rem; padding: .625rem 1rem; }
-.cun-span h3, .cun-finger-methods dt { font-weight: 700; }
+.cun-span h4, .cun-finger-methods dt { font-weight: 700; }
 .cun-span dl > div { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: baseline; gap: .75rem; padding-block: .375rem; border-top: 1px solid var(--atlas-line); font-size: .9375rem; }
 .cun-span dl { margin-top: .25rem; }
 .cun-span dd { color: var(--atlas-accent); font-weight: 700; white-space: nowrap; }
@@ -119,9 +119,7 @@
 .cun-finger-methods dd, .cun-finger-width { display: grid; grid-template-columns: minmax(0, 5.75rem) minmax(0, 1fr); align-items: center; gap: .65rem; font-size: .875rem; line-height: 1.55; }
 .cun-finger-width { max-width: 26rem; }
 @media (min-width: 52rem) {
-  .cun-examples, .cun-finger-methods { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-  .cun-example { grid-template-columns: minmax(0, 5.85rem) minmax(0, 1fr); }
-  .cun-example figcaption { align-self: start; }
+  .cun-finger-methods { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .cun-finger-methods dd { grid-template-columns: 1fr; align-content: start; }
   .cun-finger-methods .cun-finger-figure { width: 6rem; }
 }
@@ -718,7 +716,7 @@
 .atlas-landmark-anchor { fill: var(--atlas-paper); stroke: var(--landmark-line); stroke-width: 1.55; }
 .atlas-landmark-badge { fill: var(--atlas-paper); stroke: var(--landmark-line); stroke-width: 1.3; }
 .atlas-landmark-number, .atlas-landmark-name { fill: var(--atlas-ink); dominant-baseline: central; }
-.atlas-landmark-number { font-size: 9px; font-weight: 700; text-anchor: middle; }
+.atlas-landmark-number { font-size: 15px; font-weight: 700; text-anchor: middle; }
 .atlas-landmark-name { font-size: 16px; font-weight: 600; }
 .atlas-landmark-point .atlas-landmark-leader { stroke: var(--landmark-point); stroke-width: 2; }
 .atlas-landmark-point .atlas-landmark-badge, .atlas-landmark-point .atlas-landmark-name { fill: var(--landmark-point); }
@@ -737,6 +735,7 @@
 .atlas-dimension-guide { margin-top: .5rem; font-size: .8125rem; }
 .atlas-dimension-key { display: grid; gap: .375rem; padding: 0; margin: .4rem auto .125rem; max-width: 28rem; list-style: none; text-align: start; }
 .atlas-dimension-key li { display: grid; grid-template-columns: 1.5rem minmax(0, 1fr) auto; gap: .45rem; align-items: start; padding: .5rem .6rem; border-radius: .5rem; color: var(--atlas-ink); background: var(--atlas-soft); }
+.atlas-dimension-key li:only-child { grid-template-columns: minmax(0, 1fr) auto; }
 .atlas-dimension-key-letter { display: grid; place-items: center; width: 1.5rem; height: 1.5rem; border: 1px solid var(--atlas-accent); border-radius: 50%; color: var(--atlas-accent); font-size: .8125rem; font-weight: 700; }
 .atlas-dimension-key-location { min-width: 0; }
 .atlas-dimension-key-location > span { display: block; color: var(--atlas-muted); font-size: .8125rem; }

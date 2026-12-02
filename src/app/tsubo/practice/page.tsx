@@ -2,8 +2,8 @@ import { pageSocialMetadata, seriesPageTitle } from "@/config/seo";
 import type { Metadata } from "next";
 import PracticeClient from "./PracticeClient";
 
-const title = seriesPageTitle("ツボの復習｜経絡別5問クイズ", "dictionary");
-const description = "今日の復習を始めるか、経絡を選んで5問のクイズに進めます。保存したツボだけでも練習できます。";
+const title = seriesPageTitle("ツボの復習｜経脈別・テーマ別の小テスト", "dictionary");
+const description = "ツボの位置、五輸穴、伝統的な組み合わせを小テストで復習できます。経脈や体の部位で出題範囲を選び、間違えた問題を見直せます。";
 
 export const metadata: Metadata = {
   title,

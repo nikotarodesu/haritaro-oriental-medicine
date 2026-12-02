@@ -95,7 +95,7 @@ export default async function ComparisonGuidePage({ params }: Props) {
         <h1>{guide.title}</h1>
       </header>
 
-      <ComparisonGuideFigure guide={guide} />
+      <ComparisonGuideFigure comparison={comparison} guide={guide} />
 
       <section aria-labelledby="compared-points">
         <h2 id="compared-points" className="atlas-section-title">詳しい位置図</h2>

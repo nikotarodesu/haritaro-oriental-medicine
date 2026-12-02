@@ -149,9 +149,10 @@
 }
 
 .figure .diagram {
+  display: block;
   width: 100%;
-  height: clamp(12.5rem, 55vw, 17rem);
-  padding: .5rem;
+  height: auto;
+  max-height: 18rem;
 }
 
 .figure figcaption {
@@ -210,34 +211,8 @@
   line-height: 1.75;
 }
 
-.key {
-  display: grid;
-  gap: .5rem;
-  padding-block-start: .75rem;
-  border-block-start: 1px solid var(--border-subtle);
-  font-size: .9375rem;
-}
-
-.key li {
-  display: flex;
-  align-items: baseline;
-  gap: .625rem;
-}
-
-.keyWhite,
-.keyOrange {
-  flex: none;
-  width: .7rem;
-  height: .7rem;
-  border: 1px solid #543d32;
-  border-radius: 50%;
-  background: #fff8f1;
-}
-
-.keyOrange {
-  border-color: #763312;
-  background: var(--extra-point);
-}
+.labels path { fill: none; stroke: var(--atlas-muted); stroke-width: 1.5; }
+.labels text { fill: var(--atlas-ink); font-size: 17px; font-weight: 700; }
 
 .section {
   padding-block-start: clamp(1rem, 3vw, 1.5rem);

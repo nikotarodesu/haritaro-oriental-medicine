@@ -15,7 +15,7 @@ import LegLandmarkRegion from "./LegLandmarkRegion";
 import LandmarkCloseUp from "./LandmarkCloseUp";
 import VolarForearmRegion from "./VolarForearmRegion";
 import ExpandedLandmarkRegion, { expandedViews } from "./expanded/ExpandedLandmarkRegion";
-import { AtlasLocationDiagram, AtlasLocationFigure, AtlasLocationSupplement } from "./AtlasLocationFigures";
+import { AtlasLocationDiagram, AtlasLocationFigure, AtlasLocationSupplement, MeridianSequence } from "./AtlasLocationFigures";
 import AtlasLandmarkGuide from "./AtlasLandmarkGuide";
 import type { BodyArea } from "./expanded/views";
 
@@ -168,7 +168,6 @@ export function PointAtlasLocationSupplement({ point, meridianPoints, illustrati
   const nearby = meridianPoints.filter(({ meridianOrder }) =>
     meridianOrder >= illustration.meridianStart && meridianOrder <= illustration.meridianEnd
   );
-  const step = 300 / Math.max(nearby.length - 1, 1);
 
   return (
     <AtlasLocationSupplement notes={children} finding={finding}>
@@ -187,24 +186,7 @@ export function PointAtlasLocationSupplement({ point, meridianPoints, illustrati
         <figcaption>全身{bodyDirection} · {bodyLabel}</figcaption>
       </figure>
 
-      <figure className={`${figureClass} atlas-figure--meridian`}>
-        <svg viewBox="0 0 360 108" role="img" aria-label={`${point.meridian}。 ${nearby.map((entry) => `${entry.code} ${entry.name}`).join("、")}の順で、${point.name}を強調しています。`} className="mx-auto block w-full max-w-md">
-          <path d="M30 44H330" stroke="#A69B87" strokeWidth="2" />
-          {nearby.map((entry, index) => {
-            const isCurrent = entry.code === point.code;
-            return (
-              <g key={entry.code} transform={`translate(${30 + step * index} 44)`}>
-                <circle r={isCurrent ? 10 : 5} fill={isCurrent ? "#9E4B20" : "#F9F5ED"} stroke={isCurrent ? "#7F3520" : "#82725B"} strokeWidth="2" />
-                <text textAnchor="middle" y="30" fontSize="13" fill="#332D25" fontWeight={isCurrent ? "bold" : "normal"}>{entry.name}</text>
-                <text textAnchor="middle" y="48" fontSize="11" fill="#524637">{entry.code}</text>
-              </g>
-            );
-          })}
-        </svg>
-        <figcaption>
-          {point.meridian}の順序 · {illustration.meridianCaption}
-        </figcaption>
-      </figure>
+      <MeridianSequence point={point} points={nearby} caption={illustration.meridianCaption} />
     </AtlasLocationSupplement>
   );
 }

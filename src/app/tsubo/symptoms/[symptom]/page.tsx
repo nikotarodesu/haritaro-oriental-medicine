@@ -24,7 +24,7 @@ async function symptomFromParams(params: Props["params"]) {
 
 function pageCopy(label: string) {
   const heading = `「${label}」の記載があるツボ`;
-  const description = `伝統資料で「${label}」に使われた記載があるツボを、位置と出典つきで一覧できます。`;
+  const description = `伝統資料に「${label}」とともに記されたツボを紹介します。各ツボの部位と記載の出典を確認できます。`;
   return { heading, description };
 }
 
@@ -60,7 +60,7 @@ export default async function TsuboSymptomPage({ params }: Props) {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: collectionPageJsonLd(href, heading, description, heading, pointLinks) }} />
       <header className={styles.heading}>
         <h1>{heading}</h1>
-        <p>該当するツボは{points.length}穴です。</p>
+        <p>伝統資料に記載されているのは{points.length}穴です。</p>
       </header>
       {urgent && (
         <aside className="atlas-caution-priority" aria-label="受診を急ぐ症状">

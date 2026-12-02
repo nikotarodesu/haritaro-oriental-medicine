@@ -1,7 +1,7 @@
 import type { ReactNode } from "react";
 import type { AcupointMaster } from "@/data/tsubo/types";
 
-import { AtlasLocationDiagram, AtlasLocationFigure, AtlasLocationSupplement } from "./atlas/AtlasLocationFigures";
+import { AtlasLocationDiagram, AtlasLocationFigure, AtlasLocationSupplement, MeridianSequence } from "./atlas/AtlasLocationFigures";
 import AtlasLandmarkGuide from "./atlas/AtlasLandmarkGuide";
 import HeguHandDiagram from "./atlas/HeguHandDiagram";
 
@@ -42,22 +42,7 @@ export function AcupointAtlasLocationSupplement({ point, meridianPoints, childre
         <figcaption>全身正面 · 左右の手</figcaption>
       </figure>
 
-      <figure className="atlas-figure atlas-figure--meridian">
-        <svg viewBox="0 0 360 108" role="img" aria-label={`${point.meridian}。${nearby.map((entry) => `${entry.code} ${entry.name}`).join("、")}の順で、${point.name}を強調しています。`} className="mx-auto block w-full max-w-md">
-          <path d="M30 44H330" stroke="#A69B87" strokeWidth="2" />
-          {nearby.map((entry, index) => {
-            const isCurrent = entry.code === point.code;
-            return (
-              <g key={entry.code} transform={`translate(${30 + 60 * index} 44)`}>
-                <circle r={isCurrent ? 10 : 5} fill={isCurrent ? "#9E4B20" : "#F9F5ED"} stroke={isCurrent ? "#7F3520" : "#82725B"} strokeWidth="2" />
-                <text textAnchor="middle" y="30" fontSize="13" fill="#332D25" fontWeight={isCurrent ? "bold" : "normal"}>{entry.name}</text>
-                <text textAnchor="middle" y="48" fontSize="11" fill="#524637">{entry.code}</text>
-              </g>
-            );
-          })}
-        </svg>
-        <figcaption>{point.meridian}の順序 · 人差し指から前腕まで</figcaption>
-      </figure>
+      <MeridianSequence point={point} points={nearby} caption="人差し指から前腕まで" />
     </AtlasLocationSupplement>
   );
 }

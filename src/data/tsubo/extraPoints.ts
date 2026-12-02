@@ -1,5 +1,5 @@
 export const EXTRA_POINTS_PATH = "/tsubo/extra-points";
-export const EXTRA_POINTS_REVISED_AT = "2026-11-25";
+export const EXTRA_POINTS_REVISED_AT = "2026-12-02";
 
 const whoNomenclature = {
   title: "WHO『A proposed standard international acupuncture nomenclature』（1991年）",

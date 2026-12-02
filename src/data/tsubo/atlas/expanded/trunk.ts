@@ -25,13 +25,13 @@ const chestRows = [
 
 function onChest() {
   return onView("chest", chestRows.map(([code, outward, space]) => {
-    const level = `上から数えて第${space}肋間（第${space}肋骨と第${space + 1}肋骨の間）`;
+    const level = `第${space}肋間（第${space}肋骨と第${space + 1}肋骨の間）`;
     const label = code === "lu1"
       ? "第1肋骨と第2肋骨の間の高さで、胸の中央線から横へ6寸、鎖骨の下のくぼみより外側"
-      : outward ? `胸の中央線から横へ${outward}寸で、${level}` : `胸の中央線で、左右の${level}を結ぶ高さ`;
+      : outward ? `胸の中央線から横へ${outward}寸、第${space}肋骨と第${space + 1}肋骨の間` : `胸骨の中央で、左右の第${space}肋間と同じ高さ`;
     const guide = outward
-      ? `胸骨を中央の基準として、正面の図で肋骨の高さを先に見ます。その高さを保ち、横に${outward}寸の列へ視線を移します。${code === "lu1" ? "鎖骨の下のくぼみより外側に寄り、鎖骨のすぐ下にある雲門より下です。" : "骨の上ではなく、二本の肋骨の間にある位置を図で確認します。隣の肋間に移ると高さの違うツボになります。"}`
-      : `胸の前の中央にある胸骨を先に確認します。肋骨の間は胸の横にありますが、見る位置はその間を真横へたどって胸骨に合うところです。第${space}肋間の高さを図で確かめ、胸骨の左右の縁には移動しません。`;
+      ? `図で${level}を探し、胸骨の中央から横へ${outward}寸の位置を確かめます。${code === "lu1" ? "中府は鎖骨の下のくぼみより外側で、雲門の下にあります。" : ""}`
+      : `図の${level}から胸骨に向かって水平にたどります。丸印は胸骨の中央にあります。`;
     return [code, 106 + outward * 14, chestRibLandmarks.firstGapY + (space - 1) * chestRibLandmarks.ribSpacing, "sternum ribs", label, guide];
   }));
 }
@@ -53,17 +53,20 @@ const bellyRows = [
 function onAbdomen() {
   return onView("abdomen", bellyRows.map(([code, outward, above]) => {
     const level = above === 0 ? "おへその中心と同じ高さ" : `おへその中心から${above > 0 ? "上" : "下"}へ${Math.abs(above)}寸`;
-    const across = outward ? `そこからおなかの中央線の横へ${outward}寸` : "おなかの中央線上";
-    const direction = above > 0 ? "みぞおち・胸の方" : "下腹部・脚の方";
-    const reference = above > 0 ? "みぞおち上の胸骨のつなぎ目" : "下腹部の下端の恥骨";
+    const location = outward ? `${level}、おなかの中央線から横へ${outward}寸` : `おなかの中央線上で、${level}`;
+    const reference = above > 0 ? "胸骨と剣状突起の境目までを8等分" : "恥骨の上端までを5等分";
+    const rowGuide = outward === 0 ? "丸印はおへそを通る中央線上にあります。"
+      : outward === 0.5 ? "丸印は腎経の列にあり、胃経の列よりもおへそに近い位置です。"
+      : outward === 2 ? "丸印は胃経の列にあります。腎経の列がその内側、脾経の列が外側に並びます。"
+      : "丸印は脾経の列にあり、胃経の列より外側です。";
     const guide = code === "cv12"
       ? "胸の中央にある胸骨と、その下に続く小さな突起（剣状突起）の境目と、おへその中央を図で確かめます。その間を8等分したうち、おへそから上へ4つ分（4寸）の高さが中脘です。左右にずれず、おなかの中央線をたどります。"
       : code === "cv8"
       ? "おへその中心を図の丸印で見ます。すぐ上に水分、すぐ下に陰交があり、同じ高さで横にずれると肓兪・天枢・大横の列になります。おへその穴の内側に指を入れる必要はありません。"
-      : `まずおへその中央を確認し、${above === 0 ? "そこから真横へ同じ高さを保ちます。" : `${reference}までの区間を図で見て、${direction}へ${Math.abs(above)}寸の高さを先に取ります。`}${outward === 0 ? "線の左右にずれず、おへそを通る中央線に印があります。" : `その高さのまま、中央線から横へ${outward}寸の列を見ます。${outward === 0.5 ? "おへそに近い腎経の列で、胃経の列より中央寄りです。" : outward === 2 ? "中央寄りの腎経と、外側の脾経の列の間です。" : "胃経の列より外側です。"}`}`;
+      : `${above === 0 ? "図でおへその中央から真横にたどります。" : `おへそから${reference}すると、一つ分が1寸です。`}${rowGuide}`;
     return [code, 106 + outward * 17, 144 - above * (above < 0 ? 19 : 14),
       above === 0 ? "navel abdomenMid" : above > 0 ? "navel chestBottom" : "navel pubis",
-      code === "cv8" ? "おへその中央" : `${level}で、${across}`, guide];
+      code === "cv8" ? "おへその中央" : location, guide];
   }));
 }
 

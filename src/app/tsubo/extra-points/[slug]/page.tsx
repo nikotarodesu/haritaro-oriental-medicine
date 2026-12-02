@@ -44,7 +44,7 @@ export default async function ExtraPointPage({ params }: Props) {
   const point = await pointFromParams(params);
   const code = point.code.toLowerCase();
   const anatomySection = getRegionalSection(code);
-  const [, positionSource] = point.sources;
+  const [nameSource, positionSource] = point.sources;
   const url = SITE_ORIGIN + point.href;
   const schema = {
     "@context": "https://schema.org",
@@ -91,20 +91,17 @@ export default async function ExtraPointPage({ params }: Props) {
       <AcupointTopic topic="location">
         <div id="extra-point-location" tabIndex={-1} className={`atlas-target ${styles.location}`}>
           <figure id="extra-point-location-heading" className={`atlas-target ${styles.figure}`}>
-            <ExtraPointDiagram point={point} />
-            <figcaption>{point.figureCaption}。位置関係を示す模式図です。</figcaption>
+            <ExtraPointDiagram point={point} annotated />
+            <figcaption>{point.figureCaption}</figcaption>
           </figure>
           <div className={styles.locationCopy}>
             <p className={styles.position}>{point.position}</p>
-            <ul className={styles.key} aria-label="図の印">
-              <li><span className={styles.keyWhite} aria-hidden="true" /><span>{point.landmark}（位置の目印）</span></li>
-              <li><span className={styles.keyOrange} aria-hidden="true" /><span>{point.name}（{point.code}）</span></li>
-            </ul>
           </div>
         </div>
         <AcupointLocationRows>
           <AcupointLocationDetails>
-            <p>位置の出典　<a href={positionSource.href} className="atlas-source-link">{positionSource.title}（PDF）</a></p>
+            <p><a href={positionSource.href} className="atlas-source-link">{positionSource.title}（PDF）</a></p>
+            <p>{positionSource.note} 照合日 <time dateTime={positionSource.checkedAt}>{positionSource.checkedAt}</time></p>
           </AcupointLocationDetails>
           {anatomySection && (
             <RegionalPointAnatomy
@@ -138,15 +135,13 @@ export default async function ExtraPointPage({ params }: Props) {
       </AcupointTopic>
 
       <section id="extra-point-sources" className={`atlas-target ${styles.section}`} aria-labelledby="extra-point-sources-heading">
-        <h2 id="extra-point-sources-heading" className={styles.sectionTitle}>出典と確認した範囲</h2>
+        <h2 id="extra-point-sources-heading" className={styles.sectionTitle}>名称と分類の出典</h2>
         {point.classification && <p>{point.classification}</p>}
         <ul className={styles.sources}>
-          {point.sources.map(source => (
-            <li key={source.href}>
-              <a href={source.href}>{source.title}<ExternalLink size={15} aria-hidden="true" /></a>
-              <p>{source.note} 照合日 <time dateTime={source.checkedAt}>{source.checkedAt}</time></p>
-            </li>
-          ))}
+          <li>
+            <a href={nameSource.href}>{nameSource.title}<ExternalLink size={15} aria-hidden="true" /></a>
+            <p>{nameSource.note} 照合日 <time dateTime={nameSource.checkedAt}>{nameSource.checkedAt}</time></p>
+          </li>
         </ul>
         <p className={styles.revision}>更新 <time dateTime={EXTRA_POINTS_REVISED_AT}>{EXTRA_POINTS_REVISED_AT}</time></p>
       </section>

@@ -15,6 +15,7 @@ export const EXPANDED_ATLAS_REVISED_AT = '2026-11-19';
 /** Significant content revisions only; never replace these with the build date. */
 export const SITE_REVISED_AT = '2026-10-02';
 export const ACUPOINT_PAGE_REVISED_AT = '2026-11-23';
+export const ATLAS_READABILITY_REVISED_AT = '2026-12-02';
 const ATLAS_LEARNING_REVISED_AT = '2026-11-24';
 export const PUBLIC_VISUALS_REVISED_AT = '2026-11-24';
 export const PUBLIC_COPY_REVISED_AT = '2026-11-25';
@@ -338,7 +339,9 @@ export const PAGE_REVISIONS: Record<string, string> = {
     '/tsubo/compare', ACUPOINT_PAIRS_PATH, '/tsubo/li4', '/tsubo/st36', '/tsubo/lu7', '/tsubo/bl23', '/tsubo/sp6',
     '/articles', '/updates', ...KIKEI_VESSELS.map(vessel => '/kikei/' + vessel.slug),
   ].map(route => [route, '2026-11-27'])),
-  '/tsubo': '2026-12-02',
+  ...Object.fromEntries([
+    '/tsubo', '/tsubo/compare', ACUPOINT_PAIRS_PATH, '/tsubo/names', '/tsubo/practice', '/tsubo/basics/bone-cun',
+  ].map(route => [route, ATLAS_READABILITY_REVISED_AT])),
 };
 export const SITE_UPDATES: readonly {
   date: string;

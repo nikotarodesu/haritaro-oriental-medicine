@@ -40,7 +40,7 @@ export default function ExtraPointsIndex() {
                 <div className={styles.cardCopy}>
                   <span className={styles.code}>{point.code}</span>
                   <h3>{point.name}<small>{point.kana}</small></h3>
-                  <p>{point.description}</p>
+                  <p>{point.position}</p>
                   <ArrowRight className={styles.cardArrow} size={19} aria-hidden="true" />
                 </div>
               </Link>

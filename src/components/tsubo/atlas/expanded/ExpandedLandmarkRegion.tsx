@@ -1,5 +1,6 @@
 import type { AtlasCloseUpProps } from "@/data/tsubo/atlas/types";
 import type { ExpandedView } from "@/data/tsubo/atlas/expanded/types";
+import { wrapLandmarkName } from "../LandmarkCloseUp";
 import { armViews } from "./armViews";
 import { backViews } from "./backViews";
 import { headViews } from "./headViews";
@@ -57,32 +58,26 @@ export default function ExpandedLandmarkRegion({ marker, label, measured, labell
       </g>
 
       {!labelled && <>
-        <g fontSize="10" fontWeight="bold" textAnchor="middle">
+        <g fontSize="14" fontWeight="bold" textAnchor="middle">
           {picked.map(({ name, position }, index) => (
             <g key={name} transform={`translate(${position[0]} ${position[1]})`}>
-              <circle r="7.5" fill="#8C4A2C" stroke="#F9F5ED" strokeWidth="1.2" />
-              <text y="3.5" fill="white">{index + 1}</text>
+              <circle r="8" fill="#8C4A2C" stroke="#F9F5ED" strokeWidth="1.2" />
+              <text dominantBaseline="central" fill="white">{index + 1}</text>
             </g>
           ))}
         </g>
 
-        <g fill="#3B3229" fontSize="10.5">
-          <text x="209" y="56" fontWeight="bold" fontSize="11">
-            {view.name.split(/(?=（)/u).map((line, index) => (
-              <tspan key={line} x="209" dy={index === 0 ? 0 : 13}>{line}</tspan>
-            ))}
-          </text>
+        <g fill="#3B3229" fontSize="15">
           {picked.map(({ name }, index) => (
-            <g key={name} transform={`translate(215 ${84 + index * 37})`}>
-              <circle r="7.5" fill="#8C4A2C" />
-              <text y="3.5" fill="white" fontWeight="bold" textAnchor="middle">{index + 1}</text>
-              {name.split("／").flatMap((part) => part.match(/.{1,10}/gu) ?? [])
-                .map((line, row) => <text key={row} x="12" y={4 + row * 13}>{line}</text>)}
+            <g key={name} transform={`translate(213 ${106 + index * 64})`}>
+              <circle r="9" fill="#8C4A2C" />
+              <text dominantBaseline="central" fill="white" fontWeight="bold" textAnchor="middle">{index + 1}</text>
+              {name.split("／").flatMap(wrapLandmarkName)
+                .map((line, row) => <text key={row} x="14" y={row * 23} dominantBaseline="central">{line}</text>)}
             </g>
           ))}
-          <circle cx="215" cy="175" r="4.5" fill="#7F3520" />
-          <text x="226" y="179" fontWeight="bold" fontSize="12">{label}</text>
-          <text x="209" y="223" fill="#685745">位置関係を示す模式図</text>
+          <circle cx="213" cy="241" r="4.5" fill="#7F3520" />
+          <text x="227" y="241" dominantBaseline="central" fontWeight="bold">{label}</text>
         </g>
       </>}
     </>

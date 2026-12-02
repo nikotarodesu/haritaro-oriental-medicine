@@ -95,16 +95,6 @@
   display: none;
 }
 
-.index :global(.dictionary-result-action) {
-  display: inline-flex;
-  align-items: center;
-  gap: .275rem;
-  color: var(--atlas-accent);
-  font-size: .875rem;
-  font-weight: 700;
-  white-space: nowrap;
-}
-
 .comparisonSection {
   display: grid;
   gap: .5rem;

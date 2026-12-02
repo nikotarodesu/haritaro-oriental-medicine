@@ -36,7 +36,7 @@ export default async function AcupointNameIndexPage({ searchParams }: {
           <span aria-current="page">漢字索引</span>
         </nav>
         <div className="atlas-point-identity"><h1>ツボ名の漢字索引</h1></div>
-        <p>名前の一字からツボを探せます。日本語と中国語のどちらの表記でも引けます。</p>
+        <p>ツボ名に含まれる漢字を一字入力してください。日本語と中国語のどちらの表記でも探せます。</p>
       </header>
 
       <div className="atlas-character-search">
@@ -66,8 +66,8 @@ export default async function AcupointNameIndexPage({ searchParams }: {
         </h2>
         {result ? (
           <>
-            <p>{result.meaning}。</p>
-            {result.forms.length > 1 && <p className="atlas-muted">ツボ名で使われる表記　{result.forms.join("・")}</p>}
+            <dl><dt className="font-semibold">字の意味</dt><dd>{result.meaning}。</dd></dl>
+            {result.forms.length > 1 && <p className="atlas-muted">{result.forms.join("・")}は同じ字の異なる表記です。</p>}
             <p className="atlas-character-count">{result.points.length}穴</p>
             <ul className="atlas-character-results">
               {result.points.map(point => (
