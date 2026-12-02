@@ -99,7 +99,7 @@ export default function TsuboPage() {
         <section id="nearby-comparisons" tabIndex={-1} aria-labelledby="nearby-comparisons-title" className={`atlas-target ${styles.comparisonSection}`}>
           <h2 id="nearby-comparisons-title"><GitMerge size={17} aria-hidden="true" />近いツボを比べる</h2>
           <ul className={styles.comparisonGuides}>
-            {ATLAS_COMPARISON_GUIDES.map(({ id, title, href }) => {
+            {ATLAS_COMPARISON_GUIDES.map(({ id, title, href, cardSummary }) => {
               const comparison = NEARBY_COMPARISONS.find(entry => entry.id === id);
               if (!comparison) return null;
               const { region, points, size = comparisonSize } = comparison;
@@ -115,6 +115,7 @@ export default function TsuboPage() {
                     </svg>
                     <span><small>{region}</small><strong>{title}</strong></span>
                     <ArrowRight size={16} aria-hidden="true" />
+                    <span className={styles.comparisonCue}>{cardSummary}</span>
                   </Link>
                 </li>
               );

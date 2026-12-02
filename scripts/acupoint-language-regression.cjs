@@ -536,6 +536,18 @@ function checkBuiltAtlasIndexes(buildDir) {
   const html = fs.readFileSync(path.join(buildDir, 'server', 'app', 'tsubo.html'), 'utf8');
   const markup = html.replace(/<script\b[^>]*>[\s\S]*?<\/script>/g, '');
   const groups = readContainers(markup, 'details', 'data-atlas-group');
+  const comparisons = readContainers(markup, 'section', 'id').get('nearby-comparisons');
+  const cards = Array.from(comparisons.markup.matchAll(/<a\b[^>]*href="([^"]+)"[^>]*>([\s\S]*?)<\/a>/g));
+  for (const guide of ATLAS_COMPARISON_GUIDES) {
+    const card = cards.find(([, href]) => href === guide.href);
+    const visibleText = card?.[2].replace(/<svg\b[^>]*>[\s\S]*?<\/svg>/g, '').replace(/<[^>]+>/g, '');
+    assert(guide.cardSummary && visibleText?.includes(guide.cardSummary), `${guide.id}: the location differences are readable in the index card`);
+    const comparison = NEARBY_COMPARISONS.find(entry => entry.id === guide.id);
+    for (const { code } of comparison.points) {
+      const distance = ATLAS_POINT_MARKERS[code]?.boneCun;
+      if (distance !== undefined) assert(guide.cardSummary.includes(`${distance}寸`), `${code}: card distance agrees with the detailed diagram`);
+    }
+  }
   const expected = [
     ...Array.from(points.BODY_REGIONS, ({ id, name }) => ({ id, kind: 'region', members: points.ALL_ACUPOINTS.filter(point => point.bodyPart === name) })),
     ...Array.from(points.MERIDIANS, ({ id }) => ({ id, kind: 'meridian', members: points.ALL_ACUPOINTS.filter(point => point.meridianId === id) })),

@@ -549,31 +549,37 @@ export default function TsuboInteractiveClient({ featuredPoints, nearbyCompariso
         ) : (
           /* テーブル表示 */
           <div className="overflow-x-auto rounded-2xl border border-[#E5DEC9] dark:border-[#2A3B4A] bg-white dark:bg-[#17212A]">
-            <table className="w-full text-left text-sm">
+            <table className="tsubo-point-table w-full text-left text-sm" aria-label="経穴と位置の一覧">
               <thead className="bg-[#FAF8F5] dark:bg-[#121920] border-b border-[#E5DEC9] dark:border-[#2A3B4A] text-[#737C77]">
                 <tr>
-                  <th className="p-3">コード</th>
-                  <th className="p-3">経穴名</th>
-                  {showMeridianOnCard && <th className="p-3">経絡</th>}
-                  {showRegionOnCard && <th className="p-3">部位</th>}
-                  <th className="p-3">位置の目印</th>
+                  <th scope="col" className="tsubo-table-wide p-3">コード</th>
+                  <th scope="col" className="tsubo-table-identity p-3">経穴名</th>
+                  {showMeridianOnCard && <th scope="col" className="tsubo-table-wide p-3">経絡</th>}
+                  {showRegionOnCard && <th scope="col" className="tsubo-table-wide p-3">部位</th>}
+                  <th scope="col" className="p-3">位置の目印</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-[#F2ECE0] dark:divide-[#22303D]">
                 {paginatedTsubos.map((point) => (
                   <tr key={point.id} className="hover:bg-[#FAF8F5] dark:hover:bg-[#15202B]">
-                    <td className="p-3 font-mono font-bold text-[#1E3D34] dark:text-[#74BA9E]">
+                    <td className="tsubo-table-wide p-3 font-mono font-bold text-[#1E3D34] dark:text-[#74BA9E]">
                       {point.code}
                     </td>
-                    <td className="p-3 font-semibold text-[#232826] dark:text-[#FAF8F5]">
-                      <Link href={`/tsubo/${point.codeLower}#acupoint-location`} prefetch={false} className="hover:underline">
-                        {point.name}
+                    <th scope="row" className="tsubo-table-identity p-3">
+                      <Link href={`/tsubo/${point.codeLower}#acupoint-location`} prefetch={false} className="tsubo-table-point">
+                        <span className="tsubo-table-code">{point.code}</span>
+                        <span className="tsubo-table-name">{point.name}</span>
+                        <span className="tsubo-table-reading">{point.kana}</span>
                       </Link>
-                      <span className="text-sm font-normal text-[var(--text-secondary)] ml-1">({point.kana})</span>
+                    </th>
+                    {showMeridianOnCard && <td className="tsubo-table-wide p-3 text-[#59615D] dark:text-[#A0B0BC]">{point.meridian}</td>}
+                    {showRegionOnCard && <td className="tsubo-table-wide p-3 text-[#59615D] dark:text-[#A0B0BC]">{point.bodyPart}</td>}
+                    <td className="tsubo-table-location p-3">
+                      {point.locationSimple}
+                      {(showRegionOnCard || showMeridianOnCard) && <small className="tsubo-table-context">
+                        {[showRegionOnCard && point.bodyPart, showMeridianOnCard && point.meridianShort].filter(Boolean).join(" · ")}
+                      </small>}
                     </td>
-                    {showMeridianOnCard && <td className="p-3 text-[#59615D] dark:text-[#A0B0BC]">{point.meridian}</td>}
-                    {showRegionOnCard && <td className="p-3 text-[#59615D] dark:text-[#A0B0BC]">{point.bodyPart}</td>}
-                    <td className="p-3 text-[#59615D] dark:text-[#A0B0BC]">{point.locationSimple}</td>
                   </tr>
                 ))}
               </tbody>

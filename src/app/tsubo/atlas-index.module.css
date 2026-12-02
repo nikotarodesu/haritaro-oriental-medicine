@@ -128,7 +128,7 @@
   display: grid;
   grid-template-columns: 4.25rem minmax(0, 1fr) auto;
   align-items: center;
-  gap: .625rem;
+  gap: .25rem .625rem;
   height: 100%;
   min-width: 0;
   padding: .375rem .625rem;
@@ -157,6 +157,14 @@
   font-size: .875rem;
   line-height: 1.45;
   overflow-wrap: anywhere;
+}
+
+.comparisonCue {
+  grid-column: 1 / -1;
+  align-self: start;
+  color: var(--atlas-ink);
+  font-size: .875rem;
+  line-height: 1.55;
 }
 
 .comparisonPreview {
@@ -310,6 +318,12 @@
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
+  .nearbyList {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 800px) {
   .comparisonGuides {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
@@ -318,7 +332,4 @@
     grid-template-columns: 3.25rem minmax(0, 1fr) auto;
   }
 
-  .nearbyList {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
 }

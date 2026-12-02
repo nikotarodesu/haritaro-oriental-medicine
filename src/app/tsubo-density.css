@@ -106,6 +106,28 @@
 .tsubo-body-map button { min-height: 44px; }
 .tsubo-result-jump { display: flex; align-items: center; justify-content: center; gap: 10px; min-height: 44px; border-top: 1px solid var(--border-washi); padding-top: 12px; color: var(--accent-readable); font-size: .875rem; font-weight: 600; }
 .tsubo-results-toolbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; }
+.tsubo-point-table :is(th, td) { text-align: start; vertical-align: top; }
+.tsubo-table-point {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  min-height: 44px;
+  line-height: 1.4;
+}
+.tsubo-table-name { color: var(--atlas-accent); font-size: 1rem; font-weight: 650; text-decoration: underline; text-underline-offset: .18em; }
+.tsubo-table-reading { color: var(--atlas-muted); font-size: .8125rem; font-weight: 400; }
+.tsubo-table-code, .tsubo-table-context { display: none; }
+.tsubo-table-location { color: var(--atlas-ink); line-height: 1.65; }
+@media screen and (max-width: 767px) {
+  .tsubo-point-table { table-layout: fixed; }
+  .tsubo-point-table :is(th, td) { padding: .55rem .5rem; overflow-wrap: anywhere; }
+  .tsubo-point-table .tsubo-table-wide { display: none; }
+  .tsubo-table-identity { width: 36%; }
+  .tsubo-table-point { display: flex; gap: .1rem; }
+  .tsubo-table-code { display: block; color: var(--atlas-muted); font: 600 .75rem/1.25 var(--font-mono, monospace); }
+  .tsubo-table-context { display: block; margin-top: .25rem; color: var(--atlas-muted); font-size: .8125rem; }
+}
 .tsubo-results-toolbar > div { min-width: 0; max-width: 100%; flex-wrap: wrap; }
 .tsubo-result-count { color: var(--text-secondary); font-size: .875rem; overflow-wrap: anywhere; }
 .tsubo-result-count strong { margin-inline: 3px; font-size: 1.25rem; font-weight: 600; color: var(--text-sumi); }
