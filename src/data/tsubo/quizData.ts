@@ -1,5 +1,6 @@
 import { ALL_ACUPOINTS, MERIDIANS } from "./index";
 import { getAtlasLocationSimple } from "./friendlyLocations";
+import { FIVE_TRANSPORT_STAGES, getFiveTransportLabel, isAcupointInKeyPointType } from "./keyPointTypes";
 import { AcupointMaster, QuizQuestion, StudySkillType } from "./types";
 
 export interface CourseUnitDefinition {
@@ -143,9 +144,11 @@ function pickIntelligentDistractors(
   return distractors;
 }
 
-/**
- * 指定の経穴群から、指定スキルの一意なクイズリストを生成
- */
+const fiveTransportLabels = FIVE_TRANSPORT_STAGES.flatMap(stage =>
+  [stage.yin, stage.yang].map(element => `${stage.stem}${element}穴`),
+);
+
+/** 指定の経穴群から、指定スキルの問題を生成する。 */
 export function generateQuestionsForPoints(
   points: AcupointMaster[],
   skill: StudySkillType | "mixed" = "location_to_name",
@@ -156,25 +159,18 @@ export function generateQuestionsForPoints(
   const questions: QuizQuestion[] = [];
   const baseSeed = sessionSeed || "daily_study";
 
-  const skillPool: StudySkillType[] = [
-    "location_to_name",
-    "puncture_method",
-    "five_elements_shu",
-    "golden_pairs",
-    "category_of_point",
-  ];
-
   for (let idx = 0; idx < points.length; idx++) {
     const pt = points[idx];
     const itemSeed = `${baseSeed}_${pt.code}_${idx}`;
     const position = getAtlasLocationSimple(pt.codeLower) ?? pt.locationSimple;
+    const transportLabel = getFiveTransportLabel(pt.codeLower);
 
     // mixedモードの場合は穴の適性に応じてスキルを選択
     let targetSkill: StudySkillType;
     if (skill === "mixed") {
       const availableSkills: StudySkillType[] = ["location_to_name"];
       if (pt.punctureMethod) availableSkills.push("puncture_method");
-      if (pt.fiveElementsCategory) availableSkills.push("five_elements_shu");
+      if (transportLabel) availableSkills.push("five_elements_shu");
       if (pt.goldenPairs && pt.goldenPairs.length > 0) availableSkills.push("golden_pairs");
       if (pt.categories.length > 0) availableSkills.push("category_of_point");
 
@@ -234,40 +230,23 @@ export function generateQuestionsForPoints(
 
     // ========== 3. 五輸穴・五行属性（木火土金水） ==========
     else if (targetSkill === "five_elements_shu") {
-      if (!pt.fiveElementsCategory) {
-        continue;
-      } else {
-        const correctAttr = pt.fiveElementsCategory;
-        const prompt = `五輸穴には井・滎・兪・経・合の5つがあり、それぞれを五行の木・火・土・金・水と結びつけて覚えます。「${pt.name}（${pt.code}・${pt.meridian}）」はどれに当たりますか？`;
-
-        const allAttrs = [
-          "井木穴", "滎火穴", "輸土穴", "経金穴", "合水穴",
-          "井金穴", "滎水穴", "輸木穴", "経火穴", "合土穴"
-        ];
-        const distractorAttrs = seededShuffle(
-          allAttrs.filter((a) => a !== `${correctAttr}穴` && a !== correctAttr),
-          `${itemSeed}_shu`
-        ).slice(0, 3);
-
-        const options = [
-          { id: correctAttr, text: correctAttr.endsWith("穴") ? correctAttr : `${correctAttr}穴` },
-          ...distractorAttrs.map((a) => ({ id: a, text: a })),
-        ];
-
-        const shuffledOptions = seededShuffle(options, `${itemSeed}_opt_shu`);
-
-        questions.push({
-          id: `q_shu_${pt.codeLower}_${idx}`,
-          acupointCode: pt.code,
-          skill: "five_elements_shu",
-          prompt,
-          options: shuffledOptions,
-          correctOptionId: correctAttr,
-          explanation: `${pt.name}（${pt.code}）は${pt.meridian}の${correctAttr.endsWith("穴") ? correctAttr : `${correctAttr}穴`}です。\n${position}`,
-          meridianName: pt.meridian,
-          locationReference: pt.locationDetail,
-        });
-      }
+      if (!transportLabel) continue;
+      const distractors = seededShuffle(
+        fiveTransportLabels.filter(label => label !== transportLabel),
+        `${itemSeed}_shu`,
+      ).slice(0, 3);
+      const options = [transportLabel, ...distractors].map(label => ({ id: label, text: label }));
+      questions.push({
+        id: `q_shu_${pt.codeLower}_${idx}`,
+        acupointCode: pt.code,
+        skill: "five_elements_shu",
+        prompt: `${pt.name}（${pt.code}・${pt.meridian}）の五輸穴と五行の組み合わせはどれですか？`,
+        options: seededShuffle(options, `${itemSeed}_opt_shu`),
+        correctOptionId: transportLabel,
+        explanation: `${pt.name}（${pt.code}）は${pt.meridian}の${transportLabel}です。\n${position}`,
+        meridianName: pt.meridian,
+        locationReference: pt.locationDetail,
+      });
     }
 
     // ========== 4. 伝統的名配穴（ゴールデンペア・相乗効果） ==========
@@ -348,9 +327,11 @@ export function generateQuestionsForPoints(
       const allCategories = [
         "原穴", "絡穴", "郄穴", "募穴", "背部兪穴",
         "四総穴", "八会穴", "八脈交会穴", "下合穴",
-        "合穴", "井穴", "滎穴", "輸穴", "経穴"
+        "合穴", "井穴", "滎穴", "兪穴", "経穴（五輸穴）"
       ];
-      const otherCats = allCategories.filter((c) => !pt.categories.some((pc) => pc.includes(c)));
+      const otherCats = allCategories.filter(category =>
+        !isAcupointInKeyPointType(pt.codeLower, category) && !pt.categories.some(tag => tag.includes(category)),
+      );
       const distractorCats = seededShuffle(otherCats, `${itemSeed}_cat`).slice(0, 3);
 
       const options = [

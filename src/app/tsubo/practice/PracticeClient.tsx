@@ -263,8 +263,7 @@ function PracticePageContent() {
       const questions = generateQuestionsForPoints(targetPoints, selectedSkill, 10, `mer_${course.id}_${Date.now()}`);
       startNewSession(course.id, `${course.title}（${questions.length}問）`, questions, "batch");
     } else if (courseId === "five_shu") {
-      const targetPoints = allPoints.filter((p) => p.fiveElementsCategory);
-      const questions = generateQuestionsForPoints(targetPoints, "five_elements_shu", 10, `five_shu_${Date.now()}`);
+      const questions = generateQuestionsForPoints(allPoints, "five_elements_shu", 10, `five_shu_${Date.now()}`);
       startNewSession(course.id, course.title, questions, "batch");
     } else if (courseId === "puncture") {
       const targetPoints = allPoints.filter((p) => p.punctureMethod);

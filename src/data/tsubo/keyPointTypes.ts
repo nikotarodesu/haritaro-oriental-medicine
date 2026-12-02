@@ -101,12 +101,16 @@ export const KEY_POINT_TYPES: readonly KeyPointType[] = [
   },
 ];
 
-const fiveTransportByCode = new Map<string, { stage: (typeof FIVE_TRANSPORT_STAGES)[number]; element: string }>(
+const fiveTransportByCode = new Map<string, { stage: (typeof FIVE_TRANSPORT_STAGES)[number]; label: string }>(
   fiveTransportMeridians.flatMap(({ yin, codes }) => codes.map((code, index) => {
     const stage = FIVE_TRANSPORT_STAGES[index];
-    return [code, { stage, element: yin ? stage.yin : stage.yang }] as const;
+    return [code, { stage, label: `${stage.stem}${yin ? stage.yin : stage.yang}穴` }] as const;
   })),
 );
+
+export function getFiveTransportLabel(code: string): string | undefined {
+  return fiveTransportByCode.get(code.toLowerCase())?.label;
+}
 
 const filterCodes = new Map<string, ReadonlySet<string>>([
   ...KEY_POINT_TYPES.map(({ label, codes }) => [label, new Set(codes)] as const),
@@ -140,6 +144,6 @@ export function getAcupointKeyPointTypes(code: string): AcupointKeyPointType[] {
   return KEY_POINT_TYPES
     .filter(({ codes }) => codes.includes(codeLower))
     .map(({ id, label }) => id === "five-transport" && transport
-      ? { id: transport.stage.id, label: `${transport.stage.stem}${transport.element}穴（五輸穴）` }
+      ? { id: transport.stage.id, label: `${transport.label}（五輸穴）` }
       : { id, label });
 }

@@ -102,8 +102,18 @@ assert.equal(acupointReview.consecutiveSuccesses, 0);
 assert.equal(acupointReview.nextReviewDate, '2026-10-04');
 
 let generatedCount=0;
+const { KEY_POINT_TYPES, isAcupointInKeyPointType } = load('src/data/tsubo/keyPointTypes');
+const transportCodes = Array.from(KEY_POINT_TYPES.find(type => type.id === 'five-transport').codes, code => code.toUpperCase());
+const canonicalTransportLabels = new Set(['井木穴','滎火穴','兪土穴','経金穴','合水穴','井金穴','滎水穴','兪木穴','経火穴','合土穴']);
 for (const skill of ['location_to_name','puncture_method','five_elements_shu','golden_pairs','meridian_of_point','category_of_point','mixed']) {
   const questions = generateQuestionsForPoints(ACUPOINTS_MASTER, skill, undefined, 'regression');
+  if (skill === 'five_elements_shu') {
+    assert.equal(questions.length, 60);
+    assert.deepEqual(Array.from(questions, question => question.acupointCode).sort(), transportCodes.slice().sort());
+    for (const [code, answer] of [['LU9', '兪土穴'], ['LI3', '兪木穴'], ['ST36', '合土穴']]) {
+      assert.equal(questions.find(question => question.acupointCode === code).correctOptionId, answer);
+    }
+  }
   generatedCount += questions.length;
   for (const q of questions) {
     assert.equal(q.options.length,4, `${q.id}: option count`);
@@ -115,7 +125,14 @@ for (const skill of ['location_to_name','puncture_method','five_elements_shu','g
     assert(!/要穴分類：(。|\n|$)|特記なし|本サイトに登録した配穴例|掲載を保留/.test(q.explanation),
       `${q.id}: feedback contains only populated learner-facing fields`);
     assert(!q.explanation.includes('。。'),`${q.id}: doubled punctuation`);
-    if (q.skill === 'five_elements_shu') assert(ACUPOINTS_MASTER.find(p=>p.code===q.acupointCode).fiveElementsCategory);
+    if (q.skill === 'five_elements_shu') {
+      assert(transportCodes.includes(q.acupointCode));
+      assert(q.options.every(option => canonicalTransportLabels.has(option.text) && option.id === option.text));
+    }
+    if (q.skill === 'category_of_point') {
+      assert(q.options.every(option => option.id === q.correctOptionId || !isAcupointInKeyPointType(q.acupointCode, option.text)),
+        `${q.id}: a verified second membership is never offered as a distractor`);
+    }
     if (q.skill === 'golden_pairs') {
       const p = ACUPOINTS_MASTER.find(p=>p.code===q.acupointCode);
       assert(p.goldenPairs?.some(pair=>pair.partnerCode===q.correctOptionId),`${q.id}: invented pair`);
