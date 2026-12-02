@@ -1,11 +1,12 @@
 import type { AtlasCloseUpProps } from "@/data/tsubo/atlas/types";
+import { AtlasPenSurface, type PenPlate } from "../../AtlasPenArt";
 import type { ExpandedView } from "@/data/tsubo/atlas/expanded/types";
 import { wrapLandmarkName } from "../LandmarkCloseUp";
 import { armViews } from "./armViews";
 import { backViews } from "./backViews";
 import { headViews } from "./headViews";
 import { trunkViews } from "./trunkViews";
-import type { Feature, View } from "./views";
+import type { BodyArea, Feature, View } from "./views";
 
 export const expandedViews: Readonly<Record<ExpandedView, View>> = {
   ...headViews,
@@ -17,6 +18,17 @@ export const expandedViews: Readonly<Record<ExpandedView, View>> = {
 const supplementalFeatures = new Set([
   "philtrum", "chinFold", "upperTragusNotch", "carotid", "pisiform", "littleWeb", "shortThumbExtensor", "longThumbExtensor",
 ]);
+
+const surfaceProfiles = {
+  head: "head", neck: "body", shoulder: "limb", upperArm: "limb", elbow: "limb",
+  forearm: "limb", hand: "hand", chest: "trunk", abdomen: "trunk", flank: "trunk",
+  pelvis: "trunk", back: "trunk", lumbar: "trunk", thigh: "limb",
+} as const satisfies Record<BodyArea, string>;
+
+const detailPlates: Partial<Record<ExpandedView, PenPlate>> = {
+  face: "face", profile: "profile", chest: "chest", abdomen: "abdomen", back: "back",
+  palm: "palm", handBack: "dorsal-hand",
+};
 
 function FeaturePath({ feature, active = false }: { feature: Feature; active?: boolean }) {
   const colors = {
@@ -42,13 +54,21 @@ export default function ExpandedLandmarkRegion({ marker, label, measured, labell
   const view = expandedViews[point.view];
   const ids = landmarkIds ?? point.landmarks;
   const picked = ids.map((id) => view.features[id]);
+  const visibleFeatures = Object.entries(view.features).filter(([id]) => !ids.includes(id) && !supplementalFeatures.has(id));
+  // Tone follows the same anatomical curves used by this view's labels. A construction
+  // line (for example a pupil line or measured offset) has no corresponding relief.
+  const relief = [
+    ...view.details,
+    ...[...visibleFeatures.map(([, feature]) => feature), ...picked]
+      .filter(feature => feature.kind !== "guide").map(feature => feature.path),
+  ].join(" ");
 
   return (
     <>
-      <path data-anatomy-outline="" d={view.outline} fill="#F3E2D2" stroke="#AA8B74" strokeWidth="1.6" />
+      <AtlasPenSurface data-anatomy-outline="" d={view.outline} profile={surfaceProfiles[view.area]} detail={detailPlates[point.view]} relief={relief} />
       <g fill="none" strokeLinecap="round" strokeLinejoin="round">
-        {view.details.map((path) => <path key={path} d={path} stroke="#D4AB96" strokeWidth="1.5" />)}
-        {Object.entries(view.features).filter(([id]) => !ids.includes(id) && !supplementalFeatures.has(id)).map(([id, feature]) => (
+        {view.details.map((path) => <path key={path} d={path} stroke="#9e8167" strokeWidth="1.1" />)}
+        {visibleFeatures.map(([id, feature]) => (
           <FeaturePath key={id} feature={feature} />
         ))}
         {picked.map((feature) => <FeaturePath key={feature.name} feature={feature} active />)}

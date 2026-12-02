@@ -76,19 +76,17 @@
   transform: translateY(-50%);
 }
 
-.platform-hand-art {
+.point-pen-portrait {
   position: relative;
   display: block;
-  width: min(96%, 11rem);
   aspect-ratio: 2 / 3;
 }
 
-.platform-hand-art img { display: block; width: 100%; height: auto; }
+.point-pen-portrait img { display: block; width: 100%; height: auto; }
+.platform-hand-art { width: min(96%, 11rem); }
 
 .platform-hand-point {
   position: absolute;
-  left: 42.5%;
-  top: 59.25%;
   width: 5%;
   aspect-ratio: 1;
   transform: translate(-50%, -50%);
@@ -347,9 +345,25 @@
   padding: .375rem .125rem;
 }
 
-.platform-point-art { grid-area: art; min-width: 0; height: 4.25rem; display: grid; place-items: center; }
-.platform-point-art svg { width: 100%; height: 100%; }
-.platform-point-art svg text { display: none; }
+.platform-point-art {
+  grid-area: art;
+  isolation: isolate;
+  justify-self: center;
+  width: min(100%, 4.5rem);
+  margin-block: .4rem;
+}
+.platform-point-art::before {
+  content: "";
+  position: absolute;
+  inset: 50% 0 auto;
+  transform: translateY(-50%);
+  z-index: -1;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--cover-disc);
+}
+.point-pen-portrait:not(.platform-hand-art) .platform-hand-point { width: max(7%, 6px); border-width: 1px; }
+.platform-point-code { display: block; color: var(--cover-rust); font: italic .85rem/1.45 Georgia, serif; }
 .platform-point-location { grid-area: location; align-self: end; color: var(--text-secondary); font-size: .875rem; }
 .platform-index li a > strong { grid-area: name; align-self: start; font-family: var(--font-serif); font-size: 1.25rem; }
 .platform-index li a > svg { grid-area: arrow; color: var(--accent-readable); }
@@ -413,7 +427,7 @@
   }
 
   .platform-index li a { grid-template-columns: minmax(5.25rem, 7.5rem) minmax(0, 1fr) auto; }
-  .platform-point-art { height: 5.5rem; }
+  .platform-point-art { width: min(100%, 6rem); }
 }
 
 .platform-search-categories { display: flex; flex-wrap: wrap; gap: .5rem; }

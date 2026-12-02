@@ -1,3 +1,4 @@
+import { AtlasPenDetail, AtlasPenSurface } from "../AtlasPenArt";
 import type { AtlasCloseUpProps } from "@/data/tsubo/atlas/types";
 
 import { legLandmarks, outerShinAnkle, shinEndpoints, tiaokouReference } from "@/data/tsubo/atlas/legLandmarks";
@@ -10,15 +11,12 @@ const { tibia, tibialisAnterior } = sharedAnatomyLandmarks.st36;
 export function LowerLegArtwork() {
   return (
     <>
-      <path
+      <AtlasPenSurface profile="limb"
         d="M105 35 C97 50 93 65 95 88 C92 110 91 134 96 154 C100 178 105 201 106 228
            C106 239 102 250 95 259 C87 268 85 275 91 279 C95 282 102 283 108 281
            C114 284 120 283 125 281 C132 284 142 282 145 277 C149 270 145 259 141 251
            C137 242 138 230 142 216 C149 196 160 168 165 144 C171 120 169 98 163 85
            C164 65 160 50 156 35 Z"
-        fill="#F4E8D8"
-        stroke="#9B8D7D"
-        strokeWidth="2"
       />
       <path
         d="M105 36 Q131 31 156 36 M110 60 Q133 52 156 60
@@ -71,6 +69,7 @@ export function LowerLegArtwork() {
         stroke="#B86A38"
         strokeWidth="2"
       />
+      <AtlasPenDetail plate="shin-model" />
     </>
   );
 }

@@ -1,3 +1,4 @@
+import { AtlasPenSurface } from "../AtlasPenArt";
 import { achillesSideOutline, dorsalFootLandmarks, footLandmarks, footSideOutline, medialFootLandmarks, type FootBone, type FootPoint } from "@/data/tsubo/atlas/footLandmarks";
 import type { AtlasCloseUpProps } from "@/data/tsubo/atlas/types";
 
@@ -62,7 +63,7 @@ export default function FootLandmarkRegion({ marker, label, labelled }: AtlasClo
 
   return dorsal ? (
     <>
-      <path d="M94 284c4-24 7-46 1-70-7-30-28-51-40-73-8-16-13-27-15-45-2-22-5-43 0-62 4-15 16-22 28-20 12 1 20 12 21 27 2 17-4 34 0 50 2 5 6 9 11 10 6-13 1-30 1-45-1-18 1-37 9-45 9-9 22-6 26 4 6 14 2 33 0 49-1 13-2 25 2 35 5-11 7-30 8-44 1-17 8-27 18-25 11 2 13 13 11 28l-7 44c9-8 13-26 16-39 5-14 15-19 23-13 8 7 4 21-1 33l-9 29c8-4 11-15 17-20 8-7 19-3 21 7 3 13-8 30-16 44-12 19-20 44-27 67-7 24-11 49-12 74Z" fill="#F4E8D8" stroke="#9B8D7D" strokeWidth="2" />
+      <AtlasPenSurface profile="foot" detail="dorsal-foot" d="M94 284c4-24 7-46 1-70-7-30-28-51-40-73-8-16-13-27-15-45-2-22-5-43 0-62 4-15 16-22 28-20 12 1 20 12 21 27 2 17-4 34 0 50 2 5 6 9 11 10 6-13 1-30 1-45-1-18 1-37 9-45 9-9 22-6 26 4 6 14 2 33 0 49-1 13-2 25 2 35 5-11 7-30 8-44 1-17 8-27 18-25 11 2 13 13 11 28l-7 44c9-8 13-26 16-39 5-14 15-19 23-13 8 7 4 21-1 33l-9 29c8-4 11-15 17-20 8-7 19-3 21 7 3 13-8 30-16 44-12 19-20 44-27 67-7 24-11 49-12 74Z" />
       {code === "st41" && <g fill="none" stroke="#719184" strokeWidth="2.5">
         <path d="M117 286Q117 245 121 224T104 165L63 34M140 286Q140 241 137 224L123 36" />
         <path d="M102 240H159" strokeDasharray="3 4" />
@@ -82,7 +83,7 @@ export default function FootLandmarkRegion({ marker, label, labelled }: AtlasClo
     </>
   ) : (
     <>
-      <path d={footSideOutline} fill="#F4E8D8" stroke="#9B8D7D" strokeWidth="2" />
+      <AtlasPenSurface profile="foot" d={footSideOutline} />
       <path d={medial
         ? "M66 186Q90 199 117 182Q135 164 141 163Q156 163 167 168Q195 179 224 186Q241 190 256 191T300 199"
         : "M66 184Q72 182 78 181Q113 186 140 180Q160 175 172 178Q196 184 224 188Q239 193 256 192Q287 198 300 199"}

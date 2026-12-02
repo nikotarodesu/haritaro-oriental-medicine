@@ -1,0 +1,129 @@
+<svg xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <!-- Tapered nib marks. Each bank is registered to a surface in that plate's own coordinates. -->
+    <g id="hatch" fill="#78583f" stroke="none">
+      <path d="M3 0Q9 2 15 -1Q10 2.8 3 0ZM2 2.5Q11 6 21 .8Q12 6.7 2 2.5ZM.9 5Q13 9.3 25 2.5Q13.3 10.1 .9 5ZM.4 7.6Q14 12.3 28.5 4.4Q14.6 13.3 .4 7.6ZM0 10.6Q16 14.8 31 6.4Q16.7 16 0 10.6ZM.2 13.4Q16 17.1 31.6 8.6Q17.1 18.4 .2 13.4ZM1 16Q17.5 20.1 31 11Q18.4 21.2 1 16ZM2.4 18.9Q18.4 22.1 29.4 14Q19.1 23 2.4 18.9ZM4.5 21.5Q17.6 24.4 26 18Q17.7 25.2 4.5 21.5ZM7.7 24.1Q16.8 26.1 22 22Q17.2 26.7 7.7 24.1Z"/>
+    </g>
+    <g id="grain" fill="#886747" stroke="none">
+      <path d="M0 1C8 3 17 8 24 17C17 8.7 8 3.6 0 1ZM1.8 0C11 2 25 9 31 18C24 9.4 12 2.7 1.8 0ZM5.5 -.8C16 .2 29 8 35 16C28 8.4 16 1 5.5 -.8ZM11 -.8C21 1.2 31 6 37 13.4C31 6.8 21 1.7 11 -.8ZM18 0C25 1.7 32 5.1 37 10.7C32 5.7 25 2.3 18 0Z"/>
+    </g>
+    <g id="nail" fill="none" stroke="#896a50" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M-4 1Q-4.7 -6 -3 -8Q-.4 -10 2.7 -8.2Q4.2 -6 3.8 .4Q.4 2.3 -4 1Z" stroke-width=".65"/>
+      <path d="M-2.7 -5.7Q-1.3 -7 .8 -6.7M-3.4 4Q-.6 5 2.8 3.7" stroke-width=".42"/>
+    </g>
+    <g id="fold" fill="none" stroke="#8f7054" stroke-linecap="round">
+      <path d="M-6 .2Q-.8 3.1 6 -.8M-4.1 2Q.4 4.1 4.5 1.7M-2.5 -1.1Q.5 -.4 2.1 -1" stroke-width=".7"/>
+    </g>
+
+    <!-- Skin details for the dedicated LI4 right hand; the bones and index midpoint are drawn above. -->
+    <g id="hegu">
+      <use href="#nail" transform="translate(89 61) rotate(-7)"/>
+      <use href="#nail" transform="translate(114 32) rotate(-6) scale(1.1)"/>
+      <use href="#nail" transform="translate(146 45) rotate(3)"/>
+      <use href="#nail" transform="translate(173 76) rotate(7) scale(.83)"/>
+      <use href="#nail" transform="translate(35 137) rotate(-38) scale(1.06)"/>
+      <use href="#fold" transform="translate(98 99) rotate(-9)"/><use href="#fold" transform="translate(120 88) rotate(-5)"/>
+      <use href="#fold" transform="translate(147 102) rotate(4)"/><use href="#fold" transform="translate(170 120) rotate(8) scale(.74)"/>
+      <use href="#fold" transform="translate(56 163) rotate(-33)"/>
+      <use href="#grain" transform="translate(94 215) rotate(-117) scale(.96 .68)"/>
+      <use href="#grain" transform="translate(151 200) rotate(-90) scale(1.05 -.55)"/>
+      <use href="#hatch" transform="translate(147 222) rotate(65) scale(.63 .49)"/>
+    </g>
+    <!-- Beneath the original knee-to-ankle measurement line, inside the visible muscle and bone. -->
+    <g id="shin-model">
+      <use href="#hatch" transform="translate(124 69) rotate(-25) scale(.53 .31)"/>
+      <use href="#grain" transform="translate(139 60) rotate(100) scale(.38 .26)"/>
+      <use href="#grain" transform="translate(148 103) rotate(92) scale(1.32 .32)"/>
+      <use href="#grain" transform="translate(140 156) rotate(97) scale(1.24 .27)"/>
+      <use href="#grain" transform="translate(106 109) rotate(78) scale(1.6 .30)"/>
+      <use href="#grain" transform="translate(112 170) rotate(83) scale(1.33 .19)"/>
+      <use href="#hatch" transform="translate(108 231) rotate(14) scale(.29 .28)"/>
+      <use href="#grain" transform="translate(126 251) rotate(76) scale(.57 .23)"/>
+    </g>
+    <g id="forearm-model">
+      <use href="#grain" transform="translate(98 53) rotate(78) scale(1.76 .43)"/>
+      <use href="#grain" transform="translate(148 51) rotate(98) scale(1.66 -.39)"/>
+      <use href="#grain" transform="translate(139 147) rotate(92) scale(1.47 -.3)"/>
+      <use href="#hatch" transform="translate(99 209) rotate(6) scale(.52 .28)"/>
+      <use href="#hatch" transform="translate(142 240) rotate(92) scale(.55 .39)"/>
+      <path d="M99 234Q110 238 123 235M142 224L146 222M89 258Q99 253 105 246" fill="none" stroke="#977757" stroke-width=".72" stroke-linecap="round"/>
+    </g>
+    <g id="dorsal-foot">
+      <use href="#nail" transform="translate(63 38) rotate(-9) scale(2.2 1.5)"/>
+      <use href="#nail" transform="translate(121 24) rotate(6) scale(1.65 1.1)"/>
+      <use href="#nail" transform="translate(165 44) rotate(9) scale(1.28 1)"/>
+      <use href="#nail" transform="translate(203 66) rotate(16) scale(1.1 .95)"/>
+      <use href="#nail" transform="translate(231 99) rotate(27) scale(.86 .8)"/>
+      <use href="#fold" transform="translate(69 81) scale(1.4 .75)"/>
+      <use href="#fold" transform="translate(120 67) rotate(4)"/>
+      <use href="#fold" transform="translate(158 78) rotate(9)"/>
+      <use href="#grain" transform="translate(83 123) rotate(63) scale(1.28 .5)"/>
+      <use href="#grain" transform="translate(179 133) rotate(108) scale(1.42 -.45)"/>
+    </g>
+    <g id="palm">
+      <use href="#hatch" transform="translate(55 167) rotate(30) scale(.92 .56)"/>
+      <use href="#hatch" transform="translate(143 185) rotate(90) scale(.95 .62)"/>
+      <use href="#hatch" transform="translate(88 227) rotate(-14) scale(.84 .51)"/>
+      <use href="#fold" transform="translate(69 80)"/><use href="#fold" transform="translate(102 69)"/>
+      <use href="#fold" transform="translate(135 85)"/><use href="#fold" transform="translate(169 107)"/>
+    </g>
+    <g id="dorsal-hand">
+      <use href="#nail" transform="translate(68 55) scale(1.55 1.28)"/><use href="#nail" transform="translate(101 31) scale(1.65 1.45)"/>
+      <use href="#nail" transform="translate(136 49) rotate(6) scale(1.45 1.23)"/><use href="#nail" transform="translate(168 87) rotate(9) scale(1.2)"/>
+      <use href="#nail" transform="translate(27 136) rotate(-35) scale(1.36 1.1)"/>
+      <use href="#fold" transform="translate(68 94)"/><use href="#fold" transform="translate(102 79)"/>
+      <use href="#fold" transform="translate(134 91)"/><use href="#fold" transform="translate(167 116)"/>
+      <use href="#grain" transform="translate(65 177) rotate(59) scale(1.2 .56)"/>
+      <use href="#grain" transform="translate(144 160) rotate(98) scale(1.3 .4)"/>
+    </g>
+    <g id="face">
+      <g fill="none" stroke="#85664d" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M57 96Q71 83 88 94M123 92Q141 81 154 92M63 106Q75 111 86 106M126 106Q139 110 150 105" stroke-width=".82"/>
+        <path d="M69 96q-2 7 4.3 8q5.3 .3 6-7.5m52.7-2q-.6 8 5.1 8q5.7-.6 5.6-8.2" stroke-width=".9"/>
+        <path d="M68 84l5-3m-1 2 6-2m-.5 1.4 5-1.8m46.5.8 5-1.7m0 .4 4.5-1m.3 1.1 4.7 .6M100 120Q99 135 97 140M116 122q1.5 8 1 15M94.5 151q2.4-3.4 6.1-.6m10.6-.7q2.6-2.5 5.6-.4" stroke-width=".65"/>
+        <path d="M85 187Q98 189 105 186Q112 190 125 185M99 194q8 2.5 16-1" stroke-width=".72"/>
+      </g>
+      <use href="#hatch" transform="translate(43 115) rotate(4) scale(.86 .55)"/>
+      <use href="#hatch" transform="translate(144 125) rotate(-34) scale(.85 .64)"/>
+      <use href="#hatch" transform="translate(115 141) rotate(75) scale(.45 .3)"/>
+      <use href="#hatch" transform="translate(69 194) rotate(22) scale(.74 .35)"/>
+      <use href="#hatch" transform="translate(124 203) rotate(-34) scale(.98 .55)"/>
+      <use href="#grain" transform="translate(69 60) rotate(-20) scale(.76 .5)"/>
+    </g>
+    <g id="profile">
+      <path d="M69 119Q78 123 92 118M71 113Q82 104 95 111M71 116q3 5 8 4m-22 31q4-4 7-1m-8 24q7 1 10-.8m71-51q8-8 15-2q3 5-3 11m-10-4q6-4 7 2q1 5-5 7m1 7q-1 7-6 9" fill="none" stroke="#876950" stroke-width=".98" stroke-linecap="round"/>
+      <use href="#hatch" transform="translate(71 124) rotate(-19) scale(.73 .54)"/>
+      <use href="#hatch" transform="translate(79 176) rotate(-28) scale(.98 .64)"/>
+      <use href="#hatch" transform="translate(102 206) rotate(-54) scale(1.09 .67)"/>
+      <use href="#grain" transform="translate(150 165) rotate(98) scale(1.35 .55)"/>
+      <use href="#grain" transform="translate(132 56) rotate(3) scale(1 .8)"/>
+    </g>
+    <g id="ear-model">
+      <use href="#hatch" transform="translate(132 118) rotate(-30) scale(.52 .3)"/>
+      <use href="#hatch" transform="translate(135 157) rotate(-46) scale(.42 .3)"/>
+    </g>
+    <g id="chest">
+      <use href="#grain" transform="translate(29 52) rotate(7) scale(1.45 .57)"/>
+      <use href="#grain" transform="translate(183 51) rotate(173) scale(1.35 -.59)"/>
+      <use href="#hatch" transform="translate(22 131) rotate(6) scale(1.4 .58)"/>
+      <use href="#hatch" transform="translate(145 137) rotate(-24) scale(1.42 .68)"/>
+      <use href="#hatch" transform="translate(45 209) rotate(13) scale(1.32 .46)"/>
+      <use href="#hatch" transform="translate(145 211) rotate(-16) scale(1.2 .51)"/>
+    </g>
+    <g id="abdomen">
+      <use href="#hatch" transform="translate(31 70) rotate(-17) scale(1.27 .59)"/>
+      <use href="#hatch" transform="translate(142 64) rotate(18) scale(1.21 .55)"/>
+      <use href="#hatch" transform="translate(101 148) rotate(-15) scale(.48 .25)"/>
+      <use href="#grain" transform="translate(42 208) rotate(4) scale(1.5 .61)"/>
+      <use href="#grain" transform="translate(173 206) rotate(169) scale(1.36 -.55)"/>
+    </g>
+    <g id="back">
+      <use href="#hatch" transform="translate(33 66) rotate(-8) scale(1.22 .62)"/>
+      <use href="#hatch" transform="translate(142 65) rotate(5) scale(1.18 .63)"/>
+      <use href="#grain" transform="translate(39 107) rotate(37) scale(1.54 .71)"/>
+      <use href="#grain" transform="translate(171 106) rotate(145) scale(1.49 -.64)"/>
+      <use href="#grain" transform="translate(84 174) rotate(77) scale(1.7 .57)"/>
+      <use href="#grain" transform="translate(130 173) rotate(104) scale(1.7 -.51)"/>
+    </g>
+  </defs>
+</svg>

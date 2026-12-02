@@ -1,3 +1,4 @@
+import { AtlasPenSurface } from "../AtlasPenArt";
 import { digitGeometry } from "@/data/tsubo/atlas/digits";
 import type { AtlasCloseUpProps } from "@/data/tsubo/atlas/types";
 
@@ -37,7 +38,7 @@ export default function DigitRegion({ marker, label }: AtlasCloseUpProps) {
         <text x="131" y="26">{digitName}を拡大</text>
       </g>
       <g transform="translate(9 69)">
-        <path d={outline} fill="#F4E8D8" stroke="#A08F80" strokeWidth="1.6" />
+        <AtlasPenSurface profile={isHand ? "hand" : "foot"} scale={.5} d={outline} />
         {rays.map((d, index) => (
           <path key={d} d={d} fill="none" pathLength="100" strokeDasharray={index === 0 ? firstRaySegments : otherRaySegments}
             stroke={index + 1 === digit.number ? "#BB6534" : "#D2C4B3"} strokeWidth={index + 1 === digit.number ? 5.5 : 4} strokeLinecap="round" strokeLinejoin="round" />
@@ -48,8 +49,7 @@ export default function DigitRegion({ marker, label }: AtlasCloseUpProps) {
       <g fontSize="12" fill="#7F3520" fontWeight="bold">
         <text x="12" y="216">① {digitName}の骨</text>
       </g>
-      <path d={`M${side} ${base}Q${side + 3} ${nailBase + 17} ${side} ${tipY + 41}Q${side - 1} ${tipY} ${centre} ${tipY}Q${farSide + 1} ${tipY} ${farSide} ${tipY + 41}L${farSide} ${base}Q${centre} ${base + 7} ${side} ${base}Z`}
-        fill="#F4E8D8" stroke="#9B8D7D" strokeWidth="2" />
+      <AtlasPenSurface profile="limb" d={`M${side} ${base}Q${side + 3} ${nailBase + 17} ${side} ${tipY + 41}Q${side - 1} ${tipY} ${centre} ${tipY}Q${farSide + 1} ${tipY} ${farSide} ${tipY + 41}L${farSide} ${base}Q${centre} ${base + 7} ${side} ${base}Z`} />
       <path d={`M${left} ${tipY + 30} Q${left} ${tipY + 12} ${centre} ${tipY + 12} T${right} ${tipY + 30} V${nailBase - 12} Q${right} ${nailBase} ${centre} ${nailBase} T${left} ${nailBase - 12}Z`}
         fill="#FDF7EE" stroke="#AB8475" strokeWidth="2" />
       <path d={`M${side + 8} ${base - 17}q${halfWidth - 8} 7 ${2 * halfWidth - 16} 0`} fill="none" stroke="#C6B6A5" strokeWidth="1.5" />

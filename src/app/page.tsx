@@ -1,11 +1,7 @@
 import Link from "next/link";
-import Image from "next/image";
 import { ArrowRight } from "lucide-react";
 import PlatformSearchForm from "@/components/search/PlatformSearchForm";
-import FootDorsumRegion from "@/components/tsubo/atlas/FootDorsumRegion";
-import LowerLegRegion from "@/components/tsubo/atlas/LowerLegRegion";
-import VolarForearmRegion from "@/components/tsubo/atlas/VolarForearmRegion";
-import { ATLAS_POINT_MARKERS } from "@/data/tsubo/atlas/markers";
+import PointPenPortrait from "@/components/tsubo/PointPenPortrait";
 import { ACUPUNCTURE_GUIDE } from "@/config/acupunctureLearning";
 import { collectionPageJsonLd, HOME_HEADING } from "@/config/seo";
 import { PLATFORM_DESCRIPTION, SERIES } from "@/config/series";
@@ -19,21 +15,10 @@ const SERIES_ACTIONS = {
   label: string; description: string; analytics: string;
 }>;
 const POINTS = [
-  { code: "st36", label: "足三里", location: "ひざの下", art: pointThumbnail("st36", "足三里", LowerLegRegion) },
-  { code: "pc6", label: "内関", location: "手首の近く", art: pointThumbnail("pc6", "内関", VolarForearmRegion) },
-  { code: "lr3", label: "太衝", location: "足の甲", art: pointThumbnail("lr3", "太衝", FootDorsumRegion) },
-];
-
-function pointThumbnail(code: string, label: string, Diagram: typeof LowerLegRegion) {
-  const marker = ATLAS_POINT_MARKERS[code];
-  if (!marker) return null;
-  return (
-    <svg viewBox="0 0 340 300" aria-hidden="true" focusable="false">
-      <Diagram marker={marker} label={label} labelled measured />
-      <circle cx={marker.x} cy={marker.y} r="7" fill="#7F3520" stroke="#FFF9F0" strokeWidth="2.5" />
-    </svg>
-  );
-}
+  { code: "st36", label: "足三里", location: "ひざの下" },
+  { code: "pc6", label: "内関", location: "手首の近く" },
+  { code: "lr3", label: "太衝", location: "足の甲" },
+] as const;
 
 export default function HomePage() {
   return (
@@ -43,10 +28,9 @@ export default function HomePage() {
         <h1 id="platform-title" className="platform-title"><span>東洋医学を、</span><span>図から学ぶ。</span></h1>
         <Link href="/tsubo/li4#acupoint-location" className="platform-feature" aria-labelledby="platform-feature-name platform-feature-action">
           <span className="platform-feature-art">
-            <span className="platform-hand-art">
-              <Image src="/illustrations/hegu-pen.webp" alt="右手の甲。人差し指につながる骨の中央から少し親指側にある合谷を朱の点で示しています。" width={768} height={1152} sizes="(max-width: 700px) 39vw, (max-width: 1150px) 23vw, 300px" loading="eager" fetchPriority="high" />
-              <span className="platform-hand-point" aria-hidden="true" />
-            </span>
+            <PointPenPortrait code="li4" className="platform-hand-art" cover
+              sizes="(max-width: 700px) 39vw, (max-width: 1150px) 23vw, 300px"
+              alt="右手の甲。人差し指につながる骨の中央から少し親指側にある合谷を朱の点で示しています。" />
           </span>
           <span className="platform-feature-label">
             <span className="platform-feature-code">LI4</span>
@@ -100,8 +84,8 @@ export default function HomePage() {
           {POINTS.map(point => (
             <li key={point.code}>
               <Link href={`/tsubo/${point.code}`}>
-                <span className="platform-point-art" aria-hidden="true">{point.art}</span>
-                <span className="platform-point-location">{point.location}</span>
+                <PointPenPortrait code={point.code} className="platform-point-art" sizes="(min-width: 704px) 96px, 72px" />
+                <span className="platform-point-location"><span className="platform-point-code">{point.code.toUpperCase()}</span>{point.location}</span>
                 <strong>{point.label}</strong>
                 <ArrowRight aria-hidden="true" />
               </Link>

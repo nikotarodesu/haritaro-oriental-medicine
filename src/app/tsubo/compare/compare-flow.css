@@ -52,6 +52,7 @@
 .tsubo-compare-page .tsubo-compare-position-title span { font-size: .8125rem; color: var(--atlas-muted); }
 .tsubo-compare-page .tsubo-compare-position .tsubo-compare-location-figure { margin: 0; border: 0; background: var(--bg-washi); }
 .tsubo-compare-page .tsubo-compare-position .tsubo-compare-location-figure svg { height: clamp(5.5rem, 24vw, 12rem); }
+.tsubo-compare-location-figure .point-pen-portrait { width: min(100%, clamp(4.7rem, 17vw, 8rem)); margin-inline: auto; }
 .tsubo-compare-page .tsubo-compare-position [data-point-marker] { r: 12px; stroke-width: 3; }
 .tsubo-compare-page .tsubo-compare-position-link p { font-size: .9375rem; line-height: 1.65; }
 .tsubo-compare-page .tsubo-compare-position-link .tsubo-compare-detail-link { min-height: 2rem; gap: .25rem; }

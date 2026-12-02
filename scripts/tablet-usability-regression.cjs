@@ -447,7 +447,7 @@ async function checkComparisonHeader() {
     '@/components/tsubo/AtlasDictionaryReturnLink': { __esModule: true, default: DictionaryReturnLink },
     '@/components/tsubo/HeguAtlasPreview': { heguAtlasReading: { traditional: '', caution: '' } },
     '@/components/tsubo/atlas/ComparisonGuideFigure': { ComparisonGuideFigure: () => null },
-    '@/components/tsubo/atlas/HeguHandDiagram': emptyComponent,
+    '@/components/tsubo/PointPenPortrait': { ...emptyComponent, hasPointPenPortrait: code => ['li4', 'st36', 'pc6', 'lr3'].includes(code) },
     '@/components/tsubo/atlas/PointAtlasDiagrams': { PointAtlasThumbnail: () => null },
     '@/data/tsubo': {
       ALL_ACUPOINTS: choices.map(point => ({ ...point, codeLower: point.id, legacyId: point.id, categories: point.category })),

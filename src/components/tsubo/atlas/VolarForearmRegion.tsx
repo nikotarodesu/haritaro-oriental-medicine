@@ -1,3 +1,4 @@
+import { AtlasPenSurface } from "../AtlasPenArt";
 import type { AtlasCloseUpProps } from "@/data/tsubo/atlas/types";
 import { circledLandmarkNumber, forearmSurfaceLandmarks } from "@/data/tsubo/atlas/sharedAnatomyLandmarks";
 
@@ -6,7 +7,7 @@ const { palmarisLongus, flexorCarpiRadialis } = forearmSurfaceLandmarks;
 export function VolarForearmArtwork() {
   return (
     <>
-      <path d="M91 25q32-14 66 0c-4 74-12 139-8 190l11 42 10 26H62q-3-9 15-31l16-34c2-65-7-131-2-193Z" fill="#F4E8D8" stroke="#9B8D7D" strokeWidth="2" />
+      <AtlasPenSurface profile="limb" detail="forearm-model" d="M91 25q32-14 66 0c-4 74-12 139-8 190l11 42 10 26H62q-3-9 15-31l16-34c2-65-7-131-2-193Z" />
       <path d="M108 41c-4 49 4 124 1 173m35-173c-6 69-7 126-8 173" fill="none" stroke="#D9CBB9" strokeWidth="8" strokeLinecap="round" />
       <g fill="none" stroke="#A18D7B" strokeWidth="1.5">
         <path d="M96 29q30 9 56 0M93 229q23 7 56 0" />

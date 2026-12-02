@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import AtlasBodySilhouette from "../AtlasBodySilhouette";
 import type { AcupointMaster } from "@/data/tsubo/types";
 import type { AcupointAtlasArticle, AtlasCloseUpProps, AtlasMarker, AtlasRegion } from "@/data/tsubo/atlas/types";
 import { getAnnotatedCloseUp } from "@/data/tsubo/atlas/closeUpMeasurements";
@@ -173,12 +174,7 @@ export function PointAtlasLocationSupplement({ point, meridianPoints, illustrati
     <AtlasLocationSupplement notes={children} finding={finding}>
       <figure className={`${figureClass} atlas-figure--overview`}>
         <svg viewBox="0 0 200 272" role="img" aria-label={`全身${bodyDirection}のシルエット。${bodyLabel}をオレンジで示しています。`} className="mx-auto block max-h-64 w-full">
-          <circle cx="100" cy="32" r="19" fill="#D8D5C9" />
-          <g fill="#D8D5C9" stroke="#857E70" strokeWidth="1.5" strokeLinejoin="round">
-            <path d="M85 53h30l27 16 11 39 17 40-16 8-23-38-8-21 3 49-3 50-5 57h-16l-2-97-5 97H79l-5-57-3-50 4-49-8 21-23 38-16-8 17-40 11-39z" />
-            <path d="M29 144l16 8-5 16-7 7-10-7 1-11zM155 152l16-8 5 13 1 11-10 7-7-7zM79 247h16l-1 15H70q-1-7 9-15Zm23 0h16q11 8 10 15h-25Z" />
-          </g>
-          {back && <path d="M100 58v83m-19-66 9 11m29-11-9 11" fill="none" stroke="#857E70" strokeWidth="1.5" />}
+          <AtlasBodySilhouette back={back} />
           <g fill="none" stroke="#9E4B20" strokeWidth="8" strokeLinecap="round">
             {bodyArea ? <path d={bodyAreas[bodyArea]} /> : BodyHighlight}
           </g>

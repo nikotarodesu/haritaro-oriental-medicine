@@ -9,7 +9,7 @@ import { ATLAS_POINT_MARKERS } from "@/data/tsubo/atlas/markers";
 import type { AcupointMaster } from "@/data/tsubo/types";
 import { normalizeSearchText } from "@/utils/search";
 import AcupointPairDirectory, { PairComparisonLink } from "./AcupointPairDirectory";
-import HeguHandDiagram from "./atlas/HeguHandDiagram";
+import PointPenPortrait, { hasPointPenPortrait } from "./PointPenPortrait";
 import { PointAtlasThumbnail } from "./atlas/PointAtlasDiagrams";
 import styles from "./FeaturedAcupointPairs.module.css";
 
@@ -33,7 +33,7 @@ function PairPointLink({ point }: { point: AcupointMaster }) {
   return (
     <Link className={styles.point} href={`/tsubo/${point.codeLower}#acupoint-location`} prefetch={false}>
       <span className={`${styles.figure} atlas-figure`} aria-hidden="true">
-        {point.code === "LI4" ? <HeguHandDiagram thumbnail /> : marker && illustration && (
+        {hasPointPenPortrait(point.codeLower) ? <PointPenPortrait code={point.codeLower} sizes="88px" /> : marker && illustration && (
           <PointAtlasThumbnail point={point} illustration={illustration} marker={marker} />
         )}
       </span>

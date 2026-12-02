@@ -1,3 +1,4 @@
+import { AtlasPenSurface } from "../AtlasPenArt";
 import { legLandmarks, lateralAnkleY, medialAnkleY, medialCalf, poplitealY, posteriorKnee, soleEndpoints, type LegCode } from "@/data/tsubo/atlas/legLandmarks";
 import type { AtlasCloseUpProps } from "@/data/tsubo/atlas/types";
 
@@ -7,7 +8,7 @@ function Badge({ x, y, number }: { x: number; y: number; number: number }) {
 
 function Knee({ code, labelled }: { code: LegCode; labelled?: boolean }) {
   return <>
-    <path d="M94 34Q76 84 93 133Q103 156 97 177Q89 209 104 263H162Q178 228 171 198Q166 169 178 142Q193 87 175 34Z" fill="#F4E8D8" stroke="#9B8D7D" strokeWidth="2" />
+    <AtlasPenSurface profile="limb" d="M94 34Q76 84 93 133Q103 156 97 177Q89 209 104 263H162Q178 228 171 198Q166 169 178 142Q193 87 175 34Z" />
     <path d="M112 45Q94 94 104 121L122 139Q116 120 126 85L128 45ZM153 45Q154 93 146 123L151 139Q176 125 174 91L169 45Z" fill="#E8BE9D" stroke="#B97049" strokeWidth="1.4" />
     <path d="M132 41L147 41L146 123L127 124Z" fill="#C5D7C7" stroke="#769482" />
     <path d="M115 132Q136 118 153 132Q157 146 137 157Q125 153 115 132Z" fill="#E8BE9D" stroke="#B97049" strokeWidth="2" />
@@ -27,8 +28,7 @@ function SideLeg({ code, medial, labelled }: { code: LegCode; medial: boolean; l
   const ankleY = medial ? medialAnkleY : lateralAnkleY;
   const { achillesAtTwoCun, achillesAtFiveCun, soleusAtFiveCun } = medialCalf;
   return <>
-    <path d="M92 24Q85 60 93 86Q69 135 88 182L91 224Q78 249 92 262Q109 277 142 269L182 266Q202 255 187 249L145 239Q134 230 139 211L147 82Q163 48 149 24Z"
-      fill="#F4E8D8" stroke="#9B8D7D" strokeWidth="2" />
+    <AtlasPenSurface profile="limb" d="M92 24Q85 60 93 86Q69 135 88 182L91 224Q78 249 92 262Q109 277 142 269L182 266Q202 255 187 249L145 239Q134 230 139 211L147 82Q163 48 149 24Z" />
     <path d="M96 68Q116 49 136 67Q145 74 133 87L121 226Q124 236 115 244Q107 244 109 234L110 90Z" fill={medial ? "#E8BE9D" : "#E7D7C7"} stroke={medial ? "#B97049" : "#BCA891"} strokeWidth="1.6" />
     {!medial && <path d="M116 57Q128 52 133 61L126 229Q131 240 124 246Q116 247 116 239L119 73Z" fill="#E8BE9D" stroke="#B97049" strokeWidth="1.8" />}
     {code === "ki9" && <path d={`M105 93Q88 122 101 154Q105 163 ${soleusAtFiveCun.x} ${soleusAtFiveCun.y}Q105 196 91 213Q106 207 113 183Q120 159 113 123Q109 105 115 95Z`}
@@ -52,7 +52,7 @@ function SideLeg({ code, medial, labelled }: { code: LegCode; medial: boolean; l
 function Posterior({ code, labelled }: { code: LegCode; labelled?: boolean }) {
   const { medialEnd, lateralEnd, lateralTendon } = posteriorKnee;
   return <>
-    <path d={`M78 20Q76 38 ${medialEnd} ${poplitealY}Q63 104 86 159Q96 187 98 218Q94 246 106 262Q122 271 141 260Q151 249 146 225Q146 201 158 173Q180 112 ${lateralEnd} ${poplitealY}Q166 38 163 20Z`} fill="#F4E8D8" stroke="#9B8D7D" strokeWidth="2" />
+    <AtlasPenSurface profile="limb" d={`M78 20Q76 38 ${medialEnd} ${poplitealY}Q63 104 86 159Q96 187 98 218Q94 246 106 262Q122 271 141 260Q151 249 146 225Q146 201 158 173Q180 112 ${lateralEnd} ${poplitealY}Q166 38 163 20Z`} />
     <path d={`M${medialEnd} ${poplitealY}H${lateralEnd}`} fill="none" stroke="#787F71" strokeDasharray="4 4" strokeWidth="1.8" />
     <path d={`M86 43L90 ${poplitealY}L92 66`} fill="none" stroke={code === "ki10" ? "#B97049" : "#77927B"} strokeWidth="3" strokeLinecap="round" />
     <path d={`M100 43L104 ${poplitealY}L106 66M156 43L${lateralTendon} ${poplitealY}L153 66`} fill="none" stroke="#77927B" strokeWidth="3" strokeLinecap="round" />
@@ -74,7 +74,7 @@ function Posterior({ code, labelled }: { code: LegCode; labelled?: boolean }) {
 function Sole({ labelled }: { labelled?: boolean }) {
   const { web, heel } = soleEndpoints;
   return <>
-    <path d="M118 268Q99 255 103 221Q110 193 95 172Q75 147 68 121Q56 90 50 75Q44 62 54 57Q63 52 72 66L77 79L72 49Q69 36 80 32Q92 30 97 48L99 69L100 38Q99 22 111 20Q126 23 127 40L126 64L130 42Q133 22 144 23Q156 25 155 42L153 65L163 33Q169 12 184 16Q198 22 195 46L185 87Q191 126 171 163Q153 193 157 220Q164 254 146 268Q133 275 118 268Z" fill="#F4E8D8" stroke="#9B8D7D" strokeWidth="2" />
+    <AtlasPenSurface profile="foot" d="M118 268Q99 255 103 221Q110 193 95 172Q75 147 68 121Q56 90 50 75Q44 62 54 57Q63 52 72 66L77 79L72 49Q69 36 80 32Q92 30 97 48L99 69L100 38Q99 22 111 20Q126 23 127 40L126 64L130 42Q133 22 144 23Q156 25 155 42L153 65L163 33Q169 12 184 16Q198 22 195 46L185 87Q191 126 171 163Q153 193 157 220Q164 254 146 268Q133 275 118 268Z" />
     <path d="M88 130Q80 105 66 75M101 123Q96 76 83 43M126 172Q121 132 113 104L113 32M138 173Q142 133 140 105L143 37M150 176Q161 138 168 100L181 36" fill="none" stroke="#D3C4B0" strokeWidth="6" strokeLinecap="round" />
     <path d="M126 172Q121 132 113 104L113 32M138 173Q142 133 140 105L143 37" fill="none" stroke="#B97049" strokeWidth="5.5" strokeLinecap="round" />
     <path d={`M${web.x} ${web.y}L${heel.x} ${heel.y}`} fill="none" stroke="#677D70" strokeWidth="2" strokeDasharray="4 4" />

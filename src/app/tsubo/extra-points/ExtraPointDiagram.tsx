@@ -1,4 +1,5 @@
 import { headViews } from "@/components/tsubo/atlas/expanded/headViews";
+import { AtlasPenSurface } from "@/components/tsubo/AtlasPenArt";
 import { faceLandmarks } from "@/data/tsubo/atlas/expanded/head";
 import type { ExtraPoint } from "@/data/tsubo/extraPoints";
 import styles from "./extra-points.module.css";
@@ -41,7 +42,7 @@ export default function ExtraPointDiagram({ point, decorative = false, annotated
       aria-hidden={decorative || undefined}
       focusable="false"
     >
-      <path d={view.outline} className={styles.faceOutline} />
+      <AtlasPenSurface d={view.outline} profile="head" detail={frontal ? "face" : "profile"} className={styles.faceOutline} />
       <g className={styles.faceDetails}>
         {view.details.map(path => <path key={path} d={path} />)}
         {frontal ? (

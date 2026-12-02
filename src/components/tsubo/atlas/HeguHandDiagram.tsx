@@ -1,3 +1,4 @@
+import { AtlasPenSurface } from "../AtlasPenArt";
 import { heguLandmarkLabels } from "@/data/tsubo/atlas/regionalLandmarkLabels";
 import { whoLocations } from "@/data/tsubo/atlas/whoLocations";
 import LandmarkCloseUp from "./LandmarkCloseUp";
@@ -23,7 +24,7 @@ const directionArrow = `M${indexMidpoint.x + 8} ${indexMidpoint.y - 18}H${marker
 export default function HeguHandDiagram({ thumbnail = false }: { thumbnail?: boolean }) {
   const hand = (
     <>
-      <path d="M88 257l-7-32-15-31-28-35-12-21c-5-9 7-19 15-11l18 14 25 27 1-42-4-66c-1-12 15-16 18-3l9 63-4-91c0-13 16-16 20-2l8 91 6-82c1-12 17-11 17 2l-1 86 10-56c2-11 16-9 16 3l-5 85c-1 38-9 64-14 101z" fill="#F4E8D8" stroke="#9B8D7D" strokeWidth="2" strokeLinejoin="round" />
+      <AtlasPenSurface profile="hand" detail="hegu" d="M88 257l-7-32-15-31-28-35-12-21c-5-9 7-19 15-11l18 14 25 27 1-42-4-66c-1-12 15-16 18-3l9 63-4-91c0-13 16-16 20-2l8 91 6-82c1-12 17-11 17 2l-1 86 10-56c2-11 16-9 16 3l-5 85c-1 38-9 64-14 101z" />
       <path d="M103 142c-6 13-11 23-20 27l-15 1 17 29 21 24z" fill="#E6C7B0" />
       <g fill="none" stroke="#C6B7A4" strokeLinecap="round" strokeLinejoin="round" strokeWidth="7">
         <path d="M125 228l3-105-4-30-3-31-5-30M138 229l12-102v-29l-2-29 1-25M150 231l17-82 3-24 2-25 1-21" />

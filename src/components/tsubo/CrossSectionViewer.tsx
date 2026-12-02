@@ -26,6 +26,15 @@ interface CrossSectionViewerProps {
   locationHref?: string;
 }
 
+// Print-like pen strokes sit over the original tissue color. Vessels, nerves,
+// guide lines and the position marker retain their individual visual encoding.
+const tissueHatches = {
+  bone: "M1 6q1.8-1.4 3.1-2M6 9q1.4-1.4 2.8-2.1M7 2l1.5-.7",
+  muscle: "M-2 8Q2 7 7 1M3 12Q8 9 12 3",
+  tendon: "M-2 7Q4 5 11 2M1 10Q7 7 12 6",
+  surface: "M1 7Q3 7 5 5M6 4q2-.6 3-2",
+} as const;
+
 export default function CrossSectionViewer({
   model,
   pointName,
@@ -56,6 +65,7 @@ export default function CrossSectionViewer({
   );
   const pairedSurface = !surfacePoint && surface;
   const publicStructureIds = new Set([...model.layers, ...model.boundaries ?? [], ...model.adjacentStructures ?? []].map(structure => structure.id));
+  const tissueTypes = new Map([...model.layers, ...model.boundaries ?? []].map(tissue => [tissue.id, tissue.category]));
   const numberedLandmarks = sharedLandmarks.filter(({ layerId, elementId }) =>
     publicElements.some(element => element.layerId === layerId && element.elementId === elementId),
   );
@@ -205,10 +215,17 @@ export default function CrossSectionViewer({
                 const opacity = interactive && selectedStructureId && !isSelected ? 0.35 : 1;
                 const stroke = isSelected ? "#B86924" : el.stroke || "none";
                 const strokeWidth = isSelected ? 3.5 : el.strokeWidth || 1;
+                const tissue = tissueTypes.get(el.layerId);
+                const hatch = tissue === "bone" || tissue === "muscle" || tissue === "tendon"
+                  ? tissueHatches[tissue]
+                  : el.layerId === "outline" || tissue === "skin" || tissue === "subcutaneous" ? tissueHatches.surface : undefined;
+                const inkId = hatch && el.fill && el.fill !== "none" && el.fill !== "transparent"
+                  ? `${pointCode}-ink-${el.elementId}`
+                  : undefined;
 
                 const commonProps = {
                   id: el.elementId,
-                  fill: el.fill,
+                  fill: inkId ? `url(#${inkId}) ${el.fill}` : el.fill,
                   stroke,
                   strokeWidth,
                   opacity,
@@ -223,6 +240,12 @@ export default function CrossSectionViewer({
 
                 return (
                   <g key={`g-${el.elementId}`}>
+                    {inkId && <defs>
+                      <pattern id={inkId} width="10" height="10" patternUnits="userSpaceOnUse">
+                        <rect width="10" height="10" fill={el.fill} />
+                        <path d={hatch} fill="none" stroke="#6e503b" strokeWidth=".85" strokeLinecap="round" opacity=".33" />
+                      </pattern>
+                    </defs>}
                     {el.shapeType === "path" && el.d && (
                       <path {...commonProps} d={el.d} />
                     )}

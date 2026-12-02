@@ -1,3 +1,4 @@
+import { AtlasPenSurface } from "../AtlasPenArt";
 import { achillesSideOutline, footSideOutline, medialFootLandmarks } from "@/data/tsubo/atlas/footLandmarks";
 import { shinEndpoints } from "@/data/tsubo/atlas/legLandmarks";
 import { volarForearmGeometry } from "@/data/tsubo/atlas/markers";
@@ -19,7 +20,7 @@ function EarOutline() {
 
   return (
     <g transform={transformFor("ear")}>
-      <path className="atlas-comparison-outline" d={ear.path} />
+      <AtlasPenSurface profile="head" detail="ear-model" className="atlas-comparison-outline" d={ear.path} />
       <path className="atlas-comparison-landmark" d={`${tragus.path} ${upperTragusNotch.path}`} />
       <path className="atlas-comparison-detail" d="M130 123Q143 114 150 123Q157 133 145 145M129 144Q135 136 142 140" />
       <path className="atlas-comparison-detail" d={jawSide.path} />
@@ -33,7 +34,7 @@ function WristOutline({ side }: { side: "palm" | "back" }) {
 
   return (
     <g transform={transformFor(side)}>
-      <path className="atlas-comparison-outline" d={handAndWrist} />
+      <AtlasPenSurface profile="hand" className="atlas-comparison-outline" d={handAndWrist} />
       {palm ? (
         <path className="atlas-comparison-landmark" d="M104 142Q108 182 108 204T107 243M125 142Q121 178 122 205T123 243" />
       ) : (
@@ -64,7 +65,7 @@ function AnkleArtwork() {
   return (
     <>
       <g transform={transformFor("ankle")}>
-        <path className="atlas-comparison-outline" d={footSideOutline} />
+        <AtlasPenSurface profile="foot" className="atlas-comparison-outline" d={footSideOutline} />
         <path className="atlas-comparison-landmark" d={achillesSideOutline} />
         <path className="atlas-comparison-detail" d="M115 75Q119 108 142 139L160 158" />
         <circle className="atlas-comparison-bone" cx={x} cy={y} r="7" />
@@ -110,7 +111,7 @@ function ShoulderArtwork() {
   return (
     <>
       <g transform={transformFor("shoulder")}>
-        <path className="atlas-comparison-outline" d={outline} />
+        <AtlasPenSurface profile="limb" className="atlas-comparison-outline" d={outline} />
         {details.map(path => <path key={path} className="atlas-comparison-detail" d={path} />)}
         <path className="atlas-comparison-detail" d={`${features.collarSide.path} ${features.shoulderSpine.path}`} />
         <path className="atlas-comparison-landmark" d={features.acromionSide.path} />
@@ -130,7 +131,7 @@ function ElbowArtwork({ showElbowBoneLabel }: { showElbowBoneLabel?: boolean }) 
   return (
     <>
       <g transform={transformFor("elbow")}>
-        <path className="atlas-comparison-outline" d={outline} />
+        <AtlasPenSurface profile="limb" className="atlas-comparison-outline" d={outline} />
         <path className="atlas-comparison-landmark" d={features.outerElbow.path} />
         <path className="atlas-comparison-detail" d={features.innerElbow.path} />
         <path className="atlas-comparison-crease" d={features.elbowCrease.path} />
@@ -155,7 +156,7 @@ function MedialKneeArtwork() {
     <>
       <text x="20" y="25">ひざの前側</text>
       <text x="324" y="25" textAnchor="end">ひざ裏側</text>
-      <path className="atlas-comparison-outline" d="M118 39H219C227 64 221 86 224 108Q226 127 239 141Q220 151 218 162Q233 197 226 244H119Q124 214 117 186Q112 162 104 148Q97 135 108 121Q121 101 118 39Z" />
+      <AtlasPenSurface profile="limb" className="atlas-comparison-outline" d="M118 39H219C227 64 221 86 224 108Q226 127 239 141Q220 151 218 162Q233 197 226 244H119Q124 214 117 186Q112 162 104 148Q97 135 108 121Q121 101 118 39Z" />
       <path className="atlas-comparison-detail" d="M130 50Q149 56 153 76Q159 97 134 119M173 47Q183 79 167 102" />
       <path className="atlas-comparison-bone" d="M114 122Q121 119 130 125Q134 136 120 149Q109 145 109 133Z" />
       <path className="atlas-comparison-bone" d="M144 151Q161 139 178 144Q189 149 181 158L167 166Q159 194 157 244H138Q140 209 134 176Q134 161 144 151Z" />

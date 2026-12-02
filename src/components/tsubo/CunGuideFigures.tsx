@@ -1,4 +1,5 @@
 import { CunRulerMarks } from "./CunRuler";
+import { AtlasPenSurface } from "./AtlasPenArt";
 
 const bodyExamples = {
   forearm: {
@@ -37,7 +38,7 @@ export function BoneCunExampleFigure({ area, span, amount, name, startLabel, end
   return (
     <svg className="cun-body-figure" viewBox="0 0 295 136" role="img"
       aria-label={`${startLabel}から${endLabel}までを${span}等分し、${startLabel}から${amount}目盛り進むと${name}の高さです。`}>
-      <path d={outline} className="cun-anatomy-outline" />
+      <AtlasPenSurface d={outline} profile={area === "abdomen" ? "trunk" : "limb"} scale={.5} className="cun-anatomy-outline" />
       <path d={details} className="cun-anatomy-detail" />
       <path d={`M${from.join(" ")}H112M${to.join(" ")}H112`} className="cun-anatomy-guide" />
       <circle cx={from[0]} cy={from[1]} r="3.5" className="cun-rail-marker" />
@@ -86,7 +87,7 @@ export function FingerCunFigure({ kind }: { kind: keyof typeof fingerExamples })
   const { outline, details, from, to } = fingerExamples[kind];
   return (
     <svg className="cun-finger-figure" viewBox="0 0 104 88" aria-hidden="true" focusable="false">
-      <path d={outline} className="cun-anatomy-outline" fillRule="evenodd" />
+      <AtlasPenSurface d={outline} profile="hand" scale={.4} className="cun-anatomy-outline" fillRule="evenodd" />
       <path d={details} className="cun-anatomy-detail" />
       <path d={`M${from.join(" ")}L${to.join(" ")}`} className="cun-rail-active" fill="none" strokeWidth="3" strokeLinecap="round" />
       <circle cx={from[0]} cy={from[1]} r="2.8" className="cun-rail-marker" />

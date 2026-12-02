@@ -248,6 +248,8 @@
   height: clamp(6.75rem, 29vw, 8rem);
 }
 
+.points .figure :global(.point-pen-portrait) { width: min(100%, clamp(4.5rem, 19vw, 5.33rem)); }
+
 .points .figure [data-point-marker] {
   r: 10px;
   stroke-width: 3px;

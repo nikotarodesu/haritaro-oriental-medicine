@@ -1,14 +1,11 @@
+import { AtlasPenSurface } from "../AtlasPenArt";
 import type { AtlasCloseUpProps } from "@/data/tsubo/atlas/types";
 
 export default function FootDorsumRegion({ marker }: AtlasCloseUpProps) {
   return (
     <>
-      <path
+      <AtlasPenSurface profile="foot" detail="dorsal-foot"
         d="M94 284c4-24 7-46 1-70-7-30-28-51-40-73-8-16-13-27-15-45-2-22-5-43 0-62 4-15 16-22 28-20 12 1 20 12 21 27 2 17-4 34 0 50 2 5 6 9 11 10 6-13 1-30 1-45-1-18 1-37 9-45 9-9 22-6 26 4 6 14 2 33 0 49-1 13-2 25 2 35 5-11 7-30 8-44 1-17 8-27 18-25 11 2 13 13 11 28l-7 44c9-8 13-26 16-39 5-14 15-19 23-13 8 7 4 21-1 33l-9 29c8-4 11-15 17-20 8-7 19-3 21 7 3 13-8 30-16 44-12 19-20 44-27 67-7 24-11 49-12 74Z"
-        fill="#F4E8D8"
-        stroke="#9B8D7D"
-        strokeWidth="2"
-        strokeLinejoin="round"
       />
       <path d="M105 251c18-9 47-9 67 0" fill="none" stroke="#D7C8B6" strokeWidth="2" strokeLinecap="round" />
 

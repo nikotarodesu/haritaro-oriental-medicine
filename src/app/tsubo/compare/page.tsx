@@ -2,7 +2,7 @@ import { pageSocialMetadata, seriesPageTitle } from "@/config/seo";
 import AtlasDictionaryReturnLink from "@/components/tsubo/AtlasDictionaryReturnLink";
 import { heguAtlasReading } from "@/components/tsubo/HeguAtlasPreview";
 import { ComparisonGuideFigure } from "@/components/tsubo/atlas/ComparisonGuideFigure";
-import HeguHandDiagram from "@/components/tsubo/atlas/HeguHandDiagram";
+import PointPenPortrait, { hasPointPenPortrait } from "@/components/tsubo/PointPenPortrait";
 import { PointAtlasThumbnail } from "@/components/tsubo/atlas/PointAtlasDiagrams";
 import { ALL_ACUPOINTS, DETAILED_ACUPOINTS } from "@/data/tsubo";
 import type { AcupointMaster } from "@/data/tsubo/types";
@@ -71,8 +71,8 @@ function getComparisonPoint(point: AcupointMaster, useSharedNotices: boolean): C
     : getAtlasSafetyNotices(article);
   const remainingNotices = useSharedNotices ? remainingForearmNotices[code] : undefined;
   const marker = ATLAS_POINT_MARKERS[codeLower];
-  const locationFigure = code === "LI4"
-    ? <HeguHandDiagram thumbnail />
+  const locationFigure = hasPointPenPortrait(codeLower)
+    ? <PointPenPortrait code={codeLower} sizes="128px" alt={`${point.name}の位置を朱の丸で示した図`} />
     : marker && <PointAtlasThumbnail point={point} illustration={article.illustration} marker={marker} />;
   return {
     id: legacyId, code, name, kana, romaji, meridian, meridianShort, bodyPart,
