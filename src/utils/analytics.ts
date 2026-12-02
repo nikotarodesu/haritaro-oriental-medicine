@@ -3,6 +3,8 @@ import { LEARNING_COURSES } from '@/data/learningCourses';
 import { SUBSCRIPTION_CONFIG } from '@/config/subscription';
 import { whoAtlasPages } from '@/data/tsubo/atlas/whoAtlasPages';
 import { EXTRA_POINTS } from '@/data/tsubo/extraPoints';
+import { BODY_REGIONS } from '@/data/tsubo/regionsData';
+import { MERIDIANS } from '@/data/tsubo/meridiansData';
 
 const PUBLIC_COURSE_SLUGS = new Set(LEARNING_COURSES.map(course => course.slug));
 const PUBLIC_COURSE_PATHS = new Set(LEARNING_COURSES.map(course => `/learn/courses/${course.slug}`));
@@ -49,6 +51,7 @@ export type AnalyticsEventName =
   | "case_training_complete"
   | "atlas_compare_open" | "atlas_location_check_start" | "compare_case_open" | "case_study_start" | "case_study_complete"
   | "atlas_anatomy_open" | "atlas_research_open"
+  | `atlas_${"region" | "meridian"}_${"index" | "point"}_open`
   | "home_series_open" | "compare_atlas_open" | "research_source_open" | "gorou_examples_open"
   | "lecture_view" | "article_view" | "learning_activity" | "learning_return_7d"
   | `web_vital_${"lcp" | "inp" | "cls"}_${"good" | "needs_improvement" | "poor"}`;
@@ -148,6 +151,24 @@ export function trackPublicNavigationAction(action: string | null | undefined): 
   const entry = NAVIGATION_ACTIONS[action];
   const path = analyticsDocumentPath(window.location.pathname, Boolean(window.location.search));
   if (entry && path && entry.allowedOn(path)) trackEvent(entry.event, { placement: entry.placement });
+}
+
+const directoryGroups = {
+  region: new Set(BODY_REGIONS.map(region => region.id)),
+  meridian: new Set(MERIDIANS.map(meridian => meridian.id)),
+};
+
+/** Fixed atlas catalogue IDs only. The query-bearing dictionary is outside analytics. */
+export function trackAtlasIndexAction(index: string | undefined, group: string | undefined, code?: string): void {
+  if (typeof window === "undefined" || window.location.pathname !== "/tsubo" || window.location.search) return;
+  if ((index !== "region" && index !== "meridian") || !group || !directoryGroups[index].has(group)) return;
+  if (code !== undefined && !Object.hasOwn(whoAtlasPages, code)) return;
+  emit({
+    name: `atlas_${index}_${code ? "point" : "index"}_open`,
+    pathname: "/tsubo",
+    params: { index_group: group, ...(code && { point_code: code }) },
+    excludeReferrer: true,
+  });
 }
 
 export type AtlasDisclosureAnalytics =

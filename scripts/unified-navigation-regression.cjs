@@ -307,6 +307,12 @@ assert.deepEqual({ ...takeAtlasDictionaryRestore(window, false) }, dictionaryPos
 assert.equal(takeAtlasDictionaryRestore(window, false), null, 'The requested viewport is restored only once');
 assert.deepEqual({ ...takeAtlasDictionaryRestore(window, true) }, dictionaryPosition, 'Back can use its own history entry');
 
+const openIndexGroups = ['atlas-group-region-lower-limb', 'atlas-group-meridian-bladder'];
+rememberAtlasDictionaryPosition(window, { ...dictionaryPosition, openIndexGroups, pointLinkId: 'atlas-region-lr11' });
+const restoredDirectory = takeAtlasDictionaryRestore(window, true);
+assert.deepEqual(Array.from(restoredDirectory.openIndexGroups), openIndexGroups, 'Back restores every open index group');
+assert.equal(restoredDirectory.pointLinkId, 'atlas-region-lr11', 'Each history entry keeps the specific activated point link');
+
 for (const owner of owners) for (const slot of owner.state) slot?.cleanup?.();
 assert.equal(documentEvents.get('transitionend')?.size || 0, 0, 'Unmount removes the font-transition listener');
 console.log('Unified navigation regression passed: clinical home, concise guide and comparison links, collapsed practice, public constitution and Gorou modes, retained custom comparison shortcut, one panel for both controls, focus return, search/install handoff, and preserved four-slot customization.');

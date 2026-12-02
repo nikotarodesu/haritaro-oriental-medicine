@@ -125,6 +125,25 @@ assert(!JSON.stringify(events).includes('private'));
 
 const diagram = { kind: 'regional' };
 windowStub.location.search = '';
+for (const [index, group, code] of [['region', 'lower-limb', 'lr11'], ['meridian', 'bladder', 'bl67']]) {
+  analytics.trackAtlasIndexAction(index, group);
+  assert.equal(events.at(-1).name, 'atlas_' + index + '_index_open');
+  analytics.trackAtlasIndexAction(index, group, code);
+  assert.equal(events.at(-1).name, 'atlas_' + index + '_point_open');
+  assert.deepEqual(Object.keys(events.at(-1).params).sort(), ['index_group', 'page_location', 'page_path', 'page_referrer', 'point_code', 'send_to']);
+  assert.equal(events.at(-1).params.point_code, code);
+  assert.equal(events.at(-1).params.index_group, group);
+  assert.equal(events.at(-1).params.page_referrer, '');
+}
+const directoryCount = events.length;
+analytics.trackAtlasIndexAction('region', 'private');
+analytics.trackAtlasIndexAction('meridian', 'bladder', 'private');
+windowStub.location.search = '?q=private';
+analytics.trackAtlasIndexAction('meridian', 'bladder', 'bl67');
+windowStub.location.search = '';
+windowStub.location.pathname = '/notes';
+analytics.trackAtlasIndexAction('meridian', 'bladder', 'bl67');
+assert.equal(events.length, directoryCount, 'Only known atlas index IDs and query-free public dictionary events may be sent');
 for (const pathname of ['/tsubo/st37', '/tsubo/extra-points/yintang']) {
   windowStub.location.pathname = pathname;
   trackAtlasDisclosure(diagram, 'private');

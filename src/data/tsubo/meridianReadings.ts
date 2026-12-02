@@ -1,0 +1,16 @@
+export const meridianReadings: Record<string, string> = {
+  lung: "てのたいいんはいけい",
+  "large-intestine": "てのようめいだいちょうけい",
+  stomach: "あしのようめいいけい",
+  spleen: "あしのたいいんひけい",
+  heart: "てのしょういんしんけい",
+  "small-intestine": "てのたいようしょうちょうけい",
+  bladder: "あしのたいようぼうこうけい",
+  kidney: "あしのしょういんじんけい",
+  pericardium: "てのけついんしんぽうけい",
+  "triple-energizer": "てのしょうようさんしょうけい",
+  gallbladder: "あしのしょうようたんけい",
+  liver: "あしのけついんかんけい",
+  "governor-vessel": "とくみゃく",
+  "conception-vessel": "にんみゃく",
+};

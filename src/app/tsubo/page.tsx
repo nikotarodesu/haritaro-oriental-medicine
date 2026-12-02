@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { MERIDIANS, ALL_ACUPOINTS, DETAILED_ACUPOINTS } from "@/data/tsubo";
+import { ALL_ACUPOINTS, DETAILED_ACUPOINTS } from "@/data/tsubo";
 import { ArrowRight, BookOpen, FlaskConical, GitMerge, Layers, ListFilter, MapPinned, Ruler, ShieldCheck } from "lucide-react";
 import ClinicalPairsSection from "@/components/ClinicalPairsSection";
 import HashTargetDetails from "@/components/common/HashTargetDetails";
@@ -22,10 +22,8 @@ import { ATLAS_COMPARISON_GUIDES } from "@/data/tsubo/atlas/nearbyComparisonGuid
 import { NEARBY_COMPARISON_LINKS } from "@/data/tsubo/atlas/nearbyComparisonLinks";
 import { comparisonSize, NEARBY_COMPARISONS } from "@/data/tsubo/atlas/nearbyComparisons";
 import styles from "./atlas-index.module.css";
+import AtlasPointIndexes from "./AtlasPointIndexes";
 
-const regions = [...new Set(ALL_ACUPOINTS.map(point => point.bodyPart))].map(region => ({
-  region, points: ALL_ACUPOINTS.filter(point => point.bodyPart === region),
-}));
 const flagshipCodes = ["li4", "st36", "lr3", "pc6", "sp6", "gv20", "lu7", "ki1", "bl23", "cv12", "gb20", "ht7"];
 const flagshipPoints = flagshipCodes.map(code => ALL_ACUPOINTS.find(point => point.codeLower === code)).filter(point => !!point);
 const anatomyCards = [
@@ -60,10 +58,8 @@ export default function TsuboPage() {
   );
   const indexLinks = (
     <details className="atlas-disclosure dictionary-index-links">
-      <summary>索引・ガイド</summary>
-      <nav aria-label="ツボ図鑑の索引">
-        <a href="#illustrated-points" className="atlas-search-index-link">部位別の索引</a>
-        <a href="#tsubo-index" className="atlas-search-index-link">経絡別の索引</a>
+      <summary>資料・ガイド</summary>
+      <nav aria-label="ツボ図鑑の関連資料">
         <a href="#atlas-research-index" className="atlas-search-index-link">研究から探す</a>
         <Link href="/symptoms" className="atlas-search-index-link">受診の目安を調べる</Link>
         <Link href={KEY_POINT_TYPES_GUIDE} className="atlas-text-action"><ListFilter size={16} aria-hidden="true" />要穴の分類</Link>
@@ -207,38 +203,7 @@ export default function TsuboPage() {
         </div>
       </HashTargetDetails>
 
-      <section aria-labelledby="illustrated-points" className="space-y-3">
-        <h2 id="illustrated-points" className="atlas-section-title atlas-target">部位別の索引</h2>
-        <p className="atlas-muted">経穴ページの「断面図」から、体表の位置と周りの構造を確認できます。</p>
-        <div className="grid items-start gap-3 sm:grid-cols-2">
-          {regions.map(({ region, points }) => (
-            <details key={region} className="atlas-disclosure atlas-region-index">
-              <summary>{region}のツボ（{points.length}穴）</summary>
-              <ul className="flex flex-wrap gap-2 pb-3">
-                {points.map(({ name, code, codeLower }) => <li key={code}><Link href={`/tsubo/${codeLower}`} prefetch={false} className="atlas-index-point">{name}<span>{code}</span></Link></li>)}
-              </ul>
-            </details>
-          ))}
-        </div>
-      </section>
-
-      <section id="tsubo-index" aria-labelledby="tsubo-index-heading" className="tsubo-static-index atlas-target space-y-3">
-        <h2 id="tsubo-index-heading" className="atlas-section-title">経絡別の索引</h2>
-        <p className="atlas-muted">経絡名を開くと、その経絡のツボを番号順に確認できます。</p>
-        <div className="grid items-start gap-3 sm:grid-cols-2">
-          {MERIDIANS.map(meridian => {
-            const points = ALL_ACUPOINTS.filter(point => point.meridianId === meridian.id);
-            return (
-              <details key={meridian.id} className="atlas-disclosure atlas-region-index">
-                <summary>{meridian.name}（{points.length}穴）</summary>
-                <ul id={`meridian-${meridian.id}`} className="atlas-target flex flex-wrap gap-2 pb-3">
-                  {points.map(({ name, code, codeLower }) => <li key={code}><Link href={`/tsubo/${codeLower}`} prefetch={false} className="atlas-index-point">{name}<span>{code}</span></Link></li>)}
-                </ul>
-              </details>
-            );
-          })}
-        </div>
-      </section>
+      <AtlasPointIndexes />
 
       <FeaturedAcupointPairs />
 

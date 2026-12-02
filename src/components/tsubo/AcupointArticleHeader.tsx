@@ -7,9 +7,6 @@ export default function AcupointArticleHeader({ point, folio = false }: {
   point: AcupointDetail;
   folio?: boolean;
 }) {
-  const indexMeridianId = point.meridianId === "governor" || point.meridianId === "conception"
-    ? `${point.meridianId}-vessel`
-    : point.meridianId;
   const classification = <AcupointKeyPointLinks code={point.codeLower} />;
 
   return (
@@ -26,7 +23,7 @@ export default function AcupointArticleHeader({ point, folio = false }: {
         {!folio && classification}
       </div>
       {/* Native fragment navigation opens the index's enclosing disclosure. */}
-      <p className="atlas-point-meta"><a href={`/tsubo#meridian-${indexMeridianId}`} className="atlas-source-link">{point.meridian}のツボ一覧</a> <span aria-hidden="true">·</span> {point.bodyPart}</p>
+      <p className="atlas-point-meta"><a href={`/tsubo#atlas-meridian-${point.codeLower}`} className="atlas-source-link">{point.meridian}のツボ一覧</a> <span aria-hidden="true">·</span> {point.bodyPart}</p>
       {folio && classification}
       <p className="atlas-point-lead">{atlasLocationWithoutUnitNote(point.locationSimple)}</p>
     </header>

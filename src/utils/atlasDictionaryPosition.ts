@@ -7,6 +7,8 @@ export type AtlasDictionaryPosition = AtlasReturnPosition & {
   bodyMapOpen: boolean;
   filtersOpen: boolean;
   resultsOpen: boolean;
+  openIndexGroups?: string[];
+  pointLinkId?: string;
 };
 
 let latest: AtlasDictionaryPosition | null = null;
@@ -21,7 +23,55 @@ function parsePosition(value: Partial<AtlasDictionaryPosition> | null): AtlasDic
   if (!position || !value || position.href.split(/[?#]/, 1)[0] !== "/tsubo" ||
       typeof value.bodyMapOpen !== "boolean" || typeof value.filtersOpen !== "boolean" ||
       typeof value.resultsOpen !== "boolean") return null;
-  return { ...position, bodyMapOpen: value.bodyMapOpen, filtersOpen: value.filtersOpen, resultsOpen: value.resultsOpen };
+  const openIndexGroups = Array.isArray(value.openIndexGroups)
+    ? value.openIndexGroups.filter((id): id is string => typeof id === "string" && /^atlas-group-(region|meridian)-[a-z-]+$/.test(id)).slice(0, 20)
+    : undefined;
+  const pointLinkId = typeof value.pointLinkId === "string" && /^atlas-(region|meridian)-[a-z]{2}\d{1,2}$/.test(value.pointLinkId)
+    ? value.pointLinkId : undefined;
+  return {
+    ...position, bodyMapOpen: value.bodyMapOpen, filtersOpen: value.filtersOpen, resultsOpen: value.resultsOpen,
+    ...(openIndexGroups && { openIndexGroups }), ...(pointLinkId && { pointLinkId }),
+  };
+}
+
+const indexGroupSelector = "details[data-atlas-index]";
+
+export function readAtlasIndexPosition(link: Element | null) {
+  const openIndexGroups = Array.from(document.querySelectorAll<HTMLDetailsElement>(indexGroupSelector + "[open]"), group => group.id);
+  const pointLinkId = link?.closest<HTMLAnchorElement>("a[data-atlas-point]")?.id;
+  return { openIndexGroups, ...(pointLinkId && { pointLinkId }) };
+}
+
+export function restoreAtlasIndexGroups(position: AtlasDictionaryPosition) {
+  if (!position.openIndexGroups) return;
+  const opened = new Set(position.openIndexGroups);
+  for (const group of document.querySelectorAll<HTMLDetailsElement>(indexGroupSelector)) {
+    group.open = opened.has(group.id);
+  }
+}
+
+export function focusAtlasIndexPoint(id?: string) {
+  if (!id) return;
+  const point = document.getElementById(id);
+  if (!point?.matches("a[data-atlas-point]")) return;
+  const group = point.closest<HTMLDetailsElement>(indexGroupSelector);
+  if (group) group.open = true;
+  point.focus({ preventScroll: true });
+  const rect = point.getBoundingClientRect();
+  const hit = document.elementFromPoint(rect.left + rect.width / 2, rect.top + rect.height / 2);
+  if (!point.contains(hit)) point.scrollIntoView({ block: "center", behavior: "instant" });
+}
+
+/** Client navigation and a pasted fragment must also expose links inside a closed native disclosure. */
+export function revealAtlasIndexFragment() {
+  const target = document.getElementById(window.location.hash.slice(1));
+  const group = target?.closest<HTMLDetailsElement>(indexGroupSelector);
+  if (!target || !group) return;
+  if (!group.open) {
+    group.open = true;
+    target.scrollIntoView({ block: "center", behavior: "instant" });
+  }
+  focusAtlasIndexPoint(target.id);
 }
 
 export function rememberAtlasDictionaryPosition(browser: Window, position: AtlasDictionaryPosition) {

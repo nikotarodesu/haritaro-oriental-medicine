@@ -14,6 +14,8 @@
 | `context_link_click` | 教材間のリンクを押す | `placement` で場所、`course_id` / `lecture_id` で公開教材を区別 |
 | `home_series_open` | トップの図鑑・講義・臨床演習のいずれかを開くリンクを押す | `placement` は `atlas` / `reading` / `clinical` |
 | `search_submit` | トップまたは検索トップでサイト内検索を送信する | `placement` は `platform_search`、入力内容は除外 |
+| `atlas_region_index_open` / `atlas_meridian_index_open` | 図鑑トップの部位別・経絡別索引で分類を開く | 部位と経絡を別々に、端末別に集計できる |
+| `atlas_region_point_open` / `atlas_meridian_point_open` | その索引から経穴を選んで開く | 分類を開いた回数と経穴を選んだ回数を比較する。検索語や絞り込み条件がURLにある閲覧は対象外 |
 | `atlas_compare_open` | 合谷・足三里・百会の位置解説から、経穴比較を開くリンクを押す | 元の図鑑ページを集計。比較条件は送らない |
 | `atlas_location_check_start` | 図鑑の比較図または経穴比較で、位置の確認問題に初めて答える | 1問につき1回。場所は `nearby_diagram` / `atlas_comparison`。選択肢や正誤は送らない |
 | `compare_case_open` | 経穴比較から、関連する模擬症例を開くリンクを押す | 遷移を意図した操作の件数 |

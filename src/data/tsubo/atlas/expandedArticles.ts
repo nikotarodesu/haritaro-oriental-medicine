@@ -1,27 +1,11 @@
 import { ACUPOINTS_MASTER } from "../acupointsMaster";
+import { meridianReadings } from "../meridianReadings";
 import type { AcupointMaster } from "../types";
 import { WHO_ATLAS_PDF, whoAtlasPages } from "./whoAtlasPages";
 import type { AcupointAtlasArticle } from "./types";
 import { careCopy, cautionSites, viewCopy } from "./expanded/editorial";
 import { alternateLocations, expandedPoints } from "./expanded/profiles";
 import type { ExpandedPoint } from "./expanded/types";
-
-const meridianReadings: Record<string, string> = {
-  lung: "てのたいいんはいけい",
-  "large-intestine": "てのようめいだいちょうけい",
-  stomach: "あしのようめいいけい",
-  spleen: "あしのたいいんひけい",
-  heart: "てのしょういんしんけい",
-  "small-intestine": "てのたいようしょうちょうけい",
-  bladder: "あしのたいようぼうこうけい",
-  kidney: "あしのしょういんじんけい",
-  pericardium: "てのけついんしんぽうけい",
-  "triple-energizer": "てのしょうようさんしょうけい",
-  gallbladder: "あしのしょうようたんけい",
-  liver: "あしのけついんかんけい",
-  "governor-vessel": "とくみゃく",
-  "conception-vessel": "にんみゃく",
-};
 
 const emergencySource = {
   name: "厚生労働省「こんな時は迷わず119へ」",

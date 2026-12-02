@@ -11,6 +11,8 @@ const data = load('src/data/tsubo/index');
 const { getPointSearchTopic, normalizeSearchText } = load('src/utils/search');
 const { preparePurposeSearchQuery } = load('src/utils/searchPurpose');
 const { prepareAcupointSearch, getAcupointMatchReason } = load('src/utils/acupointSearch');
+const { meridianReadings } = load('src/data/tsubo/meridianReadings');
+const { belongsToAtlasClassification, getAtlasClassification } = load('src/utils/atlasClassificationSearch');
 const points = Array.from(data.getAllAcupoints());
 const indices = points.map(point => ({ point, search: prepareAcupointSearch(point) }));
 const codes = query => indices.filter(({ search }) => getAcupointMatchReason(search, getPointSearchTopic(normalizeSearchText(query)))).map(({ point }) => point.code);
@@ -104,6 +106,28 @@ function dictionary(params = '') {
 }
 
 const initial = dictionary();
+for (const { id, name, shortName, codePrefix, englishName } of data.MERIDIANS) {
+  const expected = points.filter(point => point.meridianId === id).map(point => point.code);
+  for (const term of [shortName, name, toKatakana(meridianReadings[id]), codePrefix.toLowerCase(), englishName]) {
+    const category = getAtlasClassification(term);
+    assert.deepEqual(points.filter(point => belongsToAtlasClassification(point, category)).map(point => point.code), expected, term);
+  }
+  initial.change(shortName);
+  assert.deepEqual(initial.resultCodes(), expected.slice(0, 24), shortName + ' returns the directory members in order');
+  assert(initial.text().includes(shortName + '　' + expected.length + '穴'));
+}
+for (const { name, totalPoints } of data.BODY_REGIONS) {
+  const expected = points.filter(point => point.bodyPart === name).map(point => point.code);
+  assert.equal(totalPoints, expected.length, name + ' has the correct count on its selector');
+  initial.change(name);
+  assert.deepEqual(initial.resultCodes(), expected.slice(0, 24), name);
+  assert(initial.text().includes(name + '　' + expected.length + '穴'));
+}
+initial.change('ぼうこうけいのツボ');
+assert.equal(initial.resultCodes()[0], 'BL1');
+initial.navigate('/tsubo?q=' + encodeURIComponent('肺経') + '&bodyPart=' + encodeURIComponent('手・腕'));
+assert.deepEqual(initial.resultCodes(), points.filter(point => point.meridianShort === '肺経' && point.bodyPart === '手・腕').map(point => point.code));
+initial.navigate('/tsubo');
 assert.equal(initial.resultCodes().length, 24, 'The initial card list renders independently of the URL observer');
 assert(initial.hasSearchForm(), 'Native search remains available before JavaScript starts');
 for (const href of ['#nearby-comparisons', '/tsubo/compare?empty=1']) assert(initial.searchLinks().includes(href), href);
@@ -138,7 +162,7 @@ assert.equal(sharedUrl.searchParams.get('q'), '足三里');
 assert.equal(sharedUrl.searchParams.get('from'), 'terms');
 assert.equal(sharedUrl.hash, '#tsubo-list');
 const noResults = dictionary(); noResults.change('存在しない検索語xyz'); assert.deepEqual(noResults.resultCodes(), []);
-noResults.click('検索語と条件をクリア');
+noResults.click('検索語をクリア');
 assert.equal(noResults.resultCodes().length, 24, 'Clearing zero results restores the complete first page');
 noResults.change('存在しない検索語xyz');
 noResults.click('「手首」で探す');

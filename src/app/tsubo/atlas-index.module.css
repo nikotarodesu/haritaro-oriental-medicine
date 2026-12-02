@@ -221,6 +221,80 @@
   border-top: 0;
 }
 
+.indexGroups {
+  display: grid;
+  align-items: start;
+  gap: .5rem;
+}
+
+.indexGroups details {
+  min-width: 0;
+}
+
+.indexGroups .prefix,
+.indexGroups .groupCount,
+.fullName,
+.groupHeading span {
+  color: var(--atlas-muted);
+  font-size: .8125rem;
+  font-weight: 400;
+}
+
+.indexGroups .groupCount {
+  margin-inline-start: auto;
+  white-space: nowrap;
+}
+
+.indexGroups summary::after {
+  margin-inline-start: .25rem;
+}
+
+.sectionJumps,
+.pointLinks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .25rem;
+}
+
+.sectionJumps {
+  column-gap: .75rem;
+  padding-block: .125rem .375rem;
+}
+
+.sectionJumps a {
+  display: inline-flex;
+  min-height: 2.75rem;
+  align-items: center;
+  color: var(--atlas-accent);
+  font-size: .8125rem;
+  text-decoration: underline;
+  text-underline-offset: .2em;
+}
+
+.pointGroup {
+  padding-block-end: .625rem;
+}
+
+.groupHeading {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: .25rem .5rem;
+  padding-block: .5rem .375rem;
+  border-block-start: 1px solid var(--atlas-line);
+  font-size: .9375rem;
+  font-weight: 650;
+}
+
+.fullName {
+  margin-block-end: .375rem;
+}
+
+.pointLinks a:target {
+  outline: 2px solid var(--atlas-accent);
+  outline-offset: 1px;
+}
+
 @media (max-width: 359px) {
   .index :global(.tsubo-filter-toggle) {
     gap: .3rem;
@@ -232,6 +306,10 @@
 }
 
 @media (min-width: 640px) {
+  .indexGroups {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
   .comparisonGuides {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }

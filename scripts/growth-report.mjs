@@ -23,7 +23,11 @@ const hostFilter = { filter: { fieldName: 'hostName', stringFilter: { matchType:
 const publicFilter = { andGroup: { expressions: [hostFilter, { notExpression: {
   filter: { fieldName: 'pagePath', stringFilter: { matchType: 'FULL_REGEXP', value: '^/(notes|auth|account|api)(/.*)?$', caseSensitive: false } },
 } }] } };
-const atlasLearningEvents = ['atlas_compare_open', 'atlas_location_check_start', 'atlas_anatomy_open', 'atlas_research_open', 'compare_case_open', 'case_study_start', 'case_study_complete'];
+const atlasLearningEvents = [
+  'atlas_region_index_open', 'atlas_region_point_open', 'atlas_meridian_index_open', 'atlas_meridian_point_open',
+  'atlas_compare_open', 'atlas_location_check_start', 'atlas_anatomy_open', 'atlas_research_open',
+  'compare_case_open', 'case_study_start', 'case_study_complete',
+];
 const eventNames = [
   'article_view', 'lecture_view', 'quiz_start', 'quiz_answer', 'quiz_complete', 'review_start', 'review_complete',
   'case_training_start', 'case_training_complete', 'context_link_click', 'learning_activity', 'learning_return_7d',

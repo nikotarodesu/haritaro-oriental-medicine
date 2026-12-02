@@ -319,6 +319,7 @@ function checkBuiltPointPages(buildDir) {
     const raw = fs.readFileSync(path.join(buildDir, 'server', 'app', route.slice(1) + '.html'), 'utf8');
     const markup = raw.replace(/<!--[\s\S]*?-->|<script\b[^>]*>[\s\S]*?<\/script>/g, '');
     assert.equal((markup.match(/<h1\b/g) ?? []).length, 1, `${route}: one page heading`);
+    if (!extra) assert(markup.includes(`href="/tsubo#atlas-meridian-${code}"`), `${route}: the meridian index link lands on this point`);
     const sectionIds = new Map();
     for (const [, id] of markup.matchAll(/<[^>]*\sid="([^"]+)"/g)) sectionIds.set(id, (sectionIds.get(id) ?? 0) + 1);
     const topics = readContainers(markup, 'section', 'data-point-topic');
@@ -531,6 +532,28 @@ function checkBuiltTraditionalSymptoms(buildDir) {
   console.log(`Built symptom reverse lookup: ${TRADITIONAL_SYMPTOMS.length} linked, prerendered pages with exact results and canonical sitemap URLs.`);
 }
 
+function checkBuiltAtlasIndexes(buildDir) {
+  const html = fs.readFileSync(path.join(buildDir, 'server', 'app', 'tsubo.html'), 'utf8');
+  const markup = html.replace(/<script\b[^>]*>[\s\S]*?<\/script>/g, '');
+  const groups = readContainers(markup, 'details', 'data-atlas-group');
+  const expected = [
+    ...Array.from(points.BODY_REGIONS, ({ id, name }) => ({ id, kind: 'region', members: points.ALL_ACUPOINTS.filter(point => point.bodyPart === name) })),
+    ...Array.from(points.MERIDIANS, ({ id }) => ({ id, kind: 'meridian', members: points.ALL_ACUPOINTS.filter(point => point.meridianId === id) })),
+  ];
+  assert.equal(groups.size, expected.length, 'All six regions and fourteen meridians are rendered');
+  for (const { id, kind, members } of expected) {
+    const group = groups.get(id);
+    assert(group?.opening.includes(`data-atlas-index="${kind}"`), `${id}: public index with the correct type`);
+    const anchors = readContainers(group.markup, 'a', 'data-atlas-point');
+    assert.deepEqual([...anchors.keys()].sort(), Array.from(members, point => point.codeLower).sort(), `${id}: every point is present exactly once in its own group`);
+    for (const [code, link] of anchors) {
+      assert(link.opening.includes(`id="atlas-${kind}-${code}"`) && link.opening.includes(`href="/tsubo/${code}"`), `${id} ${code}: stable focus target and detail URL`);
+    }
+    if (kind === 'meridian') assert(group.markup.includes(`id="meridian-${id}"`), `${id}: existing shared links still have a target`);
+  }
+  console.log('Built atlas directory: all 361 points in both indexes, correct destinations and return targets.');
+}
+
 function checkBuiltComparisonGuides(buildDir) {
   for (const guide of ATLAS_COMPARISON_GUIDES) {
     const html = fs.readFileSync(path.join(buildDir, 'server', 'app', guide.href.slice(1) + '.html'), 'utf8');
@@ -587,6 +610,7 @@ if (process.argv.includes('--build-output')) {
   const option = process.argv.find(arg => arg.startsWith('--build-dir='));
   const buildDir = path.resolve(__dirname, '..', option?.slice('--build-dir='.length) || '.next');
   checkBuiltPointPages(buildDir);
+  checkBuiltAtlasIndexes(buildDir);
   checkBuiltTraditionalSymptoms(buildDir);
   checkBuiltComparisonGuides(buildDir);
   checkBuiltPairDirectory(buildDir);
