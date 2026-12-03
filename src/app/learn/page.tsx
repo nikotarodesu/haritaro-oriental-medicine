@@ -62,7 +62,7 @@ export default function LearnGuidePage() {
       <section id="learn-courses-heading" aria-labelledby="reading-topics" className={styles.contents}>
         <h2 id="reading-topics" className="reader-section-title"><span id="learning-path-title" className={styles.contentsAnchor} aria-hidden="true" />講義の目次</h2>
         <div className={styles.lectureOverview}>
-          <PublicLectureIndex series="reading" openFirstChapter />
+          <PublicLectureIndex series="reading" openFirstChapter linkSingleLectures />
           <div className={styles.diagramExample}>
             <StudyDiagram id="learn-yin-yang-example" diagram={foundationDiagrams["lecture-yinyang-2"]} />
             <Link href={readingPartHref("lecture-yinyang-2")} className="ui-text-link">

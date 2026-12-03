@@ -136,6 +136,18 @@ const chapterAnchors = Array.from(contents.matchAll(/<section id="chapter-([^"]+
 assert.equal(chapterAnchors.join('|'), readingChapters.map(chapter => chapter.id).join('|'), 'All chapter anchors remain in the published order');
 const contentsLinks = Array.from(contents.matchAll(/href="(\/learn\/lectures\/[a-z0-9-]+)"/g), match => match[1]);
 assert.equal(contentsLinks.join('|'), readingOrder.join('|'), 'The index links to all 16 lectures once in reading order');
+const chapterContents = new Map(Array.from(contents.matchAll(/<section id="chapter-([^"]+)">([\s\S]*?)<\/section>/g), match => [match[1], match[2]]));
+for (const chapter of readingChapters) {
+  const row = chapterContents.get(chapter.id);
+  assert(row.includes(chapter.label), chapter.id + ' retains its category name');
+  if (chapter.entries.length === 1) {
+    const [lecture] = chapter.entries;
+    assert(row.startsWith('<a ') && row.endsWith('</a>') && !row.includes('<details'), chapter.id + ' is a direct link');
+    assert(row.includes(`href="${lecture.href}"`) && row.includes(lecture.title) && row.includes(lecture.description), chapter.id + ' displays the lecture and its description');
+  } else {
+    assert(row.startsWith('<details ') && row.includes('<summary>'), chapter.id + ' retains a native disclosure');
+  }
+}
 assert(contents.includes('<section id="chapter-intro"><details class="reader-contents" open="">'), 'The first chapter shows its lectures before interaction');
 assert.equal((contents.match(/<details[^>]*\sopen=""/g) || []).length, 1, 'Other chapters can be opened when needed');
 assert(!reading.includes('学習履歴を確認中') && !reading.includes('href="/notes"'));

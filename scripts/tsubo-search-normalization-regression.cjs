@@ -95,7 +95,7 @@ function dictionary(params = '') {
   let tree;
   const nearbyComparisons = React.createElement('section', { id: 'nearby-comparisons' });
   const indexLinks = React.createElement('nav', { 'aria-label': 'ツボ図鑑の索引' }, React.createElement('a', { href: '/symptoms' }, '症状別ガイド'));
-  function render() { cursor = 0; tree = exported.default({ nearbyComparisons, indexLinks }); return tree; }
+  function render() { cursor = 0; tree = exported.default({ nearbyComparisons, indexLinks, bodyMapChoices: [{ id: 'lower-limb', name: '足・脚', count: 81, examples: [] }] }); return tree; }
   function restore() {
     nodes(tree).find(node => typeof node.props?.restore === 'function').props.restore(location.searchParams.toString());
     render();
@@ -135,6 +135,7 @@ function dictionary(params = '') {
       return elements.findIndex(node => node.props?.id === 'nearby-comparisons') > elements.findIndex(node => node.props?.id === 'tsubo-list');
     },
     text: () => text(tree),
+    emptyPanel: () => nodes(tree).find(node => node.props?.['data-empty-results']),
   };
 }
 
@@ -232,7 +233,7 @@ assert.deepEqual(codeResults.tableCodes(), ['BL6'], 'Sorting and an old page par
 assert.deepEqual(codeResults.similarCodes(), blAlternatives);
 codeResults.navigate('/tsubo?q=BL6&bodyPart=' + encodeURIComponent('足・脚'));
 assert.deepEqual(codeResults.resultCodes(), [], 'A named code cannot bypass the selected body region');
-assert(codeResults.text().includes('BL6は選択中の条件に含まれません'));
+assert(text(codeResults.emptyPanel()).includes('「BL6」と「足・脚」に該当するツボは0件です'));
 assert.deepEqual(codeResults.similarCodes(), blAlternatives);
 codeResults.change('BL67');
 assert.deepEqual(codeResults.resultCodes(), ['BL67']);
@@ -246,6 +247,8 @@ assert(restored.comparisonFollowsResults(), 'A filtered list shows results befor
 assert(restored.searchLinks().includes('#nearby-comparisons'), 'The comparison link still works after a search');
 const filtered = dictionary('meridian=' + encodeURIComponent('肝経'));
 filtered.change('ｺﾞｳｺｸ'); assert.deepEqual(filtered.resultCodes(), [], 'A reading match must not bypass a selected meridian');
+assert(nodes(filtered.emptyPanel()).some(node => node.props?.href === '/tsubo/li4#acupoint-diagram' && text(node) === '経絡の指定を外して合谷を見る'));
+filtered.change('存在しない検索語xyz');
 filtered.click('「手首」で探す');
 assert.equal(filtered.resultCodes()[0], 'LU9', 'A search example clears conflicting conditions');
 assert(!new URL(filtered.url()).searchParams.has('meridian'));
@@ -259,6 +262,7 @@ assert.equal(sharedUrl.searchParams.get('q'), '足三里');
 assert.equal(sharedUrl.searchParams.get('from'), 'terms');
 assert.equal(sharedUrl.hash, '#tsubo-list');
 const noResults = dictionary(); noResults.change('存在しない検索語xyz'); assert.deepEqual(noResults.resultCodes(), []);
+assert(!text(noResults.emptyPanel()).includes('の指定を外して'), 'A query with no match anywhere must not promise a recovery');
 noResults.click('検索語をクリア');
 assert.equal(noResults.resultCodes().length, 24, 'Clearing zero results restores the complete first page');
 noResults.change('存在しない検索語xyz');
@@ -270,4 +274,35 @@ assert.equal(noResults.resultCodes()[0], 'LU9');
 assert.equal(new URL(noResults.url()).searchParams.get('q'), '手首のツボ', 'The shareable URL preserves the original question');
 assert(noResults.text().includes('「手首」で検索'));
 noResults.change('ｺﾞｳｺｸ'); assert.deepEqual(noResults.resultCodes(), ['LI4'], 'Changing a failed query recovers actual results');
+const conflictingCode = dictionary('q=LI4&bodyPart=足・脚&meridian=大腸経&view=table');
+const emptyActions = nodes(conflictingCode.emptyPanel()).filter(node => node.type === 'a');
+assert.deepEqual(emptyActions.map(node => node.props.href), ['/tsubo/li4#acupoint-diagram', '#atlas-group-region-lower-limb']);
+assert.equal(text(emptyActions[0]), '部位の指定を外して合谷を見る', 'Compatible filters are preserved');
+assert(!conflictingCode.searchLinks().includes('#tsubo-list'), 'Zero results do not link to an empty list');
+const twoConflicts = dictionary('q=LI4&bodyPart=足・脚&meridian=肺経');
+assert(text(twoConflicts.emptyPanel()).includes('部位・経絡の指定を外して合谷を見る'));
+const keepCategory = dictionary('q=LI4&category=原穴&bodyPart=足・脚&published=true');
+assert(text(keepCategory.emptyPanel()).includes('部位の指定を外して合谷を見る'));
+const changeCategory = dictionary('q=LI4&category=絡穴&published=true');
+assert(text(changeCategory.emptyPanel()).includes('要穴の指定を外して合谷を見る'));
+const ordinary = points.find(point => point.status !== 'published');
+const majorOnly = dictionary('q=' + ordinary.code + '&published=true');
+assert(text(majorOnly.emptyPanel()).includes('主要経穴の指定を外して' + ordinary.name + 'を見る'));
+const broad = dictionary('q=肺経&bodyPart=足・脚&sort=kana&from=guide#tsubo-list');
+assert(text(broad.emptyPanel()).includes('部位の指定を外して11穴を見る'));
+broad.click('部位の指定を外して11穴を見る');
+assert.equal(broad.resultCodes().length, 11);
+assert.equal(new URL(broad.url()).searchParams.get('q'), '肺経');
+assert.equal(new URL(broad.url()).searchParams.has('bodyPart'), false);
+assert.equal(new URL(broad.url()).searchParams.get('sort'), 'kana');
+assert.equal(new URL(broad.url()).searchParams.get('from'), 'guide');
+assert.equal(new URL(broad.url()).hash, '#tsubo-list');
+const related = dictionary('q=合谷&bodyPart=足・脚');
+assert.deepEqual(related.resultCodes(), ['LR3'], 'Keep the existing text match outside the named point’s region');
+assert.equal(related.emptyPanel(), undefined);
+for (const [query, slug, name] of [['印堂', 'yintang', '印堂'], ['EX-HN5', 'taiyang', '太陽']]) {
+  const extra = dictionary('q=' + query);
+  assert(text(extra.emptyPanel()).includes(name + 'は奇穴です'));
+  assert(nodes(extra.emptyPanel()).some(node => node.props?.href === '/tsubo/extra-points/' + slug + '#extra-point-location'));
+}
 console.log('Dictionary search passed: 361 names/codes/readings, width and kana variants, match reasons, real inputs, bookmarked searches and retained filters.');

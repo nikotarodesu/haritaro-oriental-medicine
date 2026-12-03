@@ -60,6 +60,21 @@ const DEFAULT_FILTERS = {
   currentPage: 1,
 };
 type Filters = typeof DEFAULT_FILTERS;
+type Selection = typeof DEFAULT_SELECTION;
+type SelectionKey = keyof Selection;
+
+const selectionLabels: Record<SelectionKey, string> = {
+  selectedBodyPart: "部位", selectedMeridian: "経絡", selectedCategory: "要穴", onlyPublished: "主要経穴",
+};
+
+function conflictingSelections(point: AcupointMaster, filters: Selection) {
+  const keys: SelectionKey[] = [];
+  if (filters.selectedBodyPart !== "すべて" && point.bodyPart !== filters.selectedBodyPart) keys.push("selectedBodyPart");
+  if (filters.selectedMeridian !== "すべて" && point.meridianShort !== filters.selectedMeridian) keys.push("selectedMeridian");
+  if (filters.selectedCategory !== "すべて" && !isAcupointInKeyPointType(point.codeLower, filters.selectedCategory)) keys.push("selectedCategory");
+  if (filters.onlyPublished && point.status !== "published") keys.push("onlyPublished");
+  return keys;
+}
 
 function TsuboUrlSync({ restore }: { restore: (query: string) => void | (() => void) }) {
   const query = useSearchParams()?.toString() ?? "";
@@ -220,25 +235,17 @@ export default function TsuboInteractiveClient({ bodyMapChoices, featuredPoints,
   const exactCode = searchIndex.has(searchTopic.toUpperCase()) ? searchTopic : undefined;
 
   // 検索・フィルタリング・並び替え処理
+  const queryMatches = useMemo(() => allPoints.filter(point => {
+    if (!searchTopic) return true;
+    if (classification) return belongsToAtlasClassification(point, classification);
+    if (exactCode) return point.codeLower.startsWith(exactCode);
+    const indexed = searchIndex.get(point.code);
+    return indexed ? getAcupointMatchReason(indexed, searchTopic) !== null : false;
+  }), [allPoints, classification, exactCode, searchIndex, searchTopic]);
+
   const filteredTsubos = useMemo(() => {
-    return allPoints
-      .filter((t) => {
-        if (onlyPublished && t.status !== "published") return false;
-        if (selectedBodyPart !== "すべて" && t.bodyPart !== selectedBodyPart) return false;
-        if (selectedMeridian !== "すべて" && t.meridianShort !== selectedMeridian) return false;
-        if (
-          selectedCategory !== "すべて" &&
-          !isAcupointInKeyPointType(t.codeLower, selectedCategory)
-        )
-          return false;
-
-        if (!searchTopic) return true;
-        if (classification) return belongsToAtlasClassification(t, classification);
-        if (exactCode) return t.codeLower.startsWith(exactCode);
-
-        const indexed = searchIndex.get(t.code);
-        return indexed ? getAcupointMatchReason(indexed, searchTopic) !== null : false;
-      })
+    const selection = { selectedBodyPart, selectedMeridian, selectedCategory, onlyPublished };
+    return queryMatches.filter(point => !conflictingSelections(point, selection).length)
       .sort((a, b) => {
         if (sortOption === "kana") {
           return a.kana.localeCompare(b.kana, "ja");
@@ -264,7 +271,7 @@ export default function TsuboInteractiveClient({ bodyMapChoices, featuredPoints,
 
         return compareAcupointsByMeridianOrder(a, b);
       });
-  }, [allPoints, searchIndex, searchTopic, classification, exactCode, selectedBodyPart, selectedMeridian, selectedCategory, onlyPublished, sortOption]);
+  }, [queryMatches, searchIndex, searchTopic, classification, selectedBodyPart, selectedMeridian, selectedCategory, onlyPublished, sortOption]);
 
   // ページネーション計算
   const primaryResults = exactCode ? filteredTsubos.filter(point => point.codeLower === exactCode) : filteredTsubos;
@@ -274,6 +281,23 @@ export default function TsuboInteractiveClient({ bodyMapChoices, featuredPoints,
   const currentPage = Math.min(filters.currentPage, totalPages);
   const pageStart = (currentPage - 1) * PAGE_SIZE;
   const paginatedTsubos = primaryResults.slice(pageStart, pageStart + PAGE_SIZE);
+
+  // Offer the smallest set of changes that actually restores a primary match.
+  let recoveryKeys: SelectionKey[] | undefined;
+  if (totalItems === 0) {
+    for (const point of queryMatches) {
+      if (exactCode && point.codeLower !== exactCode) continue;
+      const keys = conflictingSelections(point, filters);
+      if (!recoveryKeys || keys.length < recoveryKeys.length) {
+        recoveryKeys = keys;
+      }
+    }
+  }
+  const recoveryReset = Object.fromEntries((recoveryKeys ?? []).map(key => [key, DEFAULT_SELECTION[key]]));
+  const restoredSelection = { ...filters, ...recoveryReset };
+  const recoveredPoints = recoveryKeys ? queryMatches.filter(point =>
+    (!exactCode || point.codeLower === exactCode) && !conflictingSelections(point, restoredSelection).length) : [];
+  const singleRecovery = recoveredPoints.length === 1 ? recoveredPoints[0] : undefined;
 
   // 検索語を保って、部位・経脈などの条件だけを解除する。
   const resetSelectionFilters = () => {
@@ -287,7 +311,7 @@ export default function TsuboInteractiveClient({ bodyMapChoices, featuredPoints,
   const searchExample = (term: string) => {
     setShowBodyMap(false);
     updateFilters({ ...DEFAULT_SELECTION, searchQuery: term, currentPage: 1 });
-    resultsRef.current?.focus();
+    focusResults();
   };
   const resetAllFilters = () => {
     updateFilters({ ...DEFAULT_SELECTION, searchQuery: "", currentPage: 1 });
@@ -296,12 +320,33 @@ export default function TsuboInteractiveClient({ bodyMapChoices, featuredPoints,
   const goToPage = (page: number) => {
     if (browsingWithoutFilters) setAllPointsOpen(true);
     updateFilters({ currentPage: page });
+    focusResults();
+  };
+  function focusResults() {
     window.requestAnimationFrame(() => {
       const list = resultsRef.current;
       list?.focus({ preventScroll: true });
       list?.scrollIntoView({ block: "start" });
     });
-  };
+  }
+
+  function recoverMatches() {
+    if (!recoveryKeys) return;
+    if (!hasSearchQuery) setAllPointsOpen(true);
+    setShowBodyMap(false);
+    setShowFilters(false);
+    updateFilters({ ...recoveryReset, currentPage: 1 });
+    if (singleRecovery) {
+      // Back returns to the restored result, including its card or table link.
+      rememberAtlasDictionaryPosition(window, {
+        href: atlasDictionaryHref(window.location), scrollY: window.scrollY,
+        bodyMapOpen: false, filtersOpen: false, resultsOpen: true,
+        ...readAtlasIndexPosition(null), pointLinkId: `tsubo-card-${singleRecovery.codeLower}`,
+      });
+    } else {
+      focusResults();
+    }
+  }
 
   const hasSearchQuery = searchQuery.trim().length > 0;
   const extraPoint = extraPointLookup.get(searchTopic.replace(/[-\s]/g, ""));
@@ -324,6 +369,51 @@ export default function TsuboInteractiveClient({ bodyMapChoices, featuredPoints,
   const browsingWithoutFilters = !hasSearchQuery && !hasSelectionFilters;
   const showResults = !browsingWithoutFilters || Boolean(selectedTsubo) || currentPage > 1 ||
     sortOption !== DEFAULT_FILTERS.sortOption || viewMode !== DEFAULT_FILTERS.viewMode;
+
+  const similarCodeList = similarCodes.length > 0 && (
+    <details key={exactCode} className="atlas-disclosure atlas-region-index" data-atlas-similar-codes>
+      <summary>番号が似ているツボ（{similarCodes.length}穴）</summary>
+      <ul className="flex flex-wrap gap-2 pb-3">
+        {similarCodes.map(point => (
+          <li key={point.code}>
+            <Link id={`atlas-similar-${point.codeLower}`} data-atlas-point={point.codeLower}
+              href={`/tsubo/${point.codeLower}#acupoint-location`} prefetch={false} className="atlas-index-point">
+              {point.name}<span>{point.code}</span>
+            </Link>
+          </li>
+        ))}
+      </ul>
+    </details>
+  );
+  const recoveryLabel = recoveryKeys && `${recoveryKeys.map(key => selectionLabels[key]).join("・")}の指定を外して${singleRecovery?.name ?? `${recoveredPoints.length}穴`}を見る`;
+  const emptyRegion = totalItems === 0 && hasRegion && bodyMapChoices.find(region => region.name === selectedBodyPart);
+  const emptyResults = totalItems === 0 && (
+    <section id="tsubo-list" data-empty-results ref={resultsRef} tabIndex={-1} aria-label="ツボの検索結果" className="atlas-target tsubo-empty-results">
+      <h3 role="status" aria-atomic="true">
+        {resultTerms.map(term => `「${term}」`).join("と")}{extraPoint ? `に該当する経穴は0件です。${extraPoint.name}は奇穴です。` : "に該当するツボは0件です"}
+      </h3>
+      {extraPoint ? (
+        <Link href={`${extraPoint.href}#extra-point-location`} className="atlas-text-action">{extraPoint.name}の位置図を見る <ArrowRight size={16} aria-hidden="true" /></Link>
+      ) : recoveryLabel ? (
+        singleRecovery ? <Link href={`/tsubo/${singleRecovery.codeLower}#acupoint-diagram`} onNavigate={recoverMatches} prefetch={false} className="atlas-text-action">
+          {recoveryLabel}<ArrowRight size={16} aria-hidden="true" />
+        </Link> :
+          <button type="button" onClick={recoverMatches} className="atlas-text-action">{recoveryLabel}<ArrowRight size={16} aria-hidden="true" /></button>
+      ) : (
+        <>
+          <p>ツボの名前・読み・部位・番号で探し直せます。</p>
+          <div className="flex flex-wrap gap-x-4">
+            <button type="button" onClick={clearSearchQuery} className="atlas-text-action">検索語をクリア</button>
+            {EXAMPLE_SEARCH_TERMS.map(term => <button key={term} type="button" onClick={() => searchExample(term)} className="atlas-text-action">「{term}」で探す</button>)}
+          </div>
+        </>
+      )}
+      {emptyRegion && <a href={`#atlas-group-region-${emptyRegion.id}`} className="tsubo-map-all">
+        {emptyRegion.name}の全{emptyRegion.count}穴を見る <ArrowRight size={16} aria-hidden="true" />
+      </a>}
+      {similarCodeList}
+    </section>
+  );
 
   return (
     <div className="tsubo-search-layout atlas-search-layout">
@@ -379,7 +469,7 @@ export default function TsuboInteractiveClient({ bodyMapChoices, featuredPoints,
         <p id="tsubo-search-examples" className="text-sm text-[#59615D] dark:text-[#A0B0BC] leading-relaxed">
           ツボの名前・読み・部位・経絡・コードで探せます。
         </p>
-        {extraPoint && (
+        {extraPoint && totalItems > 0 && (
           <div className="rounded-lg border border-frame bg-panel-selected px-3">
             <Link href={extraPoint.href} className="atlas-text-action">
               奇穴の索引で{extraPoint.name}（{extraPoint.code}）を見る <ArrowRight size={15} aria-hidden="true" />
@@ -404,9 +494,10 @@ export default function TsuboInteractiveClient({ bodyMapChoices, featuredPoints,
         </div>
         <section id="tsubo-body-filter" hidden={!showBodyMap} aria-label="部位を選択">
           <BodyMapSvg choices={bodyMapChoices} selectedBodyPart={selectedBodyPart} showCounts={regionalBrowse}
+            emptyResults={showBodyMap && emptyResults}
             onSelectBodyPart={part => updateFilters({ selectedBodyPart: part, currentPage: 1 })} />
           <div className="atlas-filter-destinations">
-            {hasRegion && !regionalBrowse && <a href="#tsubo-list" className="tsubo-result-jump">{resultsLinkText}<ArrowRight aria-hidden="true" size={16} /></a>}
+            {totalItems > 0 && hasRegion && !regionalBrowse && <a href="#tsubo-list" className="tsubo-result-jump">{resultsLinkText}<ArrowRight aria-hidden="true" size={16} /></a>}
             {!hasRegion && <a href="#illustrated-points" className="atlas-search-index-link">部位別の索引</a>}
           </div>
         </section>
@@ -419,8 +510,9 @@ export default function TsuboInteractiveClient({ bodyMapChoices, featuredPoints,
               </button>
             ))}
           </div>
+          {showFilters && emptyResults}
           <div className="atlas-filter-destinations">
-            {hasMeridian && <a href="#tsubo-list" className="tsubo-result-jump">{resultsLinkText}<ArrowRight aria-hidden="true" size={16} /></a>}
+            {totalItems > 0 && hasMeridian && <a href="#tsubo-list" className="tsubo-result-jump">{resultsLinkText}<ArrowRight aria-hidden="true" size={16} /></a>}
             <a href="#tsubo-index" className="atlas-search-index-link">経絡別の索引</a>
           </div>
         </section>
@@ -438,9 +530,10 @@ export default function TsuboInteractiveClient({ bodyMapChoices, featuredPoints,
             onChange={event => updateFilters({ onlyPublished: event.target.checked, currentPage: 1 })} />
             主要経穴（{publishedCount}穴）のみ表示</label>
         </details>
+        {!showBodyMap && !showFilters && emptyResults}
         <nav aria-label="症状・一覧・比較" className="dictionary-search-shortcuts">
           {symptomSearch}
-          {!(showBodyMap && hasRegion || showFilters && hasMeridian) &&
+          {totalItems > 0 && !(showBodyMap && hasRegion || showFilters && hasMeridian) &&
             <a href="#tsubo-list" className="atlas-search-index-link">{browsingWithoutFilters ? `全${allPoints.length}穴を見る` : resultsLinkText}</a>}
           {nearbyComparisons && <a href="#nearby-comparisons" className="dictionary-comparison-link"><span>近いツボを比べる</span><small>同じ部位の目印を図で見分ける</small></a>}
           <Link href="/tsubo/compare?empty=1" className="dictionary-comparison-link"><span>ツボを選んで比べる</span><small>名前や番号で2〜3穴を選ぶ</small></Link>
@@ -451,7 +544,7 @@ export default function TsuboInteractiveClient({ bodyMapChoices, featuredPoints,
       {browsingWithoutFilters && <>{featuredPoints}{nearbyComparisons}</>}
 
       {/* 経穴一覧セクション */}
-      <HashTargetDetails
+      {totalItems > 0 && <HashTargetDetails
         className={`atlas-disclosure dictionary-result-disclosure${showResults ? " dictionary-result-disclosure--active" : ""}`}
         summary={browsingWithoutFilters ? `全${allPoints.length}穴の一覧` : "絞り込み結果"}
         open={showResults || allPointsOpen}
@@ -513,25 +606,7 @@ export default function TsuboInteractiveClient({ bodyMapChoices, featuredPoints,
         </div>
 
         {/* 経穴グリッド表示 */}
-        {totalItems === 0 ? (
-          <div className="rounded-2xl border border-[#E5DEC9] bg-white px-4 py-8 text-center dark:border-[#2A3B4A] dark:bg-[#17212A]">
-            <Search aria-hidden="true" className="mx-auto h-7 w-7 text-[#737C77] dark:text-[#8899A6]" />
-            <h3 className="mt-3 text-lg font-bold text-[#232826] dark:text-[#FAF8F5]">
-              {exactCode ? `${exactCode.toUpperCase()}は選択中の条件に含まれません` : "条件に合う経穴が見つかりませんでした"}
-            </h3>
-            {!exactCode && (
-              <>
-                <p className="mt-2 text-sm leading-relaxed text-muted">名前・部位・番号のいずれかで探せます。</p>
-                <div className="mt-4 flex flex-wrap justify-center gap-2">
-                  {!hasSelectionFilters && <button type="button" onClick={clearSearchQuery} className="min-h-11 rounded-xl bg-[#1E3D34] px-4 py-2 text-sm font-semibold text-white hover:bg-[#2B5A46] focus-visible:outline-2 focus-visible:outline-offset-2 dark:bg-[#2B6958]">検索語をクリア</button>}
-                  {EXAMPLE_SEARCH_TERMS.map(term => (
-                    <button key={term} type="button" onClick={() => searchExample(term)} className="ui-button ui-button-outline text-sm">「{term}」で探す</button>
-                  ))}
-                </div>
-              </>
-            )}
-          </div>
-        ) : viewMode === "grid" ? (
+        {viewMode === "grid" ? (
           <div className="atlas-result-grid">
             {paginatedTsubos.map((point) => {
               const indexed = searchIndex.get(point.code);
@@ -590,7 +665,8 @@ export default function TsuboInteractiveClient({ bodyMapChoices, featuredPoints,
                       {point.code}
                     </td>
                     <th scope="row" className="tsubo-table-identity p-3">
-                      <Link href={`/tsubo/${point.codeLower}#acupoint-location`} prefetch={false} className="tsubo-table-point">
+                      <Link id={`tsubo-card-${point.codeLower}`} data-atlas-point={point.codeLower}
+                        href={`/tsubo/${point.codeLower}#acupoint-location`} prefetch={false} className="tsubo-table-point">
                         <span className="tsubo-table-code">{point.code}</span>
                         <span className="tsubo-table-name">{point.name}</span>
                         <span className="tsubo-table-reading">{point.kana}</span>
@@ -611,21 +687,7 @@ export default function TsuboInteractiveClient({ bodyMapChoices, featuredPoints,
           </div>
         )}
 
-        {similarCodes.length > 0 && (
-          <details key={exactCode} className="atlas-disclosure atlas-region-index" data-atlas-similar-codes>
-            <summary>番号が似ているツボ（{similarCodes.length}穴）</summary>
-            <ul className="flex flex-wrap gap-2 pb-3">
-              {similarCodes.map(point => (
-                <li key={point.code}>
-                  <Link id={`atlas-similar-${point.codeLower}`} data-atlas-point={point.codeLower}
-                    href={`/tsubo/${point.codeLower}#acupoint-location`} prefetch={false} className="atlas-index-point">
-                    {point.name}<span>{point.code}</span>
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </details>
-        )}
+        {similarCodeList}
 
         {/* ページネーション */}
         {totalPages > 1 && (
@@ -682,7 +744,7 @@ export default function TsuboInteractiveClient({ bodyMapChoices, featuredPoints,
           </nav>
         )}
       </section>
-      </HashTargetDetails>
+      </HashTargetDetails>}
 
       {!browsingWithoutFilters && nearbyComparisons}
     </div>

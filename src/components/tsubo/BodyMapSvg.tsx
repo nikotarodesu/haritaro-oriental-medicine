@@ -15,10 +15,11 @@ export type BodyMapChoice = {
   examples: { slug: string; name: string; kana: string; code: string; art: ReactNode }[];
 };
 
-export default function BodyMapSvg({ choices, selectedBodyPart, showCounts, onSelectBodyPart }: {
+export default function BodyMapSvg({ choices, selectedBodyPart, showCounts, emptyResults, onSelectBodyPart }: {
   choices: BodyMapChoice[];
   selectedBodyPart: string;
   showCounts: boolean;
+  emptyResults?: ReactNode;
   onSelectBodyPart: (part: string) => void;
 }) {
   const [view, setView] = useState<View>("front");
@@ -58,7 +59,7 @@ export default function BodyMapSvg({ choices, selectedBodyPart, showCounts, onSe
         </div>
       </div>
       <p role="status" className={notice ? "tsubo-map-notice" : "sr-only"}>
-        {notice || (selected ? `${selected.name}を選択。代表的なツボ2穴と、全${selected.count}穴の一覧を表示できます。` : "")}
+        {notice || (selected && !emptyResults ? `${selected.name}を選択。代表的なツボ2穴と、全${selected.count}穴の一覧を表示できます。` : "")}
       </p>
       <div className="tsubo-map-picker">
         <div className="tsubo-map-plate">
@@ -84,7 +85,9 @@ export default function BodyMapSvg({ choices, selectedBodyPart, showCounts, onSe
             </button>
           ))}
         </div>
-        {selected && (
+        {emptyResults ? (
+          <div className="tsubo-map-examples">{emptyResults}</div>
+        ) : selected && (
           <nav className="tsubo-map-examples" aria-label={`${selected.name}のツボ`}>
             <h3>{selected.name}の代表的なツボ</h3>
             <div className="tsubo-map-example-list">

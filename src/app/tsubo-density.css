@@ -158,6 +158,9 @@
 .tsubo-detail-filters input { width: 18px; height: 18px; }
 .tsubo-body-map button { min-height: 44px; }
 .tsubo-result-jump { display: flex; align-items: center; justify-content: center; gap: 10px; min-height: 44px; border-top: 1px solid var(--border-washi); padding-top: 12px; color: var(--accent-readable); font-size: .875rem; font-weight: 600; }
+.tsubo-empty-results { padding: .75rem 1rem; border-inline-start: 3px solid var(--atlas-accent); background: var(--atlas-soft); overflow-wrap: anywhere; }
+.tsubo-empty-results h3 { font-size: 1rem; font-weight: 650; color: var(--atlas-ink); }
+.tsubo-empty-results p { margin-top: .25rem; font-size: .875rem; color: var(--atlas-muted); }
 .tsubo-results-toolbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; }
 .tsubo-point-table :is(th, td) { text-align: start; vertical-align: top; }
 .tsubo-table-point {
