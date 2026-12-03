@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useState } from "react";
 
 type Filters = { query: string; category: string };
+type ReturnPosition = { id: string; href: string; top: number };
 const returnKey = "haritaroReadingIndexReturn";
 
 function fragmentId(url: URL) {
@@ -13,12 +14,10 @@ export function useReadingIndexNavigation(defaultCategory: string, categories: r
   const [filters, setFilters] = useState<Filters>({ query: "", category: defaultCategory });
   const [fragment, setFragment] = useState<{ id: string; filters: Filters; restoringLink: boolean }>();
 
+  const [returnTo, setReturnTo] = useState<ReturnPosition>();
+
   useEffect(() => {
-    let frame = 0;
-    let observer: MutationObserver | undefined;
     function restore() {
-      cancelAnimationFrame(frame);
-      observer?.disconnect();
       const url = new URL(window.location.href);
       const category = url.searchParams.get("category");
       const current = { query: url.searchParams.get("q") ?? "", category: category && categories.includes(category) ? category : defaultCategory };
@@ -26,42 +25,56 @@ export function useReadingIndexNavigation(defaultCategory: string, categories: r
       const saved = window.history.state?.[returnKey];
       const returning = saved?.href === url.href && typeof saved.id === "string";
       setFragment({ id: fragmentId(url), filters: current, restoringLink: returning });
-      if (!returning) return;
-
-      function focusLink() {
-        const link = document.getElementById(saved.id);
-        if (!link) return;
-        observer?.disconnect();
-        const details = link.closest("details");
-        if (details) details.open = true;
-        link.focus({ preventScroll: true });
-        if (Number.isFinite(saved.top) && saved.top >= 0 && saved.top < window.innerHeight - 60) {
-          window.scrollBy({ top: link.getBoundingClientRect().top - saved.top, behavior: "instant" });
-        } else {
-          link.scrollIntoView({ block: "center", behavior: "instant" });
-        }
-      }
-      frame = requestAnimationFrame(() => {
-        frame = requestAnimationFrame(() => {
-          // The article resume list can appear after browser progress is read.
-          observer = new MutationObserver(focusLink);
-          observer.observe(document.body, { childList: true, subtree: true });
-          focusLink();
-        });
-      });
+      setReturnTo(returning ? saved : undefined);
     }
-    frame = requestAnimationFrame(restore);
+    const frame = requestAnimationFrame(restore);
     window.addEventListener("popstate", restore);
     window.addEventListener("hashchange", restore);
     return () => {
       cancelAnimationFrame(frame);
-      observer?.disconnect();
       window.removeEventListener("popstate", restore);
       window.removeEventListener("hashchange", restore);
     };
   }, [defaultCategory, categories]);
 
+  // Wait for React to commit the filtered cards before restoring a specific link.
+  useEffect(() => {
+    if (!returnTo) return;
+    const saved = returnTo;
+    let observer: MutationObserver | undefined;
+    function focusLink() {
+      if (window.location.href !== saved.href) return;
+      const link = document.getElementById(saved.id);
+      if (!link) return;
+      observer?.disconnect();
+      const details = link.closest("details");
+      if (details) details.open = true;
+      link.focus({ preventScroll: true });
+      if (Number.isFinite(saved.top) && saved.top >= 0 && saved.top < window.innerHeight - 60) {
+        window.scrollBy({ top: link.getBoundingClientRect().top - saved.top, behavior: "instant" });
+      } else {
+        link.scrollIntoView({ block: "center", behavior: "instant" });
+      }
+      // Later visits to the same glossary fragment should focus its heading.
+      const state = { ...window.history.state };
+      delete state[returnKey];
+      try { window.history.replaceState(state, ""); } catch { /* Focus already returned. */ }
+    }
+    let frame = requestAnimationFrame(() => {
+      frame = requestAnimationFrame(() => {
+        // Saved reading progress can populate an article resume link after hydration.
+        if (!document.getElementById(saved.id)) {
+          observer = new MutationObserver(focusLink);
+          observer.observe(document.body, { childList: true, subtree: true });
+        }
+        focusLink();
+      });
+    });
+    return () => { cancelAnimationFrame(frame); observer?.disconnect(); };
+  }, [returnTo]);
+
   const updateFilters = useCallback((next: Filters, keepFragment = false) => {
+    setReturnTo(undefined);
     setFilters(next);
     const url = new URL(window.location.href);
     if (next.query) url.searchParams.set("q", next.query); else url.searchParams.delete("q");
