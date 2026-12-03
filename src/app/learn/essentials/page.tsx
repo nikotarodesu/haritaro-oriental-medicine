@@ -216,17 +216,17 @@ export default function EssentialsPage() {
         </nav>
       </div>
 
-      {groups.map(group => (
+      {groups.map((group, groupIndex) => (
         <section key={group.id} id={group.id} className="essentials-group" aria-labelledby={`${group.id}-title`}>
           <h2 id={`${group.id}-title`} className="reader-section-title">{group.title}</h2>
           <div className="essentials-topics">
-            {group.topics.map(topic => (
+            {group.topics.map((topic, topicIndex) => (
               <article key={topic.lectureId} className="essentials-topic">
                 <h3>{topic.question}</h3>
                 <p>{topic.answer}</p>
                 <p className="essentials-example"><strong>身近な例</strong> {topic.example}</p>
                 <div className="essentials-actions">
-                  <details className="essentials-diagram">
+                  <details className="essentials-diagram" open={groupIndex === 0 && topicIndex === 0}>
                     <summary>{topic.term}を図で確認<ChevronDown aria-hidden="true" size={16} /></summary>
                     <StudyDiagram id={`essential-${topic.lectureId}`} diagram={topic.diagram} />
                   </details>

@@ -31,6 +31,7 @@ export type ComparisonPoint = ComparisonChoice & Pick<Tsubo, "bodyPart" | "locat
 };
 
 type SharedForearmNotices = { caution: string; symptomWarning: string; codes: readonly string[] };
+const SEARCH_BATCH = 10;
 
 type CompareProps = {
   choices: readonly ComparisonChoice[];
@@ -105,6 +106,7 @@ export default function CompareClient({ choices, selectedTsubos, origin, unavail
   const swapDialog = useRef<HTMLDialogElement>(null);
 
   const [searchQuery, setSearchQuery] = useState("");
+  const [resultLimit, setResultLimit] = useState(SEARCH_BATCH);
   const [pendingSwapTsubo, setPendingSwapTsubo] = useState<ComparisonChoice | null>(null);
   const [targetReplaceIndex, setTargetReplaceIndex] = useState<number | null>(null);
 
@@ -140,13 +142,28 @@ export default function CompareClient({ choices, selectedTsubos, origin, unavail
     if (!query) return [];
     return choices.filter(t =>
       [t.name, t.kana, t.romaji, t.code, t.meridian].some(field => normalizeSearchText(field).includes(query)),
-    ).slice(0, 10);
+    );
   }, [searchQuery, choices]);
+  const visibleResults = searchResults.slice(0, resultLimit);
+  const nextCount = Math.min(SEARCH_BATCH, searchResults.length - visibleResults.length);
+
+  useEffect(() => {
+    if (resultLimit <= SEARCH_BATCH) return;
+    // Keep Tab on the new candidates when the final "more" button disappears.
+    const buttons = picker.current?.querySelectorAll<HTMLButtonElement>(".tsubo-compare-suggestions button");
+    const next = Array.from(buttons ?? []).slice(resultLimit - SEARCH_BATCH).find(button => !button.disabled);
+    (next ?? document.getElementById("compare-search-count"))?.focus();
+  }, [resultLimit]);
+
+  function updateSearch(query: string) {
+    setSearchQuery(query);
+    setResultLimit(SEARCH_BATCH);
+  }
 
   const changeSelection = (codes: readonly string[], focusResults = false) => {
     setTargetReplaceIndex(null);
     setPendingSwapTsubo(null);
-    setSearchQuery("");
+    updateSearch("");
     focusAfterNavigation.current = focusResults ? "results" : "search";
     startTransition(() => router.replace(comparisonSelectionHref(codes, origin), { scroll: false }));
   };
@@ -192,7 +209,7 @@ export default function CompareClient({ choices, selectedTsubos, origin, unavail
 
   const beginReplacement = (index: number) => {
     setTargetReplaceIndex(index);
-    setSearchQuery("");
+    updateSearch("");
     document.getElementById("compare-search-input")?.focus();
   };
 
@@ -229,7 +246,7 @@ export default function CompareClient({ choices, selectedTsubos, origin, unavail
                 aria-label="比較するツボを検索"
                 aria-describedby={targetReplaceIndex === null ? undefined : "tsubo-compare-replacement-hint"}
                 value={searchQuery}
-                onChange={e => setSearchQuery(e.target.value)}
+                onChange={e => updateSearch(e.target.value)}
                 onKeyDown={handleSearchKey}
                 placeholder="例：合谷、ごうこく、LI4"
               />
@@ -243,26 +260,37 @@ export default function CompareClient({ choices, selectedTsubos, origin, unavail
               </div>
             )}
 
-            {searchResults.length > 0 && (
-              <div className="tsubo-compare-suggestions">
-                {searchResults.map(t => {
-                  const isAlreadySelected = selectedCodes.includes(t.code);
-                  return (
-                    <button
-                      type="button"
-                      key={t.id}
-                      onClick={event => handleSelectTsubo(t, event.currentTarget)}
-                      disabled={isPending || isAlreadySelected}
-                    >
-                      <span>
-                        <strong>{t.name}</strong>
-                        <span className="tsubo-compare-secondary">{t.code} / {t.meridianShort}</span>
-                      </span>
-                      {!isAlreadySelected && <Plus aria-hidden="true" size={16} />}
-                    </button>
-                  );
-                })}
-              </div>
+            {visibleResults.length > 0 && (
+              <>
+                <p id="compare-search-count" role="status" tabIndex={-1} className="text-sm ui-muted">
+                  候補{searchResults.length}件中{visibleResults.length}件を表示
+                </p>
+                <div id="compare-search-results" className="tsubo-compare-suggestions">
+                  {visibleResults.map(t => {
+                    const isAlreadySelected = selectedCodes.includes(t.code);
+                    return (
+                      <button
+                        type="button"
+                        key={t.id}
+                        onClick={event => handleSelectTsubo(t, event.currentTarget)}
+                        disabled={isPending || isAlreadySelected}
+                      >
+                        <span>
+                          <strong>{t.name}</strong>
+                          <span className="tsubo-compare-secondary">{t.code} / {t.meridianShort}</span>
+                        </span>
+                        {!isAlreadySelected && <Plus aria-hidden="true" size={16} />}
+                      </button>
+                    );
+                  })}
+                </div>
+                {nextCount > 0 && (
+                  <button type="button" className="atlas-text-action min-h-11 justify-self-start"
+                    aria-controls="compare-search-results" onClick={() => setResultLimit(resultLimit + SEARCH_BATCH)}>
+                    次の{nextCount}件を表示
+                  </button>
+                )}
+              </>
             )}
 
             {selectedTsubos.length > 0 && (

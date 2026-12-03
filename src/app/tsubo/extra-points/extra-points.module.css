@@ -1,15 +1,18 @@
-.page {
+.page, .diagram {
   --extra-accent: var(--tokiwa-green);
   --extra-figure: #f3ebe0;
   --extra-skin: #ead1bc;
   --extra-line: #8c6652;
   --extra-point: #9e4b20;
+}
+
+.page {
   display: grid;
   gap: clamp(1.5rem, 4vw, 2.25rem);
   max-width: 920px;
 }
 
-:global(.dark) .page {
+:global(.dark) :is(.page, .diagram) {
   --extra-accent: #b3d3c6;
   --extra-figure: #2c3335;
   --extra-skin: #d6b6a1;

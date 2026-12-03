@@ -150,6 +150,11 @@ assert.equal(deepLinks.length, 12);
 const partHrefs = new Set(readingUnits.flatMap(unit => unit.parts.map(part => readingPartHref(part.lectureId))));
 for (const [, href] of deepLinks) assert(partHrefs.has(href), href + ' is a real section in a consolidated lecture');
 assert.equal((essentials.match(/class="essentials-example"/g) || []).length, 12);
-assert.equal((essentials.match(/<details class="essentials-diagram">/g) || []).length, 12);
+const diagrams = [...essentials.matchAll(/<details class="essentials-diagram"([^>]*)>([\s\S]*?)<\/details>/g)];
+assert.equal(diagrams.length, 12);
+assert(diagrams[0][2].includes('夕方に脚がだるい。'), 'The first diagram is the introductory example');
+diagrams.forEach(([, attributes], index) => {
+  assert.equal(attributes.includes(' open=""'), index === 0, 'Only the first example starts open');
+});
 assert.equal((essentials.match(/data-study-diagram="/g) || []).length, 12);
 console.log(`Passed: three public series, the single reading index and legacy bookmarks, 12 examples, diagrams and section links, and ${readingOrder.length} consolidated lectures in index order.`);

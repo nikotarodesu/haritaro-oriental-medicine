@@ -186,7 +186,17 @@ const compare = client('src/app/tsubo/compare/CompareClient.tsx', {
   '@/data/tsubo/atlas/practiceReviews': load('src/data/tsubo/atlas/practiceReviews'),
   '@/components/tsubo/atlas/AtlasLocationCheck': { __esModule: true, default: AtlasLocationCheck },
   '@/utils/search': load('src/utils/search'),
-}, { window: { print() {} }, document: { getElementById: id => ({ focus() { comparisonFocus = id; } }) }, elementFor: node => node.type === 'dialog' ? dialog : {},
+}, {
+  window: { print() {} },
+  document: { getElementById: id => ({ focus() { comparisonFocus = id; } }) },
+  elementFor: node => node.type === 'dialog' ? dialog : {
+    querySelectorAll() {
+      const suggestions = nodes(compare.tree()).find(entry => entry.props.id === 'compare-search-results');
+      return nodes(suggestions).filter(entry => entry.type === 'button').map(entry => ({
+        disabled: entry.props.disabled, focus() { comparisonFocus = entry.key; },
+      }));
+    },
+  },
 });
 const renderComparison = (href = comparisonHref) => {
   comparisonHref = href;
@@ -339,6 +349,25 @@ assert.deepEqual(nodes(positionGrid()).filter(node => node.type === 'svg').map(n
 assert(text(compare.tree()).includes('URLで指定されたツボのうち1穴が見つかりませんでした。'));
 
 const publicAtlas = load('src/data/acupointLookup');
+const catalogChoices = publicAtlas.ACUPOINT_LOOKUP.map(point => ({ ...point, kana: '', romaji: '', meridian: point.meridianShort }));
+const renderCatalogPicker = () => compare.render({ choices: catalogChoices, selectedTsubos: [] });
+const visibleChoices = () => nodes(nodes(compare.tree()).find(node => node.props.id === 'compare-search-results')).filter(node => node.type === 'button');
+renderCatalogPicker();
+compareInput().props.onChange({ target: { value: '膀胱経' } }); renderCatalogPicker();
+assert(text(compare.tree()).includes('候補67件中10件を表示'));
+for (const count of [20, 30, 40, 50, 60, 67]) {
+  const previous = visibleChoices().length;
+  compare.button('次の' + (count - previous) + '件を表示').props.onClick(); renderCatalogPicker();
+  assert.equal(visibleChoices().length, count);
+  assert.equal(comparisonFocus, visibleChoices()[previous].key, 'Keyboard focus moves to the first newly revealed point');
+}
+assert.equal(visibleChoices().at(-1).key, 'bl67');
+assert(!nodes(compare.tree()).some(node => node.props['aria-controls'] === 'compare-search-results'));
+compareInput().props.onChange({ target: { value: '肺経' } }); renderCatalogPicker();
+assert(text(compare.tree()).includes('候補11件中10件を表示'), 'A new search starts with the first batch');
+compareInput().props.onChange({ target: { value: '一致しない語' } }); renderCatalogPicker();
+assert.equal(visibleChoices().length, 0);
+assert(text(compare.tree()).includes('一致するツボが見つかりません'));
 const gorou = client('src/components/GorouWorkstyleChecker.tsx', {
   'next/link': { __esModule: true, default: Link },
   '@/data/acupointLookup': publicAtlas,

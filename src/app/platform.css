@@ -479,6 +479,18 @@
 .platform-results { display: grid; gap: 1.5rem; max-width: 55rem; }
 .platform-result-list { display: grid; gap: .625rem; }
 .platform-result { display: grid; gap: .25rem; padding: .8rem 1rem; }
+.platform-result[data-point] {
+  grid-template-columns: clamp(2.75rem, 8vw, 3.5rem) minmax(0, 1fr);
+  align-items: start;
+  column-gap: clamp(.65rem, 2.5vw, 1rem);
+}
+.platform-result [data-result-thumbnail] { grid-row: 1; }
+.platform-result [data-result-thumbnail] > svg { width: 100%; height: 100%; }
+.platform-result-copy { display: grid; min-width: 0; gap: .25rem; overflow-wrap: anywhere; }
+.platform-result-action {
+  display: inline-flex; align-items: center; gap: .35rem; margin-top: .2rem;
+  color: var(--accent-readable); font-size: .875rem; font-weight: 650;
+}
 .platform-result:hover strong { text-decoration: underline; text-underline-offset: .2em; }
 .platform-result-badge { font-size: .8rem; color: var(--accent-readable); }
 .platform-result-pagination { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem; }
