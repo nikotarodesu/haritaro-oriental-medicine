@@ -115,6 +115,7 @@ export default async function TsuboComparePage({ searchParams }: { searchParams:
       <CompareClient
         choices={comparisonChoices}
         selectedTsubos={selectedTsubos}
+        showFacts={params.section === "facts"}
         origin={origin}
         unavailableCount={unavailableCount}
         sharedDiagram={matchingComparison ? {

@@ -125,7 +125,6 @@ function PracticePageContent() {
 
   // 回答ステート（1問ずつモード用一時選択）
   const [tempSelectedOption, setTempSelectedOption] = useState<string | null>(null);
-  const [isAnswerConfirmed, setIsAnswerConfirmed] = useState(false);
   const [isCardFlipped, setIsCardFlipped] = useState(false);
 
   // 更新サマリーの同期
@@ -158,33 +157,31 @@ function PracticePageContent() {
   }, [values, todayStr]);
 
   // キーボードショートカット（1問ずつモード用：1〜4で選択、Enterで確定）
+  const singleQuestionActive = activeSession?.mode === "one_by_one" && !activeSession.isCompleted;
+  const handleQuizShortcut = useEffectEvent((e: KeyboardEvent) => {
+    if (!activeSession) return;
+    const target = e.target as HTMLElement | null;
+    if (e.defaultPrevented || e.repeat || e.isComposing || e.ctrlKey || e.metaKey || e.altKey || e.shiftKey ||
+      target?.isContentEditable || target?.closest('input, textarea, select, dialog, [role="dialog"]')) return;
+    if (target !== document.body && !target?.closest('[data-practice-question]')) return;
+    const q = activeSession.questions[activeSession.currentIndex];
+    if (!q) return;
+
+    if (["1", "2", "3", "4"].includes(e.key)) {
+      const option = q.options[Number(e.key) - 1];
+      if (!activeSession.answers[q.id] && option) setTempSelectedOption(option.id);
+    } else if (e.key === "Enter" && !target?.closest('button, a[href], summary, [role="button"], [role="link"]')) {
+      e.preventDefault();
+      if (activeSession.answers[q.id]) handleNextQuestion();
+      else if (tempSelectedOption) handleConfirmOneAnswer();
+    }
+  });
   useEffect(() => {
-    if (!activeSession || activeSession.mode !== "one_by_one" || activeSession.isCompleted) return;
-
-    const handleKeyDown = (e: KeyboardEvent) => {
-      const target = e.target as HTMLElement | null;
-      if (e.isComposing || e.ctrlKey || e.metaKey || e.altKey || target?.closest("input, textarea, select, [contenteditable=true]")) return;
-      const q = activeSession.questions[activeSession.currentIndex];
-      if (!q) return;
-
-      if (["1", "2", "3", "4"].includes(e.key)) {
-        const idx = Number(e.key) - 1;
-        if (q.options[idx]) {
-          setTempSelectedOption(q.options[idx].id);
-        }
-      } else if (e.key === "Enter") {
-        e.preventDefault();
-        if (!isAnswerConfirmed && !activeSession.answers[q.id] && tempSelectedOption) {
-          handleConfirmOneAnswer();
-        } else if (isAnswerConfirmed || activeSession.answers[q.id]) {
-          handleNextQuestion();
-        }
-      }
-    };
-
-    window.addEventListener("keydown", handleKeyDown);
-    return () => window.removeEventListener("keydown", handleKeyDown);
-  }, [activeSession, tempSelectedOption, isAnswerConfirmed]);
+    if (!singleQuestionActive) return;
+    const onKey = (event: KeyboardEvent) => handleQuizShortcut(event);
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [singleQuestionActive]);
 
   // ==================== セッション開始ハンドラー ====================
 
@@ -229,7 +226,6 @@ function PracticePageContent() {
     setResumeSession(null);
     setPausedSessions(loadPausedSessions());
     setTempSelectedOption(null);
-    setIsAnswerConfirmed(false);
     setIsCardFlipped(false);
   };
 
@@ -281,7 +277,7 @@ function PracticePageContent() {
   function handleConfirmOneAnswer() {
     if (!activeSession || !tempSelectedOption) return;
     const currentQ = activeSession.questions[activeSession.currentIndex];
-    if (!currentQ) return;
+    if (!currentQ || activeSession.answers[currentQ.id]) return;
 
     const isCorrect = tempSelectedOption === currentQ.correctOptionId;
 
@@ -305,7 +301,6 @@ function PracticePageContent() {
 
     setActiveSession(updatedSession);
     saveActiveSession(updatedSession);
-    setIsAnswerConfirmed(true);
     refreshSummary();
   };
 
@@ -333,7 +328,6 @@ function PracticePageContent() {
         currentIndex: nextIdx,
       });
       setTempSelectedOption(null);
-      setIsAnswerConfirmed(false);
       setIsCardFlipped(false);
     }
   };
@@ -350,7 +344,6 @@ function PracticePageContent() {
       currentIndex: prevIdx,
     });
     setTempSelectedOption(null);
-    setIsAnswerConfirmed(false);
     setIsCardFlipped(false);
   };
 
@@ -467,7 +460,6 @@ function PracticePageContent() {
     setResumeSession(null);
     setPausedSessions(loadPausedSessions());
     setTempSelectedOption(null);
-    setIsAnswerConfirmed(false);
     setIsCardFlipped(false);
     router.replace('/tsubo/practice', { scroll: false });
   };
@@ -730,11 +722,12 @@ function PracticePageContent() {
     // 1問ずつ表示モード
     if (activeSession.mode === "one_by_one") {
       const selectedAns = activeSession.answers[currentQ.id];
-      const isCurrentAnswered = isAnswerConfirmed || !!selectedAns;
-      const isCorrect = isCurrentAnswered && (tempSelectedOption === currentQ.correctOptionId || selectedAns?.isCorrect);
+      const isCurrentAnswered = !!selectedAns;
+      const isCorrect = selectedAns?.isCorrect;
+      const flagged = summary.dueRecords.some(record => record.acupointCode === currentQ.acupointCode && record.skill === currentQ.skill && record.flaggedForReview);
 
       return (
-        <div className="min-h-screen py-6 sm:py-12 px-3 sm:px-6 lg:px-8 max-w-2xl mx-auto space-y-6">
+        <div data-practice-question className="min-h-screen py-6 sm:py-12 px-3 sm:px-6 lg:px-8 max-w-2xl mx-auto space-y-6">
           {/* 上部進捗ヘッダー */}
           <div className="flex items-center justify-between text-xs text-[#737C77]">
             <div className="flex items-center gap-2">
@@ -772,7 +765,7 @@ function PracticePageContent() {
             {/* 選択肢 */}
             <div className="space-y-2 pt-2">
               {currentQ.options.map((opt, idx) => {
-                const isSelected = tempSelectedOption === opt.id || selectedAns?.selectedOptionId === opt.id;
+                const isSelected = (selectedAns?.selectedOptionId ?? tempSelectedOption) === opt.id;
                 const isCorrectOption = opt.id === currentQ.correctOptionId;
 
                 let btnClass = "bg-[#FAF8F5] dark:bg-[#10171F] border-[#E8E1D1] dark:border-[#263542] hover:border-[#1E3D34]";
@@ -793,6 +786,7 @@ function PracticePageContent() {
                     key={opt.id}
                     type="button"
                     disabled={isCurrentAnswered}
+                    aria-pressed={isSelected}
                     onClick={() => setTempSelectedOption(opt.id)}
                     className={`w-full p-3.5 rounded-2xl border text-left text-xs sm:text-sm transition-all flex items-center justify-between gap-3 ${btnClass}`}
                   >
@@ -826,7 +820,7 @@ function PracticePageContent() {
                 <p className="text-xs text-[#232826] dark:text-[#FAF8F5] leading-relaxed whitespace-pre-line">
                   {currentQ.explanation}
                 </p>
-                <div className="pt-1 flex items-center justify-between">
+                <div className="pt-1 flex flex-wrap items-center justify-between gap-x-3">
                   <Link
                     href={`/tsubo/${currentQ.acupointCode.toLowerCase()}`}
                     target="_blank"
@@ -836,11 +830,15 @@ function PracticePageContent() {
                   </Link>
                   <button
                     type="button"
-                    onClick={() => toggleFlagForReview(currentQ.acupointCode, currentQ.skill)}
-                    className="text-[11px] hover:underline flex items-center gap-1"
+                    aria-pressed={flagged}
+                    onClick={() => {
+                      toggleFlagForReview(currentQ.acupointCode, currentQ.skill);
+                      refreshSummary();
+                    }}
+                    className="min-h-11 shrink-0 text-xs hover:underline flex items-center gap-1"
                   >
-                    <Bookmark className="w-3 h-3" />
-                    <span>要復習に追加</span>
+                    <Bookmark aria-hidden="true" className={`w-4 h-4 ${flagged ? "fill-current" : ""}`} />
+                    <span>{flagged ? "要復習に登録済み（解除）" : "要復習に追加"}</span>
                   </button>
                 </div>
               </div>

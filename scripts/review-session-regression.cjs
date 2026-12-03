@@ -144,7 +144,7 @@ function client(relative) {
     if (name.startsWith('@/')) return load('src/' + name.slice(2));
     return require(name);
   };
-  vm.runInNewContext(compiled, { exports, require: localRequire, window: browser, URLSearchParams, Date, console,
+  vm.runInNewContext(compiled, { exports, require: localRequire, window: browser, URLSearchParams, Date, console, requestAnimationFrame: action => action(),
     document: { getElementById: value => value === 'practice-reviews' ? { scrollIntoView() {}, focus() { focusedPracticeList = true; } } : null },
     crypto: { randomUUID: () => `00000000-0000-4000-8000-${String(uuid++).padStart(12, '0')}` }, setTimeout, clearTimeout });
   return exports.default;
@@ -252,6 +252,12 @@ button(questions[1].options[0]).props.onClick(); render();
 mount();
 assert(nodes(tree).some(node => node.type === 'button' && node.props['aria-pressed'] && text(node).includes(questions[1].options[0])), 'unsubmitted selection returns on the same question');
 assert(text(tree).includes('2 / 3'));
+const resumeCurrent = nodes(tree).find(node => node.type === Link && node.props.href === '#learning-review-practice');
+assert.equal(text(resumeCurrent), '2問目から続ける');
+const alternateSets = nodes(tree).find(node => node.type === 'details' && text(node).includes('別の問題セットを始める'));
+assert(alternateSets && !alternateSets.props.open);
+assert(nodes(alternateSets).some(node => node.type === 'button' && text(node) === '未回答の確認問題を解く'));
+assert(nodes(tree).indexOf(resumeCurrent) < nodes(tree).indexOf(alternateSets));
 button('回答を確定').props.onClick(); render();
 button('次の問題へ').props.onClick(); render();
 button(questions[2].options[0]).props.onClick(); render();
@@ -465,6 +471,30 @@ render();
 assert(!nodes(tree).some(node => node.type === 'button' && text(node).includes('間違えた問題')));
 assert.deepEqual(activityLinks(), []);
 setLearningStorageAdapter(null);
+
+// Moving through a lecture's radio choices must not grade them or affect review history.
+const ReadingCheck = client('src/components/curriculum/ReadingUnitCheck.tsx');
+const [readingQuestion] = load('src/data/publicLectures/readingUnitQuestions').READING_UNIT_QUESTIONS;
+const readingElement = ReadingCheck({ unitId: 'getting-started', questions: [readingQuestion] }).props.children[0];
+function renderReading() { cursor = 0; tree = readingElement.type(readingElement.props); }
+function choices() { return nodes(tree).filter(node => node.type === 'input' && node.props.type === 'radio'); }
+hooks = []; progress.quizResults = {}; answersSaved = 0;
+renderReading();
+assert(button('回答を確定').props.disabled);
+choices()[0].props.onChange(); renderReading();
+choices()[1].props.onChange(); renderReading();
+assert.equal(answersSaved, 0);
+const confirm = button('回答を確定').props.onClick;
+confirm(); confirm(); renderReading();
+assert.equal(answersSaved, 1, 'Double activation saves one attempt');
+assert(choices().every(option => option.props.disabled));
+hooks = []; renderReading();
+assert(choices()[1].props.checked, 'A saved answer remains graded after a visit');
+button('もう一度解く').props.onClick(); renderReading();
+assert(button('回答を確定').props.disabled && !choices().some(option => option.props.checked));
+assert.equal(answersSaved, 1);
+choices()[0].props.onChange(); renderReading(); button('回答を確定').props.onClick(); renderReading();
+assert.equal(answersSaved, 2, 'An explicitly confirmed retry adds one new attempt');
 
 // Execute the actual lecture key handler, extracted with the TypeScript AST.
 const readerFile = path.join(root, 'src/components/curriculum/CurriculumLectureReader.tsx');

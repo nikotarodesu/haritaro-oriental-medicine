@@ -187,7 +187,7 @@ const compare = client('src/app/tsubo/compare/CompareClient.tsx', {
   '@/components/tsubo/atlas/AtlasLocationCheck': { __esModule: true, default: AtlasLocationCheck },
   '@/utils/search': load('src/utils/search'),
 }, {
-  window: { print() {} },
+  window: { print() {}, location: { hash: '' } },
   document: { getElementById: id => ({ focus() { comparisonFocus = id; } }) },
   elementFor: node => node.type === 'dialog' ? dialog : {
     querySelectorAll() {
@@ -213,6 +213,22 @@ const comparePicker = () => nodes(compare.tree()).find(node => node.type === 'de
 const caseLinks = () => nodes(compare.tree()).filter(node => node.props?.['data-analytics-action'] === 'compare_case');
 assert.equal(locationCheck().props.question.answerCode, 'LI4');
 assert.equal(locationCheck().props.reviewQuestion.href, '/tsubo/compare?a=li4&b=lr3#review-atlas-pair-li4-lr3');
+// A page fragment can change between opening a review question and answering it.
+for (const fromReview of [false, true]) {
+  const quizWindow = { location: { hash: fromReview ? '#review-atlas-pair-li4-lr3' : '' }, addEventListener() {}, removeEventListener() {} };
+  const quiz = client('src/components/tsubo/atlas/AtlasLocationCheck.tsx', {
+    'next/link': { __esModule: true, default: Link },
+    '@/contexts/LearningSyncContext': { useLearningSync: () => ({ ready: true }) },
+    '@/utils/analytics': { trackEvent() {} },
+    '@/utils/practiceReview': { ...load('src/utils/practiceReview'), recordPracticeReviewAnswer() {} },
+  }, { window: quizWindow });
+  quiz.render(locationCheck().props);
+  quizWindow.location.hash = '#tsubo-compare-result-title';
+  quiz.button('合谷').props.onClick();
+  quiz.render(locationCheck().props);
+  assert.equal(nodes(quiz.tree()).some(node => node.type === Link && text(node) === '復習一覧に戻る'), fromReview);
+  quiz.unmount();
+}
 assert.equal(caseLinks()[0]?.props.href, '/cases/case-01-headache-liver-fire');
 assert(!comparePicker().props.open, 'A preselected pair shows both locations immediately');
 assert.equal(scroll().props.tabIndex, 0, 'The two-direction scrolling region is reachable by keyboard');
@@ -250,10 +266,11 @@ assert(!compareNodes.find(node => node.type === 'details' && node.props?.classNa
 assert.deepEqual(nodes(positionGrid()).filter(node => node.type === 'svg').map(node => node.props['aria-label']), ['合谷', '太衝']);
 assert(itemRows().every(row => mobilePointNames(row) === '合谷,太衝'), 'Every item labels both points in the narrow layout');
 const testSharedDiagram = React.createElement('svg', { role: 'img', 'aria-label': '共通の位置図' });
-compare.render({ choices: TSUBOS, selectedTsubos: TSUBOS, sharedDiagram: {
+compare.render({ choices: TSUBOS, selectedTsubos: TSUBOS, showFacts: true, sharedDiagram: {
   figure: testSharedDiagram, guideHref: '/tsubo/compare/pc6-pc5-pc4', guideLabel: 'この図の目印・出典を見る',
 } });
 assert(nodes(compare.tree()).includes(testSharedDiagram));
+assert(nodes(compare.tree()).some(node => node.type === 'details' && node.props.className.includes('tsubo-compare-facts') && node.props.open), 'A comparison guide can open the facts at its destination');
 assert.equal(nodes(positionGrid()).filter(node => node.type === 'svg').length, 0, 'A shared chart replaces the repeated small SVGs');
 assert(nodes(compare.tree()).some(node => node.props?.href === '/tsubo/compare/pc6-pc5-pc4'));
 renderComparison();

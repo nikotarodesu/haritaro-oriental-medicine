@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { useLearningSync } from "@/contexts/LearningSyncContext";
 import type { AtlasLocationQuestion } from "@/data/tsubo/atlas/types";
@@ -18,10 +18,20 @@ export default function AtlasLocationCheck({ question, reviewQuestion, options, 
   const selected = answer?.code ?? null;
   const started = useRef(false);
   const anchor = practiceReviewAnchor(reviewQuestion.id);
+  const fromReview = useRef(false);
+
+  useEffect(() => {
+    function rememberReviewEntry() {
+      if (window.location.hash === `#${anchor}`) fromReview.current = true;
+    }
+    rememberReviewEntry();
+    window.addEventListener("hashchange", rememberReviewEntry);
+    return () => window.removeEventListener("hashchange", rememberReviewEntry);
+  }, [anchor]);
 
   function choose(code: string) {
     if (!ready || selected === code) return;
-    setAnswer({ code, retry: answer?.retry || window.location.hash === `#${anchor}` });
+    setAnswer({ code, retry: fromReview.current || window.location.hash === `#${anchor}` });
     recordPracticeReviewAnswer(reviewQuestion, code === question.answerCode);
     if (!started.current) {
       started.current = true;

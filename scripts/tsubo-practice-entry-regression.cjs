@@ -121,12 +121,22 @@ function createHarness(queryString) {
   const alerts = [];
   const analytics = [];
   const values = {};
+  const body = { closest: () => null };
+  const listeners = new Map();
+  const quizWindow = {
+    addEventListener(name, handler) { listeners.set(name, handler); },
+    removeEventListener(name, handler) { if (listeners.get(name) === handler) listeners.delete(name); },
+  };
   const mockReact = { ...React,
     useState(initial) { const index = stateIndex++; if (!(index in states)) states[index] = typeof initial === 'function' ? initial() : initial; return [states[index], value => { states[index] = typeof value === 'function' ? value(states[index]) : value; }]; },
     useRef(initial) { const index = stateIndex++; if (!(index in states)) states[index] = { current: initial }; return states[index]; },
     useMemo: fn => fn(),
     useCallback: fn => fn,
-    useEffectEvent: fn => fn,
+    useEffectEvent(fn) {
+      const ref = mockReact.useRef(fn);
+      ref.current = fn;
+      return (...args) => ref.current(...args);
+    },
     useEffect(fn, deps) {
       const index = effectIndex++;
       if (!dependencies[index] || deps.some((value, i) => value !== dependencies[index][i])) {
@@ -154,7 +164,7 @@ function createHarness(queryString) {
     '@/components/design/PageIntro': { __esModule: true, default: ({ title, description, children, headingLevel = 'h1' }) => React.createElement('header', null, React.createElement(headingLevel, null, title), description, children) },
   };
   const localRequire = id => Object.hasOwn(stubs, id) ? stubs[id] : id.startsWith('@/') ? load('src/' + id.slice(2)) : require(id);
-  vm.runInNewContext(output, { exports, require: localRequire, crypto, Date, window: browser, localStorage,
+  vm.runInNewContext(output, { exports, require: localRequire, crypto, Date, window: quizWindow, document: { body }, localStorage,
     alert: message => alerts.push(message), confirm: () => true,
     setTimeout(fn) { const timer = { fn, cancelled: false }; timers.push(timer); return timer; },
     clearTimeout(timer) { timer.cancelled = true; }, console }, { filename: 'PracticeClient.tsx' });
@@ -180,6 +190,13 @@ function createHarness(queryString) {
   return {
     render, alerts, analytics,
     text: () => textOf(tree),
+    press(key, target = body) {
+      render();
+      let prevented = false;
+      listeners.get('keydown')?.({ key, target, preventDefault() { prevented = true; } });
+      render();
+      return prevented;
+    },
     click(label, courseTitle) {
       let found;
       visit(tree, element => {
@@ -304,6 +321,29 @@ harness.click('復習ホームに戻る');
 assert(harness.text().includes('十四経脈の小テストを始める'));
 assert(!harness.text().includes('レッスン完了！'));
 assert.equal(study.loadActiveSession(), null);
+study.resetAllStudyData();
+const quizValues = {};
+bridge.setLearningStorageAdapter({ owner: 'keyboard-test', values: () => quizValues, set: (key, value) => { quizValues[key] = value; } });
+const keyboardSession = session('keyboard', 'meridian_lung', false, 'one_by_one');
+study.saveActiveSession(keyboardSession);
+harness = createHarness(''); harness.render();
+const keyboardQuestion = keyboardSession.questions[keyboardSession.currentIndex];
+const buttonTarget = { closest: selector => selector.includes('[data-practice-question]') || selector.includes('button') };
+const wrongIndex = keyboardQuestion.options.findIndex(option => option.id !== keyboardQuestion.correctOptionId);
+harness.press(String(wrongIndex + 1));
+assert.equal(harness.press('Enter', buttonTarget), false, 'A focused control keeps its native activation');
+assert.equal(study.loadActiveSession().answers[keyboardQuestion.id], undefined, 'Enter on another button does not grade the pending choice');
+assert.equal(harness.press('Enter'), true);
+assert.equal(study.loadActiveSession().answers[keyboardQuestion.id].isCorrect, false);
+harness.press(String(keyboardQuestion.options.findIndex(option => option.id === keyboardQuestion.correctOptionId) + 1));
+assert(harness.text().includes('不正解'), 'Number shortcuts cannot change feedback after grading');
+harness.click('要復習に追加');
+assert(harness.text().includes('要復習に登録済み（解除）'));
+assert.equal(study.getDueReviewRecords().filter(record => record.flaggedForReview).length, 1);
+harness = createHarness(''); harness.render();
+harness.click('要復習に登録済み（解除）');
+assert(harness.text().includes('要復習に追加'));
+assert.equal(study.getDueReviewRecords().filter(record => record.flaggedForReview).length, 0);
 study.resetAllStudyData();
 bridge.setLearningStorageAdapter(null);
 assert.equal(study.savePausedSession(old), false);

@@ -113,7 +113,7 @@ function ReviewWorkspace({ owner, compact, readingQuestions, practiceQuestions }
   const weakCount = weak.length + weakPractice.length;
   const firstPractice = !lastVisitedLectureId && !session && !hasCaseHistory && !practice.length
     && !quizHistory.length && !revisedQuestionCount && !Object.keys(quizResults).length && !Object.values(completedLectures).some(Boolean);
-  const reviewHeading = firstPractice ? '確認問題' : dueCount ? '今日の復習' : weakCount ? '間違えた問題を見直す' : '次に解く問題';
+  const reviewHeading = session ? '進行中の復習' : firstPractice ? '確認問題' : dueCount ? '今日の復習' : weakCount ? '間違えた問題を見直す' : '次に解く問題';
   const dailyLabel = dueCount ? `今日の復習：${dueCount}問`
     : firstPractice ? '最初の確認問題を解く' : '未回答の確認問題を解く';
   const reviewDescription = firstPractice
@@ -246,8 +246,9 @@ function ReviewWorkspace({ owner, compact, readingQuestions, practiceQuestions }
   const questionsForFilter = practiceFilter === 'weak' ? weak : due.slice(0, 10);
   const mainAction = 'min-h-11 rounded-xl bg-[#1E3D34] p-3 text-left text-white';
   const secondaryAction = 'min-h-11 rounded-xl bg-white p-3 text-left text-[#1E3D34] dark:bg-[#17212A] dark:text-[#83BEA8]';
-  const reviewControls = <>
-      {!compact && !session && <p className="text-sm leading-relaxed ui-muted">{reviewDescription}</p>}
+  const lectureLink = !compact && <Link href={lastVisitedLectureId ? `/curriculum/${lastVisitedLectureId}` : '/learn/lectures/getting-started'}
+    className="ui-text-link inline-flex min-h-11 items-center text-sm">{lastVisitedLectureId ? '前回の講義を読む' : '第1講を読む'}</Link>;
+  const startChoices = (
       <div className={`grid grid-cols-1 ${compact ? 'sm:grid-cols-2' : 'sm:grid-cols-3'} gap-3 text-sm`}>
         {dueCount > 0 && <button type="button" onClick={startDailyReview} className={mainAction}>{dailyLabel}</button>}
         {weakCount > 0 && <button type="button" onClick={startWeakReview} className={dueCount ? secondaryAction : mainAction}>間違えた問題：{weakCount}問</button>}
@@ -255,12 +256,27 @@ function ReviewWorkspace({ owner, compact, readingQuestions, practiceQuestions }
           <button type="button" onClick={startDailyReview} className={weakCount ? secondaryAction : mainAction}>{dailyLabel}</button>
         )}
         {compact && dueCount === 0 && weakCount === 0 && unlearned.length === 0 && <p className="p-3 ui-muted">復習日を迎えた問題はありません。</p>}
-        {!compact && (
-          <Link href={lastVisitedLectureId ? `/curriculum/${lastVisitedLectureId}` : '/learn/lectures/getting-started'} className="inline-flex min-h-11 items-center rounded-xl bg-white dark:bg-[#17212A] p-3 text-[#1E3D34] dark:text-[#83BEA8]">
-            {lastVisitedLectureId ? '前回の講義を読む' : '第1講を読む'}
-          </Link>
-        )}
+        {!session && lectureLink}
       </div>
+  );
+  const reviewControls = session ? <>
+    <Link href="#learning-review-practice" prefetch={false} onNavigate={event => {
+      const question = document.getElementById('learning-review-practice');
+      if (!question) return;
+      event.preventDefault();
+      if (window.location.hash !== '#learning-review-practice') window.history.pushState(null, '', '#learning-review-practice');
+      question.scrollIntoView({ block: 'start', behavior: 'instant' });
+      question.focus({ preventScroll: true });
+    }} className={`${mainAction} inline-flex items-center text-sm`}>{index + 1}問目から続ける</Link>
+    {(dueCount > 0 || weakCount > 0 || unlearned.length > 0) && <details key={session.id} className="review-support-detail">
+      <summary>別の問題セットを始める</summary>
+      <p className="pb-2 text-sm ui-muted">新しいセットを始めると、今のセットは終了します。確定した回答は履歴に残ります。</p>
+      {startChoices}
+    </details>}
+    {lectureLink}
+  </> : <>
+    {!compact && <p className="text-sm leading-relaxed ui-muted">{reviewDescription}</p>}
+    {startChoices}
   </>;
   const reviewSupport = <div className="review-support space-y-3">
       {isMounted && quizHistory.length > 0 && <details className="review-support-detail"><summary>最近の回答・復習履歴（{quizHistory.length}件）</summary><ol className="space-y-2">{quizHistory.slice(-10).reverse().map((record, i) => <li key={`${record.questionId}-${record.answeredAt}-${i}`} className="border-t pt-2"><Link href={record.practiceHref ? restoreLegacyExerciseHref(record.practiceHref) : `/curriculum/${record.lectureId}`} className="underline">{record.lectureTitle}</Link>：{record.isCorrect ? '正解' : '要復習'}<br/><time dateTime={record.answeredAt} className="text-xs">{new Date(record.answeredAt).toLocaleString('ja-JP')}</time></li>)}</ol><p className="text-xs mt-2">現在の出題内容と一致する回答を復習予定に使用します。</p></details>}

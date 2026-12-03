@@ -36,6 +36,7 @@ const SEARCH_BATCH = 10;
 type CompareProps = {
   choices: readonly ComparisonChoice[];
   selectedTsubos: readonly ComparisonPoint[];
+  showFacts?: boolean;
   origin?: ComparisonPairOrigin;
   unavailableCount?: number;
   sharedDiagram?: { figure: ReactNode; guideHref: string; guideLabel: string };
@@ -98,7 +99,7 @@ function renderNotices(points: readonly ComparisonPoint[], field: "caution" | "s
   );
 }
 
-export default function CompareClient({ choices, selectedTsubos, origin, unavailableCount = 0, sharedDiagram, sharedForearmNotices }: CompareProps) {
+export default function CompareClient({ choices, selectedTsubos, showFacts = false, origin, unavailableCount = 0, sharedDiagram, sharedForearmNotices }: CompareProps) {
   const router = useRouter();
   const [isPending, startTransition] = useTransition();
   const focusAfterNavigation = useRef<"search" | "results" | null>(null);
@@ -109,6 +110,14 @@ export default function CompareClient({ choices, selectedTsubos, origin, unavail
   const [resultLimit, setResultLimit] = useState(SEARCH_BATCH);
   const [pendingSwapTsubo, setPendingSwapTsubo] = useState<ComparisonChoice | null>(null);
   const [targetReplaceIndex, setTargetReplaceIndex] = useState<number | null>(null);
+
+  useEffect(() => {
+    if (!showFacts || window.location.hash !== "#tsubo-compare-facts-title") return;
+    const frame = window.requestAnimationFrame(() => {
+      document.getElementById("tsubo-compare-facts-title")?.focus({ preventScroll: true });
+    });
+    return () => window.cancelAnimationFrame(frame);
+  }, [showFacts]);
 
   useEffect(() => {
     const dialog = swapDialog.current;
@@ -359,8 +368,8 @@ export default function CompareClient({ choices, selectedTsubos, origin, unavail
               ))}
             </ul>
             {sharedDiagram && <Link href={sharedDiagram.guideHref} className="tsubo-compare-guide-link atlas-text-action">{sharedDiagram.guideLabel}<ArrowRight aria-hidden="true" size={15} /></Link>}
-            <details className="tsubo-compare-facts atlas-disclosure">
-              <summary id="tsubo-compare-facts-title">注意点・経絡・出典を比べる</summary>
+            <details className="tsubo-compare-facts atlas-disclosure" open={showFacts}>
+              <summary id="tsubo-compare-facts-title" className="atlas-target">注意点・経絡・出典を比べる</summary>
               <div className="tsubo-compare-notices">
                 <section aria-labelledby="tsubo-compare-triage-title">
                   <h3 id="tsubo-compare-triage-title">受診の目安</h3>

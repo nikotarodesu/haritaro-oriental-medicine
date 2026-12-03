@@ -239,7 +239,7 @@ export default async function ReadingLecturePage({ params }: Props) {
               <span className="lecture-check-count">{questions.length}問</span>
               <ChevronDown aria-hidden="true" />
             </summary>
-            <p className="text-sm ui-muted">答えを選ぶと解説を読めます。</p>
+            <p className="text-sm ui-muted">答えを選び、「回答を確定」を押すと解説を読めます。</p>
             <ReadingUnitCheck key={unit.slug} unitId={unit.slug} questions={questions} />
           </details>
         </section>

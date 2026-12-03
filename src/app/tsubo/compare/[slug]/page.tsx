@@ -121,7 +121,7 @@ export default async function ComparisonGuidePage({ params }: Props) {
       <nav className={styles.related} aria-labelledby="comparison-related">
         <h2 id="comparison-related" className="atlas-section-title">続けて比べる</h2>
         <ul role="list">
-          <li><Link href={comparisonSelectionHref(points.map(({ code }) => code))} className="atlas-text-action" prefetch={false}>この3穴の注意点・経絡を比べる</Link></li>
+          <li><Link href={`${comparisonSelectionHref(points.map(({ code }) => code))}&section=facts#tsubo-compare-facts-title`} className="atlas-text-action" prefetch={false}>この3穴の注意点・経絡を比べる</Link></li>
           {ATLAS_COMPARISON_GUIDES.filter(({ id }) => id !== guide.id).map(({ href, title }) => (
             <li key={href}><Link href={href} className="atlas-text-action" prefetch={false}>{title}</Link></li>
           ))}
