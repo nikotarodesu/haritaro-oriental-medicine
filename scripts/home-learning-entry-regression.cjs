@@ -75,7 +75,7 @@ for (const [code, name, reading] of [['st36', '足三里', 'あしさんり'], [
 assert(home.indexOf(figure) < home.indexOf('role="search"'), 'The featured hand opens the homepage before search and the learning paths');
 const collection = JSON.parse(home.match(/<script type="application\/ld\+json">(.*?)<\/script>/)[1]);
 assert.equal(collection.name, '東洋医学を学ぶ');
-assert.match(home, /361のツボを図で調べ、講義と模擬症例で学べます。/);
+assert.match(home, /全361穴の図鑑・講義・模擬症例/);
 assert.equal(collection.description, load('src/config/series').PLATFORM_DESCRIPTION, 'The collection keeps the existing site description');
 assert.equal(collection.isPartOf['@id'], 'https://www.haritaro.jp/#website');
 assert.deepEqual(collection.mainEntity.itemListElement.map(item => [new URL(item.url).pathname, item.name]), destinationPairs);
@@ -89,8 +89,10 @@ const { readingLectureMerges } = load('src/data/publicLectures/readingLectureMer
 for (const href of [readingUnits[0].href, '/learn/essentials', '/diagnosis', '/articles', '/curriculum']) assert(reading.includes('href="' + href + '"'), href);
 const ReadingStart = load('src/components/curriculum/PublicReadingStart').default;
 assert.match(reading, /第1講を読む/);
-assert(reading.indexOf('第1講を読む') < reading.indexOf('講義から選ぶ'));
-assert(reading.indexOf('講義から選ぶ') < reading.indexOf('要点を図で見る'));
+const chooseLectureLabel = `全${readingUnits.length}講から選ぶ`;
+assert(reading.includes('href="#learn-courses-heading"') && reading.includes('id="learn-courses-heading"'));
+assert(reading.indexOf('第1講を読む') < reading.indexOf(chooseLectureLabel));
+assert(reading.indexOf(chooseLectureLabel) < reading.indexOf('要点を図で見る'));
 assert(reading.includes('疲れを例に、東洋医学の見立てを学ぶ'));
 assert(reading.includes('href="/learn/review"') && reading.includes('確認問題と復習'));
 assert(reading.includes('講義・読み物・演習の全目次'));

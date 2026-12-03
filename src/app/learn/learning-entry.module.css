@@ -14,8 +14,15 @@
   background: transparent;
 }
 
-.options:global(.learning-options) {
-  margin-block: 0;
+.options {
+  display: grid;
+  gap: .65rem;
+}
+
+@media (min-width: 40rem) {
+  .options {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
 }
 
 .options .primaryOption {
@@ -35,6 +42,7 @@
 }
 
 .options .secondaryOption {
+  grid-column: auto;
   background: transparent;
 }
 
@@ -44,11 +52,22 @@
   color: var(--learn-ink);
 }
 
-.reviewLink {
-  display: inline-flex;
+.supplementaryOptions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 1.25rem;
+  margin-block-start: .35rem;
+}
+
+.supplementaryOptions > a {
   align-items: center;
   min-height: 44px;
-  margin-block-start: .5rem;
+  font-size: .9375rem;
+}
+
+.supplementaryOptions > a > svg {
+  width: 16px;
+  height: 16px;
 }
 
 .contents {
@@ -71,6 +90,15 @@
   display: grid;
   align-items: start;
   gap: 1rem;
+}
+
+@media (max-width: 39.999rem) {
+  .lectureOverview :global(.lecture-index-description) {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    overflow: hidden;
+  }
 }
 
 @media (min-width: 60rem) {

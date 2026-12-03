@@ -27,7 +27,7 @@ export default function PublicLectureIndex({ series, openFirstChapter = false, e
                   <Link className="lecture-index-link flex min-h-11 items-center justify-between gap-3 border-t border-divider py-2.5 text-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent" href={entry.href} prefetch={false}>
                     <span className="min-w-0">
                       <strong className="block font-semibold underline underline-offset-4">{entry.title}</strong>
-                      <span className="mt-1 block text-sm leading-[1.75] text-muted">{entry.description}</span>
+                      <span className="lecture-index-description mt-1 block text-sm leading-[1.75] text-muted">{entry.description}</span>
                     </span>
                     <ArrowRight aria-hidden="true" className="h-4 w-4 shrink-0" />
                   </Link>

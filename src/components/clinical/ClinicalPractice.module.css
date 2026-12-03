@@ -24,12 +24,27 @@
   text-wrap: balance;
 }
 
+.heroKicker {
+  display: block;
+  margin-bottom: .25rem;
+  color: var(--clinical-ink);
+  font-size: .875rem;
+  font-weight: 700;
+}
+
 .hero > div > p {
   max-width: 26em;
   margin-top: .75rem;
   color: var(--text-secondary);
   line-height: 1.85;
   text-wrap: balance;
+}
+
+.caseActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .5rem;
+  margin-top: 1rem;
 }
 
 .casePreview {
@@ -97,6 +112,12 @@
   min-width: 0;
   margin: 0;
   text-wrap: pretty;
+}
+
+@media (max-width: 35.999rem) {
+  .caseActions > a {
+    width: 100%;
+  }
 }
 
 .section, .mini, .reading {
@@ -515,7 +536,7 @@
   }
 
   .exerciseGrid {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
   .exerciseCard {

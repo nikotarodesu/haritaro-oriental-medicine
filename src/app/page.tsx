@@ -29,7 +29,7 @@ export default function HomePage() {
         <Link href="/tsubo/li4" className="platform-feature" aria-labelledby="platform-feature-name platform-feature-action">
           <span className="platform-feature-art">
             <PointPenPortrait code="li4" className="platform-hand-art" cover
-              sizes="(max-width: 700px) 39vw, (max-width: 1150px) 23vw, 300px"
+              sizes="(max-width: 360px) 96px, (width < 44rem) clamp(102px, 29vw, 130px), (max-height: 52rem) min(23vw, 208px), min(23vw, 283px)"
               alt="右手の甲。人差し指につながる骨の中央から少し親指側にある合谷を朱の点で示しています。" />
           </span>
           <span className="platform-feature-label">
@@ -38,12 +38,12 @@ export default function HomePage() {
             <span className="platform-feature-reading">ごうこく</span>
           </span>
           <span className="platform-feature-caption">
-            <span>親指と人差し指の骨の間に、谷を見つける。</span>
+            <span>親指と人差し指の骨の間</span>
             <span id="platform-feature-action" className="platform-feature-link">位置図を見る <ArrowRight aria-hidden="true" /></span>
           </span>
         </Link>
         <div className="platform-hero-tools">
-          <p className="platform-intro-text">361のツボを図で調べ、講義と模擬症例で学べます。</p>
+          <p className="platform-intro-text">全361穴の図鑑・講義・模擬症例</p>
           <PlatformSearchForm placeholder="合谷、肩こり、陰陽" />
           <Link href="/symptoms" className="platform-general-guide">
             <span className="platform-general-label">一般向け</span>

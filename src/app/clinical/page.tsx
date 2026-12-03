@@ -41,8 +41,9 @@ const checks = [
   },
 ] as const;
 
+const caseCatalog = { ...ALL_NAV_ITEMS.cases, label: `全${CASE_STUDY_DESCRIPTORS.length}例から選ぶ` };
+
 const exercises = [
-  { ...ALL_NAV_ITEMS.cases, label: '模擬症例を一覧で見る', description: `${CASE_STUDY_DESCRIPTORS.length}例から、訴えや難易度を見て選べます。` },
   { ...ALL_NAV_ITEMS.simulator, label: '弁証（所見から見立てる）', description: '3つの模擬症例を6段階で検討します。条件を変え、見立てを見直します。' },
   { ...ALL_NAV_ITEMS.haiketsu, label: '配穴を練習する', description: 'ツボを組み合わせ、選んだ理由を書きます。' },
 ];
@@ -83,7 +84,7 @@ const schema = {
   publisher: { '@id': SITE_ORIGIN + '/#organization' },
   mainEntity: {
     '@type': 'ItemList',
-    itemListElement: [...exercises, ...checks].map((item, index) => ({
+    itemListElement: [caseCatalog, ...exercises, ...checks].map((item, index) => ({
       '@type': 'ListItem', position: index + 1, name: item.label, url: SITE_ORIGIN + item.href,
     })),
   },
@@ -97,22 +98,23 @@ export default function ClinicalLandingPage() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema).replace(/</g, '\\u003c') }} />
       <header className={styles.hero}>
         <div>
-          <h1 id="clinical-series-heading">はり太郎の臨床演習</h1>
-          <p>鍼灸学生・鍼灸師向けの教材です。模擬症例を読み、訴えと四診の所見から、見立てとツボの組み合わせを考えます。</p>
-          <CaseStudyResume studies={CASE_STUDY_DESCRIPTORS} className="mt-4" fallback={firstCaseHref && (
-            <div className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-1 print:hidden">
+          <span className={styles.heroKicker}>臨床演習 · 鍼灸学生・鍼灸師向け</span>
+          <h1 id="clinical-series-heading">症例で練習する</h1>
+          <p>架空の症例を読み、所見から見立てとツボの組み合わせを考えます。</p>
+          <div className={`${styles.caseActions} print:hidden`}>
+            <CaseStudyResume studies={CASE_STUDY_DESCRIPTORS} className="w-full" fallback={firstCaseHref && (
               <Link href={firstCaseHref} className="page-primary-action">
-                頭痛の模擬症例を読む<ArrowRight size={16} aria-hidden="true" />
+                頭痛の1例で練習する<ArrowRight size={16} aria-hidden="true" />
               </Link>
-              <Link href={`${firstCaseHref}#${CASE_REASONING_ANCHOR}`} scroll={false} className="ui-text-link inline-flex min-h-11 items-center">
-                最初の設問へ
-              </Link>
-            </div>
-          )} />
+            )} />
+            <Link href={`${caseCatalog.href}#case-catalog`} className="page-secondary-action">
+              {caseCatalog.label}<ArrowRight size={16} aria-hidden="true" />
+            </Link>
+          </div>
           <Link href="/symptoms" className="ui-text-link mt-2 inline-flex min-h-11 items-center text-sm">症状から受診の目安を探す（一般向け）</Link>
         </div>
         <figure className={styles.casePreview}>
-          <figcaption>最初に読む短い症例</figcaption>
+          <figcaption>頭痛症例のあらすじ</figcaption>
           <dl>
             {casePreview.map(({ label, text, icon: Icon }) => (
               <div key={label}>
@@ -121,15 +123,19 @@ export default function ClinicalLandingPage() {
               </div>
             ))}
           </dl>
+          {firstCaseHref && (
+            <Link href={`${firstCaseHref}#${CASE_REASONING_ANCHOR}`} scroll={false} className="ui-text-link inline-flex min-h-11 items-center text-sm print:hidden">
+              この症例の第1問へ
+            </Link>
+          )}
         </figure>
       </header>
 
       <section id="headache-course" className={styles.caseCourse} aria-labelledby="headache-course-heading">
         <div className={styles.caseCourseIntro}>
           <div>
-            <p className="text-sm font-semibold">連続演習</p>
-            <h2 id="headache-course-heading" className={styles.sectionTitle}>頭痛の別症例を、初回相談から7日後まで追う</h2>
-            <p>最初の短い症例では、受診を急ぐ所見と見立てを考えます。連続演習は、夕方の頭痛で仕事や家事に支障がある別の43歳の女性の事例です。6段階の記録を読み、痛みと普段の生活の変化を比べます。</p>
+            <h2 id="headache-course-heading" className={styles.sectionTitle}>頭痛の別症例を7日後まで追う連続演習</h2>
+            <p>夕方の頭痛で仕事や家事に支障がある人の事例です。初回相談から7日後まで6段階の記録を読み、痛みと普段の生活の変化を比べます。</p>
           </div>
           <Link href={headacheCourseIntroHref} className="page-secondary-action">
             連続演習の進め方を読む<ArrowRight size={16} aria-hidden="true" />
@@ -149,7 +155,7 @@ export default function ClinicalLandingPage() {
       </section>
 
       <section id="tools" tabIndex={-1} className={styles.section} aria-labelledby="clinical-practice-heading">
-        <h2 id="clinical-practice-heading" className={styles.sectionTitle}>症例・弁証・配穴の演習</h2>
+        <h2 id="clinical-practice-heading" className={styles.sectionTitle}>弁証・配穴の演習</h2>
         <ul className={styles.exerciseGrid}>
           {exercises.map(({ icon: Icon, ...tool }) => (
             <li key={tool.href}>

@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowDown, ArrowRight, Droplets, LibraryBig, List, Network, Scale } from "lucide-react";
+import { ArrowDown, ArrowRight, Droplets, List, Network, Scale } from "lucide-react";
 import PublicLectureIndex from "@/components/curriculum/PublicLectureIndex";
 import PublicReadingStart from "@/components/curriculum/PublicReadingStart";
 import PageIntro from "@/components/design/PageIntro";
@@ -14,9 +14,9 @@ import { LEARNING_COURSES_SECTION_ID } from "@/utils/courseJourney";
 import { ACUPUNCTURE_GUIDE, ACUPUNCTURE_RESEARCH } from "@/config/acupunctureLearning";
 import styles from "./learning-entry.module.css";
 
-const heading = "東洋医学を図で学ぶ";
-const title = seriesPageTitle(`${heading}｜全${readingUnits.length}講義と要点まとめ`, "reading");
-const introduction = `食事や眠りを例に、陰陽、気・血・津液（気血水）、経絡の考え方を全${readingUnits.length}講で学びます。`;
+const heading = "東洋医学の講義";
+const title = seriesPageTitle(`${heading}｜全${readingUnits.length}講と要点まとめ`, "reading");
+const introduction = "陰陽、気・血・津液（気血水）、経絡の考え方を、食事や眠りの例と図で学びます。";
 const description = `${introduction} 各講義に要点まとめと確認問題があります。`;
 
 export const metadata: Metadata = {
@@ -43,20 +43,20 @@ export default function LearnGuidePage() {
       ) }} />
       <div className="learning-guide-intro">
         <PageIntro title={heading} description={introduction} art="study" />
-        <nav aria-label="学び方を選ぶ" className={`learning-options ${styles.options}`}>
-          <PublicReadingStart firstHref={readingUnits[0].href} className={`learning-option ${styles.primaryOption}`} />
-          <a href="#learn-courses-heading" className={`learning-option ${styles.secondaryOption}`}>
-            <span className="learning-option-icon"><List size={21} aria-hidden="true" /></span>
-            <span className="learning-option-label"><strong>講義から選ぶ</strong><span>テーマ別の目次</span></span>
-            <ArrowDown size={18} aria-hidden="true" />
-          </a>
-          <Link href="/learn/essentials" className={`learning-option ${styles.secondaryOption}`}>
-            <span className="learning-option-icon"><LibraryBig size={21} aria-hidden="true" /></span>
-            <span className="learning-option-label"><strong>要点を図で見る</strong><span>陰陽・気血津液・五行など</span></span>
-            <ArrowRight size={18} aria-hidden="true" />
-          </Link>
+        <nav aria-label="講義を読む・復習する">
+          <div className={styles.options}>
+            <PublicReadingStart firstHref={readingUnits[0].href} className={`learning-option ${styles.primaryOption}`} />
+            <a href="#learn-courses-heading" className={`learning-option ${styles.secondaryOption}`}>
+              <span className="learning-option-icon"><List size={21} aria-hidden="true" /></span>
+              <span className="learning-option-label"><strong>全{readingUnits.length}講から選ぶ</strong></span>
+              <ArrowDown size={18} aria-hidden="true" />
+            </a>
+          </div>
+          <div className={styles.supplementaryOptions}>
+            <Link href="/learn/essentials" className="ui-text-link">要点を図で見る<ArrowRight aria-hidden="true" /></Link>
+            <Link href="/learn/review" className="ui-text-link">確認問題と復習<ArrowRight aria-hidden="true" /></Link>
+          </div>
         </nav>
-        <Link href="/learn/review" className={`ui-text-link ${styles.reviewLink}`}>確認問題と復習<ArrowRight aria-hidden="true" /></Link>
       </div>
 
       <section id="learn-courses-heading" aria-labelledby="reading-topics" className={styles.contents}>
