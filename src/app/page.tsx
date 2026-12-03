@@ -6,6 +6,7 @@ import PointPenPortrait from "@/components/tsubo/PointPenPortrait";
 import { ACUPUNCTURE_GUIDE } from "@/config/acupunctureLearning";
 import { collectionPageJsonLd, HOME_HEADING } from "@/config/seo";
 import { PLATFORM_DESCRIPTION, SERIES } from "@/config/series";
+import { POINT_LOCATION_LABELS } from "@/data/tsubo/pointLocationLabels";
 
 const SERIES_ENTRIES = Object.values(SERIES);
 const SERIES_ACTIONS = {
@@ -16,9 +17,9 @@ const SERIES_ACTIONS = {
   label: string; description: string; analytics: string;
 }>;
 const POINTS = [
-  { code: "st36", label: "足三里", reading: "あしさんり", location: "ひざの下" },
-  { code: "pc6", label: "内関", reading: "ないかん", location: "手首の近く" },
-  { code: "lr3", label: "太衝", reading: "たいしょう", location: "足の甲" },
+  { code: "st36", label: "足三里", reading: "あしさんり" },
+  { code: "pc6", label: "内関", reading: "ないかん" },
+  { code: "lr3", label: "太衝", reading: "たいしょう" },
 ] as const;
 
 export default function HomePage() {
@@ -39,7 +40,7 @@ export default function HomePage() {
             <span className="platform-feature-reading">ごうこく</span>
           </span>
           <span className="platform-feature-caption">
-            <span>親指と人差し指の骨の間</span>
+            <span>{POINT_LOCATION_LABELS.li4[0]}</span>
             <span id="platform-feature-action" className="platform-feature-link">位置図を見る <ArrowRight aria-hidden="true" /></span>
           </span>
         </Link>
@@ -88,7 +89,7 @@ export default function HomePage() {
                 <PointPenPortrait code={point.code} className="platform-point-art" sizes="(min-width: 704px) 96px, 72px" />
                 <span className="platform-point-copy">
                   <span className="platform-point-title"><strong>{point.label}</strong><span>{point.reading}</span></span>
-                  <span className="platform-point-meta">{point.location}<small>{point.code.toUpperCase()}</small></span>
+                  <span className="platform-point-meta">{POINT_LOCATION_LABELS[point.code][0]}<small>{point.code.toUpperCase()}</small></span>
                 </span>
                 <ArrowRight aria-hidden="true" />
               </Link>

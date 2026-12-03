@@ -36,6 +36,12 @@ const GLOSSARY_DEFINITIONS: Record<string, GlossaryTerm> = {
     summary: "「九鍼十二原」には名前・形・寸法が載っています。先が丸い員鍼、細い毫鍼、剣のような鈹鍼などがあり、古典での道具の捉え方を図で比べられます。",
     readingLink: { href: NINE_NEEDLES_GUIDE.href, label: "古代の九鍼を図で見比べる" },
   },
+  経絡: {
+    term: "経絡", reading: "けいらく", category: "経絡・経穴",
+    oneLiner: "東洋医学で、体の各部のつながりを道筋として表す考え方です。",
+    summary: "主な道筋を経脈（けいみゃく）、そこから枝分かれする道筋を絡脈（らくみゃく）と呼びます。講義の図では、線が大腸経の道筋、丸がその道筋に属する一つずつの経穴（ツボ）です。手の甲にある合谷（LI4）もその一つです。",
+    readingLink: { href: "/learn/lectures/meridians-and-points#part-lecture-meridians-1-diagram", label: "図で経絡とツボの違いを見る" },
+  },
   疏泄: {
     term: "疏泄",
     reading: "そせつ",

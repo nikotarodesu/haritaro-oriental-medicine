@@ -20,17 +20,31 @@
 
 .stops li {
   position: relative;
+  min-width: 0;
+  color: var(--atlas-muted);
+  line-height: 1.55;
+}
+
+.stop {
   display: flex;
   align-items: center;
   gap: .55rem;
+  min-height: 2.75rem;
   padding: .125rem 0 .125rem 1.55rem;
-  color: var(--atlas-muted);
-  line-height: 1.55;
+}
+
+a.stop { color: var(--atlas-accent); border-radius: .2rem; }
+a.stop .name { text-decoration: underline; text-underline-offset: .18em; }
+a.stop:hover .name { text-decoration-thickness: 2px; }
+a.stop:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 0;
 }
 
 .stops li::before, .stops li:not(:last-child)::after {
   position: absolute;
   content: "";
+  pointer-events: none;
   left: .55rem;
   top: 50%;
 }
@@ -57,7 +71,7 @@
 
 @container (min-width: 25rem) {
   .stops { grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); }
-  .stops li { flex-direction: column; gap: 0; padding: 1.35rem .1rem 0; text-align: center; }
+  .stop { flex-direction: column; gap: 0; padding: 1.35rem .1rem 0; text-align: center; }
   .stops li::before, .stops li:not(:last-child)::after { top: .55rem; left: 50%; }
   .stops li:not(:last-child)::after { width: 100%; height: 0; border-inline-start: 0; border-block-start: 1px solid var(--border-control); }
 }

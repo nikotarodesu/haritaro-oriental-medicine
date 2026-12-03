@@ -472,6 +472,12 @@ function checkBuiltPointPages(buildDir) {
       const currentStops = [...sequence.matchAll(/<li\b[^>]*aria-current="true"[^>]*>([\s\S]*?)<\/li>/g)];
       assert.equal(currentStops.length, 1, `${route}: one current point in the sequence`);
       assert(currentStops[0][1].includes(`>${code.toUpperCase()}</span>`), `${route}: the current stop names the page's point`);
+      assert(!currentStops[0][1].includes('<a '), `${route}: the current point does not link back to itself`);
+      for (const [, stop] of sequence.matchAll(/<li\b[^>]*>([\s\S]*?)<\/li>/g)) {
+        const stopCode = stop.match(/>([A-Z]{2}\d+)<\/span>/)?.[1]?.toLowerCase();
+        assert(allCodes.includes(stopCode), `${route}: every stop names a point in the atlas`);
+        if (stopCode !== code) assert(stop.includes(`href="/tsubo/${stopCode}#acupoint-diagram"`), `${route}: the stop links to its own position diagram`);
+      }
       const reading = details.get('acupoint-related-reading');
       assert(reading && reading.index > topics.get(order.at(-1)).index, `${route}: related reading follows the topic chapters`);
       assert(!/\sopen(?:=|\s|>)/.test(reading.opening), `${route}: related reading starts closed`);

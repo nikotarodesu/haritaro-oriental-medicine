@@ -29,7 +29,7 @@ import PosteriorNeckIndexLink from "@/components/tsubo/PosteriorNeckIndexLink";
 import HashTargetDetails from "@/components/common/HashTargetDetails";
 import { getPointSearchTopic, normalizeSearchText } from "@/utils/search";
 import { belongsToAtlasClassification, getAtlasClassification } from "@/utils/atlasClassificationSearch";
-import { prepareAcupointSearch, getAcupointMatchReason, matchesPrimaryJoint } from "@/utils/acupointSearch";
+import { prepareAcupointSearch, getAcupointMatchReason, acupointLocationPriority } from "@/utils/acupointSearch";
 import { getKeyPointFilterLabel, isAcupointInKeyPointType, KEY_POINT_FILTER_LABELS } from "@/data/tsubo/keyPointTypes";
 import { setAnalyticsDisabled, trackAtlasIndexAction } from "@/utils/analytics";
 import { atlasDictionaryHref, readAtlasIndexPosition, restoreAtlasIndexGroups, focusAtlasIndexPoint, revealAtlasIndexFragment, rememberAtlasDictionaryPosition, takeAtlasDictionaryRestore, type AtlasDictionaryPosition } from "@/utils/atlasDictionaryPosition";
@@ -165,7 +165,12 @@ export default function TsuboInteractiveClient({ bodyMapChoices, featuredPoints,
         if (link?.dataset.atlasPoint) trackAtlasIndexAction(atlasIndex, atlasGroup, link.dataset.atlasPoint);
         else if (!group.open && event.target.closest("summary")?.parentElement === group) trackAtlasIndexAction(atlasIndex, atlasGroup);
       }
-      if (!link || link.target === "_blank" || (link.origin === window.location.origin && link.pathname === window.location.pathname && link.search === window.location.search)) return;
+      if (!link || link.target === "_blank") return;
+      if (link.origin === window.location.origin && link.pathname === window.location.pathname && link.search === window.location.search) {
+        // Reapply focus after the native jump, which does not emit hashchange for the same fragment.
+        if (link.hash && link.hash === window.location.hash) window.requestAnimationFrame(revealAtlasIndexFragment);
+        return;
+      }
       departingPoint = link.matches("[data-atlas-point]") ? link : null;
       rememberPosition();
     }
@@ -253,9 +258,8 @@ export default function TsuboInteractiveClient({ bodyMapChoices, featuredPoints,
           const aExact = [aIndexed.name, aIndexed.code, aIndexed.kana, ...aIndexed.aliases].includes(searchTopic);
           const bExact = [bIndexed.name, bIndexed.code, bIndexed.kana, ...bIndexed.aliases].includes(searchTopic);
           if (aExact !== bExact) return aExact ? -1 : 1;
-          const aJoint = matchesPrimaryJoint(aIndexed, searchTopic);
-          const bJoint = matchesPrimaryJoint(bIndexed, searchTopic);
-          if (aJoint !== bJoint) return aJoint ? -1 : 1;
+          const byLocation = acupointLocationPriority(bIndexed, searchTopic) - acupointLocationPriority(aIndexed, searchTopic);
+          if (byLocation) return byLocation;
         }
 
         return compareAcupointsByMeridianOrder(a, b);

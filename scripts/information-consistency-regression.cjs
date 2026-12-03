@@ -82,6 +82,7 @@ const guideTerms = {
   鍼灸: ACUPUNCTURE_GUIDE.href,
   灸: ACUPUNCTURE_GUIDE.href + '#methods',
   九鍼: NINE_NEEDLES_GUIDE.href,
+  経絡: '/learn/lectures/meridians-and-points#part-lecture-meridians-1-diagram',
 };
 for (const term of glossary) {
   if (Object.hasOwn(guideTerms, term.term)) {

@@ -27,6 +27,7 @@ import { NEARBY_COMPARISON_LINKS } from "@/data/tsubo/atlas/nearbyComparisonLink
 import { ATLAS_LEARNING_PAIRS, atlasLearningPairHref } from "@/data/tsubo/atlas/learningPairs";
 import { ACUPOINT_PAIRS_PATH } from "@/data/tsubo/atlas/featuredPairs";
 import { atlasLocationWithoutUnitNote } from "@/data/tsubo/friendlyLocations";
+import { getPointLocationLabels } from "@/data/tsubo/pointLocationLabels";
 
 const guideLookupTerms = ["鍼灸", "鍼灸入門", "はじめての鍼灸", "はり", "鍼", "灸", "お灸", "はりとお灸", "はり・お灸・ツボ押しの違い", "ツボ押しとの違い"];
 const nineNeedlesLookupTerms = ["九鍼", "古代九鍼", "古代の九鍼", "九鍼十二原", "九鍼十二原篇"];
@@ -316,6 +317,7 @@ export function buildSearchCatalog(): SearchResultItem[] {
           pt.meridian,
           pt.meridianShort,
           pt.bodyPart,
+          ...getPointLocationLabels(pt.codeLower),
           ...(pt.indications || []),
           ...(pt.categories || []),
           ...(pt.aliases || []),

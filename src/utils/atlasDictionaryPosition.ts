@@ -67,6 +67,13 @@ export function revealAtlasIndexFragment() {
   const target = document.getElementById(window.location.hash.slice(1));
   const group = target?.closest<HTMLDetailsElement>(indexGroupSelector);
   if (!target || !group) return;
+  if (target === group || target.id === `meridian-${group.dataset.atlasGroup}`) {
+    group.open = true;
+    const heading = group.querySelector("summary");
+    heading?.focus({ preventScroll: true });
+    heading?.scrollIntoView({ block: "start", behavior: "instant" });
+    return;
+  }
   if (!group.open) {
     group.open = true;
     target.scrollIntoView({ block: "center", behavior: "instant" });

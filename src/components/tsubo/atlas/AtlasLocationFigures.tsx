@@ -1,8 +1,10 @@
 import type { ReactNode } from "react";
+import Link from "next/link";
 import type { AcupointMaster } from "@/data/tsubo/types";
 import styles from "./AtlasLocationFigures.module.css";
 import AtlasLandmarkInteraction from "./AtlasLandmarkInteraction";
 import LandmarkPassage from "./LandmarkPassage";
+import MeridianStopList from "./MeridianStopList";
 
 export function MeridianSequence({ point, points, caption }: {
   point: AcupointMaster;
@@ -15,14 +17,25 @@ export function MeridianSequence({ point, points, caption }: {
         <strong>{point.meridian}のツボの並び</strong>
         <span>{caption}</span>
       </figcaption>
-      <ol className={styles.stops} aria-label={`${point.meridian}の経穴番号順`}>
-        {points.map(entry => (
-          <li key={entry.code} aria-current={entry.code === point.code ? "true" : undefined}>
+      <MeridianStopList key={point.code} label={`${point.meridian}の経穴番号順`}>
+        {points.map(entry => {
+          const current = entry.code === point.code;
+          const label = <>
             <span className={styles.name}>{entry.name}</span>
             <span className={styles.code}>{entry.code}</span>
-          </li>
-        ))}
-      </ol>
+          </>;
+          return (
+            <li key={entry.code} aria-current={current ? "true" : undefined}>
+              {current ? <span className={styles.stop}>{label}</span> : (
+                <Link href={`/tsubo/${entry.codeLower}#acupoint-diagram`} className={styles.stop} prefetch={false}
+                  aria-label={`${entry.name}（${entry.code}）の位置図を見る`}>
+                  {label}
+                </Link>
+              )}
+            </li>
+          );
+        })}
+      </MeridianStopList>
     </figure>
   );
 }

@@ -140,6 +140,20 @@ function dictionary(params = '') {
 
 const initial = dictionary();
 assert(!initial.resultsOpen(), 'The full directory starts folded before a reader asks to see it');
+const locationResults = dictionary();
+for (const [query, expected] of [
+  ['ひざの下', ['ST36', 'SP9']], ['膝の下', ['ST36', 'SP9']], ['手首の近く', ['PC6']],
+  ['足の甲', ['LR3', 'ST42', 'ST43']], ['足裏', ['KI1', 'SP4']], ['足の裏', ['KI1', 'SP4']],
+  ['親指と人差し指の骨の間', ['LI4']],
+]) {
+  locationResults.change(query);
+  const results = locationResults.resultCodes();
+  assert.equal(results[0], expected[0], query + ' finds the illustrated location first');
+  for (const code of expected) assert(results.includes(code), query + ' retains matching point ' + code);
+}
+locationResults.change('手首');
+assert.deepEqual(locationResults.resultCodes().slice(0, 8), ['LU9', 'LI5', 'HT7', 'SI4', 'SI5', 'PC7', 'TE4', 'PC6'],
+  'The wrist joints stay first, followed by the nearby illustrated forearm point');
 const pagedDirectory = dictionary('page=8');
 assert(pagedDirectory.text().includes('169〜192穴目'));
 pagedDirectory.selectPage(1);

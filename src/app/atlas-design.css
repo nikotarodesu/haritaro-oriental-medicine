@@ -273,6 +273,8 @@
 .atlas-result-footer { display: flex; align-items: end; justify-content: space-between; gap: .5rem; margin-top: auto; }
 .atlas-result-footer > svg { flex: none; margin-bottom: .125rem; color: var(--atlas-accent); }
 .atlas-region-index { padding-inline: .875rem; border: 1px solid var(--atlas-line); border-radius: .6rem; background: var(--atlas-paper); }
+/* The root scroll padding already clears the fixed header for index headings. */
+.atlas-region-index:target, .atlas-region-index > summary { scroll-margin-block-start: 0; }
 .atlas-index-point { display: inline-flex; min-height: 2.75rem; align-items: center; gap: .375rem; padding-inline: .6rem; border-radius: .4rem; background: var(--atlas-soft); font-size: .875rem; }
 .atlas-index-point:hover { text-decoration: underline; }
 .atlas-index-point span { color: var(--atlas-muted); }

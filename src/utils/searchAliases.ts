@@ -8,6 +8,8 @@ const SEARCH_ALIASES: ReadonlyArray<readonly [canonical: string, aliases: readon
   ['頭痛', ['ずつう']],
   ['腰痛', ['ようつう']],
   ['膝の内側', ['ひざの内側']],
+  ['膝の下', ['ひざの下']],
+  ['足裏', ['足の裏']],
   ['胃もたれ', ['胃がもたれる']],
   ['不眠', ['ふみん']],
   ['陰陽', ['いんよう']],

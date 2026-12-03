@@ -177,6 +177,8 @@ for (const [canonical, aliases] of [
   ['肩こり', ['肩凝り', 'かたこり']],
   ['頭痛', ['ずつう', 'ズツウ']],
   ['膝の内側', ['ひざの内側']],
+  ['膝の下', ['ひざの下']],
+  ['足裏', ['足の裏']],
   ['胃もたれ', ['胃がもたれる']],
   ['陰陽', ['いんよう', 'インヨウ']],
   ['相克', ['相剋', 'そうこく']],
@@ -243,6 +245,17 @@ assert(absent.includes('一致する候補はありません'));
 assert(absent.includes('href="/search?q=zzzz-not-found-2026"'));
 assert(!absent.includes('role="option"'));
 const { findPublicReadingResults } = load('src/data/publicReadingSearch');
+for (const [query, code] of [
+  ['ひざの下', 'st36'], ['膝の下', 'st36'], ['手首の近く', 'pc6'], ['足の甲', 'lr3'],
+  ['足裏', 'ki1'], ['足の裏', 'ki1'], ['親指と人差し指の骨の間', 'li4'], ['手の甲', 'li4'],
+]) {
+  const href = '/tsubo/' + code;
+  assert.equal(optionUrls(render(query))[0], href, query + ' finds the illustrated location in quick search');
+  assert.equal(findPublicReadingResults(query)[0].href, href, query + ' finds the same location from the homepage search');
+}
+const wristResults = findPublicReadingResults('手首');
+assert.equal(wristResults[0].item.id, 'atlas-comparison-wrist');
+assert.equal(wristResults.find(({ item }) => item.type === 'acupoint').href, '/tsubo/pc6');
 const { BODY_REGIONS } = load('src/data/tsubo/regionsData');
 const { MERIDIANS } = load('src/data/tsubo/meridiansData');
 const { meridianReadings } = load('src/data/tsubo/meridianReadings');
