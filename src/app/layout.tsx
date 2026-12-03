@@ -119,6 +119,18 @@ export default function RootLayout({
             `,
           }}
         />
+        {/* Native diagram links can be followed before the article hydrates. */}
+        <script dangerouslySetInnerHTML={{ __html: `
+          document.addEventListener("click", function (event) {
+            if (event.button !== 0 || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
+            const link = event.target instanceof Element && event.target.closest("[data-meridian-stops] a");
+            if (!link) return;
+            history.replaceState({
+              ...history.state,
+              atlasMeridianStop: { page: location.pathname, href: link.getAttribute("href"), scrollY: window.scrollY }
+            }, "");
+          }, true);
+        ` }} />
         {/* 全体構造化データ（WebSite / Organization） */}
         <script
           type="application/ld+json"
