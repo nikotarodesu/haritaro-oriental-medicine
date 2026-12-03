@@ -148,6 +148,17 @@
   border-radius: var(--radius-control);
 }
 
+.library-paper-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: start;
+  justify-content: space-between;
+  gap: 0 1rem;
+  border-top: 1px solid var(--border-washi);
+}
+
+.library-paper-detail[open] { width: 100%; }
+
 .library-confirmation-scope {
   display: inline-flex;
   align-items: center;

@@ -1,4 +1,5 @@
 import { normalizeSearchAliases } from './searchAliases';
+import type { SearchPurpose } from './searchPurpose';
 import { whoAtlasPages } from '@/data/tsubo/atlas/whoAtlasPages';
 
 function normalizePointCode(value: string): string {
@@ -58,9 +59,10 @@ export function matchesSearchCategory(item: { type: SearchItemType; url: string 
   return category === 'reading';
 }
 
-export function searchResultsHref(query: string, category: SearchCategory, page = 1): string {
+export function searchResultsHref(query: string, category: SearchCategory, page = 1, purpose: SearchPurpose = 'auto'): string {
   const params = new URLSearchParams({ q: query });
   if (category !== 'all') params.set('category', category);
+  if (purpose !== 'auto') params.set('purpose', purpose);
   if (page > 1) params.set('page', String(page));
   return '/search?' + params.toString();
 }

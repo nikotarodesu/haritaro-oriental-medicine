@@ -8,7 +8,7 @@ import { reviseLectureSections } from "@/data/publicLectures/revisions/types";
 import { PUBLIC_SYMPTOM_CONTENT } from "@/data/publicSymptoms";
 import { SEARCH_CATALOG } from "@/data/searchCatalog";
 import { normalizeSearchText, prepareSearchItem } from "@/utils/search";
-import { preparePurposeSearchQuery, rankPurposeSearchResults } from "@/utils/searchPurpose";
+import { preparePurposeSearchQuery, rankPurposeSearchResults, type SearchPurpose } from "@/utils/searchPurpose";
 
 type Passage = { text: string; heading?: string; anchor?: string };
 
@@ -65,8 +65,8 @@ const bodyIndex = SEARCH_CATALOG.flatMap(item => {
   return [{ item, text, sections: normalized }];
 });
 
-export function findPublicReadingResults(query: string) {
-  const context = preparePurposeSearchQuery(query);
+export function findPublicReadingResults(query: string, purpose: SearchPurpose = "auto") {
+  const context = preparePurposeSearchQuery(query, purpose);
   if (context.query.tokens.length === 0) return [];
   const primary = rankPurposeSearchResults(index, context);
   const seen = new Set(primary.map(({ item }) => item.url));

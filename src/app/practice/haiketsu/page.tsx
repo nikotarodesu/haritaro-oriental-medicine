@@ -21,22 +21,22 @@ import PrescriptionScoringGuide from "@/components/learning/PrescriptionScoringG
 
 const allPoints = Object.values(ACUPOINT_ROLES);
 const INITIAL_EXAMPLE_POINT_IDS = ["taishou", "gokoku"];
-const INITIAL_EXAMPLE_TITLE = "合谷と太衝の配穴例";
-const INITIAL_EXAMPLE_REASON = "合谷と太衝を組み合わせた教材例です。伝統的な分類と、各穴を選ぶ理由を確認します。";
+const initialExample = {
+  title: "合谷と太衝の配穴例",
+  reason: "合谷と太衝を組み合わせた教材例です。伝統的な分類と、各穴を選ぶ理由を確認します。",
+};
 
 export default function HaiketsuPracticePage() {
 
   const [selectedPointIds, setSelectedPointIds] = useState(INITIAL_EXAMPLE_POINT_IDS);
-  const [initialExample, setInitialExample] = useState(true);
-  const [prescriptionTitle, setPrescriptionTitle] = useState(INITIAL_EXAMPLE_TITLE);
-  const [rationaleText, setRationaleText] = useState(INITIAL_EXAMPLE_REASON);
+  const [example, setExample] = useState<typeof initialExample | null>(initialExample);
+  const [writtenTitle, setWrittenTitle] = useState<string>();
+  const [writtenReason, setWrittenReason] = useState<string>();
   const selectIncomingPoint = useCallback((id: string) => {
     const point = ACUPOINT_ROLES[id];
     if (!point) return;
-    setInitialExample(false);
+    setExample(null);
     setSelectedPointIds([point.id]);
-    setPrescriptionTitle(`${point.name}から配穴を考える`);
-    setRationaleText(`【教材の経穴説明】${point.name}：${point.specificRole} / ${point.energyLabel}`);
   }, []);
 
   // 選択中ツボの分析結果
@@ -45,6 +45,10 @@ export default function HaiketsuPracticePage() {
   }, [selectedPointIds]);
 
   const selectedPoints = selectedPointIds.map(id => ACUPOINT_ROLES[id]).filter(Boolean);
+  const suggestedTitle = example?.title ?? (selectedPoints.length
+    ? `${selectedPoints.map(point => point.name).join("・")}から配穴を考える` : "");
+  const suggestedReason = example?.reason ?? (selectedPoints.length
+    ? "【教材の経穴説明】\n" + selectedPoints.map(point => `${point.name}：${point.specificRole} / ${point.energyLabel}`).join("\n") : "");
   const pointGroups = [
     { tier: "root", label: "本治", description: "症状の背景を考える穴", count: analysis.rootCount },
     { tier: "branch", label: "標治", description: "現れている症状を考える穴", count: analysis.branchCount },
@@ -61,24 +65,20 @@ export default function HaiketsuPracticePage() {
       }
       setSelectedPointIds([...selectedPointIds, id]);
     }
-    setInitialExample(false);
+    setExample(null);
   };
 
   function startFromScratch() {
     setSelectedPointIds([]);
-    setInitialExample(false);
-    setPrescriptionTitle(previous => previous === INITIAL_EXAMPLE_TITLE ? "" : previous);
-    setRationaleText(previous => previous === INITIAL_EXAMPLE_REASON ? "" : previous);
+    setExample(null);
   }
 
   // 教材例の読み込み
   const handleLoadPreset = (presetId: string) => {
     const p = OVERDOSE_PRESETS.find(caseItem => caseItem.id === presetId);
     if (p) {
-      setInitialExample(false);
       setSelectedPointIds(p.initialPointIds);
-      setPrescriptionTitle(p.name);
-      setRationaleText(`【症候】${p.symptomSummary}\n【課題】${p.mistakePattern}`);
+      setExample({ title: p.name, reason: `【症候】${p.symptomSummary}\n【課題】${p.mistakePattern}` });
     }
   };
 
@@ -114,7 +114,7 @@ export default function HaiketsuPracticePage() {
             <div className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1">
               <h2 id="haiketsu-palette-title" className="reader-section-title">候補のツボから選ぶ</h2>
               <p id="haiketsu-selection-status" role="status" className="text-sm text-muted">
-                {initialExample ? `例として${selectedPointIds.length}穴を選択済み（合谷・太衝）` : `選択中 ${selectedPointIds.length} / 8穴`}
+                {example === initialExample ? `例として${selectedPointIds.length}穴を選択済み（合谷・太衝）` : `選択中 ${selectedPointIds.length} / 8穴`}
               </p>
             </div>
             <button type="button" className="ui-text-link min-h-11 text-sm" onClick={startFromScratch} aria-describedby="haiketsu-selection-status">最初から選ぶ</button>
@@ -278,8 +278,8 @@ export default function HaiketsuPracticePage() {
                   <input
                     id="haiketsu-title"
                     type="text"
-                    value={prescriptionTitle}
-                    onChange={event => setPrescriptionTitle(event.target.value)}
+                    value={writtenTitle ?? suggestedTitle}
+                    onChange={event => setWrittenTitle(event.target.value)}
                     placeholder="例　合谷と太衝の組み合わせ"
                     className="min-h-11 w-full rounded-lg border border-field bg-page px-3 py-2 text-base"
                   />
@@ -291,8 +291,8 @@ export default function HaiketsuPracticePage() {
                   </label>
                   <textarea
                     id="haiketsu-rationale"
-                    value={rationaleText}
-                    onChange={event => setRationaleText(event.target.value)}
+                    value={writtenReason ?? suggestedReason}
+                    onChange={event => setWrittenReason(event.target.value)}
                     placeholder="主穴にしたツボと、ほかのツボを加えた理由を書きます。"
                     rows={4}
                     className="w-full rounded-lg border border-field bg-page px-3 py-2 text-base leading-[1.8]"

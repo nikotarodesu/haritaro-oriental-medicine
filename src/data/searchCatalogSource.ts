@@ -375,6 +375,7 @@ export function buildSearchCatalog(): SearchResultItem[] {
           p.targetCondition,
           p.studyDesign,
           p.journal,
+          ...p.authors,
           "論文", "研究", "文献", "エビデンス",
           ...p.tags,
           ...(p.interventionProtocol?.acupoints || []),

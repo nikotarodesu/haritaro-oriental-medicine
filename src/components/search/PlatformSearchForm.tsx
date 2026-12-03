@@ -1,8 +1,10 @@
 import { Search } from "lucide-react";
+import type { SearchPurpose } from "@/utils/searchPurpose";
 
 interface PlatformSearchFormProps {
   query?: string;
   category?: string;
+  purpose?: SearchPurpose;
   id?: string;
   label?: string;
   placeholder?: string;
@@ -11,6 +13,7 @@ interface PlatformSearchFormProps {
 export default function PlatformSearchForm({
   query = "",
   category,
+  purpose,
   id = "platform-query",
   label = "ツボ・症状・東洋医学の用語を探す",
   placeholder = "合谷、肩こり、手首のツボ",
@@ -18,6 +21,7 @@ export default function PlatformSearchForm({
   return (
     <form action="/search" method="get" role="search" className="platform-search" aria-label="サイト内検索" data-analytics-action="platform_search">
       {category && category !== "all" && <input type="hidden" name="category" value={category} />}
+      {purpose && purpose !== "auto" && <input type="hidden" name="purpose" value={purpose} />}
       <label htmlFor={id}>{label}</label>
       <div className="platform-search-controls">
         <Search aria-hidden="true" />

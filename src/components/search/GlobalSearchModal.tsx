@@ -227,6 +227,7 @@ export default function GlobalSearchModal({
   ];
 
   if (!isOpen) return null;
+  const fullResultsHref = searchResultsHref(query.trim(), activeCategory, 1, searchPurpose);
 
   return (
     <div
@@ -523,10 +524,10 @@ export default function GlobalSearchModal({
         {/* フッター操作ガイド */}
         <div className="flex shrink-0 flex-wrap items-center justify-between gap-2 border-t border-[var(--border-subtle)] bg-[var(--bg-washi)] px-4 py-2.5 text-sm text-[var(--text-secondary)]">
           {hasQuery ? <Link
-            href={searchResultsHref(query.trim(), activeCategory)}
+            href={fullResultsHref}
             prefetch={false}
             onClick={() => saveRecentSearch(query)}
-            onNavigate={() => { rememberBeforeNavigation(searchResultsHref(query.trim(), activeCategory)); onClose(); }}
+            onNavigate={() => { rememberBeforeNavigation(fullResultsHref); onClose(); }}
             className="ui-text-link inline-flex min-h-11 items-center gap-1.5 font-semibold"
           >本文も含めてサイト全体を検索 <ArrowRight size={16} aria-hidden="true" /></Link> : <span>空白で複数語を検索</span>}
           <div className="hidden items-center gap-3 sm:flex" aria-hidden="true">

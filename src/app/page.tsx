@@ -28,7 +28,7 @@ export default function HomePage() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: collectionPageJsonLd("/", HOME_HEADING, PLATFORM_DESCRIPTION, "目的から探す", SERIES_ENTRIES) }} />
       <section className="platform-container platform-hero-grid" aria-labelledby="platform-title">
         <h1 id="platform-title" className="platform-title"><span>東洋医学を、</span><span>図から学ぶ。</span></h1>
-        <Link href="/tsubo/li4" className="platform-feature" aria-labelledby="platform-feature-name platform-feature-action">
+        <Link href="/tsubo/li4#acupoint-diagram" className="platform-feature" aria-labelledby="platform-feature-name platform-feature-action">
           <span className="platform-feature-art">
             <PointPenPortrait code="li4" className="platform-hand-art" cover
               sizes="(max-width: 360px) 96px, (width < 44rem) clamp(102px, 29vw, 130px), (max-height: 52rem) min(23vw, 208px), min(23vw, 283px)"

@@ -65,7 +65,7 @@ assert.match(home, /<h1[^>]*><span>東洋医学を、<\/span><span>図から学�
 assert(home.includes('href="/learn/acupuncture"'), 'The acupuncture guide remains available from home');
 assert(home.indexOf('role="search"') < home.indexOf('href="/symptoms"'));
 assert(home.indexOf('href="/symptoms"') < home.indexOf('class="platform-series-grid"'), 'The general guide follows search and precedes the learning paths');
-const figure = home.match(/<a[^>]+href="\/tsubo\/li4"[^>]*>[\s\S]*?<\/a>/)?.[0];
+const figure = home.match(/<a[^>]+href="\/tsubo\/li4#acupoint-diagram"[^>]*>[\s\S]*?<\/a>/)?.[0];
 assert(figure?.includes('hegu-ink.webp') && figure.includes('platform-hand-point'), 'The cover links the marked hand illustration to the position diagram');
 for (const [code, name, reading] of [['st36', '足三里', 'あしさんり'], ['pc6', '内関', 'ないかん'], ['lr3', '太衝', 'たいしょう']]) {
   const card = home.match(new RegExp('<a[^>]+href="/tsubo/' + code + '"[^>]*>[\\s\\S]*?</a>'))?.[0];

@@ -25,6 +25,15 @@ const byId = new Map(SEARCH_CATALOG.map(item => [item.id, item]));
 const { prepareSearchItem } = load('src/utils/search');
 const { preparePurposeSearchQuery, rankPurposeSearchResults } = load('src/utils/searchPurpose');
 const ranked = query => rankPurposeSearchResults(SEARCH_CATALOG.map(prepareSearchItem), preparePurposeSearchQuery(query));
+for (const [term, guide] of [
+  ['あたまがいたい', 'headache-stiff-neck'], ['ねむれない', 'stress-insomnia'], ['いもたれ', 'stomach-fatigue'],
+  ['せいりつう', 'menstrual-pain-chill'], ['つかれがとれない', 'chronic-fatigue-lethargy'], ['こしがいたい', 'lower-back-pain-sciatica'],
+  ['目の疲れ', 'eye-strain-fatigue'], ['べんがでない', 'constipation-ibs'], ['みみなり', 'dizziness-tinnitus'],
+  ['かおがほてる', 'climacteric-hot-flash'], ['はながつまる', 'allergic-rhinitis-hayfever'], ['ひざがいたい', 'knee-joint-pain'],
+]) {
+  assert(ranked(term).some(result => result.item.url === '/symptoms/' + guide), term + ' finds its symptom guide');
+}
+assert(ranked('Langevin 2002').some(result => result.item.url === '/library#paper-langevin-connective-tissue-2002'));
 assert.equal(byId.get('tool-tsubo-pairs')?.url, '/tsubo/pairs', 'The pair directory is searchable');
 const { KIKEI_VESSELS } = load('src/data/kikeiData');
 for (const vessel of KIKEI_VESSELS) {

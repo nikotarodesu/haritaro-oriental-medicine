@@ -245,6 +245,12 @@ assert(absent.includes('一致する候補はありません'));
 assert(absent.includes('href="/search?q=zzzz-not-found-2026"'));
 assert(!absent.includes('role="option"'));
 const { findPublicReadingResults } = load('src/data/publicReadingSearch');
+const researchModal = renderToStaticMarkup(React.createElement(GlobalSearchModal, {
+  isOpen: true, initialQuery: '肩こり', initialCategory: 'reading', initialPurpose: 'research', onClose() {},
+}));
+assert.match(researchModal, /href="[^"]*category=reading&amp;purpose=research"/);
+assert(findPublicReadingResults('肩こり', 'research')[0].href.startsWith('/library#paper-'));
+assert.equal(findPublicReadingResults('肩こり 論文', 'guide')[0].href, '/symptoms/headache-stiff-neck');
 for (const [query, code] of [
   ['ひざの下', 'st36'], ['膝の下', 'st36'], ['手首の近く', 'pc6'], ['足の甲', 'lr3'],
   ['足裏', 'ki1'], ['足の裏', 'ki1'], ['親指と人差し指の骨の間', 'li4'], ['手の甲', 'li4'],

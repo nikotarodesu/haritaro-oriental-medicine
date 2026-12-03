@@ -57,6 +57,8 @@ export default function LibraryClient() {
       frame = requestAnimationFrame(() => {
         frame = requestAnimationFrame(() => {
           const entry = document.getElementById(id);
+          const paperDetails = entry?.querySelector<HTMLDetailsElement>('details.library-paper-detail');
+          if (paperDetails) paperDetails.open = true;
           const disclosure = entry?.querySelector<HTMLDetailsElement>('details.library-results')
             ?? entry?.querySelector<HTMLDetailsElement>('details[data-library-source]');
           if (disclosure) disclosure.open = true;
@@ -71,7 +73,10 @@ export default function LibraryClient() {
   }, []);
 
   // フィルタリング処理
-  const filteredPapers = useMemo(() => PAPERS_DATABASE.filter(p => matchesSearchText(searchQuery, [p.title, p.japaneseTitle, p.targetCondition, ...p.tags, ...(p.interventionProtocol?.acupoints || [])])), [searchQuery]);
+  const filteredPapers = useMemo(() => PAPERS_DATABASE.filter(paper => matchesSearchText(searchQuery, [
+    paper.title, paper.japaneseTitle, ...paper.authors, paper.journal, String(paper.year),
+    paper.targetCondition, paper.primaryOutcomes, ...paper.tags, ...(paper.interventionProtocol?.acupoints || []),
+  ])), [searchQuery]);
 
   const filteredClassics = useMemo(() => CLASSICAL_TEXTS.filter(c => matchesSearchText(searchQuery, [c.book, c.chapter, c.theme, c.original, c.verifiedQuotation?.text || '', c.verifiedQuotation?.section || '', c.translation, ...c.tags])), [searchQuery]);
 
@@ -98,7 +103,7 @@ export default function LibraryClient() {
           <div className="library-search">
             <div className="library-search-label">
               <label htmlFor="library-search" className="text-sm font-bold text-[#1E3D34] dark:text-[#74BA9E]">資料を検索</label>
-              <p id="library-search-hint" className="text-sm text-[#59615D] dark:text-[#A0B0BC]">例：膝痛、足三里、素問</p>
+              <p id="library-search-hint" className="text-sm text-[#59615D] dark:text-[#A0B0BC]">症状・ツボ・古典名、論文の著者・掲載誌・年で検索</p>
             </div>
             <div className="relative">
               <Search className="w-5 h-5 text-[#737C77] absolute left-3 top-1/2 -translate-y-1/2" aria-hidden="true" />
@@ -182,9 +187,11 @@ export default function LibraryClient() {
                 </span>
               </div>
 
-              <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
+              <div className="grid grid-cols-1 items-start gap-3 lg:grid-cols-2">
                 {filteredPapers.map(paper => {
                   const design = PAPER_STUDY_DESIGNS[paper.id];
+                  const authorLine = paper.authors.length > 2 ? `${paper.authors[0]} ほか` : paper.authors.join("、");
+                  const summary = paper.primaryOutcomes.match(/^[^。]+。/u)?.[0] ?? paper.primaryOutcomes;
                   const outline = (
                     <dl className="library-study-outline">
                       <div className="library-study-part">
@@ -208,77 +215,71 @@ export default function LibraryClient() {
                     <div
                       key={paper.id}
                       id={`paper-${paper.id}`}
-                      className="library-paper-card library-record scroll-mt-28 target:ring-2 target:ring-[#B86924] p-4 sm:p-5 space-y-4 flex flex-col justify-between"
+                      className="library-paper-card library-record scroll-mt-28 target:ring-2 target:ring-[#B86924] px-4 pt-4 pb-1 sm:px-5"
                     >
-                      <div className="space-y-3">
-                        <div className="flex flex-wrap items-center justify-between gap-2">
-                          <span className="library-confirmation-scope">
-                            {paper.verificationScope === 'abstract' ? '抄録を参照' : paper.verificationScope === 'selected_full_text' ? '本文の一部を参照' : '書誌情報のみ'}
-                          </span>
-                          <span className="text-sm text-[#59615D] dark:text-[#A0B0BC]">
-                            {paper.journal} ({paper.year})
-                          </span>
-                        </div>
+                      <h3 id={`paper-title-${paper.id}`} tabIndex={-1} className="font-serif text-lg font-bold text-ink leading-snug">{paper.japaneseTitle}</h3>
+                      <p className="mt-1 text-sm text-muted">{authorLine && `${authorLine} · `}{paper.year}年</p>
+                      <p className="my-2 text-base leading-relaxed">{summary}</p>
+                      {linkedItem === `paper-${paper.id}` && searchAgain}
+                      <div className="library-paper-actions">
+                        <details className="reference-disclosure library-paper-detail">
+                          <summary aria-labelledby={`paper-detail-${paper.id} paper-title-${paper.id}`}><span id={`paper-detail-${paper.id}`}>研究の内容と出典</span></summary>
+                          <div className="space-y-3 pb-3">
+                            <span className="library-confirmation-scope">
+                              {paper.verificationScope === 'abstract' ? '抄録を参照' : paper.verificationScope === 'selected_full_text' ? '本文の一部を参照' : '書誌情報のみ'}
+                            </span>
 
-                        <div>
-                          <h3 tabIndex={-1} className="font-serif text-lg font-bold text-[#232826] dark:text-[#FAF8F5] leading-snug">
-                            {paper.japaneseTitle}
-                          </h3>
-                          {linkedItem === `paper-${paper.id}` && searchAgain}
-                        </div>
+                            {design ? (
+                              <>
+                                <PaperStudyFlow paperId={paper.id} design={design} />
+                                <details className="reference-disclosure library-bibliography">
+                                  <summary>試験方法の補足</summary>
+                                  <div className="reference-disclosure-body">{outline}</div>
+                                </details>
+                              </>
+                            ) : outline}
 
-                        {design ? (
-                          <>
-                            <PaperStudyFlow paperId={paper.id} design={design} />
-                            <details className="reference-disclosure library-bibliography">
-                              <summary>試験方法の補足</summary>
-                              <div className="reference-disclosure-body">{outline}</div>
+                            {paper.claimsStatus === 'source-checked' && <details className="reference-disclosure library-results">
+                              <summary>結果と限界</summary>
+                              <div className="reference-disclosure-body">
+                                {paper.keyFindings.length > 0 && <div>
+                                  <h4 className="font-bold">報告された結果</h4>
+                                  <ul className="list-disc pl-5 space-y-2 leading-relaxed">
+                                    {paper.keyFindings.map(finding => <li key={finding}>{finding}</li>)}
+                                  </ul>
+                                </div>}
+                                <div className="library-study-limitations">
+                                  <h4 className="font-bold">この研究で分かる範囲</h4>
+                                  {paper.clinicalTakeaways.map(limitation => <p key={limitation}>{limitation}</p>)}
+                                </div>
+                              </div>
+                            </details>}
+
+                            <details className="reference-disclosure library-bibliography" data-library-source>
+                              <summary>著者・掲載誌と、確認した箇所</summary>
+                              <div className="reference-disclosure-body">
+                                <p>{paper.title}</p>
+                                {paper.authors.length > 0 && <p>{paper.authors.join(", ")}</p>}
+                                <p>{paper.journal} ({paper.year})</p>
+                                {paper.sourceLocator && <p>
+                                  <strong>確認した箇所 </strong>
+                                  {paper.sourceLocator}（確認日 {paper.claimsCheckedAt}）
+                                </p>}
+                                {paper.sourceCheckedAt && <p>書誌確認日：<time dateTime={paper.sourceCheckedAt}>{paper.sourceCheckedAt}</time></p>}
+                                {!!paper.relatedSources?.length && <ul className="space-y-1">
+                                  {paper.relatedSources.map(source => <li key={source.url}>
+                                    <a href={source.url} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center gap-1 underline">
+                                      {source.title}<ExternalLink className="h-3 w-3 shrink-0" aria-hidden="true" />
+                                    </a>
+                                  </li>)}
+                                </ul>}
+                                {paper.id === "cancer-pain-electroacupuncture-auricular-peace-trial-mao-2021" && (
+                                  <p><Link href={AROMATASE_JOINT_PAIN_RESEARCH_HREF} className="ui-text-link">対象を乳がん治療中の関節痛に絞った別の試験</Link></p>
+                                )}
+                              </div>
                             </details>
-                          </>
-                        ) : outline}
-
-                        {paper.claimsStatus === 'source-checked' && <details className="reference-disclosure library-results">
-                          <summary>結果と限界</summary>
-                          <div className="reference-disclosure-body">
-                            {paper.keyFindings.length > 0 && <div>
-                              <h4 className="font-bold">報告された結果</h4>
-                              <ul className="list-disc pl-5 space-y-2 leading-relaxed">
-                                {paper.keyFindings.map(finding => <li key={finding}>{finding}</li>)}
-                              </ul>
-                            </div>}
-                            <div className="library-study-limitations">
-                              <h4 className="font-bold">この研究で分かる範囲</h4>
-                              {paper.clinicalTakeaways.map(limitation => <p key={limitation}>{limitation}</p>)}
-                            </div>
-                          </div>
-                        </details>}
-
-                        <details className="reference-disclosure library-bibliography" data-library-source>
-                          <summary>著者・掲載誌と、確認した箇所</summary>
-                          <div className="reference-disclosure-body">
-                            <p>{paper.title}</p>
-                            {paper.authors.length > 0 && <p>{paper.authors.join(", ")}</p>}
-                            <p>{paper.journal} ({paper.year})</p>
-                            {paper.sourceLocator && <p>
-                              <strong>確認した箇所 </strong>
-                              {paper.sourceLocator}（確認日 {paper.claimsCheckedAt}）
-                            </p>}
-                            {paper.sourceCheckedAt && <p>書誌確認日：<time dateTime={paper.sourceCheckedAt}>{paper.sourceCheckedAt}</time></p>}
-                            {!!paper.relatedSources?.length && <ul className="space-y-1">
-                              {paper.relatedSources.map(source => <li key={source.url}>
-                                <a href={source.url} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center gap-1 underline">
-                                  {source.title}<ExternalLink className="h-3 w-3 shrink-0" aria-hidden="true" />
-                                </a>
-                              </li>)}
-                            </ul>}
-                            {paper.id === "cancer-pain-electroacupuncture-auricular-peace-trial-mao-2021" && (
-                              <p><Link href={AROMATASE_JOINT_PAIN_RESEARCH_HREF} className="ui-text-link">対象を乳がん治療中の関節痛に絞った別の試験</Link></p>
-                            )}
                           </div>
                         </details>
-                      </div>
-
-                      <div className="pt-3 border-t border-[#E5DEC9]/50 dark:border-[#2A3B4A]/50 flex flex-wrap items-center justify-between gap-3">
 
                         {(paper.sourceUrl || paper.pmid || paper.doi) && (
                           <a
@@ -288,7 +289,7 @@ export default function LibraryClient() {
                             className="min-h-11 text-sm text-[#1E3D34] dark:text-[#74BA9E] font-bold hover:underline inline-flex items-center gap-1"
                           >
                             <span>{paper.sourceUrl ? '原著を開く' : '論文の掲載情報を開く'}</span>
-                            <ExternalLink className="w-3 h-3" />
+                            <ExternalLink aria-hidden="true" className="w-3 h-3" />
                           </a>
                         )}
                       </div>
