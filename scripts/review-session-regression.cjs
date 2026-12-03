@@ -124,12 +124,12 @@ const fakeReact = { ...React, useMemo: compute => compute(), useEffect() {},
 const Link = () => null;
 const FocusReview = () => null;
 const SyncStatus = () => null;
-function client(relative) {
+function client(relative, { react = fakeReact, browserGlobals = {} } = {}) {
   const file = path.join(root, relative);
   const exports = {};
   const compiled = ts.transpileModule(fs.readFileSync(file, 'utf8'), { fileName: file, compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2022, jsx: ts.JsxEmit.ReactJSX, esModuleInterop: true } }).outputText;
   const localRequire = name => {
-    if (name === 'react') return fakeReact;
+    if (name === 'react') return react;
     if (name === 'next/link') return Link;
     if (name === 'next/navigation') return { useSearchParams: () => new URLSearchParams(browser.location.search) };
     if (name === '@/contexts/AuthContext') return { useAuth: () => auth };
@@ -146,7 +146,7 @@ function client(relative) {
   };
   vm.runInNewContext(compiled, { exports, require: localRequire, window: browser, URLSearchParams, Date, console, requestAnimationFrame: action => action(),
     document: { getElementById: value => value === 'practice-reviews' ? { scrollIntoView() {}, focus() { focusedPracticeList = true; } } : null },
-    crypto: { randomUUID: () => `00000000-0000-4000-8000-${String(uuid++).padStart(12, '0')}` }, setTimeout, clearTimeout });
+    crypto: { randomUUID: () => `00000000-0000-4000-8000-${String(uuid++).padStart(12, '0')}` }, setTimeout, clearTimeout, ...browserGlobals });
   return exports.default;
 }
 const Panel = client('src/components/learning/LearningReviewPanel.tsx');
@@ -233,7 +233,7 @@ const actualLectureReturn = LectureReturnLink();
 assert.equal(actualLectureReturn.props.href, session.reviewSessionReturnHref(started.id));
 assert.equal(text(actualLectureReturn), '中断した復習に戻る');
 browser.location.search = '?reviewSession=invalid';
-assert.equal(text(LectureReturnLink()), '確認問題と復習');
+assert.equal(text(LectureReturnLink()), '全講義の復習へ');
 assert.equal(LectureReturnLink().props.href, '/learn/review#learning-review');
 const explanation = nodes(tree).find(node => node.type === Link && text(node) === '講義で解説を読む');
 browser.location.search = new URL(explanation.props.href, 'https://www.haritaro.jp').search;
@@ -495,6 +495,57 @@ assert(button('回答を確定').props.disabled && !choices().some(option => opt
 assert.equal(answersSaved, 1);
 choices()[0].props.onChange(); renderReading(); button('回答を確定').props.onClick(); renderReading();
 assert.equal(answersSaved, 2, 'An explicitly confirmed retry adds one new attempt');
+
+// A jump within the published lecture changes its URL but only body parts are reading positions.
+const lessonWindow = Object.assign(new EventTarget(), {
+  location: { pathname: '/learn/lectures/yin-yang-basics', hash: '' }, innerHeight: 800, scrollY: 0,
+});
+const lessonParts = ['first', 'second', 'third'].map((id, index) => ({
+  dataset: { lecturePart: id },
+  getBoundingClientRect: () => ({ top: 400 + index * 1000 - lessonWindow.scrollY, bottom: 1400 + index * 1000 - lessonWindow.scrollY }),
+}));
+const lessonTargets = new Map(lessonParts.map(part => [part.dataset.lecturePart, { closest: () => part }]));
+lessonTargets.set('lecture-review', { closest: () => null });
+const visitedParts = [];
+progress.recordVisitedLecture = id => visitedParts.push(id);
+let scheduledFrame;
+const positionCleanups = [];
+const LecturePosition = client('src/components/curriculum/PublicLecturePosition.tsx', {
+  react: { useEffectEvent: action => action, useEffect: effect => positionCleanups.push(effect()) },
+  browserGlobals: {
+    window: lessonWindow,
+    document: { getElementById: id => lessonTargets.get(id) ?? null, querySelectorAll: () => lessonParts },
+    requestAnimationFrame: action => { scheduledFrame = action; return 1; },
+    cancelAnimationFrame: () => { scheduledFrame = undefined; },
+  },
+});
+function visitPosition(hash, scrollY, restore = false) {
+  lessonWindow.location.hash = hash;
+  lessonWindow.scrollY = scrollY;
+  if (restore) lessonWindow.dispatchEvent(new Event('hashchange'));
+  lessonWindow.dispatchEvent(new Event('scroll'));
+  scheduledFrame?.();
+  scheduledFrame = undefined;
+}
+LecturePosition({ lectureId: 'first', trackPart: true });
+assert.equal(visitedParts.at(-1), 'first');
+visitPosition('#lecture-review', 3420);
+visitPosition('#lecture-review', 3500);
+assert.deepEqual(visitedParts, ['first'], 'Jumping to and scrolling within the quiz keeps the first reading position');
+visitPosition('#lecture-review', 1320);
+assert.equal(visitedParts.at(-1), 'second', 'Scrolling back into the body tracks the actual visible part');
+visitPosition('#third', 2340);
+assert.equal(visitedParts.at(-1), 'third', 'A managed deep link records its explicit part without a native hashchange');
+visitPosition('#lecture-review', 3420);
+assert.equal(visitedParts.at(-1), 'third', 'The quiz also preserves a later reading position');
+visitPosition('#first', 340, true);
+assert.equal(visitedParts.at(-1), 'first', 'Browser history restoration still follows the linked body part');
+for (const cleanup of positionCleanups.splice(0)) cleanup?.();
+visitPosition('#lecture-review', 3500);
+const previousVisitCount = visitedParts.length;
+LecturePosition({ lectureId: 'first', trackPart: true });
+assert.equal(visitedParts.length, previousVisitCount, 'Opening a review bookmark preserves older saved progress');
+for (const cleanup of positionCleanups.splice(0)) cleanup?.();
 
 // Execute the actual lecture key handler, extracted with the TypeScript AST.
 const readerFile = path.join(root, 'src/components/curriculum/CurriculumLectureReader.tsx');

@@ -12,15 +12,15 @@ function CatalogLinks({ caseId, caseOrder, filter }: Props & { filter: string })
   const next = nextCaseInCatalog(caseOrder, caseId, filter);
   return (
     <>
-      <Link href={caseHrefWithSymptom("/cases#case-catalog", filter)} className="ui-text-link inline-flex min-h-11 items-center text-sm font-semibold">
-        症例一覧に戻る
-      </Link>
       {next && (
         <Link href={caseHrefWithSymptom(`/cases/${next.id}`, filter)} className="page-primary-action group">
           <span>{filter === "all" ? "次の症例へ" : "同じ分類の次の症例へ"}（症例{next.caseNumber}）</span>
           <ArrowRight aria-hidden="true" className="h-3.5 w-3.5 shrink-0 motion-safe:transition-transform motion-safe:group-hover:translate-x-0.5" />
         </Link>
       )}
+      <Link href={caseHrefWithSymptom("/cases#case-catalog", filter)} className="ui-text-link inline-flex min-h-11 items-center text-sm font-semibold">
+        症例一覧に戻る
+      </Link>
     </>
   );
 }

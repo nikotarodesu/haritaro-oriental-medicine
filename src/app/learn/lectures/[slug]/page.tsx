@@ -284,14 +284,14 @@ export default async function ReadingLecturePage({ params }: Props) {
           </ul>
           <Suspense fallback={
             <ContentNavigationLink href="/learn/review#learning-review" placement="reading_unit_review" className="ui-text-link inline-flex min-h-11 items-center">
-              確認問題と復習
+              全講義の復習へ
             </ContentNavigationLink>
           }>
             <ReviewLectureReturnLink />
           </Suspense>
           <details id="lecture-check" className="lecture-check" open>
             <summary>
-              <span>確認問題</span>
+              <span>この講義の確認問題</span>
               <span className="lecture-check-count">{questions.length}問</span>
               <ChevronDown aria-hidden="true" />
             </summary>

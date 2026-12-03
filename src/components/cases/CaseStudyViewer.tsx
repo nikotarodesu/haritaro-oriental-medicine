@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useEffect, useState } from "react";
+import React, { Fragment, useEffect, useState } from "react";
 import Link from "next/link";
 import { 
   CheckCircle2, 
@@ -13,6 +13,7 @@ import {
   Sparkles, 
   BookOpen, 
   AlertTriangle, 
+  ArrowRight,
   HelpCircle, 
   Stethoscope, 
   Activity, 
@@ -78,8 +79,15 @@ export default function CaseStudyViewer({ clinicalCase, reviewResources, caseOrd
   const [showExplanation, setShowExplanation] = useState(false);
   const [confirmRestart, setConfirmRestart] = useState(false);
   const [retry, setRetry] = useState<{ stepNumber: number; optionId?: string } | null>(null);
+  const [completionLocation, setCompletionLocation] = useState<{ caseId: string; attempt: string; stepNumber: number } | null>(null);
   const retryStep = retry?.stepNumber;
   const returnToQuestionsHref = `#${retryStep === undefined ? CASE_REASONING_ANCHOR : caseQuestionAnchor(retryStep)}`;
+  const showReview = !retry && progress.complete;
+  const reviewAfterStep = completionLocation?.caseId === clinicalCase.id && completionLocation.attempt === progress.attempt
+    ? completionLocation.stepNumber
+    : clinicalCase.reasoningSteps.at(-1)?.stepNumber;
+  const unansweredSteps = clinicalCase.reasoningSteps.filter(step => !progress.answers[step.stepNumber]);
+  const catalogNavigation = <CaseCatalogNavigation caseId={clinicalCase.id} caseOrder={caseOrder} />;
   const history = clinicalCase.patient.historyOfPresentIllness;
   const observations = clinicalCase.clinicalExplanation.observations;
 
@@ -167,7 +175,10 @@ export default function CaseStudyViewer({ clinicalCase, reviewResources, caseOrd
     const after = getCaseStudyProgress(adapter?.values() ?? { ...values, [key]: answer }, clinicalCase);
     if (after.attempt !== before.attempt) return;
     if (before.answered === 0 && after.answered > 0) trackEvent("case_study_start", { placement: "case_study" });
-    if (!before.complete && after.complete) trackEvent("case_study_complete", { placement: "case_study" });
+    if (!before.complete && after.complete) {
+      setCompletionLocation({ caseId: clinicalCase.id, attempt: after.attempt, stepNumber });
+      trackEvent("case_study_complete", { placement: "case_study" });
+    }
   };
 
   function restartStudy() {
@@ -180,7 +191,7 @@ export default function CaseStudyViewer({ clinicalCase, reviewResources, caseOrd
   return (
     <div className="case-practice space-y-5 sm:space-y-8">
       <header className="reader-header">
-        <p className="text-sm font-semibold text-accent">模擬症例 {String(clinicalCase.caseNumber).padStart(2, "0")} · 難易度 {clinicalCase.difficulty}</p>
+        <p className="text-sm font-semibold text-accent">模擬症例 {String(clinicalCase.caseNumber).padStart(2, "0")} · 難易度 {clinicalCase.difficulty} · 全{progress.total}問</p>
         <h1 className="reader-title">{clinicalCase.title}</h1>
         <p className="reader-lead">{clinicalCase.subTitle}</p>
       </header>
@@ -408,8 +419,9 @@ export default function CaseStudyViewer({ clinicalCase, reviewResources, caseOrd
           {clinicalCase.reasoningSteps.filter(step => !retry || step.stepNumber === retry.stepNumber).map((step) => {
             const selected = retry ? retry.optionId : progress.answers[step.stepNumber];
             const anchor = caseQuestionAnchor(step.stepNumber);
-            return (
-              <div key={step.stepNumber} id={anchor} tabIndex={-1} className="case-question scroll-mt-3 space-y-3">
+            const nextQuestion = retry ? undefined : unansweredSteps.find(question => question.stepNumber > step.stepNumber) ?? unansweredSteps[0];
+            const questionCard = (
+              <div id={anchor} tabIndex={-1} className="case-question scroll-mt-3 space-y-3">
                 <div className="flex items-center gap-2">
                   <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-md bg-panel-selected text-sm font-semibold text-accent">
                     {step.stepNumber}
@@ -474,6 +486,11 @@ export default function CaseStudyViewer({ clinicalCase, reviewResources, caseOrd
                             </p>
                           )}
                         </div>
+                        {isSelected && nextQuestion && (
+                          <a href={`#${caseQuestionAnchor(nextQuestion.stepNumber)}`} className="ui-text-link inline-flex min-h-11 items-center gap-1.5 text-sm">
+                            第{nextQuestion.stepNumber}問へ<ArrowRight aria-hidden="true" className="h-3.5 w-3.5" />
+                          </a>
+                        )}
                       </div>
                     );
                   })}
@@ -481,10 +498,18 @@ export default function CaseStudyViewer({ clinicalCase, reviewResources, caseOrd
                 {retry && <Link href={PRACTICE_REVIEW_HREF} className="ui-text-link inline-flex min-h-11 items-center">復習一覧に戻る</Link>}
               </div>
             );
+            return (
+              <Fragment key={step.stepNumber}>
+                {questionCard}
+                {showReview && step.stepNumber === reviewAfterStep && (
+                  <CaseStudyReview steps={clinicalCase.reasoningSteps} answers={progress.answers} resources={reviewResources}>
+                    {catalogNavigation}
+                  </CaseStudyReview>
+                )}
+              </Fragment>
+            );
           })}
         </div>
-
-        {!retry && progress.complete && <CaseStudyReview steps={clinicalCase.reasoningSteps} answers={progress.answers} resources={reviewResources} />}
 
         {/* 解答と完全解説の表示トグル */}
         {!retry && <div className="pt-2">
@@ -685,7 +710,12 @@ export default function CaseStudyViewer({ clinicalCase, reviewResources, caseOrd
         </section>
       )}
 
-      <CaseCatalogNavigation caseId={clinicalCase.id} caseOrder={caseOrder} />
+      {showReview && showExplanation && (
+        <a href={`#${CASE_REVIEW_ANCHOR}`} className="ui-text-link inline-flex min-h-11 items-center text-sm">
+          演習結果に戻る
+        </a>
+      )}
+      {!showReview && catalogNavigation}
 
     </div>
   );

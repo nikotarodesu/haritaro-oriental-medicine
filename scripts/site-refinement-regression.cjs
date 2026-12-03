@@ -133,6 +133,7 @@ for (const clinicalCase of CLINICAL_CASES) {
   });
   const html = renderToStaticMarkup(viewer);
   assert(html.includes('href="/cases#case-catalog"'), clinicalCase.id + ': the unfiltered return links to the catalog');
+  assert(html.includes(`· 全${clinicalCase.reasoningSteps.length}問`), clinicalCase.id + ': the case header shows the question count');
   for (const step of clinicalCase.reasoningSteps) {
     if (step.termNote) assert(html.includes(step.termNote), clinicalCase.id + ' explains the term before answering');
     if (step.studyLink) assert(html.includes('href="' + step.studyLink.href + '"'), clinicalCase.id + ' links to the relevant diagram');
@@ -194,6 +195,10 @@ for (const clinicalCase of CLINICAL_CASES) {
   const last = steps.at(-1);
   values[caseStudyAnswerKey(clinicalCase.id, last.stepNumber)] = { attempt: 'initial', optionId: last.options[0].id, answeredAt: 20 };
   assert.equal(getCaseStudyProgress(values, clinicalCase).complete, false, clinicalCase.id + ': answering only the last step does not complete the case');
+  learningValues = values;
+  const partialHtml = renderToStaticMarkup(viewer);
+  assert.match(partialHtml, /href="#case-question-1"[^>]*>第1問へ/, clinicalCase.id + ': answering out of order offers the first unanswered question');
+  assert(!partialHtml.includes('id="case-practice-review"'), clinicalCase.id);
   for (const [index, step] of steps.entries()) {
     const option = step.options.find(item => item.isCorrect === (index !== 0));
     values[caseStudyAnswerKey(clinicalCase.id, step.stepNumber)] = { attempt: 'initial', optionId: option.id, answeredAt: 30 };
@@ -202,6 +207,10 @@ for (const clinicalCase of CLINICAL_CASES) {
   learningValues = values;
   const completedHtml = renderToStaticMarkup(viewer);
   assert(completedHtml.includes('id="case-practice-review"') && completedHtml.includes('href="#case-question-1"'), clinicalCase.id);
+  assert(completedHtml.includes(`全${steps.length}問の回答が完了しました`), clinicalCase.id);
+  assert(completedHtml.includes('解答例と異なる1問を見直す'), clinicalCase.id);
+  assert.match(completedHtml, /id="case-practice-review"[^>]*>.*?href="\/cases#case-catalog".*?<\/section>/, clinicalCase.id + ': catalog navigation is available in the completion panel');
+  assert.equal(completedHtml.split('href="/cases#case-catalog"').length - 1, 1, clinicalCase.id + ': do not duplicate catalog actions after completion');
   const answeredOption = steps[0].options.find(option => option.id === values[caseStudyAnswerKey(clinicalCase.id, steps[0].stepNumber)].optionId);
   const feedbackId = `case-question-${steps[0].stepNumber}-${answeredOption.id}-feedback`;
   assert(completedHtml.includes(`aria-describedby="${feedbackId}"`));

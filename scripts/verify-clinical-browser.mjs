@@ -13,7 +13,7 @@ const { CASE_REVIEW_ANCHOR } = load('src/utils/caseStudyNavigation');
 const origin = new URL(process.argv[2] || 'http://127.0.0.1:3038');
 const sample = 'TEST-CLINICAL-PAUSE';
 const workspace = '/clinical/workspace?complaint=shoulder&example=private';
-const clinicalLinks = ['/cases', '/simulator', '/practice/haiketsu', '/diagnosis', '/diagnosis?tab=gorou'];
+const clinicalLinks = ['/cases#case-catalog', '/simulator', '/practice/haiketsu', '/diagnosis', '/diagnosis?tab=gorou'];
 const draftStorage = {
   [CLINICAL_ENCOUNTER_KEY]: JSON.stringify({ ...emptyClinicalEncounter(), patientIdentifier: sample }),
   [CLINICAL_ENCOUNTER_KEY + ':former-account']: JSON.stringify({ ...emptyClinicalEncounter(), patientIdentifier: sample + '-account' }),
@@ -54,12 +54,12 @@ async function noRetiredEntry(page) {
 }
 
 async function checkClinical(page) {
-  await page.getByRole('heading', { name: 'はり太郎の臨床演習', exact: true, level: 1 }).waitFor();
+  await page.getByRole('heading', { name: '症例で練習する', exact: true, level: 1 }).waitFor();
   await page.getByRole('heading', { name: '症状別の臨床演習ガイド', exact: true }).waitFor();
   assert.equal(await page.locator('#chief-complaints a[href^="/clinical/symptoms/"]').count(), CLINICAL_COMPLAINTS.length);
-  await page.getByRole('link', { name: '頭痛の模擬症例を読む', exact: true }).waitFor();
-  await page.getByRole('link', { name: '最初の設問へ', exact: true }).waitFor();
-  await page.getByRole('heading', { name: '頭痛の別症例を、初回相談から7日後まで追う', exact: true }).waitFor();
+  await page.getByRole('link', { name: '頭痛の1例で練習する', exact: true }).waitFor();
+  await page.getByRole('link', { name: 'この症例の第1問へ', exact: true }).waitFor();
+  await page.getByRole('heading', { name: '頭痛の別症例を7日後まで追う連続演習', exact: true }).waitFor();
   await page.getByRole('link', { name: '第6段階：7日後の再評価', exact: true }).waitFor();
   for (const href of clinicalLinks) assert.equal(await page.locator('main a[href="' + href + '"]').count(), 1, href);
   assert.equal(await page.locator('main a[href="/symptoms"]').count(), 1, 'One general-audience entry appears in the clinical hub');
@@ -85,7 +85,7 @@ async function activateLinkWithKeyboard(link) {
 }
 
 async function checkGuideAndPractice(page) {
-  await page.getByRole('link', { name: '最初の設問へ', exact: true }).click();
+  await page.getByRole('link', { name: 'この症例の第1問へ', exact: true }).click();
   await page.waitForURL('**/cases/case-01-headache-liver-fire#case-reasoning');
   await checkCaseAnchor(page, 'case-reasoning');
   await page.getByText('頭痛と目の充血があるとき、最初に何を聞きますか。', { exact: true }).waitFor();
@@ -111,16 +111,31 @@ async function checkGuideAndPractice(page) {
   await checkCaseAnchor(page, 'case-reasoning');
 
   await page.getByRole('link', { name: '問題に答える', exact: true }).click();
+  await page.getByText(/模擬症例 01.*全5問/).waitFor();
   const firstIncorrect = introductoryCase.reasoningSteps[0].options.find(option => !option.isCorrect);
   const firstIncorrectButton = page.locator('#case-question-1').getByRole('button', { name: firstIncorrect.label, exact: true });
   await firstIncorrectButton.focus();
   await page.keyboard.press('Enter');
   await page.locator('#case-question-1').getByRole('status').filter({ hasText: '解答例と異なります' }).waitFor();
   assert.equal(await firstIncorrectButton.getAttribute('aria-pressed'), 'true', 'Feedback keeps the original answer button name');
-  for (const step of introductoryCase.reasoningSteps) {
+  await activateLinkWithKeyboard(page.locator('#case-question-1').getByRole('link', { name: '第2問へ', exact: true }));
+  await page.waitForURL('**/cases/case-01-headache-liver-fire#case-question-2');
+  await checkCaseAnchor(page, 'case-question-2');
+  for (const step of introductoryCase.reasoningSteps.slice(1).reverse()) {
     const correctAnswer = step.options.find(option => option.isCorrect);
     await page.getByRole('button', { name: correctAnswer.label, exact: true }).click();
   }
+  const result = page.locator(`#${CASE_REVIEW_ANCHOR}`);
+  await result.getByRole('heading', { name: '全5問の回答が完了しました', exact: true }).waitFor();
+  assert.equal(await result.evaluate(panel => panel.previousElementSibling?.id), 'case-question-2', 'The result follows the question that completed the case');
+  await result.getByRole('link', { name: '次の症例へ（症例2）', exact: true }).waitFor();
+  await result.getByRole('link', { name: '症例一覧に戻る', exact: true }).waitFor();
+  await result.getByText('解答例と異なる1問を見直す', { exact: true }).click();
+  await activateLinkWithKeyboard(result.getByRole('link', { name: /^第1問.*解説に戻る$/ }));
+  await checkCaseAnchor(page, 'case-question-1');
+  const firstCorrect = introductoryCase.reasoningSteps[0].options.find(option => option.isCorrect);
+  await page.getByRole('button', { name: firstCorrect.label, exact: true }).click();
+  await result.getByText('全問、解答例と一致しました。', { exact: true }).waitFor();
   await page.getByRole('link', { name: '振り返りへ', exact: true }).click();
   await page.waitForURL(`**/cases/case-01-headache-liver-fire#${CASE_REVIEW_ANCHOR}`);
   await page.getByRole('button', { name: '解答と配穴例を見る', exact: true }).click();
@@ -129,6 +144,14 @@ async function checkGuideAndPractice(page) {
   assert.equal(await explanation.locator('a[href^="/simulator"]').count(), 1);
   assert((await explanation.locator('.clinical-role-figure a[href^="/tsubo/"]').count()) > 0);
   assert.equal(await page.locator('.case-practice a[href="/cases#case-catalog"]').count(), 1);
+  await activateLinkWithKeyboard(page.getByRole('link', { name: '演習結果に戻る', exact: true }));
+  await checkCaseAnchor(page, CASE_REVIEW_ANCHOR);
+  await open(page, `/cases/${introductoryCase.id}?symptom=headache#${CASE_REVIEW_ANCHOR}`);
+  await checkCaseAnchor(page, CASE_REVIEW_ANCHOR);
+  await result.getByText('全問、解答例と一致しました。', { exact: true }).waitFor();
+  const filteredNextCase = result.getByRole('link', { name: '同じ分類の次の症例へ（症例9）', exact: true });
+  assert.match(await filteredNextCase.getAttribute('href'), /\/cases\/case-09-[^?]+\?symptom=headache$/);
+  assert.equal(await result.getByRole('link', { name: '症例一覧に戻る', exact: true }).getAttribute('href'), '/cases?symptom=headache#case-catalog');
 
   await open(page, '/cases');
   await page.getByRole('link', { name: 'こめかみが強く痛み、目が赤くなる', exact: true }).waitFor();
