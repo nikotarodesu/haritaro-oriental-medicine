@@ -1,7 +1,7 @@
 import ContentEndAd from "@/components/ads/ContentEndAd";
 import AcupointAnatomy from "./AcupointAnatomy";
 import RegionalPointAnatomy from "./RegionalPointAnatomy";
-import { AcupointComparisonLink } from "./AcupointArticleLinks";
+import { AcupointClassificationLinks, AcupointComparisonLink } from "./AcupointArticleLinks";
 import AcupointArticleHeader from "./AcupointArticleHeader";
 import AcupointCautions from "./AcupointCautions";
 import AcupointLocationComparison from "./AcupointLocationComparison";
@@ -80,6 +80,7 @@ export default function AcupointAtlasArticle({ point, article, marker, meridianP
         </AcupointLocationRows>
       </AcupointTopic>
 
+      <AcupointClassificationLinks point={point} />
       <AcupointNameGuide code={point.codeLower} />
       {hasTraditional && (
         <AcupointTopic topic="uses">

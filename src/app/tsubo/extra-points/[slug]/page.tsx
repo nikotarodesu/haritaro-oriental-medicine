@@ -91,32 +91,21 @@ export default async function ExtraPointPage({ params }: Props) {
           <h1>{point.name}<small>{point.kana}</small></h1>
           <span className={styles.code}>{point.code}</span>
         </div>
-        <p>奇穴 <span aria-hidden="true">·</span> {point.bodyPart}</p>
       </header>
-
-      <AcupointIntroDetails notation={
-        <>
-          <dl className="atlas-name-identity">
-            <div><dt>ピンイン</dt><dd lang="zh-Latn-pinyin">{point.pinyin}</dd></div>
-          </dl>
-          <p><a href={point.nameNote.href} className="atlas-source-link">{point.nameNote.source}</a></p>
-        </>
-      }>
-        <p>{point.nameNote.text}</p>
-      </AcupointIntroDetails>
 
       <AcupointTopic topic="location">
         <AtlasLandmarkInteraction>
           <div id="extra-point-location" tabIndex={-1} className={`atlas-target ${styles.location}`}>
+            <div className={styles.locationCopy}>
+              <p className={styles.position}><PositionText position={point.position} /></p>
+            </div>
             <figure id="extra-point-location-heading" className={`atlas-target ${styles.figure}`}>
               <ExtraPointDiagram point={point} annotated />
               <figcaption>{point.figureCaption}</figcaption>
             </figure>
-            <div className={styles.locationCopy}>
-              <p className={styles.position}><PositionText position={point.position} /></p>
-            </div>
           </div>
         </AtlasLandmarkInteraction>
+        <p className="atlas-point-meta">奇穴 <span aria-hidden="true">·</span> {point.bodyPart}</p>
         <AcupointLocationRows>
           <AcupointLocationDetails>
             <p><a href={positionSource.href} className="atlas-source-link">{positionSource.title}（PDF）</a></p>
@@ -133,6 +122,17 @@ export default async function ExtraPointPage({ params }: Props) {
           )}
         </AcupointLocationRows>
       </AcupointTopic>
+
+      <AcupointIntroDetails notation={
+        <>
+          <dl className="atlas-name-identity">
+            <div><dt>ピンイン</dt><dd lang="zh-Latn-pinyin">{point.pinyin}</dd></div>
+          </dl>
+          <p><a href={point.nameNote.href} className="atlas-source-link">{point.nameNote.source}</a></p>
+        </>
+      }>
+        <p>{point.nameNote.text}</p>
+      </AcupointIntroDetails>
 
       <AcupointTopic topic="uses">
         <AcupointTraditionalUses code={code} />

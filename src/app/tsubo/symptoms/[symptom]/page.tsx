@@ -4,7 +4,7 @@ import { notFound } from "next/navigation";
 import { ChevronRight } from "lucide-react";
 import PageBreadcrumb from "@/components/design/PageBreadcrumb";
 import { collectionPageJsonLd, pageSocialMetadata, seriesPageTitle } from "@/config/seo";
-import { getTraditionalSymptom, TRADITIONAL_SYMPTOMS, TSUBO_SYMPTOM_INDEX_PATH } from "@/data/tsubo/atlas/traditionalSymptomIndex";
+import { getTraditionalSymptom, TRADITIONAL_SYMPTOMS, TSUBO_SYMPTOM_INDEX_PATH, TSUBO_SYMPTOM_INDEX_TITLE } from "@/data/tsubo/atlas/traditionalSymptomIndex";
 import styles from "../symptom-atlas.module.css";
 
 type Props = { params: Promise<{ symptom: string }> };
@@ -54,7 +54,7 @@ export default async function TsuboSymptomPage({ params }: Props) {
     <article className={`page-layout atlas-page ${styles.page}`}>
       <PageBreadcrumb items={[
         { href: "/tsubo", name: "ツボ図鑑" },
-        { href: TSUBO_SYMPTOM_INDEX_PATH, name: "症状からツボを探す" },
+        { href: TSUBO_SYMPTOM_INDEX_PATH, name: TSUBO_SYMPTOM_INDEX_TITLE },
         { href, name: label },
       ]} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: collectionPageJsonLd(href, heading, description, heading, pointLinks) }} />
@@ -86,7 +86,7 @@ export default async function TsuboSymptomPage({ params }: Props) {
         ))}
       </ul>
       <nav className={styles.continue} aria-label="関連する検索とガイド">
-        <Link href={TSUBO_SYMPTOM_INDEX_PATH} className="atlas-text-action">別の症状から探す</Link>
+        <Link href={TSUBO_SYMPTOM_INDEX_PATH} className="atlas-text-action">伝統資料の症状別索引に戻る</Link>
         <Link href="/symptoms" className="atlas-text-action">受診の目安を調べる</Link>
       </nav>
     </article>

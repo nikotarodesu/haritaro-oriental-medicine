@@ -3,6 +3,7 @@ import { getCaseStudyUsingAcupoint } from "@/data/cases/caseStudyCatalog";
 import { getDiagnosisStudyLinks } from "@/utils/diagnosisStudyLinks";
 import { getAcupointGuideLinks } from "@/utils/symptomGuides";
 import type { AcupointAtlasArticle } from "@/data/tsubo/atlas/types";
+import type { AcupointMaster } from "@/data/tsubo/types";
 import { getAcupointKeyPointTypes, KEY_POINT_TYPES_GUIDE } from "@/data/tsubo/keyPointTypes";
 import { ATLAS_LEARNING_PAIRS, atlasLearningPairHref } from "@/data/tsubo/atlas/learningPairs";
 import { readingPartHref } from "@/data/publicLectures/readingUnitCatalog";
@@ -52,6 +53,17 @@ export function AcupointComparisonLink({ code }: { code: string }) {
       >
         {pair.comparisonLabel}
       </a>
+    </div>
+  );
+}
+
+export function AcupointClassificationLinks({ point }: { point: AcupointMaster }) {
+  return (
+    <div className="flex flex-wrap items-center gap-x-6 gap-y-1" role="group" aria-label="経絡と要穴分類">
+      <p className="atlas-point-meta">
+        <a href={`/tsubo#atlas-meridian-${point.codeLower}`} className="atlas-source-link inline-flex min-h-11 items-center">{point.meridian}のツボ一覧</a> <span aria-hidden="true">·</span> {point.bodyPart}
+      </p>
+      <AcupointKeyPointLinks code={point.codeLower} />
     </div>
   );
 }

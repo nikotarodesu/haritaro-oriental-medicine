@@ -28,7 +28,7 @@ export default function SymptomDirectory({ entries }: { entries: readonly Sympto
 
   return (
     <>
-      <div role="search" aria-label="ツボ図鑑の症状を検索">
+      <div role="search" aria-label="伝統資料に記載された症状を検索">
         <label className={styles.filter}>
           症状名で絞り込む
           <input type="search" value={query} onChange={event => setQuery(event.target.value)} placeholder="例　頭痛、食欲不振" />

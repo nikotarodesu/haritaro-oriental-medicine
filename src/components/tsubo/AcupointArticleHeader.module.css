@@ -1,5 +1,4 @@
-.plain,
-.identity {
+.plain {
   display: grid;
   min-width: 0;
   gap: .35rem;

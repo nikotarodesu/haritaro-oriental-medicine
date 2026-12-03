@@ -22,6 +22,7 @@ import type { SearchResultItem } from "@/types/searchCatalog";
 import { ACUPUNCTURE_GUIDE, ACUPUNCTURE_RESEARCH, acupunctureResearchHref, NINE_NEEDLES_GUIDE } from "@/config/acupunctureLearning";
 import { EXTRA_POINTS, EXTRA_POINTS_PATH } from "@/data/tsubo/extraPoints";
 import { KEY_POINT_TYPES_GUIDE } from "@/data/tsubo/keyPointTypes";
+import { TSUBO_SYMPTOM_INDEX_PATH, TSUBO_SYMPTOM_INDEX_TITLE } from "@/data/tsubo/atlas/traditionalSymptomIndex";
 import { NEARBY_COMPARISON_LINKS } from "@/data/tsubo/atlas/nearbyComparisonLinks";
 import { ATLAS_LEARNING_PAIRS, atlasLearningPairHref } from "@/data/tsubo/atlas/learningPairs";
 import { ACUPOINT_PAIRS_PATH } from "@/data/tsubo/atlas/featuredPairs";
@@ -124,6 +125,15 @@ const STATIC_TOOLS: SearchResultItem[] = [
     badge: "解剖基礎",
     url: "/tsubo/basics/bone-cun",
     tags: ["骨度法", "寸", "取穴", "解剖", "基準"],
+  },
+  {
+    id: "tool-traditional-symptom-index",
+    type: "tool",
+    title: TSUBO_SYMPTOM_INDEX_TITLE,
+    subtitle: "伝統資料で各症状とともに挙げられたツボと、その出典を調べる",
+    badge: "ツボ図鑑",
+    url: TSUBO_SYMPTOM_INDEX_PATH,
+    tags: ["伝統資料", "症状別索引", "経穴", "出典"],
   },
   {
     id: "tool-key-point-types",

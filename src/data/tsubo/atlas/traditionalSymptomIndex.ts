@@ -3,6 +3,7 @@ import { EXTRA_POINTS } from "../extraPoints";
 import { getTraditionalUseSource, TRADITIONAL_POINT_USES } from "./traditionalUses";
 
 export const TSUBO_SYMPTOM_INDEX_PATH = "/tsubo/symptoms";
+export const TSUBO_SYMPTOM_INDEX_TITLE = "伝統資料に載るツボを症状別に見る";
 
 function normalizeLabel(label: string) {
   return label.normalize("NFC").trim();

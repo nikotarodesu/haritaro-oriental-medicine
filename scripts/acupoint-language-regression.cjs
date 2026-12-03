@@ -21,9 +21,10 @@ const { getAcupointStudies, getClassicalCombinations } = load('src/data/tsubo/at
 const { ACUPOINT_PAIRS_PATH, featuredPairAnchor, getFeaturedPairs } = load('src/data/tsubo/atlas/featuredPairs');
 const { getAtlasSafetyNotices } = load('src/data/tsubo/atlas/safetyNotices');
 const { getTraditionalUseSource, TRADITIONAL_POINT_USES } = load('src/data/tsubo/atlas/traditionalUses');
-const { getTraditionalSymptom, traditionalSymptomPath, TRADITIONAL_SYMPTOMS, TSUBO_SYMPTOM_INDEX_PATH } = load('src/data/tsubo/atlas/traditionalSymptomIndex');
+const { getTraditionalSymptom, traditionalSymptomPath, TRADITIONAL_SYMPTOMS, TSUBO_SYMPTOM_INDEX_PATH, TSUBO_SYMPTOM_INDEX_TITLE } = load('src/data/tsubo/atlas/traditionalSymptomIndex');
 const { findSymptomsInDirectory, groupSymptomDirectory } = load('src/app/tsubo/symptoms/directoryEntries');
 const { EXTRA_POINTS } = load('src/data/tsubo/extraPoints');
+const { getAcupointKeyPointTypes, KEY_POINT_TYPES_GUIDE } = load('src/data/tsubo/keyPointTypes');
 const { regionalSectionGroups, getRegionalSection, createRegionalSectionModel } = load('src/data/tsubo/regionalSections/index');
 const dimensions = text => Array.from(text.matchAll(/\d+(?:\.\d+)?寸/g), match => match[0]);
 
@@ -338,16 +339,30 @@ function checkBuiltPointPages(buildDir) {
     assert(notation.markup.includes('lang="zh-Latn-pinyin"') && notation.markup.includes('href="https://'), `${route}: pinyin and source links remain available`);
     assert(name.markup.indexOf('<p>') > 0 && name.markup.indexOf('<p>') < name.markup.indexOf(notation.markup), `${route}: the explanation is visible before the optional details`);
     const locationChapter = topics.get('location');
+    assert(locationChapter.index + locationChapter.markup.length <= name.index, `${route}: the position diagram comes before the name history`);
     if (extra) {
-      assert(name.index + name.markup.length <= locationChapter.index, `${route}: the name precedes the location chapter`);
+      const location = locationChapter.markup;
+      const sentence = location.indexOf('data-landmark-choice-name=');
+      const figure = location.indexOf('<figure id="extra-point-location-heading"');
+      const classification = location.indexOf('>奇穴 ');
+      assert(sentence >= 0 && sentence < figure && figure < classification, `${route}: the plain location and face diagram precede the classification`);
     } else {
-      assert(locationChapter.index + locationChapter.markup.length <= name.index, `${route}: the calibrated position diagram comes before the name history`);
       const header = markup.match(/<header\b[^>]*class="atlas-point-header[^"]*"[^>]*>[\s\S]*?<\/header>/)?.[0];
       assert(header, `${route}: the point introduction is present`);
+      assert(header.indexOf('<h1>') >= 0 && header.indexOf('class="atlas-point-lead"') > header.indexOf('</h1>'), `${route}: the named introduction includes the plain location`);
+      const classifications = markup.slice(locationChapter.index + locationChapter.markup.length, name.index);
+      const meridianLink = `href="/tsubo#atlas-meridian-${code}"`;
+      assert(!header.includes(meridianLink) && classifications.includes(meridianLink), `${route}: the meridian follows the complete location chapter`);
+      const expectedTypes = getAcupointKeyPointTypes(code);
+      assert.equal(sectionIds.get('acupoint-classifications') ?? 0, expectedTypes.length ? 1 : 0, `${route}: the applicable classification anchor is retained`);
+      for (const type of expectedTypes) {
+        assert(classifications.includes(`href="${KEY_POINT_TYPES_GUIDE}#${type.id}"`), `${route}: the ${type.label} guide follows the diagram`);
+      }
       const hasPortrait = ['li4', 'st36', 'pc6', 'lr3'].includes(code);
       assert.equal(header.includes('data-portrait='), hasPortrait, `${route}: the header shows an original portrait when available`);
       assert.equal(header.includes('href="#acupoint-diagram"'), hasPortrait, `${route}: a portrait links directly to the single calibrated diagram`);
       if (hasPortrait) {
+        assert(header.indexOf('data-portrait=') > header.indexOf('class="atlas-point-lead"'), `${route}: the portrait complements the location sentence`);
         assert.equal(header.split(`data-portrait="${code}"`).length, 2, `${route}: one portrait of the current point`);
         assert.match(header, /<img\b[^>]*alt="[^"]*朱の丸[^"]+"[^>]*>/, `${route}: the portrait identifies its marker without relying on colour alone`);
         assert(header.includes(code === 'pc6' ? '手首と腱の目印を見る' : '骨の目印を見る'), `${route}: the link names the landmarks in this drawing`);
@@ -549,6 +564,9 @@ function checkBuiltTraditionalSymptoms(buildDir) {
   assert(sitemap.includes(`<loc>${origin}${TSUBO_SYMPTOM_INDEX_PATH}</loc>`), 'The reverse index is in the sitemap');
   const shortcuts = atlas.match(/class="dictionary-search-shortcuts"[^>]*>([\s\S]*?)<\/nav>/)?.[1];
   assert(shortcuts?.includes(`href="${TSUBO_SYMPTOM_INDEX_PATH}"`), 'Symptom lookup is visible beside the dictionary search');
+  assert(shortcuts.includes(`<span>${TSUBO_SYMPTOM_INDEX_TITLE}</span>`), 'The primary atlas link identifies the traditional-source index');
+  assert(index.includes(`<h1>${TSUBO_SYMPTOM_INDEX_TITLE}</h1>`), 'The destination heading matches the traditional-source link');
+  assert(index.includes('href="/symptoms">今の症状から受診の目安を調べる</a>'), 'Readers can reach the general symptom guide directly from the historical index');
   assert(atlas.includes('href="/symptoms">受診の目安を調べる</a>'), 'The medical guidance link describes its destination');
   for (const { label, href, points: matches } of TRADITIONAL_SYMPTOMS) {
     const routeFile = path.join(app, href.slice(1) + '.html');

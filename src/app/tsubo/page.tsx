@@ -14,7 +14,7 @@ import { ACUPUNCTURE_GUIDE, ACUPUNCTURE_RESEARCH } from "@/config/acupunctureLea
 import { collectionPageJsonLd } from "@/config/seo";
 import { ATLAS_STUDIES, getAtlasStudyPoint } from "@/data/tsubo/atlas/evidence";
 import { ATLAS_LITERATURE_SEARCH_COUNTS, ATLAS_LITERATURE_SEARCH_DATE } from "@/data/tsubo/atlas/literatureSearch";
-import { TSUBO_SYMPTOM_INDEX_PATH } from "@/data/tsubo/atlas/traditionalSymptomIndex";
+import { TSUBO_SYMPTOM_INDEX_PATH, TSUBO_SYMPTOM_INDEX_TITLE } from "@/data/tsubo/atlas/traditionalSymptomIndex";
 import { ACUPOINT_NAME_INDEX_PATH } from "@/data/tsubo/names/characterIndex";
 import { EXTRA_POINTS_PATH } from "@/data/tsubo/extraPoints";
 import { KEY_POINT_TYPES_GUIDE } from "@/data/tsubo/keyPointTypes";
@@ -85,7 +85,7 @@ export default function TsuboPage() {
 
       <TsuboInteractiveClient bodyMapChoices={bodyMapChoices} indexLinks={indexLinks} symptomSearch={
         <Link href={TSUBO_SYMPTOM_INDEX_PATH} className="dictionary-comparison-link">
-          <span>症状からツボを探す</span><small>伝統資料の記載を調べる</small>
+          <span>{TSUBO_SYMPTOM_INDEX_TITLE}</span><small>ツボの位置と出典を調べる</small>
         </Link>
       } featuredPoints={
         <nav aria-label="代表的なツボ" className="atlas-directory-featured">

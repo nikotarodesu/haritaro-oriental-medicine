@@ -45,15 +45,15 @@ export const foundationArticles: Record<string, PublicLectureArticle> = {
         links: [{ href: ACUPUNCTURE_TRIAL_COMPARISON_HREF, label: "ツボ一つを調べた試験と、組み合わせを調べた試験の例を読む" }],
       },
       {
-        heading: "実際の論文で、三つの群を比べる",
+        heading: "膝の痛みに鍼を使った研究で、三つの群を比べる",
         paragraphs: [
-          "Scharfらの膝の研究で、26週後に痛みや動作の質問票が36％以上改善したのは、鍼の群で53.1％、模擬鍼の群で51.0％、保存療法の群で29.1％でした。理学療法と必要に応じた抗炎症薬は3群に共通で、保存療法群では鍼の代わりに医師の診察が加わりました。模擬鍼の結果まで読むと、説明はどう変わるでしょうか。",
+          "Scharfらは、変形性膝関節症による痛みが続く人を対象に研究しました。26週後に痛みや動作の質問票の点数が36％以上改善した人は、鍼の群で53.1％、模擬鍼の群で51.0％、保存療法の群で29.1％でした。理学療法と必要に応じた抗炎症薬は3群に共通で、保存療法群では鍼の代わりに医師の診察が加わりました。模擬鍼の結果まで読むと、説明はどう変わるでしょうか。",
           "後にこの試験を引用したManheimerらのレビューも、模擬鍼との差と、鍼を受けなかった群との差を区別しています。引用を見つけたら、元の論文で、どの二つの群を比べたか、何を改善と数えたかを確かめます。",
         ],
         links: [
           { href: "https://pubmed.ncbi.nlm.nih.gov/16818924/", label: "Scharfらの原著の抄録を読む（2006年）" },
           { href: "https://pmc.ncbi.nlm.nih.gov/articles/PMC3169099/", label: "Scharfらを引用したManheimerらのレビューを読む（2010年）" },
-          { href: KNEE_RESEARCH_HREF, label: "膝の試験どうしで測り方を比べる" },
+          { href: KNEE_RESEARCH_HREF, label: "膝の痛みに対する鍼の研究で、改善の測り方を比べる" },
           { href: PATTERN_AGREEMENT_HREF, label: "見立てが一致するかを調べた研究を読む" },
         ],
       },

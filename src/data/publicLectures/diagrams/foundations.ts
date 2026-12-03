@@ -19,7 +19,7 @@ export const foundationDiagrams = {
     items: [["いま", "会議の途中で肩がつらくなる。"], ["目標", "30分の会議に最後まで座っていたい。"], ["次に聞く", "同じくらいの会議で何分座れたか。"]],
   },
   "lecture-intro-3": {
-    title: "膝の試験で改善基準を満たした人の割合（26週後）",
+    title: "変形性膝関節症の鍼の研究で、26週後に改善基準を満たした人の割合",
     layout: "bars",
     afterSection: 3,
     rows: [{ label: "鍼", percent: 53.1 }, { label: "模擬鍼", percent: 51.0 }, { label: "保存療法", percent: 29.1 }],

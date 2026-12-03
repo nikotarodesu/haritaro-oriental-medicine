@@ -1,6 +1,7 @@
 import ContentEndAd from "@/components/ads/ContentEndAd";
 import AcupointAnatomy from "@/components/tsubo/AcupointAnatomy";
 import AcupointArticleHeader from "@/components/tsubo/AcupointArticleHeader";
+import { AcupointClassificationLinks } from "@/components/tsubo/AcupointArticleLinks";
 import AcupointCautions from "@/components/tsubo/AcupointCautions";
 import AcupointLocationComparison from "@/components/tsubo/AcupointLocationComparison";
 import AcupointNameGuide from "@/components/tsubo/AcupointNameGuide";
@@ -31,7 +32,7 @@ export const heguSources = [
 export default function HeguAtlasPreview({ point }: { point: AcupointDetail }) {
   return (
     <article data-atlas-point={point.code} className={`page-layout atlas-page atlas-entry ${styles.folio}`}>
-      <AcupointArticleHeader point={point} folio />
+      <AcupointArticleHeader point={point} />
       <AcupointTopic topic="location">
         <div id="acupoint-location" tabIndex={-1} className="atlas-target">
           <AcupointAtlasDiagrams point={point} />
@@ -46,6 +47,7 @@ export default function HeguAtlasPreview({ point }: { point: AcupointDetail }) {
         </AcupointLocationRows>
       </AcupointTopic>
 
+      <AcupointClassificationLinks point={point} />
       <AcupointNameGuide code={point.codeLower} />
       <AcupointTopic topic="uses">
         <AcupointTraditionalUses code={point.codeLower} />

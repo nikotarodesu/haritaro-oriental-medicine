@@ -371,6 +371,10 @@
 .platform-point-meta small { border-inline-start: 1px solid var(--cover-rule); padding-inline-start: .5rem; font: .75rem/1 Georgia, serif; }
 .platform-index li a > svg { grid-area: arrow; color: var(--accent-readable); }
 
+@media (width < 44rem) {
+  .platform-hand-art .platform-hand-point { min-width: 9px; }
+}
+
 @media (max-width: 360px) {
   .platform-hero-grid { padding-block-end: .75rem; }
   .platform-hand-art { width: min(96%, 6rem); }
