@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
+import HomeEntryNavigation from "@/components/home/HomeEntryNavigation";
 import PlatformSearchForm from "@/components/search/PlatformSearchForm";
 import PointPenPortrait from "@/components/tsubo/PointPenPortrait";
 import { ACUPUNCTURE_GUIDE } from "@/config/acupunctureLearning";
@@ -22,7 +23,7 @@ const POINTS = [
 
 export default function HomePage() {
   return (
-    <div className="platform-home">
+    <HomeEntryNavigation>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: collectionPageJsonLd("/", HOME_HEADING, PLATFORM_DESCRIPTION, "目的から探す", SERIES_ENTRIES) }} />
       <section className="platform-container platform-hero-grid" aria-labelledby="platform-title">
         <h1 id="platform-title" className="platform-title"><span>東洋医学を、</span><span>図から学ぶ。</span></h1>
@@ -95,6 +96,6 @@ export default function HomePage() {
           ))}
         </ul>
       </section>
-    </div>
+    </HomeEntryNavigation>
   );
 }

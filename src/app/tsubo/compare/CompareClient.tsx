@@ -100,7 +100,7 @@ function renderNotices(points: readonly ComparisonPoint[], field: "caution" | "s
 export default function CompareClient({ choices, selectedTsubos, origin, unavailableCount = 0, sharedDiagram, sharedForearmNotices }: CompareProps) {
   const router = useRouter();
   const [isPending, startTransition] = useTransition();
-  const focusResultsAfterNavigation = useRef(false);
+  const focusAfterNavigation = useRef<"search" | "results" | null>(null);
   const picker = useRef<HTMLDetailsElement>(null);
   const swapDialog = useRef<HTMLDialogElement>(null);
 
@@ -114,10 +114,11 @@ export default function CompareClient({ choices, selectedTsubos, origin, unavail
   }, [pendingSwapTsubo]);
 
   useEffect(() => {
-    if (isPending || !focusResultsAfterNavigation.current) return;
-    focusResultsAfterNavigation.current = false;
-    if (picker.current) picker.current.open = false;
-    document.getElementById("tsubo-compare-result-title")?.focus();
+    const target = focusAfterNavigation.current;
+    if (isPending || !target) return;
+    focusAfterNavigation.current = null;
+    if (picker.current) picker.current.open = target === "search";
+    document.getElementById(target === "search" ? "compare-search-input" : "tsubo-compare-result-title")?.focus();
   }, [isPending, selectedTsubos]);
 
   const selectedCodes = selectedTsubos.map(point => point.code);
@@ -144,12 +145,12 @@ export default function CompareClient({ choices, selectedTsubos, origin, unavail
     setTargetReplaceIndex(null);
     setPendingSwapTsubo(null);
     setSearchQuery("");
-    focusResultsAfterNavigation.current = focusResults;
+    focusAfterNavigation.current = focusResults ? "results" : "search";
     startTransition(() => router.replace(comparisonSelectionHref(codes, origin), { scroll: false }));
   };
 
   // ツボの追加・入れ替えハンドラー
-  const handleSelectTsubo = (tsubo: ComparisonChoice, trigger: HTMLButtonElement) => {
+  const handleSelectTsubo = (tsubo: ComparisonChoice, trigger: HTMLInputElement | HTMLButtonElement) => {
     if (selectedCodes.includes(tsubo.code)) return;
 
     // 特定の列の「変更」から指定された場合
@@ -168,6 +169,23 @@ export default function CompareClient({ choices, selectedTsubos, origin, unavail
 
     // 空き枠がある場合はそのまま追加
     changeSelection([...selectedCodes, tsubo.code], selectedCodes.length > 0);
+  };
+
+  const handleSearchKey = (event: React.KeyboardEvent<HTMLInputElement>) => {
+    if (isPending || event.nativeEvent.isComposing || event.keyCode === 229 || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
+    if (!searchResults.length || (event.key !== "Enter" && event.key !== "ArrowDown")) return;
+    event.preventDefault();
+    if (event.key === "Enter") {
+      const query = normalizeSearchText(searchQuery);
+      const matches = searchResults.length === 1 ? searchResults : searchResults.filter(point =>
+        [point.code, point.name, point.kana, point.romaji].some(value => normalizeSearchText(value) === query),
+      );
+      if (matches.length === 1) {
+        handleSelectTsubo(matches[0], event.currentTarget);
+        return;
+      }
+    }
+    picker.current?.querySelector<HTMLButtonElement>(".tsubo-compare-suggestions button:enabled")?.focus();
   };
 
   const beginReplacement = (index: number) => {
@@ -193,7 +211,10 @@ export default function CompareClient({ choices, selectedTsubos, origin, unavail
             {targetReplaceIndex !== null && selectedTsubos[targetReplaceIndex] && (
               <div className="tsubo-compare-replacement">
                 <p id="tsubo-compare-replacement-hint">{selectedTsubos[targetReplaceIndex].name}と入れ替えるツボを検索してください。</p>
-                <button type="button" onClick={() => setTargetReplaceIndex(null)}>キャンセル</button>
+                <button type="button" onClick={() => {
+                  setTargetReplaceIndex(null);
+                  document.getElementById("compare-search-input")?.focus();
+                }}>キャンセル</button>
               </div>
             )}
 
@@ -207,6 +228,7 @@ export default function CompareClient({ choices, selectedTsubos, origin, unavail
                 aria-describedby={targetReplaceIndex === null ? undefined : "tsubo-compare-replacement-hint"}
                 value={searchQuery}
                 onChange={e => setSearchQuery(e.target.value)}
+                onKeyDown={handleSearchKey}
                 placeholder="例：合谷、ごうこく、LI4"
               />
             </div>

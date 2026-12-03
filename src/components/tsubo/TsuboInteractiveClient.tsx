@@ -82,6 +82,7 @@ export default function TsuboInteractiveClient({ bodyMapChoices, featuredPoints,
   const [selectedTsubo, setSelectedTsubo] = useState<AcupointMaster | null>(null);
   const [showBodyMap, setShowBodyMap] = useState(true);
   const [showFilters, setShowFilters] = useState(false);
+  const [allPointsOpen, setAllPointsOpen] = useState(false);
   const [returnPosition, setReturnPosition] = useState<AtlasDictionaryPosition | null>(null);
   const lastQuery = useRef("");
   const firstUrlSync = useRef(true);
@@ -289,8 +290,13 @@ export default function TsuboInteractiveClient({ bodyMapChoices, featuredPoints,
     searchInputRef.current?.focus();
   };
   const goToPage = (page: number) => {
+    if (browsingWithoutFilters) setAllPointsOpen(true);
     updateFilters({ currentPage: page });
-    document.getElementById("tsubo-list")?.scrollIntoView({ behavior: "smooth" });
+    window.requestAnimationFrame(() => {
+      const list = resultsRef.current;
+      list?.focus({ preventScroll: true });
+      list?.scrollIntoView({ block: "start" });
+    });
   };
 
   const hasSearchQuery = searchQuery.trim().length > 0;
@@ -444,15 +450,19 @@ export default function TsuboInteractiveClient({ bodyMapChoices, featuredPoints,
       <HashTargetDetails
         className={`atlas-disclosure dictionary-result-disclosure${showResults ? " dictionary-result-disclosure--active" : ""}`}
         summary={browsingWithoutFilters ? `全${allPoints.length}穴の一覧` : "絞り込み結果"}
-        open={showResults || undefined}
+        open={showResults || allPointsOpen}
+        onToggle={event => {
+          if (!showResults) setAllPointsOpen(event.currentTarget.open);
+        }}
       >
       <section ref={resultsRef} id="tsubo-list" tabIndex={-1} aria-label="ツボの検索結果" className="atlas-target space-y-4">
         {/* 一覧上部コントロールバー */}
         <div className="tsubo-results-toolbar">
           <div className="min-w-0 space-y-1">
             <p role="status" aria-live="polite" aria-atomic="true" className="tsubo-result-count">
-              {showResults && <>
+              {(showResults || allPointsOpen) && <>
                 {resultLabel ? `${resultLabel}　` : "全"}{exactCode && "完全一致 "}<strong>{totalItems}</strong>穴
+                {totalPages > 1 && <span className="tsubo-page-range">（{pageStart + 1}〜{pageStart + paginatedTsubos.length}穴目）</span>}
               </>}
               {searchTopic !== normalizedQuery && !classification && <span className="block text-sm">「{searchTopic}」で検索</span>}
             </p>
@@ -615,18 +625,23 @@ export default function TsuboInteractiveClient({ bodyMapChoices, featuredPoints,
 
         {/* ページネーション */}
         {totalPages > 1 && (
-          <div className="flex items-center justify-center gap-1.5 pt-4">
+          <nav className="tsubo-pagination" aria-label="検索結果のページ">
             <button
               type="button"
               aria-label="前のページ"
               disabled={currentPage <= 1}
               onClick={() => goToPage(currentPage - 1)}
-              className="p-2 rounded-xl border border-[#D8CFC0] dark:border-[#2A3B4A] disabled:opacity-30 disabled:cursor-not-allowed hover:bg-white text-xs font-medium"
             >
-              <ChevronLeft className="w-4 h-4" />
+              <ChevronLeft size={18} aria-hidden="true" />
             </button>
 
-            <div className="flex items-center gap-1 text-xs">
+            <select className="tsubo-page-select" aria-label="ページを選ぶ" value={currentPage}
+              onChange={event => goToPage(Number(event.target.value))}>
+              {Array.from({ length: totalPages }, (_, index) => index + 1).map(page => (
+                <option value={page} key={page}>{page} / {totalPages} ページ</option>
+              ))}
+            </select>
+            <div className="tsubo-page-numbers">
               {Array.from({ length: totalPages }, (_, i) => i + 1).map((pageNum) => {
                 if (
                   pageNum === 1 ||
@@ -640,18 +655,13 @@ export default function TsuboInteractiveClient({ bodyMapChoices, featuredPoints,
                       aria-label={`${pageNum}ページ目`}
                       aria-current={currentPage === pageNum ? "page" : undefined}
                       onClick={() => goToPage(pageNum)}
-                      className={`w-8 h-8 rounded-xl font-bold transition-all ${
-                        currentPage === pageNum
-                          ? "bg-[#1E3D34] text-white dark:bg-[#2B6958]"
-                          : "border border-[#D8CFC0] dark:border-[#2A3B4A] hover:bg-white"
-                      }`}
                     >
                       {pageNum}
                     </button>
                   );
                 }
                 if (pageNum === currentPage - 3 || pageNum === currentPage + 3) {
-                  return <span key={pageNum} className="px-1 text-[#737C77]">…</span>;
+                  return <span key={pageNum} aria-hidden="true">…</span>;
                 }
                 return null;
               })}
@@ -662,11 +672,10 @@ export default function TsuboInteractiveClient({ bodyMapChoices, featuredPoints,
               aria-label="次のページ"
               disabled={currentPage >= totalPages}
               onClick={() => goToPage(currentPage + 1)}
-              className="p-2 rounded-xl border border-[#D8CFC0] dark:border-[#2A3B4A] disabled:opacity-30 disabled:cursor-not-allowed hover:bg-white text-xs font-medium"
             >
-              <ChevronRight className="w-4 h-4" />
+              <ChevronRight size={18} aria-hidden="true" />
             </button>
-          </div>
+          </nav>
         )}
       </section>
       </HashTargetDetails>

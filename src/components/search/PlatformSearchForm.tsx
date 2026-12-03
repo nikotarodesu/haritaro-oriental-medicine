@@ -21,7 +21,8 @@ export default function PlatformSearchForm({
       <label htmlFor={id}>{label}</label>
       <div className="platform-search-controls">
         <Search aria-hidden="true" />
-        <input id={id} name="q" type="search" defaultValue={query} placeholder={placeholder} autoComplete="off" maxLength={100} required />
+        <input id={id} name="q" type="search" defaultValue={query} placeholder={placeholder} autoComplete="off" maxLength={100}
+          required pattern={".*\\S.*"} title="空白以外の文字を入力してください" />
         <button type="submit">検索</button>
       </div>
     </form>

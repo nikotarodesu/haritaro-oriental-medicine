@@ -279,6 +279,17 @@ assert.equal(comparisonHref, '/tsubo/compare?empty=1');
 renderComparison();
 assert.equal(scroll(), undefined, 'Removing all points leaves the picker visible without a comparison table');
 assert(comparePicker().props.open);
+assert.equal(comparisonFocus, 'compare-search-input', 'Removing the last point returns focus to the search field');
+compareInput().props.onChange({ target: { value: 'ＳＴ３６' } }); renderComparison();
+const confirmSearch = isComposing => compareInput().props.onKeyDown({
+  key: 'Enter', nativeEvent: { isComposing }, currentTarget: { focus() {} }, preventDefault() {},
+});
+confirmSearch(true);
+assert.equal(comparisonHref, '/tsubo/compare?empty=1', 'Confirming an IME composition leaves the selection untouched');
+confirmSearch(false);
+renderComparison();
+assert.equal(comparisonHref, '/tsubo/compare?a=st36', 'Enter adds an exact normalized search result');
+assert.equal(comparisonFocus, 'compare-search-input', 'A first selection keeps the search ready for a second point');
 
 renderComparison('/tsubo/compare?code=LI4&b=LR3&c=ＳＴ３６');
 assert.equal(nodes(scroll()).filter(node => node.type === 'th' && node.props.scope === 'col').length, 4, 'URL synchronization displays all three points without an account');

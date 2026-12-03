@@ -70,19 +70,34 @@ export default function AtlasLandmarkInteraction({ children, className = "", ...
       }
     }
     function handle(event: Event) {
-      if (!(event.target instanceof Element)) return;
+      if (event.defaultPrevented || !(event.target instanceof Element)) return;
       const toggle = event.target.closest("[data-landmark-choice][aria-pressed]");
       if (!toggle || !owned.has(toggle)) return;
       if (event instanceof KeyboardEvent) {
-        if (toggle instanceof HTMLButtonElement || (toggle instanceof HTMLAnchorElement && event.key === "Enter") || (event.key !== "Enter" && event.key !== " ")) return;
+        if (toggle instanceof HTMLButtonElement || (event.key !== "Enter" && event.key !== " ")) return;
+        if (toggle instanceof HTMLAnchorElement) {
+          // Enter already clicks the fragment link. Give Space the same navigation and focus.
+          if (event.key === " ") {
+            event.preventDefault();
+            if (!event.repeat) toggle.click();
+          }
+          return;
+        }
         event.preventDefault();
         if (event.repeat) return;
       }
+      if (toggle instanceof HTMLAnchorElement && event instanceof MouseEvent &&
+        (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0)) return;
       const key = keyOf(toggle);
-      if (key) activate(key);
-      if (event instanceof KeyboardEvent && toggle instanceof HTMLAnchorElement) {
-        root?.focus({ preventScroll: true });
-        root?.scrollIntoView({ block: "start" });
+      if (!key) return;
+      activate(key);
+      if (toggle instanceof HTMLAnchorElement) {
+        // The native fragment first scrolls to and focuses the diagram. Continue at
+        // the named SVG control so its pressed state and the next Tab stop are meaningful.
+        const label = drawings.find(el => el instanceof SVGElement && keyOf(el) === key);
+        requestAnimationFrame(() => {
+          if (label?.isConnected && (document.activeElement === root || document.activeElement === toggle)) label.focus();
+        });
       }
     }
     scope.addEventListener("click", handle);

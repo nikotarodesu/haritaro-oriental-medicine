@@ -69,6 +69,7 @@ function dictionary(params = '') {
   let location = new URL('https://www.haritaro.jp/tsubo' + (params ? '?' + params : ''));
   const browser = {
     get location() { return location; },
+    requestAnimationFrame(callback) { callback(); },
     history: { replaceState(_state, _unused, target) { location = new URL(target, location); } },
   };
   const slots = [];
@@ -105,6 +106,8 @@ function dictionary(params = '') {
     navigate(target) { location = new URL(target, location); restore(); },
     change(value) { const input = nodes(tree).find(node => node.props?.id === 'tsubo-search'); input.props.onChange({ target: { value } }); render(); },
     click(label) { nodes(tree).find(node => node.type === 'button' && text(node) === label).props.onClick(); render(); },
+    selectPage(page) { nodes(tree).find(node => node.props?.['aria-label'] === 'ページを選ぶ').props.onChange({ target: { value: String(page) } }); render(); },
+    resultsOpen() { return nodes(tree).find(node => String(node.props?.className || '').includes('dictionary-result-disclosure')).props.open; },
     resultCodes() { return nodes(tree).filter(node => String(node.props?.id || '').startsWith('tsubo-card-')).map(node => node.props.id.slice('tsubo-card-'.length).toUpperCase()); },
     similarCodes() {
       const disclosure = nodes(tree).find(node => node.type === 'details' && node.props['data-atlas-similar-codes']);
@@ -136,6 +139,18 @@ function dictionary(params = '') {
 }
 
 const initial = dictionary();
+assert(!initial.resultsOpen(), 'The full directory starts folded before a reader asks to see it');
+const pagedDirectory = dictionary('page=8');
+assert(pagedDirectory.text().includes('169〜192穴目'));
+pagedDirectory.selectPage(1);
+assert(pagedDirectory.resultsOpen(), 'Returning to page one keeps the full directory open');
+assert(pagedDirectory.text().includes('1〜24穴目'));
+assert.equal(new URL(pagedDirectory.url()).search, '', 'Page one retains the canonical dictionary URL');
+assert.deepEqual(pagedDirectory.resultCodes(), points.slice(0, 24).map(point => point.code));
+const pagedRegion = dictionary('bodyPart=' + encodeURIComponent('手・腕'));
+pagedRegion.selectPage(3);
+assert.equal(new URL(pagedRegion.url()).searchParams.get('bodyPart'), '手・腕');
+assert(pagedRegion.text().includes('49〜61穴目'));
 for (const { id, name, shortName, codePrefix, englishName } of data.MERIDIANS) {
   const expected = points.filter(point => point.meridianId === id).map(point => point.code);
   for (const term of [shortName, name, toKatakana(meridianReadings[id]), codePrefix.toLowerCase(), englishName]) {
