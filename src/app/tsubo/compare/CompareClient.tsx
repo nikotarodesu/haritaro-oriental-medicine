@@ -110,7 +110,9 @@ export default function CompareClient({ choices, selectedTsubos, origin, unavail
 
   useEffect(() => {
     const dialog = swapDialog.current;
-    if (pendingSwapTsubo && dialog && !dialog.open) dialog.showModal();
+    if (!dialog) return;
+    if (pendingSwapTsubo && !dialog.open) dialog.showModal();
+    if (!pendingSwapTsubo && dialog.open) dialog.close();
   }, [pendingSwapTsubo]);
 
   useEffect(() => {
@@ -403,12 +405,13 @@ export default function CompareClient({ choices, selectedTsubos, origin, unavail
         )}
       </div>
 
-      <dialog ref={swapDialog} className="tsubo-compare-swap print:hidden" aria-labelledby="tsubo-compare-swap-title" aria-describedby="tsubo-compare-swap-point" onClose={() => setPendingSwapTsubo(null)}>
+      <dialog ref={swapDialog} className="tsubo-compare-swap print:hidden" aria-labelledby="tsubo-compare-swap-title" aria-describedby="tsubo-compare-swap-point"
+        onCancel={event => { event.preventDefault(); setPendingSwapTsubo(null); }}>
         {pendingSwapTsubo && (
           <div className="tsubo-compare-swap-content">
             <div className="tsubo-compare-swap-header">
               <h2 id="tsubo-compare-swap-title">どのツボと入れ替えますか？</h2>
-              <button type="button" aria-label="入れ替えを閉じる" onClick={() => swapDialog.current?.close()}>
+              <button type="button" aria-label="入れ替えを閉じる" onClick={() => setPendingSwapTsubo(null)}>
                 <X size={20} aria-hidden="true" />
               </button>
             </div>
@@ -419,7 +422,6 @@ export default function CompareClient({ choices, selectedTsubos, origin, unavail
                   <button type="button" onClick={() => {
                     const updated = [...selectedCodes];
                     updated[idx] = pendingSwapTsubo.code;
-                    swapDialog.current?.close();
                     changeSelection(updated, true);
                   }}>
                     {current.name}（{current.code}）と入れ替える<ArrowRight size={16} aria-hidden="true" />
@@ -427,7 +429,7 @@ export default function CompareClient({ choices, selectedTsubos, origin, unavail
                 </li>
               ))}
             </ul>
-            <button type="button" className="tsubo-compare-swap-cancel" onClick={() => swapDialog.current?.close()}>キャンセル</button>
+            <button type="button" className="tsubo-compare-swap-cancel" onClick={() => setPendingSwapTsubo(null)}>キャンセル</button>
           </div>
         )}
       </dialog>

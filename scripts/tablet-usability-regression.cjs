@@ -174,7 +174,7 @@ const comparisonSelection = load('src/app/tsubo/compare/selection');
 let comparisonHref = '/tsubo/compare';
 let comparisonFocus;
 const swap = () => nodes(compare.tree()).find(node => node.type === 'dialog');
-const dialog = { open: false, showModal() { this.open = true; }, close() { this.open = false; swap().props.onClose(); } };
+const dialog = { open: false, showModal() { this.open = true; }, close() { this.open = false; } };
 const comparisonRouter = { replace(href, options) { assert.equal(options.scroll, false); comparisonHref = href; } };
 const AtlasLocationCheck = () => null;
 const compare = client('src/app/tsubo/compare/CompareClient.tsx', {
@@ -321,6 +321,10 @@ compare.button('百会GV20 / 検証経絡').props.onClick(fourthCandidate); rend
 assert(dialog.open, 'Choosing a fourth point opens a native modal');
 assert.equal(comparisonFocus, 'GV20-result', 'The native dialog has a named trigger to restore');
 assert(text(swap()).includes('百会（GV20）'));
+swap().props.onCancel({ preventDefault() {} }); renderComparison();
+assert(!dialog.open, 'Escape clears the pending choice before native close events are delivered');
+compare.button('百会GV20 / 検証経絡').props.onClick(fourthCandidate); renderComparison();
+assert(dialog.open, 'The same choice reopens immediately after Escape');
 compare.button('キャンセル').props.onClick(); renderComparison();
 assert(!dialog.open && comparisonHref === '/tsubo/compare?a=li4&b=lr3&c=st36', 'Cancel preserves the comparison and its address');
 compare.button('百会GV20 / 検証経絡').props.onClick(fourthCandidate); renderComparison();
