@@ -45,6 +45,7 @@ export default function HomePage() {
           </span>
         </Link>
         <div className="platform-hero-tools">
+          <p className="platform-catchcopy">ツボのぜんぶが、ここにある。</p>
           <p className="platform-intro-text">全361穴の図鑑・講義・模擬症例</p>
           <PlatformSearchForm placeholder="合谷、肩こり、陰陽" />
           <Link href="/symptoms" className="platform-general-guide">

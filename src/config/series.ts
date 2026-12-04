@@ -1,7 +1,7 @@
 import { BookOpen, ClipboardList, MapPin } from "lucide-react";
 
 export const PLATFORM_DESCRIPTION = "361のツボを図で調べられます。東洋医学の基本は講義で学び、模擬症例で練習できます。";
-export const DICTIONARY_TAGLINE = "標準361穴の位置と注意点";
+export const DICTIONARY_TAGLINE = "ツボのぜんぶが、ここにある。";
 
 export const SERIES = {
   dictionary: {

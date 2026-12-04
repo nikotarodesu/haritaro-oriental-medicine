@@ -153,6 +153,15 @@
   margin-block-start: .625rem;
 }
 
+.platform-catchcopy {
+  font-family: var(--font-serif);
+  font-size: 1.3rem;
+  font-weight: 600;
+  letter-spacing: .02em;
+  line-height: 1.5;
+  color: var(--cover-rust);
+}
+
 .platform-intro-text {
   max-width: 27em;
   margin-block-end: .2rem;
