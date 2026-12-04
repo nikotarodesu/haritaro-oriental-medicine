@@ -155,11 +155,12 @@
 
 .platform-catchcopy {
   font-family: var(--font-serif);
-  font-size: 1.3rem;
+  font-size: clamp(1.45rem, 4.5vw, 1.7rem);
   font-weight: 600;
   letter-spacing: .02em;
   line-height: 1.5;
   color: var(--cover-rust);
+  margin-block-end: .45rem;
 }
 
 .platform-intro-text {

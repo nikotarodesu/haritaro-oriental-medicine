@@ -46,13 +46,15 @@
 }
 
 .atlas-directory-header .atlas-directory-tagline {
-  color: var(--atlas-accent);
+  color: #964324;
   font-family: var(--font-serif);
   font-size: clamp(1.125rem, 2.5vw, 1.4rem);
   font-weight: 600;
   line-height: 1.55;
   text-wrap: balance;
 }
+
+.dark .atlas-directory-header .atlas-directory-tagline { color: #efb28c; }
 
 .atlas-overview-art { display: none; width: clamp(7.5rem, 15vw, 11rem); color: var(--atlas-accent); }
 .atlas-text-action {
