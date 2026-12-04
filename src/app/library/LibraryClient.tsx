@@ -150,7 +150,7 @@ export default function LibraryClient() {
                 掲載論文のうち、{abstractCount}件は抄録、{fullTextCount}件は本文の一部まで確認しています。
                 {bibliographyOnlyCount > 0 && `${bibliographyOnlyCount}件は書誌情報を確認しています。`}
               </p>
-              <p>専門家による監修は完了していません。<Link href="/editorial-policy" className="underline">出典の確認方法と監修の状況</Link></p>
+              <p>出典の確認方法と監修の状況は<Link href="/editorial-policy" className="underline">編集方針</Link>にまとめています。</p>
             </div>
           </details>
         </div>
