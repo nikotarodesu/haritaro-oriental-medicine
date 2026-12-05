@@ -1,5 +1,6 @@
 import Link from "next/link";
 import PageIntro from "@/components/design/PageIntro";
+import ContentEndAd from "@/components/ads/ContentEndAd";
 import PageBreadcrumb from "@/components/design/PageBreadcrumb";
 import { ArrowRight } from "lucide-react";
 import { CLINICAL_CASES } from "@/data/clinicalCasesData";
@@ -72,6 +73,7 @@ export default function CasesIndexPage() {
         <Link href="/practice/haiketsu" className="inline-flex min-h-11 items-center underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-4">配穴を練習する</Link>
         <Link href="/diagnosis" className="inline-flex min-h-11 items-center underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-4">気血水の体質チェック（学習用）</Link>
       </nav>
+      <ContentEndAd />
     </div>
   );
 }

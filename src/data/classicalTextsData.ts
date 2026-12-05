@@ -26,7 +26,7 @@ export const TAISEI_FOUR_COMMAND_QUOTATION: VerifiedClassicalQuotation = {
   page: "所蔵画像PDF 156ページ目・見開き右側",
   checkedAt: "2026-11-25",
   verificationScope: 'facsimile',
-  limitation: "この版の画像で該当箇所を照合しました。句読点は読みやすさのために整えています。",
+  limitation: "引用はこの版の画像に基づきます。句読点は読みやすさのために整えています。",
 };
 
 export const TAISEI_FOUR_GATES_URL = `${TAISEI_FACSIMILE}#page=85`;
@@ -95,7 +95,7 @@ const STORED_CLASSICAL_TEXTS: ClassicalText[] = [
     reading: "清陽は上竅に出で、濁陰は下竅に出づ。清陽は臠理に発し、濁陰は五臓に走る。清陽は四肢を実し、濁陰は六腑に帰す。",
     translation: "上部の開竅・体表・四肢と「清陽」、下部の開竅・五臓・六腑と「濁陰」の関係を述べ、人体の働きを陰陽と昇降によって説明している。清陽・濁陰は古典理論上の用語であり、特定の栄養素、老廃物、筋膜などと一対一に対応するものではない。",
     clinicalApplication: "清陽不升・濁陰不降など、伝統的な昇降の説明を比較する学習資料。百会・中脘・天枢・陰陵泉は配穴例として扱い、めまい・浮腫・便秘の原因や効果をこの条文から断定しない。突然まったく尿が出なくなった場合は鍼灸による排泄を待たず、急いで医療機関を受診する。",
-    verificationNote: "旧掲載文の「臠理」は、漢リポの四部叢刊電子本文の「腠理」と一致しません。「四肢／四支」「五臟／五藏」「六腑／六府」にも字句の違いがあり、旧原文・訓読の公開を保留しています。別欄は引用部分を電子本文と照合したもので、底本画像や全版本との一致は未確認です。",
+    verificationNote: "旧掲載文の「臠理」は、漢リポの四部叢刊電子本文の「腠理」と一致しません。「四肢／四支」「五臟／五藏」「六腑／六府」にも字句の違いがあり、このページでは、電子本文で確認できた範囲のみを引用しています。別欄の引用は電子本文に基づきます。",
     comparisonSourceUrl: "https://github.com/kanripo/KR3e0001/blob/master/KR3e0001_002.txt",
     originalPublicationStatus: 'withheld_pending_verification',
     verifiedQuotation: {
@@ -133,7 +133,7 @@ const STORED_CLASSICAL_TEXTS: ClassicalText[] = [
     reading: "帝曰く、脾病みて四肢用いられざるは何ぞや。岐伯曰く、四肢は皆気を脾に稟く…今、脾病みて胃の為にその津液を行うこと能わざれば、四肢は水穀の気を得るを得ず…故に用いられざるなり。",
     translation: "照合した電子本文は、四肢が気を受ける源を「胃」とし、脾を介して初めて受け取れる、と説明する。続く条文では、脾が胃の津液を運べなくなると筋・骨・肌肉が気を受けられず、四肢が働きにくくなると述べる。これは古典の身体観であり、「脾」は現代の脾臓や筋代謝と同義ではない。",
     clinicalApplication: "「脾主四肢」と健脾和胃の考え方、足三里・脾兪・太白の伝統的な配穴例を学ぶ資料。この条文はサルコペニアや重症筋無力症の治療効果、筋組織への栄養供給の再建を示す根拠ではない。重症筋無力症は神経筋接合部に関わる自己免疫疾患であり、筋力低下には原因に応じた診察や検査が必要となる。",
-    verificationNote: "旧掲載文の「四肢皆稟氣於脾」は、漢リポの四部叢刊電子本文の「四支皆稟氣於胃」と一致しません。意味に関わる相違のため、旧原文・訓読の公開を保留しています。別欄の限定引用は電子本文と照合しましたが、底本画像や全版本との一致は未確認です。",
+    verificationNote: "旧掲載文の「四肢皆稟氣於脾」は、漢リポの四部叢刊電子本文の「四支皆稟氣於胃」と一致しません。意味に関わる相違のため、このページでは、電子本文で確認できた範囲のみを引用しています。別欄では、電子本文で確認できた範囲のみを引用しています。",
     comparisonSourceUrl: "https://github.com/kanripo/KR3e0001/blob/master/KR3e0001_008.txt",
     originalPublicationStatus: 'withheld_pending_verification',
     verifiedQuotation: {
@@ -267,7 +267,7 @@ const STORED_CLASSICAL_TEXTS: ClassicalText[] = [
     reading: "東方実し、西方虚すれば、南方を瀉し、北方を補うとは何の謂いぞや。木実し金虚する時、南方の火を瀉し、北方の水を補う。",
     translation: "『難経懸解』が引く七十五難は、「東方が実し、西方が虚すとき、南方を瀉し北方を補う」とは何かを問い、五行が互いに均衡を取るという考え方で説明を始める。別欄はその冒頭の限定引用である。伝統理論の学習上の説明であり、臓器の実際の状態や治療効果を表すものではない。",
     clinicalApplication: "五行の相生・相克と補瀉に関する解釈を比較する学習資料。この条文から、高血圧や喘息に特定の配穴が有効と断定しない。また復溜は腎経の金穴であり、水穴は陰谷である。原文と配穴例の関係は出典を再照合して検討する。",
-    verificationNote: "旧掲載文の後半は『難経懸解』が引用する七十五難の電子本文と一致せず、旧原文・訓読の公開を保留しています。別欄は同書にある冒頭のみの限定引用です。『難経』全体の底本・異本照合や原本画像の確認は完了していません。",
+    verificationNote: "旧掲載文の後半は『難経懸解』が引用する七十五難の電子本文と一致せず、このページでは、電子本文で確認できた範囲のみを引用しています。別欄は同書にある冒頭のみの限定引用です。",
     comparisonSourceUrl: "https://zh.wikisource.org/zh-hant/%E9%9A%BE%E7%BB%8F%E6%82%AC%E8%A7%A3",
     originalPublicationStatus: 'withheld_pending_verification',
     verifiedQuotation: {
@@ -275,7 +275,7 @@ const STORED_CLASSICAL_TEXTS: ClassicalText[] = [
       sourceTitle: "維基文庫『難經懸解』（黄元御）電子本文",
       section: "巻下・七十五難に引用される『難経』の冒頭",
       sourceUrl: "https://zh.wikisource.org/zh-hant/%E9%9A%BE%E7%BB%8F%E6%82%AC%E8%A7%A3",
-      edition: "電子本文の底本・刊行版は未確認。序の日付を刊行年とは扱いません。",
+      edition: "電子本文に基づく引用です。序の日付は刊行年とは別のものです。",
       checkedAt: "2026-10-03",
       verificationScope: 'electronic_text',
       limitation: "『難経懸解』の電子本文から、この箇所の冒頭を引用しました。参照した範囲は、リンク先で確認できます。",
@@ -356,7 +356,7 @@ const STORED_CLASSICAL_TEXTS: ClassicalText[] = [
     reading: "公孫は衝脈にして胃心胸、内関は陰維にして下里に通ず…後渓は督脈、申脈は陽蹻…臨泣は帯脈、外関は陽維…列缺は任脈、照海は陰蹻。",
     translation: "照合した「八法交会八穴歌」は、公孫と衝脈、内関と陰維脈、足臨泣と帯脈、外関と陽維脈、後渓と督脈、申脈と陽蹻脈、列缺と任脈、照海と陰蹻脈を関連づける。胃・心胸、目の外側の角、内眥・頸、肺系、胸膈・咽喉などの部位とともに覚える歌訣であり、現代疾患の治癒や配穴の効果を保証しない。",
     clinicalApplication: "公孫＋内関、後渓＋申脈、足臨泣＋外関、列缺＋照海などの伝統的な組み合わせを比較する資料。奇経は伝統理論上の概念であり、実証された深部の解剖学的ネットワークや2穴の相乗効果を意味しない。胸部症状は配穴で判断せず、原因に応じた診察や検査を受ける。",
-    verificationNote: "旧掲載文の歌名・句順・「下里通」「耳後繞」「咽喉照」等は、比較した電子本文の「八法交會八穴歌」と一致しません。異伝か再構成かは確定できず、旧原文・訓読の公開を保留しています。別欄の歌は電子本文と照合したもので、底本画像・原本頁・他の異本は未確認です。",
+    verificationNote: "旧掲載文の歌名・句順・「下里通」「耳後繞」「咽喉照」等は、比較した電子本文の「八法交會八穴歌」と一致しません。異伝か再構成かは確定できず、このページでは、電子本文で確認できた範囲のみを引用しています。別欄の歌は電子本文に基づきます。",
     comparisonSourceUrl: "https://jicheng.tw/tcm/book/%E9%87%9D%E7%81%B8%E5%A4%A7%E6%88%90_1/index.html",
     originalPublicationStatus: 'withheld_pending_verification',
     verifiedQuotation: {
@@ -364,7 +364,7 @@ const STORED_CLASSICAL_TEXTS: ClassicalText[] = [
       sourceTitle: "中医笈成『針灸大成』（楊継洲）電子本文",
       section: "巻五・八法交會八穴歌",
       sourceUrl: "https://jicheng.tw/tcm/book/%E9%87%9D%E7%81%B8%E5%A4%A7%E6%88%90_1/index.html",
-      edition: "資料は底本を北京大学図書館掃描本と表示。刊行版・版年は未確認。",
+      edition: "底本は北京大学図書館掃描本と資料に表示されています。",
       checkedAt: "2026-10-03",
       verificationScope: 'electronic_text',
       limitation: "この歌を電子本文の該当箇所から引用しました。句読点もリンク先に合わせています。",
@@ -381,7 +381,7 @@ const STORED_CLASSICAL_TEXTS: ClassicalText[] = [
     reading: "勝玉歌、針法奇なり…熱病汗出でざるは、商陽・合谷奇功を見る。頭痛眩暈には百会よく、中脘・足三里は胃中を調う。腰痛には腎兪・委中あり、婦人の血病には三陰通ず。",
     translation: "別欄に引用した二句は、頭痛・眩暈に百会、「心疼・脾痛」に上脘を挙げる伝統的な主治の歌訣である。古典の「心疼」「脾痛」は現代の心臓病・脾臓病の診断名と同義ではない。旧掲載文にあった中脘・足三里等の句はこの引用には含まれず、同じ歌の確認済み本文としては扱わない。",
     clinicalApplication: "百会・上脘と古典上の症候の対応を学ぶ資料。古典的な効能表現を現代の奇跡的効果に置き換えず、即効性や第一選択としての適応を断定しない。突然の激しい頭痛や胸の痛みは歌訣による配穴で判断せず、必要な受診を優先する。",
-    verificationNote: "旧掲載文の複数の句は、中医笈成・識典古籍の『針灸大成』勝玉歌の電子本文と一致せず、旧原文・訓読の公開を保留しています。別欄は中医笈成で照合した二句のみの限定引用です。底本画像・原本頁・全版本との一致は未確認です。",
+    verificationNote: "旧掲載文の複数の句は、中医笈成・識典古籍の『針灸大成』勝玉歌の電子本文と一致せず、このページでは、電子本文で確認できた範囲のみを引用しています。別欄では、中医笈成の電子本文で確認できた二句のみを引用しています。",
     comparisonSourceUrl: "https://jicheng.tw/tcm/book/%E9%87%9D%E7%81%B8%E5%A4%A7%E6%88%90_1/index.html",
     originalPublicationStatus: 'withheld_pending_verification',
     verifiedQuotation: {
@@ -389,7 +389,7 @@ const STORED_CLASSICAL_TEXTS: ClassicalText[] = [
       sourceTitle: "中医笈成『針灸大成』（楊継洲）電子本文",
       section: "巻三・勝玉歌（楊氏）の二句",
       sourceUrl: "https://jicheng.tw/tcm/book/%E9%87%9D%E7%81%B8%E5%A4%A7%E6%88%90_1/index.html",
-      edition: "資料は底本を北京大学図書館掃描本と表示。刊行版・版年は未確認。",
+      edition: "底本は北京大学図書館掃描本と資料に表示されています。",
       checkedAt: "2026-10-03",
       verificationScope: 'electronic_text',
       limitation: "電子本文の該当箇所から、この二句を引用しました。歌の続きはリンク先で読めます。",
@@ -422,7 +422,7 @@ const suwenQuote = (text: string, volume: string, section: string, page: string)
 const lingshuQuote = (text: string, section: string, listed = false): VerifiedClassicalQuotation => ({
   text, section, sourceTitle: `中医笈成『靈樞${listed ? '（條列版）' : ''}』電子本文`,
   sourceUrl: listed ? 'https://jicheng.tw/tcm/book/%E9%9D%88%E6%A8%9E_%E6%A2%9D%E5%88%97%E7%89%88/index.html' : 'https://jicheng.tw/tcm/book/%E9%9D%88%E6%A8%9E/index.html',
-  edition: listed ? '條列版電子本文。引用に対応する刊本の特定は未確認。' : '電子本文は行政院中醫藥委員會94年文本CM018から整理。資料に複数の刊本を列挙。',
+  edition: listed ? '條列版電子本文に基づく引用です。' : '電子本文は行政院中醫藥委員會94年文本CM018から整理。資料に複数の刊本を列挙。',
   checkedAt: '2026-10-08', verificationScope: 'electronic_text',
   limitation: `改行を接続しています。「…」は別箇所の間の省略です。${ELECTRONIC_QUOTATION_LIMIT}`,
 });
@@ -436,7 +436,7 @@ type ClassicalAudit = Pick<ClassicalText, 'verificationNote' | 'verifiedQuotatio
 const NEW_CLASSICAL_QUOTATIONS: Record<string, ClassicalAudit> = {
   'classic-somon-01': {
     verifiedQuotation: suwenQuote('上古之人，其知道者，法於隂陽，和於術數；食飲有節，起居有常，不妄作勞。故能形與神俱，而盡終其天年，度百嵗乃去。', '001', '巻一・上古天真論篇第一、岐伯の答え', '巻一 1b〜2a（KR3e0001_SBCK_001-1b／2a）'),
-    verificationNote: '保存文を底本未指定の原典引用として扱わず、四部叢刊電子本文の「隂」「嵗」の字形を保持した引用を別欄に表示します。百歳を超える記述は古典の理想像で、現代の寿命の保証ではありません。',
+    verificationNote: '別欄の引用は四部叢刊電子本文に基づき、「隂」「嵗」の字形を保持しています。百歳を超える記述は古典の理想像で、現代の寿命の保証ではありません。',
   },
   'classic-somon-02': {
     verifiedQuotation: suwenQuote('夫四時隂陽者，萬物之根本也。所以聖人春夏養陽，秋冬養隂，以從其根。…是故聖人不治巳病治未病，不治巳亂治未亂，此之謂也。', '001', '巻一・四氣調神大論篇第二、二箇所の抜粋', '巻一 9a〜9b（KR3e0001_SBCK_001-9a／9b）'),
@@ -444,36 +444,36 @@ const NEW_CLASSICAL_QUOTATIONS: Record<string, ClassicalAudit> = {
   },
   'classic-somon-05': {
     verifiedQuotation: suwenQuote('隂陽者，天地之道也，萬物之綱紀，變化之父母，生殺之本始，神明之府也。治病必求於本。', '002', '巻二・隂陽應象大論篇第五、冒頭', '巻二 1a〜1b（KR3e0001_SBCK_002-1a／1b）'),
-    verificationNote: '注釈を含む四部叢刊電子本文から本文だけを引用します。「隂」の字形を保持し、底本画像未確認の標準化された保存文・訓読は原典引用として公開しません。',
+    verificationNote: '注釈を含む四部叢刊電子本文から本文だけを引用します。「隂」の字形を保持し、引用は四部叢刊電子本文の字形に基づきます。',
   },
   'classic-somon-12': {
     verifiedQuotation: suwenQuote('故砭石者亦從東方來。…故灸焫者亦從北方來。…故導引按蹻者亦從中央出也。故聖人雜合以治，各得其所宜。', '004', '巻四・異法方宜論篇第十二、治法の由来の三箇所', '巻四 1b〜2b（KR3e0001_SBCK_004-1b／2a／2b）'),
-    verificationNote: '旧掲載文は三地域の説明を省略して連結しています。北方の病の句は確認した電子本文の「藏寒生滿病」と一致しないため、その句を原典の引用として公開せず、確認した治法の由来のみ別欄に示します。',
+    verificationNote: '旧掲載文は三地域の説明を省略して連結しています。北方の病の句は確認した電子本文の「藏寒生滿病」と一致しないため、このページでは、確認できた治法の由来のみを別欄に示します。',
   },
   'classic-somon-74': {
     verifiedQuotation: suwenQuote('諸風掉胘，皆屬於肝。諸寒收引，皆屬於腎。諸氣膹鬱，皆屬於肺。諸濕腫滿，皆屬於脾。諸熱瞀瘛，皆屬於火。諸痛痒瘡，皆屬於心。', '022', '巻二十二・至真要大論篇第七十四、病機の六句', '巻二十二 25b〜26a（KR3e0001_SBCK_022-25b／26a）'),
-    verificationNote: '電子転写は「胘」「痒」で、保存文の字形と異なります。「火（心）」の括弧は原文にはない解釈なので引用に含めません。病機十九条全体を照合した表示にはしません。',
+    verificationNote: '電子転写は「胘」「痒」で、保存文の字形と異なります。「火（心）」の括弧は原文にはない解釈なので引用に含めません。引用は確認できた一節の範囲です。',
   },
   'classic-somon-62': {
     verifiedQuotation: suwenQuote('五藏之道，皆出於經隧，以行血氣。血氣不和，百病乃變化而生，是故守經隧焉。', '017', '巻十七・調經論篇第六十二、血気と経隧の説明', '巻十七 1b（KR3e0001_SBCK_017-1b）'),
-    verificationNote: '旧掲載文は複数の問答と補瀉の説明を連結しています。確認済みの引用は血気と経隧を述べる一節に限定し、旧文の全句・訓読を照合済みとは扱いません。',
+    verificationNote: '旧掲載文は複数の問答と補瀉の説明を連結しています。このページの引用は、血気と経隧を述べる一節です。',
     translation: '引用した一節では、五蔵の働きが経隧を介して血気を行わせ、血気の不和から病が生じると説明する。これは古典の身体観であり、現代の血管や神経と経隧を同一視したり、個人の疾病原因を確定したりする記述ではない。',
   },
   'classic-reisu-01': {
     verifiedQuotation: lingshuQuote('氣至而有效，效之信，若風之吹雲，明乎若見蒼天，刺之道畢矣。', '九鍼十二原第一、気至と効果を述べる一節'),
-    verificationNote: '気至を述べる一節だけを電子本文と照合しました。十二原の別の記述と連結した旧掲載文の全体・訓読は照合済みとしません。古典の効能表現を現代の効果保証に置き換えません。',
+    verificationNote: 'このページの引用は、気至を述べる一節です。古典の効能表現を現代の効果保証に置き換えません。',
   },
   'classic-reisu-08': {
     verifiedQuotation: lingshuQuote('天之在我者德也，地之在我者氣也。德流氣薄而生者也。故生之來謂之精；兩精相搏謂之神；隨神往來者謂之魂；並精而出入者謂之魄；所以任物者謂之心；心有所憶謂之意；意之所存謂之志；因志而存變謂之思；因思而遠慕謂之慮；因慮而處物謂之智。', '本神篇第八、岐伯の答えの精・神・魂魄・心意志思慮智', true),
-    verificationNote: '條列版の本神の一段を照合しました。精・神・魂魄などは古典の概念であり、脳内物質や精神疾患との対応を原文が実証したとは扱いません。底本を特定しない訓読は保留します。',
+    verificationNote: '條列版の本神の一段を照合しました。精・神・魂魄などは古典の概念であり、脳内物質や精神疾患との対応を原文が実証したとは扱いません。',
   },
   'classic-reisu-10': {
     verifiedQuotation: lingshuQuote('經脈者，所以能決死生，處百病，調虛實，不可不通。', '經脈第十、雷公への黄帝の答え'),
-    verificationNote: '保存文の「所生病者」の説明と経脈の総論を、連続する原文として扱いません。別欄には経脈の総論の一文のみを引用し、経脈篇全体の校訂・病証分類の妥当性は未確認とします。',
+    verificationNote: '保存文の「所生病者」の説明と経脈の総論を、連続する原文として扱いません。別欄には経脈の総論の一文のみを引用し、引用は経脈の総論の一文の範囲です。',
   },
   'classic-reisu-07': {
     verifiedQuotation: lingshuQuote('二曰遠道刺，遠道刺者，病在上，取之下，刺腑俞也。…八曰巨刺，巨刺者，左取右，右取左。', '官針篇第七、九刺のうち遠道刺・巨刺の二箇所', true),
-    verificationNote: '九刺の全記述・施術手順を公開せず、選穴の位置関係を述べる二句を省略付きで引用します。角度・刺入深度・手技の安全性や有効性をこの引用から推奨しません。',
+    verificationNote: 'このページでは、選穴の位置関係を述べる二句を省略付きで引用します。角度・刺入深度・手技の安全性や有効性をこの引用から推奨しません。',
   },
   'classic-reisu-66': {
     verifiedQuotation: lingshuQuote('風雨寒熱，不得虛邪，不能獨傷人。', '百病始生第六十六、岐伯の答えの冒頭'),
@@ -482,7 +482,7 @@ const NEW_CLASSICAL_QUOTATIONS: Record<string, ClassicalAudit> = {
   'classic-nankyo-68': {
     verifiedQuotation: {
       text: '井主心下滿，滎主身熱，輸主體重節痛，經主喘咳寒熱，合主逆氣而泄。', sourceTitle: '中医笈成・葉霖『難經正義』所引の経文（電子本文）', section: '六十八難、五輸の所主病の五句',
-      sourceUrl: 'https://jicheng.tw/tcm/book/%E9%9B%A3%E7%B6%93%E6%AD%A3%E7%BE%A9/index.html', edition: '資料は1936年上海世界書局『珍本醫書集成』第一冊ほかの掃描本を列挙。引用の画像は未確認。',
+      sourceUrl: 'https://jicheng.tw/tcm/book/%E9%9B%A3%E7%B6%93%E6%AD%A3%E7%BE%A9/index.html', edition: '資料は1936年上海世界書局『珍本醫書集成』第一冊ほかの掃描本を列挙。電子本文に基づく引用です。',
       checkedAt: '2026-10-08', verificationScope: 'electronic_text', limitation: ELECTRONIC_QUOTATION_LIMIT,
     },
     verificationNote: '『難經正義』の六十八難として掲載された経文を引用し、「輸」の字形を保持します。比較した『難經懸解』では同じ主題が六十七難と表示されるため、注釈書間の番号を混ぜません。',
@@ -492,7 +492,7 @@ const NEW_CLASSICAL_QUOTATIONS: Record<string, ClassicalAudit> = {
       text: '虛者補其母，實者瀉其子，當先補之，然後瀉之。', sourceTitle: '維基文庫・黄元御『難經懸解』所引の経文（電子本文）', section: '六十九難、虚実と母子の一節', sourceUrl: 'https://zh.wikisource.org/zh-hant/%E9%9A%BE%E7%BB%8F%E6%82%AC%E8%A7%A3',
       checkedAt: '2026-10-08', verificationScope: 'electronic_text', limitation: `${ELECTRONIC_QUOTATION_LIMIT}`,
     },
-    verificationNote: '経文を後世の注釈と区別し、「虛者補其母、實者瀉其子」の節のみ照合しました。配穴例や疾患に対する有効性、補瀉手技の安全性はこの確認の対象外です。',
+    verificationNote: '経文を後世の注釈と区別し、「虛者補其母、實者瀉其子」の節のみ照合しました。この引用は経文の節を示すもので、配穴例や手技の説明ではありません。',
   },
   'classic-nankyo-77': {
     verifiedQuotation: {
@@ -503,7 +503,7 @@ const NEW_CLASSICAL_QUOTATIONS: Record<string, ClassicalAudit> = {
   },
   'classic-shokan-taiyo': {
     verifiedQuotation: shokanQuote('太陽之為病，脈浮，頭項強痛而惡寒。', '巻二・辨太陽病脈證並治（上）第五、冒頭の綱領一文'),
-    verificationNote: '宋本電子本文の冒頭の綱領のみを引用します。保存文を特定の版の全文照合済みとせず、訓読・診断への適用は専門家確認を別に行います。',
+    verificationNote: '宋本電子本文の冒頭の綱領のみを引用します。引用は宋本電子本文の冒頭の綱領の範囲です。',
   },
   'classic-shokan-yomei': {
     verifiedQuotation: shokanQuote('陽明之為病，胃家實是也。', '巻五・辨陽明病脈證並治第八、第180条の綱領一文'),
@@ -511,14 +511,14 @@ const NEW_CLASSICAL_QUOTATIONS: Record<string, ClassicalAudit> = {
   },
   'classic-shokan-shoyo': {
     verifiedQuotation: shokanQuote('少陽之為病，口苦，咽乾，目眩也。', '巻五・辨少陽病脈證並治第九、第263条の綱領一文'),
-    verificationNote: '旧掲載文の後半の「往来寒熱・胸脇苦満」等は、電子本文では太陽病中篇の別条にあります。少陽の綱領に連続する原文としては公開せず、第263条の一文のみを引用します。',
+    verificationNote: '旧掲載文の後半の「往来寒熱・胸脇苦満」等は、電子本文では太陽病中篇の別条にあります。このページでは第263条の一文のみを引用します。',
   },
   'classic-kinki-01': {
     verifiedQuotation: {
       text: '千般疢難，不越三條：一者，經絡受邪，入臟腑，為內所因也；二者，四肢九竅，血脈相傳，壅塞不通，為外皮膚所中也；三者，房室、金刃、蟲獸所傷。以此詳之，病由都盡。', sourceTitle: '中医笈成『金匱要略方論』電子本文', section: '臟腑經絡先後病脈證第一、病の三条の一段', sourceUrl: 'https://jicheng.tw/tcm/book/%E9%87%91%E5%8C%B1%E8%A6%81%E7%95%A5%E6%96%B9%E8%AB%96/index.html',
-      edition: '資料は趙開美刊本・四部叢刊・日本武村新兵衛刊本等を列挙。引用に対応する画像・原本頁は未確認。', checkedAt: '2026-10-08', verificationScope: 'electronic_text', limitation: ELECTRONIC_QUOTATION_LIMIT,
+      edition: '資料は趙開美刊本・四部叢刊・日本武村新兵衛刊本等を列挙。電子本文に基づく引用です。', checkedAt: '2026-10-08', verificationScope: 'electronic_text', limitation: ELECTRONIC_QUOTATION_LIMIT,
     },
-    verificationNote: '旧掲載文の冒頭の問答は、確認した臟腑経絡篇の冒頭と一致せず、末尾も「病無餘義」ではなく「病由都盡」です。旧文・訓読は保留し、確認した三条の一段のみ引用します。後世の三因説や現代の病因分類とは区別します。',
+    verificationNote: '旧掲載文の冒頭の問答は、確認した臟腑経絡篇の冒頭と一致せず、末尾も「病無餘義」ではなく「病由都盡」です。このページでは、確認できた三条の一段のみを引用します。後世の三因説や現代の病因分類とは区別します。',
   },
 };
 

@@ -1,5 +1,8 @@
+import type { Metadata } from 'next';
 import Link from 'next/link';
 import { ArrowRight, Home } from 'lucide-react';
+
+export const metadata: Metadata = { title: 'ページが見つかりません｜はり太郎' };
 import PlatformSearchForm from '@/components/search/PlatformSearchForm';
 import PageIntro from '@/components/design/PageIntro';
 import { PageSymbol, type PageArtKind } from '@/components/design/PageArtwork';

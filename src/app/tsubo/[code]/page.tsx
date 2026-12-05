@@ -22,6 +22,8 @@ import AcupointCautions from "@/components/tsubo/AcupointCautions";
 import AcupointLocationComparison from "@/components/tsubo/AcupointLocationComparison";
 import AcupointNameGuide from "@/components/tsubo/AcupointNameGuide";
 import AcupointResearch from "@/components/tsubo/AcupointResearch";
+import AcupointSelfPress from "@/components/tsubo/AcupointSelfPress";
+import AcupointGuideNotes from "@/components/tsubo/AcupointGuideNotes";
 import { AcupointNameComparison, AcupointPairNotes, hasPointPairs } from "@/components/tsubo/AcupointPairNotes";
 import { AcupointAnatomyDetails, AcupointCareAndResearch, AcupointLocationDetails, AcupointLocationRows, AcupointTopic } from "@/components/tsubo/AcupointTopics";
 import WhoPointLocation from "@/components/tsubo/WhoPointLocation";
@@ -576,6 +578,8 @@ export default async function AcupointDetailPage({ params }: Props) {
             <p>押したときの痛みや響きだけでツボの位置を判断しないでください。</p>
             <p>{PROCEDURE_PUBLICATION_NOTICE}</p>
           </AcupointCautions>
+          <AcupointGuideNotes code={point.codeLower} />
+          <AcupointSelfPress code={point.codeLower} />
           <AcupointResearch point={point} anchorId="acupoint-study-overview" />
         </AcupointCareAndResearch>
 

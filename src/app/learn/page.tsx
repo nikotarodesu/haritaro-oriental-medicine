@@ -16,7 +16,7 @@ import styles from "./learning-entry.module.css";
 
 const heading = "東洋医学の講義";
 const title = seriesPageTitle(`${heading}｜全${readingUnits.length}講と要点まとめ`, "reading");
-const introduction = "陰陽、気・血・津液（気血水）、経絡の考え方を、食事や眠りの例と図で学びます。";
+const introduction = "陰陽、気・血・津液（気血水）、経絡の考え方を、食事や眠りの例と図で学びます。読み物・講義は全38本あります。";
 const description = `${introduction} 各講義に要点まとめと確認問題があります。`;
 
 export const metadata: Metadata = {
@@ -55,6 +55,7 @@ export default function LearnGuidePage() {
           <div className={styles.supplementaryOptions}>
             <Link href="/learn/essentials" className="ui-text-link">要点を図で見る<ArrowRight aria-hidden="true" /></Link>
             <Link href="/learn/review" className="ui-text-link">確認問題と復習<ArrowRight aria-hidden="true" /></Link>
+            <Link href="/curriculum" className="ui-text-link">読み物・講義 全38本の目次<ArrowRight aria-hidden="true" /></Link>
           </div>
         </nav>
       </div>

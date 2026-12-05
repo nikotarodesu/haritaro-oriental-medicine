@@ -95,6 +95,10 @@ export default function sitemap(): MetadataRoute.Sitemap {
       lastModified: new Date("2026-09-20"),
     },
     {
+      url: `${baseUrl}/tsubo/basics`,
+      lastModified: new Date(PAGE_REVISIONS["/tsubo/basics"]),
+    },
+    {
       url: `${baseUrl}/tsubo/basics/bone-cun`,
       lastModified: new Date(PAGE_REVISIONS["/tsubo/basics/bone-cun"]),
     },

@@ -65,7 +65,7 @@ function article(code: LegCode, copy: ArticleCopy): AcupointAtlasArticle {
     relatedPoints: copy.links,
     symptomLinks: [{ href: view === "knee" || popliteal ? "/symptoms/knee-joint-pain" : "/symptoms", label: view === "knee" || popliteal ? "ひざの痛み・受診の目安" : "気になる症状から受診の目安を探す" }],
     sources: [
-      { name: `WHO西太平洋地域事務局『WHO標準経穴部位』p.${pdfPage - 9}（PDF）`, url: `${who}#page=${pdfPage}`, scope: `${copy.name}の位置、骨や腱などの目印を照合。` },
+      { name: `WHO西太平洋地域事務局『WHO標準経穴部位』p.${pdfPage - 9}（PDF）`, url: `${who}#page=${pdfPage}`, scope: `${copy.name}の位置、骨や腱などの目印をWHOの資料で確認。` },
       ...genericSources, ...(calf ? [clot, urgent] : []), ...(code === "sp6" ? [pregnancy] : []), ...(code === "ki1" ? [urgent] : []),
     ],
     illustration: {

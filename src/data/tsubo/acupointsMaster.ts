@@ -354,7 +354,7 @@ export const ACUPOINTS_MASTER: AcupointMaster[] = [
     "locationDetail": "手母指末節骨橈側、爪甲角の近位外方0.1寸。",
     "locationSource": "WHO Standard Acupuncture Point Locations in the Western Pacific Region",
     "indications": [
-      "のどや鼻の不調に関する伝統的な記載（個別の原資料は照合中）"
+      "のどや鼻の不調に関する伝統的な記載"
     ],
     "categories": [
       "井木穴"
@@ -384,7 +384,7 @@ export const ACUPOINTS_MASTER: AcupointMaster[] = [
     "locationDetail": "手示指末節骨橈側、爪甲角の近位外方0.1寸。",
     "locationSource": "WHO Standard Acupuncture Point Locations in the Western Pacific Region",
     "indications": [
-      "歯・歯ぐき、のど、指の不調に関する伝統的な記載（個別の原資料は照合中）"
+      "歯・歯ぐき、のど、指の不調に関する伝統的な記載"
     ],
     "categories": [
       "井金穴"
@@ -629,7 +629,7 @@ export const ACUPOINTS_MASTER: AcupointMaster[] = [
     "locationDetail": "前腕後外側、陽渓と曲池を結ぶ線上、肘窩横紋の下方4寸。",
     "locationSource": "WHO Standard Acupuncture Point Locations in the Western Pacific Region",
     "indications": [
-      "大腸経の走行部に関する疼痛・腫脹・運動制限（共通の学習分類。経穴固有の主治は原資料未照合）",
+      "大腸経の走行部に関する疼痛・腫脹・運動制限（経絡の走行部に共通する学習分類）",
       "歯痛・抜歯後疼痛",
       "頭痛・顔面神経麻痺",
       "咽喉腫痛・鼻炎・鼻出血",
@@ -660,7 +660,7 @@ export const ACUPOINTS_MASTER: AcupointMaster[] = [
     "locationDetail": "前腕後外側、陽渓と曲池を結ぶ線上、肘窩横紋の下方3寸。",
     "locationSource": "WHO Standard Acupuncture Point Locations in the Western Pacific Region",
     "indications": [
-      "大腸経の走行部に関する疼痛・腫脹・運動制限（共通の学習分類。経穴固有の主治は原資料未照合）",
+      "大腸経の走行部に関する疼痛・腫脹・運動制限（経絡の走行部に共通する学習分類）",
       "歯痛・抜歯後疼痛",
       "頭痛・顔面神経麻痺",
       "咽喉腫痛・鼻炎・鼻出血",
@@ -757,7 +757,7 @@ export const ACUPOINTS_MASTER: AcupointMaster[] = [
     "locationDetail": "肘後外側、上腕骨外側上顆の上縁、上腕骨外側顆上稜の前縁。",
     "locationSource": "WHO Standard Acupuncture Point Locations in the Western Pacific Region",
     "indications": [
-      "大腸経の走行部に関する疼痛・腫脹・運動制限（共通の学習分類。経穴固有の主治は原資料未照合）",
+      "大腸経の走行部に関する疼痛・腫脹・運動制限（経絡の走行部に共通する学習分類）",
       "歯痛・抜歯後疼痛",
       "頭痛・顔面神経麻痺",
       "咽喉腫痛・鼻炎・鼻出血",
@@ -788,7 +788,7 @@ export const ACUPOINTS_MASTER: AcupointMaster[] = [
     "locationDetail": "上腕外側、曲池と肩髃を結ぶ線上、肘窩横紋の上方3寸。",
     "locationSource": "WHO Standard Acupuncture Point Locations in the Western Pacific Region",
     "indications": [
-      "大腸経の走行部に関する疼痛・腫脹・運動制限（共通の学習分類。経穴固有の主治は原資料未照合）",
+      "大腸経の走行部に関する疼痛・腫脹・運動制限（経絡の走行部に共通する学習分類）",
       "歯痛・抜歯後疼痛",
       "頭痛・顔面神経麻痺",
       "咽喉腫痛・鼻炎・鼻出血",
@@ -881,7 +881,7 @@ export const ACUPOINTS_MASTER: AcupointMaster[] = [
     "locationDetail": "肩周囲部、鎖骨肩峰端と肩甲棘の間の陥凹部。",
     "locationSource": "WHO Standard Acupuncture Point Locations in the Western Pacific Region",
     "indications": [
-      "大腸経の走行部に関する疼痛・腫脹・運動制限（共通の学習分類。経穴固有の主治は原資料未照合）",
+      "大腸経の走行部に関する疼痛・腫脹・運動制限（経絡の走行部に共通する学習分類）",
       "歯痛・抜歯後疼痛",
       "頭痛・顔面神経麻痺",
       "咽喉腫痛・鼻炎・鼻出血",
@@ -914,7 +914,7 @@ export const ACUPOINTS_MASTER: AcupointMaster[] = [
     "locationDetail": "前頸部、輪状軟骨と同じ高さ、胸鎖乳突筋の後縁。",
     "locationSource": "WHO Standard Acupuncture Point Locations in the Western Pacific Region",
     "indications": [
-      "大腸経の走行部に関する疼痛・腫脹・運動制限（共通の学習分類。経穴固有の主治は原資料未照合）",
+      "大腸経の走行部に関する疼痛・腫脹・運動制限（経絡の走行部に共通する学習分類）",
       "歯痛・抜歯後疼痛",
       "頭痛・顔面神経麻痺",
       "咽喉腫痛・鼻炎・鼻出血",
@@ -945,7 +945,7 @@ export const ACUPOINTS_MASTER: AcupointMaster[] = [
     "locationDetail": "前頸部、甲状軟骨上縁と同じ高さ、胸鎖乳突筋の前縁と後縁の間の中点。",
     "locationSource": "WHO Standard Acupuncture Point Locations in the Western Pacific Region",
     "indications": [
-      "大腸経の走行部に関する疼痛・腫脹・運動制限（共通の学習分類。経穴固有の主治は原資料未照合）",
+      "大腸経の走行部に関する疼痛・腫脹・運動制限（経絡の走行部に共通する学習分類）",
       "歯痛・抜歯後疼痛",
       "頭痛・顔面神経麻痺",
       "咽喉腫痛・鼻炎・鼻出血",
@@ -976,7 +976,7 @@ export const ACUPOINTS_MASTER: AcupointMaster[] = [
     "locationDetail": "顔面部、人中溝の中点と同じ高さ、鼻孔外縁の直下。",
     "locationSource": "WHO Standard Acupuncture Point Locations in the Western Pacific Region",
     "indications": [
-      "大腸経の走行部に関する疼痛・腫脹・運動制限（共通の学習分類。経穴固有の主治は原資料未照合）",
+      "大腸経の走行部に関する疼痛・腫脹・運動制限（経絡の走行部に共通する学習分類）",
       "歯痛・抜歯後疼痛",
       "頭痛・顔面神経麻痺",
       "咽喉腫痛・鼻炎・鼻出血",
@@ -1099,7 +1099,7 @@ export const ACUPOINTS_MASTER: AcupointMaster[] = [
     "locationDetail": "顔面部、瞳孔の直下、鼻翼下縁と同じ高さ。",
     "locationSource": "WHO Standard Acupuncture Point Locations in the Western Pacific Region",
     "indications": [
-      "胃経の走行部に関する疼痛・腫脹・運動制限（共通の学習分類。経穴固有の主治は原資料未照合）",
+      "胃経の走行部に関する疼痛・腫脹・運動制限（経絡の走行部に共通する学習分類）",
       "胃痛・胃もたれ・急性胃炎",
       "食欲不振・消化不良",
       "腹部膨満・腹痛・便秘",
@@ -1163,7 +1163,7 @@ export const ACUPOINTS_MASTER: AcupointMaster[] = [
     "locationDetail": "頭部、下顎角の前方、咬筋付着部の前方陥凹部、顔面動脈の拍動部。",
     "locationSource": "WHO Standard Acupuncture Point Locations in the Western Pacific Region",
     "indications": [
-      "胃経の走行部に関する疼痛・腫脹・運動制限（共通の学習分類。経穴固有の主治は原資料未照合）",
+      "胃経の走行部に関する疼痛・腫脹・運動制限（経絡の走行部に共通する学習分類）",
       "胃痛・胃もたれ・急性胃炎",
       "食欲不振・消化不良",
       "腹部膨満・腹痛・便秘",
@@ -1287,7 +1287,7 @@ export const ACUPOINTS_MASTER: AcupointMaster[] = [
     "locationDetail": "前頸部、甲状軟骨上縁と同じ高さ、胸鎖乳突筋の前縁、総頸動脈の拍動部。",
     "locationSource": "WHO Standard Acupuncture Point Locations in the Western Pacific Region",
     "indications": [
-      "胃経の走行部に関する疼痛・腫脹・運動制限（共通の学習分類。経穴固有の主治は原資料未照合）",
+      "胃経の走行部に関する疼痛・腫脹・運動制限（経絡の走行部に共通する学習分類）",
       "胃痛・胃もたれ・急性胃炎",
       "食欲不振・消化不良",
       "腹部膨満・腹痛・便秘",
@@ -1320,7 +1320,7 @@ export const ACUPOINTS_MASTER: AcupointMaster[] = [
     "locationDetail": "前頸部、輪状軟骨と同じ高さ、胸鎖乳突筋の前縁。",
     "locationSource": "WHO Standard Acupuncture Point Locations in the Western Pacific Region",
     "indications": [
-      "胃経の走行部に関する疼痛・腫脹・運動制限（共通の学習分類。経穴固有の主治は原資料未照合）",
+      "胃経の走行部に関する疼痛・腫脹・運動制限（経絡の走行部に共通する学習分類）",
       "胃痛・胃もたれ・急性胃炎",
       "食欲不振・消化不良",
       "腹部膨満・腹痛・便秘",
@@ -1351,7 +1351,7 @@ export const ACUPOINTS_MASTER: AcupointMaster[] = [
     "locationDetail": "前頸部、小鎖骨上窩、鎖骨胸骨端の上方、胸鎖乳突筋の胸骨頭と鎖骨頭の間の陥凹部。",
     "locationSource": "WHO Standard Acupuncture Point Locations in the Western Pacific Region",
     "indications": [
-      "胃経の走行部に関する疼痛・腫脹・運動制限（共通の学習分類。経穴固有の主治は原資料未照合）",
+      "胃経の走行部に関する疼痛・腫脹・運動制限（経絡の走行部に共通する学習分類）",
       "胃痛・胃もたれ・急性胃炎",
       "食欲不振・消化不良",
       "腹部膨満・腹痛・便秘",
@@ -1411,7 +1411,7 @@ export const ACUPOINTS_MASTER: AcupointMaster[] = [
     "locationDetail": "前胸部、鎖骨下縁、前正中線の外方4寸。",
     "locationSource": "WHO Standard Acupuncture Point Locations in the Western Pacific Region",
     "indications": [
-      "胃経の走行部に関する疼痛・腫脹・運動制限（共通の学習分類。経穴固有の主治は原資料未照合）",
+      "胃経の走行部に関する疼痛・腫脹・運動制限（経絡の走行部に共通する学習分類）",
       "胃痛・胃もたれ・急性胃炎",
       "食欲不振・消化不良",
       "腹部膨満・腹痛・便秘",
@@ -1442,7 +1442,7 @@ export const ACUPOINTS_MASTER: AcupointMaster[] = [
     "locationDetail": "前胸部、第1肋間、前正中線の外方4寸。",
     "locationSource": "WHO Standard Acupuncture Point Locations in the Western Pacific Region",
     "indications": [
-      "胃経の走行部に関する疼痛・腫脹・運動制限（共通の学習分類。経穴固有の主治は原資料未照合）",
+      "胃経の走行部に関する疼痛・腫脹・運動制限（経絡の走行部に共通する学習分類）",
       "胃痛・胃もたれ・急性胃炎",
       "食欲不振・消化不良",
       "腹部膨満・腹痛・便秘",
@@ -1473,7 +1473,7 @@ export const ACUPOINTS_MASTER: AcupointMaster[] = [
     "locationDetail": "前胸部、第2肋間、前正中線の外方4寸。",
     "locationSource": "WHO Standard Acupuncture Point Locations in the Western Pacific Region",
     "indications": [
-      "胃経の走行部に関する疼痛・腫脹・運動制限（共通の学習分類。経穴固有の主治は原資料未照合）",
+      "胃経の走行部に関する疼痛・腫脹・運動制限（経絡の走行部に共通する学習分類）",
       "胃痛・胃もたれ・急性胃炎",
       "食欲不振・消化不良",
       "腹部膨満・腹痛・便秘",
@@ -1504,7 +1504,7 @@ export const ACUPOINTS_MASTER: AcupointMaster[] = [
     "locationDetail": "前胸部、第3肋間、前正中線の外方4寸。",
     "locationSource": "WHO Standard Acupuncture Point Locations in the Western Pacific Region",
     "indications": [
-      "胃経の走行部に関する疼痛・腫脹・運動制限（共通の学習分類。経穴固有の主治は原資料未照合）",
+      "胃経の走行部に関する疼痛・腫脹・運動制限（経絡の走行部に共通する学習分類）",
       "胃痛・胃もたれ・急性胃炎",
       "食欲不振・消化不良",
       "腹部膨満・腹痛・便秘",
@@ -1535,7 +1535,7 @@ export const ACUPOINTS_MASTER: AcupointMaster[] = [
     "locationDetail": "前胸部、第4肋間、乳頭中央。",
     "locationSource": "WHO Standard Acupuncture Point Locations in the Western Pacific Region",
     "indications": [
-      "胃経の走行部に関する疼痛・腫脹・運動制限（共通の学習分類。経穴固有の主治は原資料未照合）",
+      "胃経の走行部に関する疼痛・腫脹・運動制限（経絡の走行部に共通する学習分類）",
       "胃痛・胃もたれ・急性胃炎",
       "食欲不振・消化不良",
       "腹部膨満・腹痛・便秘",
@@ -1566,7 +1566,7 @@ export const ACUPOINTS_MASTER: AcupointMaster[] = [
     "locationDetail": "前胸部、第5肋間、前正中線の外方4寸。",
     "locationSource": "WHO Standard Acupuncture Point Locations in the Western Pacific Region",
     "indications": [
-      "胃経の走行部に関する疼痛・腫脹・運動制限（共通の学習分類。経穴固有の主治は原資料未照合）",
+      "胃経の走行部に関する疼痛・腫脹・運動制限（経絡の走行部に共通する学習分類）",
       "胃痛・胃もたれ・急性胃炎",
       "食欲不振・消化不良",
       "腹部膨満・腹痛・便秘",
@@ -1597,7 +1597,7 @@ export const ACUPOINTS_MASTER: AcupointMaster[] = [
     "locationDetail": "上腹部、臍中央の上方6寸、前正中線の外方2寸。",
     "locationSource": "WHO Standard Acupuncture Point Locations in the Western Pacific Region",
     "indications": [
-      "胃経の走行部に関する疼痛・腫脹・運動制限（共通の学習分類。経穴固有の主治は原資料未照合）",
+      "胃経の走行部に関する疼痛・腫脹・運動制限（経絡の走行部に共通する学習分類）",
       "胃痛・胃もたれ・急性胃炎",
       "食欲不振・消化不良",
       "腹部膨満・腹痛・便秘",
@@ -1628,7 +1628,7 @@ export const ACUPOINTS_MASTER: AcupointMaster[] = [
     "locationDetail": "上腹部、臍中央の上方5寸、前正中線の外方2寸。",
     "locationSource": "WHO Standard Acupuncture Point Locations in the Western Pacific Region",
     "indications": [
-      "胃経の走行部に関する疼痛・腫脹・運動制限（共通の学習分類。経穴固有の主治は原資料未照合）",
+      "胃経の走行部に関する疼痛・腫脹・運動制限（経絡の走行部に共通する学習分類）",
       "胃痛・胃もたれ・急性胃炎",
       "食欲不振・消化不良",
       "腹部膨満・腹痛・便秘",
@@ -1688,7 +1688,7 @@ export const ACUPOINTS_MASTER: AcupointMaster[] = [
     "locationDetail": "上腹部、臍中央の上方3寸、前正中線の外方2寸。",
     "locationSource": "WHO Standard Acupuncture Point Locations in the Western Pacific Region",
     "indications": [
-      "胃経の走行部に関する疼痛・腫脹・運動制限（共通の学習分類。経穴固有の主治は原資料未照合）",
+      "胃経の走行部に関する疼痛・腫脹・運動制限（経絡の走行部に共通する学習分類）",
       "胃痛・胃もたれ・急性胃炎",
       "食欲不振・消化不良",
       "腹部膨満・腹痛・便秘",
@@ -1719,7 +1719,7 @@ export const ACUPOINTS_MASTER: AcupointMaster[] = [
     "locationDetail": "上腹部、臍中央の上方2寸、前正中線の外方2寸。",
     "locationSource": "WHO Standard Acupuncture Point Locations in the Western Pacific Region",
     "indications": [
-      "胃経の走行部に関する疼痛・腫脹・運動制限（共通の学習分類。経穴固有の主治は原資料未照合）",
+      "胃経の走行部に関する疼痛・腫脹・運動制限（経絡の走行部に共通する学習分類）",
       "胃痛・胃もたれ・急性胃炎",
       "食欲不振・消化不良",
       "腹部膨満・腹痛・便秘",
@@ -1750,7 +1750,7 @@ export const ACUPOINTS_MASTER: AcupointMaster[] = [
     "locationDetail": "上腹部、臍中央の上方1寸、前正中線の外方2寸。",
     "locationSource": "WHO Standard Acupuncture Point Locations in the Western Pacific Region",
     "indications": [
-      "胃経の走行部に関する疼痛・腫脹・運動制限（共通の学習分類。経穴固有の主治は原資料未照合）",
+      "胃経の走行部に関する疼痛・腫脹・運動制限（経絡の走行部に共通する学習分類）",
       "胃痛・胃もたれ・急性胃炎",
       "食欲不振・消化不良",
       "腹部膨満・腹痛・便秘",
@@ -1813,7 +1813,7 @@ export const ACUPOINTS_MASTER: AcupointMaster[] = [
     "locationDetail": "下腹部、臍中央の下方1寸、前正中線の外方2寸。",
     "locationSource": "WHO Standard Acupuncture Point Locations in the Western Pacific Region",
     "indications": [
-      "胃経の走行部に関する疼痛・腫脹・運動制限（共通の学習分類。経穴固有の主治は原資料未照合）",
+      "胃経の走行部に関する疼痛・腫脹・運動制限（経絡の走行部に共通する学習分類）",
       "胃痛・胃もたれ・急性胃炎",
       "食欲不振・消化不良",
       "腹部膨満・腹痛・便秘",
@@ -1844,7 +1844,7 @@ export const ACUPOINTS_MASTER: AcupointMaster[] = [
     "locationDetail": "下腹部、臍中央の下方2寸、前正中線の外方2寸。",
     "locationSource": "WHO Standard Acupuncture Point Locations in the Western Pacific Region",
     "indications": [
-      "胃経の走行部に関する疼痛・腫脹・運動制限（共通の学習分類。経穴固有の主治は原資料未照合）",
+      "胃経の走行部に関する疼痛・腫脹・運動制限（経絡の走行部に共通する学習分類）",
       "胃痛・胃もたれ・急性胃炎",
       "食欲不振・消化不良",
       "腹部膨満・腹痛・便秘",
@@ -1875,7 +1875,7 @@ export const ACUPOINTS_MASTER: AcupointMaster[] = [
     "locationDetail": "下腹部、臍中央の下方3寸、前正中線の外方2寸。",
     "locationSource": "WHO Standard Acupuncture Point Locations in the Western Pacific Region",
     "indications": [
-      "胃経の走行部に関する疼痛・腫脹・運動制限（共通の学習分類。経穴固有の主治は原資料未照合）",
+      "胃経の走行部に関する疼痛・腫脹・運動制限（経絡の走行部に共通する学習分類）",
       "胃痛・胃もたれ・急性胃炎",
       "食欲不振・消化不良",
       "腹部膨満・腹痛・便秘",
@@ -1906,7 +1906,7 @@ export const ACUPOINTS_MASTER: AcupointMaster[] = [
     "locationDetail": "下腹部、臍中央の下方4寸、前正中線の外方2寸。",
     "locationSource": "WHO Standard Acupuncture Point Locations in the Western Pacific Region",
     "indications": [
-      "胃経の走行部に関する疼痛・腫脹・運動制限（共通の学習分類。経穴固有の主治は原資料未照合）",
+      "胃経の走行部に関する疼痛・腫脹・運動制限（経絡の走行部に共通する学習分類）",
       "胃痛・胃もたれ・急性胃炎",
       "食欲不振・消化不良",
       "腹部膨満・腹痛・便秘",
@@ -1937,7 +1937,7 @@ export const ACUPOINTS_MASTER: AcupointMaster[] = [
     "locationDetail": "鼠径部、恥骨結合上縁と同じ高さ、前正中線の外方2寸、大腿動脈拍動部。",
     "locationSource": "WHO Standard Acupuncture Point Locations in the Western Pacific Region",
     "indications": [
-      "胃経の走行部に関する疼痛・腫脹・運動制限（共通の学習分類。経穴固有の主治は原資料未照合）",
+      "胃経の走行部に関する疼痛・腫脹・運動制限（経絡の走行部に共通する学習分類）",
       "胃痛・胃もたれ・急性胃炎",
       "食欲不振・消化不良",
       "腹部膨満・腹痛・便秘",
@@ -1970,7 +1970,7 @@ export const ACUPOINTS_MASTER: AcupointMaster[] = [
     "locationDetail": "大腿前面、上前腸骨棘と膝蓋骨底外端を結ぶ線上、殿溝と同じ高さの陥凹部。",
     "locationSource": "WHO Standard Acupuncture Point Locations in the Western Pacific Region",
     "indications": [
-      "胃経の走行部に関する疼痛・腫脹・運動制限（共通の学習分類。経穴固有の主治は原資料未照合）",
+      "胃経の走行部に関する疼痛・腫脹・運動制限（経絡の走行部に共通する学習分類）",
       "胃痛・胃もたれ・急性胃炎",
       "食欲不振・消化不良",
       "腹部膨満・腹痛・便秘",
@@ -2001,7 +2001,7 @@ export const ACUPOINTS_MASTER: AcupointMaster[] = [
     "locationDetail": "大腿前外側、上前腸骨棘と膝蓋骨外端を結ぶ線上、膝蓋骨底の上方6寸。",
     "locationSource": "WHO Standard Acupuncture Point Locations in the Western Pacific Region",
     "indications": [
-      "胃経の走行部に関する疼痛・腫脹・運動制限（共通の学習分類。経穴固有の主治は原資料未照合）",
+      "胃経の走行部に関する疼痛・腫脹・運動制限（経絡の走行部に共通する学習分類）",
       "胃痛・胃もたれ・急性胃炎",
       "食欲不振・消化不良",
       "腹部膨満・腹痛・便秘",
@@ -2032,7 +2032,7 @@ export const ACUPOINTS_MASTER: AcupointMaster[] = [
     "locationDetail": "大腿前外側、大腿直筋腱の外側、膝蓋骨底の上方3寸。",
     "locationSource": "WHO Standard Acupuncture Point Locations in the Western Pacific Region",
     "indications": [
-      "胃経の走行部に関する疼痛・腫脹・運動制限（共通の学習分類。経穴固有の主治は原資料未照合）",
+      "胃経の走行部に関する疼痛・腫脹・運動制限（経絡の走行部に共通する学習分類）",
       "胃痛・胃もたれ・急性胃炎",
       "食欲不振・消化不良",
       "腹部膨満・腹痛・便秘",
@@ -2093,7 +2093,7 @@ export const ACUPOINTS_MASTER: AcupointMaster[] = [
     "locationDetail": "膝前面、膝蓋靭帯外側の陥凹部。",
     "locationSource": "WHO Standard Acupuncture Point Locations in the Western Pacific Region",
     "indications": [
-      "胃経の走行部に関する疼痛・腫脹・運動制限（共通の学習分類。経穴固有の主治は原資料未照合）",
+      "胃経の走行部に関する疼痛・腫脹・運動制限（経絡の走行部に共通する学習分類）",
       "胃痛・胃もたれ・急性胃炎",
       "食欲不振・消化不良",
       "腹部膨満・腹痛・便秘",
@@ -2206,7 +2206,7 @@ export const ACUPOINTS_MASTER: AcupointMaster[] = [
     "locationDetail": "下腿前外側、犢鼻と解渓を結ぶ線上、犢鼻の下方8寸。",
     "locationSource": "WHO Standard Acupuncture Point Locations in the Western Pacific Region",
     "indications": [
-      "胃経の走行部に関する疼痛・腫脹・運動制限（共通の学習分類。経穴固有の主治は原資料未照合）",
+      "胃経の走行部に関する疼痛・腫脹・運動制限（経絡の走行部に共通する学習分類）",
       "胃痛・胃もたれ・急性胃炎",
       "食欲不振・消化不良",
       "腹部膨満・腹痛・便秘",
@@ -2427,7 +2427,7 @@ export const ACUPOINTS_MASTER: AcupointMaster[] = [
     "locationDetail": "足第2指末節骨外側、爪甲角の近位外方0.1寸。",
     "locationSource": "WHO Standard Acupuncture Point Locations in the Western Pacific Region",
     "indications": [
-      "胃の不調、睡眠、足指の不調に関する伝統的な記載（個別の原資料は照合中）"
+      "胃の不調、睡眠、足指の不調に関する伝統的な記載"
     ],
     "categories": [
       "井金穴"
@@ -2457,7 +2457,7 @@ export const ACUPOINTS_MASTER: AcupointMaster[] = [
     "locationDetail": "足母指末節骨内側、爪甲角の近位内方0.1寸。",
     "locationSource": "WHO Standard Acupuncture Point Locations in the Western Pacific Region",
     "indications": [
-      "月経やおなかの不調を扱った伝統的な記載（個別の原資料は照合中）"
+      "月経やおなかの不調を扱った伝統的な記載"
     ],
     "categories": [
       "井木穴"
@@ -2520,7 +2520,7 @@ export const ACUPOINTS_MASTER: AcupointMaster[] = [
     "locationDetail": "足内側、第1中足指節関節の近位陥凹部、赤白肉際。",
     "locationSource": "WHO Standard Acupuncture Point Locations in the Western Pacific Region",
     "indications": [
-      "おなかの不調や足の痛みに関する伝統資料の記載（個別の原資料は照合中）"
+      "おなかの不調や足の痛みに関する伝統資料の記載"
     ],
     "categories": [
       "兪土穴・原穴",
@@ -2552,7 +2552,7 @@ export const ACUPOINTS_MASTER: AcupointMaster[] = [
     "locationDetail": "足内側、第1中足骨底の前下方、赤白肉際。",
     "locationSource": "WHO Standard Acupuncture Point Locations in the Western Pacific Region",
     "indications": [
-      "おなかの不調や月経に関連する伝統資料の記載（個別の原資料は照合中）"
+      "おなかの不調や月経に関連する伝統資料の記載"
     ],
     "categories": [
       "絡穴",
@@ -2663,7 +2663,7 @@ export const ACUPOINTS_MASTER: AcupointMaster[] = [
     "locationDetail": "下腿内側、脛骨内側面後縁、内果尖の上方6寸。",
     "locationSource": "WHO Standard Acupuncture Point Locations in the Western Pacific Region",
     "indications": [
-      "脾経の走行部に関する疼痛・腫脹・運動制限（共通の学習分類。経穴固有の主治は原資料未照合）",
+      "脾経の走行部に関する疼痛・腫脹・運動制限（経絡の走行部に共通する学習分類）",
       "食欲不振・腹部膨満・泥状便",
       "全身倦怠感・四肢無力",
       "月経不順・機能性子宮出血",
@@ -2790,7 +2790,7 @@ export const ACUPOINTS_MASTER: AcupointMaster[] = [
     "locationDetail": "大腿内側、衝門と膝蓋骨底内端を結ぶ線の上から3分の1。縫工筋と長内転筋の間で、大腿動脈の上。",
     "locationSource": "WHO Standard Acupuncture Point Locations in the Western Pacific Region",
     "indications": [
-      "脾経の走行部に関する疼痛・腫脹・運動制限（共通の学習分類。経穴固有の主治は原資料未照合）",
+      "脾経の走行部に関する疼痛・腫脹・運動制限（経絡の走行部に共通する学習分類）",
       "食欲不振・腹部膨満・泥状便",
       "全身倦怠感・四肢無力",
       "月経不順・機能性子宮出血",
@@ -2821,7 +2821,7 @@ export const ACUPOINTS_MASTER: AcupointMaster[] = [
     "locationDetail": "鼠径部、鼠径溝上で大腿動脈の外側。恥骨結合上縁と同じ高さ。",
     "locationSource": "WHO Standard Acupuncture Point Locations in the Western Pacific Region",
     "indications": [
-      "脾経の走行部に関する疼痛・腫脹・運動制限（共通の学習分類。経穴固有の主治は原資料未照合）",
+      "脾経の走行部に関する疼痛・腫脹・運動制限（経絡の走行部に共通する学習分類）",
       "食欲不振・腹部膨満・泥状便",
       "全身倦怠感・四肢無力",
       "月経不順・機能性子宮出血",
@@ -2854,7 +2854,7 @@ export const ACUPOINTS_MASTER: AcupointMaster[] = [
     "locationDetail": "下腹部、臍中央の下方4.3寸、前正中線の外方4寸。",
     "locationSource": "WHO Standard Acupuncture Point Locations in the Western Pacific Region",
     "indications": [
-      "脾経の走行部に関する疼痛・腫脹・運動制限（共通の学習分類。経穴固有の主治は原資料未照合）",
+      "脾経の走行部に関する疼痛・腫脹・運動制限（経絡の走行部に共通する学習分類）",
       "食欲不振・腹部膨満・泥状便",
       "全身倦怠感・四肢無力",
       "月経不順・機能性子宮出血",
@@ -2887,7 +2887,7 @@ export const ACUPOINTS_MASTER: AcupointMaster[] = [
     "locationDetail": "下腹部、臍中央の下方1.3寸、前正中線の外方4寸。",
     "locationSource": "WHO Standard Acupuncture Point Locations in the Western Pacific Region",
     "indications": [
-      "脾経の走行部に関する疼痛・腫脹・運動制限（共通の学習分類。経穴固有の主治は原資料未照合）",
+      "脾経の走行部に関する疼痛・腫脹・運動制限（経絡の走行部に共通する学習分類）",
       "食欲不振・腹部膨満・泥状便",
       "全身倦怠感・四肢無力",
       "月経不順・機能性子宮出血",
@@ -2918,7 +2918,7 @@ export const ACUPOINTS_MASTER: AcupointMaster[] = [
     "locationDetail": "上腹部、臍中央の外方4寸。",
     "locationSource": "WHO Standard Acupuncture Point Locations in the Western Pacific Region",
     "indications": [
-      "脾経の走行部に関する疼痛・腫脹・運動制限（共通の学習分類。経穴固有の主治は原資料未照合）",
+      "脾経の走行部に関する疼痛・腫脹・運動制限（経絡の走行部に共通する学習分類）",
       "食欲不振・腹部膨満・泥状便",
       "全身倦怠感・四肢無力",
       "月経不順・機能性子宮出血",
@@ -2949,7 +2949,7 @@ export const ACUPOINTS_MASTER: AcupointMaster[] = [
     "locationDetail": "上腹部、臍中央の上方3寸、前正中線の外方4寸。",
     "locationSource": "WHO Standard Acupuncture Point Locations in the Western Pacific Region",
     "indications": [
-      "脾経の走行部に関する疼痛・腫脹・運動制限（共通の学習分類。経穴固有の主治は原資料未照合）",
+      "脾経の走行部に関する疼痛・腫脹・運動制限（経絡の走行部に共通する学習分類）",
       "食欲不振・腹部膨満・泥状便",
       "全身倦怠感・四肢無力",
       "月経不順・機能性子宮出血",
@@ -2980,7 +2980,7 @@ export const ACUPOINTS_MASTER: AcupointMaster[] = [
     "locationDetail": "前胸部、第5肋間、前正中線の外方6寸。",
     "locationSource": "WHO Standard Acupuncture Point Locations in the Western Pacific Region",
     "indications": [
-      "脾経の走行部に関する疼痛・腫脹・運動制限（共通の学習分類。経穴固有の主治は原資料未照合）",
+      "脾経の走行部に関する疼痛・腫脹・運動制限（経絡の走行部に共通する学習分類）",
       "食欲不振・腹部膨満・泥状便",
       "全身倦怠感・四肢無力",
       "月経不順・機能性子宮出血",
@@ -3011,7 +3011,7 @@ export const ACUPOINTS_MASTER: AcupointMaster[] = [
     "locationDetail": "前胸部、第4肋間、前正中線の外方6寸。",
     "locationSource": "WHO Standard Acupuncture Point Locations in the Western Pacific Region",
     "indications": [
-      "脾経の走行部に関する疼痛・腫脹・運動制限（共通の学習分類。経穴固有の主治は原資料未照合）",
+      "脾経の走行部に関する疼痛・腫脹・運動制限（経絡の走行部に共通する学習分類）",
       "食欲不振・腹部膨満・泥状便",
       "全身倦怠感・四肢無力",
       "月経不順・機能性子宮出血",
@@ -3042,7 +3042,7 @@ export const ACUPOINTS_MASTER: AcupointMaster[] = [
     "locationDetail": "前胸部、第3肋間、前正中線の外方6寸。",
     "locationSource": "WHO Standard Acupuncture Point Locations in the Western Pacific Region",
     "indications": [
-      "脾経の走行部に関する疼痛・腫脹・運動制限（共通の学習分類。経穴固有の主治は原資料未照合）",
+      "脾経の走行部に関する疼痛・腫脹・運動制限（経絡の走行部に共通する学習分類）",
       "食欲不振・腹部膨満・泥状便",
       "全身倦怠感・四肢無力",
       "月経不順・機能性子宮出血",
@@ -3073,7 +3073,7 @@ export const ACUPOINTS_MASTER: AcupointMaster[] = [
     "locationDetail": "前胸部、第2肋間、前正中線の外方6寸。",
     "locationSource": "WHO Standard Acupuncture Point Locations in the Western Pacific Region",
     "indications": [
-      "脾経の走行部に関する疼痛・腫脹・運動制限（共通の学習分類。経穴固有の主治は原資料未照合）",
+      "脾経の走行部に関する疼痛・腫脹・運動制限（経絡の走行部に共通する学習分類）",
       "食欲不振・腹部膨満・泥状便",
       "全身倦怠感・四肢無力",
       "月経不順・機能性子宮出血",
@@ -3164,7 +3164,7 @@ export const ACUPOINTS_MASTER: AcupointMaster[] = [
     "locationDetail": "上腕内側、上腕二頭筋内側縁、肘窩横紋の上方3寸。",
     "locationSource": "WHO Standard Acupuncture Point Locations in the Western Pacific Region",
     "indications": [
-      "心経の走行部に関する疼痛・腫脹・運動制限（共通の学習分類。経穴固有の主治は原資料未照合）",
+      "心経の走行部に関する疼痛・腫脹・運動制限（経絡の走行部に共通する学習分類）",
       "動悸・不整脈・胸痛",
       "不眠・多夢・健忘",
       "精神不安・焦燥感・パニック",
@@ -3228,7 +3228,7 @@ export const ACUPOINTS_MASTER: AcupointMaster[] = [
     "locationDetail": "前腕前内側、尺側手根屈筋腱の橈側縁、手関節掌側横紋の上方1.5寸。",
     "locationSource": "WHO Standard Acupuncture Point Locations in the Western Pacific Region",
     "indications": [
-      "心経の走行部に関する疼痛・腫脹・運動制限（共通の学習分類。経穴固有の主治は原資料未照合）",
+      "心経の走行部に関する疼痛・腫脹・運動制限（経絡の走行部に共通する学習分類）",
       "動悸・不整脈・胸痛",
       "不眠・多夢・健忘",
       "精神不安・焦燥感・パニック",
@@ -3395,7 +3395,7 @@ export const ACUPOINTS_MASTER: AcupointMaster[] = [
     "locationDetail": "手小指末節骨橈側、爪甲角の近位外方0.1寸。",
     "locationSource": "WHO Standard Acupuncture Point Locations in the Western Pacific Region",
     "indications": [
-      "小指の痛みに関する伝統的な記載（個別の原資料は照合中）"
+      "小指の痛みに関する伝統的な記載"
     ],
     "categories": [
       "井木穴"
@@ -3426,7 +3426,7 @@ export const ACUPOINTS_MASTER: AcupointMaster[] = [
     "locationSource": "WHO Standard Acupuncture Point Locations in the Western Pacific Region",
     "indications": [
       "授乳に伴う乳房の不調を扱った伝統的な記載",
-      "頭痛などに関する伝統的な記載（個別の原資料は照合中）"
+      "頭痛などに関する伝統的な記載"
     ],
     "categories": [
       "井金穴"
@@ -3456,7 +3456,7 @@ export const ACUPOINTS_MASTER: AcupointMaster[] = [
     "locationDetail": "小指尺側、第5中手指節関節の遠位陥凹部、赤白肉際。",
     "locationSource": "WHO Standard Acupuncture Point Locations in the Western Pacific Region",
     "indications": [
-      "小腸経の走行部に関する疼痛・腫脹・運動制限（共通の学習分類。経穴固有の主治は原資料未照合）",
+      "小腸経の走行部に関する疼痛・腫脹・運動制限（経絡の走行部に共通する学習分類）",
       "耳鳴・難聴・耳痛",
       "頚肩腕症候群・肩甲背部痛",
       "後頭部痛・項部硬直",
@@ -3559,7 +3559,7 @@ export const ACUPOINTS_MASTER: AcupointMaster[] = [
     "locationDetail": "手関節後内側、尺骨茎状突起と三角骨の間の陥凹部。",
     "locationSource": "WHO Standard Acupuncture Point Locations in the Western Pacific Region",
     "indications": [
-      "小腸経の走行部に関する疼痛・腫脹・運動制限（共通の学習分類。経穴固有の主治は原資料未照合）",
+      "小腸経の走行部に関する疼痛・腫脹・運動制限（経絡の走行部に共通する学習分類）",
       "耳鳴・難聴・耳痛",
       "頚肩腕症候群・肩甲背部痛",
       "後頭部痛・項部硬直",
@@ -3593,7 +3593,7 @@ export const ACUPOINTS_MASTER: AcupointMaster[] = [
     "locationDetail": "前腕後内側、尺骨頭の橈側の陥凹部、手関節背側横紋の上方1寸。",
     "locationSource": "WHO Standard Acupuncture Point Locations in the Western Pacific Region",
     "indications": [
-      "小腸経の走行部に関する疼痛・腫脹・運動制限（共通の学習分類。経穴固有の主治は原資料未照合）",
+      "小腸経の走行部に関する疼痛・腫脹・運動制限（経絡の走行部に共通する学習分類）",
       "耳鳴・難聴・耳痛",
       "頚肩腕症候群・肩甲背部痛",
       "後頭部痛・項部硬直",
@@ -3626,7 +3626,7 @@ export const ACUPOINTS_MASTER: AcupointMaster[] = [
     "locationDetail": "前腕後内側、尺骨内縁と尺側手根屈筋の間、手関節背側横紋の上方5寸。",
     "locationSource": "WHO Standard Acupuncture Point Locations in the Western Pacific Region",
     "indications": [
-      "小腸経の走行部に関する疼痛・腫脹・運動制限（共通の学習分類。経穴固有の主治は原資料未照合）",
+      "小腸経の走行部に関する疼痛・腫脹・運動制限（経絡の走行部に共通する学習分類）",
       "耳鳴・難聴・耳痛",
       "頚肩腕症候群・肩甲背部痛",
       "後頭部痛・項部硬直",
@@ -3721,7 +3721,7 @@ export const ACUPOINTS_MASTER: AcupointMaster[] = [
     "locationDetail": "肩周囲部、肩甲棘下縁と肩甲骨関節窩の間の陥凹部。",
     "locationSource": "WHO Standard Acupuncture Point Locations in the Western Pacific Region",
     "indications": [
-      "小腸経の走行部に関する疼痛・腫脹・運動制限（共通の学習分類。経穴固有の主治は原資料未照合）",
+      "小腸経の走行部に関する疼痛・腫脹・運動制限（経絡の走行部に共通する学習分類）",
       "耳鳴・難聴・耳痛",
       "頚肩腕症候群・肩甲背部痛",
       "後頭部痛・項部硬直",
@@ -3783,7 +3783,7 @@ export const ACUPOINTS_MASTER: AcupointMaster[] = [
     "locationDetail": "肩甲部、棘上窩、肩甲棘の中点の上方。",
     "locationSource": "WHO Standard Acupuncture Point Locations in the Western Pacific Region",
     "indications": [
-      "小腸経の走行部に関する疼痛・腫脹・運動制限（共通の学習分類。経穴固有の主治は原資料未照合）",
+      "小腸経の走行部に関する疼痛・腫脹・運動制限（経絡の走行部に共通する学習分類）",
       "耳鳴・難聴・耳痛",
       "頚肩腕症候群・肩甲背部痛",
       "後頭部痛・項部硬直",
@@ -3816,7 +3816,7 @@ export const ACUPOINTS_MASTER: AcupointMaster[] = [
     "locationDetail": "肩甲部、肩甲棘の内端の上方陥凹部。",
     "locationSource": "WHO Standard Acupuncture Point Locations in the Western Pacific Region",
     "indications": [
-      "小腸経の走行部に関する疼痛・腫脹・運動制限（共通の学習分類。経穴固有の主治は原資料未照合）",
+      "小腸経の走行部に関する疼痛・腫脹・運動制限（経絡の走行部に共通する学習分類）",
       "耳鳴・難聴・耳痛",
       "頚肩腕症候群・肩甲背部痛",
       "後頭部痛・項部硬直",
@@ -3847,7 +3847,7 @@ export const ACUPOINTS_MASTER: AcupointMaster[] = [
     "locationDetail": "上背部、第1胸椎棘突起下縁と同じ高さ、後正中線の外方3寸。",
     "locationSource": "WHO Standard Acupuncture Point Locations in the Western Pacific Region",
     "indications": [
-      "小腸経の走行部に関する疼痛・腫脹・運動制限（共通の学習分類。経穴固有の主治は原資料未照合）",
+      "小腸経の走行部に関する疼痛・腫脹・運動制限（経絡の走行部に共通する学習分類）",
       "耳鳴・難聴・耳痛",
       "頚肩腕症候群・肩甲背部痛",
       "後頭部痛・項部硬直",
@@ -3878,7 +3878,7 @@ export const ACUPOINTS_MASTER: AcupointMaster[] = [
     "locationDetail": "上背部、第7頸椎棘突起下縁と同じ高さ、後正中線の外方2寸。",
     "locationSource": "WHO Standard Acupuncture Point Locations in the Western Pacific Region",
     "indications": [
-      "小腸経の走行部に関する疼痛・腫脹・運動制限（共通の学習分類。経穴固有の主治は原資料未照合）",
+      "小腸経の走行部に関する疼痛・腫脹・運動制限（経絡の走行部に共通する学習分類）",
       "耳鳴・難聴・耳痛",
       "頚肩腕症候群・肩甲背部痛",
       "後頭部痛・項部硬直",
@@ -3909,7 +3909,7 @@ export const ACUPOINTS_MASTER: AcupointMaster[] = [
     "locationDetail": "前頸部、胸鎖乳突筋の後縁、甲状軟骨上縁と同じ高さ。",
     "locationSource": "WHO Standard Acupuncture Point Locations in the Western Pacific Region",
     "indications": [
-      "小腸経の走行部に関する疼痛・腫脹・運動制限（共通の学習分類。経穴固有の主治は原資料未照合）",
+      "小腸経の走行部に関する疼痛・腫脹・運動制限（経絡の走行部に共通する学習分類）",
       "耳鳴・難聴・耳痛",
       "頚肩腕症候群・肩甲背部痛",
       "後頭部痛・項部硬直",
@@ -3940,7 +3940,7 @@ export const ACUPOINTS_MASTER: AcupointMaster[] = [
     "locationDetail": "前頸部、下顎角の後方、胸鎖乳突筋の前縁陥凹部。",
     "locationSource": "WHO Standard Acupuncture Point Locations in the Western Pacific Region",
     "indications": [
-      "小腸経の走行部に関する疼痛・腫脹・運動制限（共通の学習分類。経穴固有の主治は原資料未照合）",
+      "小腸経の走行部に関する疼痛・腫脹・運動制限（経絡の走行部に共通する学習分類）",
       "耳鳴・難聴・耳痛",
       "頚肩腕症候群・肩甲背部痛",
       "後頭部痛・項部硬直",
@@ -3971,7 +3971,7 @@ export const ACUPOINTS_MASTER: AcupointMaster[] = [
     "locationDetail": "顔面部、頬骨下縁の陥凹部、外眼角の直下。",
     "locationSource": "WHO Standard Acupuncture Point Locations in the Western Pacific Region",
     "indications": [
-      "小腸経の走行部に関する疼痛・腫脹・運動制限（共通の学習分類。経穴固有の主治は原資料未照合）",
+      "小腸経の走行部に関する疼痛・腫脹・運動制限（経絡の走行部に共通する学習分類）",
       "耳鳴・難聴・耳痛",
       "頚肩腕症候群・肩甲背部痛",
       "後頭部痛・項部硬直",
@@ -4097,7 +4097,7 @@ export const ACUPOINTS_MASTER: AcupointMaster[] = [
     "locationDetail": "頭部、前頭切痕の上方で、前髪際より上方0.5寸。",
     "locationSource": "WHO Standard Acupuncture Point Locations in the Western Pacific Region",
     "indications": [
-      "膀胱経の走行部に関する疼痛・腫脹・運動制限（共通の学習分類。経穴固有の主治は原資料未照合）",
+      "膀胱経の走行部に関する疼痛・腫脹・運動制限（経絡の走行部に共通する学習分類）",
       "頭痛・項背部強直・寝違え",
       "急性・慢性腰痛・坐骨神経痛",
       "下肢後面のしびれ・こむら返り",
@@ -4128,7 +4128,7 @@ export const ACUPOINTS_MASTER: AcupointMaster[] = [
     "locationDetail": "頭部、前髪際の上方0.5寸、前正中線の外方1.5寸。",
     "locationSource": "WHO Standard Acupuncture Point Locations in the Western Pacific Region",
     "indications": [
-      "膀胱経の走行部に関する疼痛・腫脹・運動制限（共通の学習分類。経穴固有の主治は原資料未照合）",
+      "膀胱経の走行部に関する疼痛・腫脹・運動制限（経絡の走行部に共通する学習分類）",
       "頭痛・項背部強直・寝違え",
       "急性・慢性腰痛・坐骨神経痛",
       "下肢後面のしびれ・こむら返り",
@@ -4159,7 +4159,7 @@ export const ACUPOINTS_MASTER: AcupointMaster[] = [
     "locationDetail": "頭部、前髪際の上方1寸、前正中線の外方1.5寸。",
     "locationSource": "WHO Standard Acupuncture Point Locations in the Western Pacific Region",
     "indications": [
-      "膀胱経の走行部に関する疼痛・腫脹・運動制限（共通の学習分類。経穴固有の主治は原資料未照合）",
+      "膀胱経の走行部に関する疼痛・腫脹・運動制限（経絡の走行部に共通する学習分類）",
       "頭痛・項背部強直・寝違え",
       "急性・慢性腰痛・坐骨神経痛",
       "下肢後面のしびれ・こむら返り",
@@ -4190,7 +4190,7 @@ export const ACUPOINTS_MASTER: AcupointMaster[] = [
     "locationDetail": "頭部、前髪際の上方2.5寸、前正中線の外方1.5寸。",
     "locationSource": "WHO Standard Acupuncture Point Locations in the Western Pacific Region",
     "indications": [
-      "膀胱経の走行部に関する疼痛・腫脹・運動制限（共通の学習分類。経穴固有の主治は原資料未照合）",
+      "膀胱経の走行部に関する疼痛・腫脹・運動制限（経絡の走行部に共通する学習分類）",
       "頭痛・項背部強直・寝違え",
       "急性・慢性腰痛・坐骨神経痛",
       "下肢後面のしびれ・こむら返り",
@@ -4221,7 +4221,7 @@ export const ACUPOINTS_MASTER: AcupointMaster[] = [
     "locationDetail": "頭部、前髪際の上方4寸、前正中線の外方1.5寸。",
     "locationSource": "WHO Standard Acupuncture Point Locations in the Western Pacific Region",
     "indications": [
-      "膀胱経の走行部に関する疼痛・腫脹・運動制限（共通の学習分類。経穴固有の主治は原資料未照合）",
+      "膀胱経の走行部に関する疼痛・腫脹・運動制限（経絡の走行部に共通する学習分類）",
       "頭痛・項背部強直・寝違え",
       "急性・慢性腰痛・坐骨神経痛",
       "下肢後面のしびれ・こむら返り",
@@ -4252,7 +4252,7 @@ export const ACUPOINTS_MASTER: AcupointMaster[] = [
     "locationDetail": "頭部、前髪際の上方5.5寸、前正中線の外方1.5寸。",
     "locationSource": "WHO Standard Acupuncture Point Locations in the Western Pacific Region",
     "indications": [
-      "膀胱経の走行部に関する疼痛・腫脹・運動制限（共通の学習分類。経穴固有の主治は原資料未照合）",
+      "膀胱経の走行部に関する疼痛・腫脹・運動制限（経絡の走行部に共通する学習分類）",
       "頭痛・項背部強直・寝違え",
       "急性・慢性腰痛・坐骨神経痛",
       "下肢後面のしびれ・こむら返り",
@@ -4283,7 +4283,7 @@ export const ACUPOINTS_MASTER: AcupointMaster[] = [
     "locationDetail": "頭部、外後頭隆起上縁と同じ高さ、後正中線の外方1.3寸。",
     "locationSource": "WHO Standard Acupuncture Point Locations in the Western Pacific Region",
     "indications": [
-      "膀胱経の走行部に関する疼痛・腫脹・運動制限（共通の学習分類。経穴固有の主治は原資料未照合）",
+      "膀胱経の走行部に関する疼痛・腫脹・運動制限（経絡の走行部に共通する学習分類）",
       "頭痛・項背部強直・寝違え",
       "急性・慢性腰痛・坐骨神経痛",
       "下肢後面のしびれ・こむら返り",
@@ -4376,7 +4376,7 @@ export const ACUPOINTS_MASTER: AcupointMaster[] = [
     "locationDetail": "上背部、第2胸椎棘突起下縁と同じ高さ、後正中線の外方1.5寸。",
     "locationSource": "WHO Standard Acupuncture Point Locations in the Western Pacific Region",
     "indications": [
-      "膀胱経の走行部に関する疼痛・腫脹・運動制限（共通の学習分類。経穴固有の主治は原資料未照合）",
+      "膀胱経の走行部に関する疼痛・腫脹・運動制限（経絡の走行部に共通する学習分類）",
       "頭痛・項背部強直・寝違え",
       "急性・慢性腰痛・坐骨神経痛",
       "下肢後面のしびれ・こむら返り",
@@ -4442,7 +4442,7 @@ export const ACUPOINTS_MASTER: AcupointMaster[] = [
     "locationDetail": "上背部、第4胸椎棘突起下縁と同じ高さ、後正中線の外方1.5寸。",
     "locationSource": "WHO Standard Acupuncture Point Locations in the Western Pacific Region",
     "indications": [
-      "膀胱経の走行部に関する疼痛・腫脹・運動制限（共通の学習分類。経穴固有の主治は原資料未照合）",
+      "膀胱経の走行部に関する疼痛・腫脹・運動制限（経絡の走行部に共通する学習分類）",
       "頭痛・項背部強直・寝違え",
       "急性・慢性腰痛・坐骨神経痛",
       "下肢後面のしびれ・こむら返り",
@@ -4509,7 +4509,7 @@ export const ACUPOINTS_MASTER: AcupointMaster[] = [
     "locationDetail": "上背部、第6胸椎棘突起下縁と同じ高さ、後正中線の外方1.5寸。",
     "locationSource": "WHO Standard Acupuncture Point Locations in the Western Pacific Region",
     "indications": [
-      "膀胱経の走行部に関する疼痛・腫脹・運動制限（共通の学習分類。経穴固有の主治は原資料未照合）",
+      "膀胱経の走行部に関する疼痛・腫脹・運動制限（経絡の走行部に共通する学習分類）",
       "頭痛・項背部強直・寝違え",
       "急性・慢性腰痛・坐骨神経痛",
       "下肢後面のしびれ・こむら返り",
@@ -4605,7 +4605,7 @@ export const ACUPOINTS_MASTER: AcupointMaster[] = [
     "locationDetail": "中背部、第10胸椎棘突起下縁と同じ高さ、後正中線の外方1.5寸。",
     "locationSource": "WHO Standard Acupuncture Point Locations in the Western Pacific Region",
     "indications": [
-      "膀胱経の走行部に関する疼痛・腫脹・運動制限（共通の学習分類。経穴固有の主治は原資料未照合）",
+      "膀胱経の走行部に関する疼痛・腫脹・運動制限（経絡の走行部に共通する学習分類）",
       "頭痛・項背部強直・寝違え",
       "急性・慢性腰痛・坐骨神経痛",
       "下肢後面のしびれ・こむら返り",
@@ -4705,7 +4705,7 @@ export const ACUPOINTS_MASTER: AcupointMaster[] = [
     "locationDetail": "腰部、第1腰椎棘突起下縁と同じ高さ、後正中線の外方1.5寸。",
     "locationSource": "WHO Standard Acupuncture Point Locations in the Western Pacific Region",
     "indications": [
-      "膀胱経の走行部に関する疼痛・腫脹・運動制限（共通の学習分類。経穴固有の主治は原資料未照合）",
+      "膀胱経の走行部に関する疼痛・腫脹・運動制限（経絡の走行部に共通する学習分類）",
       "頭痛・項背部強直・寝違え",
       "急性・慢性腰痛・坐骨神経痛",
       "下肢後面のしびれ・こむら返り",
@@ -4773,7 +4773,7 @@ export const ACUPOINTS_MASTER: AcupointMaster[] = [
     "locationDetail": "腰部、第3腰椎棘突起下縁と同じ高さ、後正中線の外方1.5寸。",
     "locationSource": "WHO Standard Acupuncture Point Locations in the Western Pacific Region",
     "indications": [
-      "膀胱経の走行部に関する疼痛・腫脹・運動制限（共通の学習分類。経穴固有の主治は原資料未照合）",
+      "膀胱経の走行部に関する疼痛・腫脹・運動制限（経絡の走行部に共通する学習分類）",
       "頭痛・項背部強直・寝違え",
       "急性・慢性腰痛・坐骨神経痛",
       "下肢後面のしびれ・こむら返り",
@@ -4837,7 +4837,7 @@ export const ACUPOINTS_MASTER: AcupointMaster[] = [
     "locationDetail": "腰部、第5腰椎棘突起下縁と同じ高さ、後正中線の外方1.5寸。",
     "locationSource": "WHO Standard Acupuncture Point Locations in the Western Pacific Region",
     "indications": [
-      "膀胱経の走行部に関する疼痛・腫脹・運動制限（共通の学習分類。経穴固有の主治は原資料未照合）",
+      "膀胱経の走行部に関する疼痛・腫脹・運動制限（経絡の走行部に共通する学習分類）",
       "頭痛・項背部強直・寝違え",
       "急性・慢性腰痛・坐骨神経痛",
       "下肢後面のしびれ・こむら返り",
@@ -4868,7 +4868,7 @@ export const ACUPOINTS_MASTER: AcupointMaster[] = [
     "locationDetail": "仙骨部、第1仙骨孔と同じ高さ、正中仙骨稜の外方1.5寸。",
     "locationSource": "WHO Standard Acupuncture Point Locations in the Western Pacific Region",
     "indications": [
-      "膀胱経の走行部に関する疼痛・腫脹・運動制限（共通の学習分類。経穴固有の主治は原資料未照合）",
+      "膀胱経の走行部に関する疼痛・腫脹・運動制限（経絡の走行部に共通する学習分類）",
       "頭痛・項背部強直・寝違え",
       "急性・慢性腰痛・坐骨神経痛",
       "下肢後面のしびれ・こむら返り",
@@ -4935,7 +4935,7 @@ export const ACUPOINTS_MASTER: AcupointMaster[] = [
     "locationDetail": "仙骨部、第3仙骨孔と同じ高さ、正中仙骨稜の外方1.5寸。",
     "locationSource": "WHO Standard Acupuncture Point Locations in the Western Pacific Region",
     "indications": [
-      "膀胱経の走行部に関する疼痛・腫脹・運動制限（共通の学習分類。経穴固有の主治は原資料未照合）",
+      "膀胱経の走行部に関する疼痛・腫脹・運動制限（経絡の走行部に共通する学習分類）",
       "頭痛・項背部強直・寝違え",
       "急性・慢性腰痛・坐骨神経痛",
       "下肢後面のしびれ・こむら返り",
@@ -4966,7 +4966,7 @@ export const ACUPOINTS_MASTER: AcupointMaster[] = [
     "locationDetail": "仙骨部、第4仙骨孔と同じ高さ、正中仙骨稜の外方1.5寸。",
     "locationSource": "WHO Standard Acupuncture Point Locations in the Western Pacific Region",
     "indications": [
-      "膀胱経の走行部に関する疼痛・腫脹・運動制限（共通の学習分類。経穴固有の主治は原資料未照合）",
+      "膀胱経の走行部に関する疼痛・腫脹・運動制限（経絡の走行部に共通する学習分類）",
       "頭痛・項背部強直・寝違え",
       "急性・慢性腰痛・坐骨神経痛",
       "下肢後面のしびれ・こむら返り",
@@ -4997,7 +4997,7 @@ export const ACUPOINTS_MASTER: AcupointMaster[] = [
     "locationDetail": "仙骨部、第1後仙骨孔。",
     "locationSource": "WHO Standard Acupuncture Point Locations in the Western Pacific Region",
     "indications": [
-      "膀胱経の走行部に関する疼痛・腫脹・運動制限（共通の学習分類。経穴固有の主治は原資料未照合）",
+      "膀胱経の走行部に関する疼痛・腫脹・運動制限（経絡の走行部に共通する学習分類）",
       "頭痛・項背部強直・寝違え",
       "急性・慢性腰痛・坐骨神経痛",
       "下肢後面のしびれ・こむら返り",
@@ -5028,7 +5028,7 @@ export const ACUPOINTS_MASTER: AcupointMaster[] = [
     "locationDetail": "仙骨部、第2後仙骨孔。",
     "locationSource": "WHO Standard Acupuncture Point Locations in the Western Pacific Region",
     "indications": [
-      "膀胱経の走行部に関する疼痛・腫脹・運動制限（共通の学習分類。経穴固有の主治は原資料未照合）",
+      "膀胱経の走行部に関する疼痛・腫脹・運動制限（経絡の走行部に共通する学習分類）",
       "頭痛・項背部強直・寝違え",
       "急性・慢性腰痛・坐骨神経痛",
       "下肢後面のしびれ・こむら返り",
@@ -5059,7 +5059,7 @@ export const ACUPOINTS_MASTER: AcupointMaster[] = [
     "locationDetail": "仙骨部、第3後仙骨孔。",
     "locationSource": "WHO Standard Acupuncture Point Locations in the Western Pacific Region",
     "indications": [
-      "膀胱経の走行部に関する疼痛・腫脹・運動制限（共通の学習分類。経穴固有の主治は原資料未照合）",
+      "膀胱経の走行部に関する疼痛・腫脹・運動制限（経絡の走行部に共通する学習分類）",
       "頭痛・項背部強直・寝違え",
       "急性・慢性腰痛・坐骨神経痛",
       "下肢後面のしびれ・こむら返り",
@@ -5090,7 +5090,7 @@ export const ACUPOINTS_MASTER: AcupointMaster[] = [
     "locationDetail": "仙骨部、第4後仙骨孔。",
     "locationSource": "WHO Standard Acupuncture Point Locations in the Western Pacific Region",
     "indications": [
-      "膀胱経の走行部に関する疼痛・腫脹・運動制限（共通の学習分類。経穴固有の主治は原資料未照合）",
+      "膀胱経の走行部に関する疼痛・腫脹・運動制限（経絡の走行部に共通する学習分類）",
       "頭痛・項背部強直・寝違え",
       "急性・慢性腰痛・坐骨神経痛",
       "下肢後面のしびれ・こむら返り",
@@ -5121,7 +5121,7 @@ export const ACUPOINTS_MASTER: AcupointMaster[] = [
     "locationDetail": "臀部、尾骨下端の外方0.5寸。",
     "locationSource": "WHO Standard Acupuncture Point Locations in the Western Pacific Region",
     "indications": [
-      "膀胱経の走行部に関する疼痛・腫脹・運動制限（共通の学習分類。経穴固有の主治は原資料未照合）",
+      "膀胱経の走行部に関する疼痛・腫脹・運動制限（経絡の走行部に共通する学習分類）",
       "頭痛・項背部強直・寝違え",
       "急性・慢性腰痛・坐骨神経痛",
       "下肢後面のしびれ・こむら返り",
@@ -5152,7 +5152,7 @@ export const ACUPOINTS_MASTER: AcupointMaster[] = [
     "locationDetail": "臀部、殿溝の中点。",
     "locationSource": "WHO Standard Acupuncture Point Locations in the Western Pacific Region",
     "indications": [
-      "膀胱経の走行部に関する疼痛・腫脹・運動制限（共通の学習分類。経穴固有の主治は原資料未照合）",
+      "膀胱経の走行部に関する疼痛・腫脹・運動制限（経絡の走行部に共通する学習分類）",
       "頭痛・項背部強直・寝違え",
       "急性・慢性腰痛・坐骨神経痛",
       "下肢後面のしびれ・こむら返り",
@@ -5183,7 +5183,7 @@ export const ACUPOINTS_MASTER: AcupointMaster[] = [
     "locationDetail": "大腿後面、大腿二頭筋と半腱様筋の間、殿溝の下方6寸。",
     "locationSource": "WHO Standard Acupuncture Point Locations in the Western Pacific Region",
     "indications": [
-      "膀胱経の走行部に関する疼痛・腫脹・運動制限（共通の学習分類。経穴固有の主治は原資料未照合）",
+      "膀胱経の走行部に関する疼痛・腫脹・運動制限（経絡の走行部に共通する学習分類）",
       "頭痛・項背部強直・寝違え",
       "急性・慢性腰痛・坐骨神経痛",
       "下肢後面のしびれ・こむら返り",
@@ -5214,7 +5214,7 @@ export const ACUPOINTS_MASTER: AcupointMaster[] = [
     "locationDetail": "膝後面、大腿二頭筋腱の内縁、膝窩横紋の上方1寸。",
     "locationSource": "WHO Standard Acupuncture Point Locations in the Western Pacific Region",
     "indications": [
-      "膀胱経の走行部に関する疼痛・腫脹・運動制限（共通の学習分類。経穴固有の主治は原資料未照合）",
+      "膀胱経の走行部に関する疼痛・腫脹・運動制限（経絡の走行部に共通する学習分類）",
       "頭痛・項背部強直・寝違え",
       "急性・慢性腰痛・坐骨神経痛",
       "下肢後面のしびれ・こむら返り",
@@ -5318,7 +5318,7 @@ export const ACUPOINTS_MASTER: AcupointMaster[] = [
     "locationDetail": "上背部、第2胸椎棘突起下縁と同じ高さ、後正中線の外方3寸。",
     "locationSource": "WHO Standard Acupuncture Point Locations in the Western Pacific Region",
     "indications": [
-      "膀胱経の走行部に関する疼痛・腫脹・運動制限（共通の学習分類。経穴固有の主治は原資料未照合）",
+      "膀胱経の走行部に関する疼痛・腫脹・運動制限（経絡の走行部に共通する学習分類）",
       "頭痛・項背部強直・寝違え",
       "急性・慢性腰痛・坐骨神経痛",
       "下肢後面のしびれ・こむら返り",
@@ -5349,7 +5349,7 @@ export const ACUPOINTS_MASTER: AcupointMaster[] = [
     "locationDetail": "上背部、第3胸椎棘突起下縁と同じ高さ、後正中線の外方3寸。",
     "locationSource": "WHO Standard Acupuncture Point Locations in the Western Pacific Region",
     "indications": [
-      "膀胱経の走行部に関する疼痛・腫脹・運動制限（共通の学習分類。経穴固有の主治は原資料未照合）",
+      "膀胱経の走行部に関する疼痛・腫脹・運動制限（経絡の走行部に共通する学習分類）",
       "頭痛・項背部強直・寝違え",
       "急性・慢性腰痛・坐骨神経痛",
       "下肢後面のしびれ・こむら返り",
@@ -5380,7 +5380,7 @@ export const ACUPOINTS_MASTER: AcupointMaster[] = [
     "locationDetail": "上背部、第4胸椎棘突起下縁と同じ高さ、後正中線の外方3寸。",
     "locationSource": "WHO Standard Acupuncture Point Locations in the Western Pacific Region",
     "indications": [
-      "膀胱経の走行部に関する疼痛・腫脹・運動制限（共通の学習分類。経穴固有の主治は原資料未照合）",
+      "膀胱経の走行部に関する疼痛・腫脹・運動制限（経絡の走行部に共通する学習分類）",
       "頭痛・項背部強直・寝違え",
       "急性・慢性腰痛・坐骨神経痛",
       "下肢後面のしびれ・こむら返り",
@@ -5411,7 +5411,7 @@ export const ACUPOINTS_MASTER: AcupointMaster[] = [
     "locationDetail": "上背部、第5胸椎棘突起下縁と同じ高さ、後正中線の外方3寸。",
     "locationSource": "WHO Standard Acupuncture Point Locations in the Western Pacific Region",
     "indications": [
-      "膀胱経の走行部に関する疼痛・腫脹・運動制限（共通の学習分類。経穴固有の主治は原資料未照合）",
+      "膀胱経の走行部に関する疼痛・腫脹・運動制限（経絡の走行部に共通する学習分類）",
       "頭痛・項背部強直・寝違え",
       "急性・慢性腰痛・坐骨神経痛",
       "下肢後面のしびれ・こむら返り",
@@ -5442,7 +5442,7 @@ export const ACUPOINTS_MASTER: AcupointMaster[] = [
     "locationDetail": "上背部、第6胸椎棘突起下縁と同じ高さ、後正中線の外方3寸。",
     "locationSource": "WHO Standard Acupuncture Point Locations in the Western Pacific Region",
     "indications": [
-      "膀胱経の走行部に関する疼痛・腫脹・運動制限（共通の学習分類。経穴固有の主治は原資料未照合）",
+      "膀胱経の走行部に関する疼痛・腫脹・運動制限（経絡の走行部に共通する学習分類）",
       "頭痛・項背部強直・寝違え",
       "急性・慢性腰痛・坐骨神経痛",
       "下肢後面のしびれ・こむら返り",
@@ -5473,7 +5473,7 @@ export const ACUPOINTS_MASTER: AcupointMaster[] = [
     "locationDetail": "上背部、第7胸椎棘突起下縁と同じ高さ、後正中線の外方3寸。",
     "locationSource": "WHO Standard Acupuncture Point Locations in the Western Pacific Region",
     "indications": [
-      "膀胱経の走行部に関する疼痛・腫脹・運動制限（共通の学習分類。経穴固有の主治は原資料未照合）",
+      "膀胱経の走行部に関する疼痛・腫脹・運動制限（経絡の走行部に共通する学習分類）",
       "頭痛・項背部強直・寝違え",
       "急性・慢性腰痛・坐骨神経痛",
       "下肢後面のしびれ・こむら返り",
@@ -5504,7 +5504,7 @@ export const ACUPOINTS_MASTER: AcupointMaster[] = [
     "locationDetail": "中背部、第9胸椎棘突起下縁と同じ高さ、後正中線の外方3寸。",
     "locationSource": "WHO Standard Acupuncture Point Locations in the Western Pacific Region",
     "indications": [
-      "膀胱経の走行部に関する疼痛・腫脹・運動制限（共通の学習分類。経穴固有の主治は原資料未照合）",
+      "膀胱経の走行部に関する疼痛・腫脹・運動制限（経絡の走行部に共通する学習分類）",
       "頭痛・項背部強直・寝違え",
       "急性・慢性腰痛・坐骨神経痛",
       "下肢後面のしびれ・こむら返り",
@@ -5535,7 +5535,7 @@ export const ACUPOINTS_MASTER: AcupointMaster[] = [
     "locationDetail": "中背部、第10胸椎棘突起下縁と同じ高さ、後正中線の外方3寸。",
     "locationSource": "WHO Standard Acupuncture Point Locations in the Western Pacific Region",
     "indications": [
-      "膀胱経の走行部に関する疼痛・腫脹・運動制限（共通の学習分類。経穴固有の主治は原資料未照合）",
+      "膀胱経の走行部に関する疼痛・腫脹・運動制限（経絡の走行部に共通する学習分類）",
       "頭痛・項背部強直・寝違え",
       "急性・慢性腰痛・坐骨神経痛",
       "下肢後面のしびれ・こむら返り",
@@ -5566,7 +5566,7 @@ export const ACUPOINTS_MASTER: AcupointMaster[] = [
     "locationDetail": "中背部、第11胸椎棘突起下縁と同じ高さ、後正中線の外方3寸。",
     "locationSource": "WHO Standard Acupuncture Point Locations in the Western Pacific Region",
     "indications": [
-      "膀胱経の走行部に関する疼痛・腫脹・運動制限（共通の学習分類。経穴固有の主治は原資料未照合）",
+      "膀胱経の走行部に関する疼痛・腫脹・運動制限（経絡の走行部に共通する学習分類）",
       "頭痛・項背部強直・寝違え",
       "急性・慢性腰痛・坐骨神経痛",
       "下肢後面のしびれ・こむら返り",
@@ -5597,7 +5597,7 @@ export const ACUPOINTS_MASTER: AcupointMaster[] = [
     "locationDetail": "中背部、第12胸椎棘突起下縁と同じ高さ、後正中線の外方3寸。",
     "locationSource": "WHO Standard Acupuncture Point Locations in the Western Pacific Region",
     "indications": [
-      "膀胱経の走行部に関する疼痛・腫脹・運動制限（共通の学習分類。経穴固有の主治は原資料未照合）",
+      "膀胱経の走行部に関する疼痛・腫脹・運動制限（経絡の走行部に共通する学習分類）",
       "頭痛・項背部強直・寝違え",
       "急性・慢性腰痛・坐骨神経痛",
       "下肢後面のしびれ・こむら返り",
@@ -5628,7 +5628,7 @@ export const ACUPOINTS_MASTER: AcupointMaster[] = [
     "locationDetail": "腰部、第1腰椎棘突起下縁と同じ高さ、後正中線の外方3寸。",
     "locationSource": "WHO Standard Acupuncture Point Locations in the Western Pacific Region",
     "indications": [
-      "膀胱経の走行部に関する疼痛・腫脹・運動制限（共通の学習分類。経穴固有の主治は原資料未照合）",
+      "膀胱経の走行部に関する疼痛・腫脹・運動制限（経絡の走行部に共通する学習分類）",
       "頭痛・項背部強直・寝違え",
       "急性・慢性腰痛・坐骨神経痛",
       "下肢後面のしびれ・こむら返り",
@@ -5659,7 +5659,7 @@ export const ACUPOINTS_MASTER: AcupointMaster[] = [
     "locationDetail": "腰部、第2腰椎棘突起下縁と同じ高さ、後正中線の外方3寸。",
     "locationSource": "WHO Standard Acupuncture Point Locations in the Western Pacific Region",
     "indications": [
-      "膀胱経の走行部に関する疼痛・腫脹・運動制限（共通の学習分類。経穴固有の主治は原資料未照合）",
+      "膀胱経の走行部に関する疼痛・腫脹・運動制限（経絡の走行部に共通する学習分類）",
       "頭痛・項背部強直・寝違え",
       "急性・慢性腰痛・坐骨神経痛",
       "下肢後面のしびれ・こむら返り",
@@ -5690,7 +5690,7 @@ export const ACUPOINTS_MASTER: AcupointMaster[] = [
     "locationDetail": "臀部、第2後仙骨孔と同じ高さ、正中仙骨稜の外方3寸。",
     "locationSource": "WHO Standard Acupuncture Point Locations in the Western Pacific Region",
     "indications": [
-      "膀胱経の走行部に関する疼痛・腫脹・運動制限（共通の学習分類。経穴固有の主治は原資料未照合）",
+      "膀胱経の走行部に関する疼痛・腫脹・運動制限（経絡の走行部に共通する学習分類）",
       "頭痛・項背部強直・寝違え",
       "急性・慢性腰痛・坐骨神経痛",
       "下肢後面のしびれ・こむら返り",
@@ -5750,7 +5750,7 @@ export const ACUPOINTS_MASTER: AcupointMaster[] = [
     "locationDetail": "下腿後面、委中と承山を結ぶ線上、委中の下方2寸。",
     "locationSource": "WHO Standard Acupuncture Point Locations in the Western Pacific Region",
     "indications": [
-      "膀胱経の走行部に関する疼痛・腫脹・運動制限（共通の学習分類。経穴固有の主治は原資料未照合）",
+      "膀胱経の走行部に関する疼痛・腫脹・運動制限（経絡の走行部に共通する学習分類）",
       "頭痛・項背部強直・寝違え",
       "急性・慢性腰痛・坐骨神経痛",
       "下肢後面のしびれ・こむら返り",
@@ -5781,7 +5781,7 @@ export const ACUPOINTS_MASTER: AcupointMaster[] = [
     "locationDetail": "下腿後面、腓腹筋の2つの筋腹の間、委中の下方5寸。",
     "locationSource": "WHO Standard Acupuncture Point Locations in the Western Pacific Region",
     "indications": [
-      "膀胱経の走行部に関する疼痛・腫脹・運動制限（共通の学習分類。経穴固有の主治は原資料未照合）",
+      "膀胱経の走行部に関する疼痛・腫脹・運動制限（経絡の走行部に共通する学習分類）",
       "頭痛・項背部強直・寝違え",
       "急性・慢性腰痛・坐骨神経痛",
       "下肢後面のしびれ・こむら返り",
@@ -5874,7 +5874,7 @@ export const ACUPOINTS_MASTER: AcupointMaster[] = [
     "locationDetail": "下腿後外側、腓骨とアキレス腱の間、崑崙の上方3骨度寸と同じ高さ。",
     "locationSource": "WHO Standard Acupuncture Point Locations in the Western Pacific Region",
     "indications": [
-      "膀胱経の走行部に関する疼痛・腫脹・運動制限（共通の学習分類。経穴固有の主治は原資料未照合）",
+      "膀胱経の走行部に関する疼痛・腫脹・運動制限（経絡の走行部に共通する学習分類）",
       "頭痛・項背部強直・寝違え",
       "急性・慢性腰痛・坐骨神経痛",
       "下肢後面のしびれ・こむら返り",
@@ -5907,7 +5907,7 @@ export const ACUPOINTS_MASTER: AcupointMaster[] = [
     "locationDetail": "足関節後外側、外果尖とアキレス腱の間の陥凹部。",
     "locationSource": "WHO Standard Acupuncture Point Locations in the Western Pacific Region",
     "indications": [
-      "腰や足首の不調に関する伝統資料の記載（個別の原資料は照合中）",
+      "腰や足首の不調に関する伝統資料の記載",
       "妊娠中の鍼灸では安全指針に注意"
     ],
     "categories": [
@@ -5939,7 +5939,7 @@ export const ACUPOINTS_MASTER: AcupointMaster[] = [
     "locationDetail": "足外側、踵骨外側、崑崙の直下、赤白肉際。",
     "locationSource": "WHO Standard Acupuncture Point Locations in the Western Pacific Region",
     "indications": [
-      "膀胱経の走行部に関する疼痛・腫脹・運動制限（共通の学習分類。経穴固有の主治は原資料未照合）",
+      "膀胱経の走行部に関する疼痛・腫脹・運動制限（経絡の走行部に共通する学習分類）",
       "頭痛・項背部強直・寝違え",
       "急性・慢性腰痛・坐骨神経痛",
       "下肢後面のしびれ・こむら返り",
@@ -5970,7 +5970,7 @@ export const ACUPOINTS_MASTER: AcupointMaster[] = [
     "locationDetail": "足外側、外果尖の直下、外果下縁の陥凹部。",
     "locationSource": "WHO Standard Acupuncture Point Locations in the Western Pacific Region",
     "indications": [
-      "眠りや足首の不調に関する伝統資料の記載（個別の原資料は照合中）"
+      "眠りや足首の不調に関する伝統資料の記載"
     ],
     "categories": [
       "八脈交会穴（陽蹻脈）",
@@ -6000,7 +6000,7 @@ export const ACUPOINTS_MASTER: AcupointMaster[] = [
     "locationDetail": "足背、外果前下方の陥凹部、立方骨粗面の後方。",
     "locationSource": "WHO Standard Acupuncture Point Locations in the Western Pacific Region",
     "indications": [
-      "膀胱経の走行部に関する疼痛・腫脹・運動制限（共通の学習分類。経穴固有の主治は原資料未照合）",
+      "膀胱経の走行部に関する疼痛・腫脹・運動制限（経絡の走行部に共通する学習分類）",
       "頭痛・項背部強直・寝違え",
       "急性・慢性腰痛・坐骨神経痛",
       "下肢後面のしびれ・こむら返り",
@@ -6033,7 +6033,7 @@ export const ACUPOINTS_MASTER: AcupointMaster[] = [
     "locationDetail": "足外側、第5中足骨粗面の遠位前方の陥凹部、赤白肉際。",
     "locationSource": "WHO Standard Acupuncture Point Locations in the Western Pacific Region",
     "indications": [
-      "膀胱経の走行部に関する疼痛・腫脹・運動制限（共通の学習分類。経穴固有の主治は原資料未照合）",
+      "膀胱経の走行部に関する疼痛・腫脹・運動制限（経絡の走行部に共通する学習分類）",
       "頭痛・項背部強直・寝違え",
       "急性・慢性腰痛・坐骨神経痛",
       "下肢後面のしびれ・こむら返り",
@@ -6067,7 +6067,7 @@ export const ACUPOINTS_MASTER: AcupointMaster[] = [
     "locationDetail": "足外側、第5中足指節関節の近位陥凹部、赤白肉際。",
     "locationSource": "WHO Standard Acupuncture Point Locations in the Western Pacific Region",
     "indications": [
-      "膀胱経の走行部に関する疼痛・腫脹・運動制限（共通の学習分類。経穴固有の主治は原資料未照合）",
+      "膀胱経の走行部に関する疼痛・腫脹・運動制限（経絡の走行部に共通する学習分類）",
       "頭痛・項背部強直・寝違え",
       "急性・慢性腰痛・坐骨神経痛",
       "下肢後面のしびれ・こむら返り",
@@ -6102,7 +6102,7 @@ export const ACUPOINTS_MASTER: AcupointMaster[] = [
     "locationDetail": "足第5指外側、第5中足指節関節の遠位陥凹部、赤白肉際。",
     "locationSource": "WHO Standard Acupuncture Point Locations in the Western Pacific Region",
     "indications": [
-      "膀胱経の走行部に関する疼痛・腫脹・運動制限（共通の学習分類。経穴固有の主治は原資料未照合）",
+      "膀胱経の走行部に関する疼痛・腫脹・運動制限（経絡の走行部に共通する学習分類）",
       "頭痛・項背部強直・寝違え",
       "急性・慢性腰痛・坐骨神経痛",
       "下肢後面のしびれ・こむら返り",
@@ -6137,7 +6137,7 @@ export const ACUPOINTS_MASTER: AcupointMaster[] = [
     "locationSource": "WHO Standard Acupuncture Point Locations in the Western Pacific Region",
     "indications": [
       "骨盤位（逆子）とお灸に関する研究。妊娠中は産科に相談",
-      "頭の不調に関する伝統的な記載（個別の原資料は照合中）"
+      "頭の不調に関する伝統的な記載"
     ],
     "categories": [
       "井金穴"
@@ -6262,7 +6262,7 @@ export const ACUPOINTS_MASTER: AcupointMaster[] = [
     "locationDetail": "足内側、内果後下方、踵骨上縁、アキレス腱付着部内側前方の陥凹部。",
     "locationSource": "WHO Standard Acupuncture Point Locations in the Western Pacific Region",
     "indications": [
-      "腎経の走行部に関する疼痛・腫脹・運動制限（共通の学習分類。経穴固有の主治は原資料未照合）",
+      "腎経の走行部に関する疼痛・腫脹・運動制限（経絡の走行部に共通する学習分類）",
       "腰痛・膝関節脱力感・足底痛",
       "めまい・耳鳴・難聴",
       "不眠・盗汗・手足のほてり",
@@ -6295,7 +6295,7 @@ export const ACUPOINTS_MASTER: AcupointMaster[] = [
     "locationDetail": "足内側、太谿の直下1寸、踵骨隆起前方の陥凹部。",
     "locationSource": "WHO Standard Acupuncture Point Locations in the Western Pacific Region",
     "indications": [
-      "腎経の走行部に関する疼痛・腫脹・運動制限（共通の学習分類。経穴固有の主治は原資料未照合）",
+      "腎経の走行部に関する疼痛・腫脹・運動制限（経絡の走行部に共通する学習分類）",
       "腰痛・膝関節脱力感・足底痛",
       "めまい・耳鳴・難聴",
       "不眠・盗汗・手足のほてり",
@@ -6328,7 +6328,7 @@ export const ACUPOINTS_MASTER: AcupointMaster[] = [
     "locationDetail": "足内側、内果尖の下方1寸、内果下結節の下方陥凹部。",
     "locationSource": "WHO Standard Acupuncture Point Locations in the Western Pacific Region",
     "indications": [
-      "のどや眠りに関連する伝統資料の記載（個別の原資料は照合中）"
+      "のどや眠りに関連する伝統資料の記載"
     ],
     "categories": [
       "八脈交会穴（陰蹻脈に通ず）"
@@ -6390,7 +6390,7 @@ export const ACUPOINTS_MASTER: AcupointMaster[] = [
     "locationDetail": "下腿内側、脛骨内側面後縁の陥凹部、内果尖の上方2寸。",
     "locationSource": "WHO Standard Acupuncture Point Locations in the Western Pacific Region",
     "indications": [
-      "腎経の走行部に関する疼痛・腫脹・運動制限（共通の学習分類。経穴固有の主治は原資料未照合）",
+      "腎経の走行部に関する疼痛・腫脹・運動制限（経絡の走行部に共通する学習分類）",
       "腰痛・膝関節脱力感・足底痛",
       "めまい・耳鳴・難聴",
       "不眠・盗汗・手足のほてり",
@@ -6423,7 +6423,7 @@ export const ACUPOINTS_MASTER: AcupointMaster[] = [
     "locationDetail": "下腿後内側、ヒラメ筋とアキレス腱の間、内果尖の上方5寸。",
     "locationSource": "WHO Standard Acupuncture Point Locations in the Western Pacific Region",
     "indications": [
-      "腎経の走行部に関する疼痛・腫脹・運動制限（共通の学習分類。経穴固有の主治は原資料未照合）",
+      "腎経の走行部に関する疼痛・腫脹・運動制限（経絡の走行部に共通する学習分類）",
       "腰痛・膝関節脱力感・足底痛",
       "めまい・耳鳴・難聴",
       "不眠・盗汗・手足のほてり",
@@ -6488,7 +6488,7 @@ export const ACUPOINTS_MASTER: AcupointMaster[] = [
     "locationDetail": "下腹部、恥骨結合上縁と同じ高さ、前正中線の外方0.5寸。",
     "locationSource": "WHO Standard Acupuncture Point Locations in the Western Pacific Region",
     "indications": [
-      "腎経の走行部に関する疼痛・腫脹・運動制限（共通の学習分類。経穴固有の主治は原資料未照合）",
+      "腎経の走行部に関する疼痛・腫脹・運動制限（経絡の走行部に共通する学習分類）",
       "腰痛・膝関節脱力感・足底痛",
       "めまい・耳鳴・難聴",
       "不眠・盗汗・手足のほてり",
@@ -6521,7 +6521,7 @@ export const ACUPOINTS_MASTER: AcupointMaster[] = [
     "locationDetail": "下腹部、臍中央の下方4寸、前正中線の外方0.5寸。",
     "locationSource": "WHO Standard Acupuncture Point Locations in the Western Pacific Region",
     "indications": [
-      "腎経の走行部に関する疼痛・腫脹・運動制限（共通の学習分類。経穴固有の主治は原資料未照合）",
+      "腎経の走行部に関する疼痛・腫脹・運動制限（経絡の走行部に共通する学習分類）",
       "腰痛・膝関節脱力感・足底痛",
       "めまい・耳鳴・難聴",
       "不眠・盗汗・手足のほてり",
@@ -6554,7 +6554,7 @@ export const ACUPOINTS_MASTER: AcupointMaster[] = [
     "locationDetail": "下腹部、臍中央の下方3寸、前正中線の外方0.5寸。",
     "locationSource": "WHO Standard Acupuncture Point Locations in the Western Pacific Region",
     "indications": [
-      "腎経の走行部に関する疼痛・腫脹・運動制限（共通の学習分類。経穴固有の主治は原資料未照合）",
+      "腎経の走行部に関する疼痛・腫脹・運動制限（経絡の走行部に共通する学習分類）",
       "腰痛・膝関節脱力感・足底痛",
       "めまい・耳鳴・難聴",
       "不眠・盗汗・手足のほてり",
@@ -6587,7 +6587,7 @@ export const ACUPOINTS_MASTER: AcupointMaster[] = [
     "locationDetail": "下腹部、臍中央の下方2寸、前正中線の外方0.5寸。",
     "locationSource": "WHO Standard Acupuncture Point Locations in the Western Pacific Region",
     "indications": [
-      "腎経の走行部に関する疼痛・腫脹・運動制限（共通の学習分類。経穴固有の主治は原資料未照合）",
+      "腎経の走行部に関する疼痛・腫脹・運動制限（経絡の走行部に共通する学習分類）",
       "腰痛・膝関節脱力感・足底痛",
       "めまい・耳鳴・難聴",
       "不眠・盗汗・手足のほてり",
@@ -6620,7 +6620,7 @@ export const ACUPOINTS_MASTER: AcupointMaster[] = [
     "locationDetail": "下腹部、臍中央の下方1寸、前正中線の外方0.5寸。",
     "locationSource": "WHO Standard Acupuncture Point Locations in the Western Pacific Region",
     "indications": [
-      "腎経の走行部に関する疼痛・腫脹・運動制限（共通の学習分類。経穴固有の主治は原資料未照合）",
+      "腎経の走行部に関する疼痛・腫脹・運動制限（経絡の走行部に共通する学習分類）",
       "腰痛・膝関節脱力感・足底痛",
       "めまい・耳鳴・難聴",
       "不眠・盗汗・手足のほてり",
@@ -6653,7 +6653,7 @@ export const ACUPOINTS_MASTER: AcupointMaster[] = [
     "locationDetail": "上腹部、臍中央の外方0.5寸。",
     "locationSource": "WHO Standard Acupuncture Point Locations in the Western Pacific Region",
     "indications": [
-      "腎経の走行部に関する疼痛・腫脹・運動制限（共通の学習分類。経穴固有の主治は原資料未照合）",
+      "腎経の走行部に関する疼痛・腫脹・運動制限（経絡の走行部に共通する学習分類）",
       "腰痛・膝関節脱力感・足底痛",
       "めまい・耳鳴・難聴",
       "不眠・盗汗・手足のほてり",
@@ -6686,7 +6686,7 @@ export const ACUPOINTS_MASTER: AcupointMaster[] = [
     "locationDetail": "上腹部、臍中央の上方2寸、前正中線の外方0.5寸。",
     "locationSource": "WHO Standard Acupuncture Point Locations in the Western Pacific Region",
     "indications": [
-      "腎経の走行部に関する疼痛・腫脹・運動制限（共通の学習分類。経穴固有の主治は原資料未照合）",
+      "腎経の走行部に関する疼痛・腫脹・運動制限（経絡の走行部に共通する学習分類）",
       "腰痛・膝関節脱力感・足底痛",
       "めまい・耳鳴・難聴",
       "不眠・盗汗・手足のほてり",
@@ -6719,7 +6719,7 @@ export const ACUPOINTS_MASTER: AcupointMaster[] = [
     "locationDetail": "上腹部、臍中央の上方3寸、前正中線の外方0.5寸。",
     "locationSource": "WHO Standard Acupuncture Point Locations in the Western Pacific Region",
     "indications": [
-      "腎経の走行部に関する疼痛・腫脹・運動制限（共通の学習分類。経穴固有の主治は原資料未照合）",
+      "腎経の走行部に関する疼痛・腫脹・運動制限（経絡の走行部に共通する学習分類）",
       "腰痛・膝関節脱力感・足底痛",
       "めまい・耳鳴・難聴",
       "不眠・盗汗・手足のほてり",
@@ -6752,7 +6752,7 @@ export const ACUPOINTS_MASTER: AcupointMaster[] = [
     "locationDetail": "上腹部、臍中央の上方4寸、前正中線の外方0.5寸。",
     "locationSource": "WHO Standard Acupuncture Point Locations in the Western Pacific Region",
     "indications": [
-      "腎経の走行部に関する疼痛・腫脹・運動制限（共通の学習分類。経穴固有の主治は原資料未照合）",
+      "腎経の走行部に関する疼痛・腫脹・運動制限（経絡の走行部に共通する学習分類）",
       "腰痛・膝関節脱力感・足底痛",
       "めまい・耳鳴・難聴",
       "不眠・盗汗・手足のほてり",
@@ -6785,7 +6785,7 @@ export const ACUPOINTS_MASTER: AcupointMaster[] = [
     "locationDetail": "上腹部、臍中央の上方5寸、前正中線の外方0.5寸。",
     "locationSource": "WHO Standard Acupuncture Point Locations in the Western Pacific Region",
     "indications": [
-      "腎経の走行部に関する疼痛・腫脹・運動制限（共通の学習分類。経穴固有の主治は原資料未照合）",
+      "腎経の走行部に関する疼痛・腫脹・運動制限（経絡の走行部に共通する学習分類）",
       "腰痛・膝関節脱力感・足底痛",
       "めまい・耳鳴・難聴",
       "不眠・盗汗・手足のほてり",
@@ -6818,7 +6818,7 @@ export const ACUPOINTS_MASTER: AcupointMaster[] = [
     "locationDetail": "上腹部、臍中央の上方6寸、前正中線の外方0.5寸。",
     "locationSource": "WHO Standard Acupuncture Point Locations in the Western Pacific Region",
     "indications": [
-      "腎経の走行部に関する疼痛・腫脹・運動制限（共通の学習分類。経穴固有の主治は原資料未照合）",
+      "腎経の走行部に関する疼痛・腫脹・運動制限（経絡の走行部に共通する学習分類）",
       "腰痛・膝関節脱力感・足底痛",
       "めまい・耳鳴・難聴",
       "不眠・盗汗・手足のほてり",
@@ -6851,7 +6851,7 @@ export const ACUPOINTS_MASTER: AcupointMaster[] = [
     "locationDetail": "前胸部、第5肋間、前正中線の外方2寸。",
     "locationSource": "WHO Standard Acupuncture Point Locations in the Western Pacific Region",
     "indications": [
-      "腎経の走行部に関する疼痛・腫脹・運動制限（共通の学習分類。経穴固有の主治は原資料未照合）",
+      "腎経の走行部に関する疼痛・腫脹・運動制限（経絡の走行部に共通する学習分類）",
       "腰痛・膝関節脱力感・足底痛",
       "めまい・耳鳴・難聴",
       "不眠・盗汗・手足のほてり",
@@ -6882,7 +6882,7 @@ export const ACUPOINTS_MASTER: AcupointMaster[] = [
     "locationDetail": "前胸部、第4肋間、前正中線の外方2寸。",
     "locationSource": "WHO Standard Acupuncture Point Locations in the Western Pacific Region",
     "indications": [
-      "腎経の走行部に関する疼痛・腫脹・運動制限（共通の学習分類。経穴固有の主治は原資料未照合）",
+      "腎経の走行部に関する疼痛・腫脹・運動制限（経絡の走行部に共通する学習分類）",
       "腰痛・膝関節脱力感・足底痛",
       "めまい・耳鳴・難聴",
       "不眠・盗汗・手足のほてり",
@@ -6913,7 +6913,7 @@ export const ACUPOINTS_MASTER: AcupointMaster[] = [
     "locationDetail": "前胸部、第3肋間、前正中線の外方2寸。",
     "locationSource": "WHO Standard Acupuncture Point Locations in the Western Pacific Region",
     "indications": [
-      "腎経の走行部に関する疼痛・腫脹・運動制限（共通の学習分類。経穴固有の主治は原資料未照合）",
+      "腎経の走行部に関する疼痛・腫脹・運動制限（経絡の走行部に共通する学習分類）",
       "腰痛・膝関節脱力感・足底痛",
       "めまい・耳鳴・難聴",
       "不眠・盗汗・手足のほてり",
@@ -6944,7 +6944,7 @@ export const ACUPOINTS_MASTER: AcupointMaster[] = [
     "locationDetail": "前胸部、第2肋間、前正中線の外方2寸。",
     "locationSource": "WHO Standard Acupuncture Point Locations in the Western Pacific Region",
     "indications": [
-      "腎経の走行部に関する疼痛・腫脹・運動制限（共通の学習分類。経穴固有の主治は原資料未照合）",
+      "腎経の走行部に関する疼痛・腫脹・運動制限（経絡の走行部に共通する学習分類）",
       "腰痛・膝関節脱力感・足底痛",
       "めまい・耳鳴・難聴",
       "不眠・盗汗・手足のほてり",
@@ -6975,7 +6975,7 @@ export const ACUPOINTS_MASTER: AcupointMaster[] = [
     "locationDetail": "前胸部、第1肋間、前正中線の外方2寸。",
     "locationSource": "WHO Standard Acupuncture Point Locations in the Western Pacific Region",
     "indications": [
-      "腎経の走行部に関する疼痛・腫脹・運動制限（共通の学習分類。経穴固有の主治は原資料未照合）",
+      "腎経の走行部に関する疼痛・腫脹・運動制限（経絡の走行部に共通する学習分類）",
       "腰痛・膝関節脱力感・足底痛",
       "めまい・耳鳴・難聴",
       "不眠・盗汗・手足のほてり",
@@ -7006,7 +7006,7 @@ export const ACUPOINTS_MASTER: AcupointMaster[] = [
     "locationDetail": "前胸部、鎖骨下縁、前正中線の外方2寸。",
     "locationSource": "WHO Standard Acupuncture Point Locations in the Western Pacific Region",
     "indications": [
-      "腎経の走行部に関する疼痛・腫脹・運動制限（共通の学習分類。経穴固有の主治は原資料未照合）",
+      "腎経の走行部に関する疼痛・腫脹・運動制限（経絡の走行部に共通する学習分類）",
       "腰痛・膝関節脱力感・足底痛",
       "めまい・耳鳴・難聴",
       "不眠・盗汗・手足のほてり",
@@ -7037,7 +7037,7 @@ export const ACUPOINTS_MASTER: AcupointMaster[] = [
     "locationDetail": "前胸部、第4肋間、前正中線の外方5寸。",
     "locationSource": "WHO Standard Acupuncture Point Locations in the Western Pacific Region",
     "indications": [
-      "心包経の走行部に関する疼痛・腫脹・運動制限（共通の学習分類。経穴固有の主治は原資料未照合）",
+      "心包経の走行部に関する疼痛・腫脹・運動制限（経絡の走行部に共通する学習分類）",
       "心悸亢進・心胸痛・胸悶",
       "胃痛・悪心・嘔吐・乗り物酔い",
       "不眠・不安神経症・躁うつ",
@@ -7070,7 +7070,7 @@ export const ACUPOINTS_MASTER: AcupointMaster[] = [
     "locationDetail": "上腕前面、上腕二頭筋長頭と短頭の間、腋窩横紋前端の下方2寸。",
     "locationSource": "WHO Standard Acupuncture Point Locations in the Western Pacific Region",
     "indications": [
-      "心包経の走行部に関する疼痛・腫脹・運動制限（共通の学習分類。経穴固有の主治は原資料未照合）",
+      "心包経の走行部に関する疼痛・腫脹・運動制限（経絡の走行部に共通する学習分類）",
       "心悸亢進・心胸痛・胸悶",
       "胃痛・悪心・嘔吐・乗り物酔い",
       "不眠・不安神経症・躁うつ",
@@ -7163,7 +7163,7 @@ export const ACUPOINTS_MASTER: AcupointMaster[] = [
     "locationDetail": "前腕前面、長掌筋腱と橈側手根屈筋腱の間、手関節掌側横紋の上方3寸。",
     "locationSource": "WHO Standard Acupuncture Point Locations in the Western Pacific Region",
     "indications": [
-      "心包経の走行部に関する疼痛・腫脹・運動制限（共通の学習分類。経穴固有の主治は原資料未照合）",
+      "心包経の走行部に関する疼痛・腫脹・運動制限（経絡の走行部に共通する学習分類）",
       "心悸亢進・心胸痛・胸悶",
       "胃痛・悪心・嘔吐・乗り物酔い",
       "不眠・不安神経症・躁うつ",
@@ -7313,7 +7313,7 @@ export const ACUPOINTS_MASTER: AcupointMaster[] = [
     "locationDetail": "手中指末節骨先端中央。",
     "locationSource": "WHO Standard Acupuncture Point Locations in the Western Pacific Region",
     "indications": [
-      "指の腫れ・冷感に関する伝統的な記載（個別の原資料は照合中）"
+      "指の腫れ・冷感に関する伝統的な記載"
     ],
     "categories": [
       "井木穴"
@@ -7343,7 +7343,7 @@ export const ACUPOINTS_MASTER: AcupointMaster[] = [
     "locationDetail": "手薬指末節骨尺側、爪甲角の近位内方0.1寸。",
     "locationSource": "WHO Standard Acupuncture Point Locations in the Western Pacific Region",
     "indications": [
-      "のど、頭痛、耳鳴りなどを扱った伝統的な記載（個別の原資料は照合中）"
+      "のど、頭痛、耳鳴りなどを扱った伝統的な記載"
     ],
     "categories": [
       "井金穴"
@@ -7373,7 +7373,7 @@ export const ACUPOINTS_MASTER: AcupointMaster[] = [
     "locationDetail": "手背、薬指と小指の間、みずかきの近位縁、赤白肉際。",
     "locationSource": "WHO Standard Acupuncture Point Locations in the Western Pacific Region",
     "indications": [
-      "三焦経の走行部に関する疼痛・腫脹・運動制限（共通の学習分類。経穴固有の主治は原資料未照合）",
+      "三焦経の走行部に関する疼痛・腫脹・運動制限（経絡の走行部に共通する学習分類）",
       "偏頭痛・耳鳴・難聴",
       "目尻の痛み・目の充血",
       "頚部リンパ節腫脹・肩甲骨周囲痛",
@@ -7542,7 +7542,7 @@ export const ACUPOINTS_MASTER: AcupointMaster[] = [
     "locationDetail": "前腕後面、尺骨の橈側縁、手関節背側横紋の上方3寸。",
     "locationSource": "WHO Standard Acupuncture Point Locations in the Western Pacific Region",
     "indications": [
-      "三焦経の走行部に関する疼痛・腫脹・運動制限（共通の学習分類。経穴固有の主治は原資料未照合）",
+      "三焦経の走行部に関する疼痛・腫脹・運動制限（経絡の走行部に共通する学習分類）",
       "偏頭痛・耳鳴・難聴",
       "目尻の痛み・目の充血",
       "頚部リンパ節腫脹・肩甲骨周囲痛",
@@ -7575,7 +7575,7 @@ export const ACUPOINTS_MASTER: AcupointMaster[] = [
     "locationDetail": "前腕後面、橈骨と尺骨の骨間の中点、手関節背側横紋の上方4寸。",
     "locationSource": "WHO Standard Acupuncture Point Locations in the Western Pacific Region",
     "indications": [
-      "三焦経の走行部に関する疼痛・腫脹・運動制限（共通の学習分類。経穴固有の主治は原資料未照合）",
+      "三焦経の走行部に関する疼痛・腫脹・運動制限（経絡の走行部に共通する学習分類）",
       "偏頭痛・耳鳴・難聴",
       "目尻の痛み・目の充血",
       "頚部リンパ節腫脹・肩甲骨周囲痛",
@@ -7606,7 +7606,7 @@ export const ACUPOINTS_MASTER: AcupointMaster[] = [
     "locationDetail": "前腕後面、橈骨と尺骨の骨間の中点、肘頭の下方5寸。",
     "locationSource": "WHO Standard Acupuncture Point Locations in the Western Pacific Region",
     "indications": [
-      "三焦経の走行部に関する疼痛・腫脹・運動制限（共通の学習分類。経穴固有の主治は原資料未照合）",
+      "三焦経の走行部に関する疼痛・腫脹・運動制限（経絡の走行部に共通する学習分類）",
       "偏頭痛・耳鳴・難聴",
       "目尻の痛み・目の充血",
       "頚部リンパ節腫脹・肩甲骨周囲痛",
@@ -7670,7 +7670,7 @@ export const ACUPOINTS_MASTER: AcupointMaster[] = [
     "locationDetail": "上腕後面、肘頭と肩峰角を結ぶ線上、肘頭の上方2寸。",
     "locationSource": "WHO Standard Acupuncture Point Locations in the Western Pacific Region",
     "indications": [
-      "三焦経の走行部に関する疼痛・腫脹・運動制限（共通の学習分類。経穴固有の主治は原資料未照合）",
+      "三焦経の走行部に関する疼痛・腫脹・運動制限（経絡の走行部に共通する学習分類）",
       "偏頭痛・耳鳴・難聴",
       "目尻の痛み・目の充血",
       "頚部リンパ節腫脹・肩甲骨周囲痛",
@@ -7701,7 +7701,7 @@ export const ACUPOINTS_MASTER: AcupointMaster[] = [
     "locationDetail": "上腕後面、肘頭と肩峰角を結ぶ線上、肘頭の上方5寸。",
     "locationSource": "WHO Standard Acupuncture Point Locations in the Western Pacific Region",
     "indications": [
-      "三焦経の走行部に関する疼痛・腫脹・運動制限（共通の学習分類。経穴固有の主治は原資料未照合）",
+      "三焦経の走行部に関する疼痛・腫脹・運動制限（経絡の走行部に共通する学習分類）",
       "偏頭痛・耳鳴・難聴",
       "目尻の痛み・目の充血",
       "頚部リンパ節腫脹・肩甲骨周囲痛",
@@ -7732,7 +7732,7 @@ export const ACUPOINTS_MASTER: AcupointMaster[] = [
     "locationDetail": "上腕後面、三角筋の後縁、肩峰角の下方3寸。",
     "locationSource": "WHO Standard Acupuncture Point Locations in the Western Pacific Region",
     "indications": [
-      "三焦経の走行部に関する疼痛・腫脹・運動制限（共通の学習分類。経穴固有の主治は原資料未照合）",
+      "三焦経の走行部に関する疼痛・腫脹・運動制限（経絡の走行部に共通する学習分類）",
       "偏頭痛・耳鳴・難聴",
       "目尻の痛み・目の充血",
       "頚部リンパ節腫脹・肩甲骨周囲痛",
@@ -7792,7 +7792,7 @@ export const ACUPOINTS_MASTER: AcupointMaster[] = [
     "locationDetail": "肩甲部、肩甲骨上角の上方陥凹部、曲垣と肩井を結ぶ線の中点。",
     "locationSource": "WHO Standard Acupuncture Point Locations in the Western Pacific Region",
     "indications": [
-      "三焦経の走行部に関する疼痛・腫脹・運動制限（共通の学習分類。経穴固有の主治は原資料未照合）",
+      "三焦経の走行部に関する疼痛・腫脹・運動制限（経絡の走行部に共通する学習分類）",
       "偏頭痛・耳鳴・難聴",
       "目尻の痛み・目の充血",
       "頚部リンパ節腫脹・肩甲骨周囲痛",
@@ -7825,7 +7825,7 @@ export const ACUPOINTS_MASTER: AcupointMaster[] = [
     "locationDetail": "前頸部、下顎角と同じ高さ、胸鎖乳突筋の後縁。",
     "locationSource": "WHO Standard Acupuncture Point Locations in the Western Pacific Region",
     "indications": [
-      "三焦経の走行部に関する疼痛・腫脹・運動制限（共通の学習分類。経穴固有の主治は原資料未照合）",
+      "三焦経の走行部に関する疼痛・腫脹・運動制限（経絡の走行部に共通する学習分類）",
       "偏頭痛・耳鳴・難聴",
       "目尻の痛み・目の充血",
       "頚部リンパ節腫脹・肩甲骨周囲痛",
@@ -7889,7 +7889,7 @@ export const ACUPOINTS_MASTER: AcupointMaster[] = [
     "locationDetail": "頭部、乳様突起の中央、翳風と角孫を結ぶ線上の下から1/3。",
     "locationSource": "WHO Standard Acupuncture Point Locations in the Western Pacific Region",
     "indications": [
-      "三焦経の走行部に関する疼痛・腫脹・運動制限（共通の学習分類。経穴固有の主治は原資料未照合）",
+      "三焦経の走行部に関する疼痛・腫脹・運動制限（経絡の走行部に共通する学習分類）",
       "偏頭痛・耳鳴・難聴",
       "目尻の痛み・目の充血",
       "頚部リンパ節腫脹・肩甲骨周囲痛",
@@ -7920,7 +7920,7 @@ export const ACUPOINTS_MASTER: AcupointMaster[] = [
     "locationDetail": "頭部、翳風と角孫を結ぶ線上の上から1/3。",
     "locationSource": "WHO Standard Acupuncture Point Locations in the Western Pacific Region",
     "indications": [
-      "三焦経の走行部に関する疼痛・腫脹・運動制限（共通の学習分類。経穴固有の主治は原資料未照合）",
+      "三焦経の走行部に関する疼痛・腫脹・運動制限（経絡の走行部に共通する学習分類）",
       "偏頭痛・耳鳴・難聴",
       "目尻の痛み・目の充血",
       "頚部リンパ節腫脹・肩甲骨周囲痛",
@@ -7951,7 +7951,7 @@ export const ACUPOINTS_MASTER: AcupointMaster[] = [
     "locationDetail": "頭部、耳尖の直上、髪際。",
     "locationSource": "WHO Standard Acupuncture Point Locations in the Western Pacific Region",
     "indications": [
-      "三焦経の走行部に関する疼痛・腫脹・運動制限（共通の学習分類。経穴固有の主治は原資料未照合）",
+      "三焦経の走行部に関する疼痛・腫脹・運動制限（経絡の走行部に共通する学習分類）",
       "偏頭痛・耳鳴・難聴",
       "目尻の痛み・目の充血",
       "頚部リンパ節腫脹・肩甲骨周囲痛",
@@ -8014,7 +8014,7 @@ export const ACUPOINTS_MASTER: AcupointMaster[] = [
     "locationDetail": "頭部、耳介の付け根の前方、浅側頭動脈の後縁。",
     "locationSource": "WHO Standard Acupuncture Point Locations in the Western Pacific Region",
     "indications": [
-      "三焦経の走行部に関する疼痛・腫脹・運動制限（共通の学習分類。経穴固有の主治は原資料未照合）",
+      "三焦経の走行部に関する疼痛・腫脹・運動制限（経絡の走行部に共通する学習分類）",
       "偏頭痛・耳鳴・難聴",
       "目尻の痛み・目の充血",
       "頚部リンパ節腫脹・肩甲骨周囲痛",
@@ -8136,7 +8136,7 @@ export const ACUPOINTS_MASTER: AcupointMaster[] = [
     "locationDetail": "頭部、頬骨弓中央の上縁の陥凹部。",
     "locationSource": "WHO Standard Acupuncture Point Locations in the Western Pacific Region",
     "indications": [
-      "胆経の走行部に関する疼痛・腫脹・運動制限（共通の学習分類。経穴固有の主治は原資料未照合）",
+      "胆経の走行部に関する疼痛・腫脹・運動制限（経絡の走行部に共通する学習分類）",
       "偏頭痛・側頭部痛・目の奥の痛み",
       "めまい・耳鳴・口の苦み",
       "胸脇苦満・肋間神経痛",
@@ -8169,7 +8169,7 @@ export const ACUPOINTS_MASTER: AcupointMaster[] = [
     "locationDetail": "頭部、頭維と曲鬢を結ぶ線上、頭維から1/4の点。",
     "locationSource": "WHO Standard Acupuncture Point Locations in the Western Pacific Region",
     "indications": [
-      "胆経の走行部に関する疼痛・腫脹・運動制限（共通の学習分類。経穴固有の主治は原資料未照合）",
+      "胆経の走行部に関する疼痛・腫脹・運動制限（経絡の走行部に共通する学習分類）",
       "偏頭痛・側頭部痛・目の奥の痛み",
       "めまい・耳鳴・口の苦み",
       "胸脇苦満・肋間神経痛",
@@ -8202,7 +8202,7 @@ export const ACUPOINTS_MASTER: AcupointMaster[] = [
     "locationDetail": "頭部、頭維と曲鬢を結ぶ線の中点。",
     "locationSource": "WHO Standard Acupuncture Point Locations in the Western Pacific Region",
     "indications": [
-      "胆経の走行部に関する疼痛・腫脹・運動制限（共通の学習分類。経穴固有の主治は原資料未照合）",
+      "胆経の走行部に関する疼痛・腫脹・運動制限（経絡の走行部に共通する学習分類）",
       "偏頭痛・側頭部痛・目の奥の痛み",
       "めまい・耳鳴・口の苦み",
       "胸脇苦満・肋間神経痛",
@@ -8235,7 +8235,7 @@ export const ACUPOINTS_MASTER: AcupointMaster[] = [
     "locationDetail": "頭部、頭維と曲鬢を結ぶ線上、頭維から3/4の点。",
     "locationSource": "WHO Standard Acupuncture Point Locations in the Western Pacific Region",
     "indications": [
-      "胆経の走行部に関する疼痛・腫脹・運動制限（共通の学習分類。経穴固有の主治は原資料未照合）",
+      "胆経の走行部に関する疼痛・腫脹・運動制限（経絡の走行部に共通する学習分類）",
       "偏頭痛・側頭部痛・目の奥の痛み",
       "めまい・耳鳴・口の苦み",
       "胸脇苦満・肋間神経痛",
@@ -8268,7 +8268,7 @@ export const ACUPOINTS_MASTER: AcupointMaster[] = [
     "locationDetail": "頭部、耳尖を通る水平線と側頭部髪際後縁の垂線が交わる点。",
     "locationSource": "WHO Standard Acupuncture Point Locations in the Western Pacific Region",
     "indications": [
-      "胆経の走行部に関する疼痛・腫脹・運動制限（共通の学習分類。経穴固有の主治は原資料未照合）",
+      "胆経の走行部に関する疼痛・腫脹・運動制限（経絡の走行部に共通する学習分類）",
       "偏頭痛・側頭部痛・目の奥の痛み",
       "めまい・耳鳴・口の苦み",
       "胸脇苦満・肋間神経痛",
@@ -8301,7 +8301,7 @@ export const ACUPOINTS_MASTER: AcupointMaster[] = [
     "locationDetail": "頭部、耳尖の直上、髪際の上方1.5寸。",
     "locationSource": "WHO Standard Acupuncture Point Locations in the Western Pacific Region",
     "indications": [
-      "胆経の走行部に関する疼痛・腫脹・運動制限（共通の学習分類。経穴固有の主治は原資料未照合）",
+      "胆経の走行部に関する疼痛・腫脹・運動制限（経絡の走行部に共通する学習分類）",
       "偏頭痛・側頭部痛・目の奥の痛み",
       "めまい・耳鳴・口の苦み",
       "胸脇苦満・肋間神経痛",
@@ -8334,7 +8334,7 @@ export const ACUPOINTS_MASTER: AcupointMaster[] = [
     "locationDetail": "頭部、耳介根後端の直上、髪際の上方2寸、率谷の後方0.5寸。",
     "locationSource": "WHO Standard Acupuncture Point Locations in the Western Pacific Region",
     "indications": [
-      "胆経の走行部に関する疼痛・腫脹・運動制限（共通の学習分類。経穴固有の主治は原資料未照合）",
+      "胆経の走行部に関する疼痛・腫脹・運動制限（経絡の走行部に共通する学習分類）",
       "偏頭痛・側頭部痛・目の奥の痛み",
       "めまい・耳鳴・口の苦み",
       "胸脇苦満・肋間神経痛",
@@ -8365,7 +8365,7 @@ export const ACUPOINTS_MASTER: AcupointMaster[] = [
     "locationDetail": "頭部、乳様突起の後上方、天衝と完骨を結ぶ線上。",
     "locationSource": "WHO Standard Acupuncture Point Locations in the Western Pacific Region",
     "indications": [
-      "胆経の走行部に関する疼痛・腫脹・運動制限（共通の学習分類。経穴固有の主治は原資料未照合）",
+      "胆経の走行部に関する疼痛・腫脹・運動制限（経絡の走行部に共通する学習分類）",
       "偏頭痛・側頭部痛・目の奥の痛み",
       "めまい・耳鳴・口の苦み",
       "胸脇苦満・肋間神経痛",
@@ -8398,7 +8398,7 @@ export const ACUPOINTS_MASTER: AcupointMaster[] = [
     "locationDetail": "頭部、乳様突起の上方、浮白と完骨を結ぶ線の中点。",
     "locationSource": "WHO Standard Acupuncture Point Locations in the Western Pacific Region",
     "indications": [
-      "胆経の走行部に関する疼痛・腫脹・運動制限（共通の学習分類。経穴固有の主治は原資料未照合）",
+      "胆経の走行部に関する疼痛・腫脹・運動制限（経絡の走行部に共通する学習分類）",
       "偏頭痛・側頭部痛・目の奥の痛み",
       "めまい・耳鳴・口の苦み",
       "胸脇苦満・肋間神経痛",
@@ -8431,7 +8431,7 @@ export const ACUPOINTS_MASTER: AcupointMaster[] = [
     "locationDetail": "頭部、乳様突起の後下方陥凹部。",
     "locationSource": "WHO Standard Acupuncture Point Locations in the Western Pacific Region",
     "indications": [
-      "胆経の走行部に関する疼痛・腫脹・運動制限（共通の学習分類。経穴固有の主治は原資料未照合）",
+      "胆経の走行部に関する疼痛・腫脹・運動制限（経絡の走行部に共通する学習分類）",
       "偏頭痛・側頭部痛・目の奥の痛み",
       "めまい・耳鳴・口の苦み",
       "胸脇苦満・肋間神経痛",
@@ -8464,7 +8464,7 @@ export const ACUPOINTS_MASTER: AcupointMaster[] = [
     "locationDetail": "頭部、前髪際の上方0.5寸、神庭と頭維を結ぶ線上の外から1/3。",
     "locationSource": "WHO Standard Acupuncture Point Locations in the Western Pacific Region",
     "indications": [
-      "胆経の走行部に関する疼痛・腫脹・運動制限（共通の学習分類。経穴固有の主治は原資料未照合）",
+      "胆経の走行部に関する疼痛・腫脹・運動制限（経絡の走行部に共通する学習分類）",
       "偏頭痛・側頭部痛・目の奥の痛み",
       "めまい・耳鳴・口の苦み",
       "胸脇苦満・肋間神経痛",
@@ -8529,7 +8529,7 @@ export const ACUPOINTS_MASTER: AcupointMaster[] = [
     "locationDetail": "頭部、前髪際の上方0.5寸、瞳孔の直上。",
     "locationSource": "WHO Standard Acupuncture Point Locations in the Western Pacific Region",
     "indications": [
-      "胆経の走行部に関する疼痛・腫脹・運動制限（共通の学習分類。経穴固有の主治は原資料未照合）",
+      "胆経の走行部に関する疼痛・腫脹・運動制限（経絡の走行部に共通する学習分類）",
       "偏頭痛・側頭部痛・目の奥の痛み",
       "めまい・耳鳴・口の苦み",
       "胸脇苦満・肋間神経痛",
@@ -8562,7 +8562,7 @@ export const ACUPOINTS_MASTER: AcupointMaster[] = [
     "locationDetail": "頭部、前髪際の上方1.5寸、瞳孔の直上。",
     "locationSource": "WHO Standard Acupuncture Point Locations in the Western Pacific Region",
     "indications": [
-      "胆経の走行部に関する疼痛・腫脹・運動制限（共通の学習分類。経穴固有の主治は原資料未照合）",
+      "胆経の走行部に関する疼痛・腫脹・運動制限（経絡の走行部に共通する学習分類）",
       "偏頭痛・側頭部痛・目の奥の痛み",
       "めまい・耳鳴・口の苦み",
       "胸脇苦満・肋間神経痛",
@@ -8595,7 +8595,7 @@ export const ACUPOINTS_MASTER: AcupointMaster[] = [
     "locationDetail": "頭部、前髪際の上方2.5寸、瞳孔の直上。",
     "locationSource": "WHO Standard Acupuncture Point Locations in the Western Pacific Region",
     "indications": [
-      "胆経の走行部に関する疼痛・腫脹・運動制限（共通の学習分類。経穴固有の主治は原資料未照合）",
+      "胆経の走行部に関する疼痛・腫脹・運動制限（経絡の走行部に共通する学習分類）",
       "偏頭痛・側頭部痛・目の奥の痛み",
       "めまい・耳鳴・口の苦み",
       "胸脇苦満・肋間神経痛",
@@ -8628,7 +8628,7 @@ export const ACUPOINTS_MASTER: AcupointMaster[] = [
     "locationDetail": "頭部、前髪際の上方4寸、瞳孔の直上。",
     "locationSource": "WHO Standard Acupuncture Point Locations in the Western Pacific Region",
     "indications": [
-      "胆経の走行部に関する疼痛・腫脹・運動制限（共通の学習分類。経穴固有の主治は原資料未照合）",
+      "胆経の走行部に関する疼痛・腫脹・運動制限（経絡の走行部に共通する学習分類）",
       "偏頭痛・側頭部痛・目の奥の痛み",
       "めまい・耳鳴・口の苦み",
       "胸脇苦満・肋間神経痛",
@@ -8661,7 +8661,7 @@ export const ACUPOINTS_MASTER: AcupointMaster[] = [
     "locationDetail": "頭部、風池の直上で、外後頭隆起上縁と同じ高さ。",
     "locationSource": "WHO Standard Acupuncture Point Locations in the Western Pacific Region",
     "indications": [
-      "胆経の走行部に関する疼痛・腫脹・運動制限（共通の学習分類。経穴固有の主治は原資料未照合）",
+      "胆経の走行部に関する疼痛・腫脹・運動制限（経絡の走行部に共通する学習分類）",
       "偏頭痛・側頭部痛・目の奥の痛み",
       "めまい・耳鳴・口の苦み",
       "胸脇苦満・肋間神経痛",
@@ -8768,7 +8768,7 @@ export const ACUPOINTS_MASTER: AcupointMaster[] = [
     "locationDetail": "側胸部、第4肋間、中腋窩線上。",
     "locationSource": "WHO Standard Acupuncture Point Locations in the Western Pacific Region",
     "indications": [
-      "胆経の走行部に関する疼痛・腫脹・運動制限（共通の学習分類。経穴固有の主治は原資料未照合）",
+      "胆経の走行部に関する疼痛・腫脹・運動制限（経絡の走行部に共通する学習分類）",
       "偏頭痛・側頭部痛・目の奥の痛み",
       "めまい・耳鳴・口の苦み",
       "胸脇苦満・肋間神経痛",
@@ -8799,7 +8799,7 @@ export const ACUPOINTS_MASTER: AcupointMaster[] = [
     "locationDetail": "側胸部、第4肋間、淵腋の前方1寸。",
     "locationSource": "WHO Standard Acupuncture Point Locations in the Western Pacific Region",
     "indications": [
-      "胆経の走行部に関する疼痛・腫脹・運動制限（共通の学習分類。経穴固有の主治は原資料未照合）",
+      "胆経の走行部に関する疼痛・腫脹・運動制限（経絡の走行部に共通する学習分類）",
       "偏頭痛・側頭部痛・目の奥の痛み",
       "めまい・耳鳴・口の苦み",
       "胸脇苦満・肋間神経痛",
@@ -8863,7 +8863,7 @@ export const ACUPOINTS_MASTER: AcupointMaster[] = [
     "locationDetail": "側腹部、第12肋骨遊離端の下縁。",
     "locationSource": "WHO Standard Acupuncture Point Locations in the Western Pacific Region",
     "indications": [
-      "胆経の走行部に関する疼痛・腫脹・運動制限（共通の学習分類。経穴固有の主治は原資料未照合）",
+      "胆経の走行部に関する疼痛・腫脹・運動制限（経絡の走行部に共通する学習分類）",
       "偏頭痛・側頭部痛・目の奥の痛み",
       "めまい・耳鳴・口の苦み",
       "胸脇苦満・肋間神経痛",
@@ -8896,7 +8896,7 @@ export const ACUPOINTS_MASTER: AcupointMaster[] = [
     "locationDetail": "側腹部、第11肋骨遊離端の直下、臍と同じ高さ。",
     "locationSource": "WHO Standard Acupuncture Point Locations in the Western Pacific Region",
     "indications": [
-      "胆経の走行部に関する疼痛・腫脹・運動制限（共通の学習分類。経穴固有の主治は原資料未照合）",
+      "胆経の走行部に関する疼痛・腫脹・運動制限（経絡の走行部に共通する学習分類）",
       "偏頭痛・側頭部痛・目の奥の痛み",
       "めまい・耳鳴・口の苦み",
       "胸脇苦満・肋間神経痛",
@@ -8929,7 +8929,7 @@ export const ACUPOINTS_MASTER: AcupointMaster[] = [
     "locationDetail": "側腹部、上前腸骨棘の内側、臍中央の下方3寸と同じ高さ。",
     "locationSource": "WHO Standard Acupuncture Point Locations in the Western Pacific Region",
     "indications": [
-      "胆経の走行部に関する疼痛・腫脹・運動制限（共通の学習分類。経穴固有の主治は原資料未照合）",
+      "胆経の走行部に関する疼痛・腫脹・運動制限（経絡の走行部に共通する学習分類）",
       "偏頭痛・側頭部痛・目の奥の痛み",
       "めまい・耳鳴・口の苦み",
       "胸脇苦満・肋間神経痛",
@@ -8962,7 +8962,7 @@ export const ACUPOINTS_MASTER: AcupointMaster[] = [
     "locationDetail": "下腹部、上前腸骨棘の前下方0.5寸。",
     "locationSource": "WHO Standard Acupuncture Point Locations in the Western Pacific Region",
     "indications": [
-      "胆経の走行部に関する疼痛・腫脹・運動制限（共通の学習分類。経穴固有の主治は原資料未照合）",
+      "胆経の走行部に関する疼痛・腫脹・運動制限（経絡の走行部に共通する学習分類）",
       "偏頭痛・側頭部痛・目の奥の痛み",
       "めまい・耳鳴・口の苦み",
       "胸脇苦満・肋間神経痛",
@@ -8995,7 +8995,7 @@ export const ACUPOINTS_MASTER: AcupointMaster[] = [
     "locationDetail": "臀部、上前腸骨棘と大転子頂点を結ぶ線の中点。",
     "locationSource": "WHO Standard Acupuncture Point Locations in the Western Pacific Region",
     "indications": [
-      "胆経の走行部に関する疼痛・腫脹・運動制限（共通の学習分類。経穴固有の主治は原資料未照合）",
+      "胆経の走行部に関する疼痛・腫脹・運動制限（経絡の走行部に共通する学習分類）",
       "偏頭痛・側頭部痛・目の奥の痛み",
       "めまい・耳鳴・口の苦み",
       "胸脇苦満・肋間神経痛",
@@ -9060,7 +9060,7 @@ export const ACUPOINTS_MASTER: AcupointMaster[] = [
     "locationDetail": "大腿外側、腸脛靱帯の後方の陥凹。立位で上肢を下垂したときの中指先端の高さ。",
     "locationSource": "WHO Standard Acupuncture Point Locations in the Western Pacific Region",
     "indications": [
-      "胆経の走行部に関する疼痛・腫脹・運動制限（共通の学習分類。経穴固有の主治は原資料未照合）",
+      "胆経の走行部に関する疼痛・腫脹・運動制限（経絡の走行部に共通する学習分類）",
       "偏頭痛・側頭部痛・目の奥の痛み",
       "めまい・耳鳴・口の苦み",
       "胸脇苦満・肋間神経痛",
@@ -9091,7 +9091,7 @@ export const ACUPOINTS_MASTER: AcupointMaster[] = [
     "locationDetail": "大腿外側、腸脛靱帯の後方、膝窩横紋の上方7寸。",
     "locationSource": "WHO Standard Acupuncture Point Locations in the Western Pacific Region",
     "indications": [
-      "胆経の走行部に関する疼痛・腫脹・運動制限（共通の学習分類。経穴固有の主治は原資料未照合）",
+      "胆経の走行部に関する疼痛・腫脹・運動制限（経絡の走行部に共通する学習分類）",
       "偏頭痛・側頭部痛・目の奥の痛み",
       "めまい・耳鳴・口の苦み",
       "胸脇苦満・肋間神経痛",
@@ -9122,7 +9122,7 @@ export const ACUPOINTS_MASTER: AcupointMaster[] = [
     "locationDetail": "膝外側、大腿二頭筋腱と腸脛靭帯の間、大腿骨外側上顆の後上方の陥凹部。",
     "locationSource": "WHO Standard Acupuncture Point Locations in the Western Pacific Region",
     "indications": [
-      "胆経の走行部に関する疼痛・腫脹・運動制限（共通の学習分類。経穴固有の主治は原資料未照合）",
+      "胆経の走行部に関する疼痛・腫脹・運動制限（経絡の走行部に共通する学習分類）",
       "偏頭痛・側頭部痛・目の奥の痛み",
       "めまい・耳鳴・口の苦み",
       "胸脇苦満・肋間神経痛",
@@ -9188,7 +9188,7 @@ export const ACUPOINTS_MASTER: AcupointMaster[] = [
     "locationDetail": "下腿外側、腓骨後縁、外果尖の上方7寸。",
     "locationSource": "WHO Standard Acupuncture Point Locations in the Western Pacific Region",
     "indications": [
-      "胆経の走行部に関する疼痛・腫脹・運動制限（共通の学習分類。経穴固有の主治は原資料未照合）",
+      "胆経の走行部に関する疼痛・腫脹・運動制限（経絡の走行部に共通する学習分類）",
       "偏頭痛・側頭部痛・目の奥の痛み",
       "めまい・耳鳴・口の苦み",
       "胸脇苦満・肋間神経痛",
@@ -9221,7 +9221,7 @@ export const ACUPOINTS_MASTER: AcupointMaster[] = [
     "locationDetail": "下腿外側、腓骨前縁、外果尖の上方7寸。",
     "locationSource": "WHO Standard Acupuncture Point Locations in the Western Pacific Region",
     "indications": [
-      "胆経の走行部に関する疼痛・腫脹・運動制限（共通の学習分類。経穴固有の主治は原資料未照合）",
+      "胆経の走行部に関する疼痛・腫脹・運動制限（経絡の走行部に共通する学習分類）",
       "偏頭痛・側頭部痛・目の奥の痛み",
       "めまい・耳鳴・口の苦み",
       "胸脇苦満・肋間神経痛",
@@ -9284,7 +9284,7 @@ export const ACUPOINTS_MASTER: AcupointMaster[] = [
     "locationDetail": "下腿外側、腓骨前縁、外果尖の上方4寸。",
     "locationSource": "WHO Standard Acupuncture Point Locations in the Western Pacific Region",
     "indications": [
-      "胆経の走行部に関する疼痛・腫脹・運動制限（共通の学習分類。経穴固有の主治は原資料未照合）",
+      "胆経の走行部に関する疼痛・腫脹・運動制限（経絡の走行部に共通する学習分類）",
       "偏頭痛・側頭部痛・目の奥の痛み",
       "めまい・耳鳴・口の苦み",
       "胸脇苦満・肋間神経痛",
@@ -9415,7 +9415,7 @@ export const ACUPOINTS_MASTER: AcupointMaster[] = [
     "locationDetail": "足背、第4・第5中足骨間、第4中足指節関節の近位陥凹部。",
     "locationSource": "WHO Standard Acupuncture Point Locations in the Western Pacific Region",
     "indications": [
-      "胆経の走行部に関する疼痛・腫脹・運動制限（共通の学習分類。経穴固有の主治は原資料未照合）",
+      "胆経の走行部に関する疼痛・腫脹・運動制限（経絡の走行部に共通する学習分類）",
       "偏頭痛・側頭部痛・目の奥の痛み",
       "めまい・耳鳴・口の苦み",
       "胸脇苦満・肋間神経痛",
@@ -9446,7 +9446,7 @@ export const ACUPOINTS_MASTER: AcupointMaster[] = [
     "locationDetail": "足背、第4・第5足指間、みずかきの近位縁、赤白肉際。",
     "locationSource": "WHO Standard Acupuncture Point Locations in the Western Pacific Region",
     "indications": [
-      "胆経の走行部に関する疼痛・腫脹・運動制限（共通の学習分類。経穴固有の主治は原資料未照合）",
+      "胆経の走行部に関する疼痛・腫脹・運動制限（経絡の走行部に共通する学習分類）",
       "偏頭痛・側頭部痛・目の奥の痛み",
       "めまい・耳鳴・口の苦み",
       "胸脇苦満・肋間神経痛",
@@ -9480,7 +9480,7 @@ export const ACUPOINTS_MASTER: AcupointMaster[] = [
     "locationDetail": "足第4指末節骨外側、爪甲角の近位外方0.1寸。",
     "locationSource": "WHO Standard Acupuncture Point Locations in the Western Pacific Region",
     "indications": [
-      "頭痛、耳鳴り、眠りに関する伝統的な記載（個別の原資料は照合中）"
+      "頭痛、耳鳴り、眠りに関する伝統的な記載"
     ],
     "categories": [
       "井金穴"
@@ -9510,7 +9510,7 @@ export const ACUPOINTS_MASTER: AcupointMaster[] = [
     "locationDetail": "足母指末節骨外側、爪甲角の近位外方0.1寸。",
     "locationSource": "WHO Standard Acupuncture Point Locations in the Western Pacific Region",
     "indications": [
-      "月経や排尿に関連する伝統的な記載（個別の原資料は照合中）"
+      "月経や排尿に関連する伝統的な記載"
     ],
     "categories": [
       "井木穴"
@@ -9685,7 +9685,7 @@ export const ACUPOINTS_MASTER: AcupointMaster[] = [
     "locationDetail": "下腿前内側、脛骨内側面の中央、内果尖の上方7寸。",
     "locationSource": "WHO Standard Acupuncture Point Locations in the Western Pacific Region",
     "indications": [
-      "肝経の走行部に関する疼痛・腫脹・運動制限（共通の学習分類。経穴固有の主治は原資料未照合）",
+      "肝経の走行部に関する疼痛・腫脹・運動制限（経絡の走行部に共通する学習分類）",
       "イライラ・怒りっぽい・精神抑鬱",
       "頭頂部痛・目の充血・視力減退",
       "胸脇部痛・月経不順・月経前症候群",
@@ -9718,7 +9718,7 @@ export const ACUPOINTS_MASTER: AcupointMaster[] = [
     "locationDetail": "下腿内側、脛骨内側顆の下後方、陰陵泉の後方1寸。",
     "locationSource": "WHO Standard Acupuncture Point Locations in the Western Pacific Region",
     "indications": [
-      "肝経の走行部に関する疼痛・腫脹・運動制限（共通の学習分類。経穴固有の主治は原資料未照合）",
+      "肝経の走行部に関する疼痛・腫脹・運動制限（経絡の走行部に共通する学習分類）",
       "イライラ・怒りっぽい・精神抑鬱",
       "頭頂部痛・目の充血・視力減退",
       "胸脇部痛・月経不順・月経前症候群",
@@ -9782,7 +9782,7 @@ export const ACUPOINTS_MASTER: AcupointMaster[] = [
     "locationDetail": "大腿内側、縫工筋と薄筋の間、膝蓋骨底の上方4寸。",
     "locationSource": "WHO Standard Acupuncture Point Locations in the Western Pacific Region",
     "indications": [
-      "肝経の走行部に関する疼痛・腫脹・運動制限（共通の学習分類。経穴固有の主治は原資料未照合）",
+      "肝経の走行部に関する疼痛・腫脹・運動制限（経絡の走行部に共通する学習分類）",
       "イライラ・怒りっぽい・精神抑鬱",
       "頭頂部痛・目の充血・視力減退",
       "胸脇部痛・月経不順・月経前症候群",
@@ -9813,7 +9813,7 @@ export const ACUPOINTS_MASTER: AcupointMaster[] = [
     "locationDetail": "大腿内側、長内転筋の外側、恥骨結合上縁の下方3寸。",
     "locationSource": "WHO Standard Acupuncture Point Locations in the Western Pacific Region",
     "indications": [
-      "肝経の走行部に関する疼痛・腫脹・運動制限（共通の学習分類。経穴固有の主治は原資料未照合）",
+      "肝経の走行部に関する疼痛・腫脹・運動制限（経絡の走行部に共通する学習分類）",
       "イライラ・怒りっぽい・精神抑鬱",
       "頭頂部痛・目の充血・視力減退",
       "胸脇部痛・月経不順・月経前症候群",
@@ -9844,7 +9844,7 @@ export const ACUPOINTS_MASTER: AcupointMaster[] = [
     "locationDetail": "大腿内側、長内転筋の外側、恥骨結合上縁の下方2寸。",
     "locationSource": "WHO Standard Acupuncture Point Locations in the Western Pacific Region",
     "indications": [
-      "肝経の走行部に関する疼痛・腫脹・運動制限（共通の学習分類。経穴固有の主治は原資料未照合）",
+      "肝経の走行部に関する疼痛・腫脹・運動制限（経絡の走行部に共通する学習分類）",
       "イライラ・怒りっぽい・精神抑鬱",
       "頭頂部痛・目の充血・視力減退",
       "胸脇部痛・月経不順・月経前症候群",
@@ -9875,7 +9875,7 @@ export const ACUPOINTS_MASTER: AcupointMaster[] = [
     "locationDetail": "鼠径部、恥骨結合上縁と同じ高さ、前正中線の外方2.5寸。",
     "locationSource": "WHO Standard Acupuncture Point Locations in the Western Pacific Region",
     "indications": [
-      "肝経の走行部に関する疼痛・腫脹・運動制限（共通の学習分類。経穴固有の主治は原資料未照合）",
+      "肝経の走行部に関する疼痛・腫脹・運動制限（経絡の走行部に共通する学習分類）",
       "イライラ・怒りっぽい・精神抑鬱",
       "頭頂部痛・目の充血・視力減退",
       "胸脇部痛・月経不順・月経前症候群",
@@ -10003,7 +10003,7 @@ export const ACUPOINTS_MASTER: AcupointMaster[] = [
     "locationDetail": "仙骨部、仙骨裂孔部、後正中線上。",
     "locationSource": "WHO Standard Acupuncture Point Locations in the Western Pacific Region",
     "indications": [
-      "背中・腰・督脈の走行部に関する疼痛・腫脹・運動制限（共通の学習分類。経穴固有の主治は原資料未照合）",
+      "背中・腰・督脈の走行部に関する疼痛・腫脹・運動制限（経絡の走行部に共通する学習分類）",
       "局所疼痛・循環障害",
       "経脈の気血鬱滞"
     ],
@@ -10032,7 +10032,7 @@ export const ACUPOINTS_MASTER: AcupointMaster[] = [
     "locationDetail": "腰部、第4腰椎棘突起下の陥凹部、後正中線上。",
     "locationSource": "WHO Standard Acupuncture Point Locations in the Western Pacific Region",
     "indications": [
-      "背中・腰・督脈の走行部に関する疼痛・腫脹・運動制限（共通の学習分類。経穴固有の主治は原資料未照合）",
+      "背中・腰・督脈の走行部に関する疼痛・腫脹・運動制限（経絡の走行部に共通する学習分類）",
       "局所疼痛・循環障害",
       "経脈の気血鬱滞"
     ],
@@ -10094,7 +10094,7 @@ export const ACUPOINTS_MASTER: AcupointMaster[] = [
     "locationDetail": "腰部、第1腰椎棘突起下の陥凹部、後正中線上。",
     "locationSource": "WHO Standard Acupuncture Point Locations in the Western Pacific Region",
     "indications": [
-      "背中・腰・督脈の走行部に関する疼痛・腫脹・運動制限（共通の学習分類。経穴固有の主治は原資料未照合）",
+      "背中・腰・督脈の走行部に関する疼痛・腫脹・運動制限（経絡の走行部に共通する学習分類）",
       "局所疼痛・循環障害",
       "経脈の気血鬱滞"
     ],
@@ -10123,7 +10123,7 @@ export const ACUPOINTS_MASTER: AcupointMaster[] = [
     "locationDetail": "中背部、第11胸椎棘突起下の陥凹部、後正中線上。",
     "locationSource": "WHO Standard Acupuncture Point Locations in the Western Pacific Region",
     "indications": [
-      "背中・腰・督脈の走行部に関する疼痛・腫脹・運動制限（共通の学習分類。経穴固有の主治は原資料未照合）",
+      "背中・腰・督脈の走行部に関する疼痛・腫脹・運動制限（経絡の走行部に共通する学習分類）",
       "局所疼痛・循環障害",
       "経脈の気血鬱滞"
     ],
@@ -10152,7 +10152,7 @@ export const ACUPOINTS_MASTER: AcupointMaster[] = [
     "locationDetail": "中背部、第10胸椎棘突起下の陥凹部、後正中線上。",
     "locationSource": "WHO Standard Acupuncture Point Locations in the Western Pacific Region",
     "indications": [
-      "背中・腰・督脈の走行部に関する疼痛・腫脹・運動制限（共通の学習分類。経穴固有の主治は原資料未照合）",
+      "背中・腰・督脈の走行部に関する疼痛・腫脹・運動制限（経絡の走行部に共通する学習分類）",
       "局所疼痛・循環障害",
       "経脈の気血鬱滞"
     ],
@@ -10181,7 +10181,7 @@ export const ACUPOINTS_MASTER: AcupointMaster[] = [
     "locationDetail": "中背部、第9胸椎棘突起下の陥凹部、後正中線上。",
     "locationSource": "WHO Standard Acupuncture Point Locations in the Western Pacific Region",
     "indications": [
-      "背中・腰・督脈の走行部に関する疼痛・腫脹・運動制限（共通の学習分類。経穴固有の主治は原資料未照合）",
+      "背中・腰・督脈の走行部に関する疼痛・腫脹・運動制限（経絡の走行部に共通する学習分類）",
       "局所疼痛・循環障害",
       "経脈の気血鬱滞"
     ],
@@ -10210,7 +10210,7 @@ export const ACUPOINTS_MASTER: AcupointMaster[] = [
     "locationDetail": "中背部、第7胸椎棘突起下の陥凹部、後正中線上。",
     "locationSource": "WHO Standard Acupuncture Point Locations in the Western Pacific Region",
     "indications": [
-      "背中・腰・督脈の走行部に関する疼痛・腫脹・運動制限（共通の学習分類。経穴固有の主治は原資料未照合）",
+      "背中・腰・督脈の走行部に関する疼痛・腫脹・運動制限（経絡の走行部に共通する学習分類）",
       "局所疼痛・循環障害",
       "経脈の気血鬱滞"
     ],
@@ -10239,7 +10239,7 @@ export const ACUPOINTS_MASTER: AcupointMaster[] = [
     "locationDetail": "上背部、第6胸椎棘突起下の陥凹部、後正中線上。",
     "locationSource": "WHO Standard Acupuncture Point Locations in the Western Pacific Region",
     "indications": [
-      "背中・腰・督脈の走行部に関する疼痛・腫脹・運動制限（共通の学習分類。経穴固有の主治は原資料未照合）",
+      "背中・腰・督脈の走行部に関する疼痛・腫脹・運動制限（経絡の走行部に共通する学習分類）",
       "局所疼痛・循環障害",
       "経脈の気血鬱滞"
     ],
@@ -10268,7 +10268,7 @@ export const ACUPOINTS_MASTER: AcupointMaster[] = [
     "locationDetail": "上背部、第5胸椎棘突起下の陥凹部、後正中線上。",
     "locationSource": "WHO Standard Acupuncture Point Locations in the Western Pacific Region",
     "indications": [
-      "背中・腰・督脈の走行部に関する疼痛・腫脹・運動制限（共通の学習分類。経穴固有の主治は原資料未照合）",
+      "背中・腰・督脈の走行部に関する疼痛・腫脹・運動制限（経絡の走行部に共通する学習分類）",
       "局所疼痛・循環障害",
       "経脈の気血鬱滞"
     ],
@@ -10297,7 +10297,7 @@ export const ACUPOINTS_MASTER: AcupointMaster[] = [
     "locationDetail": "上背部、第3胸椎棘突起下の陥凹部、後正中線上。",
     "locationSource": "WHO Standard Acupuncture Point Locations in the Western Pacific Region",
     "indications": [
-      "背中・腰・督脈の走行部に関する疼痛・腫脹・運動制限（共通の学習分類。経穴固有の主治は原資料未照合）",
+      "背中・腰・督脈の走行部に関する疼痛・腫脹・運動制限（経絡の走行部に共通する学習分類）",
       "局所疼痛・循環障害",
       "経脈の気血鬱滞"
     ],
@@ -10326,7 +10326,7 @@ export const ACUPOINTS_MASTER: AcupointMaster[] = [
     "locationDetail": "上背部、第1胸椎棘突起下の陥凹部、後正中線上。",
     "locationSource": "WHO Standard Acupuncture Point Locations in the Western Pacific Region",
     "indications": [
-      "背中・腰・督脈の走行部に関する疼痛・腫脹・運動制限（共通の学習分類。経穴固有の主治は原資料未照合）",
+      "背中・腰・督脈の走行部に関する疼痛・腫脹・運動制限（経絡の走行部に共通する学習分類）",
       "局所疼痛・循環障害",
       "経脈の気血鬱滞"
     ],
@@ -10390,7 +10390,7 @@ export const ACUPOINTS_MASTER: AcupointMaster[] = [
     "locationDetail": "後頭部、第2頸椎棘突起上縁の陥凹部、後髪際の上方0.5寸、後正中線上。",
     "locationSource": "WHO Standard Acupuncture Point Locations in the Western Pacific Region",
     "indications": [
-      "頭部・顔面・督脈の走行部に関する疼痛・腫脹・運動制限（共通の学習分類。経穴固有の主治は原資料未照合）",
+      "頭部・顔面・督脈の走行部に関する疼痛・腫脹・運動制限（経絡の走行部に共通する学習分類）",
       "局所疼痛・循環障害",
       "経脈の気血鬱滞"
     ],
@@ -10453,7 +10453,7 @@ export const ACUPOINTS_MASTER: AcupointMaster[] = [
     "locationDetail": "頭部、外後頭隆起上縁の陥凹部、後正中線上。",
     "locationSource": "WHO Standard Acupuncture Point Locations in the Western Pacific Region",
     "indications": [
-      "頭部・顔面・督脈の走行部に関する疼痛・腫脹・運動制限（共通の学習分類。経穴固有の主治は原資料未照合）",
+      "頭部・顔面・督脈の走行部に関する疼痛・腫脹・運動制限（経絡の走行部に共通する学習分類）",
       "局所疼痛・循環障害",
       "経脈の気血鬱滞"
     ],
@@ -10484,7 +10484,7 @@ export const ACUPOINTS_MASTER: AcupointMaster[] = [
     "locationDetail": "頭部、後髪際の上方4寸、後正中線上。",
     "locationSource": "WHO Standard Acupuncture Point Locations in the Western Pacific Region",
     "indications": [
-      "頭部・顔面・督脈の走行部に関する疼痛・腫脹・運動制限（共通の学習分類。経穴固有の主治は原資料未照合）",
+      "頭部・顔面・督脈の走行部に関する疼痛・腫脹・運動制限（経絡の走行部に共通する学習分類）",
       "局所疼痛・循環障害",
       "経脈の気血鬱滞"
     ],
@@ -10513,7 +10513,7 @@ export const ACUPOINTS_MASTER: AcupointMaster[] = [
     "locationDetail": "頭部、百会の後方1.5寸、後正中線上。",
     "locationSource": "WHO Standard Acupuncture Point Locations in the Western Pacific Region",
     "indications": [
-      "頭部・顔面・督脈の走行部に関する疼痛・腫脹・運動制限（共通の学習分類。経穴固有の主治は原資料未照合）",
+      "頭部・顔面・督脈の走行部に関する疼痛・腫脹・運動制限（経絡の走行部に共通する学習分類）",
       "局所疼痛・循環障害",
       "経脈の気血鬱滞"
     ],
@@ -10591,7 +10591,7 @@ export const ACUPOINTS_MASTER: AcupointMaster[] = [
     "locationDetail": "頭部、前髪際の上方3.5寸、前正中線上。",
     "locationSource": "WHO Standard Acupuncture Point Locations in the Western Pacific Region",
     "indications": [
-      "頭部・顔面・督脈の走行部に関する疼痛・腫脹・運動制限（共通の学習分類。経穴固有の主治は原資料未照合）",
+      "頭部・顔面・督脈の走行部に関する疼痛・腫脹・運動制限（経絡の走行部に共通する学習分類）",
       "局所疼痛・循環障害",
       "経脈の気血鬱滞"
     ],
@@ -10620,7 +10620,7 @@ export const ACUPOINTS_MASTER: AcupointMaster[] = [
     "locationDetail": "頭部、前髪際の上方2寸、後正中線上。",
     "locationSource": "WHO Standard Acupuncture Point Locations in the Western Pacific Region",
     "indications": [
-      "頭部・顔面・督脈の走行部に関する疼痛・腫脹・運動制限（共通の学習分類。経穴固有の主治は原資料未照合）",
+      "頭部・顔面・督脈の走行部に関する疼痛・腫脹・運動制限（経絡の走行部に共通する学習分類）",
       "局所疼痛・循環障害",
       "経脈の気血鬱滞"
     ],
@@ -10649,7 +10649,7 @@ export const ACUPOINTS_MASTER: AcupointMaster[] = [
     "locationDetail": "頭部、前髪際の上方1寸、後正中線上。",
     "locationSource": "WHO Standard Acupuncture Point Locations in the Western Pacific Region",
     "indications": [
-      "頭部・顔面・督脈の走行部に関する疼痛・腫脹・運動制限（共通の学習分類。経穴固有の主治は原資料未照合）",
+      "頭部・顔面・督脈の走行部に関する疼痛・腫脹・運動制限（経絡の走行部に共通する学習分類）",
       "局所疼痛・循環障害",
       "経脈の気血鬱滞"
     ],
@@ -10710,7 +10710,7 @@ export const ACUPOINTS_MASTER: AcupointMaster[] = [
     "locationDetail": "顔面部、鼻尖の中央。",
     "locationSource": "WHO Standard Acupuncture Point Locations in the Western Pacific Region",
     "indications": [
-      "頭部・顔面・督脈の走行部に関する疼痛・腫脹・運動制限（共通の学習分類。経穴固有の主治は原資料未照合）",
+      "頭部・顔面・督脈の走行部に関する疼痛・腫脹・運動制限（経絡の走行部に共通する学習分類）",
       "局所疼痛・循環障害",
       "経脈の気血鬱滞"
     ],
@@ -10771,7 +10771,7 @@ export const ACUPOINTS_MASTER: AcupointMaster[] = [
     "locationDetail": "顔面部、上唇結節の上縁の中点。",
     "locationSource": "WHO Standard Acupuncture Point Locations in the Western Pacific Region",
     "indications": [
-      "頭部・顔面・督脈の走行部に関する疼痛・腫脹・運動制限（共通の学習分類。経穴固有の主治は原資料未照合）",
+      "頭部・顔面・督脈の走行部に関する疼痛・腫脹・運動制限（経絡の走行部に共通する学習分類）",
       "局所疼痛・循環障害",
       "経脈の気血鬱滞"
     ],
@@ -10800,7 +10800,7 @@ export const ACUPOINTS_MASTER: AcupointMaster[] = [
     "locationDetail": "顔面部、上唇小帯の接合部、歯肉上。",
     "locationSource": "WHO Standard Acupuncture Point Locations in the Western Pacific Region",
     "indications": [
-      "頭部・顔面・督脈の走行部に関する疼痛・腫脹・運動制限（共通の学習分類。経穴固有の主治は原資料未照合）",
+      "頭部・顔面・督脈の走行部に関する疼痛・腫脹・運動制限（経絡の走行部に共通する学習分類）",
       "局所疼痛・循環障害",
       "経脈の気血鬱滞"
     ],
@@ -10831,7 +10831,7 @@ export const ACUPOINTS_MASTER: AcupointMaster[] = [
     "locationDetail": "会陰部、男性は陰嚢根部と肛門の中点、女性は後陰唇交連と肛門の中点。",
     "locationSource": "WHO Standard Acupuncture Point Locations in the Western Pacific Region",
     "indications": [
-      "胸・腹・任脈の走行部に関する疼痛・腫脹・運動制限（共通の学習分類。経穴固有の主治は原資料未照合）",
+      "胸・腹・任脈の走行部に関する疼痛・腫脹・運動制限（経絡の走行部に共通する学習分類）",
       "局所疼痛・循環障害",
       "経脈の気血鬱滞"
     ],
@@ -10862,7 +10862,7 @@ export const ACUPOINTS_MASTER: AcupointMaster[] = [
     "locationDetail": "下腹部、恥骨結合上縁中央、前正中線上。",
     "locationSource": "WHO Standard Acupuncture Point Locations in the Western Pacific Region",
     "indications": [
-      "胸・腹・任脈の走行部に関する疼痛・腫脹・運動制限（共通の学習分類。経穴固有の主治は原資料未照合）",
+      "胸・腹・任脈の走行部に関する疼痛・腫脹・運動制限（経絡の走行部に共通する学習分類）",
       "局所疼痛・循環障害",
       "経脈の気血鬱滞"
     ],
@@ -10967,7 +10967,7 @@ export const ACUPOINTS_MASTER: AcupointMaster[] = [
     "locationDetail": "下腹部、臍中央の下方2寸、前正中線上。",
     "locationSource": "WHO Standard Acupuncture Point Locations in the Western Pacific Region",
     "indications": [
-      "胸・腹・任脈の走行部に関する疼痛・腫脹・運動制限（共通の学習分類。経穴固有の主治は原資料未照合）",
+      "胸・腹・任脈の走行部に関する疼痛・腫脹・運動制限（経絡の走行部に共通する学習分類）",
       "局所疼痛・循環障害",
       "経脈の気血鬱滞"
     ],
@@ -11032,7 +11032,7 @@ export const ACUPOINTS_MASTER: AcupointMaster[] = [
     "locationDetail": "下腹部、臍中央の下方1寸、前正中線上。",
     "locationSource": "WHO Standard Acupuncture Point Locations in the Western Pacific Region",
     "indications": [
-      "胸・腹・任脈の走行部に関する疼痛・腫脹・運動制限（共通の学習分類。経穴固有の主治は原資料未照合）",
+      "胸・腹・任脈の走行部に関する疼痛・腫脹・運動制限（経絡の走行部に共通する学習分類）",
       "局所疼痛・循環障害",
       "経脈の気血鬱滞"
     ],
@@ -11092,7 +11092,7 @@ export const ACUPOINTS_MASTER: AcupointMaster[] = [
     "locationDetail": "上腹部、臍中央の上方1寸、前正中線上。",
     "locationSource": "WHO Standard Acupuncture Point Locations in the Western Pacific Region",
     "indications": [
-      "胸・腹・任脈の走行部に関する疼痛・腫脹・運動制限（共通の学習分類。経穴固有の主治は原資料未照合）",
+      "胸・腹・任脈の走行部に関する疼痛・腫脹・運動制限（経絡の走行部に共通する学習分類）",
       "局所疼痛・循環障害",
       "経脈の気血鬱滞"
     ],
@@ -11121,7 +11121,7 @@ export const ACUPOINTS_MASTER: AcupointMaster[] = [
     "locationDetail": "上腹部、臍中央の上方2寸、前正中線上。",
     "locationSource": "WHO Standard Acupuncture Point Locations in the Western Pacific Region",
     "indications": [
-      "胸・腹・任脈の走行部に関する疼痛・腫脹・運動制限（共通の学習分類。経穴固有の主治は原資料未照合）",
+      "胸・腹・任脈の走行部に関する疼痛・腫脹・運動制限（経絡の走行部に共通する学習分類）",
       "局所疼痛・循環障害",
       "経脈の気血鬱滞"
     ],
@@ -11152,7 +11152,7 @@ export const ACUPOINTS_MASTER: AcupointMaster[] = [
     "locationDetail": "上腹部、臍中央の上方3寸、前正中線上。",
     "locationSource": "WHO Standard Acupuncture Point Locations in the Western Pacific Region",
     "indications": [
-      "胸・腹・任脈の走行部に関する疼痛・腫脹・運動制限（共通の学習分類。経穴固有の主治は原資料未照合）",
+      "胸・腹・任脈の走行部に関する疼痛・腫脹・運動制限（経絡の走行部に共通する学習分類）",
       "局所疼痛・循環障害",
       "経脈の気血鬱滞"
     ],
@@ -11223,7 +11223,7 @@ export const ACUPOINTS_MASTER: AcupointMaster[] = [
     "locationDetail": "上腹部、臍中央の上方5寸、前正中線上。",
     "locationSource": "WHO Standard Acupuncture Point Locations in the Western Pacific Region",
     "indications": [
-      "胸・腹・任脈の走行部に関する疼痛・腫脹・運動制限（共通の学習分類。経穴固有の主治は原資料未照合）",
+      "胸・腹・任脈の走行部に関する疼痛・腫脹・運動制限（経絡の走行部に共通する学習分類）",
       "局所疼痛・循環障害",
       "経脈の気血鬱滞"
     ],
@@ -11286,7 +11286,7 @@ export const ACUPOINTS_MASTER: AcupointMaster[] = [
     "locationDetail": "上腹部、胸骨体下端の下方1寸、臍中央の上方7寸、前正中線上。",
     "locationSource": "WHO Standard Acupuncture Point Locations in the Western Pacific Region",
     "indications": [
-      "胸・腹・任脈の走行部に関する疼痛・腫脹・運動制限（共通の学習分類。経穴固有の主治は原資料未照合）",
+      "胸・腹・任脈の走行部に関する疼痛・腫脹・運動制限（経絡の走行部に共通する学習分類）",
       "局所疼痛・循環障害",
       "経脈の気血鬱滞"
     ],
@@ -11317,7 +11317,7 @@ export const ACUPOINTS_MASTER: AcupointMaster[] = [
     "locationDetail": "前胸部、胸骨体と剣状突起の結合部、前正中線上。",
     "locationSource": "WHO Standard Acupuncture Point Locations in the Western Pacific Region",
     "indications": [
-      "胸・腹・任脈の走行部に関する疼痛・腫脹・運動制限（共通の学習分類。経穴固有の主治は原資料未照合）",
+      "胸・腹・任脈の走行部に関する疼痛・腫脹・運動制限（経絡の走行部に共通する学習分類）",
       "局所疼痛・循環障害",
       "経脈の気血鬱滞"
     ],
@@ -11380,7 +11380,7 @@ export const ACUPOINTS_MASTER: AcupointMaster[] = [
     "locationDetail": "前胸部、第3肋間と同じ高さ、前正中線上。",
     "locationSource": "WHO Standard Acupuncture Point Locations in the Western Pacific Region",
     "indications": [
-      "胸・腹・任脈の走行部に関する疼痛・腫脹・運動制限（共通の学習分類。経穴固有の主治は原資料未照合）",
+      "胸・腹・任脈の走行部に関する疼痛・腫脹・運動制限（経絡の走行部に共通する学習分類）",
       "局所疼痛・循環障害",
       "経脈の気血鬱滞"
     ],
@@ -11409,7 +11409,7 @@ export const ACUPOINTS_MASTER: AcupointMaster[] = [
     "locationDetail": "前胸部、第2肋間と同じ高さ、前正中線上。",
     "locationSource": "WHO Standard Acupuncture Point Locations in the Western Pacific Region",
     "indications": [
-      "胸・腹・任脈の走行部に関する疼痛・腫脹・運動制限（共通の学習分類。経穴固有の主治は原資料未照合）",
+      "胸・腹・任脈の走行部に関する疼痛・腫脹・運動制限（経絡の走行部に共通する学習分類）",
       "局所疼痛・循環障害",
       "経脈の気血鬱滞"
     ],
@@ -11438,7 +11438,7 @@ export const ACUPOINTS_MASTER: AcupointMaster[] = [
     "locationDetail": "前胸部、第1肋間と同じ高さ、前正中線上。",
     "locationSource": "WHO Standard Acupuncture Point Locations in the Western Pacific Region",
     "indications": [
-      "胸・腹・任脈の走行部に関する疼痛・腫脹・運動制限（共通の学習分類。経穴固有の主治は原資料未照合）",
+      "胸・腹・任脈の走行部に関する疼痛・腫脹・運動制限（経絡の走行部に共通する学習分類）",
       "局所疼痛・循環障害",
       "経脈の気血鬱滞"
     ],
@@ -11467,7 +11467,7 @@ export const ACUPOINTS_MASTER: AcupointMaster[] = [
     "locationDetail": "前胸部、胸骨角の中央、天突の下方1寸、前正中線上。",
     "locationSource": "WHO Standard Acupuncture Point Locations in the Western Pacific Region",
     "indications": [
-      "胸・腹・任脈の走行部に関する疼痛・腫脹・運動制限（共通の学習分類。経穴固有の主治は原資料未照合）",
+      "胸・腹・任脈の走行部に関する疼痛・腫脹・運動制限（経絡の走行部に共通する学習分類）",
       "局所疼痛・循環障害",
       "経脈の気血鬱滞"
     ],
@@ -11496,7 +11496,7 @@ export const ACUPOINTS_MASTER: AcupointMaster[] = [
     "locationDetail": "前頸部、頸切痕の中央、前正中線上。",
     "locationSource": "WHO Standard Acupuncture Point Locations in the Western Pacific Region",
     "indications": [
-      "首・肩・任脈の走行部に関する疼痛・腫脹・運動制限（共通の学習分類。経穴固有の主治は原資料未照合）",
+      "首・肩・任脈の走行部に関する疼痛・腫脹・運動制限（経絡の走行部に共通する学習分類）",
       "局所疼痛・循環障害",
       "経脈の気血鬱滞"
     ],
@@ -11527,7 +11527,7 @@ export const ACUPOINTS_MASTER: AcupointMaster[] = [
     "locationDetail": "前頸部、舌骨体の上方、舌骨上窩の陥凹部、前正中線上。",
     "locationSource": "WHO Standard Acupuncture Point Locations in the Western Pacific Region",
     "indications": [
-      "首・肩・任脈の走行部に関する疼痛・腫脹・運動制限（共通の学習分類。経穴固有の主治は原資料未照合）",
+      "首・肩・任脈の走行部に関する疼痛・腫脹・運動制限（経絡の走行部に共通する学習分類）",
       "局所疼痛・循環障害",
       "経脈の気血鬱滞"
     ],
@@ -11558,7 +11558,7 @@ export const ACUPOINTS_MASTER: AcupointMaster[] = [
     "locationDetail": "顔面部、オトガイ唇溝の中央、前正中線上。",
     "locationSource": "WHO Standard Acupuncture Point Locations in the Western Pacific Region",
     "indications": [
-      "頭部・顔面・任脈の走行部に関する疼痛・腫脹・運動制限（共通の学習分類。経穴固有の主治は原資料未照合）",
+      "頭部・顔面・任脈の走行部に関する疼痛・腫脹・運動制限（経絡の走行部に共通する学習分類）",
       "局所疼痛・循環障害",
       "経脈の気血鬱滞"
     ],

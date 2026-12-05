@@ -10,6 +10,9 @@ import AcupointNameGuide from "./AcupointNameGuide";
 import AcupointReferences from "./AcupointReferences";
 import AcupointResearch from "./AcupointResearch";
 import AcupointSelfCare from "./AcupointSelfCare";
+import AcupointSelfPress from "./AcupointSelfPress";
+import AcupointGuideNotes from "./AcupointGuideNotes";
+import { ATLAS_SELF_CARE } from "@/data/tsubo/atlas/selfCare";
 import { AcupointCareAndResearch, AcupointLocationDetails, AcupointLocationRows, AcupointTopic } from "./AcupointTopics";
 import { AcupointTraditionalUses } from "./AcupointUses";
 import WhoPointLocation from "./WhoPointLocation";
@@ -102,6 +105,8 @@ export default function AcupointAtlasArticle({ point, article, marker, meridianP
           {article.selfCare.length > 0 && <Paragraphs paragraphs={article.selfCare} />}
         </AcupointCautions>
         <AcupointSelfCare code={point.codeLower} />
+        <AcupointGuideNotes code={point.codeLower} />
+        {!ATLAS_SELF_CARE[point.codeLower]?.length && <AcupointSelfPress code={point.codeLower} />}
         <AcupointResearch point={point} anchorId={hasTraditional ? "acupoint-study-overview" : undefined}
           context={researchNotes && { title: "出典に挙げた研究", paragraphs: researchNotes }} />
       </AcupointCareAndResearch>

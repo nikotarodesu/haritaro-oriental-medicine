@@ -3,10 +3,10 @@ import Link from 'next/link';
 import SymptomsIndexClient from '@/components/symptoms/SymptomsIndexClient';
 import { ArrowRight, ShieldCheck } from 'lucide-react';
 import { SYMPTOMS, SYMPTOM_GUIDANCE_SCOPE } from '@/data/symptomData';
-import { pageSocialMetadata, SITE_NAME } from '@/config/seo';
+import { pageSocialMetadata, seriesPageTitle } from '@/config/seo';
 import { getSymptomsIndexJsonLd, symptomGuideSummary } from '@/utils/symptomGuides';
 
-const title = "症状別ガイド｜受診の目安と症状の記録例｜" + SITE_NAME;
+const title = seriesPageTitle("症状別ガイド｜受診の目安と症状の記録例", "dictionary");
 const description = `頭痛、不眠、腰痛など${SYMPTOMS.length}の症状別ガイド。受診の目安と、いつから・どこが・どんなときにつらいかを伝える記録例を掲載しています。`;
 
 export const metadata: Metadata = {
@@ -35,6 +35,11 @@ export default function SymptomsPage() {
         <Link href="/safety" className="symptoms-safety-link ui-text-link"><ShieldCheck size={19} aria-hidden="true" />受診の目安と鍼灸の安全性<ArrowRight size={16} aria-hidden="true" /></Link>
       </header>
       <SymptomsIndexClient guides={guides} />
+      <section aria-labelledby="symptoms-index-guide" className="space-y-2">
+        <h2 id="symptoms-index-guide" className="text-lg font-bold">症状からツボを探す</h2>
+        <p className="leading-relaxed">受診の目安を知りたいときはこのガイド、症状に関わるツボを伝統資料から探したいときは症状別索引が向いています。</p>
+        <Link href="/tsubo/symptoms" className="ui-text-link inline-flex min-h-11 items-center">伝統資料に載るツボを症状別に見る<ArrowRight size={16} aria-hidden="true" /></Link>
+      </section>
       <nav aria-label="受診と学習の案内" className="atlas-directory-actions">
         <Link href="/tsubo#tsubo-search" className="ui-text-link inline-flex min-h-11 items-center">ツボ図鑑で名前や場所を調べる</Link>
         <Link href="/clinical#chief-complaints" className="ui-text-link inline-flex min-h-11 items-center">症状別の臨床演習ガイド（鍼灸学生・鍼灸師向け）</Link>

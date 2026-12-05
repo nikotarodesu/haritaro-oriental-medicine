@@ -26,7 +26,7 @@ import { Tsubo } from "@/types/oriental";
 const EDUCATIONAL_NOTE_CODES = new Set(['li4', 'pc6', 'st36', 'lr3', 'sp6']);
 function getPublicClinicalNote(point: AcupointMaster): string {
   if (EDUCATIONAL_NOTE_CODES.has(point.codeLower)) return DETAILED_ACUPOINTS[point.codeLower].clinicalNote;
-  return '伝統的な主治は学習上の関連例です。個人への治療効果・適応・施術方法は、この分類から判断できません。未照合の作用機序・即効性・配穴や施術手順の解説は掲載を保留しています。';
+  return '伝統的な主治は学習上の関連例です。個人への治療効果・適応・施術方法は、この分類から判断できません。';
 }
 
 export * from "./types";

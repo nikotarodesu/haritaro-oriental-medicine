@@ -73,7 +73,7 @@ function article(code: FootCode, copy: Copy): AcupointAtlasArticle {
     relatedPoints: copy.compare,
     sources: [
       { name: `WHO西太平洋地域事務局『WHO標準経穴部位』p.${pdfPage - 9}（PDF）`, url: `${who}#page=${pdfPage}`,
-        scope: `${copy.name}の標準部位と、骨・腱・関節の位置関係を照合。` },
+        scope: `${copy.name}の標準部位と、骨・腱・関節の位置関係をWHOの資料で確認。` },
       careSource, injurySource, ...(copy.sources ?? []),
     ],
     illustration: {
@@ -322,7 +322,7 @@ export const footArticles = {
     lead: "足通谷（あしつうこく・BL66）は、小指の付け根から少し爪へ向かったところにあるツボです。皮膚の縁を探すときは、爪からも足の甲からも離れすぎず、指の曲がる根元を確かめます。",
     find: "足の甲側から小指の付け根を見つけ、横から同じ場所を見ます。小指が折れ曲がる関節から、爪の方向へ少しだけ進みます。小指の中でも、隣の指から離れた外側の面を見ます。",
     distinguish: "関節をはさんでかかと側に移ると束骨。小指の爪の角まで進むと至陰です。足通谷の目印は爪ではなく、付け根の関節より少し指先側の皮膚の縁にあります。",
-    context: "「通谷」と付く経穴は足以外にもあります。索引で名前を照合するときは、足の小指の足通谷（BL66）か、腹部にある腹通谷（KI20）かを、部位とコードで確かめられます。",
+    context: "「通谷」と付く経穴は足以外にもあります。索引で名前を見比べるときは、足の小指の足通谷（BL66）か、腹部にある腹通谷（KI20）かを、部位とコードで確かめられます。",
     expert: `WHO標準では第5中足趾節関節より指先・外側のくぼみ、赤白肉際です。第5中足趾節関節は、小指と甲の骨の継ぎ目です。${skinBorder}`,
     compare: [{ code: "BL65", text: "束骨は同じ関節よりかかと側です。" }, { code: "BL67", text: "同じ小指にある至陰は爪の根元にあります。" }],
   }),

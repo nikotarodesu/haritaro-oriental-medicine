@@ -6,6 +6,7 @@ import { CLINICAL_CASES, CLINICAL_CASE_SCOPE, CLINICAL_CASE_SAFETY_GUIDANCE } fr
 import { CASE_STUDY_ORDER } from "@/data/cases/caseStudyCatalog";
 import { buildSimulatorUrlFromCase, getCaseSimulatorPreset } from "@/data/cases/caseSimulatorMapping";
 import CaseStudyViewer from "@/components/cases/CaseStudyViewer";
+import ContentEndAd from "@/components/ads/ContentEndAd";
 import PageBreadcrumb from "@/components/design/PageBreadcrumb";
 import { SERIES } from "@/config/series";
 import { KNEE_RESEARCH_HREF, MIGRAINE_RESEARCH_HREF } from "@/config/acupunctureLearning";
@@ -136,6 +137,7 @@ export default async function CaseDetailPage({ params }: Props) {
       {relatedGuide && <nav aria-label="症例に関連するガイド" className="reader-navigation">
         <Link href={symptomGuidePath(relatedGuide)} className="page-secondary-action">{relatedGuide.title}で受診の目安と相談時に伝えることを読む</Link>
       </nav>}
+      <ContentEndAd key={id} />
     </div>
   );
 }

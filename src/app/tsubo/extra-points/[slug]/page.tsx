@@ -109,7 +109,7 @@ export default async function ExtraPointPage({ params }: Props) {
         <AcupointLocationRows>
           <AcupointLocationDetails>
             <p><a href={positionSource.href} className="atlas-source-link">{positionSource.title}（PDF）</a></p>
-            <p>{positionSource.note} 照合日 <time dateTime={positionSource.checkedAt}>{positionSource.checkedAt}</time></p>
+            <p>{positionSource.note}</p>
           </AcupointLocationDetails>
           {anatomySection && (
             <RegionalPointAnatomy
@@ -159,7 +159,7 @@ export default async function ExtraPointPage({ params }: Props) {
         <ul className={styles.sources}>
           <li>
             <a href={nameSource.href}>{nameSource.title}<ExternalLink size={15} aria-hidden="true" /></a>
-            <p>{nameSource.note} 照合日 <time dateTime={nameSource.checkedAt}>{nameSource.checkedAt}</time></p>
+            <p>{nameSource.note}</p>
           </li>
         </ul>
         <p className={styles.revision}>更新 <time dateTime={EXTRA_POINTS_REVISED_AT}>{EXTRA_POINTS_REVISED_AT}</time></p>

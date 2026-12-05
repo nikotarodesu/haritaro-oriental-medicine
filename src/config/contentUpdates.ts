@@ -256,6 +256,7 @@ export const PAGE_REVISIONS: Record<string, string> = {
   // Public teaching diagrams were added or revised throughout the lecture catalog.
   ...Object.fromEntries(CURRICULUM_CHAPTERS_META.flatMap(chapter => chapter.lectureIds.map(id => [`/curriculum/${id}`, '2026-11-20']))),
   '/tsubo/basics/bone-cun': ACUPOINT_MEASUREMENT_REVISED_AT,
+  '/tsubo/basics': '2026-12-05',
   '/symptoms': SYMPTOM_GUIDES_REVISED_AT,
   ...Object.fromEntries([
     '/about', '/articles', '/contact', '/editorial-policy', '/glossary', '/kikei', '/library',

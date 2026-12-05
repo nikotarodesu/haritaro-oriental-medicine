@@ -22,9 +22,9 @@ export default function AcupointReferences({ point, editorialLinks, sources, sou
               <li key={url}>{scope}{" "}<a href={url} className="atlas-source-link">{name}</a></li>
             ))}
           </ul>
-          <AuthorSupervisorCard pointLocationChecked />
         </section>
       </HashTargetDetails>
+      <AuthorSupervisorCard pointLocationChecked />
     </div>
   );
 }

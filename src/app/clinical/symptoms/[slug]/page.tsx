@@ -10,6 +10,7 @@ import { pageSocialMetadata, seriesPageTitle } from '@/config/seo';
 import { PATTERN_AGREEMENT_HREF, SYMPTOM_RESEARCH_LINKS } from '@/config/acupunctureLearning';
 import { readingPartHref } from '@/data/publicLectures/readingUnitCatalog';
 import { SYMPTOM_LEARNING_RESOURCES } from '@/utils/symptomGuides';
+import { ACUPOINT_LOOKUP } from '@/data/acupointLookup';
 import { ArrowLeft, ArrowRight, ClipboardList, GitCompareArrows, NotebookPen, RefreshCw } from 'lucide-react';
 
 const guideSections = [
@@ -38,6 +39,9 @@ export default async function Page({ params }: Props) {
     : slug === 'headache' ? SYMPTOM_RESEARCH_LINKS['headache-stiff-neck'] : undefined;
   const publicGuide = Object.entries(SYMPTOM_LEARNING_RESOURCES).find(([, guide]) => guide.clinicalSlug === slug);
   const patterns = item.patternIds.map(id => CLINICAL_PATTERNS.find(candidate => candidate.id === id)!);
+  const relatedPoints = [...new Map(patterns.flatMap(pattern => pattern.points).map(point => [point.code.toUpperCase(), point])).values()]
+    .map(point => ({ ...point, info: ACUPOINT_LOOKUP.find(entry => entry.code === point.code.toUpperCase()) }))
+    .filter(point => point.info);
   const patternLectures = new Map<string, string[]>();
   for (const pattern of patterns) {
     const href = readingPartHref(pattern.lectureId);
@@ -81,8 +85,23 @@ export default async function Page({ params }: Props) {
       </nav>
     </section>
     <section id="record" className="page-section space-y-3"><h2 className="page-section-heading">3. ツボを組み合わせる理由を残す</h2><p className="leading-relaxed">{item.recordPrompt}</p><Link className="page-secondary-action" href="/tsubo">候補にしたツボの位置と分類を調べる<ArrowRight aria-hidden="true" /></Link></section>
+    {relatedPoints.length > 0 && (
+      <section id="points" className="page-section space-y-3">
+        <h2 className="page-section-heading">4. 関連するツボ</h2>
+        <p className="text-sm leading-relaxed">候補の証で例に挙げたツボです。位置と目印は図鑑の各ページで確認できます。</p>
+        <div className="page-link-grid">
+          {relatedPoints.map(point => (
+            <section className="page-link-card page-link-card--stack !gap-2" key={point.code}>
+              <h3><Link href={`/tsubo/${point.info!.id}`} className="ui-text-link">{point.info!.name}（{point.info!.code}）</Link></h3>
+              <p>{point.purpose}。{point.condition}。</p>
+              <p className="text-sm">{point.info!.locationSimple}</p>
+            </section>
+          ))}
+        </div>
+      </section>
+    )}
     <section id="review" className="page-section space-y-3">
-      <h2 className="page-section-heading">4. 次回の問診で比べること</h2>
+      <h2 className="page-section-heading">5. 次回の問診で比べること</h2>
       <InlineConceptFigure figure={{ ...item.review, id: `review-${slug}`, layout: item.review.graphic === 'timeline' ? 'steps' : 'compare' }} />
       <p>症状が元に戻ったときや新しい症状が出たときは、いつ、何をしていたかを聞き直します。</p>
       <Link className="page-secondary-action" href={readingPartHref(item.lectureId)}>この症状に関係する四診の講義へ<ArrowRight aria-hidden="true" /></Link>

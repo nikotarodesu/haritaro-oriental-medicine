@@ -5,8 +5,6 @@ import { getWhoMeasurements, measurementUnits } from "@/data/tsubo/atlas/whoMeas
 import WhoMeasurementFigures from "./WhoMeasurementFigures";
 
 const guide = "/tsubo/basics/bone-cun";
-const recentSourceChecks = new Set(["lu7", "li4", "st36", "bl40", "cv24"]);
-const sourceCheckedAt = "2026-11-25";
 
 export default function WhoPointLocation({ code, pointName }: { code: string; pointName: string }) {
   const location = whoLocations[code];
@@ -39,7 +37,6 @@ export default function WhoPointLocation({ code, pointName }: { code: string; po
         位置の出典は WHO西太平洋地域事務局『WHO標準経穴部位』（2008年、2009年改訂再版）です。{" "}
         <a className="atlas-source-link" href={`${WHO_ATLAS_PDF}#page=${page}`}>WHO原本 p.{page - 9}（PDFの{page}ページ目）</a>{" "}
         <a className="atlas-source-link" href={WHO_ATLAS_CATALOG}>WHOの書誌情報</a>
-        {recentSourceChecks.has(code) && <>（該当ページ照合 <time dateTime={sourceCheckedAt}>{sourceCheckedAt}</time>）</>}
       </p>
     </section>
   );

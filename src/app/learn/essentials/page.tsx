@@ -10,7 +10,7 @@ import { readingPartHref, readingUnits } from "@/data/publicLectures/readingUnit
 const path = "/learn/essentials";
 const heading = "東洋医学の要点";
 const title = seriesPageTitle(heading, "reading");
-const description = "陰陽、気・血・津液、経絡などの基本を、身近な例と図で確かめられます。";
+const description = "陰陽、気・血・津液、経絡などの基本を、身近な例と図で確かめられます。東洋医学の要点だけを短くまとめた入門ページです。";
 
 export const metadata: Metadata = {
   title,

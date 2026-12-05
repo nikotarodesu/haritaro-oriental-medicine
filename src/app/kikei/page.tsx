@@ -15,6 +15,7 @@ import { KIKEI_VESSELS, HACHIMYAKU_PAIRS, type HachimyakuPair } from "@/data/kik
 import { collectionPageJsonLd, pageSocialMetadata, seriesPageTitle } from "@/config/seo";
 import KikeiEvidenceNote from "@/components/kikei/KikeiEvidenceNote";
 import HashTargetDetails from "@/components/common/HashTargetDetails";
+import ContentEndAd from "@/components/ads/ContentEndAd";
 
 const pageTitle = seriesPageTitle("奇経八脈の流注図と八脈交会穴", "reading");
 const pageDescription = "督脈・任脈など奇経八脈が体のどこを通るとされるかを図で確認できます。八脈交会穴は、手と足のツボを一つずつ組にした四つの組み合わせを紹介します。";
@@ -144,6 +145,7 @@ export default function KikeiIndexPage() {
             <KikeiEvidenceNote />
           </HashTargetDetails>
         </section>
+        <ContentEndAd />
       </div>
     </div>
   );

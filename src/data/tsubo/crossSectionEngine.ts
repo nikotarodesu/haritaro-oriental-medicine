@@ -1134,7 +1134,7 @@ export function generateCrossSectionModel(point: AcupointMaster): CrossSectionMo
         author: "World Health Organization",
         url: "https://iris.who.int/bitstream/handle/10665/353407/9789290613831-eng.pdf",
         confirmationStatus: "pending_source_review",
-        unconfirmedOrReserved: "この経穴の体表位置の個別照合は進行中。断面形状・組織深度の根拠には使用しません。",
+        unconfirmedOrReserved: "断面図は体表位置の目安を示す模式図です。組織の深さの根拠には使いません。",
       },
       {
         title: "鍼灸安全対策ガイドライン2025年版（改訂第2版）",

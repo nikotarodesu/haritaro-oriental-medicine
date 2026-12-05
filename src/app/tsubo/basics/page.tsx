@@ -1,0 +1,68 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+import { ArrowRight } from "lucide-react";
+import PageIntro from "@/components/design/PageIntro";
+import { pageSocialMetadata, seriesPageTitle } from "@/config/seo";
+import { KEY_POINT_TYPES_GUIDE } from "@/data/tsubo/keyPointTypes";
+import { TSUBO_SYMPTOM_INDEX_PATH, TSUBO_SYMPTOM_INDEX_TITLE } from "@/data/tsubo/atlas/traditionalSymptomIndex";
+
+const path = "/tsubo/basics";
+const title = seriesPageTitle("ツボ図鑑の読み方｜寸の測り方・要穴・症状別索引", "dictionary");
+const description = "ツボ図鑑の読み方の入口です。寸の測り方（骨度法・指寸）、要穴の分類、症状別索引、近いツボの比べ方への案内をまとめています。";
+
+export const metadata: Metadata = {
+  title,
+  description,
+  ...pageSocialMetadata(title, description, path),
+  alternates: { canonical: path },
+};
+
+const GUIDES = [
+  {
+    href: "/tsubo/basics/bone-cun",
+    title: "寸の測り方",
+    description: "骨度法・指寸・指幅など、ツボの位置を示す「寸」の測り方を図で解説します。",
+  },
+  {
+    href: KEY_POINT_TYPES_GUIDE,
+    title: "要穴の分類",
+    description: "五輸穴・原穴など、経穴を役割で分ける伝統的な分類の読み方です。",
+  },
+  {
+    href: TSUBO_SYMPTOM_INDEX_PATH,
+    title: TSUBO_SYMPTOM_INDEX_TITLE,
+    description: "症状に関わるツボを、伝統資料の記載と出典から探せます。",
+  },
+  {
+    href: "/tsubo/compare",
+    title: "ツボを比べる",
+    description: "近い場所にあるツボ同士の位置の違いを見比べられます。",
+  },
+  {
+    href: "/tsubo/pairs",
+    title: "伝統的な配穴例",
+    description: "古典や教材に載るツボの組み合わせの例を一覧で見られます。",
+  },
+] as const;
+
+export default function TsuboBasicsPage() {
+  return (
+    <div className="page-layout page-layout--reading space-y-7">
+      <PageIntro title="ツボ図鑑の読み方" description="図鑑の各ページに出てくる測り方・分類・比べ方の入口をまとめました。" art="points" compact />
+      <ul className="page-link-grid">
+        {GUIDES.map(guide => (
+          <li key={guide.href}>
+            <Link href={guide.href} className="page-link-card">
+              <div className="flex-1">
+                <h3>{guide.title}</h3>
+                <p>{guide.description}</p>
+              </div>
+              <ArrowRight size={20} aria-hidden="true" />
+            </Link>
+          </li>
+        ))}
+      </ul>
+      <p><Link href="/tsubo" className="ui-text-link">ツボ図鑑トップへ戻る</Link></p>
+    </div>
+  );
+}

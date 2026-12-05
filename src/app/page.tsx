@@ -53,6 +53,11 @@ export default function HomePage() {
             <span>症状から受診の目安を探す</span>
             <ArrowRight size={18} aria-hidden="true" />
           </Link>
+          <Link href="/diagnosis" className="platform-general-guide">
+            <span className="platform-general-label">学習用</span>
+            <span>気血水の体質チェック（12の質問）</span>
+            <ArrowRight size={18} aria-hidden="true" />
+          </Link>
         </div>
       </section>
 

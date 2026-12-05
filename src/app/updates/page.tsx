@@ -6,7 +6,7 @@ import PageIntro from '@/components/design/PageIntro';
 import { ArrowUpRight } from 'lucide-react';
 
 const title = seriesPageTitle('更新情報', "reading");
-const description = 'はり太郎のサービス変更と教材改訂のお知らせです。';
+const description = 'はり太郎のサービス変更と教材改訂のお知らせです。会員制の終了などサービスの変更と、講義・ツボ図鑑の改訂履歴を時系列で確認できます。';
 const path = '/updates';
 export const metadata: Metadata = {
   title, description, alternates: { canonical: path },

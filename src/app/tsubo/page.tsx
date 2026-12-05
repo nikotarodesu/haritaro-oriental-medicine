@@ -52,6 +52,7 @@ const DESCRIPTION = "全361穴を名前・部位・経絡から探せます。�
 export default function TsuboPage() {
   const guideLinks = (
     <nav aria-label="ツボ図鑑の資料とガイド" className="atlas-directory-actions atlas-directory-guides">
+      <Link href="/tsubo/basics" className="atlas-text-action">図鑑の読み方</Link>
       <Link href={ACUPOINT_NAME_INDEX_PATH} className="atlas-text-action">漢字から探す</Link>
       <Link href="/tsubo/basics/bone-cun" className="atlas-text-action"><Ruler size={17} aria-hidden="true" />寸の測り方</Link>
       <Link href={ACUPUNCTURE_GUIDE.href} className="atlas-text-action"><BookOpen size={17} aria-hidden="true" />{ACUPUNCTURE_GUIDE.label}</Link>

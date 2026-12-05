@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import { Metadata } from "next";
 import { KIKEI_VESSELS } from "@/data/kikeiData";
 import KikeiDetailClient from "@/components/kikei/KikeiDetailClient";
+import ContentEndAd from "@/components/ads/ContentEndAd";
 import { pageSocialMetadata, seriesPageTitle } from "@/config/seo";
 
 interface Props {
@@ -44,5 +45,12 @@ export default async function KikeiDetailPage({ params }: Props) {
     notFound();
   }
 
-  return <KikeiDetailClient vessel={vessel} />;
+  return (
+    <>
+      <KikeiDetailClient vessel={vessel} />
+      <div className="page-layout page-layout--reading">
+        <ContentEndAd key={slug} />
+      </div>
+    </>
+  );
 }

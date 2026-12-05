@@ -8,7 +8,7 @@ import { PAPERS_DATABASE, VERIFIED_PAPERS } from '@/data/references/papersData';
 import { CLASSICAL_TEXTS } from '@/data/classicalTextsData';
 const title = seriesPageTitle("医学記述・出典の確認方針", "reading");
 
-export const metadata: Metadata = { title, description: '書誌の照合、研究結果の解釈、専門家による監修の状況を分けて公開します。', ...pageSocialMetadata(title, '書誌の照合、研究結果の解釈、専門家による監修の状況を分けて公開します。', '/editorial-policy'), alternates: { canonical: '/editorial-policy' } };
+export const metadata: Metadata = { title, description: '論文や古典の書誌の確認、研究結果の解釈、専門家による監修の状況を分けて公開します。記述ごとに何を確認したかが分かります。', ...pageSocialMetadata(title, '論文や古典の書誌の確認、研究結果の解釈、専門家による監修の状況を分けて公開します。記述ごとに何を確認したかが分かります。', '/editorial-policy'), alternates: { canonical: '/editorial-policy' } };
 export default function EditorialPolicyPage() {
   const checkedPapers = VERIFIED_PAPERS.filter(paper => paper.claimsStatus === 'source-checked');
   return <div className="page-layout page-layout--reading space-y-7 leading-relaxed">

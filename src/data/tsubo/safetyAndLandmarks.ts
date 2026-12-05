@@ -412,9 +412,9 @@ export function generateFaqLocationAnswer(point: {
 
   let locationText = "";
   if (isEssentiallySame) {
-    locationText = `「${point.name}（${point.code}）」の体表位置は、標準取穴の学習資料に基づき「${cleanDetail}」と記載しています。個別の原典照合は進行中です。`;
+    locationText = `「${point.name}（${point.code}）」の体表位置は、標準取穴の学習資料に基づき「${cleanDetail}」と記載しています。`;
   } else {
-    locationText = `「${point.name}（${point.code}）」の位置の目安は「${cleanSimple}」。標準取穴の学習資料では「${cleanDetail}」と記載しています。個別の原典照合は進行中です。`;
+    locationText = `「${point.name}（${point.code}）」の位置の目安は「${cleanSimple}」。標準取穴の学習資料では「${cleanDetail}」と記載しています。`;
   }
 
   // 触診ランドマーク

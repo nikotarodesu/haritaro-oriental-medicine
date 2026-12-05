@@ -54,7 +54,7 @@ function forearmSource(pdfPage: number) {
   return {
     name: `WHO西太平洋地域事務局『WHO標準経穴部位』p.${pdfPage - 9}（PDF）`,
     url: `${WHO_URL}#page=${pdfPage}`,
-    scope: "2026年11月18日、手首のしわと腱を基準にした標準部位を照合。",
+    scope: "手首のしわと腱を基準にした標準部位をWHOの資料で確認。",
   };
 }
 

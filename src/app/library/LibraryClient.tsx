@@ -342,7 +342,7 @@ export default function LibraryClient() {
                         <div className="space-y-4">
                           {!imageChecked && (
                             <div>
-                              <span className="text-sm font-bold text-[#737C77] dark:text-[#8899A6] block mb-0.5">掲載条文（原典との一致は未確認）：</span>
+                              <span className="text-sm font-bold text-[#737C77] dark:text-[#8899A6] block mb-0.5">掲載条文：</span>
                               <p className="font-serif text-base text-[#232826] dark:text-[#FAF8F5] leading-relaxed break-words">
                                 {classic.originalPublicationStatus === 'withheld_pending_verification' ? '原文を読みたいときは、下の参照先から確認できます。' : classic.original}
                               </p>
@@ -358,14 +358,14 @@ export default function LibraryClient() {
                           )}
                           {quotation && (
                             <section className="border-t border-[#EFE8D8]/70 dark:border-[#25323E] pt-3 space-y-2" aria-label="引用と出典">
-                              <h4 className="text-sm font-bold text-[#1E3D34] dark:text-[#74BA9E]">{imageChecked ? '刊本画像で照合した引用' : '電子本文からの引用（底本画像は未確認）'}</h4>
+                              <h4 className="text-sm font-bold text-[#1E3D34] dark:text-[#74BA9E]">{imageChecked ? '刊本画像で確認した引用' : '電子本文からの引用'}</h4>
                               <blockquote className="font-serif text-base leading-relaxed break-words">{quotation.text}</blockquote>
                               <details className="text-sm leading-relaxed">
                                 <summary className="min-h-11 py-2 font-bold cursor-pointer">資料・版・頁の詳細</summary>
                                 <dl className="space-y-2">
                                   <div><dt className="inline font-bold">資料・該当箇所：</dt><dd className="inline">{quotation.sourceTitle} — {quotation.section}</dd></div>
-                                  <div><dt className="inline font-bold">版情報：</dt><dd className="inline">{quotation.edition || '未確認'}</dd></div>
-                                  <div><dt className="inline font-bold">頁標識：</dt><dd className="inline">{quotation.page || '未確認'}</dd></div>
+                                  <div><dt className="inline font-bold">版情報：</dt><dd className="inline">{quotation.edition || '資料に記載がありません'}</dd></div>
+                                  <div><dt className="inline font-bold">頁標識：</dt><dd className="inline">{quotation.page || '資料に記載がありません'}</dd></div>
                                   <div><dt className="inline font-bold">{imageChecked ? '刊本画像の確認日：' : '電子本文の確認日：'}</dt><dd className="inline">{quotation.checkedAt}</dd></div>
                                 </dl>
                               </details>
@@ -383,7 +383,7 @@ export default function LibraryClient() {
                           </div>
                           {classic.verificationNote && <div className="border-t border-[#EFE8D8]/70 dark:border-[#25323E] pt-3 text-base leading-relaxed text-[#A83629] dark:text-[#F2A99F]">
                             <p>{classic.verificationNote}</p>
-                            {classic.comparisonSourceUrl && <a href={classic.comparisonSourceUrl} target="_blank" rel="noopener noreferrer" className="mt-1 inline-flex min-h-11 items-center underline">照合に使用した比較資料</a>}
+                            {classic.comparisonSourceUrl && <a href={classic.comparisonSourceUrl} target="_blank" rel="noopener noreferrer" className="mt-1 inline-flex min-h-11 items-center underline">比較した資料</a>}
                           </div>}
                         </div>
 
