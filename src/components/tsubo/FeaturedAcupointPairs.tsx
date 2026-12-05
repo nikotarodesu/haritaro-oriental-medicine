@@ -1,14 +1,13 @@
 import type { ReactNode } from "react";
 import { ArrowRight } from "lucide-react";
-import Link from "next/link";
-import HashTargetDetails from "@/components/common/HashTargetDetails";
 import { getAcupointByCode } from "@/data/tsubo";
 import { ATLAS_ARTICLES } from "@/data/tsubo/atlas/articles";
 import { ACUPOINT_PAIRS_PATH, FEATURED_ACUPOINT_PAIRS_ANCHOR, featuredPairAnchor, featuredPairPreview, getFeaturedPairs, type FeaturedPair } from "@/data/tsubo/atlas/featuredPairs";
 import { ATLAS_POINT_MARKERS } from "@/data/tsubo/atlas/markers";
 import type { AcupointMaster } from "@/data/tsubo/types";
 import { normalizeSearchText } from "@/utils/search";
-import AcupointPairDirectory, { PairComparisonLink } from "./AcupointPairDirectory";
+import AcupointPairDirectory from "./AcupointPairDirectory";
+import PairCardClient, { type PairCardData, type PairCardPointData } from "./PairCardClient";
 import PointPenPortrait, { hasPointPenPortrait } from "./PointPenPortrait";
 import { PointAtlasThumbnail } from "./atlas/PointAtlasDiagrams";
 import styles from "./FeaturedAcupointPairs.module.css";
@@ -19,33 +18,24 @@ const evidenceGroups = [
   { id: "classical-texts", label: "古典に出てくる組み合わせ", shortLabel: "古典", countUnit: "組", kind: "classic" },
   { id: "similar-names", label: "名前が似ているツボ", shortLabel: "似た名前", countUnit: "件", kind: "name" },
 ] as const;
-const evidenceLabel = {
-  name: "名前と位置の違い",
-  classic: "古典での使われ方",
-  research: "調べたこと",
-  observational: "診療録での使用例",
-};
-
-function PairPointLink({ point }: { point: AcupointMaster }) {
+function pairPointData(point: AcupointMaster): PairCardPointData {
   const marker = ATLAS_POINT_MARKERS[point.codeLower];
   const illustration = ATLAS_ARTICLES[point.codeLower]?.illustration;
 
-  return (
-    <Link className={styles.point} href={`/tsubo/${point.codeLower}#acupoint-location`} prefetch={false}>
-      <span className={`${styles.figure} atlas-figure`} aria-hidden="true">
-        {hasPointPenPortrait(point.codeLower) ? <PointPenPortrait code={point.codeLower} sizes="88px" /> : marker && illustration && (
-          <PointAtlasThumbnail point={point} illustration={illustration} marker={marker} />
-        )}
-      </span>
-      <span className={styles.pointLabel}>
-        <strong>{point.name}</strong>
-        <span>{point.code}</span>
-        <ArrowRight size={14} aria-hidden="true" />
-      </span>
-    </Link>
-  );
+  return {
+    codeLower: point.codeLower,
+    name: point.name,
+    code: point.code,
+    figure: hasPointPenPortrait(point.codeLower) ? <PointPenPortrait code={point.codeLower} sizes="88px" /> : marker && illustration ? (
+      <PointAtlasThumbnail point={point} illustration={illustration} marker={marker} />
+    ) : null,
+  };
 }
 
+// Server-side wrapper: resolves the pair's acupoint records and point figures
+// into the serializable PairCardData view model, then lets PairCardClient
+// render the card. This keeps the card's element tree out of the RSC payload
+// (only its data and the small figure nodes are serialized).
 export function PairCard({ pair, compact = false, initiallyOpen, children }: {
   pair: FeaturedPair;
   compact?: boolean;
@@ -56,93 +46,23 @@ export function PairCard({ pair, compact = false, initiallyOpen, children }: {
   const first = getAcupointByCode(firstId);
   const second = getAcupointByCode(secondId);
   if (!first || !second) return null;
-  const hasClassic = pair.details.some(detail => detail.label.includes("古典"));
-  const hasStudy = pair.details.some(detail => !detail.label.includes("古典"));
-  const detailsLabel = hasClassic && hasStudy ? "古典の記述・研究の詳細と出典"
-    : hasClassic ? "古典の記述と出典"
-    : pair.kind === "observational" ? "診療録の詳細と出典"
-    : "研究の詳細と出典";
-  const resultLabel = pair.kind === "observational" ? "記録から分かる範囲"
-    : pair.kind === "research" ? "結果"
-    : hasStudy ? "研究の概要" : "資料から分かる範囲";
-
-  const content = (
-    <>
-      <div className={styles.points}>
-        <PairPointLink point={first} />
-        <PairPointLink point={second} />
-      </div>
-      <PairComparisonLink pairId={pair.id} codes={pair.pointIds} label={`${first.name}と${second.name}の位置を並べて見る`} />
-      {pair.evidenceHighlights && <p>{pair.summary}</p>}
-      <dl className={styles.takeaways}>
-        {pair.evidenceHighlights ? (
-          pair.evidenceHighlights.map(({ label, text }) => (
-            <div key={label}>
-              <dt>{label}</dt>
-              <dd>{text}</dd>
-            </div>
-          ))
-        ) : (
-          <>
-            <div>
-              <dt>{evidenceLabel[pair.kind]}</dt>
-              <dd>{pair.summary}</dd>
-            </div>
-            {pair.evidenceSummary && (
-              <div>
-                <dt>{resultLabel}</dt>
-                <dd>{pair.evidenceSummary}</dd>
-              </div>
-            )}
-          </>
-        )}
-        {pair.limits && (
-          <div className={styles.limits}>
-            <dt>この結果の範囲</dt>
-            <dd>{pair.limits}</dd>
-          </div>
-        )}
-      </dl>
-      {pair.details.length > 0 && (
-        <details className={`${styles.details} atlas-disclosure`}>
-          <summary>{detailsLabel}</summary>
-          <dl className={styles.evidence}>
-            {pair.details.map(({ label, text, sources }) => (
-              <div key={label}>
-                <dt>{label}</dt>
-                <dd>
-                  <p>{text}</p>
-                  {sources.length > 0 && (
-                    <ul className={styles.sources}>
-                      {sources.map(source => (
-                        <li key={source.url}>
-                          <a href={source.url} data-analytics-action="atlas_source">{source.label}</a>
-                        </li>
-                      ))}
-                    </ul>
-                  )}
-                </dd>
-              </div>
-            ))}
-          </dl>
-        </details>
-      )}
-      {children}
-    </>
-  );
-  if (compact) {
-    return (
-      <HashTargetDetails id={featuredPairAnchor(pair.id)} className={`atlas-disclosure atlas-target ${styles.pointRow}`}
-        open={initiallyOpen} summary={<h3>{pair.name}</h3>}>
-        <div className={styles.rowBody}>{content}</div>
-      </HashTargetDetails>
-    );
-  }
+  const data: PairCardData = {
+    id: pair.id,
+    anchor: featuredPairAnchor(pair.id),
+    name: pair.name,
+    kind: pair.kind,
+    pointIds: pair.pointIds,
+    points: [pairPointData(first), pairPointData(second)],
+    summary: pair.summary,
+    evidenceSummary: pair.evidenceSummary,
+    limits: pair.limits,
+    evidenceHighlights: pair.evidenceHighlights,
+    details: pair.details,
+  };
   return (
-    <article className={`${styles.card}${pair.evidenceHighlights ? ` ${styles.featuredCard}` : ""} atlas-target`} id={featuredPairAnchor(pair.id)} tabIndex={-1}>
-      <h3>{pair.name}</h3>
-      {content}
-    </article>
+    <PairCardClient data={data} compact={compact} initiallyOpen={initiallyOpen}>
+      {children}
+    </PairCardClient>
   );
 }
 
