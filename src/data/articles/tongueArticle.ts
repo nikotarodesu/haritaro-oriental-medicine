@@ -28,7 +28,7 @@ export const TONGUE_ARTICLE: Article = {
     },
     { id: "nidcr-dry-mouth", type: "guideline", title: "Dry Mouth（口腔乾燥の公的な患者向け情報）", source: "米国国立歯科・頭蓋顔面研究所（NIDCR）", url: "https://www.nidcr.nih.gov/health-info/dry-mouth", note: "Overview・Causes・Symptoms・Diagnosisを2026年10月2日に確認。伝統的な証の診断精度を検証した研究ではありません。" },
     { id: "nhs-sore-white-tongue", type: "guideline", title: "Sore or white tongue（舌の痛み・白い舌）", source: "英国NHS", url: "https://www.nhs.uk/symptoms/sore-or-white-tongue/", note: "受診の目安と原因の説明を2026年10月2日に確認。舌の見た目だけで自己診断しないよう案内しています。" },
-    { id: "classic-bian-she-zhinan", type: "classic", title: "『辨舌指南』", source: "舌診の伝統的な分類を学ぶ文献", note: "引用する版・巻・該当箇所は専門家による原典照合待ちです。現代医学の病名との同一性の証明に使用しません。" }
+    { id: "classic-bian-she-zhinan", type: "classic", title: "『辨舌指南』", source: "舌診の伝統的な分類を学ぶ文献", note: "引用する版・巻・該当箇所は、原典での確認が済んでいません。現代医学の病名との同一性の証明に使用しません。" }
   ],
   contentMarkdown: `## 1. まず、観察と解釈を分ける
 

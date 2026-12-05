@@ -23,7 +23,7 @@ function referenceStatus(ref: ResolvedReference) {
   if (ref.bibliographyStatus === "conflict") return "書誌情報に不一致あり";
   if (ref.bibliographyStatus === "unverified") return "書誌情報は未確認";
   if (ref.claimsStatus === "source-checked") return "参照箇所を確認";
-  if (ref.bibliographyStatus === "matched") return "書誌情報を照合";
+  if (ref.bibliographyStatus === "matched") return "書誌情報を確認";
 }
 
 export default function ArticleReferences({
@@ -32,7 +32,7 @@ export default function ArticleReferences({
   if (!references?.length) return null;
   const firstStatus = referenceStatus(references[0]);
   const firstDate = references[0].sourceCheckedAt;
-  const commonStatus = references.length > 1 && (firstStatus === "参照箇所を確認" || firstStatus === "書誌情報を照合")
+  const commonStatus = references.length > 1 && (firstStatus === "参照箇所を確認" || firstStatus === "書誌情報を確認")
     && references.every(ref => referenceStatus(ref) === firstStatus) ? firstStatus : undefined;
   const commonDate = references.length > 1 && firstDate && references.every(ref => ref.sourceCheckedAt === firstDate)
     ? firstDate : undefined;

@@ -5,7 +5,8 @@ import PageBreadcrumb from "@/components/design/PageBreadcrumb";
 import { ArrowRight } from "lucide-react";
 import { CLINICAL_CASES } from "@/data/clinicalCasesData";
 import { CASE_STUDY_DESCRIPTORS } from "@/data/cases/caseStudyCatalog";
-import { collectionPageJsonLd } from "@/config/seo";
+import { collectionPageJsonLd, SITE_AUTHOR } from "@/config/seo";
+import { PAGE_REVISIONS, PUBLIC_COPY_REVISED_AT } from "@/config/contentUpdates";
 import { SERIES } from "@/config/series";
 import CaseCatalog from "@/components/cases/CaseCatalog";
 import CaseCourseComparison from "@/components/cases/CaseCourseComparison";
@@ -21,6 +22,7 @@ export default function CasesIndexPage() {
     <div className="page-layout clinical-case-catalog space-y-8 sm:space-y-10">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: collectionPageJsonLd(
         "/cases", title, description, "症例一覧", CLINICAL_CASES.map(({ id, title }) => ({ href: `/cases/${id}`, name: title })),
+        { author: SITE_AUTHOR, dateModified: PAGE_REVISIONS["/cases"] ?? PUBLIC_COPY_REVISED_AT },
       ) }} />
       <PageBreadcrumb items={[{ href: SERIES.practice.href, name: SERIES.practice.shortName }, { href: "/cases", name: title }]} />
 

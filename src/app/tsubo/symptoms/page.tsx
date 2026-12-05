@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import PageBreadcrumb from "@/components/design/PageBreadcrumb";
-import { collectionPageJsonLd, pageSocialMetadata, seriesPageTitle } from "@/config/seo";
+import { collectionPageJsonLd, pageSocialMetadata, seriesPageTitle, SITE_AUTHOR } from "@/config/seo";
+import { ATLAS_READABILITY_REVISED_AT, PAGE_REVISIONS } from "@/config/contentUpdates";
 import { TRADITIONAL_SYMPTOMS, TSUBO_SYMPTOM_INDEX_PATH, TSUBO_SYMPTOM_INDEX_TITLE } from "@/data/tsubo/atlas/traditionalSymptomIndex";
 import SymptomDirectory from "./SymptomDirectory";
 import styles from "./symptom-atlas.module.css";
@@ -31,6 +32,7 @@ export default function TsuboSymptomIndexPage() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: collectionPageJsonLd(
         TSUBO_SYMPTOM_INDEX_PATH, TSUBO_SYMPTOM_INDEX_TITLE, description, "伝統資料に記載された症状",
         TRADITIONAL_SYMPTOMS.map(({ href, label }) => ({ href, name: label })),
+        { author: SITE_AUTHOR, dateModified: PAGE_REVISIONS[TSUBO_SYMPTOM_INDEX_PATH] ?? ATLAS_READABILITY_REVISED_AT },
       ) }} />
       <SymptomDirectory entries={TRADITIONAL_SYMPTOMS.map(({ slug, label, href, points }) => ({ slug, label, href, count: points.length }))} />
     </article>

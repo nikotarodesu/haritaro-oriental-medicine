@@ -366,7 +366,7 @@ export function buildSearchCatalog(): SearchResultItem[] {
         type: "paper",
         title: p.japaneseTitle,
         subtitle: `${p.targetCondition}｜${p.studyDesign}・${p.journal} (${p.year})`,
-        badge: p.claimsStatus === "source-checked" ? "論文：原典要約の照合済み" : "論文：書誌照合済み・解釈確認待ち",
+        badge: p.claimsStatus === "source-checked" ? "論文：原典要約を確認済み" : "論文：書誌を確認済み（解釈の確認はまだ）",
         reviewStatus: p.claimsStatus,
         url: `/library#paper-${p.id}`,
         tags: [

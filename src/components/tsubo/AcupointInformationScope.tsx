@@ -8,11 +8,11 @@ export default function AcupointInformationScope({ code, locationSource, individ
     <h2 className="font-bold text-[#1E3D34] dark:text-[#83BEA8]">情報の出典と確認範囲</h2>
     <p>掲載内容の区分：{individuallyEdited ? '個別編集データあり' : '標準取穴情報'}。編集の区分であり、専門家監修の完了を示すものではありません。</p>
     <dl className="grid gap-3 sm:grid-cols-2">
-      <div><dt className="font-semibold">位置情報の参照元</dt><dd className="mt-1 text-sm leading-relaxed">{locationSource || '経穴マスターデータ。参照資料との照合が必要です。'}</dd></div>
+      <div><dt className="font-semibold">位置情報の参照元</dt><dd className="mt-1 text-sm leading-relaxed">{locationSource || '経穴マスターデータ。参照資料はこのページの出典欄にまとめています。'}</dd></div>
       <div><dt className="font-semibold">断面図の作成方法</dt><dd className="mt-1 text-sm leading-relaxed">{individualModel ? 'この経穴のために個別に編集した教育用模式図' : '部位の分類から組み立てた共通の教育用模式図'}。作成方法の区分であり、個別の画像検証や査読の完了を意味しません。</dd></div>
     </dl>
     {verifiedLocation && <div data-verified-point-location className="space-y-2 border-l-2 border-[#8CAA99] pl-3 text-sm leading-relaxed">
-      <p>標準位置の記述を本文照合済み：{verifiedLocation.sourcePage} ／ 資料確認日：<time dateTime={verifiedLocation.sourceCheckedAt}>{verifiedLocation.sourceCheckedAt}</time></p>
+      <p>標準位置の記述は、次の資料の本文で確認しています：{verifiedLocation.sourcePage} ／ 資料確認日：<time dateTime={verifiedLocation.sourceCheckedAt}>{verifiedLocation.sourceCheckedAt}</time></p>
       <p>{verifiedLocation.note}</p>
       <a href={verifiedLocation.sourceUrl} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center underline underline-offset-4">WHO原資料の該当ページを開く</a>
     </div>}

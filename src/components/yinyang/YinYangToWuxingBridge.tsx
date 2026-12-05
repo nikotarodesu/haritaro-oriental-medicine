@@ -119,7 +119,7 @@ export default function YinYangToWuxingBridge({ onNextLecture }: Props) {
         </div>
       </div>
       <figcaption className="relative z-10 mt-4 text-[11px] leading-relaxed text-[#737C77] dark:text-[#96A6B2]">
-        陰陽と五行の対応はこの図の教育上の整理です。臓器ネットワークの実証や治療方針の決定を示す図ではなく、引用原典の照合・監修が完了したことも意味しません。
+        陰陽と五行の対応はこの図の教育上の整理です。臓器ネットワークの実証や治療方針の決定を示す図ではなく、引用原典を確認したことや、第三者の監修を受けたことを示すものでもありません。
       </figcaption>
 
     </figure>

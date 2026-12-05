@@ -112,7 +112,7 @@ export default async function Page({ params }: Props) {
         <div className="page-link-grid">
           {relatedPoints.map(point => (
             <section className="page-link-card page-link-card--stack !gap-2" key={point.code}>
-              <h3><Link href={`/tsubo/${point.info!.id}`} className="ui-text-link">{point.info!.name}（{point.info!.code}）</Link></h3>
+              <h3><Link href={`/tsubo/${point.info!.code.toLowerCase()}`} className="ui-text-link">{point.info!.name}（{point.info!.code}）</Link></h3>
               <p>{point.purpose}。{point.condition}。</p>
               <p className="text-sm">{point.info!.locationSimple}</p>
             </section>

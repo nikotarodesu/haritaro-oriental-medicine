@@ -73,9 +73,12 @@ function makeArticle(point: AcupointMaster): AcupointAtlasArticle {
   const whoPage = whoAtlasPages[point.codeLower];
   const alternate = alternateLocations[point.codeLower];
 
-  const siteNote = isMidline
-    ? "このツボは体の中央線上に一つあります。"
-    : "このツボは左右に一つずつあります。";
+  // 同一文の繰り返しを避けるため、意味を変えずに言い回しだけを経穴ごとに回す。
+  const siteNoteVariants = isMidline
+    ? ["このツボは体の中央線上に一つあります。", "体の中央線上にあるツボで、対にはなっていません。"]
+    : ["このツボは左右に一つずつあります。", "左右の同じ位置に一つずつあるツボです。", "このツボは、体の左右に一対あります。"];
+  const siteNoteSeed = [...point.codeLower].reduce((total, char) => total + char.charCodeAt(0), 0);
+  const siteNote = siteNoteVariants[siteNoteSeed % siteNoteVariants.length];
   const meridianStart = Math.max(1, point.meridianOrder - 2);
   const meridianEnd = Math.min(graph.length, meridianStart + 3);
   const symptomWarning = [

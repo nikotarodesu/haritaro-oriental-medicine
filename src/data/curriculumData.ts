@@ -141,7 +141,7 @@ const EXISTING_CURRICULUM_DATA: CurriculumStage[] = [
             "authors": "医道の日本社 編集",
             "source": "医道の日本社",
             "asin": "4752910815",
-            "note": "伝統理論の学習用参考書。版・刊行年・編者・書誌・対応章の照合は未完了です。収録内容を確認済みの資料としては扱いません。",
+            "note": "伝統理論の学習用参考書。版・刊行年・編者・書誌・対応章は確認が済んでいません。収録内容を確認済みの資料としては扱いません。",
             "bibliographyStatus": "unverified",
             "claimsStatus": "needs-review"
           }
@@ -267,7 +267,7 @@ const EXISTING_CURRICULUM_DATA: CurriculumStage[] = [
             "authors": "医道の日本社 編集",
             "source": "医道の日本社",
             "asin": "4752910815",
-            "note": "伝統理論の学習用参考書。版・刊行年・編者・書誌・対応章の照合は未完了です。収録内容を確認済みの資料としては扱いません。",
+            "note": "伝統理論の学習用参考書。版・刊行年・編者・書誌・対応章は確認が済んでいません。収録内容を確認済みの資料としては扱いません。",
             "bibliographyStatus": "unverified",
             "claimsStatus": "needs-review"
           }
@@ -417,7 +417,7 @@ const EXISTING_CURRICULUM_DATA: CurriculumStage[] = [
             "authors": "医道の日本社 編集",
             "source": "医道の日本社",
             "asin": "4752910815",
-            "note": "伝統理論の学習用参考書。版・刊行年・編者・書誌・対応章の照合は未完了です。収録内容を確認済みの資料としては扱いません。",
+            "note": "伝統理論の学習用参考書。版・刊行年・編者・書誌・対応章は確認が済んでいません。収録内容を確認済みの資料としては扱いません。",
             "bibliographyStatus": "unverified",
             "claimsStatus": "needs-review"
           }
@@ -589,7 +589,7 @@ const EXISTING_CURRICULUM_DATA: CurriculumStage[] = [
             "authors": "医道の日本社 編集",
             "source": "医道の日本社",
             "asin": "4752910815",
-            "note": "伝統理論の学習用参考書。版・刊行年・編者・書誌・対応章の照合は未完了です。収録内容を確認済みの資料としては扱いません。",
+            "note": "伝統理論の学習用参考書。版・刊行年・編者・書誌・対応章は確認が済んでいません。収録内容を確認済みの資料としては扱いません。",
             "bibliographyStatus": "unverified",
             "claimsStatus": "needs-review"
           }
@@ -733,7 +733,7 @@ const EXISTING_CURRICULUM_DATA: CurriculumStage[] = [
             "authors": "医道の日本社 編集",
             "source": "医道の日本社",
             "asin": "4752910815",
-            "note": "伝統理論の学習用参考書。版・刊行年・編者・書誌・対応章の照合は未完了です。収録内容を確認済みの資料としては扱いません。",
+            "note": "伝統理論の学習用参考書。版・刊行年・編者・書誌・対応章は確認が済んでいません。収録内容を確認済みの資料としては扱いません。",
             "bibliographyStatus": "unverified",
             "claimsStatus": "needs-review"
           }
@@ -892,7 +892,7 @@ const EXISTING_CURRICULUM_DATA: CurriculumStage[] = [
             "authors": "医道の日本社 編集",
             "source": "医道の日本社",
             "asin": "4752910815",
-            "note": "伝統理論の学習用参考書。版・刊行年・編者・書誌・対応章の照合は未完了です。収録内容を確認済みの資料としては扱いません。",
+            "note": "伝統理論の学習用参考書。版・刊行年・編者・書誌・対応章は確認が済んでいません。収録内容を確認済みの資料としては扱いません。",
             "bibliographyStatus": "unverified",
             "claimsStatus": "needs-review"
           },
@@ -1050,7 +1050,7 @@ const EXISTING_CURRICULUM_DATA: CurriculumStage[] = [
             "authors": "医道の日本社 編集",
             "source": "医道の日本社",
             "asin": "4752910815",
-            "note": "伝統理論の学習用参考書。版・刊行年・編者・書誌・対応章の照合は未完了です。収録内容を確認済みの資料としては扱いません。",
+            "note": "伝統理論の学習用参考書。版・刊行年・編者・書誌・対応章は確認が済んでいません。収録内容を確認済みの資料としては扱いません。",
             "bibliographyStatus": "unverified",
             "claimsStatus": "needs-review"
           }
@@ -1228,7 +1228,7 @@ const EXISTING_CURRICULUM_DATA: CurriculumStage[] = [
       "authors": "医道の日本社 編集",
       "source": "医道の日本社",
       "asin": "4752910815",
-      "note": "伝統理論の学習用参考書。版・刊行年・編者・書誌・対応章の照合は未完了です。収録内容を確認済みの資料としては扱いません。",
+      "note": "伝統理論の学習用参考書。版・刊行年・編者・書誌・対応章は確認が済んでいません。収録内容を確認済みの資料としては扱いません。",
       "bibliographyStatus": "unverified",
       "claimsStatus": "needs-review"
     }

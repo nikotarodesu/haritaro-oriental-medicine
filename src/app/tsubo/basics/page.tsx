@@ -54,7 +54,7 @@ export default function TsuboBasicsPage() {
           <li key={guide.href}>
             <Link href={guide.href} className="page-link-card">
               <div className="flex-1">
-                <h3>{guide.title}</h3>
+                <h2>{guide.title}</h2>
                 <p>{guide.description}</p>
               </div>
               <ArrowRight size={20} aria-hidden="true" />

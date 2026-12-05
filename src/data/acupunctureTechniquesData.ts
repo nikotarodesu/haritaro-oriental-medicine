@@ -401,7 +401,7 @@ export const SOURCE_ACUPUNCTURE_TECHNIQUES: AcupunctureTechnique[] = [
 ];
 
 export const ACUPUNCTURE_TECHNIQUES: AcupunctureTechnique[] = [];
-export const TECHNIQUE_REVIEW_NOTICE = "固定の深さと組織層の対応、性別・季節による手技、禁穴と現代の損傷リスクを混同する記述があるため、原資料は照合・専門家確認まで公開を保留しています。";
+export const TECHNIQUE_REVIEW_NOTICE = "固定の深さと組織層の対応、性別・季節による手技、禁穴と現代の損傷リスクを混同する記述があるため、内容の確認が済むまで、この原資料は掲載していません。";
 
 export function getTechniqueById(id: string): AcupunctureTechnique | undefined {
   return ACUPUNCTURE_TECHNIQUES.find(t => t.id === id);

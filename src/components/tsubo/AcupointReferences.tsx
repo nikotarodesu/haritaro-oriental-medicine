@@ -3,6 +3,7 @@ import AuthorSupervisorCard from "@/components/common/AuthorSupervisorCard";
 import HashTargetDetails from "@/components/common/HashTargetDetails";
 import type { AcupointDetail } from "@/data/tsubo/types";
 import type { AcupointAtlasArticle } from "@/data/tsubo/atlas/types";
+import { ATLAS_READABILITY_REVISED_AT, PAGE_REVISIONS } from "@/config/contentUpdates";
 import { AcupointReadingLinks } from "./AcupointArticleLinks";
 
 export default function AcupointReferences({ point, editorialLinks, sources, sourceNote }: {
@@ -11,6 +12,8 @@ export default function AcupointReferences({ point, editorialLinks, sources, sou
   sources: AcupointAtlasArticle["sources"];
   sourceNote?: ReactNode;
 }) {
+  const pointRevisedAt = PAGE_REVISIONS[`/tsubo/${point.codeLower}`];
+  const revisedAt = pointRevisedAt && pointRevisedAt > ATLAS_READABILITY_REVISED_AT ? pointRevisedAt : ATLAS_READABILITY_REVISED_AT;
   return (
     <div className="atlas-reference-list">
       <AcupointReadingLinks code={point.codeLower} editorialLinks={editorialLinks} />
@@ -24,7 +27,7 @@ export default function AcupointReferences({ point, editorialLinks, sources, sou
           </ul>
         </section>
       </HashTargetDetails>
-      <AuthorSupervisorCard pointLocationChecked />
+      <AuthorSupervisorCard pointLocationChecked revisedAt={revisedAt} />
     </div>
   );
 }

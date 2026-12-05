@@ -1,4 +1,5 @@
-import { pageSocialMetadata, SITE_ORIGIN } from "@/config/seo";
+import { pageSocialMetadata, SITE_AUTHOR, SITE_ORIGIN } from "@/config/seo";
+import { PAGE_REVISIONS, PUBLIC_COPY_REVISED_AT } from "@/config/contentUpdates";
 import Link from "next/link";
 import { Metadata } from "next";
 import { notFound } from "next/navigation";
@@ -80,6 +81,7 @@ export default async function CaseDetailPage({ params }: Props) {
   const url = SITE_ORIGIN + path;
   const relatedSlug = Object.keys(SYMPTOM_LEARNING_RESOURCES).find(slug => SYMPTOM_LEARNING_RESOURCES[slug].caseId === id);
   const relatedGuide = relatedSlug ? getSymptomGuide(relatedSlug) : undefined;
+  const relatedClinicalSlug = relatedSlug ? SYMPTOM_LEARNING_RESOURCES[relatedSlug].clinicalSlug : undefined;
   const researchExercise = caseResearchExercises[id];
   const simulatorPreset = getCaseSimulatorPreset(id);
   const readingHref = caseReviewLectureHref(readingPartHref(CASE_REVIEW_LECTURE_ID), clinicalCase.id);
@@ -105,6 +107,8 @@ export default async function CaseDetailPage({ params }: Props) {
     description: caseSummary(clinicalCase.subTitle),
     inLanguage: "ja",
     learningResourceType: "模擬症例演習",
+    author: SITE_AUTHOR,
+    dateModified: PAGE_REVISIONS[path] ?? PUBLIC_COPY_REVISED_AT,
     isPartOf: { "@type": "CollectionPage", "@id": SITE_ORIGIN + "/cases" },
   };
 
@@ -136,6 +140,7 @@ export default async function CaseDetailPage({ params }: Props) {
       )}
       {relatedGuide && <nav aria-label="症例に関連するガイド" className="reader-navigation">
         <Link href={symptomGuidePath(relatedGuide)} className="page-secondary-action">{relatedGuide.title}で受診の目安と相談時に伝えることを読む</Link>
+        {relatedClinicalSlug && <Link href={`/clinical/symptoms/${relatedClinicalSlug}`} className="page-secondary-action">{relatedGuide.title}の問診・再評価を学ぶ（鍼灸学生・鍼灸師向け）</Link>}
       </nav>}
       <ContentEndAd key={id} />
     </div>

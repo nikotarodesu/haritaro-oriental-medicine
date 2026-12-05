@@ -12,6 +12,8 @@ import { CLASSIFIED_ACUPOINT_CODES, FOUR_COMMAND_REVIEW_HREF, KEY_POINT_TYPES_GU
 import { SYMPTOM_GUIDES_REVISED_AT } from '@/utils/symptomGuidePaths';
 import { CLINICAL_CASES } from '@/data/clinicalCasesData';
 import { POINT_GUIDES } from '@/data/tsubo/pointGuides';
+import { ACUPOINTS_MASTER } from '@/data/tsubo/acupointsMaster';
+import { TRADITIONAL_SYMPTOMS } from '@/data/tsubo/atlas/traditionalSymptomIndex';
 
 export const EXPANDED_ATLAS_REVISED_AT = '2026-11-19';
 
@@ -368,6 +370,18 @@ export const PAGE_REVISIONS: Record<string, string> = {
     ...Object.keys(POINT_GUIDES).map(code => `/tsubo/${code}`),
     '/tsubo/st36', '/tsubo/li4', '/tsubo/pc6', '/tsubo/sp6', '/tsubo/cv12', '/tsubo/gv20',
   ].map(route => [route, '2026-12-05'])),
+  // 2026-12-06: 夜間クロール監査対応（症状別索引の底上げと著者・日付の追加、経穴OGの
+  // 種別化、経穴ページへの更新日表示、奇経八脈への文脈リンク、症例JSON-LDへの著者・
+  // 日付追加、出典欄まわりの文言整理、トップの説明文追加）。表示・メタデータ面の改訂を
+  // 含み、臨床内容の見直し日ではない。実際に変更したページだけを登録する。
+  ...Object.fromEntries([
+    '/', '/library', '/editorial-policy', '/tsubo/basics', '/tsubo/symptoms',
+    '/cases',
+    ...CLINICAL_CASES.map(clinicalCase => `/cases/${clinicalCase.id}`),
+    ...['shoulder', 'back', 'headache', 'sleep', 'digestion', 'fatigue'].map(slug => `/clinical/symptoms/${slug}`),
+    ...TRADITIONAL_SYMPTOMS.map(symptom => symptom.href),
+    ...ACUPOINTS_MASTER.map(point => `/tsubo/${point.codeLower}`),
+  ].map(route => [route, '2026-12-06'])),
 };
 export const SITE_UPDATES: readonly {
   date: string;

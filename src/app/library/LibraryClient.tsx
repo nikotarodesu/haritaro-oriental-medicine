@@ -315,7 +315,7 @@ export default function LibraryClient() {
                 </span>
               </div>
 
-              <p className="text-base leading-relaxed text-[#59615D] dark:text-[#A0B0BC]">古典の考え方を学ぶ資料です。{CLASSICAL_TEXTS.filter(classic => classic.verifiedQuotation).length}件に、引用と照合に使った資料を掲載しています。伝統的な配穴意図と、現代の疾患に対する治療効果は分けて読みます。</p>
+              <p className="text-base leading-relaxed text-[#59615D] dark:text-[#A0B0BC]">古典の考え方を学ぶ資料です。{CLASSICAL_TEXTS.filter(classic => classic.verifiedQuotation).length}件に、引用の確認に使った資料を掲載しています。伝統的な配穴意図と、現代の疾患に対する治療効果は分けて読みます。</p>
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                 {filteredClassics.map(classic => {
                   const quotation = classic.verifiedQuotation;

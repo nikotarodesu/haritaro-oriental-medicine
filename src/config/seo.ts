@@ -27,7 +27,7 @@ export const SITE_AUTHOR = {
     },
   ],
   // ブランド公式と確認できたプロフィールのみを載せる。
-  sameAs: ["https://note.com/hari_taro"],
+  sameAs: ["https://note.com/hari_taro", "https://www.instagram.com/haritaro.jp"],
 } as const;
 export const HOME_HEADING = "東洋医学を学ぶ";
 export const SITE_SECTIONS_LABEL = "ツボ図鑑・東洋医学の講義・臨床演習";
@@ -71,6 +71,7 @@ export function collectionPageJsonLd(
   description: string,
   listName: string,
   entries: readonly { href: string; name: string }[],
+  options?: { author?: unknown; dateModified?: string },
 ) {
   const url = new URL(path, SITE_ORIGIN).href;
   return JSON.stringify({
@@ -81,6 +82,8 @@ export function collectionPageJsonLd(
     name,
     description,
     inLanguage: "ja",
+    ...(options?.author ? { author: options.author } : {}),
+    ...(options?.dateModified ? { dateModified: options.dateModified } : {}),
     isPartOf: { "@id": SITE_ORIGIN + "/#website" },
     mainEntity: {
       "@type": "ItemList",

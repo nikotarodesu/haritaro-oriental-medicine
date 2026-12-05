@@ -21,7 +21,7 @@ export default function EditorialPolicyPage() {
     </PageIntro>
     <p className="leading-relaxed">伝統的な分類、現代医学の研究結果、理解を助ける比喩を区別します。文献が存在することと、教材の説明がその文献で支持されることは別々に確認します。</p>
     <section id="current-review" className="scroll-mt-28 space-y-3"><h2 className="text-xl font-bold">現在の確認状況</h2>
-      <p>候補となった論文{PAPERS_DATABASE.length}件を照合し、{VERIFIED_PAPERS.length}件で題名・著者・掲載誌などを確認できました。撤回された論文や、書誌・原典を確認できなかった論文は、文献ライブラリの研究一覧とその検索対象から外しています。</p>
+      <p>候補となった論文{PAPERS_DATABASE.length}件を確認し、{VERIFIED_PAPERS.length}件で題名・著者・掲載誌などを確認できました。撤回された論文や、書誌・原典を確認できなかった論文は、文献ライブラリの研究一覧とその検索対象から外しています。</p>
       <p>書誌が一致した論文のうち{checkedPapers.length}件は、抄録または本文の一部も参照しました。研究の対象・比較・結果をまとめ、参照した箇所と日付を論文ごとに示しています。ツボ図鑑や症状別ガイドで直接紹介する研究は、各ページで出典を確認できます。</p>
       <p>古典{CLASSICAL_TEXTS.filter(classic => classic.verifiedQuotation).length}件では、電子本文から確認した箇所を引用し、以前掲載した文章との字句の違いを項目ごとに説明しています。引用の出典は電子本文です。底本の画像を調べる場合は、原典側の資料をご覧ください。</p>
       <Link href="/safety" className="underline">受診の目安・安全性の出典と確認範囲</Link>
@@ -39,14 +39,14 @@ export default function EditorialPolicyPage() {
     </ol></section>
     <section id="review-record" className="scroll-mt-28 space-y-3">
       <h2 className="text-xl font-bold">第三者監修の状況</h2>
-      <p>執筆者が出典を照合しています。第三者の専門家による監修は完了していません。</p>
+      <p>執筆者が出典を確認しています。第三者の専門家による監修は完了していません。</p>
       <p>監修を実施した項目は、監修者の氏名・資格、対象の版と範囲、確認日、修正内容を記録します。本文を改訂した場合は、変更した箇所を改めて確認します。</p>
     </section>
     <section id="revision-history" className="scroll-mt-28 space-y-6 border-t border-[#E5DEC9] pt-6 dark:border-[#2A3B4A]">
       <h2 className="font-serif text-xl font-bold">教材改訂の履歴</h2>
       <section className="space-y-3">
         <h3 className="font-serif text-lg font-bold">安全性を優先した修正</h3>
-        <p>全日本鍼灸学会の2025年版安全対策ガイドラインなどを参照し、経穴教材の一律の安全深度・骨による安全保証を取り下げました。記事の伝統理論と医学的診断の同一視、症状ガイドの受診案内も修正しています。これは該当箇所の照合・修正であり、全件の監修完了を意味しません。</p>
+        <p>全日本鍼灸学会の2025年版安全対策ガイドラインなどを参照し、経穴教材の一律の安全深度・骨による安全保証を取り下げました。記事の伝統理論と医学的診断の同一視、症状ガイドの受診案内も修正しています。これは該当箇所の確認・修正であり、全件の監修完了を意味しません。</p>
       </section>
     <section className="space-y-3"><h3 className="font-serif text-lg font-bold">2026年10月3日の教材改訂</h3>
       <p>陰陽の8講義・関連する24問と関連図では、伝統的な分類と自律神経・恒常性・甲状腺機能などの生理学的な概念を区別しました。伝統的な証だけで薬の適否や治療方法を判断させる表現、救急症状への施術案内、未照合の具体的な刺鍼手順も改訂しました。用語集、古典条文の解説、配穴の学習例は、特効・相乗効果や現代の疾患の治癒を断定しない説明へ改訂しました。</p>
@@ -59,6 +59,6 @@ export default function EditorialPolicyPage() {
       </section>
     </section>
     <p className="text-sm">記述の誤りや出典の不一致は<Link href="/contact" className="underline">お問い合わせ</Link>からお知らせください。</p>
-    <Link href="/library" className="inline-flex min-h-11 items-center underline">書誌を照合した研究資料を見る</Link>
+    <Link href="/library" className="inline-flex min-h-11 items-center underline">書誌を確認した研究資料を見る</Link>
   </div>;
 }

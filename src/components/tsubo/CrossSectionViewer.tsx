@@ -302,7 +302,7 @@ export default function CrossSectionViewer({
         <figcaption className="mt-2 flex items-start gap-2 border-t border-[#E8E1D1] pt-2.5 text-sm leading-relaxed text-[#59615D] dark:border-[#22303D] dark:text-[#A0B0BC]">
           <HelpCircle aria-hidden="true" className="mt-1 h-3.5 w-3.5 shrink-0 text-[#B86924]" />
           <div className="min-w-0 space-y-1">
-            {!regional && <p>{individualModel ? "このツボの断面を模式的に示しています。" : "この部位に共通する組織の並びです。"}組織の位置は専門家による確認前です。刺鍼の安全な範囲や経路は判断できません。</p>}
+            {!regional && <p>{individualModel ? "このツボの断面を模式的に示しています。" : "この部位に共通する組織の並びです。"}組織の位置は模式的に示したもので、実際の位置には個人差があります。刺鍼の安全な範囲や経路は判断できません。</p>}
             {surfacePoint && <p id={surfacePointId}>
               <strong>二重丸は{pointName}の体表での位置です。</strong>
               {surfacePoint.description && ` ${surfacePoint.description}`}

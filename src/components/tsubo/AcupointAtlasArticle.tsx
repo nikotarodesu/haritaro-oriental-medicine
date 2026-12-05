@@ -8,6 +8,7 @@ import AcupointLocationComparison from "./AcupointLocationComparison";
 import { AcupointNameComparison, AcupointPairNotes, hasPointPairs } from "./AcupointPairNotes";
 import AcupointNameGuide from "./AcupointNameGuide";
 import AcupointReferences from "./AcupointReferences";
+import AcupointKikeiLinks from "./AcupointKikeiLinks";
 import AcupointResearch from "./AcupointResearch";
 import AcupointSelfCare from "./AcupointSelfCare";
 import AcupointSelfPress from "./AcupointSelfPress";
@@ -136,6 +137,8 @@ export default function AcupointAtlasArticle({ point, article, marker, meridianP
       </AcupointTopic>
 
       {hasPairs && <AcupointTopic topic="pairs"><AcupointPairNotes point={point} /></AcupointTopic>}
+
+      <AcupointKikeiLinks code={point.code} />
 
       <div className="atlas-secondary-sections">
         <AcupointReferences point={point} editorialLinks={article.symptomLinks} sources={article.sources} />

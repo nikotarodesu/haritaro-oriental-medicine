@@ -1,4 +1,4 @@
-import { SHARED_OG_IMAGES, acupointPageTitle, SITE_AUTHOR, SITE_NAME, SITE_ORIGIN } from "@/config/seo";
+import { acupointPageTitle, SITE_AUTHOR, SITE_NAME, SITE_ORIGIN } from "@/config/seo";
 import { Metadata } from "next";
 import { notFound, permanentRedirect } from "next/navigation";
 import Link from "next/link";
@@ -58,6 +58,7 @@ import { MERIDIAN_RELATIONS } from "@/utils/tsuboRelations";
 import AuthorSupervisorCard from "@/components/common/AuthorSupervisorCard";
 import ContentEndAd from "@/components/ads/ContentEndAd";
 import AcupointInformationScope from '@/components/tsubo/AcupointInformationScope';
+import AcupointKikeiLinks from "@/components/tsubo/AcupointKikeiLinks";
 import MeridianRelationsDiagram from '@/components/tsubo/MeridianRelationsDiagram';
 import { VERIFIED_POINT_LOCATIONS } from '@/data/sourceVerification';
 import { ATLAS_READABILITY_REVISED_AT, PAGE_REVISIONS } from "@/config/contentUpdates";
@@ -103,14 +104,19 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     alternates: {
       canonical: `/tsubo/${point.codeLower}`,
     },
+    // 個別シェア画像がある穴（li4・st36）はそれを使い、それ以外は
+    // 同セグメントの opengraph-image.tsx が生成する種別別 OG 画像に任せる
+    // （images を指定すると規約ルートが上書きされてしまうため、指定しない）。
     openGraph: {
-      images: shareImage ? [shareImage] : SHARED_OG_IMAGES,
+      ...(shareImage ? { images: [shareImage] } : {}),
       siteName: SITE_NAME,
       title,
       description,
       url: `${SITE_ORIGIN}/tsubo/${point.codeLower}`,
     },
-    ...(shareImage && { twitter: { card: "summary_large_image", title, description, images: [shareImage] } }),
+    twitter: shareImage
+      ? { card: "summary_large_image", title, description, images: [shareImage] }
+      : { card: "summary_large_image", title, description },
   };
 }
 
@@ -636,6 +642,7 @@ export default async function AcupointDetailPage({ params }: Props) {
         )}
 
         <AcupointReadingLinks code={point.codeLower} />
+        <AcupointKikeiLinks code={point.code} />
 
         {relatedLectures.length > 0 && (
           <section className="dictionary-related-lectures" aria-labelledby="related-lectures-title">
@@ -713,7 +720,7 @@ export default async function AcupointDetailPage({ params }: Props) {
           )}
         </div>
 
-        <AuthorSupervisorCard />
+        <AuthorSupervisorCard revisedAt={dateModified} />
 
         <AcupointInformationScope code={point.code} locationSource={point.locationSource} individualModel={individualModel} individuallyEdited={isDetailed} />
         <ContentEndAd key={code} />

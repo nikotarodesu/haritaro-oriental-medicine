@@ -162,7 +162,7 @@ export default function YinYangTreatmentFlow() {
               骨・髄・五臓などを用いる伝統的な分類です。慢性症状や「深部」という言葉だけで、深い刺入・留針の必要性や効果は判断できません。
             </p>
             <div className="p-2 rounded bg-[#FAF8F5] dark:bg-[#15202B] text-[10px] text-[#232826] dark:text-[#D5E0DC] font-mono">
-              具体的な施術条件については、個別の一次資料との照合と専門家による確認が未完了です。この図は実技手順の案内として使えません。
+              具体的な施術条件については、個別の一次資料で確認できていません。この図は実技手順の案内として使えません。
             </div>
           </div>
         </div>
