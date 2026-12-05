@@ -47,17 +47,18 @@ export function acupointPageTitle(point: { name: string; kana: string; code: str
   return `${point.name}（${point.kana}・${point.code}）の場所と注意点｜はり太郎のツボ図鑑`;
 }
 
-export type OgImageKind = "symptom" | "article" | "lecture";
-
-// ページ種別ごとの OG 画像（文字なし・既存 og-image.png と同じ体裁の静的画像）。
-export const OG_IMAGE_VARIANTS: Record<OgImageKind, { url: string; width: number; height: number; alt: string }> = {
-  symptom: { url: SITE_ORIGIN + "/og-image-symptom.png", width: 1200, height: 630, alt: "症状別ガイド｜はり太郎" },
-  article: { url: SITE_ORIGIN + "/og-image-article.png", width: 1200, height: 630, alt: "東洋医学の図解記事｜はり太郎" },
-  lecture: { url: SITE_ORIGIN + "/og-image-lecture.png", width: 1200, height: 630, alt: "東洋医学の講義｜はり太郎" },
-};
-
-export function pageSocialMetadata(title: string, description: string, path: string, imageKind?: OgImageKind) {
-  const images = imageKind ? [OG_IMAGE_VARIANTS[imageKind]] : SHARED_OG_IMAGES;
+// 種別別 OG 画像は静的ファイルではなく、各セグメントの opengraph-image.tsx
+// （src/lib/ogImage.tsx の ImageResponse 生成）が担う。
+// useGeneratedImage=true のページでは、規約ルートが og:image / twitter:image を
+// 自動付与するため、ここでは images を指定しない（二重指定・旧 PNG 参照の回避）。
+export function pageSocialMetadata(title: string, description: string, path: string, useGeneratedImage = false) {
+  if (useGeneratedImage) {
+    return {
+      openGraph: { title, description, siteName: SITE_NAME, url: SITE_ORIGIN + path },
+      twitter: { card: 'summary_large_image' as const, title, description },
+    };
+  }
+  const images = SHARED_OG_IMAGES;
   return {
     openGraph: { title, description, siteName: SITE_NAME, url: SITE_ORIGIN + path, images },
     twitter: { card: 'summary_large_image' as const, title, description, images: images.map(image => image.url) },

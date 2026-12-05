@@ -34,7 +34,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (!guide || !content) notFound();
   const title = symptomGuideTitle(guide);
   const description = symptomGuideDescription(guide);
-  return { title, description, alternates: { canonical: symptomGuidePath(guide) }, ...pageSocialMetadata(title, description, symptomGuidePath(guide), 'symptom') };
+  return { title, description, alternates: { canonical: symptomGuidePath(guide) }, ...pageSocialMetadata(title, description, symptomGuidePath(guide), true) };
 }
 
 const sectionClass = 'atlas-guide-section atlas-target';
