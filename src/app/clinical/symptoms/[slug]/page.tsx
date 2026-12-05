@@ -6,7 +6,9 @@ import ClinicalEvidenceKey from '@/components/clinical/ClinicalEvidenceKey';
 import InlineConceptFigure from '@/components/reading/InlineConceptFigure';
 import PageIntro from '@/components/design/PageIntro';
 import ContentEndAd from '@/components/ads/ContentEndAd';
-import { pageSocialMetadata, seriesPageTitle } from '@/config/seo';
+import { pageSocialMetadata, seriesPageTitle, SITE_AUTHOR, SITE_ORIGIN } from '@/config/seo';
+import PageBreadcrumb from '@/components/design/PageBreadcrumb';
+import { PAGE_REVISIONS } from '@/config/contentUpdates';
 import { PATTERN_AGREEMENT_HREF, SYMPTOM_RESEARCH_LINKS } from '@/config/acupunctureLearning';
 import { readingPartHref } from '@/data/publicLectures/readingUnitCatalog';
 import { SYMPTOM_LEARNING_RESOURCES } from '@/utils/symptomGuides';
@@ -49,7 +51,25 @@ export default async function Page({ params }: Props) {
     names.push(pattern.name);
     patternLectures.set(href, names);
   }
+  const pagePath = `/clinical/symptoms/${slug}`;
+  const pageTitle = seriesPageTitle(`${item.title}の問診・再評価｜臨床演習ガイド`, "practice");
+  const pageDescription = `鍼灸師・学習者向けの臨床演習ガイドです。${item.summary} 問診、配穴の理由、次回に確かめる項目をまとめています。`;
+  const jsonLd = {
+    '@context': 'https://schema.org',
+    '@type': ['WebPage', 'LearningResource'],
+    '@id': `${SITE_ORIGIN}${pagePath}#webpage`,
+    url: `${SITE_ORIGIN}${pagePath}`,
+    name: pageTitle,
+    description: pageDescription,
+    inLanguage: 'ja',
+    learningResourceType: '臨床演習ガイド',
+    author: SITE_AUTHOR,
+    dateModified: PAGE_REVISIONS[pagePath] ?? '2026-10-04',
+    isPartOf: { '@id': `${SITE_ORIGIN}/#website` },
+  };
   return <article className="page-layout page-layout--reading space-y-7">
+    <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, '\\u003c') }} />
+    <PageBreadcrumb items={[{ href: "/clinical", name: "臨床演習" }, { href: pagePath, name: `${item.title}の問診・再評価` }]} />
     <Link className="inline-flex min-h-11 items-center gap-2 text-sm page-muted" href="/clinical"><ArrowLeft aria-hidden="true" className="h-4 w-4" />臨床演習に戻る</Link>
     <PageIntro compact art="care" eyebrow="鍼灸学生・鍼灸師向けの臨床演習ガイド" title={`${item.title}の問診・再評価`} description={item.summary} />
     <p><Link href={publicGuide ? `/symptoms/${publicGuide[0]}#safety` : '/symptoms'} className="ui-text-link inline-flex min-h-11 items-center">

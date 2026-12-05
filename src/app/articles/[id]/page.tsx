@@ -1,4 +1,4 @@
-import { SHARED_OG_IMAGES, SITE_AUTHOR, SITE_NAME, SITE_ORIGIN } from "@/config/seo";
+import { OG_IMAGE_VARIANTS, SITE_AUTHOR, SITE_NAME, SITE_ORIGIN } from "@/config/seo";
 import { Metadata } from "next";
 import { notFound } from "next/navigation";
 import Link from "next/link";
@@ -61,12 +61,12 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return {
     title,
     description,
-    twitter: { card: "summary_large_image", title, description, images: ["https://www.haritaro.jp/og-image.png"] },
+    twitter: { card: "summary_large_image", title, description, images: [OG_IMAGE_VARIANTS.article.url] },
     alternates: {
       canonical: `https://www.haritaro.jp/articles/${article.id}`,
     },
     openGraph: {
-      images: SHARED_OG_IMAGES,
+      images: [OG_IMAGE_VARIANTS.article],
       siteName: SITE_NAME,
       title,
       description,
@@ -131,7 +131,7 @@ export default async function ArticleDetailPage({ params }: Props) {
         "mainEntityOfPage": `https://www.haritaro.jp/articles/${article.id}`,
         "datePublished": article.publishedAt,
         "dateModified": article.updatedAt || article.publishedAt,
-        "image": "https://www.haritaro.jp/og-image.png",
+        "image": OG_IMAGE_VARIANTS.article.url,
         "inLanguage": "ja",
         "author": article.author.name === SITE_AUTHOR.name ? SITE_AUTHOR : { "@type": "Person", name: article.author.name, jobTitle: article.author.role },
         "publisher": { "@id": SITE_ORIGIN + "/#organization" },

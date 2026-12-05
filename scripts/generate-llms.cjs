@@ -13,6 +13,10 @@ function generateFullGuide() {
   const { ACUPUNCTURE_RESEARCH_ARTICLES } = load('src/data/acupunctureResearch/index');
   const { acupunctureResearchHref } = load('src/config/acupunctureLearning');
   const { getLectureIndexGroups } = load('src/data/publicLectures/readingUnits');
+  const { TRADITIONAL_SYMPTOMS } = load('src/data/tsubo/atlas/traditionalSymptomIndex');
+  const { CLINICAL_COMPLAINTS } = load('src/data/clinicalWorkflow');
+  const { CLINICAL_CASES } = load('src/data/clinicalCasesData');
+  const { KIKEI_VESSELS } = load('src/data/kikeiData');
   const shortGuide = fs.readFileSync(path.join(root, 'public/llms.txt'), 'utf8').replace(/\r\n/g, '\n').trimEnd();
   const lines = [shortGuide, '', '## 公開ページの追加索引', '',
     '以下は上記の案内とサイトの公開データから生成した索引です。経穴名や症状との関連は治療効果・個人への適応を示すものではありません。確認範囲と出典はリンク先で確認してください。', '',
@@ -40,6 +44,15 @@ function generateFullGuide() {
   }
   lines.push('', '### 奇穴の個別ページ');
   for (const point of EXTRA_POINTS) lines.push(`- [${point.name}（${point.code}）](https://www.haritaro.jp${point.href})`);
+  lines.push('', '### 症状別に伝統資料でツボを探す索引', '',
+    '伝統資料にその症状への記載があるツボの一覧です。治療効果や個人への適応を示すものではありません。');
+  for (const symptom of TRADITIONAL_SYMPTOMS) lines.push(`- [「${symptom.label}」の記載があるツボ](https://www.haritaro.jp${symptom.href})`);
+  lines.push('', '### 臨床演習の主訴別ガイド');
+  for (const complaint of CLINICAL_COMPLAINTS) lines.push(`- [${complaint.title}の問診・再評価](https://www.haritaro.jp/clinical/symptoms/${complaint.slug}): ${complaint.summary}`);
+  lines.push('', '### 模擬症例の詳細');
+  for (const clinicalCase of CLINICAL_CASES) lines.push(`- [${clinicalCase.title}](https://www.haritaro.jp/cases/${clinicalCase.id})`);
+  lines.push('', '### 奇経八脈');
+  for (const vessel of KIKEI_VESSELS) lines.push(`- [${vessel.name}（${vessel.reading}）](https://www.haritaro.jp/kikei/${vessel.slug})`);
   return lines.join('\n') + '\n';
 }
 

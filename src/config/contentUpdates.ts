@@ -10,6 +10,8 @@ import { ACUPOINT_PAIRS_PATH, featuredPairs } from '@/data/tsubo/atlas/featuredP
 import { ATLAS_SELF_CARE } from '@/data/tsubo/atlas/selfCare';
 import { CLASSIFIED_ACUPOINT_CODES, FOUR_COMMAND_REVIEW_HREF, KEY_POINT_TYPES_GUIDE } from '@/data/tsubo/keyPointTypes';
 import { SYMPTOM_GUIDES_REVISED_AT } from '@/utils/symptomGuidePaths';
+import { CLINICAL_CASES } from '@/data/clinicalCasesData';
+import { POINT_GUIDES } from '@/data/tsubo/pointGuides';
 
 export const EXPANDED_ATLAS_REVISED_AT = '2026-11-19';
 
@@ -353,6 +355,19 @@ export const PAGE_REVISIONS: Record<string, string> = {
       'knee-osteoarthritis', 'migraine-prevention', 'anticoagulants-and-bleeding', 'radiation-dry-mouth',
       'urinary-incontinence', 'moxibustion-knee-pain', 'aromatase-inhibitor-joint-pain'].map(acupunctureResearchHref),
   ].map(route => [route, '2026-12-02'])),
+  // 2026-12-05: 監査対応の一括改訂（古典欄の文言整理・臨床ガイドへの経穴リンク・
+  // 症状入口の相互導線・薄い34穴の底上げ・症例/奇経八脈への広告と構造化データ追加・
+  // 読み方ハブ新設・FAQ追加・著者情報とOG画像の種別化）。実際に変更したページだけを登録する。
+  ...Object.fromEntries([
+    '/', '/about', '/glossary', '/library', '/symptoms', '/tsubo',
+    ACUPUNCTURE_GUIDE.href, '/cases', '/kikei',
+    ...SYMPTOMS.map(guide => `/symptoms/${guide.id}`),
+    ...['shoulder', 'back', 'headache', 'sleep', 'digestion', 'fatigue'].map(slug => `/clinical/symptoms/${slug}`),
+    ...CLINICAL_CASES.map(clinicalCase => `/cases/${clinicalCase.id}`),
+    ...KIKEI_VESSELS.map(vessel => `/kikei/${vessel.slug}`),
+    ...Object.keys(POINT_GUIDES).map(code => `/tsubo/${code}`),
+    '/tsubo/st36', '/tsubo/li4', '/tsubo/pc6', '/tsubo/sp6', '/tsubo/cv12', '/tsubo/gv20',
+  ].map(route => [route, '2026-12-05'])),
 };
 export const SITE_UPDATES: readonly {
   date: string;

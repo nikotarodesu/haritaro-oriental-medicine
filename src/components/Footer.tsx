@@ -32,6 +32,7 @@ export default function Footer() {
           <p>急な症状や悪化があるときは、医療機関に相談してください。</p>
         </div>
         <div className="site-footer-legal">
+          <a href="https://note.com/hari_taro" target="_blank" rel="noopener noreferrer">note（はり太郎）</a>
           <Link href="/terms">利用規約</Link>
           <Link href="/tokushoho">特定商取引法に基づく表記</Link>
           <Link href="/privacy">プライバシーポリシー</Link>

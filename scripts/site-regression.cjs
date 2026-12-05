@@ -79,7 +79,7 @@ for (const lectureId of lectureIds) {
   assert.equal(date, getPublicLectureSeries(lectureId) === 'reading' ? undefined : '2026-12-02', lectureId);
 }
 for (const unit of readingUnits) assert.equal(dateAt(unit.href), '2026-12-02', unit.href);
-for (const path of ['/learn', '/curriculum', '/articles', '/learn/acupuncture', '/learn/acupuncture/research']) {
+for (const path of ['/learn', '/curriculum', '/articles', '/learn/acupuncture/research']) {
   assert.equal(dateAt(path), '2026-12-02', path);
 }
 const { KEY_POINT_TYPES_GUIDE } = load('src/data/tsubo/keyPointTypes');
@@ -90,10 +90,16 @@ const { ACUPOINT_PAIRS_PATH, featuredPairs, featuredPairPreview } = load('src/da
 const { ATLAS_POINT_MARKERS } = load('src/data/tsubo/atlas/markers');
 const { ATLAS_ARTICLES } = load('src/data/tsubo/atlas/articles');
 for (const pathname of [
-  '/tsubo', KEY_POINT_TYPES_GUIDE, '/tsubo/basics/bone-cun', '/tsubo/compare', ACUPOINT_PAIRS_PATH, '/tsubo/names', '/tsubo/practice',
-  ...ALL_ACUPOINTS.map(point => '/tsubo/' + point.codeLower), ...TRADITIONAL_SYMPTOMS.map(group => group.href),
+  KEY_POINT_TYPES_GUIDE, '/tsubo/basics/bone-cun', '/tsubo/compare', ACUPOINT_PAIRS_PATH, '/tsubo/names', '/tsubo/practice',
+  ...TRADITIONAL_SYMPTOMS.map(group => group.href),
   EXTRA_POINTS_PATH, ...EXTRA_POINTS.map(point => point.href),
 ]) assert.equal(dateAt(pathname), '2026-12-02', pathname);
+// 2026-12-05 の監査対応で実際に変更した経穴（薄い34穴の底上げ＋主要6穴の押すブロック）だけは新しい日付。
+const { POINT_GUIDES } = load('src/data/tsubo/pointGuides');
+const revisedPointCodes = new Set([...Object.keys(POINT_GUIDES), 'st36', 'li4', 'pc6', 'sp6', 'cv12', 'gv20']);
+for (const point of ALL_ACUPOINTS) {
+  assert.equal(dateAt('/tsubo/' + point.codeLower), revisedPointCodes.has(point.codeLower) ? '2026-12-05' : '2026-12-02', '/tsubo/' + point.codeLower);
+}
 assert.equal(featuredPairPreview.length, 4);
 assert(featuredPairs.length > featuredPairPreview.length, 'The directory includes more examples than the atlas preview');
 assert.equal(new Set(featuredPairs.map(pair => pair.id)).size, featuredPairs.length, 'Pair anchors are unique');
@@ -109,19 +115,29 @@ for (const pair of featuredPairs) {
 }
 const { KIKEI_VESSELS } = load('src/data/kikeiData');
 const revisedThisRound = new Set([
-  '/', '/symptoms', '/clinical', '/cases', '/cases/case-01-headache-liver-fire',
-  '/learn/essentials', '/learn/review', '/library',
-  '/updates', ...KIKEI_VESSELS.map(vessel => '/kikei/' + vessel.slug),
+  '/clinical',
+  '/learn/essentials', '/learn/review',
+  '/updates',
 ]);
 for (const pathname of revisedThisRound) assert.equal(dateAt(pathname), '2026-11-27', pathname);
 const { SYMPTOMS } = load('src/data/symptomData');
-for (const pathname of ['/glossary', '/kikei', '/diagnosis', ...SYMPTOMS.map(guide => '/symptoms/' + guide.id)]) {
+for (const pathname of ['/diagnosis']) {
   assert.equal(dateAt(pathname), '2026-11-26', pathname);
 }
 for (const pathname of [
-  '/about', '/clinical/symptoms/headache',
   '/simulator', '/safety', '/practice/haiketsu',
 ]) assert.equal(dateAt(pathname), '2026-11-25', pathname);
+// 2026-12-05 の監査対応（前回＋SEO/GEO）で実際に変更したページ群。
+const { CLINICAL_CASES } = load('src/data/clinicalCasesData');
+const { ACUPUNCTURE_GUIDE } = load('src/config/acupunctureLearning');
+for (const pathname of [
+  '/', '/about', '/glossary', '/library', '/symptoms', '/tsubo', '/cases', '/kikei',
+  ACUPUNCTURE_GUIDE.href,
+  ...SYMPTOMS.map(guide => '/symptoms/' + guide.id),
+  ...['shoulder', 'back', 'headache', 'sleep', 'digestion', 'fatigue'].map(slug => '/clinical/symptoms/' + slug),
+  ...CLINICAL_CASES.map(clinicalCase => '/cases/' + clinicalCase.id),
+  ...KIKEI_VESSELS.map(vessel => '/kikei/' + vessel.slug),
+]) assert.equal(dateAt(pathname), '2026-12-05', pathname);
 const { acupunctureResearchHref } = load('src/config/acupunctureLearning');
 const { ACUPUNCTURE_RESEARCH_ARTICLES } = load('src/data/acupunctureResearch');
 for (const article of ACUPUNCTURE_RESEARCH_ARTICLES) {

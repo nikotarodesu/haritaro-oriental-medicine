@@ -198,6 +198,9 @@ export default async function AcupointDetailPage({ params }: Props) {
         "url": pageUrl,
         "name": pageTitle,
         "inLanguage": "ja",
+        // 穴ごとの初出日データは存在しないため、捏造を避けて改訂日と同値を入れる
+        // （初出日の実データが整った時点で差し替える。経緯は seo-geo-fixes-20261205.md 参照）。
+        "datePublished": dateModified,
         "dateModified": dateModified,
         ...(locationImage && {
           "primaryImageOfPage": {

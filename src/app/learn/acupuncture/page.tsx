@@ -66,9 +66,33 @@ function GuideChapter({ chapter, children }: { chapter: (typeof chapters)[keyof 
   );
 }
 
+// 「はじめて受けるときのよくある疑問」節の Q&A をそのまま機械可読化したもの。
+// 本文と文面を一致させること（新しい主張を足さない）。
+const faqJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "@id": "https://www.haritaro.jp/learn/acupuncture#faq",
+  url: "https://www.haritaro.jp/learn/acupuncture",
+  inLanguage: "ja",
+  mainEntity: [
+    { question: "鍼は痛いですか？", answer: "感じ方は部位や方法、人によって違います。刺激や響きを感じることがあり、痛みや不安があれば、その場で施術者に伝えて調整を相談できます。" },
+    { question: "お灸は熱いですか？", answer: "伝わる熱は、灸の種類や皮膚の状態で変わります。熱さに不安がある、皮膚の感覚が鈍い、煙が苦手など、気になることを始める前に伝えられます。" },
+    { question: "ツボの図を見て自分で鍼をしてもいいですか？", answer: "鍼を使う施術は、資格のある施術者に相談してください。図鑑は、骨や腱との位置関係を見て、どこを指すかを学ぶために使えます。" },
+    { question: "何回受けると変化が分かりますか？", answer: "症状、期間、目標、施術の方法で変わります。まず「夜何回起きるか」「階段をどのくらい上れるか」など、何をいつ確かめるかを相談すると経過を比較しやすくなります。" },
+    { question: "医療機関に通っている場合も相談できますか？", answer: "治療中の病名や服薬、検査の予定を共有し、施術を併用できるかは担当の医療者に確認してください。出血に影響する薬、妊娠、感覚の異常がある場合も伝えます。" },
+    { question: "日本での資格は何ですか？", answer: "「はり師」と「きゅう師」はそれぞれ国家資格です。施術を相談するときは、担当者の資格と、どの方法を受けるかを確認できます。" },
+    { question: "健康保険は使えますか？", answer: "はり・きゅうには、決められた条件のもとで療養費の対象になる場合があります。対象となる病気か、保険医の同意書があるかなどを、施術前に保険者へ確認してください。" },
+  ].map(({ question, answer }) => ({
+    "@type": "Question",
+    name: question,
+    acceptedAnswer: { "@type": "Answer", text: answer },
+  })),
+};
+
 export default function AcupunctureGuidePage() {
   return (
     <article className="page-layout acupuncture-guide">
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd).replace(/</g, "\\u003c") }} />
       <header className="acupuncture-guide-hero">
         <PageBreadcrumb items={[{ href: "/learn", name: "東洋医学" }, { href, name: label }]} />
         <h1>鍼灸とは？<span> はり・お灸・ツボ押しの違い</span></h1>

@@ -16,7 +16,9 @@ assert(short.includes('https://www.haritaro.jp/learn/review#learning-review'), '
 assert(!/https:\/\/www\.haritaro\.jp\/kokushi(?:[\s)#?]|$)/.test(full), 'AI guidance must not keep a public link to the retired exam landing page');
 assert(!/臑 sweat|東洋医学学術チーム|セルフ診断|斜刺浅刺指示|妊娠中刺激禁忌|undefined/.test(full), 'Stale unsupported claims or invalid generated content');
 assert.match(full, /個人運営/);
-assert.match(full, /専門家監修は未完了/);
+// 監修状況の開示は維持するが、文言はサイト本文（編集方針）側の読者向け表現に統一する。
+assert.match(full, /第三者による監修の状況を分けて公開しています/);
+assert.doesNotMatch(full, /専門家監修は未完了|掲載を保留しています|未照合の手技原資料/);
 assert.match(full, /疾患の除外や確定診断を行いません/);
 const indexedPoints = Array.from(full.matchAll(/https:\/\/www\.haritaro\.jp\/tsubo\/[a-z]+\d+\)/g));
 assert.equal(indexedPoints.length, 361, 'All 361 authoritative names/codes must appear exactly once');

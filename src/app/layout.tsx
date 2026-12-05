@@ -162,6 +162,7 @@ export default function RootLayout({
                   "logo": SITE_ORIGIN + "/icon-512.png",
                   "description": siteDescription,
                   "founder": { "@id": SITE_AUTHOR["@id"] },
+                  "sameAs": SITE_AUTHOR.sameAs,
                 },
                 SITE_AUTHOR,
               ],

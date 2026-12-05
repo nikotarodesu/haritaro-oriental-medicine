@@ -7,13 +7,13 @@
 鍼灸師のはり太郎が教材を書く個人運営のサイトです。資格・経歴は運営者ページに、出典の確認と専門家監修の状況は編集方針に記載しています。
 
 ## 確認状況
-- [受診の目安と鍼灸の安全性](https://www.haritaro.jp/safety): 救急受診を優先する症状と安全指針の出典。未専門家確認の刺入深度・角度・灸量・針路図は掲載を保留しています。
+- [受診の目安と鍼灸の安全性](https://www.haritaro.jp/safety): 救急受診を優先する症状と、安全指針の出典をまとめています。刺入深度・角度・灸量・針路など、施術の具体的な指示は掲載していません。
 - [鍼灸の研究を読む](https://www.haritaro.jp/learn/acupuncture/research): 腰痛・坐骨神経痛、術後の吐き気・内関、鍼灸の有害事象について、試験の対象、比較相手、評価項目と原典を確認できます。
-- [医学記述・出典の確認方針](https://www.haritaro.jp/editorial-policy): 書誌の照合、研究結果の解釈、専門家監修の進捗を区別します。全件の医学的正確性の照合と専門家監修は未完了です。
-- [研究資料・古典・症例教材](https://www.haritaro.jp/library): 書誌一致を確認した論文を掲載します。研究対象・結果・適用範囲の照合中の資料があります。古典の分類を現代医学の生理学的機序の証明として扱いません。
-- 古典の引用には、照合した電子本文や刊本画像を示しています。古典と論文の確認範囲や確認日は各項目に記載しています。専門家による監修状況は編集方針を参照してください。
+- [医学記述・出典の確認方針](https://www.haritaro.jp/editorial-policy): 書誌の確認、研究結果の解釈、第三者による監修の状況を分けて公開しています。
+- [研究資料・古典・症例教材](https://www.haritaro.jp/library): 書誌情報を確認した論文を掲載します。研究対象・結果・適用範囲は各項目で確認できます。古典の分類を現代医学の生理学的機序の証明として扱いません。
+- 古典の引用には、確認した電子本文や刊本画像を示しています。古典と論文の確認範囲や確認日は各項目に記載しています。確認の進め方は編集方針にまとめています。
 - 経穴の標準部位、伝統的な主治、解剖・安全性の解説は別の情報です。断面ビューアは教育用の模式図であり、個人の解剖や安全な刺鍼深度を示すものではありません。標準部位の掲載だけで施術の安全性や治療効果を保証しません。
-- 出典・公開同意・経過記録を確認できない症例アーカイブ101件と、未照合の手技原資料37件は公開を保留しています。架空症例演習は利用できます。
+- 症例教材は、出典と経過を確認できた範囲で公開しています。架空症例演習は利用できます。
 
 ## はり太郎の東洋医学
 - [読み物・演習の全目次](https://www.haritaro.jp/curriculum): 東洋医学・ツボ図鑑・臨床演習のテーマ別索引です。各記事で出典と関連ページを確認できます。
@@ -29,6 +29,8 @@
 
 ## はり太郎のツボ図鑑
 - [はり太郎のツボ図鑑](https://www.haritaro.jp/tsubo): 合谷や足三里など全361経穴を、名前、読み、経穴コードで探せます。各ページに位置の図、WHOの該当ページ、注意事項を掲載しています。
+- [ツボ図鑑の読み方](https://www.haritaro.jp/tsubo/basics): 骨度法・要穴の分類・症状別索引など、図鑑の使い方をまとめた入口です。
+- 主な経穴: [合谷（LI4）の位置](https://www.haritaro.jp/tsubo/li4#acupoint-location)、[足三里（ST36）の位置](https://www.haritaro.jp/tsubo/st36#acupoint-location)、[内関（PC6）の位置](https://www.haritaro.jp/tsubo/pc6#acupoint-location)、[三陰交（SP6）の位置](https://www.haritaro.jp/tsubo/sp6#acupoint-location)、[中脘（CV12）の位置](https://www.haritaro.jp/tsubo/cv12#acupoint-location)、[百会（GV20）の位置](https://www.haritaro.jp/tsubo/gv20#acupoint-location)
 - [症状別ガイド](https://www.haritaro.jp/symptoms): 頭痛や腰痛など12の症状について、受診の目安、症状が始まった時刻や生活で困った動作の記録例、関連するツボを読めます。
 - [骨度寸法ガイド](https://www.haritaro.jp/tsubo/basics/bone-cun)
 - [要穴の分類](https://www.haritaro.jp/tsubo/basics/key-point-types): 原穴・絡穴・五輸穴などの意味と、分類ごとの経穴一覧を確認できます。
@@ -45,7 +47,8 @@
 - [鑑別例を見比べる](https://www.haritaro.jp/simulator#comparison-examples): 弁証の練習内にある固定3組の比較教材。
 
 ## 案内
-- [運営者情報とサイトの使い方](https://www.haritaro.jp/about): 執筆・運営者の紹介と目的別の入口。執筆者情報だけで専門家監修の完了を示すものではありません。
+- [運営者情報とサイトの使い方](https://www.haritaro.jp/about): 執筆・運営者の紹介と目的別の入口です。
+- [note（はり太郎）](https://note.com/hari_taro): 運営者が書く読み物や教材づくりの記録です。
 - [お問い合わせ](https://www.haritaro.jp/contact)
 - [利用規約](https://www.haritaro.jp/terms)
 - [プライバシーポリシー](https://www.haritaro.jp/privacy)
@@ -539,3 +542,143 @@
 ### 奇穴の個別ページ
 - [印堂（EX-HN3）](https://www.haritaro.jp/tsubo/extra-points/yintang)
 - [太陽（EX-HN5）](https://www.haritaro.jp/tsubo/extra-points/taiyang)
+
+### 症状別に伝統資料でツボを探す索引
+
+伝統資料にその症状への記載があるツボの一覧です。治療効果や個人への適応を示すものではありません。
+- [「あごのこわばり」の記載があるツボ](https://www.haritaro.jp/tsubo/symptoms/jaw-stiffness)
+- [「いらだち」の記載があるツボ](https://www.haritaro.jp/tsubo/symptoms/irritability)
+- [「おなかが鳴る」の記載があるツボ](https://www.haritaro.jp/tsubo/symptoms/stomach-rumbling)
+- [「おなかの張り」の記載があるツボ](https://www.haritaro.jp/tsubo/symptoms/bloating)
+- [「おなかの痛み」の記載があるツボ](https://www.haritaro.jp/tsubo/symptoms/abdominal-pain)
+- [「かかとの痛み」の記載があるツボ](https://www.haritaro.jp/tsubo/symptoms/heel-pain)
+- [「すねの外側のこわばり」の記載があるツボ](https://www.haritaro.jp/tsubo/symptoms/outer-shin-stiffness)
+- [「すねの冷え」の記載があるツボ](https://www.haritaro.jp/tsubo/symptoms/cold-shin)
+- [「せき」の記載があるツボ](https://www.haritaro.jp/tsubo/symptoms/cough)
+- [「においが分かりにくい」の記載があるツボ](https://www.haritaro.jp/tsubo/symptoms/reduced-sense-of-smell)
+- [「のどのつかえ」の記載があるツボ](https://www.haritaro.jp/tsubo/symptoms/throat-tightness)
+- [「のどの乾き」の記載があるツボ](https://www.haritaro.jp/tsubo/symptoms/dry-throat)
+- [「のどの痛み」の記載があるツボ](https://www.haritaro.jp/tsubo/symptoms/sore-throat)
+- [「のどの不調」の記載があるツボ](https://www.haritaro.jp/tsubo/symptoms/throat-discomfort)
+- [「ひざ・脚のだるさ」の記載があるツボ](https://www.haritaro.jp/tsubo/symptoms/heavy-knees-and-legs)
+- [「ひざを曲げ伸ばししにくい」の記載があるツボ](https://www.haritaro.jp/tsubo/symptoms/limited-knee-motion)
+- [「ひじ・腕の痛み」の記載があるツボ](https://www.haritaro.jp/tsubo/symptoms/elbow-and-arm-pain)
+- [「ひじのこわばり」の記載があるツボ](https://www.haritaro.jp/tsubo/symptoms/elbow-stiffness)
+- [「ひじの痛み」の記載があるツボ](https://www.haritaro.jp/tsubo/symptoms/elbow-pain)
+- [「ひじを曲げ伸ばししにくい」の記載があるツボ](https://www.haritaro.jp/tsubo/symptoms/limited-elbow-motion)
+- [「ひじを伸ばしにくい」の記載があるツボ](https://www.haritaro.jp/tsubo/symptoms/difficulty-straightening-elbow)
+- [「へその周りの痛み」の記載があるツボ](https://www.haritaro.jp/tsubo/symptoms/pain-around-navel)
+- [「みぞおちの張り」の記載があるツボ](https://www.haritaro.jp/tsubo/symptoms/upper-abdominal-fullness)
+- [「みぞおちの痛み」の記載があるツボ](https://www.haritaro.jp/tsubo/symptoms/upper-abdominal-pain)
+- [「めまい」の記載があるツボ](https://www.haritaro.jp/tsubo/symptoms/dizziness)
+- [「胃もたれ」の記載があるツボ](https://www.haritaro.jp/tsubo/symptoms/stomach-heaviness)
+- [「下の歯の痛み」の記載があるツボ](https://www.haritaro.jp/tsubo/symptoms/lower-toothache)
+- [「下腹部の張り」の記載があるツボ](https://www.haritaro.jp/tsubo/symptoms/lower-abdominal-fullness)
+- [「下腹部の痛み」の記載があるツボ](https://www.haritaro.jp/tsubo/symptoms/lower-abdominal-pain)
+- [「下痢」の記載があるツボ](https://www.haritaro.jp/tsubo/symptoms/diarrhea)
+- [「顔の腫れ」の記載があるツボ](https://www.haritaro.jp/tsubo/symptoms/facial-swelling)
+- [「気持ちの落ち着かなさ」の記載があるツボ](https://www.haritaro.jp/tsubo/symptoms/restlessness)
+- [「脚の筋がつる」の記載があるツボ](https://www.haritaro.jp/tsubo/symptoms/leg-cramps)
+- [「脚の痛み」の記載があるツボ](https://www.haritaro.jp/tsubo/symptoms/leg-pain)
+- [「胸・背中の痛み」の記載があるツボ](https://www.haritaro.jp/tsubo/symptoms/chest-and-back-pain)
+- [「胸・脇腹の張り」の記載があるツボ](https://www.haritaro.jp/tsubo/symptoms/chest-and-side-fullness)
+- [「胸のつかえ」の記載があるツボ](https://www.haritaro.jp/tsubo/symptoms/chest-tightness)
+- [「胸の張り」の記載があるツボ](https://www.haritaro.jp/tsubo/symptoms/chest-fullness)
+- [「月経周期の乱れ」の記載があるツボ](https://www.haritaro.jp/tsubo/symptoms/irregular-menstrual-periods)
+- [「肩・ひじ・手首の痛み」の記載があるツボ](https://www.haritaro.jp/tsubo/symptoms/shoulder-elbow-and-wrist-pain)
+- [「肩・背中のこわばり」の記載があるツボ](https://www.haritaro.jp/tsubo/symptoms/shoulder-and-back-stiffness)
+- [「肩・背中の痛み」の記載があるツボ](https://www.haritaro.jp/tsubo/symptoms/shoulder-and-back-pain)
+- [「肩・腕のだるさ」の記載があるツボ](https://www.haritaro.jp/tsubo/symptoms/heavy-shoulders-and-arms)
+- [「肩・腕の痛み」の記載があるツボ](https://www.haritaro.jp/tsubo/symptoms/shoulder-and-arm-pain)
+- [「肩・腕を動かしにくい」の記載があるツボ](https://www.haritaro.jp/tsubo/symptoms/limited-shoulder-and-arm-movement)
+- [「肩の痛み」の記載があるツボ](https://www.haritaro.jp/tsubo/symptoms/shoulder-pain)
+- [「口の乾き」の記載があるツボ](https://www.haritaro.jp/tsubo/symptoms/dry-mouth)
+- [「口や舌の痛み」の記載があるツボ](https://www.haritaro.jp/tsubo/symptoms/mouth-and-tongue-pain)
+- [「口内炎」の記載があるツボ](https://www.haritaro.jp/tsubo/symptoms/mouth-sores)
+- [「腰・下腹部の痛み」の記載があるツボ](https://www.haritaro.jp/tsubo/symptoms/lower-back-and-abdominal-pain)
+- [「腰のこわばり」の記載があるツボ](https://www.haritaro.jp/tsubo/symptoms/lower-back-stiffness)
+- [「腰の痛み」の記載があるツボ](https://www.haritaro.jp/tsubo/symptoms/lower-back-pain)
+- [「腰の冷え」の記載があるツボ](https://www.haritaro.jp/tsubo/symptoms/cold-lower-back)
+- [「酸っぱいものがこみ上げる」の記載があるツボ](https://www.haritaro.jp/tsubo/symptoms/sour-regurgitation)
+- [「指の痛み」の記載があるツボ](https://www.haritaro.jp/tsubo/symptoms/finger-pain)
+- [「歯ぐきの腫れ・痛み」の記載があるツボ](https://www.haritaro.jp/tsubo/symptoms/gum-swelling-and-pain)
+- [「歯ぐきの痛み」の記載があるツボ](https://www.haritaro.jp/tsubo/symptoms/gum-pain)
+- [「歯の痛み」の記載があるツボ](https://www.haritaro.jp/tsubo/symptoms/toothache)
+- [「耳鳴り」の記載があるツボ](https://www.haritaro.jp/tsubo/symptoms/tinnitus)
+- [「手のしびれ」の記載があるツボ](https://www.haritaro.jp/tsubo/symptoms/hand-numbness)
+- [「手のひらのほてり」の記載があるツボ](https://www.haritaro.jp/tsubo/symptoms/warm-palms)
+- [「手首に力が入りにくい」の記載があるツボ](https://www.haritaro.jp/tsubo/symptoms/wrist-weakness)
+- [「手首を動かしにくい」の記載があるツボ](https://www.haritaro.jp/tsubo/symptoms/limited-wrist-movement)
+- [「首・肩の痛み」の記載があるツボ](https://www.haritaro.jp/tsubo/symptoms/neck-and-shoulder-pain)
+- [「首すじのこわばり」の記載があるツボ](https://www.haritaro.jp/tsubo/symptoms/neck-stiffness)
+- [「首すじの痛み」の記載があるツボ](https://www.haritaro.jp/tsubo/symptoms/soreness-along-the-neck)
+- [「首の痛み」の記載があるツボ](https://www.haritaro.jp/tsubo/symptoms/neck-pain)
+- [「消化の不調」の記載があるツボ](https://www.haritaro.jp/tsubo/symptoms/digestive-discomfort)
+- [「上の歯の痛み」の記載があるツボ](https://www.haritaro.jp/tsubo/symptoms/upper-toothache)
+- [「食が進まない」の記載があるツボ](https://www.haritaro.jp/tsubo/symptoms/difficulty-eating)
+- [「食欲の低下」の記載があるツボ](https://www.haritaro.jp/tsubo/symptoms/reduced-appetite)
+- [「声が出にくい」の記載があるツボ](https://www.haritaro.jp/tsubo/symptoms/difficulty-voicing)
+- [「足のしびれ」の記載があるツボ](https://www.haritaro.jp/tsubo/symptoms/foot-numbness)
+- [「足の甲の腫れ」の記載があるツボ](https://www.haritaro.jp/tsubo/symptoms/swelling-on-top-of-foot)
+- [「足の裏のほてり」の記載があるツボ](https://www.haritaro.jp/tsubo/symptoms/warm-soles)
+- [「吐き気」の記載があるツボ](https://www.haritaro.jp/tsubo/symptoms/nausea)
+- [「頭の重さ」の記載があるツボ](https://www.haritaro.jp/tsubo/symptoms/heavy-head)
+- [「頭痛」の記載があるツボ](https://www.haritaro.jp/tsubo/symptoms/headache)
+- [「尿が出にくい」の記載があるツボ](https://www.haritaro.jp/tsubo/symptoms/difficulty-urinating)
+- [「尿もれ」の記載があるツボ](https://www.haritaro.jp/tsubo/symptoms/urine-leakage)
+- [「排尿の不調」の記載があるツボ](https://www.haritaro.jp/tsubo/symptoms/urinary-discomfort)
+- [「背中の痛み」の記載があるツボ](https://www.haritaro.jp/tsubo/symptoms/back-pain)
+- [「皮膚のかゆみ」の記載があるツボ](https://www.haritaro.jp/tsubo/symptoms/itchy-skin)
+- [「皮膚の痛み」の記載があるツボ](https://www.haritaro.jp/tsubo/symptoms/skin-pain)
+- [「鼻づまり」の記載があるツボ](https://www.haritaro.jp/tsubo/symptoms/nasal-congestion)
+- [「不眠」の記載があるツボ](https://www.haritaro.jp/tsubo/symptoms/insomnia)
+- [「聞こえにくさ」の記載があるツボ](https://www.haritaro.jp/tsubo/symptoms/difficulty-hearing)
+- [「便通の不調」の記載があるツボ](https://www.haritaro.jp/tsubo/symptoms/irregular-bowel-movements)
+- [「便秘」の記載があるツボ](https://www.haritaro.jp/tsubo/symptoms/constipation)
+- [「目の赤み」の記載があるツボ](https://www.haritaro.jp/tsubo/symptoms/eye-redness)
+- [「脇腹の痛み」の記載があるツボ](https://www.haritaro.jp/tsubo/symptoms/side-pain)
+- [「腕の曲げ伸ばしがしにくい」の記載があるツボ](https://www.haritaro.jp/tsubo/symptoms/limited-arm-bending-and-straightening)
+- [「腕の痛み」の記載があるツボ](https://www.haritaro.jp/tsubo/symptoms/arm-pain)
+- [「腕の内側の痛み」の記載があるツボ](https://www.haritaro.jp/tsubo/symptoms/inner-arm-pain)
+- [「腕を上げにくい」の記載があるツボ](https://www.haritaro.jp/tsubo/symptoms/difficulty-raising-arm)
+- [「嘔吐」の記載があるツボ](https://www.haritaro.jp/tsubo/symptoms/vomiting)
+
+### 臨床演習の主訴別ガイド
+- [首・肩こりの問診・再評価](https://www.haritaro.jp/clinical/symptoms/shoulder): 姿勢や動作による痛みの変化を確かめます。翌日、症状が仕事や睡眠にどう影響したかを確認します。
+- [腰痛の問診・再評価](https://www.haritaro.jp/clinical/symptoms/back): 腰から脚へ広がる痛みを記録し、どの動作に支障が出ているかを確認します。
+- [頭痛の問診・再評価](https://www.haritaro.jp/clinical/symptoms/headache): 急いで受診する必要がないかを先に確かめ、頭痛が出た日数、仕事への影響、薬を使った回数を記録します。
+- [不眠の問診・再評価](https://www.haritaro.jp/clinical/symptoms/sleep): 寝付くまでの時間と、夜に目が覚める回数を聞き取ります。翌日、眠気で困った場面も確かめます。
+- [胃腸の不調の問診・再評価](https://www.haritaro.jp/clinical/symptoms/digestion): 食前と食後の症状、便の状態、体重の変化を分けて聞きます。
+- [疲労・倦怠感の問診・再評価](https://www.haritaro.jp/clinical/symptoms/fatigue): 疲れが出る時間帯、休んだ後の変化、できなくなった日常動作を聞き、受診や検査の結果も確認します。
+
+### 模擬症例の詳細
+- [こめかみが強く痛み、目が赤くなる](https://www.haritaro.jp/cases/case-01-headache-liver-fire)
+- [食後に強い眠気があり、軟便と疲れが続く](https://www.haritaro.jp/cases/case-02-fatigue-spleen-deficiency)
+- [月経中に下腹部が刺すように痛み、手足が冷える](https://www.haritaro.jp/cases/case-03-dysmenorrhea-cold-stasis)
+- [急にほてり、夜は汗で目が覚める](https://www.haritaro.jp/cases/case-04-menopause-yin-deficiency)
+- [夜中に目が覚め、動悸と不安で眠れなくなる](https://www.haritaro.jp/cases/case-05-insomnia-heart-kidney)
+- [食後に胸やけがあり、酸っぱい液が口まで上がる](https://www.haritaro.jp/cases/case-06-gerd-liver-stomach)
+- [試験や外出の前におなかが痛くなり、便がゆるくなる](https://www.haritaro.jp/cases/case-07-ibs-liver-spleen)
+- [右の腰から脚が痛み、寒い日や雨の前に強まる](https://www.haritaro.jp/cases/case-08-sciatica-cold-dampness)
+- [歩くと体が浮くようにふらつき、頭が重い](https://www.haritaro.jp/cases/case-09-vertigo-phlegm-dampness)
+- [のどに物が挟まる感じがあり、咳払いを繰り返す](https://www.haritaro.jp/cases/case-10-globus-hystericus)
+- [首から親指までしびれ、肩甲骨の内側が刺すように痛む](https://www.haritaro.jp/cases/case-11-cervicobrachial-syndrome)
+- [起き上がると目の前が暗くなり、午前中は動きにくい](https://www.haritaro.jp/cases/case-12-orthostatic-hypotension)
+- [丸く髪が抜けたところが急に増え、頭皮がつっぱる](https://www.haritaro.jp/cases/case-13-alopecia-areata)
+- [立ち上がると膝が痛み、雨の日は重だるい](https://www.haritaro.jp/cases/case-14-knee-osteoarthritis)
+- [夜中や空腹時にみぞおちが痛み、食べると一時的に楽になる](https://www.haritaro.jp/cases/case-15-peptic-ulcer-pain)
+- [皮膚が乾燥し、夜は強いかゆみがある](https://www.haritaro.jp/cases/case-16-atopic-dermatitis)
+- [電車や人混みで急に動悸がして、息が苦しくなる](https://www.haritaro.jp/cases/case-17-panic-anxiety)
+- [画面作業の後に目が疲れ、文字がぼやけたり二重に見えたりする](https://www.haritaro.jp/cases/case-18-severe-eyestrain)
+- [2か月続く乾いた咳、声がれ、夜ののどの乾き](https://www.haritaro.jp/cases/case-19-chronic-dry-cough)
+- [朝、口から水がこぼれ、片目が閉じにくくなった](https://www.haritaro.jp/cases/case-20-bells-palsy)
+
+### 奇経八脈
+- [督脈（とくみゃく）](https://www.haritaro.jp/kikei/toku)
+- [任脈（にんみゃく）](https://www.haritaro.jp/kikei/nin)
+- [衝脈（しょうみゃく）](https://www.haritaro.jp/kikei/sho)
+- [帯脈（たいみゃく）](https://www.haritaro.jp/kikei/tai)
+- [陽蹻脈（ようきょうみゃく）](https://www.haritaro.jp/kikei/yokyo)
+- [陰蹻脈（いんきょうみゃく）](https://www.haritaro.jp/kikei/inkyo)
+- [陽維脈（よういみゃく）](https://www.haritaro.jp/kikei/yoi)
+- [陰維脈（いんいみゃく）](https://www.haritaro.jp/kikei/ini)

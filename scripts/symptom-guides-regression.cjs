@@ -217,7 +217,10 @@ async function main() {
     assert(html.includes(`href="/curriculum/${resources.lectureId}"`), `${guide.id}: related lesson remains linked`);
     const lecture = getPublicLectureArticle(resources.lectureId);
     assert(lecture && html.includes(renderToStaticMarkup(React.createElement(React.Fragment, null, lecture.title))), `${guide.id}: link title matches the revised article`);
-    assert.equal((html.match(/専門家による監修は完了していません。/g) || []).length, 1, `${guide.id}: review status appears once with the author`);
+    // 監修状況の開示は /editorial-policy に集約済み（2026-12-04 の文言整理）。
+    // ガイド側は著者カードから編集方針へ案内する形が正。
+    assert(html.includes('執筆') && html.includes('href="/editorial-policy"'), `${guide.id}: author card links to the editorial policy where review status is disclosed`);
+    assert(!html.includes('専門家による監修は完了していません。'), `${guide.id}: review status is not duplicated on guide pages`);
     assert(html.includes('href="/diagnosis"') && html.includes('気血水の体質チェック（学習用）'), `${guide.id}: constitution check is linked as a learning tool`);
     if (resources.articleId) assert(ARTICLES.some(article => article.id === resources.articleId), `${guide.id}: existing related article ${resources.articleId}`);
     if (resources.caseId) assert(CLINICAL_CASES.some(item => item.id === resources.caseId), `${guide.id}: existing fictional case`);
@@ -227,8 +230,10 @@ async function main() {
       assert(html.includes(`href="/library#paper-${id}"`), `${guide.id}: research link uses the library's existing fragment`);
       if (paper.claimsStatus === 'source-checked' && paper.sourceLocator && paper.verificationScope) {
         const researchHtml = renderToStaticMarkup(React.createElement(ResearchReferences, { papers: [paper] }));
-        assert(researchHtml.includes(paper.verificationScope === 'abstract' ? '抄録を照合' : '本文の一部を照合'), `${id}: exact interpretation scope`);
-        assert(researchHtml.includes(paper.claimsCheckedAt), `${id}: interpretation date is separate from bibliography date`);
+        assert(researchHtml.includes(paper.verificationScope === 'abstract' ? '抄録を確認しています' : '本文の一部を確認しています'), `${id}: exact interpretation scope`);
+        // 確認日は表示しない現行デザイン（2026-12-04 の文言整理で日付スタンプを除去）。
+        // 代わりに、確認した範囲（sourceLocator）が書誌情報と分けて出ることを担保する。
+        assert(researchHtml.includes(paper.sourceLocator), `${id}: interpretation scope locator is separate from bibliography`);
         assert(!researchHtml.includes('専門家による監修'), `${id}: research cards leave review status to the author section`);
         assert(researchHtml.includes(`href="${paper.sourceUrl}"`), `${id}: direct checked source URL`);
       }

@@ -53,6 +53,7 @@ export default function AboutPage() {
         <div className="mt-4 space-y-3">
           <p>2017年にはり師・きゅう師免許を取得し、{AUTHOR_OPENED_AT}に開業しました。身体ケア・臨床に関わる仕事を通算10年以上続けてきました。</p>
           <p>鍼灸専門学校を卒業後、鍼灸接骨院、リラクゼーション、デイサービスで働きました。現在は鍼灸院を運営しながら、一人でこのサイトの資料調査、執筆、開発を行っています。</p>
+          <p>日々の気づきや教材づくりの過程は、<a href="https://note.com/hari_taro" target="_blank" rel="noopener noreferrer" className="ui-text-link">note（はり太郎）</a>にも書いています。</p>
         </div>
       </section>
 

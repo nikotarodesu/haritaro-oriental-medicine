@@ -6,7 +6,7 @@ import { VERIFIED_PAPERS } from '@/data/references/papersData';
 import type { SymptomGuide } from '@/types/oriental';
 import { SYMPTOM_GUIDES_REVISED_AT, symptomGuidePath } from './symptomGuidePaths';
 import { getSymptomStudies } from '@/data/tsubo/atlas/evidence';
-import { seriesPageTitle } from '@/config/seo';
+import { seriesPageTitle, SITE_AUTHOR } from '@/config/seo';
 import { PAGE_REVISIONS } from '@/config/contentUpdates';
 
 export { SYMPTOM_GUIDES_REVISED_AT, symptomGuidePath } from './symptomGuidePaths';
@@ -114,6 +114,47 @@ export function getSymptomsIndexJsonLd(title: string, description: string) {
   };
 }
 
+export interface SymptomGuideFaq {
+  question: string;
+  answer: string;
+}
+
+/**
+ * FAQ は新規の医療的主張を足さず、ガイド本文（受診の目安・受診時に伝えること・
+ * 日常の工夫・教材に出てくるツボ）の言い換えと再構成だけで組み立てる。
+ */
+export function getSymptomGuideFaqs(guide: SymptomGuide): SymptomGuideFaq[] {
+  const content = PUBLIC_SYMPTOM_CONTENT[guide.id];
+  if (!content) return [];
+  const safety = SYMPTOM_SAFETY_GUIDANCE[guide.id];
+  const faqs: SymptomGuideFaq[] = [];
+  if (safety) {
+    faqs.push({
+      question: `${guide.title}で、受診を急いだほうがよいのはどんなときですか？`,
+      answer: [safety.message, content.safetyNote].filter(Boolean).join(' '),
+    });
+  }
+  if (content.observations.length > 0) {
+    faqs.push({
+      question: '受診するときに、何を伝えるとよいですか？',
+      answer: `次のことを書いておくと伝えやすくなります。${content.observations.join('／')}`,
+    });
+  }
+  if (content.dailyLife.length > 0) {
+    faqs.push({
+      question: '日常生活でできる工夫はありますか？',
+      answer: content.dailyLife.slice(0, 2).map(item => `${item.title}：${item.body}`).join(' '),
+    });
+  }
+  if (guide.recommendedTsuboIds.length > 0) {
+    faqs.push({
+      question: 'このガイドに出てくるツボは、どこで確認できますか？',
+      answer: 'ガイドに出てくるツボは、ツボ図鑑の各ページで位置と安全上の注意を確認できます。教材に出てくるツボであり、自分の症状への施術の指示ではありません。',
+    });
+  }
+  return faqs;
+}
+
 export function getSymptomGuideJsonLd(guide: SymptomGuide) {
   const url = `${BASE_URL}${symptomGuidePath(guide)}`;
   const citations = [
@@ -121,11 +162,24 @@ export function getSymptomGuideJsonLd(guide: SymptomGuide) {
     ...(SYMPTOM_RESEARCH_NOTES[guide.id]?.sources ?? []),
     ...getSymptomStudies(guide.id).flatMap(study => study.sources),
   ];
+  const faqs = getSymptomGuideFaqs(guide);
   return {
     '@context': 'https://schema.org',
     '@graph': [
-      { '@type': ['WebPage', 'LearningResource'], '@id': `${url}#webpage`, url, name: symptomGuideTitle(guide), description: symptomGuideDescription(guide), inLanguage: 'ja', learningResourceType: '症状別学習ガイド', dateModified: getSymptomGuideRevision(guide), isPartOf: { '@id': `${BASE_URL}/symptoms#webpage` }, citation: [...new Set(citations.map(source => source.url))] },
+      { '@type': ['WebPage', 'MedicalWebPage', 'LearningResource'], '@id': `${url}#webpage`, url, name: symptomGuideTitle(guide), description: symptomGuideDescription(guide), inLanguage: 'ja', learningResourceType: '症状別学習ガイド', author: SITE_AUTHOR, dateModified: getSymptomGuideRevision(guide), isPartOf: { '@id': `${BASE_URL}/symptoms#webpage` }, citation: [...new Set(citations.map(source => source.url))] },
       breadcrumbs(guide),
+      ...(faqs.length > 0 ? [{
+        '@type': 'FAQPage',
+        '@id': `${url}#faq`,
+        url,
+        inLanguage: 'ja',
+        isPartOf: { '@id': `${url}#webpage` },
+        mainEntity: faqs.map(faq => ({
+          '@type': 'Question',
+          name: faq.question,
+          acceptedAnswer: { '@type': 'Answer', text: faq.answer },
+        })),
+      }] : []),
     ],
   };
 }

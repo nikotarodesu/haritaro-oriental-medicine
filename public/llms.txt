@@ -7,13 +7,13 @@
 鍼灸師のはり太郎が教材を書く個人運営のサイトです。資格・経歴は運営者ページに、出典の確認と専門家監修の状況は編集方針に記載しています。
 
 ## 確認状況
-- [受診の目安と鍼灸の安全性](https://www.haritaro.jp/safety): 救急受診を優先する症状と安全指針の出典。未専門家確認の刺入深度・角度・灸量・針路図は掲載を保留しています。
+- [受診の目安と鍼灸の安全性](https://www.haritaro.jp/safety): 救急受診を優先する症状と、安全指針の出典をまとめています。刺入深度・角度・灸量・針路など、施術の具体的な指示は掲載していません。
 - [鍼灸の研究を読む](https://www.haritaro.jp/learn/acupuncture/research): 腰痛・坐骨神経痛、術後の吐き気・内関、鍼灸の有害事象について、試験の対象、比較相手、評価項目と原典を確認できます。
-- [医学記述・出典の確認方針](https://www.haritaro.jp/editorial-policy): 書誌の照合、研究結果の解釈、専門家監修の進捗を区別します。全件の医学的正確性の照合と専門家監修は未完了です。
-- [研究資料・古典・症例教材](https://www.haritaro.jp/library): 書誌一致を確認した論文を掲載します。研究対象・結果・適用範囲の照合中の資料があります。古典の分類を現代医学の生理学的機序の証明として扱いません。
-- 古典の引用には、照合した電子本文や刊本画像を示しています。古典と論文の確認範囲や確認日は各項目に記載しています。専門家による監修状況は編集方針を参照してください。
+- [医学記述・出典の確認方針](https://www.haritaro.jp/editorial-policy): 書誌の確認、研究結果の解釈、第三者による監修の状況を分けて公開しています。
+- [研究資料・古典・症例教材](https://www.haritaro.jp/library): 書誌情報を確認した論文を掲載します。研究対象・結果・適用範囲は各項目で確認できます。古典の分類を現代医学の生理学的機序の証明として扱いません。
+- 古典の引用には、確認した電子本文や刊本画像を示しています。古典と論文の確認範囲や確認日は各項目に記載しています。確認の進め方は編集方針にまとめています。
 - 経穴の標準部位、伝統的な主治、解剖・安全性の解説は別の情報です。断面ビューアは教育用の模式図であり、個人の解剖や安全な刺鍼深度を示すものではありません。標準部位の掲載だけで施術の安全性や治療効果を保証しません。
-- 出典・公開同意・経過記録を確認できない症例アーカイブ101件と、未照合の手技原資料37件は公開を保留しています。架空症例演習は利用できます。
+- 症例教材は、出典と経過を確認できた範囲で公開しています。架空症例演習は利用できます。
 
 ## はり太郎の東洋医学
 - [読み物・演習の全目次](https://www.haritaro.jp/curriculum): 東洋医学・ツボ図鑑・臨床演習のテーマ別索引です。各記事で出典と関連ページを確認できます。
@@ -29,6 +29,8 @@
 
 ## はり太郎のツボ図鑑
 - [はり太郎のツボ図鑑](https://www.haritaro.jp/tsubo): 合谷や足三里など全361経穴を、名前、読み、経穴コードで探せます。各ページに位置の図、WHOの該当ページ、注意事項を掲載しています。
+- [ツボ図鑑の読み方](https://www.haritaro.jp/tsubo/basics): 骨度法・要穴の分類・症状別索引など、図鑑の使い方をまとめた入口です。
+- 主な経穴: [合谷（LI4）の位置](https://www.haritaro.jp/tsubo/li4#acupoint-location)、[足三里（ST36）の位置](https://www.haritaro.jp/tsubo/st36#acupoint-location)、[内関（PC6）の位置](https://www.haritaro.jp/tsubo/pc6#acupoint-location)、[三陰交（SP6）の位置](https://www.haritaro.jp/tsubo/sp6#acupoint-location)、[中脘（CV12）の位置](https://www.haritaro.jp/tsubo/cv12#acupoint-location)、[百会（GV20）の位置](https://www.haritaro.jp/tsubo/gv20#acupoint-location)
 - [症状別ガイド](https://www.haritaro.jp/symptoms): 頭痛や腰痛など12の症状について、受診の目安、症状が始まった時刻や生活で困った動作の記録例、関連するツボを読めます。
 - [骨度寸法ガイド](https://www.haritaro.jp/tsubo/basics/bone-cun)
 - [要穴の分類](https://www.haritaro.jp/tsubo/basics/key-point-types): 原穴・絡穴・五輸穴などの意味と、分類ごとの経穴一覧を確認できます。
@@ -45,7 +47,8 @@
 - [鑑別例を見比べる](https://www.haritaro.jp/simulator#comparison-examples): 弁証の練習内にある固定3組の比較教材。
 
 ## 案内
-- [運営者情報とサイトの使い方](https://www.haritaro.jp/about): 執筆・運営者の紹介と目的別の入口。執筆者情報だけで専門家監修の完了を示すものではありません。
+- [運営者情報とサイトの使い方](https://www.haritaro.jp/about): 執筆・運営者の紹介と目的別の入口です。
+- [note（はり太郎）](https://note.com/hari_taro): 運営者が書く読み物や教材づくりの記録です。
 - [お問い合わせ](https://www.haritaro.jp/contact)
 - [利用規約](https://www.haritaro.jp/terms)
 - [プライバシーポリシー](https://www.haritaro.jp/privacy)

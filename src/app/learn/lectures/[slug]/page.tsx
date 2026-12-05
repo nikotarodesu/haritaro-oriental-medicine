@@ -77,7 +77,7 @@ async function findUnit(params: Props["params"]) {
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const unit = await findUnit(params);
   const title = `${unit.title}｜${SERIES.reading.name}`;
-  const social = pageSocialMetadata(title, unit.description, unit.href);
+  const social = pageSocialMetadata(title, unit.description, unit.href, "lecture");
   return {
     title: { absolute: title },
     description: unit.description,

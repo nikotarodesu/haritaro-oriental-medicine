@@ -21,7 +21,7 @@ import { CLINICAL_CASES } from '@/data/clinicalCasesData';
 import { getPublicLectureArticle } from '@/data/publicLectures';
 import { pageSocialMetadata } from '@/config/seo';
 import { ACUPUNCTURE_GUIDE, MOXIBUSTION_KNEE_RESEARCH_HREF, SYMPTOM_RESEARCH_LINKS } from '@/config/acupunctureLearning';
-import { getSymptomGuide, getSymptomGuideJsonLd, getSymptomGuideRevision, getSymptomGuideSources, getSymptomRelatedPapers, SYMPTOM_LEARNING_RESOURCES, symptomGuideDescription, symptomGuidePath, symptomGuideTitle } from '@/utils/symptomGuides';
+import { getSymptomGuide, getSymptomGuideFaqs, getSymptomGuideJsonLd, getSymptomGuideRevision, getSymptomGuideSources, getSymptomRelatedPapers, SYMPTOM_LEARNING_RESOURCES, symptomGuideDescription, symptomGuidePath, symptomGuideTitle } from '@/utils/symptomGuides';
 
 type Props = { params: Promise<{ slug: string }> };
 export const dynamicParams = false;
@@ -34,7 +34,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (!guide || !content) notFound();
   const title = symptomGuideTitle(guide);
   const description = symptomGuideDescription(guide);
-  return { title, description, alternates: { canonical: symptomGuidePath(guide) }, ...pageSocialMetadata(title, description, symptomGuidePath(guide)) };
+  return { title, description, alternates: { canonical: symptomGuidePath(guide) }, ...pageSocialMetadata(title, description, symptomGuidePath(guide), 'symptom') };
 }
 
 const sectionClass = 'atlas-guide-section atlas-target';
@@ -64,12 +64,14 @@ export default async function SymptomGuidePage({ params }: Props) {
   const hasResearch = pointStudies.length > 0 || !!researchNote || !!researchLink;
   const recordingExample = SYMPTOM_RECORDING_EXAMPLES[guide.id];
   const relatedGuides = SYMPTOMS.filter(item => item.id !== guide.id && item.category === guide.category);
+  const faqs = getSymptomGuideFaqs(guide);
   const sections = [
     { id: 'daily-life', label: '日常の工夫' },
     { id: 'traditional', label: '東洋医学で学ぶ例' },
     { id: 'acupoints', label: '教材に出てくるツボ' },
     ...(hasResearch ? [{ id: 'guide-studies', label: 'ツボを使った研究' }] : []),
     { id: 'learning', label: '関連記事・教材' },
+    ...(faqs.length > 0 ? [{ id: 'faq', label: 'よくある質問' }] : []),
     { id: 'sources', label: '出典と確認範囲' },
   ];
 
@@ -182,6 +184,17 @@ export default async function SymptomGuidePage({ params }: Props) {
         {relatedGuides.length > 0 && <div className="space-y-2 border-t border-[#D6DED7] pt-4 dark:border-[#34483C]"><h3 className="text-lg font-bold">同じ分野のガイド</h3><ul className="space-y-1">{relatedGuides.map(item => <li key={item.id}><Link href={symptomGuidePath(item)} className={linkClass}>{item.title}</Link></li>)}</ul></div>}
         <Link href="/symptoms" className={linkClass}>一般向けの症状別ガイド一覧へ</Link>
       </section>
+      {faqs.length > 0 && <section id="faq" className={sectionClass}>
+        <h2 className="atlas-section-title">よくある質問</h2>
+        <div className="symptoms-daily-grid">
+          {faqs.map(faq => (
+            <div key={faq.question} className="symptoms-daily-card">
+              <h3>{faq.question}</h3>
+              <p>{faq.answer}</p>
+            </div>
+          ))}
+        </div>
+      </section>}
       <section id="sources" className={sectionClass}>
         <h2 className="atlas-section-title">出典と確認範囲</h2>
         <p className="text-sm">受診の目安や日常の工夫を調べた資料です。鍼灸の研究を読むときは、どんな症状の人を集め、何と比べ、何を測ったかを確かめてください。</p>
