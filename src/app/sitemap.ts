@@ -182,8 +182,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
   }));
 
   return [
-    { url: baseUrl + TSUBO_SYMPTOM_INDEX_PATH, lastModified: new Date(ATLAS_READABILITY_REVISED_AT) },
-    ...TRADITIONAL_SYMPTOMS.map(({ href }) => ({ url: baseUrl + href, lastModified: new Date(ATLAS_READABILITY_REVISED_AT) })),
+    { url: baseUrl + TSUBO_SYMPTOM_INDEX_PATH, lastModified: new Date(PAGE_REVISIONS[TSUBO_SYMPTOM_INDEX_PATH] ?? ATLAS_READABILITY_REVISED_AT) },
+    ...TRADITIONAL_SYMPTOMS.map(({ href }) => ({ url: baseUrl + href, lastModified: new Date(PAGE_REVISIONS[href] ?? ATLAS_READABILITY_REVISED_AT) })),
     ...SYMPTOMS.map(guide => ({ url: `${baseUrl}${symptomGuidePath(guide)}`, lastModified: new Date(SYMPTOM_GUIDES_REVISED_AT) })),
     ...CLINICAL_COMPLAINTS.map(item => ({ url: `${baseUrl}/clinical/symptoms/${item.slug}`, lastModified: new Date('2026-10-04') })),
     { url: `${baseUrl}/glossary`, lastModified: new Date(SITE_REVISED_AT) },
