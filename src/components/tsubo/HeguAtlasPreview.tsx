@@ -10,7 +10,7 @@ import AcupointResearch from "@/components/tsubo/AcupointResearch";
 import AcupointSelfCare from "@/components/tsubo/AcupointSelfCare";
 import { AcupointTraditionalUses } from "@/components/tsubo/AcupointUses";
 import { AcupointPairNotes } from "./AcupointPairNotes";
-import { AcupointCareAndResearch, AcupointLocationDetails, AcupointLocationRows, AcupointTopic } from "./AcupointTopics";
+import { AcupointCareAndResearch, AcupointContentsNav, AcupointLocationDetails, AcupointLocationRows, AcupointTopic } from "./AcupointTopics";
 import WhoPointLocation from "@/components/tsubo/WhoPointLocation";
 import AcupointAtlasDiagrams, { AcupointAtlasLocationSupplement } from "@/components/tsubo/AcupointAtlasDiagrams";
 import { getMeridianPoints } from "@/data/tsubo";
@@ -33,6 +33,7 @@ export default function HeguAtlasPreview({ point }: { point: AcupointDetail }) {
   return (
     <article data-atlas-point={point.code} className={`page-layout atlas-page atlas-entry ${styles.folio}`}>
       <AcupointArticleHeader point={point} />
+      <AcupointContentsNav hasPairs />
       <AcupointTopic topic="location">
         <div id="acupoint-location" tabIndex={-1} className="atlas-target">
           <AcupointAtlasDiagrams point={point} />

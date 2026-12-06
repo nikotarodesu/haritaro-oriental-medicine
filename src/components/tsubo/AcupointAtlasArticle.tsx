@@ -14,7 +14,7 @@ import AcupointSelfCare from "./AcupointSelfCare";
 import AcupointSelfPress from "./AcupointSelfPress";
 import AcupointGuideNotes from "./AcupointGuideNotes";
 import { ATLAS_SELF_CARE } from "@/data/tsubo/atlas/selfCare";
-import { AcupointCareAndResearch, AcupointLocationDetails, AcupointLocationRows, AcupointTopic } from "./AcupointTopics";
+import { AcupointCareAndResearch, AcupointContentsNav, AcupointLocationDetails, AcupointLocationRows, AcupointTopic } from "./AcupointTopics";
 import { AcupointTraditionalUses } from "./AcupointUses";
 import WhoPointLocation from "./WhoPointLocation";
 import NearbyPointComparison from "./atlas/NearbyPointComparison";
@@ -61,14 +61,7 @@ export default function AcupointAtlasArticle({ point, article, marker, meridianP
   return (
     <article data-atlas-point={point.code} className="page-layout atlas-page atlas-entry">
       <AcupointArticleHeader point={point} />
-      <nav className="point-toc" aria-label="このページの内容">
-        <a href="#point-topic-location">場所と見つけ方</a>
-        {hasTraditional && <a href="#point-topic-uses">伝統的な使われ方</a>}
-        <a href="#acupoint-cautions">注意事項</a>
-        <a href="#acupoint-research">研究で調べたこと</a>
-        <a href="#point-topic-nearby">近くのツボ・位置の比較</a>
-        {hasPairs && <a href="#point-topic-pairs">ツボの組み合わせ</a>}
-      </nav>
+      <AcupointContentsNav hasTraditional={hasTraditional} hasPairs={hasPairs} />
       <AcupointTopic topic="location">
         <div id="acupoint-location" tabIndex={-1} className="atlas-target">
           <PointAtlasLocationFigure point={point} illustration={article.illustration} marker={marker} />
