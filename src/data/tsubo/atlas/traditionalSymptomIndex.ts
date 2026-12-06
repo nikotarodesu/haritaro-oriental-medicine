@@ -123,6 +123,7 @@ type SymptomPoint = {
   code: string;
   name: string;
   kana: string;
+  meridian: string;
   bodyPart: string;
   location: string;
   href: string;
@@ -132,10 +133,10 @@ type SymptomPoint = {
 function getPointIdentity(code: string) {
   const point = ACUPOINTS_MASTER.find(point => point.codeLower === code);
   if (point) {
-    return { code: point.code, name: point.name, kana: point.kana, bodyPart: point.bodyPart, location: point.locationSimple, href: `/tsubo/${point.codeLower}` };
+    return { code: point.code, name: point.name, kana: point.kana, meridian: point.meridian, bodyPart: point.bodyPart, location: point.locationSimple, href: `/tsubo/${point.codeLower}` };
   }
   const extra = EXTRA_POINTS.find(point => point.code.toLowerCase() === code);
-  return extra ? { code: extra.code, name: extra.name, kana: extra.kana, bodyPart: extra.bodyPart, location: extra.position, href: extra.href } : undefined;
+  return extra ? { code: extra.code, name: extra.name, kana: extra.kana, meridian: "経外奇穴", bodyPart: extra.bodyPart, location: extra.position, href: extra.href } : undefined;
 }
 
 const pointsByLabel = new Map<string, SymptomPoint[]>();
@@ -146,7 +147,7 @@ for (const [code, use] of Object.entries(TRADITIONAL_POINT_USES)) {
     const label = normalizeLabel(rawLabel);
     const points = pointsByLabel.get(label) ?? [];
     points.push({
-      code: point.code, name: point.name, kana: point.kana, bodyPart: point.bodyPart, location: point.location, href: point.href,
+      code: point.code, name: point.name, kana: point.kana, meridian: point.meridian, bodyPart: point.bodyPart, location: point.location, href: point.href,
       source: getTraditionalUseSource(use, rawLabel),
     });
     pointsByLabel.set(label, points);

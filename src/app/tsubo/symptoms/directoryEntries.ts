@@ -45,6 +45,11 @@ const categories = [
 
 const categoryBySlug = new Map(categories.flatMap(({ label, slugs }) => slugs.map(slug => [slug, label] as const)));
 
+export function getSymptomCategory(slug: string) {
+  const category = categories.find(({ slugs }) => slugs.includes(slug));
+  return category ? { label: category.label, slugs: category.slugs } : undefined;
+}
+
 export function groupSymptomDirectory(entries: readonly SymptomDirectoryEntry[]) {
   const groups = new Map([...categories.map(({ label }) => label), "そのほか"]
     .map(label => [label, [] as SymptomDirectoryEntry[]]));
