@@ -16,6 +16,7 @@ export default function CaseStudyReview({ steps, answers, resources }: {
   const missed = steps.filter(step =>
     step.options.some(option => option.id === answers[step.stepNumber] && !option.isCorrect),
   );
+  const correctCount = steps.length - missed.length;
 
   function rememberReviewPosition() {
     const hash = `#${CASE_REVIEW_ANCHOR}`;
@@ -25,7 +26,10 @@ export default function CaseStudyReview({ steps, answers, resources }: {
   return (
     <section id={CASE_REVIEW_ANCHOR} tabIndex={-1} aria-labelledby="case-practice-review-title" className="scroll-mt-28 space-y-3 rounded-xl border border-frame bg-panel-selected p-4 print:hidden">
       <h3 id="case-practice-review-title" className="text-base font-semibold">回答の根拠を振り返る</h3>
-      {missed.length > 0 ? (
+      <p role="status" className="font-semibold">{missed.length === 0
+        ? "全問、解答例と一致しました。"
+        : `${steps.length}問中${correctCount}問、解答例と一致しました。`}</p>
+      {missed.length > 0 && (
         <ul className="space-y-1">
           {missed.map(step => (
             <li key={step.stepNumber}>
@@ -35,8 +39,6 @@ export default function CaseStudyReview({ steps, answers, resources }: {
             </li>
           ))}
         </ul>
-      ) : (
-        <p>全問、解答例と一致しました。</p>
       )}
       <nav aria-label="症例の復習に使う資料" className="flex flex-wrap gap-2">
         <ContentNavigationLink href={resources.readingHref} onNavigate={rememberReviewPosition} placement="case_review_reading" className="page-secondary-action">

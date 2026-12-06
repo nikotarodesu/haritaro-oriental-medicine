@@ -47,7 +47,7 @@ const CASE_MODELS: ClinicalCase[] = [
         pulse: "弦数脈（げんさくみゃく）",
         pulseDetail: "弦を張ったような張りがあり、速い脈として記録された。",
         abdomen: "両側の胸脇苦満が顕著。季肋下に強い抵抗と圧痛がある。",
-        acupointReaction: "太衝（LR3）、行間（LR2）、風池（GB20）に顕著な過敏圧痛。",
+        acupointReaction: "こめかみ周辺、首の付け根、足の甲に顕著な過敏圧痛。",
       },
     },
     reasoningSteps: [
@@ -256,7 +256,7 @@ const CASE_MODELS: ClinicalCase[] = [
         pulse: "沈遅弦脈（ちんちげんみゃく）または細渋脈",
         pulseDetail: "脈は沈んで遅い。滑らかさの乏しい渋脈の所見もある。",
         abdomen: "下腹部（特に左少腹部、天枢の下方）に索状の硬結と圧痛あり（腹証：小腹急結・瘀血腹証）。",
-        acupointReaction: "三陰交 (SP6)、血海 (SP10)、地機 (SP8)、関元 (CV4) に硬結と強圧痛。",
+        acupointReaction: "下腹部と、すねの内側から太ももの内側にかけて硬結と強圧痛。",
       },
     },
     reasoningSteps: [

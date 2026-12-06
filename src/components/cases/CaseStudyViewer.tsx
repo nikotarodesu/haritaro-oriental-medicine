@@ -72,7 +72,11 @@ export default function CaseStudyViewer({ clinicalCase, reviewResources, caseOrd
   // 推論ステップの回答状態
   const { ready, values, status, setEntry } = useLearningSync();
   const progress = getCaseStudyProgress(values, clinicalCase);
+  const correctCount = clinicalCase.reasoningSteps.filter(step =>
+    step.options.some(option => option.id === progress.answers[step.stepNumber] && option.isCorrect),
+  ).length;
   const [showExplanation, setShowExplanation] = useState(false);
+  const [confirmRestart, setConfirmRestart] = useState(false);
   const [retry, setRetry] = useState<{ stepNumber: number; optionId?: string } | null>(null);
   const retryStep = retry?.stepNumber;
   const returnToQuestionsHref = `#${retryStep === undefined ? CASE_REASONING_ANCHOR : caseQuestionAnchor(retryStep)}`;
@@ -167,6 +171,7 @@ export default function CaseStudyViewer({ clinicalCase, reviewResources, caseOrd
   };
 
   function restartStudy() {
+    setConfirmRestart(false);
     setEntry(caseStudyAttemptKey(clinicalCase.id), crypto.randomUUID());
     setShowExplanation(false);
     document.getElementById(CASE_REASONING_ANCHOR)?.focus({ preventScroll: true });
@@ -374,13 +379,21 @@ export default function CaseStudyViewer({ clinicalCase, reviewResources, caseOrd
         </nav>
 
         {ready && !retry && (
-          <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-sm">
-            <p role="status">{progress.answered} / {progress.total}問 回答済み{progress.complete && "・演習完了"}</p>
+          <div className="sticky top-14 z-20 flex flex-wrap items-center gap-x-4 gap-y-1 rounded-xl border border-divider bg-panel px-3 py-2 text-sm shadow-sm">
+            <p role="status">{progress.answered} / {progress.total}問 回答済み{progress.answered > 0 && `・${correctCount}問 正解`}{progress.complete && "・演習完了"}</p>
             {status === "memory" && <p className="ui-muted">このブラウザーでは進捗を保存できません。</p>}
             {progress.complete && (
               <>
                 <a href={`#${CASE_REVIEW_ANCHOR}`} className="ui-text-link inline-flex min-h-11 items-center">振り返りへ</a>
-                <button type="button" className="ui-text-link min-h-11" onClick={restartStudy}>もう一度解く</button>
+                {confirmRestart ? (
+                  <span className="inline-flex flex-wrap items-center gap-x-3">
+                    <span>回答がすべて消えます。</span>
+                    <button type="button" className="ui-text-link min-h-11 font-bold" onClick={restartStudy}>リセットする</button>
+                    <button type="button" className="ui-text-link min-h-11" onClick={() => setConfirmRestart(false)}>やめる</button>
+                  </span>
+                ) : (
+                  <button type="button" className="ui-text-link min-h-11" onClick={() => setConfirmRestart(true)}>もう一度解く</button>
+                )}
               </>
             )}
           </div>
