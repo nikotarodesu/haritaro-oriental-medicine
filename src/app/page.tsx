@@ -49,6 +49,21 @@ export default function HomePage() {
           <p className="platform-intro-text">全361穴の図鑑・講義・模擬症例</p>
           <p className="platform-intro-text">はり太郎は、鍼灸師が運営する東洋医学の学習サイトです。ツボ図鑑で経穴の場所を図で確認し、講義で陰陽や経絡の考え方を学び、臨床演習では模擬症例で見立てを練習できます。症状が気になるときは、受診の目安を案内する症状別ガイドからも探せます。</p>
           <PlatformSearchForm placeholder="合谷、肩こり、陰陽" />
+          <nav className="platform-symptom-chips" aria-label="症状から探す">
+            <span className="platform-symptom-label">症状から探す</span>
+            {[
+              { href: "/symptoms/headache-stiff-neck", label: "頭痛・首肩こり" },
+              { href: "/symptoms/lower-back-pain-sciatica", label: "腰痛" },
+              { href: "/symptoms/stress-insomnia", label: "不眠・ストレス" },
+              { href: "/symptoms/stomach-fatigue", label: "胃の疲れ" },
+              { href: "/symptoms/dizziness-tinnitus", label: "めまい・耳鳴り" },
+              { href: "/symptoms/knee-joint-pain", label: "膝の痛み" },
+              { href: "/symptoms/menstrual-pain-chill", label: "生理痛・冷え" },
+              { href: "/symptoms/constipation-ibs", label: "便秘・お腹の張り" },
+            ].map(({ href, label }) => (
+              <Link key={href} href={href} className="platform-symptom-chip">{label}</Link>
+            ))}
+          </nav>
           <Link href="/symptoms" className="platform-general-guide">
             <span className="platform-general-label">一般向け</span>
             <span>症状から受診の目安を探す</span>

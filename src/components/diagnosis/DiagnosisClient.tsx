@@ -7,7 +7,7 @@ import PageIntro from "@/components/design/PageIntro";
 import ClinicalInterviewBoard from "./ClinicalInterviewBoard";
 import { useRouter } from "next/navigation";
 import MedicalSafetyNotice from "@/components/MedicalSafetyNotice";
-import { DIAGNOSIS_QUESTIONS, DIAGNOSIS_RESULTS, DIAGNOSIS_GUIDANCE_SCOPE } from "@/data/diagnosisData";
+import { DIAGNOSIS_QUESTIONS, DIAGNOSIS_RESULTS, DIAGNOSIS_GUIDANCE_SCOPE, DIAGNOSIS_GUIDANCE_SUMMARY } from "@/data/diagnosisData";
 import type { DiagnosisResultType } from "@/types/oriental";
 import type { ArticlePreview } from "@/data/articleData";
 import { ACUPOINT_LOOKUP as TSUBOS } from "@/data/acupointLookup";
@@ -422,6 +422,7 @@ ${DIAGNOSIS_QUESTIONS.map(question => `${question.text}：${statusLabels[questio
         message={activeTab === "gorou"
           ? "五労は生活動作を振り返るための伝統的な分類です。臓器の状態や病気の有無を調べる検査ではありません。"
           : DIAGNOSIS_GUIDANCE_SCOPE}
+        summary={activeTab === "self" ? DIAGNOSIS_GUIDANCE_SUMMARY : undefined}
       />
       <Link href="/symptoms" className="ui-text-link inline-flex min-h-11 items-center">症状から受診の目安を探す（一般向け）</Link>
       <nav aria-label="東洋医学の学習用チェック" className="grid gap-2 sm:grid-cols-2">

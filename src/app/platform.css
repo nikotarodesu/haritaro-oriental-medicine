@@ -272,6 +272,36 @@
   font-size: .75rem;
 }
 
+.platform-symptom-chips {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .4rem;
+}
+
+.platform-symptom-label {
+  font-size: .8125rem;
+  font-weight: 700;
+  margin-inline-end: .15rem;
+}
+
+.platform-symptom-chip {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.25rem;
+  padding-inline: .8rem;
+  border: 1px solid var(--cover-rule);
+  border-radius: 999px;
+  font-size: .8125rem;
+  line-height: 1;
+}
+
+.platform-symptom-chip:hover {
+  border-color: currentColor;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
 .platform-home a:focus-visible,
 .platform-result:focus-visible { outline: 2px solid var(--accent-readable); outline-offset: 3px; }
 .platform-home .platform-feature:focus-visible { outline: none; }

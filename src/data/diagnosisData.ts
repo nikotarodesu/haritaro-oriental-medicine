@@ -1,6 +1,7 @@
 import { DiagnosisQuestion, DiagnosisResultType } from "@/types/oriental";
 
 export const DIAGNOSIS_GUIDANCE_SCOPE = "この12問の質問票は、伝統医学の分類を学ぶための簡易チェックです。診断性能を検証した医療用検査ではありません。複数の病気を区別・除外したり、治療や食事制限を決めたりするためには使えません。食品は日常の食事例、経穴は学習用の関連例で、治療効果を保証するものではありません。自己刺鍼・自己灸は案内していません。";
+export const DIAGNOSIS_GUIDANCE_SUMMARY = "この12問の質問票は、伝統医学の分類を学ぶための簡易チェックです。診断性能を検証した医療用検査ではありません。";
 
 export const DIAGNOSIS_QUESTIONS: DiagnosisQuestion[] = [
   {

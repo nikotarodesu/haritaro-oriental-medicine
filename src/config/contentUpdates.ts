@@ -376,7 +376,7 @@ export const PAGE_REVISIONS: Record<string, string> = {
   // 含み、臨床内容の見直し日ではない。実際に変更したページだけを登録する。
   ...Object.fromEntries([
     '/', '/library', '/editorial-policy', '/tsubo/basics', '/tsubo/symptoms',
-    '/cases',
+    '/cases', '/diagnosis', '/diagnosis?tab=gorou',
     ...CLINICAL_CASES.map(clinicalCase => `/cases/${clinicalCase.id}`),
     ...['shoulder', 'back', 'headache', 'sleep', 'digestion', 'fatigue'].map(slug => `/clinical/symptoms/${slug}`),
     ...TRADITIONAL_SYMPTOMS.map(symptom => symptom.href),
