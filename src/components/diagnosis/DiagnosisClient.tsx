@@ -514,7 +514,7 @@ ${DIAGNOSIS_QUESTIONS.map(question => `${question.text}：${statusLabels[questio
           {selfMatches && selfMatches.results.length > 1 && (
             <section ref={selfResult ? undefined : resultRef} tabIndex={-1} className="rounded-xl border border-frame bg-panel p-5 space-y-3" aria-labelledby="self-check-tie-heading">
               <h2 id="self-check-tie-heading" className="text-xl font-bold">選んだ項目数が同じ分類</h2>
-              <p>以下の分類はそれぞれ{selfMatches.count}項目でした。読みたい分類を選んでください。</p>
+              <p>以下の分類はそれぞれ{selfMatches.count}項目でした。迷ったら、気になる症状に近いものから読んでください。症状からツボや日常の工夫を探したいときは、<Link href="/symptoms" className="underline underline-offset-4">症状別ガイド</Link>が入口になります。</p>
               {!selfResult && <p className="text-sm text-muted">{SELF_CHECK_RESULT_SCOPE}</p>}
               <ul className="flex flex-wrap gap-2">
                 {selfMatches.results.map(result => (
@@ -584,6 +584,19 @@ ${DIAGNOSIS_QUESTIONS.map(question => `${question.text}：${statusLabels[questio
                 </div>
 
                 {selfStudyLinks && selfStudyLinks.points.length > 0 && <SelfCheckStudyLinks links={selfStudyLinks} />}
+
+                {selfResult.type !== "neutral" && (
+                  <div className="p-4 rounded-xl bg-white dark:bg-[#1A2632] border border-[#E8E1D1] dark:border-[#2A3B4A] space-y-2">
+                    <span className="text-xs font-bold text-[#1E3D34] dark:text-[#74BA9E] block">次の一歩</span>
+                    <p className="text-xs text-[#59615D] dark:text-[#A0B0BC] leading-relaxed">
+                      このチェックは分類を学ぶためのもので、症状に合うツボを決めるものではありません。具体的な症状が気になるときは、症状別ガイドで受診の目安・日常の工夫・関連するツボを確認できます。
+                    </p>
+                    <Link href="/symptoms" className="inline-flex items-center gap-1.5 text-xs font-bold text-accent underline underline-offset-4">
+                      <span>症状別ガイドを見る</span>
+                      <ArrowRight className="w-3.5 h-3.5" />
+                    </Link>
+                  </div>
+                )}
 
                 {/* 臨床・学術解説講義への相互誘導 */}
                 {selfResult.type !== "neutral" && (() => {

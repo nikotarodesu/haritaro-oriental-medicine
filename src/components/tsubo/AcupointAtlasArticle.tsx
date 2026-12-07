@@ -54,6 +54,8 @@ export default function AcupointAtlasArticle({ point, article, marker, meridianP
   const regionalSection = hasIndividualAnatomy ? undefined : getRegionalSection(point.codeLower);
   const locationNotes = article.expert.filter((paragraph) => paragraph !== whoLocationNotes[point.codeLower]);
   const { pointWarning, symptomWarning } = getAtlasSafetyNotices(article);
+  const quickPress = article.selfCare[0] ?? ATLAS_SELF_CARE[point.codeLower]?.[0]?.instructions;
+  const isMidline = point.meridianId === "governor-vessel" || point.meridianId === "conception-vessel";
   const hasPairs = hasPointPairs(point);
   const hasSymptomTiles = Boolean(TRADITIONAL_POINT_USES[point.codeLower]);
   const hasTraditional = hasSymptomTiles || article.traditional.length > 0;
@@ -62,6 +64,28 @@ export default function AcupointAtlasArticle({ point, article, marker, meridianP
     <article data-atlas-point={point.code} className="page-layout atlas-page atlas-entry">
       <AcupointArticleHeader point={point} />
       <AcupointContentsNav hasTraditional={hasTraditional} hasPairs={hasPairs} />
+      <section className="point-quick-summary" aria-label="まずここだけ">
+        <h2 className="point-quick-summary-title">まずここだけ</h2>
+        <dl className="point-quick-summary-list">
+          <div>
+            <dt>場所</dt>
+            <dd>{article.locationSummary ?? point.locationSimple}</dd>
+          </div>
+          {quickPress && (
+            <div>
+              <dt>自分で押すとき</dt>
+              <dd>{quickPress}</dd>
+            </div>
+          )}
+          {(pointWarning || article.cautions[0]) && (
+            <div>
+              <dt>注意</dt>
+              <dd>{pointWarning ?? article.cautions[0]}</dd>
+            </div>
+          )}
+        </dl>
+        {!isMidline && <p className="point-quick-summary-note">図は片側で示しています。反対側も同じ位置です。</p>}
+      </section>
       <AcupointTopic topic="location">
         <div id="acupoint-location" tabIndex={-1} className="atlas-target">
           <PointAtlasLocationFigure point={point} illustration={article.illustration} marker={marker} />

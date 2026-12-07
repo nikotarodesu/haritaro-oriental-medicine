@@ -86,6 +86,15 @@ export default async function SymptomGuidePage({ params }: Props) {
         </div>
         <span className="atlas-guide-icon atlas-guide-icon--heading"><SymptomIcon id={guide.id} className="h-10 w-10" /></span>
       </header>
+      {acupoints.length > 0 && (
+        <section className="symptoms-first-point" aria-label="まず確認するツボ">
+          <p>ツボから知りたい人へ。教材に出てくるツボは{acupoints.length}つあります。迷ったら、まず<strong>{acupoints[0].name}</strong>の場所から確認してください。</p>
+          <div className="symptoms-first-point-actions">
+            <Link href={`/tsubo/${acupoints[0].codeLower}`} className="symptoms-first-point-link">{acupoints[0].name}の場所と押し方を見る</Link>
+            <a href="#acupoints" className="symptoms-first-point-sub">この症状のツボ一覧へ</a>
+          </div>
+        </section>
+      )}
       <section id="safety" className="atlas-safety atlas-target" aria-labelledby="safety-heading">
         <h2 id="safety-heading"><ShieldCheck size={18} aria-hidden="true" />受診の目安</h2>
         {safety && <p>{safety.message}</p>}
@@ -129,12 +138,12 @@ export default async function SymptomGuidePage({ params }: Props) {
           <h2 id="guide-points-heading" className="atlas-section-title">教材に出てくるツボ</h2>
           <p>図鑑で位置と安全上の注意を確認できます。</p>
         </div>
-        <ul className="atlas-related-points">{acupoints.map(point => (
+        <ul className="atlas-related-points">{acupoints.map((point, index) => (
           <li key={point.codeLower}>
             <Link href={`/tsubo/${point.codeLower}`} className="atlas-related-point">
               <span className="atlas-related-pin"><MapPin size={20} strokeWidth={1.65} aria-hidden="true" /></span>
               <div>
-                <h3>{point.name} <span>{point.kana}</span></h3>
+                <h3>{point.name} <span>{point.kana}</span>{index === 0 && <span className="symptoms-first-badge">まずここから</span>}</h3>
                 <p>{point.locationSimple}</p>
               </div>
               <span className="atlas-code">{point.code}</span>

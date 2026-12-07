@@ -389,6 +389,8 @@ export const PAGE_REVISIONS: Record<string, string> = {
     '/', '/learn',
     ...['getting-started', 'body-functions', 'five-elements', 'daily-and-seasonal-changes'].map(slug => `/learn/lectures/${slug}`),
     ...CLINICAL_CASES.map(clinicalCase => `/cases/${clinicalCase.id}`),
+    ...SYMPTOMS.map(guide => `/symptoms/${guide.id}`),
+    ...ACUPOINTS_MASTER.map(point => `/tsubo/${point.codeLower}`),
   ].map(route => [route, '2026-12-07'])),
 };
 export const SITE_UPDATES: readonly {

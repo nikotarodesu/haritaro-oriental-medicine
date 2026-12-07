@@ -434,3 +434,47 @@
     column-gap: 1.5rem;
   }
 }
+
+.symptoms-first-point {
+  display: grid;
+  gap: .625rem;
+  padding: clamp(.875rem, 2.5vw, 1.25rem);
+  border: 1px solid var(--atlas-line);
+  border-radius: var(--radius-control);
+  background: var(--atlas-paper);
+  margin-block: 1rem 0;
+}
+
+.symptoms-first-point p {
+  line-height: 1.8;
+}
+
+.symptoms-first-point-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .75rem 1.25rem;
+}
+
+.symptoms-first-point-link {
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.symptoms-first-point-sub {
+  font-size: .875rem;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.symptoms-first-badge {
+  display: inline-block;
+  margin-left: .5rem;
+  padding: .1rem .5rem;
+  border: 1px solid var(--atlas-line);
+  border-radius: 999px;
+  font-size: .75rem;
+  font-weight: 700;
+  vertical-align: middle;
+}
