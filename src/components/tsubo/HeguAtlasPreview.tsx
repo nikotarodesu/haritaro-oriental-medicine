@@ -14,6 +14,7 @@ import { AcupointCareAndResearch, AcupointContentsNav, AcupointLocationDetails, 
 import WhoPointLocation from "@/components/tsubo/WhoPointLocation";
 import AcupointAtlasDiagrams, { AcupointAtlasLocationSupplement } from "@/components/tsubo/AcupointAtlasDiagrams";
 import { getMeridianPoints } from "@/data/tsubo";
+import { ATLAS_SELF_CARE } from "@/data/tsubo/atlas/selfCare";
 import type { AcupointDetail } from "@/data/tsubo/types";
 import styles from "./HeguAtlasPreview.module.css";
 
@@ -30,10 +31,31 @@ export const heguSources = [
 ];
 
 export default function HeguAtlasPreview({ point }: { point: AcupointDetail }) {
+  const heguPress = ATLAS_SELF_CARE[point.codeLower]?.[0]?.instructions;
   return (
     <article data-atlas-point={point.code} className={`page-layout atlas-page atlas-entry ${styles.folio}`}>
       <AcupointArticleHeader point={point} />
       <AcupointContentsNav hasPairs />
+      <section className="point-quick-summary" aria-label="まずここだけ">
+        <h2 className="point-quick-summary-title">まずここだけ</h2>
+        <dl className="point-quick-summary-list">
+          <div>
+            <dt>場所</dt>
+            <dd>{point.locationSimple}</dd>
+          </div>
+          {heguPress && (
+            <div>
+              <dt>自分で押すとき</dt>
+              <dd>{heguPress}</dd>
+            </div>
+          )}
+          <div>
+            <dt>注意</dt>
+            <dd>{heguAtlasReading.caution}</dd>
+          </div>
+        </dl>
+        <p className="point-quick-summary-note">図は片側で示しています。反対側も同じ位置です。</p>
+      </section>
       <AcupointTopic topic="location">
         <div id="acupoint-location" tabIndex={-1} className="atlas-target">
           <AcupointAtlasDiagrams point={point} />
