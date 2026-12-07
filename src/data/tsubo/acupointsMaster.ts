@@ -34,7 +34,7 @@ export const ACUPOINTS_MASTER: AcupointMaster[] = [
       "肺の募穴",
       "交会穴（手足太陰）"
     ],
-    "clinicalNote": "肺の宣発・粛降作用を整え、気管支・呼吸器の鬱滞を解消する。外邪による表証の初期発汗や、呼吸困難・咳嗽の気機下行に多用される。",
+    "clinicalNote": "伝統的には、肺の「宣発・粛降」（気を広げ、下ろす働き）の考え方で整理されてきました。咳や呼吸のしにくさ、外感の初期の状態などと結びつけて語られます。",
     "status": "basic",
     "hasDetailedAnatomy": false,
     "punctureMethod": "斜刺または平刺 0.3〜0.5寸（肋骨上縁に沿わせる）。直刺深刺による胸膜・肺実質穿刺（気胸）を厳禁。",
@@ -63,7 +63,7 @@ export const ACUPOINTS_MASTER: AcupointMaster[] = [
       "肩関節周囲炎・腕の挙上不能"
     ],
     "categories": [],
-    "clinicalNote": "肺の宣発・粛降作用を整え、気管支・呼吸器の鬱滞を解消する。外邪による表証の初期発汗や、呼吸困難・咳嗽の気機下行に多用される。",
+    "clinicalNote": "伝統的には、肺の「宣発・粛降」（気を広げ、下ろす働き）の考え方で整理されてきました。咳や呼吸のしにくさ、外感の初期の状態などと結びつけて語られます。",
     "status": "basic",
     "hasDetailedAnatomy": false,
     "punctureMethod": "斜刺または平刺 0.3〜0.5寸（肋骨上縁に沿わせる）。直刺深刺による胸膜・肺実質穿刺（気胸）を厳禁。",
@@ -92,7 +92,7 @@ export const ACUPOINTS_MASTER: AcupointMaster[] = [
       "鼻出血・嗅覚異常"
     ],
     "categories": [],
-    "clinicalNote": "肺の宣発・粛降作用を整え、気管支・呼吸器の鬱滞を解消する。外邪による表証の初期発汗や、呼吸困難・咳嗽の気機下行に多用される。",
+    "clinicalNote": "伝統的には、肺の「宣発・粛降」（気を広げ、下ろす働き）の考え方で整理されてきました。咳や呼吸のしにくさ、外感の初期の状態などと結びつけて語られます。",
     "status": "basic",
     "hasDetailedAnatomy": false,
     "punctureMethod": "直刺 0.5〜1.0寸。筋腹または筋間隙を捉えて刺入。",
@@ -120,7 +120,7 @@ export const ACUPOINTS_MASTER: AcupointMaster[] = [
       "上腕内側面痛・息切れ"
     ],
     "categories": [],
-    "clinicalNote": "肺の宣発・粛降作用を整え、気管支・呼吸器の鬱滞を解消する。外邪による表証の初期発汗や、呼吸困難・咳嗽の気機下行に多用される。",
+    "clinicalNote": "伝統的には、肺の「宣発・粛降」（気を広げ、下ろす働き）の考え方で整理されてきました。咳や呼吸のしにくさ、外感の初期の状態などと結びつけて語られます。",
     "status": "basic",
     "hasDetailedAnatomy": false,
     "punctureMethod": "直刺 0.5〜1.0寸。筋腹または筋間隙を捉えて刺入。",
@@ -152,7 +152,7 @@ export const ACUPOINTS_MASTER: AcupointMaster[] = [
     "categories": [
       "合水穴"
     ],
-    "clinicalNote": "肺経の合水穴。「実すればその子を瀉す」の原則に従い、肺熱・上気道炎・激しい咳を急速に鎮静（清熱降気）させる瀉法の名穴。",
+    "clinicalNote": "肺経の合水穴です。「実すればその子を瀉す」という古典の原則と結びつけ、肺の熱や激しい咳の文脈で取り上げられてきました。",
     "status": "published",
     "hasDetailedAnatomy": false,
     "fiveElementsCategory": "合水穴",
@@ -185,7 +185,7 @@ export const ACUPOINTS_MASTER: AcupointMaster[] = [
     "categories": [
       "郄穴"
     ],
-    "clinicalNote": "肺の宣発・粛降作用を整え、気管支・呼吸器の鬱滞を解消する。外邪による表証の初期発汗や、呼吸困難・咳嗽の気機下行に多用される。",
+    "clinicalNote": "伝統的には、肺の「宣発・粛降」（気を広げ、下ろす働き）の考え方で整理されてきました。咳や呼吸のしにくさ、外感の初期の状態などと結びつけて語られます。",
     "status": "basic",
     "hasDetailedAnatomy": false,
     "punctureMethod": "直刺 0.5〜1.0寸。筋腹または筋間隙を捉えて刺入。",
@@ -221,7 +221,7 @@ export const ACUPOINTS_MASTER: AcupointMaster[] = [
       "八脈交会穴（任脈に通ず）",
       "四総穴（頭・うなじ）"
     ],
-    "clinicalNote": "「頭項は列缺に尋ねよ」。肺経の絡穴であり任脈に通じる。風池と組み合わせることで体表を侵襲した風寒の邪気を発散（宣肺解表）させ、初期の風邪や後頭部痛を即座に緩解する。",
+    "clinicalNote": "「頭項は列缺に尋ねよ」と四総穴歌に伝わるツボです。肺経の絡穴で任脈に通じるとされ、伝統的には風池と組み合わせ、初期の風邪や後頭部の痛みと結びつけて取り上げられてきました。",
     "status": "published",
     "hasDetailedAnatomy": false,
     "goldenPairs": [
@@ -260,7 +260,7 @@ export const ACUPOINTS_MASTER: AcupointMaster[] = [
     "categories": [
       "経金穴"
     ],
-    "clinicalNote": "肺の宣発・粛降作用を整え、気管支・呼吸器の鬱滞を解消する。外邪による表証の初期発汗や、呼吸困難・咳嗽の気機下行に多用される。",
+    "clinicalNote": "伝統的には、肺の「宣発・粛降」（気を広げ、下ろす働き）の考え方で整理されてきました。咳や呼吸のしにくさ、外感の初期の状態などと結びつけて語られます。",
     "status": "basic",
     "hasDetailedAnatomy": false,
     "fiveElementsCategory": "経金穴",
@@ -296,7 +296,7 @@ export const ACUPOINTS_MASTER: AcupointMaster[] = [
       "輸土穴",
       "八会穴（脈会）"
     ],
-    "clinicalNote": "肺の宣発・粛降作用を整え、気管支・呼吸器の鬱滞を解消する。外邪による表証の初期発汗や、呼吸困難・咳嗽の気機下行に多用される。",
+    "clinicalNote": "伝統的には、肺の「宣発・粛降」（気を広げ、下ろす働き）の考え方で整理されてきました。咳や呼吸のしにくさ、外感の初期の状態などと結びつけて語られます。",
     "status": "basic",
     "hasDetailedAnatomy": false,
     "fiveElementsCategory": "兪土穴・原穴",
@@ -329,7 +329,7 @@ export const ACUPOINTS_MASTER: AcupointMaster[] = [
     "categories": [
       "滎火穴"
     ],
-    "clinicalNote": "肺の宣発・粛降作用を整え、気管支・呼吸器の鬱滞を解消する。外邪による表証の初期発汗や、呼吸困難・咳嗽の気機下行に多用される。",
+    "clinicalNote": "伝統的には、肺の「宣発・粛降」（気を広げ、下ろす働き）の考え方で整理されてきました。咳や呼吸のしにくさ、外感の初期の状態などと結びつけて語られます。",
     "status": "basic",
     "hasDetailedAnatomy": false,
     "fiveElementsCategory": "滎火穴",
@@ -359,7 +359,7 @@ export const ACUPOINTS_MASTER: AcupointMaster[] = [
     "categories": [
       "井木穴"
     ],
-    "clinicalNote": "肺の宣発・粛降作用を整え、気管支・呼吸器の鬱滞を解消する。外邪による表証の初期発汗や、呼吸困難・咳嗽の気機下行に多用される。",
+    "clinicalNote": "伝統的には、肺の「宣発・粛降」（気を広げ、下ろす働き）の考え方で整理されてきました。咳や呼吸のしにくさ、外感の初期の状態などと結びつけて語られます。",
     "status": "basic",
     "hasDetailedAnatomy": false,
     "fiveElementsCategory": "井木穴",
@@ -389,7 +389,7 @@ export const ACUPOINTS_MASTER: AcupointMaster[] = [
     "categories": [
       "井金穴"
     ],
-    "clinicalNote": "大腸経の経気を通して頭面部・五官（目・鼻・歯・喉）の熱邪を清解し、腑気を通して便通や消化器の停滞を疏通する。",
+    "clinicalNote": "伝統的には、大腸経の経気の考え方で、頭や顔、目・鼻・歯・喉の熱や、便通・消化器の停滞と結びつけて語られてきました。",
     "status": "basic",
     "hasDetailedAnatomy": false,
     "fiveElementsCategory": "井金穴",
@@ -422,7 +422,7 @@ export const ACUPOINTS_MASTER: AcupointMaster[] = [
     "categories": [
       "滎水穴"
     ],
-    "clinicalNote": "大腸経の経気を通して頭面部・五官（目・鼻・歯・喉）の熱邪を清解し、腑気を通して便通や消化器の停滞を疏通する。",
+    "clinicalNote": "伝統的には、大腸経の経気の考え方で、頭や顔、目・鼻・歯・喉の熱や、便通・消化器の停滞と結びつけて語られてきました。",
     "status": "basic",
     "hasDetailedAnatomy": false,
     "fiveElementsCategory": "滎水穴",
@@ -456,7 +456,7 @@ export const ACUPOINTS_MASTER: AcupointMaster[] = [
       "兪木穴",
       "輸木穴"
     ],
-    "clinicalNote": "大腸経の経気を通して頭面部・五官（目・鼻・歯・喉）の熱邪を清解し、腑気を通して便通や消化器の停滞を疏通する。",
+    "clinicalNote": "伝統的には、大腸経の経気の考え方で、頭や顔、目・鼻・歯・喉の熱や、便通・消化器の停滞と結びつけて語られてきました。",
     "status": "basic",
     "hasDetailedAnatomy": false,
     "fiveElementsCategory": "兪木穴",
@@ -492,7 +492,7 @@ export const ACUPOINTS_MASTER: AcupointMaster[] = [
       "四総穴（顔・口）",
       "四関穴"
     ],
-    "clinicalNote": "「面目は合谷に収む」と古来より伝わる頭部・顔面症状の特効穴。気の滞りを強力に散らし、鎮痛・消炎作用に優れる。臨床では太衝と組み合わせて「四関」として開通させる手技が極めて有効。",
+    "clinicalNote": "「面目は合谷に収む」と古来より伝わる、頭部・顔面の症状と結びつけて語られてきたツボです。太衝と組み合わせた「四関」は古典から知られます。",
     "caution": "伝統的に妊娠中の慎重穴とされますが、子宮収縮作用を経穴名だけで断定できません。妊娠中はどの部位でも強刺激を避け、産科の担当者へ相談してください。",
     "status": "published",
     "hasDetailedAnatomy": true,
@@ -508,7 +508,7 @@ export const ACUPOINTS_MASTER: AcupointMaster[] = [
         "partnerCode": "LU7",
         "partnerName": "列缺",
         "prescriptionName": "原絡配穴（肺大腸）",
-        "effect": "表裏同治として感冒の初期症状、悪寒、頭痛、鼻炎を即座に散らす"
+        "effect": "伝統資料では、感冒の初期症状、悪寒、頭痛、鼻炎と関連づけられる"
       }
     ],
     "punctureMethod": "直刺 0.3〜0.5寸。骨間隙に沿って刺入し特有の響きを得る。",
@@ -540,7 +540,7 @@ export const ACUPOINTS_MASTER: AcupointMaster[] = [
     "categories": [
       "経火穴"
     ],
-    "clinicalNote": "大腸経の経気を通して頭面部・五官（目・鼻・歯・喉）の熱邪を清解し、腑気を通して便通や消化器の停滞を疏通する。",
+    "clinicalNote": "伝統的には、大腸経の経気の考え方で、頭や顔、目・鼻・歯・喉の熱や、便通・消化器の停滞と結びつけて語られてきました。",
     "status": "basic",
     "hasDetailedAnatomy": false,
     "fiveElementsCategory": "経火穴",
@@ -573,7 +573,7 @@ export const ACUPOINTS_MASTER: AcupointMaster[] = [
     "categories": [
       "絡穴"
     ],
-    "clinicalNote": "大腸経の経気を通して頭面部・五官（目・鼻・歯・喉）の熱邪を清解し、腑気を通して便通や消化器の停滞を疏通する。",
+    "clinicalNote": "伝統的には、大腸経の経気の考え方で、頭や顔、目・鼻・歯・喉の熱や、便通・消化器の停滞と結びつけて語られてきました。",
     "status": "basic",
     "hasDetailedAnatomy": false,
     "punctureMethod": "直刺 0.5〜1.0寸。筋腹または筋間隙を捉えて刺入。",
@@ -605,7 +605,7 @@ export const ACUPOINTS_MASTER: AcupointMaster[] = [
     "categories": [
       "郄穴"
     ],
-    "clinicalNote": "大腸経の経気を通して頭面部・五官（目・鼻・歯・喉）の熱邪を清解し、腑気を通して便通や消化器の停滞を疏通する。",
+    "clinicalNote": "伝統的には、大腸経の経気の考え方で、頭や顔、目・鼻・歯・喉の熱や、便通・消化器の停滞と結びつけて語られてきました。",
     "status": "basic",
     "hasDetailedAnatomy": false,
     "punctureMethod": "直刺 0.5〜1.0寸。筋腹または筋間隙を捉えて刺入。",
@@ -636,7 +636,7 @@ export const ACUPOINTS_MASTER: AcupointMaster[] = [
       "便秘・腹痛・下痢"
     ],
     "categories": [],
-    "clinicalNote": "大腸経の経気を通して頭面部・五官（目・鼻・歯・喉）の熱邪を清解し、腑気を通して便通や消化器の停滞を疏通する。",
+    "clinicalNote": "伝統的には、大腸経の経気の考え方で、頭や顔、目・鼻・歯・喉の熱や、便通・消化器の停滞と結びつけて語られてきました。",
     "status": "basic",
     "hasDetailedAnatomy": false,
     "punctureMethod": "直刺 0.5〜1.0寸。筋腹または筋間隙を捉えて刺入。",
@@ -667,7 +667,7 @@ export const ACUPOINTS_MASTER: AcupointMaster[] = [
       "便秘・腹痛・下痢"
     ],
     "categories": [],
-    "clinicalNote": "大腸経の経気を通して頭面部・五官（目・鼻・歯・喉）の熱邪を清解し、腑気を通して便通や消化器の停滞を疏通する。",
+    "clinicalNote": "伝統的には、大腸経の経気の考え方で、頭や顔、目・鼻・歯・喉の熱や、便通・消化器の停滞と結びつけて語られてきました。",
     "status": "basic",
     "hasDetailedAnatomy": false,
     "punctureMethod": "直刺 0.5〜1.0寸。筋腹または筋間隙を捉えて刺入。",
@@ -699,7 +699,7 @@ export const ACUPOINTS_MASTER: AcupointMaster[] = [
     "categories": [
       "陽明経の要穴"
     ],
-    "clinicalNote": "曲池や合谷と同時に選ばれがちだが、局所の筋硬結・上肢過労に対する標治穴として独立した切れ味を持つ。選びすぎると上肢への刺激が過密になり、気の散乱を招く代表穴。",
+    "clinicalNote": "曲池や合谷と同時に選ばれることもありますが、伝統的には局所の筋の硬結や上肢の過労と結びつけて単独で取り上げられてきました。近くのツボを選びすぎないよう注意する例としても知られます。",
     "status": "published",
     "hasDetailedAnatomy": false,
     "punctureMethod": "直刺 0.5〜1.0寸。筋腹または筋間隙を捉えて刺入。",
@@ -732,7 +732,7 @@ export const ACUPOINTS_MASTER: AcupointMaster[] = [
     "categories": [
       "合土穴"
     ],
-    "clinicalNote": "清熱解表（熱を冷まし炎症を抑える）の要穴。アトピー性皮膚炎や蕁麻疹など皮膚疾患の痒み止めとして臨床上多用される。腸内環境と皮膚の関連（肺大腸相表裏）を象徴するツボ。",
+    "clinicalNote": "伝統的には、熱を冷ます（清熱解表）考え方で取り上げられてきました。皮膚の痒みなどと結びつけて、臨床で取り上げられることの多いツボです。",
     "status": "published",
     "hasDetailedAnatomy": false,
     "fiveElementsCategory": "合土穴",
@@ -764,7 +764,7 @@ export const ACUPOINTS_MASTER: AcupointMaster[] = [
       "便秘・腹痛・下痢"
     ],
     "categories": [],
-    "clinicalNote": "大腸経の経気を通して頭面部・五官（目・鼻・歯・喉）の熱邪を清解し、腑気を通して便通や消化器の停滞を疏通する。",
+    "clinicalNote": "伝統的には、大腸経の経気の考え方で、頭や顔、目・鼻・歯・喉の熱や、便通・消化器の停滞と結びつけて語られてきました。",
     "status": "basic",
     "hasDetailedAnatomy": false,
     "punctureMethod": "直刺 0.5〜1.0寸。筋腹または筋間隙を捉えて刺入。",
@@ -795,7 +795,7 @@ export const ACUPOINTS_MASTER: AcupointMaster[] = [
       "便秘・腹痛・下痢"
     ],
     "categories": [],
-    "clinicalNote": "大腸経の経気を通して頭面部・五官（目・鼻・歯・喉）の熱邪を清解し、腑気を通して便通や消化器の停滞を疏通する。",
+    "clinicalNote": "伝統的には、大腸経の経気の考え方で、頭や顔、目・鼻・歯・喉の熱や、便通・消化器の停滞と結びつけて語られてきました。",
     "status": "basic",
     "hasDetailedAnatomy": false,
     "punctureMethod": "直刺 0.5〜1.0寸。筋腹または筋間隙を捉えて刺入。",
@@ -825,7 +825,7 @@ export const ACUPOINTS_MASTER: AcupointMaster[] = [
       "眼病・かすみ目"
     ],
     "categories": [],
-    "clinicalNote": "大腸経の経気を通して頭面部・五官（目・鼻・歯・喉）の熱邪を清解し、腑気を通して便通や消化器の停滞を疏通する。",
+    "clinicalNote": "伝統的には、大腸経の経気の考え方で、頭や顔、目・鼻・歯・喉の熱や、便通・消化器の停滞と結びつけて語られてきました。",
     "status": "basic",
     "hasDetailedAnatomy": false,
     "punctureMethod": "直刺 0.5〜1.0寸。筋腹または筋間隙を捉えて刺入。",
@@ -857,7 +857,7 @@ export const ACUPOINTS_MASTER: AcupointMaster[] = [
     "categories": [
       "交会穴"
     ],
-    "clinicalNote": "大腸経の経気を通して頭面部・五官（目・鼻・歯・喉）の熱邪を清解し、腑気を通して便通や消化器の停滞を疏通する。",
+    "clinicalNote": "伝統的には、大腸経の経気の考え方で、頭や顔、目・鼻・歯・喉の熱や、便通・消化器の停滞と結びつけて語られてきました。",
     "status": "basic",
     "hasDetailedAnatomy": false,
     "punctureMethod": "直刺または斜刺 0.5〜1.0寸。頸動脈・椎骨動脈の拍動部を避けて刺入。",
@@ -890,7 +890,7 @@ export const ACUPOINTS_MASTER: AcupointMaster[] = [
     "categories": [
       "交会穴"
     ],
-    "clinicalNote": "大腸経の経気を通して頭面部・五官（目・鼻・歯・喉）の熱邪を清解し、腑気を通して便通や消化器の停滞を疏通する。",
+    "clinicalNote": "伝統的には、大腸経の経気の考え方で、頭や顔、目・鼻・歯・喉の熱や、便通・消化器の停滞と結びつけて語られてきました。",
     "status": "basic",
     "hasDetailedAnatomy": false,
     "punctureMethod": "直刺または斜刺 0.5〜1.0寸。頸動脈・椎骨動脈の拍動部を避けて刺入。",
@@ -921,7 +921,7 @@ export const ACUPOINTS_MASTER: AcupointMaster[] = [
       "便秘・腹痛・下痢"
     ],
     "categories": [],
-    "clinicalNote": "大腸経の経気を通して頭面部・五官（目・鼻・歯・喉）の熱邪を清解し、腑気を通して便通や消化器の停滞を疏通する。",
+    "clinicalNote": "伝統的には、大腸経の経気の考え方で、頭や顔、目・鼻・歯・喉の熱や、便通・消化器の停滞と結びつけて語られてきました。",
     "status": "basic",
     "hasDetailedAnatomy": false,
     "punctureMethod": "直刺または斜刺 0.5〜1.0寸。頸動脈・椎骨動脈の拍動部を避けて刺入。",
@@ -952,7 +952,7 @@ export const ACUPOINTS_MASTER: AcupointMaster[] = [
       "便秘・腹痛・下痢"
     ],
     "categories": [],
-    "clinicalNote": "大腸経の経気を通して頭面部・五官（目・鼻・歯・喉）の熱邪を清解し、腑気を通して便通や消化器の停滞を疏通する。",
+    "clinicalNote": "伝統的には、大腸経の経気の考え方で、頭や顔、目・鼻・歯・喉の熱や、便通・消化器の停滞と結びつけて語られてきました。",
     "status": "basic",
     "hasDetailedAnatomy": false,
     "punctureMethod": "直刺または斜刺 0.5〜1.0寸。頸動脈・椎骨動脈の拍動部を避けて刺入。",
@@ -983,7 +983,7 @@ export const ACUPOINTS_MASTER: AcupointMaster[] = [
       "便秘・腹痛・下痢"
     ],
     "categories": [],
-    "clinicalNote": "大腸経の経気を通して頭面部・五官（目・鼻・歯・喉）の熱邪を清解し、腑気を通して便通や消化器の停滞を疏通する。",
+    "clinicalNote": "伝統的には、大腸経の経気の考え方で、頭や顔、目・鼻・歯・喉の熱や、便通・消化器の停滞と結びつけて語られてきました。",
     "status": "basic",
     "hasDetailedAnatomy": false,
     "punctureMethod": "斜刺または平刺 0.3〜0.5寸。顔面神経・顔面動静脈を避けて愛護的に操作。",
@@ -1015,7 +1015,7 @@ export const ACUPOINTS_MASTER: AcupointMaster[] = [
     "categories": [
       "交会穴"
     ],
-    "clinicalNote": "大腸経の経気を通して頭面部・五官（目・鼻・歯・喉）の熱邪を清解し、腑気を通して便通や消化器の停滞を疏通する。",
+    "clinicalNote": "伝統的には、大腸経の経気の考え方で、頭や顔、目・鼻・歯・喉の熱や、便通・消化器の停滞と結びつけて語られてきました。",
     "status": "basic",
     "hasDetailedAnatomy": false,
     "punctureMethod": "斜刺または平刺 0.3〜0.5寸。顔面神経・顔面動静脈を避けて愛護的に操作。",
@@ -1046,7 +1046,7 @@ export const ACUPOINTS_MASTER: AcupointMaster[] = [
     "categories": [
       "交会穴"
     ],
-    "clinicalNote": "「胃は後天の本、気血生化の源」。胃気の受納・腐熟作用を促し、昇降の失調（胃もたれ、悪心、腹満）を是正して全身の元気を賦活する。",
+    "clinicalNote": "「胃は後天の本、気血生化の源」と古典で言われます。伝統的には、胃の受け入れと消化（受納・腐熟）の働きと結びつけ、胃もたれや悪心、腹部の張りといった胃の不調を整理するときに取り上げられてきました。",
     "status": "basic",
     "hasDetailedAnatomy": false,
     "punctureMethod": "患者に上を見させ、検者の指で眼球を愛護的に上方へ押し上げながら眼窩下壁に沿って直刺 0.3〜0.7寸。提挿・回旋は厳禁。抜針後は圧迫止血を徹底。",
@@ -1075,7 +1075,7 @@ export const ACUPOINTS_MASTER: AcupointMaster[] = [
       "歯痛・口内炎"
     ],
     "categories": [],
-    "clinicalNote": "「胃は後天の本、気血生化の源」。胃気の受納・腐熟作用を促し、昇降の失調（胃もたれ、悪心、腹満）を是正して全身の元気を賦活する。",
+    "clinicalNote": "「胃は後天の本、気血生化の源」と古典で言われます。伝統的には、胃の受け入れと消化（受納・腐熟）の働きと結びつけ、胃もたれや悪心、腹部の張りといった胃の不調を整理するときに取り上げられてきました。",
     "status": "basic",
     "hasDetailedAnatomy": false,
     "punctureMethod": "浅刺（直刺または斜刺 0.2〜0.4寸）。血管損傷・皮下出血に配慮し愛護的に刺入。",
@@ -1108,7 +1108,7 @@ export const ACUPOINTS_MASTER: AcupointMaster[] = [
     "categories": [
       "交会穴"
     ],
-    "clinicalNote": "「胃は後天の本、気血生化の源」。胃気の受納・腐熟作用を促し、昇降の失調（胃もたれ、悪心、腹満）を是正して全身の元気を賦活する。",
+    "clinicalNote": "「胃は後天の本、気血生化の源」と古典で言われます。伝統的には、胃の受け入れと消化（受納・腐熟）の働きと結びつけ、胃もたれや悪心、腹部の張りといった胃の不調を整理するときに取り上げられてきました。",
     "status": "basic",
     "hasDetailedAnatomy": false,
     "punctureMethod": "斜刺または平刺 0.3〜0.5寸。顔面神経・顔面動静脈を避けて愛護的に操作。",
@@ -1139,7 +1139,7 @@ export const ACUPOINTS_MASTER: AcupointMaster[] = [
     "categories": [
       "交会穴"
     ],
-    "clinicalNote": "「胃は後天の本、気血生化の源」。胃気の受納・腐熟作用を促し、昇降の失調（胃もたれ、悪心、腹満）を是正して全身の元気を賦活する。",
+    "clinicalNote": "「胃は後天の本、気血生化の源」と古典で言われます。伝統的には、胃の受け入れと消化（受納・腐熟）の働きと結びつけ、胃もたれや悪心、腹部の張りといった胃の不調を整理するときに取り上げられてきました。",
     "status": "basic",
     "hasDetailedAnatomy": false,
     "punctureMethod": "斜刺または平刺 0.3〜0.5寸。顔面神経・顔面動静脈を避けて愛護的に操作。",
@@ -1170,7 +1170,7 @@ export const ACUPOINTS_MASTER: AcupointMaster[] = [
       "頭痛・顔面痛・三叉神経痛"
     ],
     "categories": [],
-    "clinicalNote": "「胃は後天の本、気血生化の源」。胃気の受納・腐熟作用を促し、昇降の失調（胃もたれ、悪心、腹満）を是正して全身の元気を賦活する。",
+    "clinicalNote": "「胃は後天の本、気血生化の源」と古典で言われます。伝統的には、胃の受け入れと消化（受納・腐熟）の働きと結びつけ、胃もたれや悪心、腹部の張りといった胃の不調を整理するときに取り上げられてきました。",
     "status": "basic",
     "hasDetailedAnatomy": false,
     "punctureMethod": "骨膜に沿って平刺（横刺）0.3〜0.5寸。帽状腱膜下を滑らせるように刺入。",
@@ -1200,7 +1200,7 @@ export const ACUPOINTS_MASTER: AcupointMaster[] = [
       "耳下腺炎（おたふくかぜ）"
     ],
     "categories": [],
-    "clinicalNote": "「胃は後天の本、気血生化の源」。胃気の受納・腐熟作用を促し、昇降の失調（胃もたれ、悪心、腹満）を是正して全身の元気を賦活する。",
+    "clinicalNote": "「胃は後天の本、気血生化の源」と古典で言われます。伝統的には、胃の受け入れと消化（受納・腐熟）の働きと結びつけ、胃もたれや悪心、腹部の張りといった胃の不調を整理するときに取り上げられてきました。",
     "status": "basic",
     "hasDetailedAnatomy": false,
     "punctureMethod": "骨膜に沿って平刺（横刺）0.3〜0.5寸。帽状腱膜下を滑らせるように刺入。",
@@ -1232,7 +1232,7 @@ export const ACUPOINTS_MASTER: AcupointMaster[] = [
     "categories": [
       "交会穴"
     ],
-    "clinicalNote": "「胃は後天の本、気血生化の源」。胃気の受納・腐熟作用を促し、昇降の失調（胃もたれ、悪心、腹満）を是正して全身の元気を賦活する。",
+    "clinicalNote": "「胃は後天の本、気血生化の源」と古典で言われます。伝統的には、胃の受け入れと消化（受納・腐熟）の働きと結びつけ、胃もたれや悪心、腹部の張りといった胃の不調を整理するときに取り上げられてきました。",
     "status": "basic",
     "hasDetailedAnatomy": false,
     "punctureMethod": "骨膜に沿って平刺（横刺）0.3〜0.5寸。帽状腱膜下を滑らせるように刺入。",
@@ -1263,7 +1263,7 @@ export const ACUPOINTS_MASTER: AcupointMaster[] = [
     "categories": [
       "交会穴"
     ],
-    "clinicalNote": "「胃は後天の本、気血生化の源」。胃気の受納・腐熟作用を促し、昇降の失調（胃もたれ、悪心、腹満）を是正して全身の元気を賦活する。",
+    "clinicalNote": "「胃は後天の本、気血生化の源」と古典で言われます。伝統的には、胃の受け入れと消化（受納・腐熟）の働きと結びつけ、胃もたれや悪心、腹部の張りといった胃の不調を整理するときに取り上げられてきました。",
     "status": "basic",
     "hasDetailedAnatomy": false,
     "punctureMethod": "骨膜に沿って平刺（横刺）0.3〜0.5寸。帽状腱膜下を滑らせるように刺入。",
@@ -1296,7 +1296,7 @@ export const ACUPOINTS_MASTER: AcupointMaster[] = [
     "categories": [
       "交会穴"
     ],
-    "clinicalNote": "「胃は後天の本、気血生化の源」。胃気の受納・腐熟作用を促し、昇降の失調（胃もたれ、悪心、腹満）を是正して全身の元気を賦活する。",
+    "clinicalNote": "「胃は後天の本、気血生化の源」と古典で言われます。伝統的には、胃の受け入れと消化（受納・腐熟）の働きと結びつけ、胃もたれや悪心、腹部の張りといった胃の不調を整理するときに取り上げられてきました。",
     "status": "basic",
     "hasDetailedAnatomy": false,
     "punctureMethod": "直刺または斜刺 0.5〜1.0寸。頸動脈・椎骨動脈の拍動部を避けて刺入。",
@@ -1327,7 +1327,7 @@ export const ACUPOINTS_MASTER: AcupointMaster[] = [
       "頭痛・顔面痛・三叉神経痛"
     ],
     "categories": [],
-    "clinicalNote": "「胃は後天の本、気血生化の源」。胃気の受納・腐熟作用を促し、昇降の失調（胃もたれ、悪心、腹満）を是正して全身の元気を賦活する。",
+    "clinicalNote": "「胃は後天の本、気血生化の源」と古典で言われます。伝統的には、胃の受け入れと消化（受納・腐熟）の働きと結びつけ、胃もたれや悪心、腹部の張りといった胃の不調を整理するときに取り上げられてきました。",
     "status": "basic",
     "hasDetailedAnatomy": false,
     "punctureMethod": "直刺または斜刺 0.5〜1.0寸。頸動脈・椎骨動脈の拍動部を避けて刺入。",
@@ -1358,7 +1358,7 @@ export const ACUPOINTS_MASTER: AcupointMaster[] = [
       "頭痛・顔面痛・三叉神経痛"
     ],
     "categories": [],
-    "clinicalNote": "「胃は後天の本、気血生化の源」。胃気の受納・腐熟作用を促し、昇降の失調（胃もたれ、悪心、腹満）を是正して全身の元気を賦活する。",
+    "clinicalNote": "「胃は後天の本、気血生化の源」と古典で言われます。伝統的には、胃の受け入れと消化（受納・腐熟）の働きと結びつけ、胃もたれや悪心、腹部の張りといった胃の不調を整理するときに取り上げられてきました。",
     "status": "basic",
     "hasDetailedAnatomy": false,
     "punctureMethod": "直刺または斜刺 0.5〜1.0寸。頸動脈・椎骨動脈の拍動部を避けて刺入。",
@@ -1387,7 +1387,7 @@ export const ACUPOINTS_MASTER: AcupointMaster[] = [
       "鎖骨上窩痛・息切れ"
     ],
     "categories": [],
-    "clinicalNote": "「胃は後天の本、気血生化の源」。胃気の受納・腐熟作用を促し、昇降の失調（胃もたれ、悪心、腹満）を是正して全身の元気を賦活する。",
+    "clinicalNote": "「胃は後天の本、気血生化の源」と古典で言われます。伝統的には、胃の受け入れと消化（受納・腐熟）の働きと結びつけ、胃もたれや悪心、腹部の張りといった胃の不調を整理するときに取り上げられてきました。",
     "status": "basic",
     "hasDetailedAnatomy": false,
     "punctureMethod": "斜刺 0.3〜0.5寸（胸郭外方へ向ける）。直刺深刺による気胸を避けるため細心の注意を払う。",
@@ -1418,7 +1418,7 @@ export const ACUPOINTS_MASTER: AcupointMaster[] = [
       "頭痛・顔面痛・三叉神経痛"
     ],
     "categories": [],
-    "clinicalNote": "「胃は後天の本、気血生化の源」。胃気の受納・腐熟作用を促し、昇降の失調（胃もたれ、悪心、腹満）を是正して全身の元気を賦活する。",
+    "clinicalNote": "「胃は後天の本、気血生化の源」と古典で言われます。伝統的には、胃の受け入れと消化（受納・腐熟）の働きと結びつけ、胃もたれや悪心、腹部の張りといった胃の不調を整理するときに取り上げられてきました。",
     "status": "basic",
     "hasDetailedAnatomy": false,
     "punctureMethod": "斜刺または平刺 0.3〜0.5寸（肋骨上縁に沿わせる）。直刺深刺による胸膜・肺実質穿刺（気胸）を厳禁。",
@@ -1449,7 +1449,7 @@ export const ACUPOINTS_MASTER: AcupointMaster[] = [
       "頭痛・顔面痛・三叉神経痛"
     ],
     "categories": [],
-    "clinicalNote": "「胃は後天の本、気血生化の源」。胃気の受納・腐熟作用を促し、昇降の失調（胃もたれ、悪心、腹満）を是正して全身の元気を賦活する。",
+    "clinicalNote": "「胃は後天の本、気血生化の源」と古典で言われます。伝統的には、胃の受け入れと消化（受納・腐熟）の働きと結びつけ、胃もたれや悪心、腹部の張りといった胃の不調を整理するときに取り上げられてきました。",
     "status": "basic",
     "hasDetailedAnatomy": false,
     "punctureMethod": "斜刺または平刺 0.3〜0.5寸（肋骨上縁に沿わせる）。直刺深刺による胸膜・肺実質穿刺（気胸）を厳禁。",
@@ -1480,7 +1480,7 @@ export const ACUPOINTS_MASTER: AcupointMaster[] = [
       "頭痛・顔面痛・三叉神経痛"
     ],
     "categories": [],
-    "clinicalNote": "「胃は後天の本、気血生化の源」。胃気の受納・腐熟作用を促し、昇降の失調（胃もたれ、悪心、腹満）を是正して全身の元気を賦活する。",
+    "clinicalNote": "「胃は後天の本、気血生化の源」と古典で言われます。伝統的には、胃の受け入れと消化（受納・腐熟）の働きと結びつけ、胃もたれや悪心、腹部の張りといった胃の不調を整理するときに取り上げられてきました。",
     "status": "basic",
     "hasDetailedAnatomy": false,
     "punctureMethod": "斜刺または平刺 0.3〜0.5寸（肋骨上縁に沿わせる）。直刺深刺による胸膜・肺実質穿刺（気胸）を厳禁。",
@@ -1511,7 +1511,7 @@ export const ACUPOINTS_MASTER: AcupointMaster[] = [
       "頭痛・顔面痛・三叉神経痛"
     ],
     "categories": [],
-    "clinicalNote": "「胃は後天の本、気血生化の源」。胃気の受納・腐熟作用を促し、昇降の失調（胃もたれ、悪心、腹満）を是正して全身の元気を賦活する。",
+    "clinicalNote": "「胃は後天の本、気血生化の源」と古典で言われます。伝統的には、胃の受け入れと消化（受納・腐熟）の働きと結びつけ、胃もたれや悪心、腹部の張りといった胃の不調を整理するときに取り上げられてきました。",
     "status": "basic",
     "hasDetailedAnatomy": false,
     "punctureMethod": "斜刺または平刺 0.3〜0.5寸（肋骨上縁に沿わせる）。直刺深刺による胸膜・肺実質穿刺（気胸）を厳禁。",
@@ -1542,7 +1542,7 @@ export const ACUPOINTS_MASTER: AcupointMaster[] = [
       "頭痛・顔面痛・三叉神経痛"
     ],
     "categories": [],
-    "clinicalNote": "「胃は後天の本、気血生化の源」。胃気の受納・腐熟作用を促し、昇降の失調（胃もたれ、悪心、腹満）を是正して全身の元気を賦活する。",
+    "clinicalNote": "「胃は後天の本、気血生化の源」と古典で言われます。伝統的には、胃の受け入れと消化（受納・腐熟）の働きと結びつけ、胃もたれや悪心、腹部の張りといった胃の不調を整理するときに取り上げられてきました。",
     "status": "basic",
     "hasDetailedAnatomy": false,
     "punctureMethod": "斜刺または平刺 0.3〜0.5寸（肋骨上縁に沿わせる）。直刺深刺による胸膜・肺実質穿刺（気胸）を厳禁。",
@@ -1573,7 +1573,7 @@ export const ACUPOINTS_MASTER: AcupointMaster[] = [
       "頭痛・顔面痛・三叉神経痛"
     ],
     "categories": [],
-    "clinicalNote": "「胃は後天の本、気血生化の源」。胃気の受納・腐熟作用を促し、昇降の失調（胃もたれ、悪心、腹満）を是正して全身の元気を賦活する。",
+    "clinicalNote": "「胃は後天の本、気血生化の源」と古典で言われます。伝統的には、胃の受け入れと消化（受納・腐熟）の働きと結びつけ、胃もたれや悪心、腹部の張りといった胃の不調を整理するときに取り上げられてきました。",
     "status": "basic",
     "hasDetailedAnatomy": false,
     "punctureMethod": "斜刺または平刺 0.3〜0.5寸（肋骨上縁に沿わせる）。直刺深刺による胸膜・肺実質穿刺（気胸）を厳禁。",
@@ -1604,7 +1604,7 @@ export const ACUPOINTS_MASTER: AcupointMaster[] = [
       "頭痛・顔面痛・三叉神経痛"
     ],
     "categories": [],
-    "clinicalNote": "「胃は後天の本、気血生化の源」。胃気の受納・腐熟作用を促し、昇降の失調（胃もたれ、悪心、腹満）を是正して全身の元気を賦活する。",
+    "clinicalNote": "「胃は後天の本、気血生化の源」と古典で言われます。伝統的には、胃の受け入れと消化（受納・腐熟）の働きと結びつけ、胃もたれや悪心、腹部の張りといった胃の不調を整理するときに取り上げられてきました。",
     "status": "basic",
     "hasDetailedAnatomy": false,
     "punctureMethod": "斜刺または平刺 0.3〜0.5寸（肋骨上縁に沿わせる）。直刺深刺による胸膜・肺実質穿刺（気胸）を厳禁。",
@@ -1635,7 +1635,7 @@ export const ACUPOINTS_MASTER: AcupointMaster[] = [
       "頭痛・顔面痛・三叉神経痛"
     ],
     "categories": [],
-    "clinicalNote": "「胃は後天の本、気血生化の源」。胃気の受納・腐熟作用を促し、昇降の失調（胃もたれ、悪心、腹満）を是正して全身の元気を賦活する。",
+    "clinicalNote": "「胃は後天の本、気血生化の源」と古典で言われます。伝統的には、胃の受け入れと消化（受納・腐熟）の働きと結びつけ、胃もたれや悪心、腹部の張りといった胃の不調を整理するときに取り上げられてきました。",
     "status": "basic",
     "hasDetailedAnatomy": false,
     "punctureMethod": "直刺 0.8〜1.5寸。膀胱充満時は排尿後に取穴し、子宮・腸管への過刺を避ける。",
@@ -1664,7 +1664,7 @@ export const ACUPOINTS_MASTER: AcupointMaster[] = [
       "胃潰瘍・十二指腸潰瘍"
     ],
     "categories": [],
-    "clinicalNote": "「胃は後天の本、気血生化の源」。胃気の受納・腐熟作用を促し、昇降の失調（胃もたれ、悪心、腹満）を是正して全身の元気を賦活する。",
+    "clinicalNote": "「胃は後天の本、気血生化の源」と古典で言われます。伝統的には、胃の受け入れと消化（受納・腐熟）の働きと結びつけ、胃もたれや悪心、腹部の張りといった胃の不調を整理するときに取り上げられてきました。",
     "status": "basic",
     "hasDetailedAnatomy": false,
     "punctureMethod": "直刺 0.8〜1.2寸。肝脾腫大がないか触診で確認し、腹壁厚に応じて深度を調整。",
@@ -1695,7 +1695,7 @@ export const ACUPOINTS_MASTER: AcupointMaster[] = [
       "頭痛・顔面痛・三叉神経痛"
     ],
     "categories": [],
-    "clinicalNote": "「胃は後天の本、気血生化の源」。胃気の受納・腐熟作用を促し、昇降の失調（胃もたれ、悪心、腹満）を是正して全身の元気を賦活する。",
+    "clinicalNote": "「胃は後天の本、気血生化の源」と古典で言われます。伝統的には、胃の受け入れと消化（受納・腐熟）の働きと結びつけ、胃もたれや悪心、腹部の張りといった胃の不調を整理するときに取り上げられてきました。",
     "status": "basic",
     "hasDetailedAnatomy": false,
     "punctureMethod": "直刺 0.8〜1.5寸。膀胱充満時は排尿後に取穴し、子宮・腸管への過刺を避ける。",
@@ -1726,7 +1726,7 @@ export const ACUPOINTS_MASTER: AcupointMaster[] = [
       "頭痛・顔面痛・三叉神経痛"
     ],
     "categories": [],
-    "clinicalNote": "「胃は後天の本、気血生化の源」。胃気の受納・腐熟作用を促し、昇降の失調（胃もたれ、悪心、腹満）を是正して全身の元気を賦活する。",
+    "clinicalNote": "「胃は後天の本、気血生化の源」と古典で言われます。伝統的には、胃の受け入れと消化（受納・腐熟）の働きと結びつけ、胃もたれや悪心、腹部の張りといった胃の不調を整理するときに取り上げられてきました。",
     "status": "basic",
     "hasDetailedAnatomy": false,
     "punctureMethod": "直刺 0.8〜1.5寸。膀胱充満時は排尿後に取穴し、子宮・腸管への過刺を避ける。",
@@ -1757,7 +1757,7 @@ export const ACUPOINTS_MASTER: AcupointMaster[] = [
       "頭痛・顔面痛・三叉神経痛"
     ],
     "categories": [],
-    "clinicalNote": "「胃は後天の本、気血生化の源」。胃気の受納・腐熟作用を促し、昇降の失調（胃もたれ、悪心、腹満）を是正して全身の元気を賦活する。",
+    "clinicalNote": "「胃は後天の本、気血生化の源」と古典で言われます。伝統的には、胃の受け入れと消化（受納・腐熟）の働きと結びつけ、胃もたれや悪心、腹部の張りといった胃の不調を整理するときに取り上げられてきました。",
     "status": "basic",
     "hasDetailedAnatomy": false,
     "punctureMethod": "直刺 0.8〜1.5寸。膀胱充満時は排尿後に取穴し、子宮・腸管への過刺を避ける。",
@@ -1789,7 +1789,7 @@ export const ACUPOINTS_MASTER: AcupointMaster[] = [
     "categories": [
       "大腸の募穴"
     ],
-    "clinicalNote": "天地の枢（かなめ）。大腸の気が集まる募穴であり、便秘にも下痢にも両方向に働く自律神経調整の名穴。中脘や足三里と多穴で選ばれがちだが、腸内停滞に特化して単独で用いると切れ味が増す。",
+    "clinicalNote": "大腸の募穴で、気が集まる場所とされます。伝統的には、便秘と下痢のどちらにも取り上げられてきたツボで、中脘や足三里と組み合わせる例も知られます。",
     "status": "published",
     "hasDetailedAnatomy": false,
     "punctureMethod": "直刺 0.8〜1.5寸。膀胱充満時は排尿後に取穴し、子宮・腸管への過刺を避ける。",
@@ -1820,7 +1820,7 @@ export const ACUPOINTS_MASTER: AcupointMaster[] = [
       "頭痛・顔面痛・三叉神経痛"
     ],
     "categories": [],
-    "clinicalNote": "「胃は後天の本、気血生化の源」。胃気の受納・腐熟作用を促し、昇降の失調（胃もたれ、悪心、腹満）を是正して全身の元気を賦活する。",
+    "clinicalNote": "「胃は後天の本、気血生化の源」と古典で言われます。伝統的には、胃の受け入れと消化（受納・腐熟）の働きと結びつけ、胃もたれや悪心、腹部の張りといった胃の不調を整理するときに取り上げられてきました。",
     "status": "basic",
     "hasDetailedAnatomy": false,
     "punctureMethod": "直刺 0.8〜1.5寸。膀胱充満時は排尿後に取穴し、子宮・腸管への過刺を避ける。",
@@ -1851,7 +1851,7 @@ export const ACUPOINTS_MASTER: AcupointMaster[] = [
       "頭痛・顔面痛・三叉神経痛"
     ],
     "categories": [],
-    "clinicalNote": "「胃は後天の本、気血生化の源」。胃気の受納・腐熟作用を促し、昇降の失調（胃もたれ、悪心、腹満）を是正して全身の元気を賦活する。",
+    "clinicalNote": "「胃は後天の本、気血生化の源」と古典で言われます。伝統的には、胃の受け入れと消化（受納・腐熟）の働きと結びつけ、胃もたれや悪心、腹部の張りといった胃の不調を整理するときに取り上げられてきました。",
     "status": "basic",
     "hasDetailedAnatomy": false,
     "punctureMethod": "直刺 0.8〜1.5寸。膀胱充満時は排尿後に取穴し、子宮・腸管への過刺を避ける。",
@@ -1882,7 +1882,7 @@ export const ACUPOINTS_MASTER: AcupointMaster[] = [
       "頭痛・顔面痛・三叉神経痛"
     ],
     "categories": [],
-    "clinicalNote": "「胃は後天の本、気血生化の源」。胃気の受納・腐熟作用を促し、昇降の失調（胃もたれ、悪心、腹満）を是正して全身の元気を賦活する。",
+    "clinicalNote": "「胃は後天の本、気血生化の源」と古典で言われます。伝統的には、胃の受け入れと消化（受納・腐熟）の働きと結びつけ、胃もたれや悪心、腹部の張りといった胃の不調を整理するときに取り上げられてきました。",
     "status": "basic",
     "hasDetailedAnatomy": false,
     "punctureMethod": "直刺 0.8〜1.5寸。膀胱充満時は排尿後に取穴し、子宮・腸管への過刺を避ける。",
@@ -1913,7 +1913,7 @@ export const ACUPOINTS_MASTER: AcupointMaster[] = [
       "頭痛・顔面痛・三叉神経痛"
     ],
     "categories": [],
-    "clinicalNote": "「胃は後天の本、気血生化の源」。胃気の受納・腐熟作用を促し、昇降の失調（胃もたれ、悪心、腹満）を是正して全身の元気を賦活する。",
+    "clinicalNote": "「胃は後天の本、気血生化の源」と古典で言われます。伝統的には、胃の受け入れと消化（受納・腐熟）の働きと結びつけ、胃もたれや悪心、腹部の張りといった胃の不調を整理するときに取り上げられてきました。",
     "status": "basic",
     "hasDetailedAnatomy": false,
     "punctureMethod": "直刺 0.8〜1.5寸。膀胱充満時は排尿後に取穴し、子宮・腸管への過刺を避ける。",
@@ -1946,7 +1946,7 @@ export const ACUPOINTS_MASTER: AcupointMaster[] = [
     "categories": [
       "交会穴"
     ],
-    "clinicalNote": "「胃は後天の本、気血生化の源」。胃気の受納・腐熟作用を促し、昇降の失調（胃もたれ、悪心、腹満）を是正して全身の元気を賦活する。",
+    "clinicalNote": "「胃は後天の本、気血生化の源」と古典で言われます。伝統的には、胃の受け入れと消化（受納・腐熟）の働きと結びつけ、胃もたれや悪心、腹部の張りといった胃の不調を整理するときに取り上げられてきました。",
     "status": "basic",
     "hasDetailedAnatomy": false,
     "punctureMethod": "直刺 0.8〜1.5寸。膀胱充満時は排尿後に取穴し、子宮・腸管への過刺を避ける。",
@@ -1977,7 +1977,7 @@ export const ACUPOINTS_MASTER: AcupointMaster[] = [
       "頭痛・顔面痛・三叉神経痛"
     ],
     "categories": [],
-    "clinicalNote": "「胃は後天の本、気血生化の源」。胃気の受納・腐熟作用を促し、昇降の失調（胃もたれ、悪心、腹満）を是正して全身の元気を賦活する。",
+    "clinicalNote": "「胃は後天の本、気血生化の源」と古典で言われます。伝統的には、胃の受け入れと消化（受納・腐熟）の働きと結びつけ、胃もたれや悪心、腹部の張りといった胃の不調を整理するときに取り上げられてきました。",
     "status": "basic",
     "hasDetailedAnatomy": false,
     "punctureMethod": "直刺 0.8〜1.5寸。",
@@ -2008,7 +2008,7 @@ export const ACUPOINTS_MASTER: AcupointMaster[] = [
       "頭痛・顔面痛・三叉神経痛"
     ],
     "categories": [],
-    "clinicalNote": "「胃は後天の本、気血生化の源」。胃気の受納・腐熟作用を促し、昇降の失調（胃もたれ、悪心、腹満）を是正して全身の元気を賦活する。",
+    "clinicalNote": "「胃は後天の本、気血生化の源」と古典で言われます。伝統的には、胃の受け入れと消化（受納・腐熟）の働きと結びつけ、胃もたれや悪心、腹部の張りといった胃の不調を整理するときに取り上げられてきました。",
     "status": "basic",
     "hasDetailedAnatomy": false,
     "punctureMethod": "直刺 0.8〜1.5寸。",
@@ -2039,7 +2039,7 @@ export const ACUPOINTS_MASTER: AcupointMaster[] = [
       "頭痛・顔面痛・三叉神経痛"
     ],
     "categories": [],
-    "clinicalNote": "「胃は後天の本、気血生化の源」。胃気の受納・腐熟作用を促し、昇降の失調（胃もたれ、悪心、腹満）を是正して全身の元気を賦活する。",
+    "clinicalNote": "「胃は後天の本、気血生化の源」と古典で言われます。伝統的には、胃の受け入れと消化（受納・腐熟）の働きと結びつけ、胃もたれや悪心、腹部の張りといった胃の不調を整理するときに取り上げられてきました。",
     "status": "basic",
     "hasDetailedAnatomy": false,
     "punctureMethod": "直刺 0.8〜1.5寸。",
@@ -2069,7 +2069,7 @@ export const ACUPOINTS_MASTER: AcupointMaster[] = [
     "categories": [
       "郄穴"
     ],
-    "clinicalNote": "「胃は後天の本、気血生化の源」。胃気の受納・腐熟作用を促し、昇降の失調（胃もたれ、悪心、腹満）を是正して全身の元気を賦活する。",
+    "clinicalNote": "「胃は後天の本、気血生化の源」と古典で言われます。伝統的には、胃の受け入れと消化（受納・腐熟）の働きと結びつけ、胃もたれや悪心、腹部の張りといった胃の不調を整理するときに取り上げられてきました。",
     "status": "basic",
     "hasDetailedAnatomy": false,
     "punctureMethod": "直刺 0.8〜1.5寸。",
@@ -2100,7 +2100,7 @@ export const ACUPOINTS_MASTER: AcupointMaster[] = [
       "頭痛・顔面痛・三叉神経痛"
     ],
     "categories": [],
-    "clinicalNote": "「胃は後天の本、気血生化の源」。胃気の受納・腐熟作用を促し、昇降の失調（胃もたれ、悪心、腹満）を是正して全身の元気を賦活する。",
+    "clinicalNote": "「胃は後天の本、気血生化の源」と古典で言われます。伝統的には、胃の受け入れと消化（受納・腐熟）の働きと結びつけ、胃もたれや悪心、腹部の張りといった胃の不調を整理するときに取り上げられてきました。",
     "status": "basic",
     "hasDetailedAnatomy": false,
     "punctureMethod": "直刺 0.8〜1.5寸。",
@@ -2135,7 +2135,7 @@ export const ACUPOINTS_MASTER: AcupointMaster[] = [
       "胃の下合穴",
       "四総穴（腹部）"
     ],
-    "clinicalNote": "古来より「三里に灸せざる者とは旅をするな」と言われる無病息災・長寿の代表穴。脾胃（消化吸収機能）の働きを底上げし、後天の気を補給して全身を滋養する「健脾和胃・扶正培元」の第一要穴（胃の合土穴・下合穴・四総穴）。",
+    "clinicalNote": "「三里に灸せざる者とは旅をするな」という言い伝えが残るツボです。伝統的には、脾胃（消化吸収）の働きと結びつけ、胃の合土穴・下合穴・四総穴の一つとして取り上げられてきました。",
     "caution": "経穴名だけで禁忌がないとは判断できません。体調・既往歴・服薬・妊娠などを確認し、資格を持つ施術者が個別に評価します。",
     "status": "published",
     "hasDetailedAnatomy": true,
@@ -2155,7 +2155,7 @@ export const ACUPOINTS_MASTER: AcupointMaster[] = [
       }
     ],
     "punctureMethod": "直刺 1.0〜1.5寸。前脛骨筋の筋腹に刺入し下肢前面への響きを得る。",
-    "moxibustion": "灸5〜9壮、または台座灸・温灸10〜15分。温陽補気・養生灸に極めて適す。"
+    "moxibustion": "灸5〜9壮、または台座灸・温灸10〜15分。温陽補気・養生灸に用いられる。"
   },
   {
     "id": "st37",
@@ -2182,7 +2182,7 @@ export const ACUPOINTS_MASTER: AcupointMaster[] = [
     "categories": [
       "大腸の下合穴"
     ],
-    "clinicalNote": "「胃は後天の本、気血生化の源」。胃気の受納・腐熟作用を促し、昇降の失調（胃もたれ、悪心、腹満）を是正して全身の元気を賦活する。",
+    "clinicalNote": "「胃は後天の本、気血生化の源」と古典で言われます。伝統的には、胃の受け入れと消化（受納・腐熟）の働きと結びつけ、胃もたれや悪心、腹部の張りといった胃の不調を整理するときに取り上げられてきました。",
     "status": "basic",
     "hasDetailedAnatomy": false,
     "punctureMethod": "直刺 0.8〜1.5寸。",
@@ -2213,7 +2213,7 @@ export const ACUPOINTS_MASTER: AcupointMaster[] = [
       "頭痛・顔面痛・三叉神経痛"
     ],
     "categories": [],
-    "clinicalNote": "「胃は後天の本、気血生化の源」。胃気の受納・腐熟作用を促し、昇降の失調（胃もたれ、悪心、腹満）を是正して全身の元気を賦活する。",
+    "clinicalNote": "「胃は後天の本、気血生化の源」と古典で言われます。伝統的には、胃の受け入れと消化（受納・腐熟）の働きと結びつけ、胃もたれや悪心、腹部の張りといった胃の不調を整理するときに取り上げられてきました。",
     "status": "basic",
     "hasDetailedAnatomy": false,
     "punctureMethod": "直刺 0.8〜1.5寸。",
@@ -2244,7 +2244,7 @@ export const ACUPOINTS_MASTER: AcupointMaster[] = [
     "categories": [
       "小腸の下合穴"
     ],
-    "clinicalNote": "「胃は後天の本、気血生化の源」。胃気の受納・腐熟作用を促し、昇降の失調（胃もたれ、悪心、腹満）を是正して全身の元気を賦活する。",
+    "clinicalNote": "「胃は後天の本、気血生化の源」と古典で言われます。伝統的には、胃の受け入れと消化（受納・腐熟）の働きと結びつけ、胃もたれや悪心、腹部の張りといった胃の不調を整理するときに取り上げられてきました。",
     "status": "basic",
     "hasDetailedAnatomy": false,
     "punctureMethod": "直刺 0.8〜1.5寸。",
@@ -2276,7 +2276,7 @@ export const ACUPOINTS_MASTER: AcupointMaster[] = [
       "胃経の絡穴",
       "絡穴"
     ],
-    "clinicalNote": "「痰証を治すには必ず豊隆を取る」と称される化痰（病理的体液代謝産物の排出）の最重要穴。中脘と併用することで脾胃の湿滞を解消し、頭の重さやめまいを一掃する。",
+    "clinicalNote": "「痰証を治すには必ず豊隆を取る」と称されてきたツボです。伝統的には、痰湿（水分の停滞）の考え方と結びつけ、中脘と組み合わせる例が知られます。",
     "status": "published",
     "hasDetailedAnatomy": false,
     "punctureMethod": "直刺 0.8〜1.5寸。",
@@ -2308,7 +2308,7 @@ export const ACUPOINTS_MASTER: AcupointMaster[] = [
     "categories": [
       "経火穴"
     ],
-    "clinicalNote": "「胃は後天の本、気血生化の源」。胃気の受納・腐熟作用を促し、昇降の失調（胃もたれ、悪心、腹満）を是正して全身の元気を賦活する。",
+    "clinicalNote": "「胃は後天の本、気血生化の源」と古典で言われます。伝統的には、胃の受け入れと消化（受納・腐熟）の働きと結びつけ、胃もたれや悪心、腹部の張りといった胃の不調を整理するときに取り上げられてきました。",
     "status": "basic",
     "hasDetailedAnatomy": false,
     "fiveElementsCategory": "経火穴",
@@ -2338,7 +2338,7 @@ export const ACUPOINTS_MASTER: AcupointMaster[] = [
     "categories": [
       "原穴"
     ],
-    "clinicalNote": "「胃は後天の本、気血生化の源」。胃気の受納・腐熟作用を促し、昇降の失調（胃もたれ、悪心、腹満）を是正して全身の元気を賦活する。",
+    "clinicalNote": "「胃は後天の本、気血生化の源」と古典で言われます。伝統的には、胃の受け入れと消化（受納・腐熟）の働きと結びつけ、胃もたれや悪心、腹部の張りといった胃の不調を整理するときに取り上げられてきました。",
     "status": "basic",
     "hasDetailedAnatomy": false,
     "fiveElementsCategory": "原穴",
@@ -2369,7 +2369,7 @@ export const ACUPOINTS_MASTER: AcupointMaster[] = [
       "兪木穴",
       "輸木穴"
     ],
-    "clinicalNote": "「胃は後天の本、気血生化の源」。胃気の受納・腐熟作用を促し、昇降の失調（胃もたれ、悪心、腹満）を是正して全身の元気を賦活する。",
+    "clinicalNote": "「胃は後天の本、気血生化の源」と古典で言われます。伝統的には、胃の受け入れと消化（受納・腐熟）の働きと結びつけ、胃もたれや悪心、腹部の張りといった胃の不調を整理するときに取り上げられてきました。",
     "status": "basic",
     "hasDetailedAnatomy": false,
     "fiveElementsCategory": "兪木穴",
@@ -2402,7 +2402,7 @@ export const ACUPOINTS_MASTER: AcupointMaster[] = [
     "categories": [
       "滎水穴"
     ],
-    "clinicalNote": "「胃は後天の本、気血生化の源」。胃気の受納・腐熟作用を促し、昇降の失調（胃もたれ、悪心、腹満）を是正して全身の元気を賦活する。",
+    "clinicalNote": "「胃は後天の本、気血生化の源」と古典で言われます。伝統的には、胃の受け入れと消化（受納・腐熟）の働きと結びつけ、胃もたれや悪心、腹部の張りといった胃の不調を整理するときに取り上げられてきました。",
     "status": "basic",
     "hasDetailedAnatomy": false,
     "fiveElementsCategory": "滎水穴",
@@ -2432,7 +2432,7 @@ export const ACUPOINTS_MASTER: AcupointMaster[] = [
     "categories": [
       "井金穴"
     ],
-    "clinicalNote": "「胃は後天の本、気血生化の源」。胃気の受納・腐熟作用を促し、昇降の失調（胃もたれ、悪心、腹満）を是正して全身の元気を賦活する。",
+    "clinicalNote": "「胃は後天の本、気血生化の源」と古典で言われます。伝統的には、胃の受け入れと消化（受納・腐熟）の働きと結びつけ、胃もたれや悪心、腹部の張りといった胃の不調を整理するときに取り上げられてきました。",
     "status": "basic",
     "hasDetailedAnatomy": false,
     "fiveElementsCategory": "井金穴",
@@ -2462,7 +2462,7 @@ export const ACUPOINTS_MASTER: AcupointMaster[] = [
     "categories": [
       "井木穴"
     ],
-    "clinicalNote": "脾の運化作用を助けて水湿の停滞を解消し、統血作用を介して出血病態や婦人科愁訴、四肢の重だるさを改善する。",
+    "clinicalNote": "伝統的には、脾の「運化」（飲食物を運び変える働き）と「統血」の考え方で整理されてきました。水分の停滞や出血の病態、婦人科の愁訴、四肢の重だるさなどと結びつけて語られます。",
     "status": "basic",
     "hasDetailedAnatomy": false,
     "fiveElementsCategory": "井木穴",
@@ -2495,7 +2495,7 @@ export const ACUPOINTS_MASTER: AcupointMaster[] = [
     "categories": [
       "滎火穴"
     ],
-    "clinicalNote": "脾の運化作用を助けて水湿の停滞を解消し、統血作用を介して出血病態や婦人科愁訴、四肢の重だるさを改善する。",
+    "clinicalNote": "伝統的には、脾の「運化」（飲食物を運び変える働き）と「統血」の考え方で整理されてきました。水分の停滞や出血の病態、婦人科の愁訴、四肢の重だるさなどと結びつけて語られます。",
     "status": "basic",
     "hasDetailedAnatomy": false,
     "fiveElementsCategory": "滎火穴",
@@ -2527,7 +2527,7 @@ export const ACUPOINTS_MASTER: AcupointMaster[] = [
       "原穴",
       "輸土穴（自経自穴）"
     ],
-    "clinicalNote": "脾経の原穴であり、脾胃の運化（消化吸収機能）を根底から高める要穴。足三里と組み合わせることで中焦（消化管）の気血生成力を最大限に活性化させる。",
+    "clinicalNote": "脾経の原穴です。伝統的には、脾胃の運化（消化吸収）の働きと結びつけ、足三里と組み合わせて取り上げられてきました。",
     "status": "published",
     "hasDetailedAnatomy": false,
     "fiveElementsCategory": "兪土穴・原穴",
@@ -2559,7 +2559,7 @@ export const ACUPOINTS_MASTER: AcupointMaster[] = [
       "八脈交会穴（衝脈）",
       "八脈交会穴（衝脈に通ず）"
     ],
-    "clinicalNote": "脾の運化作用を助けて水湿の停滞を解消し、統血作用を介して出血病態や婦人科愁訴、四肢の重だるさを改善する。",
+    "clinicalNote": "伝統的には、脾の「運化」（飲食物を運び変える働き）と「統血」の考え方で整理されてきました。水分の停滞や出血の病態、婦人科の愁訴、四肢の重だるさなどと結びつけて語られます。",
     "status": "basic",
     "hasDetailedAnatomy": false,
     "punctureMethod": "直刺または斜刺 0.3〜0.5寸。",
@@ -2588,7 +2588,7 @@ export const ACUPOINTS_MASTER: AcupointMaster[] = [
     "categories": [
       "経金穴"
     ],
-    "clinicalNote": "脾の運化作用を助けて水湿の停滞を解消し、統血作用を介して出血病態や婦人科愁訴、四肢の重だるさを改善する。",
+    "clinicalNote": "伝統的には、脾の「運化」（飲食物を運び変える働き）と「統血」の考え方で整理されてきました。水分の停滞や出血の病態、婦人科の愁訴、四肢の重だるさなどと結びつけて語られます。",
     "status": "basic",
     "hasDetailedAnatomy": false,
     "fiveElementsCategory": "経金穴",
@@ -2624,7 +2624,7 @@ export const ACUPOINTS_MASTER: AcupointMaster[] = [
       "三陰交",
       "足の三陰の交会穴"
     ],
-    "clinicalNote": "肝・脾・腎の3つの陰経が交わる「女性の要穴」。血を養い、瘀血を取り除き、陰陽のバランスを保つ。冷えによる婦人科疾患・下半身の血流改善には欠かせない。",
+    "clinicalNote": "肝・脾・腎の3つの陰経が交わる場所です。伝統的には、血や冷えと結びつけ、婦人科の愁訴や下半身の冷えを整理するときに取り上げられてきました。",
     "caution": "伝統的な妊娠中の慎重穴です。妊娠の時期を問わず強刺激を避け、産科の担当者と資格を持つ施術者へ相談してください。",
     "status": "published",
     "hasDetailedAnatomy": false,
@@ -2643,7 +2643,7 @@ export const ACUPOINTS_MASTER: AcupointMaster[] = [
       }
     ],
     "punctureMethod": "直刺 0.8〜1.5寸。",
-    "moxibustion": "灸5〜9壮、または台座灸・温灸10〜15分。温陽補気・養生灸に極めて適す。"
+    "moxibustion": "灸5〜9壮、または台座灸・温灸10〜15分。温陽補気・養生灸に用いられる。"
   },
   {
     "id": "sp7",
@@ -2670,7 +2670,7 @@ export const ACUPOINTS_MASTER: AcupointMaster[] = [
       "浮腫・水湿停滞"
     ],
     "categories": [],
-    "clinicalNote": "脾の運化作用を助けて水湿の停滞を解消し、統血作用を介して出血病態や婦人科愁訴、四肢の重だるさを改善する。",
+    "clinicalNote": "伝統的には、脾の「運化」（飲食物を運び変える働き）と「統血」の考え方で整理されてきました。水分の停滞や出血の病態、婦人科の愁訴、四肢の重だるさなどと結びつけて語られます。",
     "status": "basic",
     "hasDetailedAnatomy": false,
     "punctureMethod": "直刺 0.8〜1.5寸。",
@@ -2702,7 +2702,7 @@ export const ACUPOINTS_MASTER: AcupointMaster[] = [
     "categories": [
       "郄穴"
     ],
-    "clinicalNote": "脾の運化作用を助けて水湿の停滞を解消し、統血作用を介して出血病態や婦人科愁訴、四肢の重だるさを改善する。",
+    "clinicalNote": "伝統的には、脾の「運化」（飲食物を運び変える働き）と「統血」の考え方で整理されてきました。水分の停滞や出血の病態、婦人科の愁訴、四肢の重だるさなどと結びつけて語られます。",
     "status": "basic",
     "hasDetailedAnatomy": false,
     "punctureMethod": "直刺 0.8〜1.5寸。",
@@ -2735,7 +2735,7 @@ export const ACUPOINTS_MASTER: AcupointMaster[] = [
     "categories": [
       "合水穴"
     ],
-    "clinicalNote": "脾経の合水穴として、全身の水毒・湿邪を利尿作用によって強力に排出する利水の名穴。陽陵泉と対をなすが、水分代謝失調（水滞）の主治穴として太白と併用すると健脾利水が研ぎ澄まされる。",
+    "clinicalNote": "脾経の合水穴です。伝統的には、水分の停滞（水湿・水滞）の考え方と結びつけ、太白と組み合わせて取り上げられることのあるツボです。",
     "status": "published",
     "hasDetailedAnatomy": false,
     "fiveElementsCategory": "合水穴",
@@ -2766,7 +2766,7 @@ export const ACUPOINTS_MASTER: AcupointMaster[] = [
       "大腿内側痛・膝痛"
     ],
     "categories": [],
-    "clinicalNote": "脾の運化作用を助けて水湿の停滞を解消し、統血作用を介して出血病態や婦人科愁訴、四肢の重だるさを改善する。",
+    "clinicalNote": "伝統的には、脾の「運化」（飲食物を運び変える働き）と「統血」の考え方で整理されてきました。水分の停滞や出血の病態、婦人科の愁訴、四肢の重だるさなどと結びつけて語られます。",
     "status": "basic",
     "hasDetailedAnatomy": false,
     "punctureMethod": "直刺 0.8〜1.5寸。",
@@ -2797,7 +2797,7 @@ export const ACUPOINTS_MASTER: AcupointMaster[] = [
       "浮腫・水湿停滞"
     ],
     "categories": [],
-    "clinicalNote": "脾の運化作用を助けて水湿の停滞を解消し、統血作用を介して出血病態や婦人科愁訴、四肢の重だるさを改善する。",
+    "clinicalNote": "伝統的には、脾の「運化」（飲食物を運び変える働き）と「統血」の考え方で整理されてきました。水分の停滞や出血の病態、婦人科の愁訴、四肢の重だるさなどと結びつけて語られます。",
     "status": "basic",
     "hasDetailedAnatomy": false,
     "punctureMethod": "直刺 0.8〜1.5寸。",
@@ -2830,7 +2830,7 @@ export const ACUPOINTS_MASTER: AcupointMaster[] = [
     "categories": [
       "交会穴"
     ],
-    "clinicalNote": "脾の運化作用を助けて水湿の停滞を解消し、統血作用を介して出血病態や婦人科愁訴、四肢の重だるさを改善する。",
+    "clinicalNote": "伝統的には、脾の「運化」（飲食物を運び変える働き）と「統血」の考え方で整理されてきました。水分の停滞や出血の病態、婦人科の愁訴、四肢の重だるさなどと結びつけて語られます。",
     "status": "basic",
     "hasDetailedAnatomy": false,
     "punctureMethod": "直刺 0.8〜1.5寸。膀胱充満時は排尿後に取穴し、子宮・腸管への過刺を避ける。",
@@ -2863,7 +2863,7 @@ export const ACUPOINTS_MASTER: AcupointMaster[] = [
     "categories": [
       "交会穴"
     ],
-    "clinicalNote": "脾の運化作用を助けて水湿の停滞を解消し、統血作用を介して出血病態や婦人科愁訴、四肢の重だるさを改善する。",
+    "clinicalNote": "伝統的には、脾の「運化」（飲食物を運び変える働き）と「統血」の考え方で整理されてきました。水分の停滞や出血の病態、婦人科の愁訴、四肢の重だるさなどと結びつけて語られます。",
     "status": "basic",
     "hasDetailedAnatomy": false,
     "punctureMethod": "直刺 0.8〜1.5寸。膀胱充満時は排尿後に取穴し、子宮・腸管への過刺を避ける。",
@@ -2894,7 +2894,7 @@ export const ACUPOINTS_MASTER: AcupointMaster[] = [
       "浮腫・水湿停滞"
     ],
     "categories": [],
-    "clinicalNote": "脾の運化作用を助けて水湿の停滞を解消し、統血作用を介して出血病態や婦人科愁訴、四肢の重だるさを改善する。",
+    "clinicalNote": "伝統的には、脾の「運化」（飲食物を運び変える働き）と「統血」の考え方で整理されてきました。水分の停滞や出血の病態、婦人科の愁訴、四肢の重だるさなどと結びつけて語られます。",
     "status": "basic",
     "hasDetailedAnatomy": false,
     "punctureMethod": "直刺 0.8〜1.5寸。膀胱充満時は排尿後に取穴し、子宮・腸管への過刺を避ける。",
@@ -2925,7 +2925,7 @@ export const ACUPOINTS_MASTER: AcupointMaster[] = [
       "浮腫・水湿停滞"
     ],
     "categories": [],
-    "clinicalNote": "脾の運化作用を助けて水湿の停滞を解消し、統血作用を介して出血病態や婦人科愁訴、四肢の重だるさを改善する。",
+    "clinicalNote": "伝統的には、脾の「運化」（飲食物を運び変える働き）と「統血」の考え方で整理されてきました。水分の停滞や出血の病態、婦人科の愁訴、四肢の重だるさなどと結びつけて語られます。",
     "status": "basic",
     "hasDetailedAnatomy": false,
     "punctureMethod": "直刺 0.8〜1.2寸。肝脾腫大がないか触診で確認し、腹壁厚に応じて深度を調整。",
@@ -2956,7 +2956,7 @@ export const ACUPOINTS_MASTER: AcupointMaster[] = [
       "浮腫・水湿停滞"
     ],
     "categories": [],
-    "clinicalNote": "脾の運化作用を助けて水湿の停滞を解消し、統血作用を介して出血病態や婦人科愁訴、四肢の重だるさを改善する。",
+    "clinicalNote": "伝統的には、脾の「運化」（飲食物を運び変える働き）と「統血」の考え方で整理されてきました。水分の停滞や出血の病態、婦人科の愁訴、四肢の重だるさなどと結びつけて語られます。",
     "status": "basic",
     "hasDetailedAnatomy": false,
     "punctureMethod": "直刺 0.8〜1.5寸。膀胱充満時は排尿後に取穴し、子宮・腸管への過刺を避ける。",
@@ -2987,7 +2987,7 @@ export const ACUPOINTS_MASTER: AcupointMaster[] = [
       "浮腫・水湿停滞"
     ],
     "categories": [],
-    "clinicalNote": "脾の運化作用を助けて水湿の停滞を解消し、統血作用を介して出血病態や婦人科愁訴、四肢の重だるさを改善する。",
+    "clinicalNote": "伝統的には、脾の「運化」（飲食物を運び変える働き）と「統血」の考え方で整理されてきました。水分の停滞や出血の病態、婦人科の愁訴、四肢の重だるさなどと結びつけて語られます。",
     "status": "basic",
     "hasDetailedAnatomy": false,
     "punctureMethod": "斜刺または平刺 0.3〜0.5寸（肋骨上縁に沿わせる）。直刺深刺による胸膜・肺実質穿刺（気胸）を厳禁。",
@@ -3018,7 +3018,7 @@ export const ACUPOINTS_MASTER: AcupointMaster[] = [
       "浮腫・水湿停滞"
     ],
     "categories": [],
-    "clinicalNote": "脾の運化作用を助けて水湿の停滞を解消し、統血作用を介して出血病態や婦人科愁訴、四肢の重だるさを改善する。",
+    "clinicalNote": "伝統的には、脾の「運化」（飲食物を運び変える働き）と「統血」の考え方で整理されてきました。水分の停滞や出血の病態、婦人科の愁訴、四肢の重だるさなどと結びつけて語られます。",
     "status": "basic",
     "hasDetailedAnatomy": false,
     "punctureMethod": "斜刺または平刺 0.3〜0.5寸（肋骨上縁に沿わせる）。直刺深刺による胸膜・肺実質穿刺（気胸）を厳禁。",
@@ -3049,7 +3049,7 @@ export const ACUPOINTS_MASTER: AcupointMaster[] = [
       "浮腫・水湿停滞"
     ],
     "categories": [],
-    "clinicalNote": "脾の運化作用を助けて水湿の停滞を解消し、統血作用を介して出血病態や婦人科愁訴、四肢の重だるさを改善する。",
+    "clinicalNote": "伝統的には、脾の「運化」（飲食物を運び変える働き）と「統血」の考え方で整理されてきました。水分の停滞や出血の病態、婦人科の愁訴、四肢の重だるさなどと結びつけて語られます。",
     "status": "basic",
     "hasDetailedAnatomy": false,
     "punctureMethod": "斜刺または平刺 0.3〜0.5寸（肋骨上縁に沿わせる）。直刺深刺による胸膜・肺実質穿刺（気胸）を厳禁。",
@@ -3080,7 +3080,7 @@ export const ACUPOINTS_MASTER: AcupointMaster[] = [
       "浮腫・水湿停滞"
     ],
     "categories": [],
-    "clinicalNote": "脾の運化作用を助けて水湿の停滞を解消し、統血作用を介して出血病態や婦人科愁訴、四肢の重だるさを改善する。",
+    "clinicalNote": "伝統的には、脾の「運化」（飲食物を運び変える働き）と「統血」の考え方で整理されてきました。水分の停滞や出血の病態、婦人科の愁訴、四肢の重だるさなどと結びつけて語られます。",
     "status": "basic",
     "hasDetailedAnatomy": false,
     "punctureMethod": "斜刺または平刺 0.3〜0.5寸（肋骨上縁に沿わせる）。直刺深刺による胸膜・肺実質穿刺（気胸）を厳禁。",
@@ -3111,7 +3111,7 @@ export const ACUPOINTS_MASTER: AcupointMaster[] = [
     "categories": [
       "脾の大絡"
     ],
-    "clinicalNote": "脾の運化作用を助けて水湿の停滞を解消し、統血作用を介して出血病態や婦人科愁訴、四肢の重だるさを改善する。",
+    "clinicalNote": "伝統的には、脾の「運化」（飲食物を運び変える働き）と「統血」の考え方で整理されてきました。水分の停滞や出血の病態、婦人科の愁訴、四肢の重だるさなどと結びつけて語られます。",
     "status": "basic",
     "hasDetailedAnatomy": false,
     "punctureMethod": "斜刺または平刺 0.3〜0.5寸（肋骨上縁に沿わせる）。直刺深刺による胸膜・肺実質穿刺（気胸）を厳禁。",
@@ -3140,7 +3140,7 @@ export const ACUPOINTS_MASTER: AcupointMaster[] = [
       "上肢内側冷感・肩関節痛"
     ],
     "categories": [],
-    "clinicalNote": "「心は神明を主どる」。心血・心気を補い、自律神経中枢の過剰興奮を鎮静（安神）させ、動悸や不眠、精神焦燥を鎮める要穴。",
+    "clinicalNote": "「心は神明を主どる」と古典で言われます。伝統的には、心の血や気と結びつけ、動悸や不眠、気持ちの焦りなどを整理するときに取り上げられてきました。",
     "status": "basic",
     "hasDetailedAnatomy": false,
     "punctureMethod": "直刺 0.5〜1.0寸。筋腹または筋間隙を捉えて刺入。",
@@ -3171,7 +3171,7 @@ export const ACUPOINTS_MASTER: AcupointMaster[] = [
       "舌痛・舌炎・言語障害"
     ],
     "categories": [],
-    "clinicalNote": "「心は神明を主どる」。心血・心気を補い、自律神経中枢の過剰興奮を鎮静（安神）させ、動悸や不眠、精神焦燥を鎮める要穴。",
+    "clinicalNote": "「心は神明を主どる」と古典で言われます。伝統的には、心の血や気と結びつけ、動悸や不眠、気持ちの焦りなどを整理するときに取り上げられてきました。",
     "status": "basic",
     "hasDetailedAnatomy": false,
     "punctureMethod": "直刺 0.5〜1.0寸。筋腹または筋間隙を捉えて刺入。",
@@ -3203,7 +3203,7 @@ export const ACUPOINTS_MASTER: AcupointMaster[] = [
     "categories": [
       "合水穴"
     ],
-    "clinicalNote": "「心は神明を主どる」。心血・心気を補い、自律神経中枢の過剰興奮を鎮静（安神）させ、動悸や不眠、精神焦燥を鎮める要穴。",
+    "clinicalNote": "「心は神明を主どる」と古典で言われます。伝統的には、心の血や気と結びつけ、動悸や不眠、気持ちの焦りなどを整理するときに取り上げられてきました。",
     "status": "basic",
     "hasDetailedAnatomy": false,
     "fiveElementsCategory": "合水穴",
@@ -3237,7 +3237,7 @@ export const ACUPOINTS_MASTER: AcupointMaster[] = [
     "categories": [
       "経金穴"
     ],
-    "clinicalNote": "「心は神明を主どる」。心血・心気を補い、自律神経中枢の過剰興奮を鎮静（安神）させ、動悸や不眠、精神焦燥を鎮める要穴。",
+    "clinicalNote": "「心は神明を主どる」と古典で言われます。伝統的には、心の血や気と結びつけ、動悸や不眠、気持ちの焦りなどを整理するときに取り上げられてきました。",
     "status": "basic",
     "hasDetailedAnatomy": false,
     "fiveElementsCategory": "経金穴",
@@ -3270,7 +3270,7 @@ export const ACUPOINTS_MASTER: AcupointMaster[] = [
     "categories": [
       "絡穴"
     ],
-    "clinicalNote": "「心は神明を主どる」。心血・心気を補い、自律神経中枢の過剰興奮を鎮静（安神）させ、動悸や不眠、精神焦燥を鎮める要穴。",
+    "clinicalNote": "「心は神明を主どる」と古典で言われます。伝統的には、心の血や気と結びつけ、動悸や不眠、気持ちの焦りなどを整理するときに取り上げられてきました。",
     "status": "basic",
     "hasDetailedAnatomy": false,
     "punctureMethod": "直刺 0.5〜1.0寸。筋腹または筋間隙を捉えて刺入。",
@@ -3302,7 +3302,7 @@ export const ACUPOINTS_MASTER: AcupointMaster[] = [
     "categories": [
       "郄穴"
     ],
-    "clinicalNote": "「心は神明を主どる」。心血・心気を補い、自律神経中枢の過剰興奮を鎮静（安神）させ、動悸や不眠、精神焦燥を鎮める要穴。",
+    "clinicalNote": "「心は神明を主どる」と古典で言われます。伝統的には、心の血や気と結びつけ、動悸や不眠、気持ちの焦りなどを整理するときに取り上げられてきました。",
     "status": "basic",
     "hasDetailedAnatomy": false,
     "punctureMethod": "直刺 0.5〜1.0寸。筋腹または筋間隙を捉えて刺入。",
@@ -3337,7 +3337,7 @@ export const ACUPOINTS_MASTER: AcupointMaster[] = [
       "原穴",
       "輸土穴"
     ],
-    "clinicalNote": "「心蔵神（心は精神を宿す）」の門戸を開く原穴。興奮した大脳皮質を静め、副交感神経を優位にする安神の特効穴。内関と組み合わせるか、単独で夜間安眠穴として活用する。",
+    "clinicalNote": "「心蔵神（心は精神を宿す）」と結びつけて語られる、心経の原穴です。伝統的には、眠りや気持ちの落ち着きと結びつけ、内関と組み合わせる例も知られます。",
     "status": "published",
     "hasDetailedAnatomy": false,
     "fiveElementsCategory": "兪土穴・原穴",
@@ -3370,7 +3370,7 @@ export const ACUPOINTS_MASTER: AcupointMaster[] = [
     "categories": [
       "滎火穴"
     ],
-    "clinicalNote": "「心は神明を主どる」。心血・心気を補い、自律神経中枢の過剰興奮を鎮静（安神）させ、動悸や不眠、精神焦燥を鎮める要穴。",
+    "clinicalNote": "「心は神明を主どる」と古典で言われます。伝統的には、心の血や気と結びつけ、動悸や不眠、気持ちの焦りなどを整理するときに取り上げられてきました。",
     "status": "basic",
     "hasDetailedAnatomy": false,
     "fiveElementsCategory": "滎火穴",
@@ -3400,7 +3400,7 @@ export const ACUPOINTS_MASTER: AcupointMaster[] = [
     "categories": [
       "井木穴"
     ],
-    "clinicalNote": "「心は神明を主どる」。心血・心気を補い、自律神経中枢の過剰興奮を鎮静（安神）させ、動悸や不眠、精神焦燥を鎮める要穴。",
+    "clinicalNote": "「心は神明を主どる」と古典で言われます。伝統的には、心の血や気と結びつけ、動悸や不眠、気持ちの焦りなどを整理するときに取り上げられてきました。",
     "status": "basic",
     "hasDetailedAnatomy": false,
     "fiveElementsCategory": "井木穴",
@@ -3431,7 +3431,7 @@ export const ACUPOINTS_MASTER: AcupointMaster[] = [
     "categories": [
       "井金穴"
     ],
-    "clinicalNote": "小腸の受盛・化物作用を調え、経絡の流注に沿って肩甲部・頸項部の筋膜緊張や耳鳴・難聴などの五官病変を解熱・鎮痛する。",
+    "clinicalNote": "伝統的には、小腸の「受盛・化物」の考え方と、経絡の流れる道筋に沿って、肩甲部や頸項部の緊張、耳鳴りなどと結びつけて語られてきました。",
     "status": "basic",
     "hasDetailedAnatomy": false,
     "fiveElementsCategory": "井金穴",
@@ -3465,7 +3465,7 @@ export const ACUPOINTS_MASTER: AcupointMaster[] = [
     "categories": [
       "滎水穴"
     ],
-    "clinicalNote": "小腸の受盛・化物作用を調え、経絡の流注に沿って肩甲部・頸項部の筋膜緊張や耳鳴・難聴などの五官病変を解熱・鎮痛する。",
+    "clinicalNote": "伝統的には、小腸の「受盛・化物」の考え方と、経絡の流れる道筋に沿って、肩甲部や頸項部の緊張、耳鳴りなどと結びつけて語られてきました。",
     "status": "basic",
     "hasDetailedAnatomy": false,
     "fiveElementsCategory": "滎水穴",
@@ -3501,7 +3501,7 @@ export const ACUPOINTS_MASTER: AcupointMaster[] = [
       "輸木穴",
       "八脈交会穴（督脈に通ず）"
     ],
-    "clinicalNote": "八脈交会穴として背骨を通る督脈に通じ、脊柱起立筋群の急性痙攣・過緊張を一瞬で緩解する切れ味を持つ。申脈と対穴として用いられるが、頸項部の標治穴として単独でも極めて速効性がある。",
+    "clinicalNote": "八脈交会穴として督脈に通じるとされます。伝統的には、背骨まわりの筋の痙攣や過緊張と結びつけ、申脈と対のツボとして、また頸項部のツボとして取り上げられてきました。",
     "status": "published",
     "hasDetailedAnatomy": false,
     "fiveElementsCategory": "兪木穴",
@@ -3534,7 +3534,7 @@ export const ACUPOINTS_MASTER: AcupointMaster[] = [
     "categories": [
       "原穴"
     ],
-    "clinicalNote": "小腸の受盛・化物作用を調え、経絡の流注に沿って肩甲部・頸項部の筋膜緊張や耳鳴・難聴などの五官病変を解熱・鎮痛する。",
+    "clinicalNote": "伝統的には、小腸の「受盛・化物」の考え方と、経絡の流れる道筋に沿って、肩甲部や頸項部の緊張、耳鳴りなどと結びつけて語られてきました。",
     "status": "basic",
     "hasDetailedAnatomy": false,
     "fiveElementsCategory": "原穴",
@@ -3568,7 +3568,7 @@ export const ACUPOINTS_MASTER: AcupointMaster[] = [
     "categories": [
       "経火穴"
     ],
-    "clinicalNote": "小腸の受盛・化物作用を調え、経絡の流注に沿って肩甲部・頸項部の筋膜緊張や耳鳴・難聴などの五官病変を解熱・鎮痛する。",
+    "clinicalNote": "伝統的には、小腸の「受盛・化物」の考え方と、経絡の流れる道筋に沿って、肩甲部や頸項部の緊張、耳鳴りなどと結びつけて語られてきました。",
     "status": "basic",
     "hasDetailedAnatomy": false,
     "fiveElementsCategory": "経火穴",
@@ -3602,7 +3602,7 @@ export const ACUPOINTS_MASTER: AcupointMaster[] = [
     "categories": [
       "郄穴"
     ],
-    "clinicalNote": "小腸の受盛・化物作用を調え、経絡の流注に沿って肩甲部・頸項部の筋膜緊張や耳鳴・難聴などの五官病変を解熱・鎮痛する。",
+    "clinicalNote": "伝統的には、小腸の「受盛・化物」の考え方と、経絡の流れる道筋に沿って、肩甲部や頸項部の緊張、耳鳴りなどと結びつけて語られてきました。",
     "status": "basic",
     "hasDetailedAnatomy": false,
     "punctureMethod": "直刺 0.5〜1.0寸。筋腹または筋間隙を捉えて刺入。",
@@ -3635,7 +3635,7 @@ export const ACUPOINTS_MASTER: AcupointMaster[] = [
     "categories": [
       "絡穴"
     ],
-    "clinicalNote": "小腸の受盛・化物作用を調え、経絡の流注に沿って肩甲部・頸項部の筋膜緊張や耳鳴・難聴などの五官病変を解熱・鎮痛する。",
+    "clinicalNote": "伝統的には、小腸の「受盛・化物」の考え方と、経絡の流れる道筋に沿って、肩甲部や頸項部の緊張、耳鳴りなどと結びつけて語られてきました。",
     "status": "basic",
     "hasDetailedAnatomy": false,
     "punctureMethod": "直刺 0.5〜1.0寸。筋腹または筋間隙を捉えて刺入。",
@@ -3667,7 +3667,7 @@ export const ACUPOINTS_MASTER: AcupointMaster[] = [
     "categories": [
       "合土穴"
     ],
-    "clinicalNote": "小腸の受盛・化物作用を調え、経絡の流注に沿って肩甲部・頸項部の筋膜緊張や耳鳴・難聴などの五官病変を解熱・鎮痛する。",
+    "clinicalNote": "伝統的には、小腸の「受盛・化物」の考え方と、経絡の流れる道筋に沿って、肩甲部や頸項部の緊張、耳鳴りなどと結びつけて語られてきました。",
     "status": "basic",
     "hasDetailedAnatomy": false,
     "fiveElementsCategory": "合土穴",
@@ -3697,7 +3697,7 @@ export const ACUPOINTS_MASTER: AcupointMaster[] = [
       "腕神経叢麻痺"
     ],
     "categories": [],
-    "clinicalNote": "小腸の受盛・化物作用を調え、経絡の流注に沿って肩甲部・頸項部の筋膜緊張や耳鳴・難聴などの五官病変を解熱・鎮痛する。",
+    "clinicalNote": "伝統的には、小腸の「受盛・化物」の考え方と、経絡の流れる道筋に沿って、肩甲部や頸項部の緊張、耳鳴りなどと結びつけて語られてきました。",
     "status": "basic",
     "hasDetailedAnatomy": false,
     "punctureMethod": "直刺または斜刺 0.5〜1.0寸。頸動脈・椎骨動脈の拍動部を避けて刺入。",
@@ -3730,7 +3730,7 @@ export const ACUPOINTS_MASTER: AcupointMaster[] = [
     "categories": [
       "交会穴"
     ],
-    "clinicalNote": "小腸の受盛・化物作用を調え、経絡の流注に沿って肩甲部・頸項部の筋膜緊張や耳鳴・難聴などの五官病変を解熱・鎮痛する。",
+    "clinicalNote": "伝統的には、小腸の「受盛・化物」の考え方と、経絡の流れる道筋に沿って、肩甲部や頸項部の緊張、耳鳴りなどと結びつけて語られてきました。",
     "status": "basic",
     "hasDetailedAnatomy": false,
     "punctureMethod": "直刺または斜刺 0.5〜1.0寸。頸動脈・椎骨動脈の拍動部を避けて刺入。",
@@ -3759,7 +3759,7 @@ export const ACUPOINTS_MASTER: AcupointMaster[] = [
       "頸肩腕症候群・上肢脱力"
     ],
     "categories": [],
-    "clinicalNote": "小腸の受盛・化物作用を調え、経絡の流注に沿って肩甲部・頸項部の筋膜緊張や耳鳴・難聴などの五官病変を解熱・鎮痛する。",
+    "clinicalNote": "伝統的には、小腸の「受盛・化物」の考え方と、経絡の流れる道筋に沿って、肩甲部や頸項部の緊張、耳鳴りなどと結びつけて語られてきました。",
     "status": "basic",
     "hasDetailedAnatomy": false,
     "punctureMethod": "直刺 1.0〜1.8寸。重だるい酸脹感を臀部・下肢へ放散させる。",
@@ -3792,7 +3792,7 @@ export const ACUPOINTS_MASTER: AcupointMaster[] = [
     "categories": [
       "交会穴"
     ],
-    "clinicalNote": "小腸の受盛・化物作用を調え、経絡の流注に沿って肩甲部・頸項部の筋膜緊張や耳鳴・難聴などの五官病変を解熱・鎮痛する。",
+    "clinicalNote": "伝統的には、小腸の「受盛・化物」の考え方と、経絡の流れる道筋に沿って、肩甲部や頸項部の緊張、耳鳴りなどと結びつけて語られてきました。",
     "status": "basic",
     "hasDetailedAnatomy": false,
     "punctureMethod": "直刺または斜刺 0.5〜1.0寸。頸動脈・椎骨動脈の拍動部を避けて刺入。",
@@ -3823,7 +3823,7 @@ export const ACUPOINTS_MASTER: AcupointMaster[] = [
       "頬部腫脹・咽頭痛"
     ],
     "categories": [],
-    "clinicalNote": "小腸の受盛・化物作用を調え、経絡の流注に沿って肩甲部・頸項部の筋膜緊張や耳鳴・難聴などの五官病変を解熱・鎮痛する。",
+    "clinicalNote": "伝統的には、小腸の「受盛・化物」の考え方と、経絡の流れる道筋に沿って、肩甲部や頸項部の緊張、耳鳴りなどと結びつけて語られてきました。",
     "status": "basic",
     "hasDetailedAnatomy": false,
     "punctureMethod": "直刺 1.0〜1.8寸。重だるい酸脹感を臀部・下肢へ放散させる。",
@@ -3854,7 +3854,7 @@ export const ACUPOINTS_MASTER: AcupointMaster[] = [
       "頬部腫脹・咽頭痛"
     ],
     "categories": [],
-    "clinicalNote": "小腸の受盛・化物作用を調え、経絡の流注に沿って肩甲部・頸項部の筋膜緊張や耳鳴・難聴などの五官病変を解熱・鎮痛する。",
+    "clinicalNote": "伝統的には、小腸の「受盛・化物」の考え方と、経絡の流れる道筋に沿って、肩甲部や頸項部の緊張、耳鳴りなどと結びつけて語られてきました。",
     "status": "basic",
     "hasDetailedAnatomy": false,
     "punctureMethod": "斜刺 0.3〜0.5寸（脊柱方向の内下方へ向けて刺入）。直刺深刺による気胸・肋膜損傷を厳禁。",
@@ -3885,7 +3885,7 @@ export const ACUPOINTS_MASTER: AcupointMaster[] = [
       "頬部腫脹・咽頭痛"
     ],
     "categories": [],
-    "clinicalNote": "小腸の受盛・化物作用を調え、経絡の流注に沿って肩甲部・頸項部の筋膜緊張や耳鳴・難聴などの五官病変を解熱・鎮痛する。",
+    "clinicalNote": "伝統的には、小腸の「受盛・化物」の考え方と、経絡の流れる道筋に沿って、肩甲部や頸項部の緊張、耳鳴りなどと結びつけて語られてきました。",
     "status": "basic",
     "hasDetailedAnatomy": false,
     "punctureMethod": "直刺または斜刺 0.5〜1.0寸。頸動脈・椎骨動脈の拍動部を避けて刺入。",
@@ -3916,7 +3916,7 @@ export const ACUPOINTS_MASTER: AcupointMaster[] = [
       "頬部腫脹・咽頭痛"
     ],
     "categories": [],
-    "clinicalNote": "小腸の受盛・化物作用を調え、経絡の流注に沿って肩甲部・頸項部の筋膜緊張や耳鳴・難聴などの五官病変を解熱・鎮痛する。",
+    "clinicalNote": "伝統的には、小腸の「受盛・化物」の考え方と、経絡の流れる道筋に沿って、肩甲部や頸項部の緊張、耳鳴りなどと結びつけて語られてきました。",
     "status": "basic",
     "hasDetailedAnatomy": false,
     "punctureMethod": "直刺または斜刺 0.5〜1.0寸。頸動脈・椎骨動脈の拍動部を避けて刺入。",
@@ -3947,7 +3947,7 @@ export const ACUPOINTS_MASTER: AcupointMaster[] = [
       "頬部腫脹・咽頭痛"
     ],
     "categories": [],
-    "clinicalNote": "小腸の受盛・化物作用を調え、経絡の流注に沿って肩甲部・頸項部の筋膜緊張や耳鳴・難聴などの五官病変を解熱・鎮痛する。",
+    "clinicalNote": "伝統的には、小腸の「受盛・化物」の考え方と、経絡の流れる道筋に沿って、肩甲部や頸項部の緊張、耳鳴りなどと結びつけて語られてきました。",
     "status": "basic",
     "hasDetailedAnatomy": false,
     "punctureMethod": "直刺または斜刺 0.5〜1.0寸。頸動脈・椎骨動脈の拍動部を避けて刺入。",
@@ -3980,7 +3980,7 @@ export const ACUPOINTS_MASTER: AcupointMaster[] = [
     "categories": [
       "交会穴"
     ],
-    "clinicalNote": "小腸の受盛・化物作用を調え、経絡の流注に沿って肩甲部・頸項部の筋膜緊張や耳鳴・難聴などの五官病変を解熱・鎮痛する。",
+    "clinicalNote": "伝統的には、小腸の「受盛・化物」の考え方と、経絡の流れる道筋に沿って、肩甲部や頸項部の緊張、耳鳴りなどと結びつけて語られてきました。",
     "status": "basic",
     "hasDetailedAnatomy": false,
     "punctureMethod": "浅刺（直刺または斜刺 0.2〜0.4寸）。血管損傷・皮下出血に配慮し愛護的に刺入。",
@@ -4011,7 +4011,7 @@ export const ACUPOINTS_MASTER: AcupointMaster[] = [
     "categories": [
       "交会穴"
     ],
-    "clinicalNote": "小腸の受盛・化物作用を調え、経絡の流注に沿って肩甲部・頸項部の筋膜緊張や耳鳴・難聴などの五官病変を解熱・鎮痛する。",
+    "clinicalNote": "伝統的には、小腸の「受盛・化物」の考え方と、経絡の流れる道筋に沿って、肩甲部や頸項部の緊張、耳鳴りなどと結びつけて語られてきました。",
     "status": "basic",
     "hasDetailedAnatomy": false,
     "punctureMethod": "骨膜に沿って平刺（横刺）0.3〜0.5寸。帽状腱膜下を滑らせるように刺入。",
@@ -4043,7 +4043,7 @@ export const ACUPOINTS_MASTER: AcupointMaster[] = [
     "categories": [
       "交会穴"
     ],
-    "clinicalNote": "全身の陽気を総括する太陽膀胱経に属し、外邪（風寒）の排泄、脊柱起立筋群の過緊張緩和、五臓六腑の兪穴を通じた内臓機能調整を担う。",
+    "clinicalNote": "全身の陽気を総括するとされる足の太陽膀胱経に属します。伝統的には、外邪（風寒）や背中の筋の過緊張、五臓六腑の兪穴を通じた内臓との関わりで語られてきました。",
     "status": "basic",
     "hasDetailedAnatomy": false,
     "punctureMethod": "眼球を外側へ押しやり、内側壁に沿って直刺 0.3〜0.5寸。提挿・回旋厳禁。抜針後圧迫止血。",
@@ -4073,7 +4073,7 @@ export const ACUPOINTS_MASTER: AcupointMaster[] = [
       "副鼻腔炎・鼻閉"
     ],
     "categories": [],
-    "clinicalNote": "全身の陽気を総括する太陽膀胱経に属し、外邪（風寒）の排泄、脊柱起立筋群の過緊張緩和、五臓六腑の兪穴を通じた内臓機能調整を担う。",
+    "clinicalNote": "全身の陽気を総括するとされる足の太陽膀胱経に属します。伝統的には、外邪（風寒）や背中の筋の過緊張、五臓六腑の兪穴を通じた内臓との関わりで語られてきました。",
     "status": "basic",
     "hasDetailedAnatomy": false,
     "punctureMethod": "浅刺（直刺または斜刺 0.2〜0.4寸）。血管損傷・皮下出血に配慮し愛護的に刺入。",
@@ -4104,7 +4104,7 @@ export const ACUPOINTS_MASTER: AcupointMaster[] = [
       "排尿痛・頻尿・残尿感"
     ],
     "categories": [],
-    "clinicalNote": "全身の陽気を総括する太陽膀胱経に属し、外邪（風寒）の排泄、脊柱起立筋群の過緊張緩和、五臓六腑の兪穴を通じた内臓機能調整を担う。",
+    "clinicalNote": "全身の陽気を総括するとされる足の太陽膀胱経に属します。伝統的には、外邪（風寒）や背中の筋の過緊張、五臓六腑の兪穴を通じた内臓との関わりで語られてきました。",
     "status": "basic",
     "hasDetailedAnatomy": false,
     "punctureMethod": "骨膜に沿って平刺（横刺）0.3〜0.5寸。帽状腱膜下を滑らせるように刺入。",
@@ -4135,7 +4135,7 @@ export const ACUPOINTS_MASTER: AcupointMaster[] = [
       "排尿痛・頻尿・残尿感"
     ],
     "categories": [],
-    "clinicalNote": "全身の陽気を総括する太陽膀胱経に属し、外邪（風寒）の排泄、脊柱起立筋群の過緊張緩和、五臓六腑の兪穴を通じた内臓機能調整を担う。",
+    "clinicalNote": "全身の陽気を総括するとされる足の太陽膀胱経に属します。伝統的には、外邪（風寒）や背中の筋の過緊張、五臓六腑の兪穴を通じた内臓との関わりで語られてきました。",
     "status": "basic",
     "hasDetailedAnatomy": false,
     "punctureMethod": "骨膜に沿って平刺（横刺）0.3〜0.5寸。帽状腱膜下を滑らせるように刺入。",
@@ -4166,7 +4166,7 @@ export const ACUPOINTS_MASTER: AcupointMaster[] = [
       "排尿痛・頻尿・残尿感"
     ],
     "categories": [],
-    "clinicalNote": "全身の陽気を総括する太陽膀胱経に属し、外邪（風寒）の排泄、脊柱起立筋群の過緊張緩和、五臓六腑の兪穴を通じた内臓機能調整を担う。",
+    "clinicalNote": "全身の陽気を総括するとされる足の太陽膀胱経に属します。伝統的には、外邪（風寒）や背中の筋の過緊張、五臓六腑の兪穴を通じた内臓との関わりで語られてきました。",
     "status": "basic",
     "hasDetailedAnatomy": false,
     "punctureMethod": "骨膜に沿って平刺（横刺）0.3〜0.5寸。帽状腱膜下を滑らせるように刺入。",
@@ -4197,7 +4197,7 @@ export const ACUPOINTS_MASTER: AcupointMaster[] = [
       "排尿痛・頻尿・残尿感"
     ],
     "categories": [],
-    "clinicalNote": "全身の陽気を総括する太陽膀胱経に属し、外邪（風寒）の排泄、脊柱起立筋群の過緊張緩和、五臓六腑の兪穴を通じた内臓機能調整を担う。",
+    "clinicalNote": "全身の陽気を総括するとされる足の太陽膀胱経に属します。伝統的には、外邪（風寒）や背中の筋の過緊張、五臓六腑の兪穴を通じた内臓との関わりで語られてきました。",
     "status": "basic",
     "hasDetailedAnatomy": false,
     "punctureMethod": "骨膜に沿って平刺（横刺）0.3〜0.5寸。帽状腱膜下を滑らせるように刺入。",
@@ -4228,7 +4228,7 @@ export const ACUPOINTS_MASTER: AcupointMaster[] = [
       "排尿痛・頻尿・残尿感"
     ],
     "categories": [],
-    "clinicalNote": "全身の陽気を総括する太陽膀胱経に属し、外邪（風寒）の排泄、脊柱起立筋群の過緊張緩和、五臓六腑の兪穴を通じた内臓機能調整を担う。",
+    "clinicalNote": "全身の陽気を総括するとされる足の太陽膀胱経に属します。伝統的には、外邪（風寒）や背中の筋の過緊張、五臓六腑の兪穴を通じた内臓との関わりで語られてきました。",
     "status": "basic",
     "hasDetailedAnatomy": false,
     "punctureMethod": "骨膜に沿って平刺（横刺）0.3〜0.5寸。帽状腱膜下を滑らせるように刺入。",
@@ -4259,7 +4259,7 @@ export const ACUPOINTS_MASTER: AcupointMaster[] = [
       "排尿痛・頻尿・残尿感"
     ],
     "categories": [],
-    "clinicalNote": "全身の陽気を総括する太陽膀胱経に属し、外邪（風寒）の排泄、脊柱起立筋群の過緊張緩和、五臓六腑の兪穴を通じた内臓機能調整を担う。",
+    "clinicalNote": "全身の陽気を総括するとされる足の太陽膀胱経に属します。伝統的には、外邪（風寒）や背中の筋の過緊張、五臓六腑の兪穴を通じた内臓との関わりで語られてきました。",
     "status": "basic",
     "hasDetailedAnatomy": false,
     "punctureMethod": "骨膜に沿って平刺（横刺）0.3〜0.5寸。帽状腱膜下を滑らせるように刺入。",
@@ -4290,7 +4290,7 @@ export const ACUPOINTS_MASTER: AcupointMaster[] = [
       "排尿痛・頻尿・残尿感"
     ],
     "categories": [],
-    "clinicalNote": "全身の陽気を総括する太陽膀胱経に属し、外邪（風寒）の排泄、脊柱起立筋群の過緊張緩和、五臓六腑の兪穴を通じた内臓機能調整を担う。",
+    "clinicalNote": "全身の陽気を総括するとされる足の太陽膀胱経に属します。伝統的には、外邪（風寒）や背中の筋の過緊張、五臓六腑の兪穴を通じた内臓との関わりで語られてきました。",
     "status": "basic",
     "hasDetailedAnatomy": false,
     "punctureMethod": "骨膜に沿って平刺（横刺）0.3〜0.5寸。帽状腱膜下を滑らせるように刺入。",
@@ -4320,7 +4320,7 @@ export const ACUPOINTS_MASTER: AcupointMaster[] = [
       "めまい・不眠・自律神経失調"
     ],
     "categories": [],
-    "clinicalNote": "全身の陽気を総括する太陽膀胱経に属し、外邪（風寒）の排泄、脊柱起立筋群の過緊張緩和、五臓六腑の兪穴を通じた内臓機能調整を担う。",
+    "clinicalNote": "全身の陽気を総括するとされる足の太陽膀胱経に属します。伝統的には、外邪（風寒）や背中の筋の過緊張、五臓六腑の兪穴を通じた内臓との関わりで語られてきました。",
     "status": "basic",
     "hasDetailedAnatomy": false,
     "punctureMethod": "斜刺または平刺 0.3〜0.5寸。顔面神経・顔面動静脈を避けて愛護的に操作。",
@@ -4352,7 +4352,7 @@ export const ACUPOINTS_MASTER: AcupointMaster[] = [
     "categories": [
       "八会穴（骨会）"
     ],
-    "clinicalNote": "全身の陽気を総括する太陽膀胱経に属し、外邪（風寒）の排泄、脊柱起立筋群の過緊張緩和、五臓六腑の兪穴を通じた内臓機能調整を担う。",
+    "clinicalNote": "全身の陽気を総括するとされる足の太陽膀胱経に属します。伝統的には、外邪（風寒）や背中の筋の過緊張、五臓六腑の兪穴を通じた内臓との関わりで語られてきました。",
     "status": "basic",
     "hasDetailedAnatomy": false,
     "punctureMethod": "斜刺 0.3〜0.5寸（脊柱方向の内下方へ向けて刺入）。直刺深刺による気胸・肋膜損傷を厳禁。",
@@ -4385,7 +4385,7 @@ export const ACUPOINTS_MASTER: AcupointMaster[] = [
     "categories": [
       "交会穴"
     ],
-    "clinicalNote": "全身の陽気を総括する太陽膀胱経に属し、外邪（風寒）の排泄、脊柱起立筋群の過緊張緩和、五臓六腑の兪穴を通じた内臓機能調整を担う。",
+    "clinicalNote": "全身の陽気を総括するとされる足の太陽膀胱経に属します。伝統的には、外邪（風寒）や背中の筋の過緊張、五臓六腑の兪穴を通じた内臓との関わりで語られてきました。",
     "status": "basic",
     "hasDetailedAnatomy": false,
     "punctureMethod": "斜刺 0.3〜0.5寸（脊柱方向の内下方へ向けて刺入）。直刺深刺による気胸・肋膜損傷を厳禁。",
@@ -4418,7 +4418,7 @@ export const ACUPOINTS_MASTER: AcupointMaster[] = [
       "肺の背部兪穴",
       "肺兪"
     ],
-    "clinicalNote": "全身の陽気を総括する太陽膀胱経に属し、外邪（風寒）の排泄、脊柱起立筋群の過緊張緩和、五臓六腑の兪穴を通じた内臓機能調整を担う。",
+    "clinicalNote": "全身の陽気を総括するとされる足の太陽膀胱経に属します。伝統的には、外邪（風寒）や背中の筋の過緊張、五臓六腑の兪穴を通じた内臓との関わりで語られてきました。",
     "status": "basic",
     "hasDetailedAnatomy": false,
     "punctureMethod": "斜刺 0.3〜0.5寸（脊柱方向の内下方へ向けて刺入）。直刺深刺による気胸・肋膜損傷を厳禁。",
@@ -4452,7 +4452,7 @@ export const ACUPOINTS_MASTER: AcupointMaster[] = [
       "心包の背部兪穴",
       "厥陰兪（心包兪）"
     ],
-    "clinicalNote": "全身の陽気を総括する太陽膀胱経に属し、外邪（風寒）の排泄、脊柱起立筋群の過緊張緩和、五臓六腑の兪穴を通じた内臓機能調整を担う。",
+    "clinicalNote": "全身の陽気を総括するとされる足の太陽膀胱経に属します。伝統的には、外邪（風寒）や背中の筋の過緊張、五臓六腑の兪穴を通じた内臓との関わりで語られてきました。",
     "status": "basic",
     "hasDetailedAnatomy": false,
     "punctureMethod": "斜刺 0.3〜0.5寸（脊柱方向の内下方へ向けて刺入）。直刺深刺による気胸・肋膜損傷を厳禁。",
@@ -4485,7 +4485,7 @@ export const ACUPOINTS_MASTER: AcupointMaster[] = [
       "心の背部兪穴",
       "心兪"
     ],
-    "clinicalNote": "全身の陽気を総括する太陽膀胱経に属し、外邪（風寒）の排泄、脊柱起立筋群の過緊張緩和、五臓六腑の兪穴を通じた内臓機能調整を担う。",
+    "clinicalNote": "全身の陽気を総括するとされる足の太陽膀胱経に属します。伝統的には、外邪（風寒）や背中の筋の過緊張、五臓六腑の兪穴を通じた内臓との関わりで語られてきました。",
     "status": "basic",
     "hasDetailedAnatomy": false,
     "punctureMethod": "斜刺 0.3〜0.5寸（脊柱方向の内下方へ向けて刺入）。直刺深刺による気胸・肋膜損傷を厳禁。",
@@ -4516,7 +4516,7 @@ export const ACUPOINTS_MASTER: AcupointMaster[] = [
       "排尿痛・頻尿・残尿感"
     ],
     "categories": [],
-    "clinicalNote": "全身の陽気を総括する太陽膀胱経に属し、外邪（風寒）の排泄、脊柱起立筋群の過緊張緩和、五臓六腑の兪穴を通じた内臓機能調整を担う。",
+    "clinicalNote": "全身の陽気を総括するとされる足の太陽膀胱経に属します。伝統的には、外邪（風寒）や背中の筋の過緊張、五臓六腑の兪穴を通じた内臓との関わりで語られてきました。",
     "status": "basic",
     "hasDetailedAnatomy": false,
     "punctureMethod": "斜刺 0.3〜0.5寸（脊柱方向の内下方へ向けて刺入）。直刺深刺による気胸・肋膜損傷を厳禁。",
@@ -4548,7 +4548,7 @@ export const ACUPOINTS_MASTER: AcupointMaster[] = [
     "categories": [
       "八会穴（血会）"
     ],
-    "clinicalNote": "全身の血液動態を統括する「血会」。血行鬱滞（瘀血）の駆除および新血の生成（補血）の双方に必須。内関と組み合わせることで心胸部の血流鬱滞（狭心・動悸・刺痛）を速やかに開通させる。",
+    "clinicalNote": "「血会」と呼ばれる八会穴の一つです。伝統的には、血の巡りの停滞（瘀血）と血の不足の、どちらの文脈でも取り上げられてきました。",
     "status": "published",
     "hasDetailedAnatomy": false,
     "punctureMethod": "斜刺 0.3〜0.5寸（脊柱方向の内下方へ向けて刺入）。直刺深刺による気胸・肋膜損傷を厳禁。",
@@ -4581,7 +4581,7 @@ export const ACUPOINTS_MASTER: AcupointMaster[] = [
       "肝の背部兪穴",
       "肝兪"
     ],
-    "clinicalNote": "肝の病変が背部に現れる反応点であり調整穴。太衝（原穴）や期門（募穴）と「兪募配穴」を構成するが、背部兪穴を複数同時に選びすぎると自律神経反射が干渉するため注意が必要。",
+    "clinicalNote": "肝の状態が背部に現れる反応点とされる兪穴です。太衝（原穴）や期門（募穴）と「兪募配穴」を構成します。背部の兪穴を複数同時に選ぶときの注意点としても取り上げられます。",
     "status": "published",
     "hasDetailedAnatomy": false,
     "punctureMethod": "斜刺 0.3〜0.5寸（脊柱方向の内下方へ向けて刺入）。直刺深刺による気胸・肋膜損傷を厳禁。",
@@ -4615,7 +4615,7 @@ export const ACUPOINTS_MASTER: AcupointMaster[] = [
       "胆の背部兪穴",
       "胆兪"
     ],
-    "clinicalNote": "全身の陽気を総括する太陽膀胱経に属し、外邪（風寒）の排泄、脊柱起立筋群の過緊張緩和、五臓六腑の兪穴を通じた内臓機能調整を担う。",
+    "clinicalNote": "全身の陽気を総括するとされる足の太陽膀胱経に属します。伝統的には、外邪（風寒）や背中の筋の過緊張、五臓六腑の兪穴を通じた内臓との関わりで語られてきました。",
     "status": "basic",
     "hasDetailedAnatomy": false,
     "punctureMethod": "斜刺 0.3〜0.5寸（脊柱方向の内下方へ向けて刺入）。直刺深刺による気胸・肋膜損傷を厳禁。",
@@ -4648,7 +4648,7 @@ export const ACUPOINTS_MASTER: AcupointMaster[] = [
       "脾の背部兪穴",
       "脾兪"
     ],
-    "clinicalNote": "後天の気（消化吸収・脾の運化）を賦活する背部の名穴。足三里（合穴）や章門（募穴）と組み合わせることで消化器系を底上げする。",
+    "clinicalNote": "背部の兪穴の一つです。伝統的には、後天の気（消化吸収・脾の運化）と結びつけ、足三里や章門と組み合わせて取り上げられてきました。",
     "status": "published",
     "hasDetailedAnatomy": false,
     "punctureMethod": "斜刺 0.3〜0.5寸（脊柱方向の内下方へ向けて刺入）。直刺深刺による気胸・肋膜損傷を厳禁。",
@@ -4681,7 +4681,7 @@ export const ACUPOINTS_MASTER: AcupointMaster[] = [
       "胃の背部兪穴",
       "胃兪"
     ],
-    "clinicalNote": "全身の陽気を総括する太陽膀胱経に属し、外邪（風寒）の排泄、脊柱起立筋群の過緊張緩和、五臓六腑の兪穴を通じた内臓機能調整を担う。",
+    "clinicalNote": "全身の陽気を総括するとされる足の太陽膀胱経に属します。伝統的には、外邪（風寒）や背中の筋の過緊張、五臓六腑の兪穴を通じた内臓との関わりで語られてきました。",
     "status": "basic",
     "hasDetailedAnatomy": false,
     "punctureMethod": "斜刺 0.3〜0.5寸（脊柱方向の内下方へ向けて刺入）。直刺深刺による気胸・肋膜損傷を厳禁。",
@@ -4715,7 +4715,7 @@ export const ACUPOINTS_MASTER: AcupointMaster[] = [
       "三焦の背部兪穴",
       "三焦兪"
     ],
-    "clinicalNote": "全身の陽気を総括する太陽膀胱経に属し、外邪（風寒）の排泄、脊柱起立筋群の過緊張緩和、五臓六腑の兪穴を通じた内臓機能調整を担う。",
+    "clinicalNote": "全身の陽気を総括するとされる足の太陽膀胱経に属します。伝統的には、外邪（風寒）や背中の筋の過緊張、五臓六腑の兪穴を通じた内臓との関わりで語られてきました。",
     "status": "basic",
     "hasDetailedAnatomy": false,
     "punctureMethod": "直刺 1.0〜1.8寸。重だるい酸脹感を臀部・下肢へ放散させる。",
@@ -4749,11 +4749,11 @@ export const ACUPOINTS_MASTER: AcupointMaster[] = [
       "腎の背部兪穴",
       "腎兪"
     ],
-    "clinicalNote": "先天の気（生命力・精）を蓄える「腎」の気を直接養う兪穴。加齢による衰え、慢性的な過労、冷えからくる腰痛には、温熱療法（お灸や温熱シート）を施すと極めて効果的。",
+    "clinicalNote": "伝統的には、先天の気（精）を蓄える「腎」と結びつけられる兪穴です。加齢や過労、冷えからくる腰痛の文脈で、お灸などの温熱と合わせて取り上げられてきました。",
     "status": "published",
     "hasDetailedAnatomy": false,
     "punctureMethod": "直刺 1.0〜1.8寸。重だるい酸脹感を臀部・下肢へ放散させる。",
-    "moxibustion": "灸5〜9壮、または台座灸・温灸10〜15分。温陽補気・養生灸に極めて適す。"
+    "moxibustion": "灸5〜9壮、または台座灸・温灸10〜15分。温陽補気・養生灸に用いられる。"
   },
   {
     "id": "bl24",
@@ -4780,7 +4780,7 @@ export const ACUPOINTS_MASTER: AcupointMaster[] = [
       "排尿痛・頻尿・残尿感"
     ],
     "categories": [],
-    "clinicalNote": "全身の陽気を総括する太陽膀胱経に属し、外邪（風寒）の排泄、脊柱起立筋群の過緊張緩和、五臓六腑の兪穴を通じた内臓機能調整を担う。",
+    "clinicalNote": "全身の陽気を総括するとされる足の太陽膀胱経に属します。伝統的には、外邪（風寒）や背中の筋の過緊張、五臓六腑の兪穴を通じた内臓との関わりで語られてきました。",
     "status": "basic",
     "hasDetailedAnatomy": false,
     "punctureMethod": "直刺 1.0〜1.8寸。重だるい酸脹感を臀部・下肢へ放散させる。",
@@ -4813,7 +4813,7 @@ export const ACUPOINTS_MASTER: AcupointMaster[] = [
       "大腸の背部兪穴",
       "大腸兪"
     ],
-    "clinicalNote": "全身の陽気を総括する太陽膀胱経に属し、外邪（風寒）の排泄、脊柱起立筋群の過緊張緩和、五臓六腑の兪穴を通じた内臓機能調整を担う。",
+    "clinicalNote": "全身の陽気を総括するとされる足の太陽膀胱経に属します。伝統的には、外邪（風寒）や背中の筋の過緊張、五臓六腑の兪穴を通じた内臓との関わりで語られてきました。",
     "status": "basic",
     "hasDetailedAnatomy": false,
     "punctureMethod": "直刺 1.0〜1.8寸。重だるい酸脹感を臀部・下肢へ放散させる。",
@@ -4844,7 +4844,7 @@ export const ACUPOINTS_MASTER: AcupointMaster[] = [
       "排尿痛・頻尿・残尿感"
     ],
     "categories": [],
-    "clinicalNote": "全身の陽気を総括する太陽膀胱経に属し、外邪（風寒）の排泄、脊柱起立筋群の過緊張緩和、五臓六腑の兪穴を通じた内臓機能調整を担う。",
+    "clinicalNote": "全身の陽気を総括するとされる足の太陽膀胱経に属します。伝統的には、外邪（風寒）や背中の筋の過緊張、五臓六腑の兪穴を通じた内臓との関わりで語られてきました。",
     "status": "basic",
     "hasDetailedAnatomy": false,
     "punctureMethod": "直刺 1.0〜1.8寸。重だるい酸脹感を臀部・下肢へ放散させる。",
@@ -4878,7 +4878,7 @@ export const ACUPOINTS_MASTER: AcupointMaster[] = [
       "小腸の背部兪穴",
       "小腸兪"
     ],
-    "clinicalNote": "全身の陽気を総括する太陽膀胱経に属し、外邪（風寒）の排泄、脊柱起立筋群の過緊張緩和、五臓六腑の兪穴を通じた内臓機能調整を担う。",
+    "clinicalNote": "全身の陽気を総括するとされる足の太陽膀胱経に属します。伝統的には、外邪（風寒）や背中の筋の過緊張、五臓六腑の兪穴を通じた内臓との関わりで語られてきました。",
     "status": "basic",
     "hasDetailedAnatomy": false,
     "punctureMethod": "直刺 1.0〜1.8寸。重だるい酸脹感を臀部・下肢へ放散させる。",
@@ -4911,7 +4911,7 @@ export const ACUPOINTS_MASTER: AcupointMaster[] = [
       "膀胱の背部兪穴",
       "膀胱兪"
     ],
-    "clinicalNote": "全身の陽気を総括する太陽膀胱経に属し、外邪（風寒）の排泄、脊柱起立筋群の過緊張緩和、五臓六腑の兪穴を通じた内臓機能調整を担う。",
+    "clinicalNote": "全身の陽気を総括するとされる足の太陽膀胱経に属します。伝統的には、外邪（風寒）や背中の筋の過緊張、五臓六腑の兪穴を通じた内臓との関わりで語られてきました。",
     "status": "basic",
     "hasDetailedAnatomy": false,
     "punctureMethod": "直刺 1.0〜1.8寸。重だるい酸脹感を臀部・下肢へ放散させる。",
@@ -4942,7 +4942,7 @@ export const ACUPOINTS_MASTER: AcupointMaster[] = [
       "排尿痛・頻尿・残尿感"
     ],
     "categories": [],
-    "clinicalNote": "全身の陽気を総括する太陽膀胱経に属し、外邪（風寒）の排泄、脊柱起立筋群の過緊張緩和、五臓六腑の兪穴を通じた内臓機能調整を担う。",
+    "clinicalNote": "全身の陽気を総括するとされる足の太陽膀胱経に属します。伝統的には、外邪（風寒）や背中の筋の過緊張、五臓六腑の兪穴を通じた内臓との関わりで語られてきました。",
     "status": "basic",
     "hasDetailedAnatomy": false,
     "punctureMethod": "直刺 1.0〜1.8寸。重だるい酸脹感を臀部・下肢へ放散させる。",
@@ -4973,7 +4973,7 @@ export const ACUPOINTS_MASTER: AcupointMaster[] = [
       "排尿痛・頻尿・残尿感"
     ],
     "categories": [],
-    "clinicalNote": "全身の陽気を総括する太陽膀胱経に属し、外邪（風寒）の排泄、脊柱起立筋群の過緊張緩和、五臓六腑の兪穴を通じた内臓機能調整を担う。",
+    "clinicalNote": "全身の陽気を総括するとされる足の太陽膀胱経に属します。伝統的には、外邪（風寒）や背中の筋の過緊張、五臓六腑の兪穴を通じた内臓との関わりで語られてきました。",
     "status": "basic",
     "hasDetailedAnatomy": false,
     "punctureMethod": "直刺 1.0〜1.8寸。重だるい酸脹感を臀部・下肢へ放散させる。",
@@ -5004,7 +5004,7 @@ export const ACUPOINTS_MASTER: AcupointMaster[] = [
       "排尿痛・頻尿・残尿感"
     ],
     "categories": [],
-    "clinicalNote": "全身の陽気を総括する太陽膀胱経に属し、外邪（風寒）の排泄、脊柱起立筋群の過緊張緩和、五臓六腑の兪穴を通じた内臓機能調整を担う。",
+    "clinicalNote": "全身の陽気を総括するとされる足の太陽膀胱経に属します。伝統的には、外邪（風寒）や背中の筋の過緊張、五臓六腑の兪穴を通じた内臓との関わりで語られてきました。",
     "status": "basic",
     "hasDetailedAnatomy": false,
     "punctureMethod": "直刺 1.0〜1.8寸。重だるい酸脹感を臀部・下肢へ放散させる。",
@@ -5035,7 +5035,7 @@ export const ACUPOINTS_MASTER: AcupointMaster[] = [
       "排尿痛・頻尿・残尿感"
     ],
     "categories": [],
-    "clinicalNote": "全身の陽気を総括する太陽膀胱経に属し、外邪（風寒）の排泄、脊柱起立筋群の過緊張緩和、五臓六腑の兪穴を通じた内臓機能調整を担う。",
+    "clinicalNote": "全身の陽気を総括するとされる足の太陽膀胱経に属します。伝統的には、外邪（風寒）や背中の筋の過緊張、五臓六腑の兪穴を通じた内臓との関わりで語られてきました。",
     "status": "basic",
     "hasDetailedAnatomy": false,
     "punctureMethod": "直刺 1.0〜1.8寸。重だるい酸脹感を臀部・下肢へ放散させる。",
@@ -5066,7 +5066,7 @@ export const ACUPOINTS_MASTER: AcupointMaster[] = [
       "排尿痛・頻尿・残尿感"
     ],
     "categories": [],
-    "clinicalNote": "全身の陽気を総括する太陽膀胱経に属し、外邪（風寒）の排泄、脊柱起立筋群の過緊張緩和、五臓六腑の兪穴を通じた内臓機能調整を担う。",
+    "clinicalNote": "全身の陽気を総括するとされる足の太陽膀胱経に属します。伝統的には、外邪（風寒）や背中の筋の過緊張、五臓六腑の兪穴を通じた内臓との関わりで語られてきました。",
     "status": "basic",
     "hasDetailedAnatomy": false,
     "punctureMethod": "直刺 1.0〜1.8寸。重だるい酸脹感を臀部・下肢へ放散させる。",
@@ -5097,7 +5097,7 @@ export const ACUPOINTS_MASTER: AcupointMaster[] = [
       "排尿痛・頻尿・残尿感"
     ],
     "categories": [],
-    "clinicalNote": "全身の陽気を総括する太陽膀胱経に属し、外邪（風寒）の排泄、脊柱起立筋群の過緊張緩和、五臓六腑の兪穴を通じた内臓機能調整を担う。",
+    "clinicalNote": "全身の陽気を総括するとされる足の太陽膀胱経に属します。伝統的には、外邪（風寒）や背中の筋の過緊張、五臓六腑の兪穴を通じた内臓との関わりで語られてきました。",
     "status": "basic",
     "hasDetailedAnatomy": false,
     "punctureMethod": "直刺 1.0〜1.8寸。重だるい酸脹感を臀部・下肢へ放散させる。",
@@ -5128,7 +5128,7 @@ export const ACUPOINTS_MASTER: AcupointMaster[] = [
       "排尿痛・頻尿・残尿感"
     ],
     "categories": [],
-    "clinicalNote": "全身の陽気を総括する太陽膀胱経に属し、外邪（風寒）の排泄、脊柱起立筋群の過緊張緩和、五臓六腑の兪穴を通じた内臓機能調整を担う。",
+    "clinicalNote": "全身の陽気を総括するとされる足の太陽膀胱経に属します。伝統的には、外邪（風寒）や背中の筋の過緊張、五臓六腑の兪穴を通じた内臓との関わりで語られてきました。",
     "status": "basic",
     "hasDetailedAnatomy": false,
     "punctureMethod": "直刺 1.0〜1.8寸。重だるい酸脹感を臀部・下肢へ放散させる。",
@@ -5159,7 +5159,7 @@ export const ACUPOINTS_MASTER: AcupointMaster[] = [
       "排尿痛・頻尿・残尿感"
     ],
     "categories": [],
-    "clinicalNote": "全身の陽気を総括する太陽膀胱経に属し、外邪（風寒）の排泄、脊柱起立筋群の過緊張緩和、五臓六腑の兪穴を通じた内臓機能調整を担う。",
+    "clinicalNote": "全身の陽気を総括するとされる足の太陽膀胱経に属します。伝統的には、外邪（風寒）や背中の筋の過緊張、五臓六腑の兪穴を通じた内臓との関わりで語られてきました。",
     "status": "basic",
     "hasDetailedAnatomy": false,
     "punctureMethod": "直刺 0.8〜1.5寸。",
@@ -5190,7 +5190,7 @@ export const ACUPOINTS_MASTER: AcupointMaster[] = [
       "排尿痛・頻尿・残尿感"
     ],
     "categories": [],
-    "clinicalNote": "全身の陽気を総括する太陽膀胱経に属し、外邪（風寒）の排泄、脊柱起立筋群の過緊張緩和、五臓六腑の兪穴を通じた内臓機能調整を担う。",
+    "clinicalNote": "全身の陽気を総括するとされる足の太陽膀胱経に属します。伝統的には、外邪（風寒）や背中の筋の過緊張、五臓六腑の兪穴を通じた内臓との関わりで語られてきました。",
     "status": "basic",
     "hasDetailedAnatomy": false,
     "punctureMethod": "直刺 0.8〜1.5寸。",
@@ -5221,7 +5221,7 @@ export const ACUPOINTS_MASTER: AcupointMaster[] = [
       "排尿痛・頻尿・残尿感"
     ],
     "categories": [],
-    "clinicalNote": "全身の陽気を総括する太陽膀胱経に属し、外邪（風寒）の排泄、脊柱起立筋群の過緊張緩和、五臓六腑の兪穴を通じた内臓機能調整を担う。",
+    "clinicalNote": "全身の陽気を総括するとされる足の太陽膀胱経に属します。伝統的には、外邪（風寒）や背中の筋の過緊張、五臓六腑の兪穴を通じた内臓との関わりで語られてきました。",
     "status": "basic",
     "hasDetailedAnatomy": false,
     "punctureMethod": "直刺 0.8〜1.5寸。",
@@ -5252,7 +5252,7 @@ export const ACUPOINTS_MASTER: AcupointMaster[] = [
     "categories": [
       "三焦の下合穴"
     ],
-    "clinicalNote": "全身の陽気を総括する太陽膀胱経に属し、外邪（風寒）の排泄、脊柱起立筋群の過緊張緩和、五臓六腑の兪穴を通じた内臓機能調整を担う。",
+    "clinicalNote": "全身の陽気を総括するとされる足の太陽膀胱経に属します。伝統的には、外邪（風寒）や背中の筋の過緊張、五臓六腑の兪穴を通じた内臓との関わりで語られてきました。",
     "status": "basic",
     "hasDetailedAnatomy": false,
     "punctureMethod": "直刺 0.8〜1.5寸。",
@@ -5285,7 +5285,7 @@ export const ACUPOINTS_MASTER: AcupointMaster[] = [
       "膀胱の下合穴",
       "四総穴（腰・背中）"
     ],
-    "clinicalNote": "「腰背は委中に収む」と称される腰背部疾患の最重要穴。腰部の鬱血・血瘀を遠隔から解き放つ。急性腰痛において委中への刺鍼や刺絡は劇的な筋緊張緩和をもたらす。",
+    "clinicalNote": "「腰背は委中に収む」と称される、腰背部の症状と結びつけて語られてきたツボです。伝統的には、離れた場所から腰の状態を整理する考え方で取り上げられてきました。",
     "status": "published",
     "hasDetailedAnatomy": false,
     "fiveElementsCategory": "合土穴",
@@ -5325,7 +5325,7 @@ export const ACUPOINTS_MASTER: AcupointMaster[] = [
       "排尿痛・頻尿・残尿感"
     ],
     "categories": [],
-    "clinicalNote": "全身の陽気を総括する太陽膀胱経に属し、外邪（風寒）の排泄、脊柱起立筋群の過緊張緩和、五臓六腑の兪穴を通じた内臓機能調整を担う。",
+    "clinicalNote": "全身の陽気を総括するとされる足の太陽膀胱経に属します。伝統的には、外邪（風寒）や背中の筋の過緊張、五臓六腑の兪穴を通じた内臓との関わりで語られてきました。",
     "status": "basic",
     "hasDetailedAnatomy": false,
     "punctureMethod": "斜刺 0.3〜0.5寸（脊柱方向の内下方へ向けて刺入）。直刺深刺による気胸・肋膜損傷を厳禁。",
@@ -5356,7 +5356,7 @@ export const ACUPOINTS_MASTER: AcupointMaster[] = [
       "排尿痛・頻尿・残尿感"
     ],
     "categories": [],
-    "clinicalNote": "全身の陽気を総括する太陽膀胱経に属し、外邪（風寒）の排泄、脊柱起立筋群の過緊張緩和、五臓六腑の兪穴を通じた内臓機能調整を担う。",
+    "clinicalNote": "全身の陽気を総括するとされる足の太陽膀胱経に属します。伝統的には、外邪（風寒）や背中の筋の過緊張、五臓六腑の兪穴を通じた内臓との関わりで語られてきました。",
     "status": "basic",
     "hasDetailedAnatomy": false,
     "punctureMethod": "斜刺 0.3〜0.5寸（脊柱方向の内下方へ向けて刺入）。直刺深刺による気胸・肋膜損傷を厳禁。",
@@ -5387,7 +5387,7 @@ export const ACUPOINTS_MASTER: AcupointMaster[] = [
       "排尿痛・頻尿・残尿感"
     ],
     "categories": [],
-    "clinicalNote": "全身の陽気を総括する太陽膀胱経に属し、外邪（風寒）の排泄、脊柱起立筋群の過緊張緩和、五臓六腑の兪穴を通じた内臓機能調整を担う。",
+    "clinicalNote": "全身の陽気を総括するとされる足の太陽膀胱経に属します。伝統的には、外邪（風寒）や背中の筋の過緊張、五臓六腑の兪穴を通じた内臓との関わりで語られてきました。",
     "status": "basic",
     "hasDetailedAnatomy": false,
     "punctureMethod": "斜刺 0.3〜0.5寸（脊柱方向の内下方へ向けて刺入）。直刺深刺による気胸・肋膜損傷を厳禁。",
@@ -5418,7 +5418,7 @@ export const ACUPOINTS_MASTER: AcupointMaster[] = [
       "排尿痛・頻尿・残尿感"
     ],
     "categories": [],
-    "clinicalNote": "全身の陽気を総括する太陽膀胱経に属し、外邪（風寒）の排泄、脊柱起立筋群の過緊張緩和、五臓六腑の兪穴を通じた内臓機能調整を担う。",
+    "clinicalNote": "全身の陽気を総括するとされる足の太陽膀胱経に属します。伝統的には、外邪（風寒）や背中の筋の過緊張、五臓六腑の兪穴を通じた内臓との関わりで語られてきました。",
     "status": "basic",
     "hasDetailedAnatomy": false,
     "punctureMethod": "斜刺 0.3〜0.5寸（脊柱方向の内下方へ向けて刺入）。直刺深刺による気胸・肋膜損傷を厳禁。",
@@ -5449,7 +5449,7 @@ export const ACUPOINTS_MASTER: AcupointMaster[] = [
       "排尿痛・頻尿・残尿感"
     ],
     "categories": [],
-    "clinicalNote": "全身の陽気を総括する太陽膀胱経に属し、外邪（風寒）の排泄、脊柱起立筋群の過緊張緩和、五臓六腑の兪穴を通じた内臓機能調整を担う。",
+    "clinicalNote": "全身の陽気を総括するとされる足の太陽膀胱経に属します。伝統的には、外邪（風寒）や背中の筋の過緊張、五臓六腑の兪穴を通じた内臓との関わりで語られてきました。",
     "status": "basic",
     "hasDetailedAnatomy": false,
     "punctureMethod": "斜刺 0.3〜0.5寸（脊柱方向の内下方へ向けて刺入）。直刺深刺による気胸・肋膜損傷を厳禁。",
@@ -5480,7 +5480,7 @@ export const ACUPOINTS_MASTER: AcupointMaster[] = [
       "排尿痛・頻尿・残尿感"
     ],
     "categories": [],
-    "clinicalNote": "全身の陽気を総括する太陽膀胱経に属し、外邪（風寒）の排泄、脊柱起立筋群の過緊張緩和、五臓六腑の兪穴を通じた内臓機能調整を担う。",
+    "clinicalNote": "全身の陽気を総括するとされる足の太陽膀胱経に属します。伝統的には、外邪（風寒）や背中の筋の過緊張、五臓六腑の兪穴を通じた内臓との関わりで語られてきました。",
     "status": "basic",
     "hasDetailedAnatomy": false,
     "punctureMethod": "斜刺 0.3〜0.5寸（脊柱方向の内下方へ向けて刺入）。直刺深刺による気胸・肋膜損傷を厳禁。",
@@ -5511,7 +5511,7 @@ export const ACUPOINTS_MASTER: AcupointMaster[] = [
       "排尿痛・頻尿・残尿感"
     ],
     "categories": [],
-    "clinicalNote": "全身の陽気を総括する太陽膀胱経に属し、外邪（風寒）の排泄、脊柱起立筋群の過緊張緩和、五臓六腑の兪穴を通じた内臓機能調整を担う。",
+    "clinicalNote": "全身の陽気を総括するとされる足の太陽膀胱経に属します。伝統的には、外邪（風寒）や背中の筋の過緊張、五臓六腑の兪穴を通じた内臓との関わりで語られてきました。",
     "status": "basic",
     "hasDetailedAnatomy": false,
     "punctureMethod": "斜刺 0.3〜0.5寸（脊柱方向の内下方へ向けて刺入）。直刺深刺による気胸・肋膜損傷を厳禁。",
@@ -5542,7 +5542,7 @@ export const ACUPOINTS_MASTER: AcupointMaster[] = [
       "排尿痛・頻尿・残尿感"
     ],
     "categories": [],
-    "clinicalNote": "全身の陽気を総括する太陽膀胱経に属し、外邪（風寒）の排泄、脊柱起立筋群の過緊張緩和、五臓六腑の兪穴を通じた内臓機能調整を担う。",
+    "clinicalNote": "全身の陽気を総括するとされる足の太陽膀胱経に属します。伝統的には、外邪（風寒）や背中の筋の過緊張、五臓六腑の兪穴を通じた内臓との関わりで語られてきました。",
     "status": "basic",
     "hasDetailedAnatomy": false,
     "punctureMethod": "斜刺 0.3〜0.5寸（脊柱方向の内下方へ向けて刺入）。直刺深刺による気胸・肋膜損傷を厳禁。",
@@ -5573,7 +5573,7 @@ export const ACUPOINTS_MASTER: AcupointMaster[] = [
       "排尿痛・頻尿・残尿感"
     ],
     "categories": [],
-    "clinicalNote": "全身の陽気を総括する太陽膀胱経に属し、外邪（風寒）の排泄、脊柱起立筋群の過緊張緩和、五臓六腑の兪穴を通じた内臓機能調整を担う。",
+    "clinicalNote": "全身の陽気を総括するとされる足の太陽膀胱経に属します。伝統的には、外邪（風寒）や背中の筋の過緊張、五臓六腑の兪穴を通じた内臓との関わりで語られてきました。",
     "status": "basic",
     "hasDetailedAnatomy": false,
     "punctureMethod": "斜刺 0.3〜0.5寸（脊柱方向の内下方へ向けて刺入）。直刺深刺による気胸・肋膜損傷を厳禁。",
@@ -5604,7 +5604,7 @@ export const ACUPOINTS_MASTER: AcupointMaster[] = [
       "排尿痛・頻尿・残尿感"
     ],
     "categories": [],
-    "clinicalNote": "全身の陽気を総括する太陽膀胱経に属し、外邪（風寒）の排泄、脊柱起立筋群の過緊張緩和、五臓六腑の兪穴を通じた内臓機能調整を担う。",
+    "clinicalNote": "全身の陽気を総括するとされる足の太陽膀胱経に属します。伝統的には、外邪（風寒）や背中の筋の過緊張、五臓六腑の兪穴を通じた内臓との関わりで語られてきました。",
     "status": "basic",
     "hasDetailedAnatomy": false,
     "punctureMethod": "斜刺 0.3〜0.5寸（脊柱方向の内下方へ向けて刺入）。直刺深刺による気胸・肋膜損傷を厳禁。",
@@ -5635,7 +5635,7 @@ export const ACUPOINTS_MASTER: AcupointMaster[] = [
       "排尿痛・頻尿・残尿感"
     ],
     "categories": [],
-    "clinicalNote": "全身の陽気を総括する太陽膀胱経に属し、外邪（風寒）の排泄、脊柱起立筋群の過緊張緩和、五臓六腑の兪穴を通じた内臓機能調整を担う。",
+    "clinicalNote": "全身の陽気を総括するとされる足の太陽膀胱経に属します。伝統的には、外邪（風寒）や背中の筋の過緊張、五臓六腑の兪穴を通じた内臓との関わりで語られてきました。",
     "status": "basic",
     "hasDetailedAnatomy": false,
     "punctureMethod": "直刺 1.0〜1.8寸。重だるい酸脹感を臀部・下肢へ放散させる。",
@@ -5666,7 +5666,7 @@ export const ACUPOINTS_MASTER: AcupointMaster[] = [
       "排尿痛・頻尿・残尿感"
     ],
     "categories": [],
-    "clinicalNote": "全身の陽気を総括する太陽膀胱経に属し、外邪（風寒）の排泄、脊柱起立筋群の過緊張緩和、五臓六腑の兪穴を通じた内臓機能調整を担う。",
+    "clinicalNote": "全身の陽気を総括するとされる足の太陽膀胱経に属します。伝統的には、外邪（風寒）や背中の筋の過緊張、五臓六腑の兪穴を通じた内臓との関わりで語られてきました。",
     "status": "basic",
     "hasDetailedAnatomy": false,
     "punctureMethod": "直刺 1.0〜1.8寸。重だるい酸脹感を臀部・下肢へ放散させる。",
@@ -5697,7 +5697,7 @@ export const ACUPOINTS_MASTER: AcupointMaster[] = [
       "排尿痛・頻尿・残尿感"
     ],
     "categories": [],
-    "clinicalNote": "全身の陽気を総括する太陽膀胱経に属し、外邪（風寒）の排泄、脊柱起立筋群の過緊張緩和、五臓六腑の兪穴を通じた内臓機能調整を担う。",
+    "clinicalNote": "全身の陽気を総括するとされる足の太陽膀胱経に属します。伝統的には、外邪（風寒）や背中の筋の過緊張、五臓六腑の兪穴を通じた内臓との関わりで語られてきました。",
     "status": "basic",
     "hasDetailedAnatomy": false,
     "punctureMethod": "直刺 1.0〜1.8寸。重だるい酸脹感を臀部・下肢へ放散させる。",
@@ -5726,7 +5726,7 @@ export const ACUPOINTS_MASTER: AcupointMaster[] = [
       "排尿痛・便秘・痔疾"
     ],
     "categories": [],
-    "clinicalNote": "全身の陽気を総括する太陽膀胱経に属し、外邪（風寒）の排泄、脊柱起立筋群の過緊張緩和、五臓六腑の兪穴を通じた内臓機能調整を担う。",
+    "clinicalNote": "全身の陽気を総括するとされる足の太陽膀胱経に属します。伝統的には、外邪（風寒）や背中の筋の過緊張、五臓六腑の兪穴を通じた内臓との関わりで語られてきました。",
     "status": "basic",
     "hasDetailedAnatomy": false,
     "punctureMethod": "直刺 1.0〜1.8寸。重だるい酸脹感を臀部・下肢へ放散させる。",
@@ -5757,7 +5757,7 @@ export const ACUPOINTS_MASTER: AcupointMaster[] = [
       "排尿痛・頻尿・残尿感"
     ],
     "categories": [],
-    "clinicalNote": "全身の陽気を総括する太陽膀胱経に属し、外邪（風寒）の排泄、脊柱起立筋群の過緊張緩和、五臓六腑の兪穴を通じた内臓機能調整を担う。",
+    "clinicalNote": "全身の陽気を総括するとされる足の太陽膀胱経に属します。伝統的には、外邪（風寒）や背中の筋の過緊張、五臓六腑の兪穴を通じた内臓との関わりで語られてきました。",
     "status": "basic",
     "hasDetailedAnatomy": false,
     "punctureMethod": "直刺 0.8〜1.5寸。",
@@ -5788,7 +5788,7 @@ export const ACUPOINTS_MASTER: AcupointMaster[] = [
       "排尿痛・頻尿・残尿感"
     ],
     "categories": [],
-    "clinicalNote": "全身の陽気を総括する太陽膀胱経に属し、外邪（風寒）の排泄、脊柱起立筋群の過緊張緩和、五臓六腑の兪穴を通じた内臓機能調整を担う。",
+    "clinicalNote": "全身の陽気を総括するとされる足の太陽膀胱経に属します。伝統的には、外邪（風寒）や背中の筋の過緊張、五臓六腑の兪穴を通じた内臓との関わりで語られてきました。",
     "status": "basic",
     "hasDetailedAnatomy": false,
     "punctureMethod": "直刺 0.8〜1.5寸。",
@@ -5818,7 +5818,7 @@ export const ACUPOINTS_MASTER: AcupointMaster[] = [
       "腰背部強直・膝痛"
     ],
     "categories": [],
-    "clinicalNote": "全身の陽気を総括する太陽膀胱経に属し、外邪（風寒）の排泄、脊柱起立筋群の過緊張緩和、五臓六腑の兪穴を通じた内臓機能調整を担う。",
+    "clinicalNote": "全身の陽気を総括するとされる足の太陽膀胱経に属します。伝統的には、外邪（風寒）や背中の筋の過緊張、五臓六腑の兪穴を通じた内臓との関わりで語られてきました。",
     "status": "basic",
     "hasDetailedAnatomy": false,
     "punctureMethod": "直刺 0.8〜1.5寸。",
@@ -5850,7 +5850,7 @@ export const ACUPOINTS_MASTER: AcupointMaster[] = [
     "categories": [
       "絡穴"
     ],
-    "clinicalNote": "全身の陽気を総括する太陽膀胱経に属し、外邪（風寒）の排泄、脊柱起立筋群の過緊張緩和、五臓六腑の兪穴を通じた内臓機能調整を担う。",
+    "clinicalNote": "全身の陽気を総括するとされる足の太陽膀胱経に属します。伝統的には、外邪（風寒）や背中の筋の過緊張、五臓六腑の兪穴を通じた内臓との関わりで語られてきました。",
     "status": "basic",
     "hasDetailedAnatomy": false,
     "punctureMethod": "直刺 0.8〜1.5寸。",
@@ -5883,7 +5883,7 @@ export const ACUPOINTS_MASTER: AcupointMaster[] = [
     "categories": [
       "陽蹻脈の郄穴"
     ],
-    "clinicalNote": "全身の陽気を総括する太陽膀胱経に属し、外邪（風寒）の排泄、脊柱起立筋群の過緊張緩和、五臓六腑の兪穴を通じた内臓機能調整を担う。",
+    "clinicalNote": "全身の陽気を総括するとされる足の太陽膀胱経に属します。伝統的には、外邪（風寒）や背中の筋の過緊張、五臓六腑の兪穴を通じた内臓との関わりで語られてきました。",
     "status": "basic",
     "hasDetailedAnatomy": false,
     "punctureMethod": "直刺 0.8〜1.5寸。",
@@ -5913,7 +5913,7 @@ export const ACUPOINTS_MASTER: AcupointMaster[] = [
     "categories": [
       "経火穴"
     ],
-    "clinicalNote": "全身の陽気を総括する太陽膀胱経に属し、外邪（風寒）の排泄、脊柱起立筋群の過緊張緩和、五臓六腑の兪穴を通じた内臓機能調整を担う。",
+    "clinicalNote": "全身の陽気を総括するとされる足の太陽膀胱経に属します。伝統的には、外邪（風寒）や背中の筋の過緊張、五臓六腑の兪穴を通じた内臓との関わりで語られてきました。",
     "status": "basic",
     "hasDetailedAnatomy": false,
     "fiveElementsCategory": "経火穴",
@@ -5946,7 +5946,7 @@ export const ACUPOINTS_MASTER: AcupointMaster[] = [
       "排尿痛・頻尿・残尿感"
     ],
     "categories": [],
-    "clinicalNote": "全身の陽気を総括する太陽膀胱経に属し、外邪（風寒）の排泄、脊柱起立筋群の過緊張緩和、五臓六腑の兪穴を通じた内臓機能調整を担う。",
+    "clinicalNote": "全身の陽気を総括するとされる足の太陽膀胱経に属します。伝統的には、外邪（風寒）や背中の筋の過緊張、五臓六腑の兪穴を通じた内臓との関わりで語られてきました。",
     "status": "basic",
     "hasDetailedAnatomy": false,
     "punctureMethod": "直刺 0.8〜1.5寸。",
@@ -5976,7 +5976,7 @@ export const ACUPOINTS_MASTER: AcupointMaster[] = [
       "八脈交会穴（陽蹻脈）",
       "八脈交会穴（陽蹻脈に通ず）"
     ],
-    "clinicalNote": "全身の陽気を総括する太陽膀胱経に属し、外邪（風寒）の排泄、脊柱起立筋群の過緊張緩和、五臓六腑の兪穴を通じた内臓機能調整を担う。",
+    "clinicalNote": "全身の陽気を総括するとされる足の太陽膀胱経に属します。伝統的には、外邪（風寒）や背中の筋の過緊張、五臓六腑の兪穴を通じた内臓との関わりで語られてきました。",
     "status": "basic",
     "hasDetailedAnatomy": false,
     "punctureMethod": "直刺 0.8〜1.5寸。",
@@ -6009,7 +6009,7 @@ export const ACUPOINTS_MASTER: AcupointMaster[] = [
     "categories": [
       "郄穴"
     ],
-    "clinicalNote": "全身の陽気を総括する太陽膀胱経に属し、外邪（風寒）の排泄、脊柱起立筋群の過緊張緩和、五臓六腑の兪穴を通じた内臓機能調整を担う。",
+    "clinicalNote": "全身の陽気を総括するとされる足の太陽膀胱経に属します。伝統的には、外邪（風寒）や背中の筋の過緊張、五臓六腑の兪穴を通じた内臓との関わりで語られてきました。",
     "status": "basic",
     "hasDetailedAnatomy": false,
     "punctureMethod": "直刺または斜刺 0.3〜0.5寸。",
@@ -6042,7 +6042,7 @@ export const ACUPOINTS_MASTER: AcupointMaster[] = [
     "categories": [
       "原穴"
     ],
-    "clinicalNote": "全身の陽気を総括する太陽膀胱経に属し、外邪（風寒）の排泄、脊柱起立筋群の過緊張緩和、五臓六腑の兪穴を通じた内臓機能調整を担う。",
+    "clinicalNote": "全身の陽気を総括するとされる足の太陽膀胱経に属します。伝統的には、外邪（風寒）や背中の筋の過緊張、五臓六腑の兪穴を通じた内臓との関わりで語られてきました。",
     "status": "basic",
     "hasDetailedAnatomy": false,
     "fiveElementsCategory": "原穴",
@@ -6077,7 +6077,7 @@ export const ACUPOINTS_MASTER: AcupointMaster[] = [
       "兪木穴",
       "輸木穴"
     ],
-    "clinicalNote": "全身の陽気を総括する太陽膀胱経に属し、外邪（風寒）の排泄、脊柱起立筋群の過緊張緩和、五臓六腑の兪穴を通じた内臓機能調整を担う。",
+    "clinicalNote": "全身の陽気を総括するとされる足の太陽膀胱経に属します。伝統的には、外邪（風寒）や背中の筋の過緊張、五臓六腑の兪穴を通じた内臓との関わりで語られてきました。",
     "status": "basic",
     "hasDetailedAnatomy": false,
     "fiveElementsCategory": "兪木穴",
@@ -6111,7 +6111,7 @@ export const ACUPOINTS_MASTER: AcupointMaster[] = [
     "categories": [
       "滎水穴"
     ],
-    "clinicalNote": "全身の陽気を総括する太陽膀胱経に属し、外邪（風寒）の排泄、脊柱起立筋群の過緊張緩和、五臓六腑の兪穴を通じた内臓機能調整を担う。",
+    "clinicalNote": "全身の陽気を総括するとされる足の太陽膀胱経に属します。伝統的には、外邪（風寒）や背中の筋の過緊張、五臓六腑の兪穴を通じた内臓との関わりで語られてきました。",
     "status": "basic",
     "hasDetailedAnatomy": false,
     "fiveElementsCategory": "滎水穴",
@@ -6142,7 +6142,7 @@ export const ACUPOINTS_MASTER: AcupointMaster[] = [
     "categories": [
       "井金穴"
     ],
-    "clinicalNote": "全身の陽気を総括する太陽膀胱経に属し、外邪（風寒）の排泄、脊柱起立筋群の過緊張緩和、五臓六腑の兪穴を通じた内臓機能調整を担う。",
+    "clinicalNote": "全身の陽気を総括するとされる足の太陽膀胱経に属します。伝統的には、外邪（風寒）や背中の筋の過緊張、五臓六腑の兪穴を通じた内臓との関わりで語られてきました。",
     "status": "basic",
     "hasDetailedAnatomy": false,
     "fiveElementsCategory": "井金穴",
@@ -6175,7 +6175,7 @@ export const ACUPOINTS_MASTER: AcupointMaster[] = [
     "categories": [
       "井木穴"
     ],
-    "clinicalNote": "腎経の起点であり、生命エネルギーが泉のように湧き出る穴。頭部に上った気（のぼせ・イライラ・不眠）を足元へ引き下ろす（引火帰元）作用に優れ、寝る前の足湯や押圧に最適。",
+    "clinicalNote": "腎経の起点となるツボです。伝統的には、頭部に上った気（のぼせなど）を足元へ引き下ろす「引火帰元」の考え方と結びつけて語られてきました。",
     "status": "published",
     "hasDetailedAnatomy": false,
     "fiveElementsCategory": "井木穴",
@@ -6205,7 +6205,7 @@ export const ACUPOINTS_MASTER: AcupointMaster[] = [
     "categories": [
       "滎火穴"
     ],
-    "clinicalNote": "「腎は先天の本、蔵精・生殖を主どる」。腎陰・腎陽を補益し、骨髄を充実させ、下焦の虚冷、耳鳴り、腰膝の倦怠感を根本から立て直す。",
+    "clinicalNote": "「腎は先天の本、蔵精・生殖を主どる」と古典で言われます。伝統的には、腎陰・腎陽の考え方と結びつけ、下半身の冷えや耳鳴り、腰や膝のだるさを整理するときに取り上げられてきました。",
     "status": "basic",
     "hasDetailedAnatomy": false,
     "fiveElementsCategory": "滎火穴",
@@ -6237,7 +6237,7 @@ export const ACUPOINTS_MASTER: AcupointMaster[] = [
       "原穴",
       "輸土穴"
     ],
-    "clinicalNote": "先天の原気を蔵する腎の原穴。腎陰・腎陽の両方を滋養できる根幹穴であり、照海と併用して陰虚（体内の潤い不足・ほてり）を潤し虚熱を鎮静化する。",
+    "clinicalNote": "先天の原気を蔵するとされる腎の原穴です。伝統的には、腎陰・腎陽の両面と結びつけ、照海と併用して陰虚（体内の潤い不足・ほてり）の考え方で取り上げられてきました。",
     "status": "published",
     "hasDetailedAnatomy": false,
     "fiveElementsCategory": "兪土穴・原穴",
@@ -6271,7 +6271,7 @@ export const ACUPOINTS_MASTER: AcupointMaster[] = [
     "categories": [
       "絡穴"
     ],
-    "clinicalNote": "「腎は先天の本、蔵精・生殖を主どる」。腎陰・腎陽を補益し、骨髄を充実させ、下焦の虚冷、耳鳴り、腰膝の倦怠感を根本から立て直す。",
+    "clinicalNote": "「腎は先天の本、蔵精・生殖を主どる」と古典で言われます。伝統的には、腎陰・腎陽の考え方と結びつけ、下半身の冷えや耳鳴り、腰や膝のだるさを整理するときに取り上げられてきました。",
     "status": "basic",
     "hasDetailedAnatomy": false,
     "punctureMethod": "直刺 0.8〜1.5寸。",
@@ -6304,7 +6304,7 @@ export const ACUPOINTS_MASTER: AcupointMaster[] = [
     "categories": [
       "郄穴"
     ],
-    "clinicalNote": "「腎は先天の本、蔵精・生殖を主どる」。腎陰・腎陽を補益し、骨髄を充実させ、下焦の虚冷、耳鳴り、腰膝の倦怠感を根本から立て直す。",
+    "clinicalNote": "「腎は先天の本、蔵精・生殖を主どる」と古典で言われます。伝統的には、腎陰・腎陽の考え方と結びつけ、下半身の冷えや耳鳴り、腰や膝のだるさを整理するときに取り上げられてきました。",
     "status": "basic",
     "hasDetailedAnatomy": false,
     "punctureMethod": "直刺 0.8〜1.5寸。",
@@ -6333,7 +6333,7 @@ export const ACUPOINTS_MASTER: AcupointMaster[] = [
     "categories": [
       "八脈交会穴（陰蹻脈に通ず）"
     ],
-    "clinicalNote": "八脈交会穴の一つで陰蹻脈を統括。全身の陰液（潤い）を引上げ、夜間の不眠や口喉の渇き、から咳を鎮める名穴。太谿とのペアで腎陰虚に対する切れ味を発揮する。",
+    "clinicalNote": "八脈交会穴の一つで、陰蹻脈と結びつけられます。伝統的には、体の潤い（陰液）や夜間の不眠、口や喉の渇きと結びつけ、太谿と組み合わせる例が知られます。",
     "status": "published",
     "hasDetailedAnatomy": false,
     "punctureMethod": "直刺 0.8〜1.5寸。",
@@ -6365,7 +6365,7 @@ export const ACUPOINTS_MASTER: AcupointMaster[] = [
       "経金穴",
       "経金穴（母穴）"
     ],
-    "clinicalNote": "「虚すればその母を補う」に基づき、腎水を力強く生み出す補腎の名穴。自律神経性の異常発汗や寝汗を止め、津液を全身に巡らせる。",
+    "clinicalNote": "「虚すればその母を補う」という古典の原則と結びつけて取り上げられてきたツボです。伝統的には、腎や津液の巡り、汗の異常と結びつけて語られます。",
     "status": "published",
     "hasDetailedAnatomy": false,
     "fiveElementsCategory": "経金穴",
@@ -6399,7 +6399,7 @@ export const ACUPOINTS_MASTER: AcupointMaster[] = [
     "categories": [
       "陰蹻脈の郄穴"
     ],
-    "clinicalNote": "「腎は先天の本、蔵精・生殖を主どる」。腎陰・腎陽を補益し、骨髄を充実させ、下焦の虚冷、耳鳴り、腰膝の倦怠感を根本から立て直す。",
+    "clinicalNote": "「腎は先天の本、蔵精・生殖を主どる」と古典で言われます。伝統的には、腎陰・腎陽の考え方と結びつけ、下半身の冷えや耳鳴り、腰や膝のだるさを整理するときに取り上げられてきました。",
     "status": "basic",
     "hasDetailedAnatomy": false,
     "punctureMethod": "直刺 0.8〜1.5寸。",
@@ -6432,7 +6432,7 @@ export const ACUPOINTS_MASTER: AcupointMaster[] = [
     "categories": [
       "陰維脈の郄穴"
     ],
-    "clinicalNote": "「腎は先天の本、蔵精・生殖を主どる」。腎陰・腎陽を補益し、骨髄を充実させ、下焦の虚冷、耳鳴り、腰膝の倦怠感を根本から立て直す。",
+    "clinicalNote": "「腎は先天の本、蔵精・生殖を主どる」と古典で言われます。伝統的には、腎陰・腎陽の考え方と結びつけ、下半身の冷えや耳鳴り、腰や膝のだるさを整理するときに取り上げられてきました。",
     "status": "basic",
     "hasDetailedAnatomy": false,
     "punctureMethod": "直刺 0.8〜1.5寸。",
@@ -6463,7 +6463,7 @@ export const ACUPOINTS_MASTER: AcupointMaster[] = [
     "categories": [
       "合水穴"
     ],
-    "clinicalNote": "「腎は先天の本、蔵精・生殖を主どる」。腎陰・腎陽を補益し、骨髄を充実させ、下焦の虚冷、耳鳴り、腰膝の倦怠感を根本から立て直す。",
+    "clinicalNote": "「腎は先天の本、蔵精・生殖を主どる」と古典で言われます。伝統的には、腎陰・腎陽の考え方と結びつけ、下半身の冷えや耳鳴り、腰や膝のだるさを整理するときに取り上げられてきました。",
     "status": "basic",
     "hasDetailedAnatomy": false,
     "fiveElementsCategory": "合水穴",
@@ -6497,7 +6497,7 @@ export const ACUPOINTS_MASTER: AcupointMaster[] = [
     "categories": [
       "交会穴"
     ],
-    "clinicalNote": "「腎は先天の本、蔵精・生殖を主どる」。腎陰・腎陽を補益し、骨髄を充実させ、下焦の虚冷、耳鳴り、腰膝の倦怠感を根本から立て直す。",
+    "clinicalNote": "「腎は先天の本、蔵精・生殖を主どる」と古典で言われます。伝統的には、腎陰・腎陽の考え方と結びつけ、下半身の冷えや耳鳴り、腰や膝のだるさを整理するときに取り上げられてきました。",
     "status": "basic",
     "hasDetailedAnatomy": false,
     "punctureMethod": "直刺 0.8〜1.5寸。膀胱充満時は排尿後に取穴し、子宮・腸管への過刺を避ける。",
@@ -6530,7 +6530,7 @@ export const ACUPOINTS_MASTER: AcupointMaster[] = [
     "categories": [
       "交会穴"
     ],
-    "clinicalNote": "「腎は先天の本、蔵精・生殖を主どる」。腎陰・腎陽を補益し、骨髄を充実させ、下焦の虚冷、耳鳴り、腰膝の倦怠感を根本から立て直す。",
+    "clinicalNote": "「腎は先天の本、蔵精・生殖を主どる」と古典で言われます。伝統的には、腎陰・腎陽の考え方と結びつけ、下半身の冷えや耳鳴り、腰や膝のだるさを整理するときに取り上げられてきました。",
     "status": "basic",
     "hasDetailedAnatomy": false,
     "punctureMethod": "直刺 0.8〜1.5寸。膀胱充満時は排尿後に取穴し、子宮・腸管への過刺を避ける。",
@@ -6563,7 +6563,7 @@ export const ACUPOINTS_MASTER: AcupointMaster[] = [
     "categories": [
       "交会穴"
     ],
-    "clinicalNote": "「腎は先天の本、蔵精・生殖を主どる」。腎陰・腎陽を補益し、骨髄を充実させ、下焦の虚冷、耳鳴り、腰膝の倦怠感を根本から立て直す。",
+    "clinicalNote": "「腎は先天の本、蔵精・生殖を主どる」と古典で言われます。伝統的には、腎陰・腎陽の考え方と結びつけ、下半身の冷えや耳鳴り、腰や膝のだるさを整理するときに取り上げられてきました。",
     "status": "basic",
     "hasDetailedAnatomy": false,
     "punctureMethod": "直刺 0.8〜1.5寸。膀胱充満時は排尿後に取穴し、子宮・腸管への過刺を避ける。",
@@ -6596,7 +6596,7 @@ export const ACUPOINTS_MASTER: AcupointMaster[] = [
     "categories": [
       "交会穴"
     ],
-    "clinicalNote": "「腎は先天の本、蔵精・生殖を主どる」。腎陰・腎陽を補益し、骨髄を充実させ、下焦の虚冷、耳鳴り、腰膝の倦怠感を根本から立て直す。",
+    "clinicalNote": "「腎は先天の本、蔵精・生殖を主どる」と古典で言われます。伝統的には、腎陰・腎陽の考え方と結びつけ、下半身の冷えや耳鳴り、腰や膝のだるさを整理するときに取り上げられてきました。",
     "status": "basic",
     "hasDetailedAnatomy": false,
     "punctureMethod": "直刺 0.8〜1.5寸。膀胱充満時は排尿後に取穴し、子宮・腸管への過刺を避ける。",
@@ -6629,7 +6629,7 @@ export const ACUPOINTS_MASTER: AcupointMaster[] = [
     "categories": [
       "交会穴"
     ],
-    "clinicalNote": "「腎は先天の本、蔵精・生殖を主どる」。腎陰・腎陽を補益し、骨髄を充実させ、下焦の虚冷、耳鳴り、腰膝の倦怠感を根本から立て直す。",
+    "clinicalNote": "「腎は先天の本、蔵精・生殖を主どる」と古典で言われます。伝統的には、腎陰・腎陽の考え方と結びつけ、下半身の冷えや耳鳴り、腰や膝のだるさを整理するときに取り上げられてきました。",
     "status": "basic",
     "hasDetailedAnatomy": false,
     "punctureMethod": "直刺 0.8〜1.5寸。膀胱充満時は排尿後に取穴し、子宮・腸管への過刺を避ける。",
@@ -6662,7 +6662,7 @@ export const ACUPOINTS_MASTER: AcupointMaster[] = [
     "categories": [
       "交会穴"
     ],
-    "clinicalNote": "「腎は先天の本、蔵精・生殖を主どる」。腎陰・腎陽を補益し、骨髄を充実させ、下焦の虚冷、耳鳴り、腰膝の倦怠感を根本から立て直す。",
+    "clinicalNote": "「腎は先天の本、蔵精・生殖を主どる」と古典で言われます。伝統的には、腎陰・腎陽の考え方と結びつけ、下半身の冷えや耳鳴り、腰や膝のだるさを整理するときに取り上げられてきました。",
     "status": "basic",
     "hasDetailedAnatomy": false,
     "punctureMethod": "直刺 0.8〜1.5寸。膀胱充満時は排尿後に取穴し、子宮・腸管への過刺を避ける。",
@@ -6695,7 +6695,7 @@ export const ACUPOINTS_MASTER: AcupointMaster[] = [
     "categories": [
       "交会穴"
     ],
-    "clinicalNote": "「腎は先天の本、蔵精・生殖を主どる」。腎陰・腎陽を補益し、骨髄を充実させ、下焦の虚冷、耳鳴り、腰膝の倦怠感を根本から立て直す。",
+    "clinicalNote": "「腎は先天の本、蔵精・生殖を主どる」と古典で言われます。伝統的には、腎陰・腎陽の考え方と結びつけ、下半身の冷えや耳鳴り、腰や膝のだるさを整理するときに取り上げられてきました。",
     "status": "basic",
     "hasDetailedAnatomy": false,
     "punctureMethod": "直刺 0.8〜1.5寸。膀胱充満時は排尿後に取穴し、子宮・腸管への過刺を避ける。",
@@ -6728,7 +6728,7 @@ export const ACUPOINTS_MASTER: AcupointMaster[] = [
     "categories": [
       "交会穴"
     ],
-    "clinicalNote": "「腎は先天の本、蔵精・生殖を主どる」。腎陰・腎陽を補益し、骨髄を充実させ、下焦の虚冷、耳鳴り、腰膝の倦怠感を根本から立て直す。",
+    "clinicalNote": "「腎は先天の本、蔵精・生殖を主どる」と古典で言われます。伝統的には、腎陰・腎陽の考え方と結びつけ、下半身の冷えや耳鳴り、腰や膝のだるさを整理するときに取り上げられてきました。",
     "status": "basic",
     "hasDetailedAnatomy": false,
     "punctureMethod": "直刺 0.8〜1.5寸。膀胱充満時は排尿後に取穴し、子宮・腸管への過刺を避ける。",
@@ -6761,7 +6761,7 @@ export const ACUPOINTS_MASTER: AcupointMaster[] = [
     "categories": [
       "交会穴"
     ],
-    "clinicalNote": "「腎は先天の本、蔵精・生殖を主どる」。腎陰・腎陽を補益し、骨髄を充実させ、下焦の虚冷、耳鳴り、腰膝の倦怠感を根本から立て直す。",
+    "clinicalNote": "「腎は先天の本、蔵精・生殖を主どる」と古典で言われます。伝統的には、腎陰・腎陽の考え方と結びつけ、下半身の冷えや耳鳴り、腰や膝のだるさを整理するときに取り上げられてきました。",
     "status": "basic",
     "hasDetailedAnatomy": false,
     "punctureMethod": "直刺 0.8〜1.5寸。膀胱充満時は排尿後に取穴し、子宮・腸管への過刺を避ける。",
@@ -6794,7 +6794,7 @@ export const ACUPOINTS_MASTER: AcupointMaster[] = [
     "categories": [
       "交会穴"
     ],
-    "clinicalNote": "「腎は先天の本、蔵精・生殖を主どる」。腎陰・腎陽を補益し、骨髄を充実させ、下焦の虚冷、耳鳴り、腰膝の倦怠感を根本から立て直す。",
+    "clinicalNote": "「腎は先天の本、蔵精・生殖を主どる」と古典で言われます。伝統的には、腎陰・腎陽の考え方と結びつけ、下半身の冷えや耳鳴り、腰や膝のだるさを整理するときに取り上げられてきました。",
     "status": "basic",
     "hasDetailedAnatomy": false,
     "punctureMethod": "斜刺または平刺 0.3〜0.5寸（肋骨上縁に沿わせる）。直刺深刺による胸膜・肺実質穿刺（気胸）を厳禁。",
@@ -6827,7 +6827,7 @@ export const ACUPOINTS_MASTER: AcupointMaster[] = [
     "categories": [
       "交会穴"
     ],
-    "clinicalNote": "「腎は先天の本、蔵精・生殖を主どる」。腎陰・腎陽を補益し、骨髄を充実させ、下焦の虚冷、耳鳴り、腰膝の倦怠感を根本から立て直す。",
+    "clinicalNote": "「腎は先天の本、蔵精・生殖を主どる」と古典で言われます。伝統的には、腎陰・腎陽の考え方と結びつけ、下半身の冷えや耳鳴り、腰や膝のだるさを整理するときに取り上げられてきました。",
     "status": "basic",
     "hasDetailedAnatomy": false,
     "punctureMethod": "斜刺または平刺 0.3〜0.5寸（肋骨上縁に沿わせる）。直刺深刺による胸膜・肺実質穿刺（気胸）を厳禁。",
@@ -6858,7 +6858,7 @@ export const ACUPOINTS_MASTER: AcupointMaster[] = [
       "浮腫・頻尿・夜間多尿"
     ],
     "categories": [],
-    "clinicalNote": "「腎は先天の本、蔵精・生殖を主どる」。腎陰・腎陽を補益し、骨髄を充実させ、下焦の虚冷、耳鳴り、腰膝の倦怠感を根本から立て直す。",
+    "clinicalNote": "「腎は先天の本、蔵精・生殖を主どる」と古典で言われます。伝統的には、腎陰・腎陽の考え方と結びつけ、下半身の冷えや耳鳴り、腰や膝のだるさを整理するときに取り上げられてきました。",
     "status": "basic",
     "hasDetailedAnatomy": false,
     "punctureMethod": "斜刺または平刺 0.3〜0.5寸（肋骨上縁に沿わせる）。直刺深刺による胸膜・肺実質穿刺（気胸）を厳禁。",
@@ -6889,7 +6889,7 @@ export const ACUPOINTS_MASTER: AcupointMaster[] = [
       "浮腫・頻尿・夜間多尿"
     ],
     "categories": [],
-    "clinicalNote": "「腎は先天の本、蔵精・生殖を主どる」。腎陰・腎陽を補益し、骨髄を充実させ、下焦の虚冷、耳鳴り、腰膝の倦怠感を根本から立て直す。",
+    "clinicalNote": "「腎は先天の本、蔵精・生殖を主どる」と古典で言われます。伝統的には、腎陰・腎陽の考え方と結びつけ、下半身の冷えや耳鳴り、腰や膝のだるさを整理するときに取り上げられてきました。",
     "status": "basic",
     "hasDetailedAnatomy": false,
     "punctureMethod": "斜刺または平刺 0.3〜0.5寸（肋骨上縁に沿わせる）。直刺深刺による胸膜・肺実質穿刺（気胸）を厳禁。",
@@ -6920,7 +6920,7 @@ export const ACUPOINTS_MASTER: AcupointMaster[] = [
       "浮腫・頻尿・夜間多尿"
     ],
     "categories": [],
-    "clinicalNote": "「腎は先天の本、蔵精・生殖を主どる」。腎陰・腎陽を補益し、骨髄を充実させ、下焦の虚冷、耳鳴り、腰膝の倦怠感を根本から立て直す。",
+    "clinicalNote": "「腎は先天の本、蔵精・生殖を主どる」と古典で言われます。伝統的には、腎陰・腎陽の考え方と結びつけ、下半身の冷えや耳鳴り、腰や膝のだるさを整理するときに取り上げられてきました。",
     "status": "basic",
     "hasDetailedAnatomy": false,
     "punctureMethod": "斜刺または平刺 0.3〜0.5寸（肋骨上縁に沿わせる）。直刺深刺による胸膜・肺実質穿刺（気胸）を厳禁。",
@@ -6951,7 +6951,7 @@ export const ACUPOINTS_MASTER: AcupointMaster[] = [
       "浮腫・頻尿・夜間多尿"
     ],
     "categories": [],
-    "clinicalNote": "「腎は先天の本、蔵精・生殖を主どる」。腎陰・腎陽を補益し、骨髄を充実させ、下焦の虚冷、耳鳴り、腰膝の倦怠感を根本から立て直す。",
+    "clinicalNote": "「腎は先天の本、蔵精・生殖を主どる」と古典で言われます。伝統的には、腎陰・腎陽の考え方と結びつけ、下半身の冷えや耳鳴り、腰や膝のだるさを整理するときに取り上げられてきました。",
     "status": "basic",
     "hasDetailedAnatomy": false,
     "punctureMethod": "斜刺または平刺 0.3〜0.5寸（肋骨上縁に沿わせる）。直刺深刺による胸膜・肺実質穿刺（気胸）を厳禁。",
@@ -6982,7 +6982,7 @@ export const ACUPOINTS_MASTER: AcupointMaster[] = [
       "浮腫・頻尿・夜間多尿"
     ],
     "categories": [],
-    "clinicalNote": "「腎は先天の本、蔵精・生殖を主どる」。腎陰・腎陽を補益し、骨髄を充実させ、下焦の虚冷、耳鳴り、腰膝の倦怠感を根本から立て直す。",
+    "clinicalNote": "「腎は先天の本、蔵精・生殖を主どる」と古典で言われます。伝統的には、腎陰・腎陽の考え方と結びつけ、下半身の冷えや耳鳴り、腰や膝のだるさを整理するときに取り上げられてきました。",
     "status": "basic",
     "hasDetailedAnatomy": false,
     "punctureMethod": "斜刺または平刺 0.3〜0.5寸（肋骨上縁に沿わせる）。直刺深刺による胸膜・肺実質穿刺（気胸）を厳禁。",
@@ -7013,7 +7013,7 @@ export const ACUPOINTS_MASTER: AcupointMaster[] = [
       "浮腫・頻尿・夜間多尿"
     ],
     "categories": [],
-    "clinicalNote": "「腎は先天の本、蔵精・生殖を主どる」。腎陰・腎陽を補益し、骨髄を充実させ、下焦の虚冷、耳鳴り、腰膝の倦怠感を根本から立て直す。",
+    "clinicalNote": "「腎は先天の本、蔵精・生殖を主どる」と古典で言われます。伝統的には、腎陰・腎陽の考え方と結びつけ、下半身の冷えや耳鳴り、腰や膝のだるさを整理するときに取り上げられてきました。",
     "status": "basic",
     "hasDetailedAnatomy": false,
     "punctureMethod": "斜刺または平刺 0.3〜0.5寸（肋骨上縁に沿わせる）。直刺深刺による胸膜・肺実質穿刺（気胸）を厳禁。",
@@ -7046,7 +7046,7 @@ export const ACUPOINTS_MASTER: AcupointMaster[] = [
     "categories": [
       "交会穴"
     ],
-    "clinicalNote": "心包は心の外衛として邪気を受け止める。精神的ストレスに伴う胸悶・動悸を鎮静し、胃腸の逆流気運を降伏させる。",
+    "clinicalNote": "伝統的には、心包は心の外衛として邪気を受け止めるとされます。精神的ストレスに伴う胸のつかえや動悸、胃腸の逆流と結びつけて語られてきました。",
     "status": "basic",
     "hasDetailedAnatomy": false,
     "punctureMethod": "斜刺または平刺 0.3〜0.5寸（肋骨上縁に沿わせる）。直刺深刺による胸膜・肺実質穿刺（気胸）を厳禁。",
@@ -7077,7 +7077,7 @@ export const ACUPOINTS_MASTER: AcupointMaster[] = [
       "掌中発熱・前腕掌側痛"
     ],
     "categories": [],
-    "clinicalNote": "心包は心の外衛として邪気を受け止める。精神的ストレスに伴う胸悶・動悸を鎮静し、胃腸の逆流気運を降伏させる。",
+    "clinicalNote": "伝統的には、心包は心の外衛として邪気を受け止めるとされます。精神的ストレスに伴う胸のつかえや動悸、胃腸の逆流と結びつけて語られてきました。",
     "status": "basic",
     "hasDetailedAnatomy": false,
     "punctureMethod": "直刺 0.5〜1.0寸。筋腹または筋間隙を捉えて刺入。",
@@ -7109,7 +7109,7 @@ export const ACUPOINTS_MASTER: AcupointMaster[] = [
     "categories": [
       "合水穴"
     ],
-    "clinicalNote": "心包は心の外衛として邪気を受け止める。精神的ストレスに伴う胸悶・動悸を鎮静し、胃腸の逆流気運を降伏させる。",
+    "clinicalNote": "伝統的には、心包は心の外衛として邪気を受け止めるとされます。精神的ストレスに伴う胸のつかえや動悸、胃腸の逆流と結びつけて語られてきました。",
     "status": "basic",
     "hasDetailedAnatomy": false,
     "fiveElementsCategory": "合水穴",
@@ -7139,7 +7139,7 @@ export const ACUPOINTS_MASTER: AcupointMaster[] = [
     "categories": [
       "郄穴"
     ],
-    "clinicalNote": "心包は心の外衛として邪気を受け止める。精神的ストレスに伴う胸悶・動悸を鎮静し、胃腸の逆流気運を降伏させる。",
+    "clinicalNote": "伝統的には、心包は心の外衛として邪気を受け止めるとされます。精神的ストレスに伴う胸のつかえや動悸、胃腸の逆流と結びつけて語られてきました。",
     "status": "basic",
     "hasDetailedAnatomy": false,
     "punctureMethod": "直刺 0.5〜1.0寸。筋腹または筋間隙を捉えて刺入。",
@@ -7172,7 +7172,7 @@ export const ACUPOINTS_MASTER: AcupointMaster[] = [
     "categories": [
       "経金穴"
     ],
-    "clinicalNote": "心包は心の外衛として邪気を受け止める。精神的ストレスに伴う胸悶・動悸を鎮静し、胃腸の逆流気運を降伏させる。",
+    "clinicalNote": "伝統的には、心包は心の外衛として邪気を受け止めるとされます。精神的ストレスに伴う胸のつかえや動悸、胃腸の逆流と結びつけて語られてきました。",
     "status": "basic",
     "hasDetailedAnatomy": false,
     "fiveElementsCategory": "経金穴",
@@ -7207,7 +7207,7 @@ export const ACUPOINTS_MASTER: AcupointMaster[] = [
       "絡穴",
       "八脈交会穴（陰維脈に通ず）"
     ],
-    "clinicalNote": "「心胸は内関に尋ねよ」。自律神経の中枢や迷走神経と深く関わり、精神的緊張に伴う動悸や消化器の逆流（悪心・嘔吐）を鎮める。WHOでも乗り物酔い・つわりへの有効性が認められている。",
+    "clinicalNote": "「心胸は内関に尋ねよ」と四総穴歌に伝わるツボです。伝統的には、胸のつかえや悪心・嘔吐と結びつけて語られ、乗り物酔いについては研究でも取り上げられてきました。",
     "status": "published",
     "hasDetailedAnatomy": true,
     "goldenPairs": [
@@ -7255,7 +7255,7 @@ export const ACUPOINTS_MASTER: AcupointMaster[] = [
       "原穴",
       "輸土穴"
     ],
-    "clinicalNote": "心包は心の外衛として邪気を受け止める。精神的ストレスに伴う胸悶・動悸を鎮静し、胃腸の逆流気運を降伏させる。",
+    "clinicalNote": "伝統的には、心包は心の外衛として邪気を受け止めるとされます。精神的ストレスに伴う胸のつかえや動悸、胃腸の逆流と結びつけて語られてきました。",
     "status": "basic",
     "hasDetailedAnatomy": false,
     "fiveElementsCategory": "兪土穴・原穴",
@@ -7288,7 +7288,7 @@ export const ACUPOINTS_MASTER: AcupointMaster[] = [
     "categories": [
       "滎火穴"
     ],
-    "clinicalNote": "心包は心の外衛として邪気を受け止める。精神的ストレスに伴う胸悶・動悸を鎮静し、胃腸の逆流気運を降伏させる。",
+    "clinicalNote": "伝統的には、心包は心の外衛として邪気を受け止めるとされます。精神的ストレスに伴う胸のつかえや動悸、胃腸の逆流と結びつけて語られてきました。",
     "status": "basic",
     "hasDetailedAnatomy": false,
     "fiveElementsCategory": "滎火穴",
@@ -7318,7 +7318,7 @@ export const ACUPOINTS_MASTER: AcupointMaster[] = [
     "categories": [
       "井木穴"
     ],
-    "clinicalNote": "心包は心の外衛として邪気を受け止める。精神的ストレスに伴う胸悶・動悸を鎮静し、胃腸の逆流気運を降伏させる。",
+    "clinicalNote": "伝統的には、心包は心の外衛として邪気を受け止めるとされます。精神的ストレスに伴う胸のつかえや動悸、胃腸の逆流と結びつけて語られてきました。",
     "status": "basic",
     "hasDetailedAnatomy": false,
     "fiveElementsCategory": "井木穴",
@@ -7348,7 +7348,7 @@ export const ACUPOINTS_MASTER: AcupointMaster[] = [
     "categories": [
       "井金穴"
     ],
-    "clinicalNote": "三焦は「決瀆の官、水道出づ」。全身の水液代謝と気機循環を統括し、側頭部痛・耳疾および少陽の半表半裏証を和解する。",
+    "clinicalNote": "三焦は「決瀆の官、水道出づ」と古典で言われます。伝統的には、全身の水液代謝と気の循環を統括する考え方で、側頭部痛や耳の症状、少陽の半表半裏証と結びつけて語られてきました。",
     "status": "basic",
     "hasDetailedAnatomy": false,
     "fiveElementsCategory": "井金穴",
@@ -7382,7 +7382,7 @@ export const ACUPOINTS_MASTER: AcupointMaster[] = [
     "categories": [
       "滎水穴"
     ],
-    "clinicalNote": "三焦は「決瀆の官、水道出づ」。全身の水液代謝と気機循環を統括し、側頭部痛・耳疾および少陽の半表半裏証を和解する。",
+    "clinicalNote": "三焦は「決瀆の官、水道出づ」と古典で言われます。伝統的には、全身の水液代謝と気の循環を統括する考え方で、側頭部痛や耳の症状、少陽の半表半裏証と結びつけて語られてきました。",
     "status": "basic",
     "hasDetailedAnatomy": false,
     "fiveElementsCategory": "滎水穴",
@@ -7416,7 +7416,7 @@ export const ACUPOINTS_MASTER: AcupointMaster[] = [
       "兪木穴",
       "輸木穴"
     ],
-    "clinicalNote": "三焦は「決瀆の官、水道出づ」。全身の水液代謝と気機循環を統括し、側頭部痛・耳疾および少陽の半表半裏証を和解する。",
+    "clinicalNote": "三焦は「決瀆の官、水道出づ」と古典で言われます。伝統的には、全身の水液代謝と気の循環を統括する考え方で、側頭部痛や耳の症状、少陽の半表半裏証と結びつけて語られてきました。",
     "status": "basic",
     "hasDetailedAnatomy": false,
     "fiveElementsCategory": "兪木穴",
@@ -7449,7 +7449,7 @@ export const ACUPOINTS_MASTER: AcupointMaster[] = [
     "categories": [
       "原穴"
     ],
-    "clinicalNote": "三焦は「決瀆の官、水道出づ」。全身の水液代謝と気機循環を統括し、側頭部痛・耳疾および少陽の半表半裏証を和解する。",
+    "clinicalNote": "三焦は「決瀆の官、水道出づ」と古典で言われます。伝統的には、全身の水液代謝と気の循環を統括する考え方で、側頭部痛や耳の症状、少陽の半表半裏証と結びつけて語られてきました。",
     "status": "basic",
     "hasDetailedAnatomy": false,
     "fiveElementsCategory": "原穴",
@@ -7485,7 +7485,7 @@ export const ACUPOINTS_MASTER: AcupointMaster[] = [
       "八脈交会穴（陽維脈）",
       "八脈交会穴（陽維脈に通ず）"
     ],
-    "clinicalNote": "三焦は「決瀆の官、水道出づ」。全身の水液代謝と気機循環を統括し、側頭部痛・耳疾および少陽の半表半裏証を和解する。",
+    "clinicalNote": "三焦は「決瀆の官、水道出づ」と古典で言われます。伝統的には、全身の水液代謝と気の循環を統括する考え方で、側頭部痛や耳の症状、少陽の半表半裏証と結びつけて語られてきました。",
     "status": "basic",
     "hasDetailedAnatomy": false,
     "punctureMethod": "直刺 0.5〜1.0寸。筋腹または筋間隙を捉えて刺入。",
@@ -7517,7 +7517,7 @@ export const ACUPOINTS_MASTER: AcupointMaster[] = [
     "categories": [
       "経火穴"
     ],
-    "clinicalNote": "三焦は「決瀆の官、水道出づ」。全身の水液代謝と気機循環を統括し、側頭部痛・耳疾および少陽の半表半裏証を和解する。",
+    "clinicalNote": "三焦は「決瀆の官、水道出づ」と古典で言われます。伝統的には、全身の水液代謝と気の循環を統括する考え方で、側頭部痛や耳の症状、少陽の半表半裏証と結びつけて語られてきました。",
     "status": "basic",
     "hasDetailedAnatomy": false,
     "fiveElementsCategory": "経火穴",
@@ -7551,7 +7551,7 @@ export const ACUPOINTS_MASTER: AcupointMaster[] = [
     "categories": [
       "郄穴"
     ],
-    "clinicalNote": "三焦は「決瀆の官、水道出づ」。全身の水液代謝と気機循環を統括し、側頭部痛・耳疾および少陽の半表半裏証を和解する。",
+    "clinicalNote": "三焦は「決瀆の官、水道出づ」と古典で言われます。伝統的には、全身の水液代謝と気の循環を統括する考え方で、側頭部痛や耳の症状、少陽の半表半裏証と結びつけて語られてきました。",
     "status": "basic",
     "hasDetailedAnatomy": false,
     "punctureMethod": "直刺 0.5〜1.0寸。筋腹または筋間隙を捉えて刺入。",
@@ -7582,7 +7582,7 @@ export const ACUPOINTS_MASTER: AcupointMaster[] = [
       "上肢外側痛・薬指可動不全"
     ],
     "categories": [],
-    "clinicalNote": "三焦は「決瀆の官、水道出づ」。全身の水液代謝と気機循環を統括し、側頭部痛・耳疾および少陽の半表半裏証を和解する。",
+    "clinicalNote": "三焦は「決瀆の官、水道出づ」と古典で言われます。伝統的には、全身の水液代謝と気の循環を統括する考え方で、側頭部痛や耳の症状、少陽の半表半裏証と結びつけて語られてきました。",
     "status": "basic",
     "hasDetailedAnatomy": false,
     "punctureMethod": "直刺 0.5〜1.0寸。筋腹または筋間隙を捉えて刺入。",
@@ -7613,7 +7613,7 @@ export const ACUPOINTS_MASTER: AcupointMaster[] = [
       "上肢外側痛・薬指可動不全"
     ],
     "categories": [],
-    "clinicalNote": "三焦は「決瀆の官、水道出づ」。全身の水液代謝と気機循環を統括し、側頭部痛・耳疾および少陽の半表半裏証を和解する。",
+    "clinicalNote": "三焦は「決瀆の官、水道出づ」と古典で言われます。伝統的には、全身の水液代謝と気の循環を統括する考え方で、側頭部痛や耳の症状、少陽の半表半裏証と結びつけて語られてきました。",
     "status": "basic",
     "hasDetailedAnatomy": false,
     "punctureMethod": "直刺 0.5〜1.0寸。筋腹または筋間隙を捉えて刺入。",
@@ -7645,7 +7645,7 @@ export const ACUPOINTS_MASTER: AcupointMaster[] = [
     "categories": [
       "合土穴"
     ],
-    "clinicalNote": "三焦は「決瀆の官、水道出づ」。全身の水液代謝と気機循環を統括し、側頭部痛・耳疾および少陽の半表半裏証を和解する。",
+    "clinicalNote": "三焦は「決瀆の官、水道出づ」と古典で言われます。伝統的には、全身の水液代謝と気の循環を統括する考え方で、側頭部痛や耳の症状、少陽の半表半裏証と結びつけて語られてきました。",
     "status": "basic",
     "hasDetailedAnatomy": false,
     "fiveElementsCategory": "合土穴",
@@ -7677,7 +7677,7 @@ export const ACUPOINTS_MASTER: AcupointMaster[] = [
       "上肢外側痛・薬指可動不全"
     ],
     "categories": [],
-    "clinicalNote": "三焦は「決瀆の官、水道出づ」。全身の水液代謝と気機循環を統括し、側頭部痛・耳疾および少陽の半表半裏証を和解する。",
+    "clinicalNote": "三焦は「決瀆の官、水道出づ」と古典で言われます。伝統的には、全身の水液代謝と気の循環を統括する考え方で、側頭部痛や耳の症状、少陽の半表半裏証と結びつけて語られてきました。",
     "status": "basic",
     "hasDetailedAnatomy": false,
     "punctureMethod": "直刺 0.5〜1.0寸。筋腹または筋間隙を捉えて刺入。",
@@ -7708,7 +7708,7 @@ export const ACUPOINTS_MASTER: AcupointMaster[] = [
       "上肢外側痛・薬指可動不全"
     ],
     "categories": [],
-    "clinicalNote": "三焦は「決瀆の官、水道出づ」。全身の水液代謝と気機循環を統括し、側頭部痛・耳疾および少陽の半表半裏証を和解する。",
+    "clinicalNote": "三焦は「決瀆の官、水道出づ」と古典で言われます。伝統的には、全身の水液代謝と気の循環を統括する考え方で、側頭部痛や耳の症状、少陽の半表半裏証と結びつけて語られてきました。",
     "status": "basic",
     "hasDetailedAnatomy": false,
     "punctureMethod": "直刺 0.5〜1.0寸。筋腹または筋間隙を捉えて刺入。",
@@ -7739,7 +7739,7 @@ export const ACUPOINTS_MASTER: AcupointMaster[] = [
       "上肢外側痛・薬指可動不全"
     ],
     "categories": [],
-    "clinicalNote": "三焦は「決瀆の官、水道出づ」。全身の水液代謝と気機循環を統括し、側頭部痛・耳疾および少陽の半表半裏証を和解する。",
+    "clinicalNote": "三焦は「決瀆の官、水道出づ」と古典で言われます。伝統的には、全身の水液代謝と気の循環を統括する考え方で、側頭部痛や耳の症状、少陽の半表半裏証と結びつけて語られてきました。",
     "status": "basic",
     "hasDetailedAnatomy": false,
     "punctureMethod": "直刺 0.5〜1.0寸。筋腹または筋間隙を捉えて刺入。",
@@ -7768,7 +7768,7 @@ export const ACUPOINTS_MASTER: AcupointMaster[] = [
       "上肢挙上困難・腕の重だるさ"
     ],
     "categories": [],
-    "clinicalNote": "三焦は「決瀆の官、水道出づ」。全身の水液代謝と気機循環を統括し、側頭部痛・耳疾および少陽の半表半裏証を和解する。",
+    "clinicalNote": "三焦は「決瀆の官、水道出づ」と古典で言われます。伝統的には、全身の水液代謝と気の循環を統括する考え方で、側頭部痛や耳の症状、少陽の半表半裏証と結びつけて語られてきました。",
     "status": "basic",
     "hasDetailedAnatomy": false,
     "punctureMethod": "直刺または斜刺 0.5〜1.0寸。頸動脈・椎骨動脈の拍動部を避けて刺入。",
@@ -7801,7 +7801,7 @@ export const ACUPOINTS_MASTER: AcupointMaster[] = [
     "categories": [
       "交会穴"
     ],
-    "clinicalNote": "三焦は「決瀆の官、水道出づ」。全身の水液代謝と気機循環を統括し、側頭部痛・耳疾および少陽の半表半裏証を和解する。",
+    "clinicalNote": "三焦は「決瀆の官、水道出づ」と古典で言われます。伝統的には、全身の水液代謝と気の循環を統括する考え方で、側頭部痛や耳の症状、少陽の半表半裏証と結びつけて語られてきました。",
     "status": "basic",
     "hasDetailedAnatomy": false,
     "punctureMethod": "直刺または斜刺 0.5〜1.0寸。頸動脈・椎骨動脈の拍動部を避けて刺入。",
@@ -7832,7 +7832,7 @@ export const ACUPOINTS_MASTER: AcupointMaster[] = [
       "上肢外側痛・薬指可動不全"
     ],
     "categories": [],
-    "clinicalNote": "三焦は「決瀆の官、水道出づ」。全身の水液代謝と気機循環を統括し、側頭部痛・耳疾および少陽の半表半裏証を和解する。",
+    "clinicalNote": "三焦は「決瀆の官、水道出づ」と古典で言われます。伝統的には、全身の水液代謝と気の循環を統括する考え方で、側頭部痛や耳の症状、少陽の半表半裏証と結びつけて語られてきました。",
     "status": "basic",
     "hasDetailedAnatomy": false,
     "punctureMethod": "直刺または斜刺 0.5〜1.0寸。頸動脈・椎骨動脈の拍動部を避けて刺入。",
@@ -7864,7 +7864,7 @@ export const ACUPOINTS_MASTER: AcupointMaster[] = [
     "categories": [
       "交会穴"
     ],
-    "clinicalNote": "三焦は「決瀆の官、水道出づ」。全身の水液代謝と気機循環を統括し、側頭部痛・耳疾および少陽の半表半裏証を和解する。",
+    "clinicalNote": "三焦は「決瀆の官、水道出づ」と古典で言われます。伝統的には、全身の水液代謝と気の循環を統括する考え方で、側頭部痛や耳の症状、少陽の半表半裏証と結びつけて語られてきました。",
     "status": "basic",
     "hasDetailedAnatomy": false,
     "punctureMethod": "斜刺または平刺 0.3〜0.5寸。顔面神経・顔面動静脈を避けて愛護的に操作。",
@@ -7896,7 +7896,7 @@ export const ACUPOINTS_MASTER: AcupointMaster[] = [
       "上肢外側痛・薬指可動不全"
     ],
     "categories": [],
-    "clinicalNote": "三焦は「決瀆の官、水道出づ」。全身の水液代謝と気機循環を統括し、側頭部痛・耳疾および少陽の半表半裏証を和解する。",
+    "clinicalNote": "三焦は「決瀆の官、水道出づ」と古典で言われます。伝統的には、全身の水液代謝と気の循環を統括する考え方で、側頭部痛や耳の症状、少陽の半表半裏証と結びつけて語られてきました。",
     "status": "basic",
     "hasDetailedAnatomy": false,
     "punctureMethod": "骨膜に沿って平刺（横刺）0.3〜0.5寸。帽状腱膜下を滑らせるように刺入。",
@@ -7927,7 +7927,7 @@ export const ACUPOINTS_MASTER: AcupointMaster[] = [
       "上肢外側痛・薬指可動不全"
     ],
     "categories": [],
-    "clinicalNote": "三焦は「決瀆の官、水道出づ」。全身の水液代謝と気機循環を統括し、側頭部痛・耳疾および少陽の半表半裏証を和解する。",
+    "clinicalNote": "三焦は「決瀆の官、水道出づ」と古典で言われます。伝統的には、全身の水液代謝と気の循環を統括する考え方で、側頭部痛や耳の症状、少陽の半表半裏証と結びつけて語られてきました。",
     "status": "basic",
     "hasDetailedAnatomy": false,
     "punctureMethod": "骨膜に沿って平刺（横刺）0.3〜0.5寸。帽状腱膜下を滑らせるように刺入。",
@@ -7960,7 +7960,7 @@ export const ACUPOINTS_MASTER: AcupointMaster[] = [
     "categories": [
       "交会穴"
     ],
-    "clinicalNote": "三焦は「決瀆の官、水道出づ」。全身の水液代謝と気機循環を統括し、側頭部痛・耳疾および少陽の半表半裏証を和解する。",
+    "clinicalNote": "三焦は「決瀆の官、水道出づ」と古典で言われます。伝統的には、全身の水液代謝と気の循環を統括する考え方で、側頭部痛や耳の症状、少陽の半表半裏証と結びつけて語られてきました。",
     "status": "basic",
     "hasDetailedAnatomy": false,
     "punctureMethod": "骨膜に沿って平刺（横刺）0.3〜0.5寸。帽状腱膜下を滑らせるように刺入。",
@@ -7989,7 +7989,7 @@ export const ACUPOINTS_MASTER: AcupointMaster[] = [
       "歯痛・偏頭痛"
     ],
     "categories": [],
-    "clinicalNote": "三焦は「決瀆の官、水道出づ」。全身の水液代謝と気機循環を統括し、側頭部痛・耳疾および少陽の半表半裏証を和解する。",
+    "clinicalNote": "三焦は「決瀆の官、水道出づ」と古典で言われます。伝統的には、全身の水液代謝と気の循環を統括する考え方で、側頭部痛や耳の症状、少陽の半表半裏証と結びつけて語られてきました。",
     "status": "basic",
     "hasDetailedAnatomy": false,
     "punctureMethod": "骨膜に沿って平刺（横刺）0.3〜0.5寸。帽状腱膜下を滑らせるように刺入。",
@@ -8023,7 +8023,7 @@ export const ACUPOINTS_MASTER: AcupointMaster[] = [
     "categories": [
       "交会穴"
     ],
-    "clinicalNote": "三焦は「決瀆の官、水道出づ」。全身の水液代謝と気機循環を統括し、側頭部痛・耳疾および少陽の半表半裏証を和解する。",
+    "clinicalNote": "三焦は「決瀆の官、水道出づ」と古典で言われます。伝統的には、全身の水液代謝と気の循環を統括する考え方で、側頭部痛や耳の症状、少陽の半表半裏証と結びつけて語られてきました。",
     "status": "basic",
     "hasDetailedAnatomy": false,
     "punctureMethod": "骨膜に沿って平刺（横刺）0.3〜0.5寸。帽状腱膜下を滑らせるように刺入。",
@@ -8052,7 +8052,7 @@ export const ACUPOINTS_MASTER: AcupointMaster[] = [
       "顔面神経麻痺・眼瞼痙攣"
     ],
     "categories": [],
-    "clinicalNote": "三焦は「決瀆の官、水道出づ」。全身の水液代謝と気機循環を統括し、側頭部痛・耳疾および少陽の半表半裏証を和解する。",
+    "clinicalNote": "三焦は「決瀆の官、水道出づ」と古典で言われます。伝統的には、全身の水液代謝と気の循環を統括する考え方で、側頭部痛や耳の症状、少陽の半表半裏証と結びつけて語られてきました。",
     "status": "basic",
     "hasDetailedAnatomy": false,
     "punctureMethod": "浅刺（直刺または斜刺 0.2〜0.4寸）。血管損傷・皮下出血に配慮し愛護的に刺入。",
@@ -8083,7 +8083,7 @@ export const ACUPOINTS_MASTER: AcupointMaster[] = [
     "categories": [
       "交会穴"
     ],
-    "clinicalNote": "「胆は中正の官、決断を出だす」。肝胆の気機を疏通して側頭部痛や肋間神経痛、下肢外側の運動障害・坐骨神経痛を治療する。",
+    "clinicalNote": "「胆は中正の官、決断を出だす」と古典で言われます。伝統的には、肝胆の気の巡りの考え方で、側頭部痛や肋間神経痛、下肢外側の運動の障害などと結びつけて語られてきました。",
     "status": "basic",
     "hasDetailedAnatomy": false,
     "punctureMethod": "浅刺（直刺または斜刺 0.2〜0.4寸）。血管損傷・皮下出血に配慮し愛護的に刺入。",
@@ -8112,7 +8112,7 @@ export const ACUPOINTS_MASTER: AcupointMaster[] = [
       "歯痛・耳下腺炎"
     ],
     "categories": [],
-    "clinicalNote": "「胆は中正の官、決断を出だす」。肝胆の気機を疏通して側頭部痛や肋間神経痛、下肢外側の運動障害・坐骨神経痛を治療する。",
+    "clinicalNote": "「胆は中正の官、決断を出だす」と古典で言われます。伝統的には、肝胆の気の巡りの考え方で、側頭部痛や肋間神経痛、下肢外側の運動の障害などと結びつけて語られてきました。",
     "status": "basic",
     "hasDetailedAnatomy": false,
     "punctureMethod": "骨膜に沿って平刺（横刺）0.3〜0.5寸。帽状腱膜下を滑らせるように刺入。",
@@ -8145,7 +8145,7 @@ export const ACUPOINTS_MASTER: AcupointMaster[] = [
     "categories": [
       "交会穴"
     ],
-    "clinicalNote": "「胆は中正の官、決断を出だす」。肝胆の気機を疏通して側頭部痛や肋間神経痛、下肢外側の運動障害・坐骨神経痛を治療する。",
+    "clinicalNote": "「胆は中正の官、決断を出だす」と古典で言われます。伝統的には、肝胆の気の巡りの考え方で、側頭部痛や肋間神経痛、下肢外側の運動の障害などと結びつけて語られてきました。",
     "status": "basic",
     "hasDetailedAnatomy": false,
     "punctureMethod": "骨膜に沿って平刺（横刺）0.3〜0.5寸。帽状腱膜下を滑らせるように刺入。",
@@ -8178,7 +8178,7 @@ export const ACUPOINTS_MASTER: AcupointMaster[] = [
     "categories": [
       "交会穴"
     ],
-    "clinicalNote": "「胆は中正の官、決断を出だす」。肝胆の気機を疏通して側頭部痛や肋間神経痛、下肢外側の運動障害・坐骨神経痛を治療する。",
+    "clinicalNote": "「胆は中正の官、決断を出だす」と古典で言われます。伝統的には、肝胆の気の巡りの考え方で、側頭部痛や肋間神経痛、下肢外側の運動の障害などと結びつけて語られてきました。",
     "status": "basic",
     "hasDetailedAnatomy": false,
     "punctureMethod": "骨膜に沿って平刺（横刺）0.3〜0.5寸。帽状腱膜下を滑らせるように刺入。",
@@ -8211,7 +8211,7 @@ export const ACUPOINTS_MASTER: AcupointMaster[] = [
     "categories": [
       "交会穴"
     ],
-    "clinicalNote": "「胆は中正の官、決断を出だす」。肝胆の気機を疏通して側頭部痛や肋間神経痛、下肢外側の運動障害・坐骨神経痛を治療する。",
+    "clinicalNote": "「胆は中正の官、決断を出だす」と古典で言われます。伝統的には、肝胆の気の巡りの考え方で、側頭部痛や肋間神経痛、下肢外側の運動の障害などと結びつけて語られてきました。",
     "status": "basic",
     "hasDetailedAnatomy": false,
     "punctureMethod": "骨膜に沿って平刺（横刺）0.3〜0.5寸。帽状腱膜下を滑らせるように刺入。",
@@ -8244,7 +8244,7 @@ export const ACUPOINTS_MASTER: AcupointMaster[] = [
     "categories": [
       "交会穴"
     ],
-    "clinicalNote": "「胆は中正の官、決断を出だす」。肝胆の気機を疏通して側頭部痛や肋間神経痛、下肢外側の運動障害・坐骨神経痛を治療する。",
+    "clinicalNote": "「胆は中正の官、決断を出だす」と古典で言われます。伝統的には、肝胆の気の巡りの考え方で、側頭部痛や肋間神経痛、下肢外側の運動の障害などと結びつけて語られてきました。",
     "status": "basic",
     "hasDetailedAnatomy": false,
     "punctureMethod": "骨膜に沿って平刺（横刺）0.3〜0.5寸。帽状腱膜下を滑らせるように刺入。",
@@ -8277,7 +8277,7 @@ export const ACUPOINTS_MASTER: AcupointMaster[] = [
     "categories": [
       "交会穴"
     ],
-    "clinicalNote": "「胆は中正の官、決断を出だす」。肝胆の気機を疏通して側頭部痛や肋間神経痛、下肢外側の運動障害・坐骨神経痛を治療する。",
+    "clinicalNote": "「胆は中正の官、決断を出だす」と古典で言われます。伝統的には、肝胆の気の巡りの考え方で、側頭部痛や肋間神経痛、下肢外側の運動の障害などと結びつけて語られてきました。",
     "status": "basic",
     "hasDetailedAnatomy": false,
     "punctureMethod": "骨膜に沿って平刺（横刺）0.3〜0.5寸。帽状腱膜下を滑らせるように刺入。",
@@ -8310,7 +8310,7 @@ export const ACUPOINTS_MASTER: AcupointMaster[] = [
     "categories": [
       "交会穴"
     ],
-    "clinicalNote": "「胆は中正の官、決断を出だす」。肝胆の気機を疏通して側頭部痛や肋間神経痛、下肢外側の運動障害・坐骨神経痛を治療する。",
+    "clinicalNote": "「胆は中正の官、決断を出だす」と古典で言われます。伝統的には、肝胆の気の巡りの考え方で、側頭部痛や肋間神経痛、下肢外側の運動の障害などと結びつけて語られてきました。",
     "status": "basic",
     "hasDetailedAnatomy": false,
     "punctureMethod": "骨膜に沿って平刺（横刺）0.3〜0.5寸。帽状腱膜下を滑らせるように刺入。",
@@ -8341,7 +8341,7 @@ export const ACUPOINTS_MASTER: AcupointMaster[] = [
       "坐骨神経痛・股関節痛・外側大腿痛"
     ],
     "categories": [],
-    "clinicalNote": "「胆は中正の官、決断を出だす」。肝胆の気機を疏通して側頭部痛や肋間神経痛、下肢外側の運動障害・坐骨神経痛を治療する。",
+    "clinicalNote": "「胆は中正の官、決断を出だす」と古典で言われます。伝統的には、肝胆の気の巡りの考え方で、側頭部痛や肋間神経痛、下肢外側の運動の障害などと結びつけて語られてきました。",
     "status": "basic",
     "hasDetailedAnatomy": false,
     "punctureMethod": "骨膜に沿って平刺（横刺）0.3〜0.5寸。帽状腱膜下を滑らせるように刺入。",
@@ -8374,7 +8374,7 @@ export const ACUPOINTS_MASTER: AcupointMaster[] = [
     "categories": [
       "交会穴"
     ],
-    "clinicalNote": "「胆は中正の官、決断を出だす」。肝胆の気機を疏通して側頭部痛や肋間神経痛、下肢外側の運動障害・坐骨神経痛を治療する。",
+    "clinicalNote": "「胆は中正の官、決断を出だす」と古典で言われます。伝統的には、肝胆の気の巡りの考え方で、側頭部痛や肋間神経痛、下肢外側の運動の障害などと結びつけて語られてきました。",
     "status": "basic",
     "hasDetailedAnatomy": false,
     "punctureMethod": "骨膜に沿って平刺（横刺）0.3〜0.5寸。帽状腱膜下を滑らせるように刺入。",
@@ -8407,7 +8407,7 @@ export const ACUPOINTS_MASTER: AcupointMaster[] = [
     "categories": [
       "交会穴"
     ],
-    "clinicalNote": "「胆は中正の官、決断を出だす」。肝胆の気機を疏通して側頭部痛や肋間神経痛、下肢外側の運動障害・坐骨神経痛を治療する。",
+    "clinicalNote": "「胆は中正の官、決断を出だす」と古典で言われます。伝統的には、肝胆の気の巡りの考え方で、側頭部痛や肋間神経痛、下肢外側の運動の障害などと結びつけて語られてきました。",
     "status": "basic",
     "hasDetailedAnatomy": false,
     "punctureMethod": "骨膜に沿って平刺（横刺）0.3〜0.5寸。帽状腱膜下を滑らせるように刺入。",
@@ -8440,7 +8440,7 @@ export const ACUPOINTS_MASTER: AcupointMaster[] = [
     "categories": [
       "交会穴"
     ],
-    "clinicalNote": "「胆は中正の官、決断を出だす」。肝胆の気機を疏通して側頭部痛や肋間神経痛、下肢外側の運動障害・坐骨神経痛を治療する。",
+    "clinicalNote": "「胆は中正の官、決断を出だす」と古典で言われます。伝統的には、肝胆の気の巡りの考え方で、側頭部痛や肋間神経痛、下肢外側の運動の障害などと結びつけて語られてきました。",
     "status": "basic",
     "hasDetailedAnatomy": false,
     "punctureMethod": "骨膜に沿って平刺（横刺）0.3〜0.5寸。帽状腱膜下を滑らせるように刺入。",
@@ -8473,7 +8473,7 @@ export const ACUPOINTS_MASTER: AcupointMaster[] = [
     "categories": [
       "交会穴"
     ],
-    "clinicalNote": "「胆は中正の官、決断を出だす」。肝胆の気機を疏通して側頭部痛や肋間神経痛、下肢外側の運動障害・坐骨神経痛を治療する。",
+    "clinicalNote": "「胆は中正の官、決断を出だす」と古典で言われます。伝統的には、肝胆の気の巡りの考え方で、側頭部痛や肋間神経痛、下肢外側の運動の障害などと結びつけて語られてきました。",
     "status": "basic",
     "hasDetailedAnatomy": false,
     "punctureMethod": "骨膜に沿って平刺（横刺）0.3〜0.5寸。帽状腱膜下を滑らせるように刺入。",
@@ -8505,7 +8505,7 @@ export const ACUPOINTS_MASTER: AcupointMaster[] = [
     "categories": [
       "交会穴"
     ],
-    "clinicalNote": "「胆は中正の官、決断を出だす」。肝胆の気機を疏通して側頭部痛や肋間神経痛、下肢外側の運動障害・坐骨神経痛を治療する。",
+    "clinicalNote": "「胆は中正の官、決断を出だす」と古典で言われます。伝統的には、肝胆の気の巡りの考え方で、側頭部痛や肋間神経痛、下肢外側の運動の障害などと結びつけて語られてきました。",
     "status": "basic",
     "hasDetailedAnatomy": false,
     "punctureMethod": "骨膜に沿って平刺（横刺）0.3〜0.5寸。帽状腱膜下を滑らせるように刺入。",
@@ -8538,7 +8538,7 @@ export const ACUPOINTS_MASTER: AcupointMaster[] = [
     "categories": [
       "交会穴"
     ],
-    "clinicalNote": "「胆は中正の官、決断を出だす」。肝胆の気機を疏通して側頭部痛や肋間神経痛、下肢外側の運動障害・坐骨神経痛を治療する。",
+    "clinicalNote": "「胆は中正の官、決断を出だす」と古典で言われます。伝統的には、肝胆の気の巡りの考え方で、側頭部痛や肋間神経痛、下肢外側の運動の障害などと結びつけて語られてきました。",
     "status": "basic",
     "hasDetailedAnatomy": false,
     "punctureMethod": "骨膜に沿って平刺（横刺）0.3〜0.5寸。帽状腱膜下を滑らせるように刺入。",
@@ -8571,7 +8571,7 @@ export const ACUPOINTS_MASTER: AcupointMaster[] = [
     "categories": [
       "交会穴"
     ],
-    "clinicalNote": "「胆は中正の官、決断を出だす」。肝胆の気機を疏通して側頭部痛や肋間神経痛、下肢外側の運動障害・坐骨神経痛を治療する。",
+    "clinicalNote": "「胆は中正の官、決断を出だす」と古典で言われます。伝統的には、肝胆の気の巡りの考え方で、側頭部痛や肋間神経痛、下肢外側の運動の障害などと結びつけて語られてきました。",
     "status": "basic",
     "hasDetailedAnatomy": false,
     "punctureMethod": "骨膜に沿って平刺（横刺）0.3〜0.5寸。帽状腱膜下を滑らせるように刺入。",
@@ -8604,7 +8604,7 @@ export const ACUPOINTS_MASTER: AcupointMaster[] = [
     "categories": [
       "交会穴"
     ],
-    "clinicalNote": "「胆は中正の官、決断を出だす」。肝胆の気機を疏通して側頭部痛や肋間神経痛、下肢外側の運動障害・坐骨神経痛を治療する。",
+    "clinicalNote": "「胆は中正の官、決断を出だす」と古典で言われます。伝統的には、肝胆の気の巡りの考え方で、側頭部痛や肋間神経痛、下肢外側の運動の障害などと結びつけて語られてきました。",
     "status": "basic",
     "hasDetailedAnatomy": false,
     "punctureMethod": "骨膜に沿って平刺（横刺）0.3〜0.5寸。帽状腱膜下を滑らせるように刺入。",
@@ -8637,7 +8637,7 @@ export const ACUPOINTS_MASTER: AcupointMaster[] = [
     "categories": [
       "交会穴"
     ],
-    "clinicalNote": "「胆は中正の官、決断を出だす」。肝胆の気機を疏通して側頭部痛や肋間神経痛、下肢外側の運動障害・坐骨神経痛を治療する。",
+    "clinicalNote": "「胆は中正の官、決断を出だす」と古典で言われます。伝統的には、肝胆の気の巡りの考え方で、側頭部痛や肋間神経痛、下肢外側の運動の障害などと結びつけて語られてきました。",
     "status": "basic",
     "hasDetailedAnatomy": false,
     "punctureMethod": "骨膜に沿って平刺（横刺）0.3〜0.5寸。帽状腱膜下を滑らせるように刺入。",
@@ -8670,7 +8670,7 @@ export const ACUPOINTS_MASTER: AcupointMaster[] = [
     "categories": [
       "交会穴"
     ],
-    "clinicalNote": "「胆は中正の官、決断を出だす」。肝胆の気機を疏通して側頭部痛や肋間神経痛、下肢外側の運動障害・坐骨神経痛を治療する。",
+    "clinicalNote": "「胆は中正の官、決断を出だす」と古典で言われます。伝統的には、肝胆の気の巡りの考え方で、側頭部痛や肋間神経痛、下肢外側の運動の障害などと結びつけて語られてきました。",
     "status": "basic",
     "hasDetailedAnatomy": false,
     "punctureMethod": "骨膜に沿って平刺（横刺）0.3〜0.5寸。帽状腱膜下を滑らせるように刺入。",
@@ -8703,7 +8703,7 @@ export const ACUPOINTS_MASTER: AcupointMaster[] = [
     "categories": [
       "交会穴（胆経・三焦経・陽維脈・陽蹻脈）"
     ],
-    "clinicalNote": "風邪（病因）が池のように溜まる部位。頭頸部の筋緊張と脳循環を改善し、外邪を発散させる。列缺との併用で頭項部の風寒表証を解消する。",
+    "clinicalNote": "名前のとおり「風」と結びつけて考えられてきたツボです。伝統的には、頭頸部の緊張や外からの影響（外邪）と結びつけ、列缺と組み合わせる例が知られます。",
     "status": "published",
     "hasDetailedAnatomy": false,
     "goldenPairs": [
@@ -8744,7 +8744,7 @@ export const ACUPOINTS_MASTER: AcupointMaster[] = [
     "categories": [
       "交会穴"
     ],
-    "clinicalNote": "「胆は中正の官、決断を出だす」。肝胆の気機を疏通して側頭部痛や肋間神経痛、下肢外側の運動障害・坐骨神経痛を治療する。",
+    "clinicalNote": "「胆は中正の官、決断を出だす」と古典で言われます。伝統的には、肝胆の気の巡りの考え方で、側頭部痛や肋間神経痛、下肢外側の運動の障害などと結びつけて語られてきました。",
     "status": "basic",
     "hasDetailedAnatomy": false,
     "punctureMethod": "斜刺 0.3〜0.5寸（胸郭外方へ向ける）。直刺深刺による気胸を避けるため細心の注意を払う。",
@@ -8775,7 +8775,7 @@ export const ACUPOINTS_MASTER: AcupointMaster[] = [
       "坐骨神経痛・股関節痛・外側大腿痛"
     ],
     "categories": [],
-    "clinicalNote": "「胆は中正の官、決断を出だす」。肝胆の気機を疏通して側頭部痛や肋間神経痛、下肢外側の運動障害・坐骨神経痛を治療する。",
+    "clinicalNote": "「胆は中正の官、決断を出だす」と古典で言われます。伝統的には、肝胆の気の巡りの考え方で、側頭部痛や肋間神経痛、下肢外側の運動の障害などと結びつけて語られてきました。",
     "status": "basic",
     "hasDetailedAnatomy": false,
     "punctureMethod": "斜刺または平刺 0.3〜0.5寸（肋骨上縁に沿わせる）。直刺深刺による胸膜・肺実質穿刺（気胸）を厳禁。",
@@ -8808,7 +8808,7 @@ export const ACUPOINTS_MASTER: AcupointMaster[] = [
     "categories": [
       "交会穴"
     ],
-    "clinicalNote": "「胆は中正の官、決断を出だす」。肝胆の気機を疏通して側頭部痛や肋間神経痛、下肢外側の運動障害・坐骨神経痛を治療する。",
+    "clinicalNote": "「胆は中正の官、決断を出だす」と古典で言われます。伝統的には、肝胆の気の巡りの考え方で、側頭部痛や肋間神経痛、下肢外側の運動の障害などと結びつけて語られてきました。",
     "status": "basic",
     "hasDetailedAnatomy": false,
     "punctureMethod": "斜刺または平刺 0.3〜0.5寸（肋骨上縁に沿わせる）。直刺深刺による胸膜・肺実質穿刺（気胸）を厳禁。",
@@ -8839,7 +8839,7 @@ export const ACUPOINTS_MASTER: AcupointMaster[] = [
     "categories": [
       "胆の募穴"
     ],
-    "clinicalNote": "「胆は中正の官、決断を出だす」。肝胆の気機を疏通して側頭部痛や肋間神経痛、下肢外側の運動障害・坐骨神経痛を治療する。",
+    "clinicalNote": "「胆は中正の官、決断を出だす」と古典で言われます。伝統的には、肝胆の気の巡りの考え方で、側頭部痛や肋間神経痛、下肢外側の運動の障害などと結びつけて語られてきました。",
     "status": "basic",
     "hasDetailedAnatomy": false,
     "punctureMethod": "直刺 0.8〜1.5寸。膀胱充満時は排尿後に取穴し、子宮・腸管への過刺を避ける。",
@@ -8872,7 +8872,7 @@ export const ACUPOINTS_MASTER: AcupointMaster[] = [
     "categories": [
       "腎の募穴"
     ],
-    "clinicalNote": "「胆は中正の官、決断を出だす」。肝胆の気機を疏通して側頭部痛や肋間神経痛、下肢外側の運動障害・坐骨神経痛を治療する。",
+    "clinicalNote": "「胆は中正の官、決断を出だす」と古典で言われます。伝統的には、肝胆の気の巡りの考え方で、側頭部痛や肋間神経痛、下肢外側の運動の障害などと結びつけて語られてきました。",
     "status": "basic",
     "hasDetailedAnatomy": false,
     "punctureMethod": "斜刺 0.3〜0.5寸（脊柱方向の内下方へ向けて刺入）。直刺深刺による気胸・肋膜損傷を厳禁。",
@@ -8905,7 +8905,7 @@ export const ACUPOINTS_MASTER: AcupointMaster[] = [
     "categories": [
       "交会穴（帯脈）"
     ],
-    "clinicalNote": "「胆は中正の官、決断を出だす」。肝胆の気機を疏通して側頭部痛や肋間神経痛、下肢外側の運動障害・坐骨神経痛を治療する。",
+    "clinicalNote": "「胆は中正の官、決断を出だす」と古典で言われます。伝統的には、肝胆の気の巡りの考え方で、側頭部痛や肋間神経痛、下肢外側の運動の障害などと結びつけて語られてきました。",
     "status": "basic",
     "hasDetailedAnatomy": false,
     "punctureMethod": "直刺 0.8〜1.5寸。膀胱充満時は排尿後に取穴し、子宮・腸管への過刺を避ける。",
@@ -8938,7 +8938,7 @@ export const ACUPOINTS_MASTER: AcupointMaster[] = [
     "categories": [
       "交会穴（帯脈）"
     ],
-    "clinicalNote": "「胆は中正の官、決断を出だす」。肝胆の気機を疏通して側頭部痛や肋間神経痛、下肢外側の運動障害・坐骨神経痛を治療する。",
+    "clinicalNote": "「胆は中正の官、決断を出だす」と古典で言われます。伝統的には、肝胆の気の巡りの考え方で、側頭部痛や肋間神経痛、下肢外側の運動の障害などと結びつけて語られてきました。",
     "status": "basic",
     "hasDetailedAnatomy": false,
     "punctureMethod": "直刺 0.8〜1.5寸。膀胱充満時は排尿後に取穴し、子宮・腸管への過刺を避ける。",
@@ -8971,7 +8971,7 @@ export const ACUPOINTS_MASTER: AcupointMaster[] = [
     "categories": [
       "交会穴（帯脈）"
     ],
-    "clinicalNote": "「胆は中正の官、決断を出だす」。肝胆の気機を疏通して側頭部痛や肋間神経痛、下肢外側の運動障害・坐骨神経痛を治療する。",
+    "clinicalNote": "「胆は中正の官、決断を出だす」と古典で言われます。伝統的には、肝胆の気の巡りの考え方で、側頭部痛や肋間神経痛、下肢外側の運動の障害などと結びつけて語られてきました。",
     "status": "basic",
     "hasDetailedAnatomy": false,
     "punctureMethod": "直刺 0.8〜1.5寸。膀胱充満時は排尿後に取穴し、子宮・腸管への過刺を避ける。",
@@ -9004,7 +9004,7 @@ export const ACUPOINTS_MASTER: AcupointMaster[] = [
     "categories": [
       "交会穴"
     ],
-    "clinicalNote": "「胆は中正の官、決断を出だす」。肝胆の気機を疏通して側頭部痛や肋間神経痛、下肢外側の運動障害・坐骨神経痛を治療する。",
+    "clinicalNote": "「胆は中正の官、決断を出だす」と古典で言われます。伝統的には、肝胆の気の巡りの考え方で、側頭部痛や肋間神経痛、下肢外側の運動の障害などと結びつけて語られてきました。",
     "status": "basic",
     "hasDetailedAnatomy": false,
     "punctureMethod": "直刺 0.8〜1.5寸。",
@@ -9036,7 +9036,7 @@ export const ACUPOINTS_MASTER: AcupointMaster[] = [
     "categories": [
       "交会穴"
     ],
-    "clinicalNote": "「胆は中正の官、決断を出だす」。肝胆の気機を疏通して側頭部痛や肋間神経痛、下肢外側の運動障害・坐骨神経痛を治療する。",
+    "clinicalNote": "「胆は中正の官、決断を出だす」と古典で言われます。伝統的には、肝胆の気の巡りの考え方で、側頭部痛や肋間神経痛、下肢外側の運動の障害などと結びつけて語られてきました。",
     "status": "basic",
     "hasDetailedAnatomy": false,
     "punctureMethod": "直刺 1.5〜2.5寸。坐骨神経に達すると下肢末端へ放散する得気（電撃感）が得られる。",
@@ -9067,7 +9067,7 @@ export const ACUPOINTS_MASTER: AcupointMaster[] = [
       "坐骨神経痛・股関節痛・外側大腿痛"
     ],
     "categories": [],
-    "clinicalNote": "「胆は中正の官、決断を出だす」。肝胆の気機を疏通して側頭部痛や肋間神経痛、下肢外側の運動障害・坐骨神経痛を治療する。",
+    "clinicalNote": "「胆は中正の官、決断を出だす」と古典で言われます。伝統的には、肝胆の気の巡りの考え方で、側頭部痛や肋間神経痛、下肢外側の運動の障害などと結びつけて語られてきました。",
     "status": "basic",
     "hasDetailedAnatomy": false,
     "punctureMethod": "直刺 0.8〜1.5寸。",
@@ -9098,7 +9098,7 @@ export const ACUPOINTS_MASTER: AcupointMaster[] = [
       "坐骨神経痛・股関節痛・外側大腿痛"
     ],
     "categories": [],
-    "clinicalNote": "「胆は中正の官、決断を出だす」。肝胆の気機を疏通して側頭部痛や肋間神経痛、下肢外側の運動障害・坐骨神経痛を治療する。",
+    "clinicalNote": "「胆は中正の官、決断を出だす」と古典で言われます。伝統的には、肝胆の気の巡りの考え方で、側頭部痛や肋間神経痛、下肢外側の運動の障害などと結びつけて語られてきました。",
     "status": "basic",
     "hasDetailedAnatomy": false,
     "punctureMethod": "直刺 0.8〜1.5寸。",
@@ -9129,7 +9129,7 @@ export const ACUPOINTS_MASTER: AcupointMaster[] = [
       "坐骨神経痛・股関節痛・外側大腿痛"
     ],
     "categories": [],
-    "clinicalNote": "「胆は中正の官、決断を出だす」。肝胆の気機を疏通して側頭部痛や肋間神経痛、下肢外側の運動障害・坐骨神経痛を治療する。",
+    "clinicalNote": "「胆は中正の官、決断を出だす」と古典で言われます。伝統的には、肝胆の気の巡りの考え方で、側頭部痛や肋間神経痛、下肢外側の運動の障害などと結びつけて語られてきました。",
     "status": "basic",
     "hasDetailedAnatomy": false,
     "punctureMethod": "直刺 0.8〜1.5寸。",
@@ -9163,7 +9163,7 @@ export const ACUPOINTS_MASTER: AcupointMaster[] = [
       "胆の下合穴",
       "八会穴（筋会）"
     ],
-    "clinicalNote": "全身の筋・腱・筋膜の運動器疾患を統括する「筋会」。肝胆の気機を疏通させる名穴で、太衝と組み合わせることで自律神経の過剰緊張と側腹部の張り・筋膜緊張を同時に解放する。",
+    "clinicalNote": "「筋会」と呼ばれる八会穴の一つです。伝統的には、筋や腱の状態、肝胆の気の巡りと結びつけ、太衝と組み合わせて取り上げられてきました。",
     "status": "published",
     "hasDetailedAnatomy": false,
     "fiveElementsCategory": "合土穴",
@@ -9197,7 +9197,7 @@ export const ACUPOINTS_MASTER: AcupointMaster[] = [
     "categories": [
       "陽維脈の郄穴"
     ],
-    "clinicalNote": "「胆は中正の官、決断を出だす」。肝胆の気機を疏通して側頭部痛や肋間神経痛、下肢外側の運動障害・坐骨神経痛を治療する。",
+    "clinicalNote": "「胆は中正の官、決断を出だす」と古典で言われます。伝統的には、肝胆の気の巡りの考え方で、側頭部痛や肋間神経痛、下肢外側の運動の障害などと結びつけて語られてきました。",
     "status": "basic",
     "hasDetailedAnatomy": false,
     "punctureMethod": "直刺 0.8〜1.5寸。",
@@ -9230,7 +9230,7 @@ export const ACUPOINTS_MASTER: AcupointMaster[] = [
     "categories": [
       "郄穴"
     ],
-    "clinicalNote": "「胆は中正の官、決断を出だす」。肝胆の気機を疏通して側頭部痛や肋間神経痛、下肢外側の運動障害・坐骨神経痛を治療する。",
+    "clinicalNote": "「胆は中正の官、決断を出だす」と古典で言われます。伝統的には、肝胆の気の巡りの考え方で、側頭部痛や肋間神経痛、下肢外側の運動の障害などと結びつけて語られてきました。",
     "status": "basic",
     "hasDetailedAnatomy": false,
     "punctureMethod": "直刺 0.8〜1.5寸。",
@@ -9260,7 +9260,7 @@ export const ACUPOINTS_MASTER: AcupointMaster[] = [
     "categories": [
       "絡穴"
     ],
-    "clinicalNote": "「胆は中正の官、決断を出だす」。肝胆の気機を疏通して側頭部痛や肋間神経痛、下肢外側の運動障害・坐骨神経痛を治療する。",
+    "clinicalNote": "「胆は中正の官、決断を出だす」と古典で言われます。伝統的には、肝胆の気の巡りの考え方で、側頭部痛や肋間神経痛、下肢外側の運動の障害などと結びつけて語られてきました。",
     "status": "basic",
     "hasDetailedAnatomy": false,
     "punctureMethod": "直刺 0.8〜1.5寸。",
@@ -9293,7 +9293,7 @@ export const ACUPOINTS_MASTER: AcupointMaster[] = [
     "categories": [
       "経火穴"
     ],
-    "clinicalNote": "「胆は中正の官、決断を出だす」。肝胆の気機を疏通して側頭部痛や肋間神経痛、下肢外側の運動障害・坐骨神経痛を治療する。",
+    "clinicalNote": "「胆は中正の官、決断を出だす」と古典で言われます。伝統的には、肝胆の気の巡りの考え方で、側頭部痛や肋間神経痛、下肢外側の運動の障害などと結びつけて語られてきました。",
     "status": "basic",
     "hasDetailedAnatomy": false,
     "fiveElementsCategory": "経火穴",
@@ -9325,7 +9325,7 @@ export const ACUPOINTS_MASTER: AcupointMaster[] = [
     "categories": [
       "八会穴（髄会）"
     ],
-    "clinicalNote": "「胆は中正の官、決断を出だす」。肝胆の気機を疏通して側頭部痛や肋間神経痛、下肢外側の運動障害・坐骨神経痛を治療する。",
+    "clinicalNote": "「胆は中正の官、決断を出だす」と古典で言われます。伝統的には、肝胆の気の巡りの考え方で、側頭部痛や肋間神経痛、下肢外側の運動の障害などと結びつけて語られてきました。",
     "status": "basic",
     "hasDetailedAnatomy": false,
     "punctureMethod": "直刺 0.8〜1.5寸。",
@@ -9354,7 +9354,7 @@ export const ACUPOINTS_MASTER: AcupointMaster[] = [
     "categories": [
       "原穴"
     ],
-    "clinicalNote": "「胆は中正の官、決断を出だす」。肝胆の気機を疏通して側頭部痛や肋間神経痛、下肢外側の運動障害・坐骨神経痛を治療する。",
+    "clinicalNote": "「胆は中正の官、決断を出だす」と古典で言われます。伝統的には、肝胆の気の巡りの考え方で、側頭部痛や肋間神経痛、下肢外側の運動の障害などと結びつけて語られてきました。",
     "status": "basic",
     "hasDetailedAnatomy": false,
     "fiveElementsCategory": "原穴",
@@ -9390,7 +9390,7 @@ export const ACUPOINTS_MASTER: AcupointMaster[] = [
       "八脈交会穴（帯脈）",
       "八脈交会穴（帯脈に通ず）"
     ],
-    "clinicalNote": "「胆は中正の官、決断を出だす」。肝胆の気機を疏通して側頭部痛や肋間神経痛、下肢外側の運動障害・坐骨神経痛を治療する。",
+    "clinicalNote": "「胆は中正の官、決断を出だす」と古典で言われます。伝統的には、肝胆の気の巡りの考え方で、側頭部痛や肋間神経痛、下肢外側の運動の障害などと結びつけて語られてきました。",
     "status": "basic",
     "hasDetailedAnatomy": false,
     "fiveElementsCategory": "兪木穴",
@@ -9422,7 +9422,7 @@ export const ACUPOINTS_MASTER: AcupointMaster[] = [
       "坐骨神経痛・股関節痛・外側大腿痛"
     ],
     "categories": [],
-    "clinicalNote": "「胆は中正の官、決断を出だす」。肝胆の気機を疏通して側頭部痛や肋間神経痛、下肢外側の運動障害・坐骨神経痛を治療する。",
+    "clinicalNote": "「胆は中正の官、決断を出だす」と古典で言われます。伝統的には、肝胆の気の巡りの考え方で、側頭部痛や肋間神経痛、下肢外側の運動の障害などと結びつけて語られてきました。",
     "status": "basic",
     "hasDetailedAnatomy": false,
     "punctureMethod": "直刺または斜刺 0.3〜0.5寸。",
@@ -9455,7 +9455,7 @@ export const ACUPOINTS_MASTER: AcupointMaster[] = [
     "categories": [
       "滎水穴"
     ],
-    "clinicalNote": "「胆は中正の官、決断を出だす」。肝胆の気機を疏通して側頭部痛や肋間神経痛、下肢外側の運動障害・坐骨神経痛を治療する。",
+    "clinicalNote": "「胆は中正の官、決断を出だす」と古典で言われます。伝統的には、肝胆の気の巡りの考え方で、側頭部痛や肋間神経痛、下肢外側の運動の障害などと結びつけて語られてきました。",
     "status": "basic",
     "hasDetailedAnatomy": false,
     "fiveElementsCategory": "滎水穴",
@@ -9485,7 +9485,7 @@ export const ACUPOINTS_MASTER: AcupointMaster[] = [
     "categories": [
       "井金穴"
     ],
-    "clinicalNote": "「胆は中正の官、決断を出だす」。肝胆の気機を疏通して側頭部痛や肋間神経痛、下肢外側の運動障害・坐骨神経痛を治療する。",
+    "clinicalNote": "「胆は中正の官、決断を出だす」と古典で言われます。伝統的には、肝胆の気の巡りの考え方で、側頭部痛や肋間神経痛、下肢外側の運動の障害などと結びつけて語られてきました。",
     "status": "basic",
     "hasDetailedAnatomy": false,
     "fiveElementsCategory": "井金穴",
@@ -9515,7 +9515,7 @@ export const ACUPOINTS_MASTER: AcupointMaster[] = [
     "categories": [
       "井木穴"
     ],
-    "clinicalNote": "「肝は疏泄を主どり、条達を喜ぶ」。ストレスによる気滞・血瘀を散らし、情緒の安定、筋の痙攣緩和、眼病および婦人科疾患に卓効を示す。",
+    "clinicalNote": "「肝は疏泄を主どり、条達を喜ぶ」と古典で言われます。伝統的には、ストレスによる気滞・血瘀の考え方と結びつけ、情緒や筋の痙攣、目や婦人科の症状を整理するときに取り上げられてきました。",
     "status": "basic",
     "hasDetailedAnatomy": false,
     "fiveElementsCategory": "井木穴",
@@ -9546,7 +9546,7 @@ export const ACUPOINTS_MASTER: AcupointMaster[] = [
       "滎火穴",
       "滎火穴（子穴・瀉穴）"
     ],
-    "clinicalNote": "肝経の滎火穴であり、「実すれば其の子を瀉す」の原則に基づき、燃え上がる肝火（興奮・高血圧・目の充血・激しい頭痛）を強力に鎮静化する瀉火の特効穴。",
+    "clinicalNote": "肝経の滎火穴です。「実すれば其の子を瀉す」という古典の原則と結びつけ、肝火（目の充血や激しい頭痛など）の考え方で取り上げられてきました。",
     "status": "published",
     "hasDetailedAnatomy": false,
     "fiveElementsCategory": "滎火穴",
@@ -9583,7 +9583,7 @@ export const ACUPOINTS_MASTER: AcupointMaster[] = [
       "輸土穴",
       "四関穴"
     ],
-    "clinicalNote": "肝気の鬱結（ストレスによる滞り）を疏通させる名穴。現代人の交感神経優位・ストレス性疾患において、合谷と併用する「開四関」は気の巡りを整える基幹処方。",
+    "clinicalNote": "伝統的には、肝気の鬱結（ストレスによる滞り）の考え方と結びつけて語られてきたツボです。合谷と組み合わせた「開四関」は古典から知られます。",
     "caution": "刺激が強すぎると迷走神経反射を起こしやすいため、やさしい押圧から始める。",
     "status": "published",
     "hasDetailedAnatomy": false,
@@ -9628,7 +9628,7 @@ export const ACUPOINTS_MASTER: AcupointMaster[] = [
     "categories": [
       "経金穴"
     ],
-    "clinicalNote": "「肝は疏泄を主どり、条達を喜ぶ」。ストレスによる気滞・血瘀を散らし、情緒の安定、筋の痙攣緩和、眼病および婦人科疾患に卓効を示す。",
+    "clinicalNote": "「肝は疏泄を主どり、条達を喜ぶ」と古典で言われます。伝統的には、ストレスによる気滞・血瘀の考え方と結びつけ、情緒や筋の痙攣、目や婦人科の症状を整理するときに取り上げられてきました。",
     "status": "basic",
     "hasDetailedAnatomy": false,
     "fiveElementsCategory": "経金穴",
@@ -9661,7 +9661,7 @@ export const ACUPOINTS_MASTER: AcupointMaster[] = [
     "categories": [
       "絡穴"
     ],
-    "clinicalNote": "「肝は疏泄を主どり、条達を喜ぶ」。ストレスによる気滞・血瘀を散らし、情緒の安定、筋の痙攣緩和、眼病および婦人科疾患に卓効を示す。",
+    "clinicalNote": "「肝は疏泄を主どり、条達を喜ぶ」と古典で言われます。伝統的には、ストレスによる気滞・血瘀の考え方と結びつけ、情緒や筋の痙攣、目や婦人科の症状を整理するときに取り上げられてきました。",
     "status": "basic",
     "hasDetailedAnatomy": false,
     "punctureMethod": "直刺 0.8〜1.5寸。",
@@ -9694,7 +9694,7 @@ export const ACUPOINTS_MASTER: AcupointMaster[] = [
     "categories": [
       "郄穴"
     ],
-    "clinicalNote": "「肝は疏泄を主どり、条達を喜ぶ」。ストレスによる気滞・血瘀を散らし、情緒の安定、筋の痙攣緩和、眼病および婦人科疾患に卓効を示す。",
+    "clinicalNote": "「肝は疏泄を主どり、条達を喜ぶ」と古典で言われます。伝統的には、ストレスによる気滞・血瘀の考え方と結びつけ、情緒や筋の痙攣、目や婦人科の症状を整理するときに取り上げられてきました。",
     "status": "basic",
     "hasDetailedAnatomy": false,
     "punctureMethod": "直刺 0.8〜1.5寸。",
@@ -9725,7 +9725,7 @@ export const ACUPOINTS_MASTER: AcupointMaster[] = [
       "下腹部痛・陰部痛・ヘルニア"
     ],
     "categories": [],
-    "clinicalNote": "「肝は疏泄を主どり、条達を喜ぶ」。ストレスによる気滞・血瘀を散らし、情緒の安定、筋の痙攣緩和、眼病および婦人科疾患に卓効を示す。",
+    "clinicalNote": "「肝は疏泄を主どり、条達を喜ぶ」と古典で言われます。伝統的には、ストレスによる気滞・血瘀の考え方と結びつけ、情緒や筋の痙攣、目や婦人科の症状を整理するときに取り上げられてきました。",
     "status": "basic",
     "hasDetailedAnatomy": false,
     "punctureMethod": "直刺 0.8〜1.5寸。",
@@ -9757,7 +9757,7 @@ export const ACUPOINTS_MASTER: AcupointMaster[] = [
     "categories": [
       "合水穴"
     ],
-    "clinicalNote": "「肝は疏泄を主どり、条達を喜ぶ」。ストレスによる気滞・血瘀を散らし、情緒の安定、筋の痙攣緩和、眼病および婦人科疾患に卓効を示す。",
+    "clinicalNote": "「肝は疏泄を主どり、条達を喜ぶ」と古典で言われます。伝統的には、ストレスによる気滞・血瘀の考え方と結びつけ、情緒や筋の痙攣、目や婦人科の症状を整理するときに取り上げられてきました。",
     "status": "basic",
     "hasDetailedAnatomy": false,
     "fiveElementsCategory": "合水穴",
@@ -9789,7 +9789,7 @@ export const ACUPOINTS_MASTER: AcupointMaster[] = [
       "下腹部痛・陰部痛・ヘルニア"
     ],
     "categories": [],
-    "clinicalNote": "「肝は疏泄を主どり、条達を喜ぶ」。ストレスによる気滞・血瘀を散らし、情緒の安定、筋の痙攣緩和、眼病および婦人科疾患に卓効を示す。",
+    "clinicalNote": "「肝は疏泄を主どり、条達を喜ぶ」と古典で言われます。伝統的には、ストレスによる気滞・血瘀の考え方と結びつけ、情緒や筋の痙攣、目や婦人科の症状を整理するときに取り上げられてきました。",
     "status": "basic",
     "hasDetailedAnatomy": false,
     "punctureMethod": "直刺 0.8〜1.5寸。",
@@ -9820,7 +9820,7 @@ export const ACUPOINTS_MASTER: AcupointMaster[] = [
       "下腹部痛・陰部痛・ヘルニア"
     ],
     "categories": [],
-    "clinicalNote": "「肝は疏泄を主どり、条達を喜ぶ」。ストレスによる気滞・血瘀を散らし、情緒の安定、筋の痙攣緩和、眼病および婦人科疾患に卓効を示す。",
+    "clinicalNote": "「肝は疏泄を主どり、条達を喜ぶ」と古典で言われます。伝統的には、ストレスによる気滞・血瘀の考え方と結びつけ、情緒や筋の痙攣、目や婦人科の症状を整理するときに取り上げられてきました。",
     "status": "basic",
     "hasDetailedAnatomy": false,
     "punctureMethod": "直刺 0.8〜1.5寸。",
@@ -9851,7 +9851,7 @@ export const ACUPOINTS_MASTER: AcupointMaster[] = [
       "下腹部痛・陰部痛・ヘルニア"
     ],
     "categories": [],
-    "clinicalNote": "「肝は疏泄を主どり、条達を喜ぶ」。ストレスによる気滞・血瘀を散らし、情緒の安定、筋の痙攣緩和、眼病および婦人科疾患に卓効を示す。",
+    "clinicalNote": "「肝は疏泄を主どり、条達を喜ぶ」と古典で言われます。伝統的には、ストレスによる気滞・血瘀の考え方と結びつけ、情緒や筋の痙攣、目や婦人科の症状を整理するときに取り上げられてきました。",
     "status": "basic",
     "hasDetailedAnatomy": false,
     "punctureMethod": "直刺 0.8〜1.5寸。",
@@ -9882,7 +9882,7 @@ export const ACUPOINTS_MASTER: AcupointMaster[] = [
       "下腹部痛・陰部痛・ヘルニア"
     ],
     "categories": [],
-    "clinicalNote": "「肝は疏泄を主どり、条達を喜ぶ」。ストレスによる気滞・血瘀を散らし、情緒の安定、筋の痙攣緩和、眼病および婦人科疾患に卓効を示す。",
+    "clinicalNote": "「肝は疏泄を主どり、条達を喜ぶ」と古典で言われます。伝統的には、ストレスによる気滞・血瘀の考え方と結びつけ、情緒や筋の痙攣、目や婦人科の症状を整理するときに取り上げられてきました。",
     "status": "basic",
     "hasDetailedAnatomy": false,
     "punctureMethod": "直刺 0.8〜1.5寸。膀胱充満時は排尿後に取穴し、子宮・腸管への過刺を避ける。",
@@ -9915,7 +9915,7 @@ export const ACUPOINTS_MASTER: AcupointMaster[] = [
       "脾の募穴",
       "八会穴（臓会）"
     ],
-    "clinicalNote": "「肝は疏泄を主どり、条達を喜ぶ」。ストレスによる気滞・血瘀を散らし、情緒の安定、筋の痙攣緩和、眼病および婦人科疾患に卓効を示す。",
+    "clinicalNote": "「肝は疏泄を主どり、条達を喜ぶ」と古典で言われます。伝統的には、ストレスによる気滞・血瘀の考え方と結びつけ、情緒や筋の痙攣、目や婦人科の症状を整理するときに取り上げられてきました。",
     "status": "basic",
     "hasDetailedAnatomy": false,
     "punctureMethod": "直刺 0.8〜1.2寸。肝脾腫大がないか触診で確認し、腹壁厚に応じて深度を調整。",
@@ -9947,7 +9947,7 @@ export const ACUPOINTS_MASTER: AcupointMaster[] = [
     "categories": [
       "肝の募穴"
     ],
-    "clinicalNote": "「肝は疏泄を主どり、条達を喜ぶ」。ストレスによる気滞・血瘀を散らし、情緒の安定、筋の痙攣緩和、眼病および婦人科疾患に卓効を示す。",
+    "clinicalNote": "「肝は疏泄を主どり、条達を喜ぶ」と古典で言われます。伝統的には、ストレスによる気滞・血瘀の考え方と結びつけ、情緒や筋の痙攣、目や婦人科の症状を整理するときに取り上げられてきました。",
     "status": "basic",
     "hasDetailedAnatomy": false,
     "punctureMethod": "斜刺または平刺 0.3〜0.5寸（肋骨上縁に沿わせる）。直刺深刺による胸膜・肺実質穿刺（気胸）を厳禁。",
@@ -9979,7 +9979,7 @@ export const ACUPOINTS_MASTER: AcupointMaster[] = [
     "categories": [
       "督脈の絡穴"
     ],
-    "clinicalNote": "「督脈は陽脈の海」。全身の陽気を統括して脳・脊髄を滋養し、背部痛、精神疾患、虚脱状態からの意識覚醒を促す。",
+    "clinicalNote": "「督脈は陽脈の海」と古典で言われます。伝統的には、全身の陽気を統括する道筋とされ、背中の痛みなどと結びつけて取り上げられてきました。",
     "status": "basic",
     "hasDetailedAnatomy": false,
     "punctureMethod": "直刺 1.0〜1.8寸。重だるい酸脹感を臀部・下肢へ放散させる。",
@@ -10008,7 +10008,7 @@ export const ACUPOINTS_MASTER: AcupointMaster[] = [
       "経脈の気血鬱滞"
     ],
     "categories": [],
-    "clinicalNote": "「督脈は陽脈の海」。全身の陽気を統括して脳・脊髄を滋養し、背部痛、精神疾患、虚脱状態からの意識覚醒を促す。",
+    "clinicalNote": "「督脈は陽脈の海」と古典で言われます。伝統的には、全身の陽気を統括する道筋とされ、背中の痛みなどと結びつけて取り上げられてきました。",
     "status": "basic",
     "hasDetailedAnatomy": false,
     "punctureMethod": "直刺 1.0〜1.8寸。重だるい酸脹感を臀部・下肢へ放散させる。",
@@ -10037,7 +10037,7 @@ export const ACUPOINTS_MASTER: AcupointMaster[] = [
       "経脈の気血鬱滞"
     ],
     "categories": [],
-    "clinicalNote": "「督脈は陽脈の海」。全身の陽気を統括して脳・脊髄を滋養し、背部痛、精神疾患、虚脱状態からの意識覚醒を促す。",
+    "clinicalNote": "「督脈は陽脈の海」と古典で言われます。伝統的には、全身の陽気を統括する道筋とされ、背中の痛みなどと結びつけて取り上げられてきました。",
     "status": "basic",
     "hasDetailedAnatomy": false,
     "punctureMethod": "直刺 1.0〜1.8寸。重だるい酸脹感を臀部・下肢へ放散させる。",
@@ -10070,7 +10070,7 @@ export const ACUPOINTS_MASTER: AcupointMaster[] = [
     "categories": [
       "督脈の要穴"
     ],
-    "clinicalNote": "生命の門（火）であり、全身の温熱・代謝の根源である命門の火を司る。関元と併せて温灸を施すことで、真寒仮熱や重度の陽虚状態を回復させる最重要穴。",
+    "clinicalNote": "「生命の門」と書くツボで、伝統的には体の温かさの根源（命門の火）と結びつけられます。関元と併せてお灸で取り上げられる例が知られます。",
     "status": "published",
     "hasDetailedAnatomy": false,
     "punctureMethod": "直刺 1.0〜1.8寸。重だるい酸脹感を臀部・下肢へ放散させる。",
@@ -10099,7 +10099,7 @@ export const ACUPOINTS_MASTER: AcupointMaster[] = [
       "経脈の気血鬱滞"
     ],
     "categories": [],
-    "clinicalNote": "「督脈は陽脈の海」。全身の陽気を統括して脳・脊髄を滋養し、背部痛、精神疾患、虚脱状態からの意識覚醒を促す。",
+    "clinicalNote": "「督脈は陽脈の海」と古典で言われます。伝統的には、全身の陽気を統括する道筋とされ、背中の痛みなどと結びつけて取り上げられてきました。",
     "status": "basic",
     "hasDetailedAnatomy": false,
     "punctureMethod": "直刺 1.0〜1.8寸。重だるい酸脹感を臀部・下肢へ放散させる。",
@@ -10128,7 +10128,7 @@ export const ACUPOINTS_MASTER: AcupointMaster[] = [
       "経脈の気血鬱滞"
     ],
     "categories": [],
-    "clinicalNote": "「督脈は陽脈の海」。全身の陽気を統括して脳・脊髄を滋養し、背部痛、精神疾患、虚脱状態からの意識覚醒を促す。",
+    "clinicalNote": "「督脈は陽脈の海」と古典で言われます。伝統的には、全身の陽気を統括する道筋とされ、背中の痛みなどと結びつけて取り上げられてきました。",
     "status": "basic",
     "hasDetailedAnatomy": false,
     "punctureMethod": "斜刺 0.3〜0.5寸（脊柱方向の内下方へ向けて刺入）。直刺深刺による気胸・肋膜損傷を厳禁。",
@@ -10157,7 +10157,7 @@ export const ACUPOINTS_MASTER: AcupointMaster[] = [
       "経脈の気血鬱滞"
     ],
     "categories": [],
-    "clinicalNote": "「督脈は陽脈の海」。全身の陽気を統括して脳・脊髄を滋養し、背部痛、精神疾患、虚脱状態からの意識覚醒を促す。",
+    "clinicalNote": "「督脈は陽脈の海」と古典で言われます。伝統的には、全身の陽気を統括する道筋とされ、背中の痛みなどと結びつけて取り上げられてきました。",
     "status": "basic",
     "hasDetailedAnatomy": false,
     "punctureMethod": "斜刺 0.3〜0.5寸（脊柱方向の内下方へ向けて刺入）。直刺深刺による気胸・肋膜損傷を厳禁。",
@@ -10186,7 +10186,7 @@ export const ACUPOINTS_MASTER: AcupointMaster[] = [
       "経脈の気血鬱滞"
     ],
     "categories": [],
-    "clinicalNote": "「督脈は陽脈の海」。全身の陽気を統括して脳・脊髄を滋養し、背部痛、精神疾患、虚脱状態からの意識覚醒を促す。",
+    "clinicalNote": "「督脈は陽脈の海」と古典で言われます。伝統的には、全身の陽気を統括する道筋とされ、背中の痛みなどと結びつけて取り上げられてきました。",
     "status": "basic",
     "hasDetailedAnatomy": false,
     "punctureMethod": "斜刺 0.3〜0.5寸（脊柱方向の内下方へ向けて刺入）。直刺深刺による気胸・肋膜損傷を厳禁。",
@@ -10215,7 +10215,7 @@ export const ACUPOINTS_MASTER: AcupointMaster[] = [
       "経脈の気血鬱滞"
     ],
     "categories": [],
-    "clinicalNote": "「督脈は陽脈の海」。全身の陽気を統括して脳・脊髄を滋養し、背部痛、精神疾患、虚脱状態からの意識覚醒を促す。",
+    "clinicalNote": "「督脈は陽脈の海」と古典で言われます。伝統的には、全身の陽気を統括する道筋とされ、背中の痛みなどと結びつけて取り上げられてきました。",
     "status": "basic",
     "hasDetailedAnatomy": false,
     "punctureMethod": "斜刺 0.3〜0.5寸（脊柱方向の内下方へ向けて刺入）。直刺深刺による気胸・肋膜損傷を厳禁。",
@@ -10244,7 +10244,7 @@ export const ACUPOINTS_MASTER: AcupointMaster[] = [
       "経脈の気血鬱滞"
     ],
     "categories": [],
-    "clinicalNote": "「督脈は陽脈の海」。全身の陽気を統括して脳・脊髄を滋養し、背部痛、精神疾患、虚脱状態からの意識覚醒を促す。",
+    "clinicalNote": "「督脈は陽脈の海」と古典で言われます。伝統的には、全身の陽気を統括する道筋とされ、背中の痛みなどと結びつけて取り上げられてきました。",
     "status": "basic",
     "hasDetailedAnatomy": false,
     "punctureMethod": "斜刺 0.3〜0.5寸（脊柱方向の内下方へ向けて刺入）。直刺深刺による気胸・肋膜損傷を厳禁。",
@@ -10273,7 +10273,7 @@ export const ACUPOINTS_MASTER: AcupointMaster[] = [
       "経脈の気血鬱滞"
     ],
     "categories": [],
-    "clinicalNote": "「督脈は陽脈の海」。全身の陽気を統括して脳・脊髄を滋養し、背部痛、精神疾患、虚脱状態からの意識覚醒を促す。",
+    "clinicalNote": "「督脈は陽脈の海」と古典で言われます。伝統的には、全身の陽気を統括する道筋とされ、背中の痛みなどと結びつけて取り上げられてきました。",
     "status": "basic",
     "hasDetailedAnatomy": false,
     "punctureMethod": "斜刺 0.3〜0.5寸（脊柱方向の内下方へ向けて刺入）。直刺深刺による気胸・肋膜損傷を厳禁。",
@@ -10302,7 +10302,7 @@ export const ACUPOINTS_MASTER: AcupointMaster[] = [
       "経脈の気血鬱滞"
     ],
     "categories": [],
-    "clinicalNote": "「督脈は陽脈の海」。全身の陽気を統括して脳・脊髄を滋養し、背部痛、精神疾患、虚脱状態からの意識覚醒を促す。",
+    "clinicalNote": "「督脈は陽脈の海」と古典で言われます。伝統的には、全身の陽気を統括する道筋とされ、背中の痛みなどと結びつけて取り上げられてきました。",
     "status": "basic",
     "hasDetailedAnatomy": false,
     "punctureMethod": "斜刺 0.3〜0.5寸（脊柱方向の内下方へ向けて刺入）。直刺深刺による気胸・肋膜損傷を厳禁。",
@@ -10333,7 +10333,7 @@ export const ACUPOINTS_MASTER: AcupointMaster[] = [
     "categories": [
       "交会穴"
     ],
-    "clinicalNote": "「督脈は陽脈の海」。全身の陽気を統括して脳・脊髄を滋養し、背部痛、精神疾患、虚脱状態からの意識覚醒を促す。",
+    "clinicalNote": "「督脈は陽脈の海」と古典で言われます。伝統的には、全身の陽気を統括する道筋とされ、背中の痛みなどと結びつけて取り上げられてきました。",
     "status": "basic",
     "hasDetailedAnatomy": false,
     "punctureMethod": "斜刺 0.3〜0.5寸（脊柱方向の内下方へ向けて刺入）。直刺深刺による気胸・肋膜損傷を厳禁。",
@@ -10366,7 +10366,7 @@ export const ACUPOINTS_MASTER: AcupointMaster[] = [
     "categories": [
       "交会穴（手足三陽）"
     ],
-    "clinicalNote": "「督脈は陽脈の海」。全身の陽気を統括して脳・脊髄を滋養し、背部痛、精神疾患、虚脱状態からの意識覚醒を促す。",
+    "clinicalNote": "「督脈は陽脈の海」と古典で言われます。伝統的には、全身の陽気を統括する道筋とされ、背中の痛みなどと結びつけて取り上げられてきました。",
     "status": "basic",
     "hasDetailedAnatomy": false,
     "punctureMethod": "直刺または斜刺 0.5〜1.0寸。頸動脈・椎骨動脈の拍動部を避けて刺入。",
@@ -10397,7 +10397,7 @@ export const ACUPOINTS_MASTER: AcupointMaster[] = [
     "categories": [
       "交会穴（陽維脈）"
     ],
-    "clinicalNote": "「督脈は陽脈の海」。全身の陽気を統括して脳・脊髄を滋養し、背部痛、精神疾患、虚脱状態からの意識覚醒を促す。",
+    "clinicalNote": "「督脈は陽脈の海」と古典で言われます。伝統的には、全身の陽気を統括する道筋とされ、背中の痛みなどと結びつけて取り上げられてきました。",
     "status": "basic",
     "hasDetailedAnatomy": false,
     "punctureMethod": "骨膜に沿って平刺（横刺）0.3〜0.5寸。帽状腱膜下を滑らせるように刺入。",
@@ -10429,7 +10429,7 @@ export const ACUPOINTS_MASTER: AcupointMaster[] = [
     "categories": [
       "交会穴（陽維脈）"
     ],
-    "clinicalNote": "「督脈は陽脈の海」。全身の陽気を統括して脳・脊髄を滋養し、背部痛、精神疾患、虚脱状態からの意識覚醒を促す。",
+    "clinicalNote": "「督脈は陽脈の海」と古典で言われます。伝統的には、全身の陽気を統括する道筋とされ、背中の痛みなどと結びつけて取り上げられてきました。",
     "status": "basic",
     "hasDetailedAnatomy": false,
     "punctureMethod": "伏臥位で頭部を軽度前屈させ、直刺またはわずかに下方へ向けて 0.5〜0.8寸。上方への刺入は延髄損傷の危険があるため絶対禁忌。",
@@ -10460,7 +10460,7 @@ export const ACUPOINTS_MASTER: AcupointMaster[] = [
     "categories": [
       "交会穴"
     ],
-    "clinicalNote": "「督脈は陽脈の海」。全身の陽気を統括して脳・脊髄を滋養し、背部痛、精神疾患、虚脱状態からの意識覚醒を促す。",
+    "clinicalNote": "「督脈は陽脈の海」と古典で言われます。伝統的には、全身の陽気を統括する道筋とされ、背中の痛みなどと結びつけて取り上げられてきました。",
     "status": "basic",
     "hasDetailedAnatomy": false,
     "punctureMethod": "骨膜に沿って平刺（横刺）0.3〜0.5寸。帽状腱膜下を滑らせるように刺入。",
@@ -10489,7 +10489,7 @@ export const ACUPOINTS_MASTER: AcupointMaster[] = [
       "経脈の気血鬱滞"
     ],
     "categories": [],
-    "clinicalNote": "「督脈は陽脈の海」。全身の陽気を統括して脳・脊髄を滋養し、背部痛、精神疾患、虚脱状態からの意識覚醒を促す。",
+    "clinicalNote": "「督脈は陽脈の海」と古典で言われます。伝統的には、全身の陽気を統括する道筋とされ、背中の痛みなどと結びつけて取り上げられてきました。",
     "status": "basic",
     "hasDetailedAnatomy": false,
     "punctureMethod": "骨膜に沿って平刺（横刺）0.3〜0.5寸。帽状腱膜下を滑らせるように刺入。",
@@ -10518,7 +10518,7 @@ export const ACUPOINTS_MASTER: AcupointMaster[] = [
       "経脈の気血鬱滞"
     ],
     "categories": [],
-    "clinicalNote": "「督脈は陽脈の海」。全身の陽気を統括して脳・脊髄を滋養し、背部痛、精神疾患、虚脱状態からの意識覚醒を促す。",
+    "clinicalNote": "「督脈は陽脈の海」と古典で言われます。伝統的には、全身の陽気を統括する道筋とされ、背中の痛みなどと結びつけて取り上げられてきました。",
     "status": "basic",
     "hasDetailedAnatomy": false,
     "punctureMethod": "骨膜に沿って平刺（横刺）0.3〜0.5寸。帽状腱膜下を滑らせるように刺入。",
@@ -10553,7 +10553,7 @@ export const ACUPOINTS_MASTER: AcupointMaster[] = [
       "百会",
       "諸陽の会"
     ],
-    "clinicalNote": "百の経絡が集まる頭頂の至宝穴。陽気を引き上げる（昇提陽気）とともに、亢進した頭部の熱や興奮を沈静化させる双方向の調節作用を持つ。うつ傾向や脳疲労に必須。",
+    "clinicalNote": "頭頂にあるツボで、伝統的には陽気の集まる場所と結びつけて語られてきました。気が上に集まる状態と、下に沈む状態の、どちらの文脈でも取り上げられます。",
     "status": "published",
     "hasDetailedAnatomy": false,
     "goldenPairs": [
@@ -10596,7 +10596,7 @@ export const ACUPOINTS_MASTER: AcupointMaster[] = [
       "経脈の気血鬱滞"
     ],
     "categories": [],
-    "clinicalNote": "「督脈は陽脈の海」。全身の陽気を統括して脳・脊髄を滋養し、背部痛、精神疾患、虚脱状態からの意識覚醒を促す。",
+    "clinicalNote": "「督脈は陽脈の海」と古典で言われます。伝統的には、全身の陽気を統括する道筋とされ、背中の痛みなどと結びつけて取り上げられてきました。",
     "status": "basic",
     "hasDetailedAnatomy": false,
     "punctureMethod": "骨膜に沿って平刺（横刺）0.3〜0.5寸。帽状腱膜下を滑らせるように刺入。",
@@ -10625,7 +10625,7 @@ export const ACUPOINTS_MASTER: AcupointMaster[] = [
       "経脈の気血鬱滞"
     ],
     "categories": [],
-    "clinicalNote": "「督脈は陽脈の海」。全身の陽気を統括して脳・脊髄を滋養し、背部痛、精神疾患、虚脱状態からの意識覚醒を促す。",
+    "clinicalNote": "「督脈は陽脈の海」と古典で言われます。伝統的には、全身の陽気を統括する道筋とされ、背中の痛みなどと結びつけて取り上げられてきました。",
     "status": "basic",
     "hasDetailedAnatomy": false,
     "punctureMethod": "骨膜に沿って平刺（横刺）0.3〜0.5寸。帽状腱膜下を滑らせるように刺入。",
@@ -10654,7 +10654,7 @@ export const ACUPOINTS_MASTER: AcupointMaster[] = [
       "経脈の気血鬱滞"
     ],
     "categories": [],
-    "clinicalNote": "「督脈は陽脈の海」。全身の陽気を統括して脳・脊髄を滋養し、背部痛、精神疾患、虚脱状態からの意識覚醒を促す。",
+    "clinicalNote": "「督脈は陽脈の海」と古典で言われます。伝統的には、全身の陽気を統括する道筋とされ、背中の痛みなどと結びつけて取り上げられてきました。",
     "status": "basic",
     "hasDetailedAnatomy": false,
     "punctureMethod": "骨膜に沿って平刺（横刺）0.3〜0.5寸。帽状腱膜下を滑らせるように刺入。",
@@ -10686,7 +10686,7 @@ export const ACUPOINTS_MASTER: AcupointMaster[] = [
     "categories": [
       "交会穴"
     ],
-    "clinicalNote": "「督脈は陽脈の海」。全身の陽気を統括して脳・脊髄を滋養し、背部痛、精神疾患、虚脱状態からの意識覚醒を促す。",
+    "clinicalNote": "「督脈は陽脈の海」と古典で言われます。伝統的には、全身の陽気を統括する道筋とされ、背中の痛みなどと結びつけて取り上げられてきました。",
     "status": "basic",
     "hasDetailedAnatomy": false,
     "punctureMethod": "骨膜に沿って平刺（横刺）0.3〜0.5寸。帽状腱膜下を滑らせるように刺入。",
@@ -10715,7 +10715,7 @@ export const ACUPOINTS_MASTER: AcupointMaster[] = [
       "経脈の気血鬱滞"
     ],
     "categories": [],
-    "clinicalNote": "「督脈は陽脈の海」。全身の陽気を統括して脳・脊髄を滋養し、背部痛、精神疾患、虚脱状態からの意識覚醒を促す。",
+    "clinicalNote": "「督脈は陽脈の海」と古典で言われます。伝統的には、全身の陽気を統括する道筋とされ、背中の痛みなどと結びつけて取り上げられてきました。",
     "status": "basic",
     "hasDetailedAnatomy": false,
     "punctureMethod": "斜刺または平刺 0.3〜0.5寸。顔面神経・顔面動静脈を避けて愛護的に操作。",
@@ -10747,7 +10747,7 @@ export const ACUPOINTS_MASTER: AcupointMaster[] = [
     "categories": [
       "交会穴"
     ],
-    "clinicalNote": "「督脈は陽脈の海」。全身の陽気を統括して脳・脊髄を滋養し、背部痛、精神疾患、虚脱状態からの意識覚醒を促す。",
+    "clinicalNote": "「督脈は陽脈の海」と古典で言われます。伝統的には、全身の陽気を統括する道筋とされ、背中の痛みなどと結びつけて取り上げられてきました。",
     "status": "basic",
     "hasDetailedAnatomy": false,
     "punctureMethod": "わずかに上方へ向けて斜刺 0.3〜0.5寸。強い提挿・雀啄手技で気至を得る。",
@@ -10776,7 +10776,7 @@ export const ACUPOINTS_MASTER: AcupointMaster[] = [
       "経脈の気血鬱滞"
     ],
     "categories": [],
-    "clinicalNote": "「督脈は陽脈の海」。全身の陽気を統括して脳・脊髄を滋養し、背部痛、精神疾患、虚脱状態からの意識覚醒を促す。",
+    "clinicalNote": "「督脈は陽脈の海」と古典で言われます。伝統的には、全身の陽気を統括する道筋とされ、背中の痛みなどと結びつけて取り上げられてきました。",
     "status": "basic",
     "hasDetailedAnatomy": false,
     "punctureMethod": "斜刺または平刺 0.3〜0.5寸。顔面神経・顔面動静脈を避けて愛護的に操作。",
@@ -10807,7 +10807,7 @@ export const ACUPOINTS_MASTER: AcupointMaster[] = [
     "categories": [
       "交会穴"
     ],
-    "clinicalNote": "「督脈は陽脈の海」。全身の陽気を統括して脳・脊髄を滋養し、背部痛、精神疾患、虚脱状態からの意識覚醒を促す。",
+    "clinicalNote": "「督脈は陽脈の海」と古典で言われます。伝統的には、全身の陽気を統括する道筋とされ、背中の痛みなどと結びつけて取り上げられてきました。",
     "status": "basic",
     "hasDetailedAnatomy": false,
     "punctureMethod": "斜刺または平刺 0.3〜0.5寸。顔面神経・顔面動静脈を避けて愛護的に操作。",
@@ -10838,7 +10838,7 @@ export const ACUPOINTS_MASTER: AcupointMaster[] = [
     "categories": [
       "交会穴"
     ],
-    "clinicalNote": "「任脈は陰脈の海」。全身の陰血・精液を総覧し、生殖・泌尿機能、下焦の虚冷、腹部臓腑の気血調和に中核的役割を果たす。",
+    "clinicalNote": "「任脈は陰脈の海」と古典で言われます。伝統的には、全身の陰血や精と結びつけ、生殖・泌尿の働きや下腹部の冷え、腹部の臓腑との関わりで語られてきました。",
     "status": "basic",
     "hasDetailedAnatomy": false,
     "punctureMethod": "直刺 0.8〜1.5寸。膀胱充満時は排尿後に取穴し、子宮・腸管への過刺を避ける。",
@@ -10869,7 +10869,7 @@ export const ACUPOINTS_MASTER: AcupointMaster[] = [
     "categories": [
       "交会穴"
     ],
-    "clinicalNote": "「任脈は陰脈の海」。全身の陰血・精液を総覧し、生殖・泌尿機能、下焦の虚冷、腹部臓腑の気血調和に中核的役割を果たす。",
+    "clinicalNote": "「任脈は陰脈の海」と古典で言われます。伝統的には、全身の陰血や精と結びつけ、生殖・泌尿の働きや下腹部の冷え、腹部の臓腑との関わりで語られてきました。",
     "status": "basic",
     "hasDetailedAnatomy": false,
     "punctureMethod": "直刺 0.8〜1.5寸。膀胱充満時は排尿後に取穴し、子宮・腸管への過刺を避ける。",
@@ -10901,7 +10901,7 @@ export const ACUPOINTS_MASTER: AcupointMaster[] = [
     "categories": [
       "膀胱の募穴"
     ],
-    "clinicalNote": "「任脈は陰脈の海」。全身の陰血・精液を総覧し、生殖・泌尿機能、下焦の虚冷、腹部臓腑の気血調和に中核的役割を果たす。",
+    "clinicalNote": "「任脈は陰脈の海」と古典で言われます。伝統的には、全身の陰血や精と結びつけ、生殖・泌尿の働きや下腹部の冷え、腹部の臓腑との関わりで語られてきました。",
     "status": "basic",
     "hasDetailedAnatomy": false,
     "punctureMethod": "直刺 0.8〜1.5寸。膀胱充満時は排尿後に取穴し、子宮・腸管への過刺を避ける。",
@@ -10935,7 +10935,7 @@ export const ACUPOINTS_MASTER: AcupointMaster[] = [
       "小腸の募穴",
       "足の三陰経との交会穴"
     ],
-    "clinicalNote": "「丹田」に位置し、原気（生命の根本エネルギー）が関所のように集まる穴。命門とお灸で併用することで、衰えた脾腎の陽気を急速に温め蘇らせる（温陽補腎・回陽救逆）。",
+    "clinicalNote": "「丹田」に位置するとされるツボです。伝統的には、原気（体の根本の力）が集まる場所と結びつけ、命門とお灸で併用する例が知られます。",
     "status": "published",
     "hasDetailedAnatomy": false,
     "goldenPairs": [
@@ -10947,7 +10947,7 @@ export const ACUPOINTS_MASTER: AcupointMaster[] = [
       }
     ],
     "punctureMethod": "直刺 0.8〜1.5寸。膀胱充満時は排尿後に取穴し、子宮・腸管への過刺を避ける。",
-    "moxibustion": "灸5〜9壮、または台座灸・温灸10〜15分。温陽補気・養生灸に極めて適す。"
+    "moxibustion": "灸5〜9壮、または台座灸・温灸10〜15分。温陽補気・養生灸に用いられる。"
   },
   {
     "id": "cv5",
@@ -10974,7 +10974,7 @@ export const ACUPOINTS_MASTER: AcupointMaster[] = [
     "categories": [
       "三焦の募穴"
     ],
-    "clinicalNote": "「任脈は陰脈の海」。全身の陰血・精液を総覧し、生殖・泌尿機能、下焦の虚冷、腹部臓腑の気血調和に中核的役割を果たす。",
+    "clinicalNote": "「任脈は陰脈の海」と古典で言われます。伝統的には、全身の陰血や精と結びつけ、生殖・泌尿の働きや下腹部の冷え、腹部の臓腑との関わりで語られてきました。",
     "status": "basic",
     "hasDetailedAnatomy": false,
     "punctureMethod": "直刺 0.8〜1.5寸。膀胱充満時は排尿後に取穴し、子宮・腸管への過刺を避ける。",
@@ -11008,11 +11008,11 @@ export const ACUPOINTS_MASTER: AcupointMaster[] = [
       "気海",
       "丹田"
     ],
-    "clinicalNote": "「任脈は陰脈の海」。全身の陰血・精液を総覧し、生殖・泌尿機能、下焦の虚冷、腹部臓腑の気血調和に中核的役割を果たす。",
+    "clinicalNote": "「任脈は陰脈の海」と古典で言われます。伝統的には、全身の陰血や精と結びつけ、生殖・泌尿の働きや下腹部の冷え、腹部の臓腑との関わりで語られてきました。",
     "status": "basic",
     "hasDetailedAnatomy": false,
     "punctureMethod": "直刺 0.8〜1.5寸。膀胱充満時は排尿後に取穴し、子宮・腸管への過刺を避ける。",
-    "moxibustion": "灸5〜9壮、または台座灸・温灸10〜15分。温陽補気・養生灸に極めて適す。"
+    "moxibustion": "灸5〜9壮、または台座灸・温灸10〜15分。温陽補気・養生灸に用いられる。"
   },
   {
     "id": "cv7",
@@ -11039,7 +11039,7 @@ export const ACUPOINTS_MASTER: AcupointMaster[] = [
     "categories": [
       "交会穴"
     ],
-    "clinicalNote": "「任脈は陰脈の海」。全身の陰血・精液を総覧し、生殖・泌尿機能、下焦の虚冷、腹部臓腑の気血調和に中核的役割を果たす。",
+    "clinicalNote": "「任脈は陰脈の海」と古典で言われます。伝統的には、全身の陰血や精と結びつけ、生殖・泌尿の働きや下腹部の冷え、腹部の臓腑との関わりで語られてきました。",
     "status": "basic",
     "hasDetailedAnatomy": false,
     "punctureMethod": "直刺 0.8〜1.5寸。膀胱充満時は排尿後に取穴し、子宮・腸管への過刺を避ける。",
@@ -11068,11 +11068,11 @@ export const ACUPOINTS_MASTER: AcupointMaster[] = [
       "腹痛・臍周囲痛"
     ],
     "categories": [],
-    "clinicalNote": "「任脈は陰脈の海」。全身の陰血・精液を総覧し、生殖・泌尿機能、下焦の虚冷、腹部臓腑の気血調和に中核的役割を果たす。",
+    "clinicalNote": "「任脈は陰脈の海」と古典で言われます。伝統的には、全身の陰血や精と結びつけ、生殖・泌尿の働きや下腹部の冷え、腹部の臓腑との関わりで語られてきました。",
     "status": "basic",
     "hasDetailedAnatomy": false,
     "punctureMethod": "臍部への刺鍼は行いません。温熱刺激にも熱傷リスクがあるため、施灸のみなら安全とは判断できません。",
-    "moxibustion": "塩灸（臍窩を食塩で満たし生姜を敷いて施灸）、または温灸15〜20分。灸の最重要特効穴。"
+    "moxibustion": "塩灸（臍窩を食塩で満たし生姜を敷いて施灸）、または温灸15〜20分。養生の灸で取り上げられる。"
   },
   {
     "id": "cv9",
@@ -11097,7 +11097,7 @@ export const ACUPOINTS_MASTER: AcupointMaster[] = [
       "経脈の気血鬱滞"
     ],
     "categories": [],
-    "clinicalNote": "「任脈は陰脈の海」。全身の陰血・精液を総覧し、生殖・泌尿機能、下焦の虚冷、腹部臓腑の気血調和に中核的役割を果たす。",
+    "clinicalNote": "「任脈は陰脈の海」と古典で言われます。伝統的には、全身の陰血や精と結びつけ、生殖・泌尿の働きや下腹部の冷え、腹部の臓腑との関わりで語られてきました。",
     "status": "basic",
     "hasDetailedAnatomy": false,
     "punctureMethod": "直刺 0.8〜1.5寸。膀胱充満時は排尿後に取穴し、子宮・腸管への過刺を避ける。",
@@ -11128,7 +11128,7 @@ export const ACUPOINTS_MASTER: AcupointMaster[] = [
     "categories": [
       "交会穴"
     ],
-    "clinicalNote": "「任脈は陰脈の海」。全身の陰血・精液を総覧し、生殖・泌尿機能、下焦の虚冷、腹部臓腑の気血調和に中核的役割を果たす。",
+    "clinicalNote": "「任脈は陰脈の海」と古典で言われます。伝統的には、全身の陰血や精と結びつけ、生殖・泌尿の働きや下腹部の冷え、腹部の臓腑との関わりで語られてきました。",
     "status": "basic",
     "hasDetailedAnatomy": false,
     "punctureMethod": "直刺 0.8〜1.5寸。膀胱充満時は排尿後に取穴し、子宮・腸管への過刺を避ける。",
@@ -11157,7 +11157,7 @@ export const ACUPOINTS_MASTER: AcupointMaster[] = [
       "経脈の気血鬱滞"
     ],
     "categories": [],
-    "clinicalNote": "「任脈は陰脈の海」。全身の陰血・精液を総覧し、生殖・泌尿機能、下焦の虚冷、腹部臓腑の気血調和に中核的役割を果たす。",
+    "clinicalNote": "「任脈は陰脈の海」と古典で言われます。伝統的には、全身の陰血や精と結びつけ、生殖・泌尿の働きや下腹部の冷え、腹部の臓腑との関わりで語られてきました。",
     "status": "basic",
     "hasDetailedAnatomy": false,
     "punctureMethod": "直刺 0.8〜1.5寸。膀胱充満時は排尿後に取穴し、子宮・腸管への過刺を避ける。",
@@ -11191,7 +11191,7 @@ export const ACUPOINTS_MASTER: AcupointMaster[] = [
       "胃の募穴",
       "八会穴（腑会）"
     ],
-    "clinicalNote": "六腑の気を統括する腑会であり、胃の募穴。消化器系のあらゆる症状の中心点。ここに温灸を施すことで冷えた中焦（胃腸）が温まり、全身の気血生成力が高まる。",
+    "clinicalNote": "六腑の気が集まるとされる「腑会」で、胃の募穴です。伝統的には、消化器系の症状を整理する中心のツボとされ、冷えた中焦（胃腸）を温める文脈でお灸と合わせて取り上げられてきました。",
     "status": "published",
     "hasDetailedAnatomy": false,
     "goldenPairs": [
@@ -11203,7 +11203,7 @@ export const ACUPOINTS_MASTER: AcupointMaster[] = [
       }
     ],
     "punctureMethod": "直刺 0.8〜1.2寸。肝脾腫大がないか触診で確認し、腹壁厚に応じて深度を調整。",
-    "moxibustion": "灸5〜9壮、または台座灸・温灸10〜15分。温陽補気・養生灸に極めて適す。"
+    "moxibustion": "灸5〜9壮、または台座灸・温灸10〜15分。温陽補気・養生灸に用いられる。"
   },
   {
     "id": "cv13",
@@ -11230,7 +11230,7 @@ export const ACUPOINTS_MASTER: AcupointMaster[] = [
     "categories": [
       "交会穴"
     ],
-    "clinicalNote": "「任脈は陰脈の海」。全身の陰血・精液を総覧し、生殖・泌尿機能、下焦の虚冷、腹部臓腑の気血調和に中核的役割を果たす。",
+    "clinicalNote": "「任脈は陰脈の海」と古典で言われます。伝統的には、全身の陰血や精と結びつけ、生殖・泌尿の働きや下腹部の冷え、腹部の臓腑との関わりで語られてきました。",
     "status": "basic",
     "hasDetailedAnatomy": false,
     "punctureMethod": "直刺 0.8〜1.2寸。肝脾腫大がないか触診で確認し、腹壁厚に応じて深度を調整。",
@@ -11262,7 +11262,7 @@ export const ACUPOINTS_MASTER: AcupointMaster[] = [
     "categories": [
       "心の募穴"
     ],
-    "clinicalNote": "「任脈は陰脈の海」。全身の陰血・精液を総覧し、生殖・泌尿機能、下焦の虚冷、腹部臓腑の気血調和に中核的役割を果たす。",
+    "clinicalNote": "「任脈は陰脈の海」と古典で言われます。伝統的には、全身の陰血や精と結びつけ、生殖・泌尿の働きや下腹部の冷え、腹部の臓腑との関わりで語られてきました。",
     "status": "basic",
     "hasDetailedAnatomy": false,
     "punctureMethod": "直刺 0.8〜1.2寸。肝脾腫大がないか触診で確認し、腹壁厚に応じて深度を調整。",
@@ -11293,7 +11293,7 @@ export const ACUPOINTS_MASTER: AcupointMaster[] = [
     "categories": [
       "任脈の絡穴"
     ],
-    "clinicalNote": "「任脈は陰脈の海」。全身の陰血・精液を総覧し、生殖・泌尿機能、下焦の虚冷、腹部臓腑の気血調和に中核的役割を果たす。",
+    "clinicalNote": "「任脈は陰脈の海」と古典で言われます。伝統的には、全身の陰血や精と結びつけ、生殖・泌尿の働きや下腹部の冷え、腹部の臓腑との関わりで語られてきました。",
     "status": "basic",
     "hasDetailedAnatomy": false,
     "punctureMethod": "斜刺 0.5〜0.8寸（下方へ向ける）。直刺深刺は心臓・肝臓損傷の危険があるため厳禁。",
@@ -11322,7 +11322,7 @@ export const ACUPOINTS_MASTER: AcupointMaster[] = [
       "経脈の気血鬱滞"
     ],
     "categories": [],
-    "clinicalNote": "「任脈は陰脈の海」。全身の陰血・精液を総覧し、生殖・泌尿機能、下焦の虚冷、腹部臓腑の気血調和に中核的役割を果たす。",
+    "clinicalNote": "「任脈は陰脈の海」と古典で言われます。伝統的には、全身の陰血や精と結びつけ、生殖・泌尿の働きや下腹部の冷え、腹部の臓腑との関わりで語られてきました。",
     "status": "basic",
     "hasDetailedAnatomy": false,
     "punctureMethod": "直刺 0.8〜1.5寸。膀胱充満時は排尿後に取穴し、子宮・腸管への過刺を避ける。",
@@ -11356,7 +11356,7 @@ export const ACUPOINTS_MASTER: AcupointMaster[] = [
       "八会穴（気会）",
       "心包の募穴"
     ],
-    "clinicalNote": "「気は膻中に会す」と謳われる全身の気会の要穴。胸中に鬱滞した情動（悲しみ・ストレス）を散じ、横隔膜の緊張を解除する。内関との組み合わせで胸部絞扼感を解放する。",
+    "clinicalNote": "「気は膻中に会す」と謳われる「気会」の八会穴です。伝統的には、胸のつかえや気持ちの滞りと結びつけ、内関と組み合わせて取り上げられてきました。",
     "status": "published",
     "hasDetailedAnatomy": false,
     "punctureMethod": "斜刺または平刺 0.3〜0.5寸（肋骨上縁に沿わせる）。直刺深刺による胸膜・肺実質穿刺（気胸）を厳禁。",
@@ -11385,7 +11385,7 @@ export const ACUPOINTS_MASTER: AcupointMaster[] = [
       "経脈の気血鬱滞"
     ],
     "categories": [],
-    "clinicalNote": "「任脈は陰脈の海」。全身の陰血・精液を総覧し、生殖・泌尿機能、下焦の虚冷、腹部臓腑の気血調和に中核的役割を果たす。",
+    "clinicalNote": "「任脈は陰脈の海」と古典で言われます。伝統的には、全身の陰血や精と結びつけ、生殖・泌尿の働きや下腹部の冷え、腹部の臓腑との関わりで語られてきました。",
     "status": "basic",
     "hasDetailedAnatomy": false,
     "punctureMethod": "斜刺または平刺 0.3〜0.5寸（肋骨上縁に沿わせる）。直刺深刺による胸膜・肺実質穿刺（気胸）を厳禁。",
@@ -11414,7 +11414,7 @@ export const ACUPOINTS_MASTER: AcupointMaster[] = [
       "経脈の気血鬱滞"
     ],
     "categories": [],
-    "clinicalNote": "「任脈は陰脈の海」。全身の陰血・精液を総覧し、生殖・泌尿機能、下焦の虚冷、腹部臓腑の気血調和に中核的役割を果たす。",
+    "clinicalNote": "「任脈は陰脈の海」と古典で言われます。伝統的には、全身の陰血や精と結びつけ、生殖・泌尿の働きや下腹部の冷え、腹部の臓腑との関わりで語られてきました。",
     "status": "basic",
     "hasDetailedAnatomy": false,
     "punctureMethod": "斜刺または平刺 0.3〜0.5寸（肋骨上縁に沿わせる）。直刺深刺による胸膜・肺実質穿刺（気胸）を厳禁。",
@@ -11443,7 +11443,7 @@ export const ACUPOINTS_MASTER: AcupointMaster[] = [
       "経脈の気血鬱滞"
     ],
     "categories": [],
-    "clinicalNote": "「任脈は陰脈の海」。全身の陰血・精液を総覧し、生殖・泌尿機能、下焦の虚冷、腹部臓腑の気血調和に中核的役割を果たす。",
+    "clinicalNote": "「任脈は陰脈の海」と古典で言われます。伝統的には、全身の陰血や精と結びつけ、生殖・泌尿の働きや下腹部の冷え、腹部の臓腑との関わりで語られてきました。",
     "status": "basic",
     "hasDetailedAnatomy": false,
     "punctureMethod": "斜刺または平刺 0.3〜0.5寸（肋骨上縁に沿わせる）。直刺深刺による胸膜・肺実質穿刺（気胸）を厳禁。",
@@ -11472,7 +11472,7 @@ export const ACUPOINTS_MASTER: AcupointMaster[] = [
       "経脈の気血鬱滞"
     ],
     "categories": [],
-    "clinicalNote": "「任脈は陰脈の海」。全身の陰血・精液を総覧し、生殖・泌尿機能、下焦の虚冷、腹部臓腑の気血調和に中核的役割を果たす。",
+    "clinicalNote": "「任脈は陰脈の海」と古典で言われます。伝統的には、全身の陰血や精と結びつけ、生殖・泌尿の働きや下腹部の冷え、腹部の臓腑との関わりで語られてきました。",
     "status": "basic",
     "hasDetailedAnatomy": false,
     "punctureMethod": "直刺 0.8〜1.5寸。膀胱充満時は排尿後に取穴し、子宮・腸管への過刺を避ける。",
@@ -11503,7 +11503,7 @@ export const ACUPOINTS_MASTER: AcupointMaster[] = [
     "categories": [
       "交会穴（陰維脈）"
     ],
-    "clinicalNote": "「任脈は陰脈の海」。全身の陰血・精液を総覧し、生殖・泌尿機能、下焦の虚冷、腹部臓腑の気血調和に中核的役割を果たす。",
+    "clinicalNote": "「任脈は陰脈の海」と古典で言われます。伝統的には、全身の陰血や精と結びつけ、生殖・泌尿の働きや下腹部の冷え、腹部の臓腑との関わりで語られてきました。",
     "status": "basic",
     "hasDetailedAnatomy": false,
     "punctureMethod": "直刺または斜刺 0.5〜1.0寸。頸動脈・椎骨動脈の拍動部を避けて刺入。",
@@ -11534,7 +11534,7 @@ export const ACUPOINTS_MASTER: AcupointMaster[] = [
     "categories": [
       "交会穴（陰維脈）"
     ],
-    "clinicalNote": "「任脈は陰脈の海」。全身の陰血・精液を総覧し、生殖・泌尿機能、下焦の虚冷、腹部臓腑の気血調和に中核的役割を果たす。",
+    "clinicalNote": "「任脈は陰脈の海」と古典で言われます。伝統的には、全身の陰血や精と結びつけ、生殖・泌尿の働きや下腹部の冷え、腹部の臓腑との関わりで語られてきました。",
     "status": "basic",
     "hasDetailedAnatomy": false,
     "punctureMethod": "直刺または斜刺 0.5〜1.0寸。頸動脈・椎骨動脈の拍動部を避けて刺入。",
@@ -11565,7 +11565,7 @@ export const ACUPOINTS_MASTER: AcupointMaster[] = [
     "categories": [
       "交会穴"
     ],
-    "clinicalNote": "「任脈は陰脈の海」。全身の陰血・精液を総覧し、生殖・泌尿機能、下焦の虚冷、腹部臓腑の気血調和に中核的役割を果たす。",
+    "clinicalNote": "「任脈は陰脈の海」と古典で言われます。伝統的には、全身の陰血や精と結びつけ、生殖・泌尿の働きや下腹部の冷え、腹部の臓腑との関わりで語られてきました。",
     "status": "basic",
     "hasDetailedAnatomy": false,
     "punctureMethod": "斜刺または平刺 0.3〜0.5寸。顔面神経・顔面動静脈を避けて愛護的に操作。",
