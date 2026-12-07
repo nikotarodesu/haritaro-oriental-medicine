@@ -16,7 +16,7 @@ import styles from "./learning-entry.module.css";
 
 const heading = "東洋医学の講義";
 const title = seriesPageTitle(`${heading}｜全${readingUnits.length}講と要点まとめ`, "reading");
-const introduction = "陰陽、気・血・津液（気血水）、経絡の考え方を、食事や眠りの例と図で学びます。読み物・講義は全38本あります。";
+const introduction = "夕方の疲れ、眠り、食事。身近な例から、東洋医学の見方を少しずつ学びます。中心は全16講の講義で、1講ごとに要点まとめと確認問題があります。ほかに図解記事や用語集などの読み物もあり、合わせると全38本です。";
 const description = `${introduction} 各講義に要点まとめと確認問題があります。`;
 
 export const metadata: Metadata = {

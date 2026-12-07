@@ -382,6 +382,14 @@ export const PAGE_REVISIONS: Record<string, string> = {
     ...TRADITIONAL_SYMPTOMS.map(symptom => symptom.href),
     ...ACUPOINTS_MASTER.map(point => `/tsubo/${point.codeLower}`),
   ].map(route => [route, '2026-12-06'])),
+  // 2026-12-07: 症例演習の使い心地・見えやすさ改善（全症例ページ）と、
+  // 講義の初学者向け改訂（第1講の用語定義の追加・確認問題の差し替え、
+  // 講義一覧の冒頭文と3講分の説明文、所要時間の表示）。
+  ...Object.fromEntries([
+    '/learn',
+    ...['getting-started', 'body-functions', 'five-elements', 'daily-and-seasonal-changes'].map(slug => `/learn/lectures/${slug}`),
+    ...CLINICAL_CASES.map(clinicalCase => `/cases/${clinicalCase.id}`),
+  ].map(route => [route, '2026-12-07'])),
 };
 export const SITE_UPDATES: readonly {
   date: string;
