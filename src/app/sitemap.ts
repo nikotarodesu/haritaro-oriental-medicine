@@ -18,6 +18,7 @@ import { ACUPOINT_LOCATION_IMAGES } from "@/data/tsubo/atlas/locationImages";
 import { ACUPOINT_PAIRS_PATH } from "@/data/tsubo/atlas/featuredPairs";
 import { ATLAS_COMPARISON_GUIDES, ATLAS_COMPARISON_GUIDES_REVISED_AT } from "@/data/tsubo/atlas/nearbyComparisonGuides";
 import { TRADITIONAL_SYMPTOMS, TSUBO_SYMPTOM_INDEX_PATH } from "@/data/tsubo/atlas/traditionalSymptomIndex";
+import { TOOL_ITEMS } from "@/data/toolsReviewData";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const baseUrl = SITE_ORIGIN;
@@ -119,6 +120,10 @@ export default function sitemap(): MetadataRoute.Sitemap {
       lastModified: new Date("2026-09-15"),
     },
     {
+      url: `${baseUrl}/tools`,
+      lastModified: new Date(PAGE_REVISIONS["/tools"]),
+    },
+    {
       url: `${baseUrl}/kikei`,
       lastModified: new Date("2026-09-20"),
     },
@@ -175,6 +180,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
     lastModified: new Date(PUBLIC_COPY_REVISED_AT),
   }));
 
+  // はり太郎の道具箱（全24アイテム）
+  const toolPages: MetadataRoute.Sitemap = TOOL_ITEMS.map((item) => ({
+    url: `${baseUrl}/tools/${item.id}`,
+    lastModified: new Date(PAGE_REVISIONS[`/tools/${item.id}`]),
+  }));
+
   // 奇経八脈詳細ページ（全8経脈）
   const kikeiPages: MetadataRoute.Sitemap = KIKEI_VESSELS.map((v) => ({
     url: `${baseUrl}/kikei/${v.slug}`,
@@ -196,6 +207,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...curriculumLessonPages,
     ...articlePages,
     ...casePages,
+    ...toolPages,
     ...kikeiPages,
     ...acupointPages,
   ].map(page => {

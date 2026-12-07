@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import { ArrowRight, BookOpen, Clock3, GitCompareArrows, GraduationCap, Info, MessageCircle, ShieldCheck, Stethoscope } from 'lucide-react';
+import { ArrowRight, BookOpen, Clock3, GitCompareArrows, GraduationCap, Info, MessageCircle, ShieldCheck, Stethoscope, Wrench } from 'lucide-react';
 import { PAGE_REVISIONS } from '@/config/contentUpdates';
 import { ALL_NAV_ITEMS } from '@/config/navigationItems';
 import { KNEE_RESEARCH_HREF, PATTERN_AGREEMENT_HREF } from '@/config/acupunctureLearning';
@@ -190,6 +190,22 @@ export default function ClinicalLandingPage() {
               </Link>
             </li>
           ))}
+        </ul>
+      </section>
+
+      <section id="toolbox" tabIndex={-1} className={styles.section} aria-labelledby="clinical-toolbox-heading">
+        <h2 id="clinical-toolbox-heading" className={styles.sectionTitle}>はり太郎の道具箱</h2>
+        <ul className={styles.exerciseGrid}>
+          <li>
+            <Link href="/tools" className={styles.exerciseCard}>
+              <span className={styles.exerciseIcon}><Wrench aria-hidden="true" /></span>
+              <div className={styles.cardCopy}>
+                <h3>実際に買って使った道具の記録</h3>
+                <p>鍼・灸・機器など24点について、良かった点と気になった点、今も使っているかどうかを書いています。</p>
+              </div>
+              <ArrowRight className={styles.cardArrow} aria-hidden="true" />
+            </Link>
+          </li>
         </ul>
       </section>
 

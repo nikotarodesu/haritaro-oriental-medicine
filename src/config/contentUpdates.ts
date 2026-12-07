@@ -14,6 +14,7 @@ import { CLINICAL_CASES } from '@/data/clinicalCasesData';
 import { POINT_GUIDES } from '@/data/tsubo/pointGuides';
 import { ACUPOINTS_MASTER } from '@/data/tsubo/acupointsMaster';
 import { TRADITIONAL_SYMPTOMS } from '@/data/tsubo/atlas/traditionalSymptomIndex';
+import { TOOL_ITEMS } from '@/data/toolsReviewData';
 
 export const EXPANDED_ATLAS_REVISED_AT = '2026-11-19';
 
@@ -392,6 +393,12 @@ export const PAGE_REVISIONS: Record<string, string> = {
     ...SYMPTOMS.map(guide => `/symptoms/${guide.id}`),
     ...ACUPOINTS_MASTER.map(point => `/tsubo/${point.codeLower}`),
   ].map(route => [route, '2026-12-07'])),
+  // 2026-12-08: 新コーナー「はり太郎の道具箱」（/tools と全24アイテム）を公開し、
+  // 臨床演習ハブに導線カードを追加した。
+  ...Object.fromEntries([
+    '/clinical', '/tools',
+    ...TOOL_ITEMS.map(item => `/tools/${item.id}`),
+  ].map(route => [route, '2026-12-08'])),
 };
 export const SITE_UPDATES: readonly {
   date: string;
