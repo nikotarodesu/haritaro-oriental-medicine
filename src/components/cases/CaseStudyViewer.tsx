@@ -222,17 +222,17 @@ export default function CaseStudyViewer({ clinicalCase, reviewResources, caseOrd
         </h2>
 
         {/* 患者属性テーブル */}
-        <div className="grid grid-cols-2 gap-3 rounded-lg border border-divider bg-page p-3 text-sm sm:grid-cols-4">
+        <div className="grid grid-cols-2 gap-3 rounded-lg border border-divider bg-page p-3 text-[.9375rem]">
           <div>
-            <span className="text-muted block">年齢・性別</span>
+            <span className="text-muted block font-medium">年齢・性別</span>
             <span className="font-bold text-ink">{clinicalCase.patient.age}・{clinicalCase.patient.gender}</span>
           </div>
           <div>
-            <span className="text-muted block">職業</span>
+            <span className="text-muted block font-medium">職業</span>
             <span className="font-bold text-ink">{clinicalCase.patient.occupation}</span>
           </div>
           <div className="col-span-2">
-            <span className="text-muted block">これまでの病気やけが（既往歴）</span>
+            <span className="text-muted block font-medium">これまでの病気やけが（既往歴）</span>
             <span className="font-bold text-ink">{clinicalCase.patient.pastHistory.join("、")}</span>
           </div>
         </div>
@@ -265,7 +265,7 @@ export default function CaseStudyViewer({ clinicalCase, reviewResources, caseOrd
         <h2 id="case-examination-title" className="reader-section-title flex items-center gap-2">
           <Stethoscope aria-hidden="true" className="h-5 w-5 shrink-0 text-accent" />診察の記録（四診）
         </h2>
-        <p className="text-sm ui-muted">四診は、見た様子、声やにおい、本人から聞いた話、脈やお腹に触れて分かったことを整理する方法です。</p>
+        <p className="text-[.9375rem] ui-muted">四診は、見た様子、声やにおい、本人から聞いた話、脈やお腹に触れて分かったことを整理する方法です。</p>
 
         {/* 四診タブナビゲーション */}
         <div role="group" aria-label="表示する所見" className="case-examination-options">
@@ -379,8 +379,9 @@ export default function CaseStudyViewer({ clinicalCase, reviewResources, caseOrd
         </nav>
 
         {ready && !retry && (
-          <div className="sticky top-14 z-20 flex flex-wrap items-center gap-x-4 gap-y-1 rounded-xl border border-divider bg-panel px-3 py-2 text-sm shadow-sm">
-            <p role="status">{progress.answered} / {progress.total}問 回答済み{progress.answered > 0 && `・${correctCount}問 正解`}{progress.complete && "・演習完了"}</p>
+          <div className="sticky top-[calc(var(--site-header-height)+8px)] z-20 rounded-xl border border-divider bg-panel px-3 py-2 text-sm shadow-sm">
+            <div className="flex flex-wrap items-center gap-x-4 gap-y-1">
+            <p role="status">{progress.answered} / {progress.total}問 回答済み（{progress.total ? Math.round((progress.answered / progress.total) * 100) : 0}%）{progress.answered > 0 && `・${correctCount}問 正解`}{progress.complete && "・演習完了"}</p>
             {status === "memory" && <p className="ui-muted">このブラウザーでは進捗を保存できません。</p>}
             {progress.complete && (
               <>
@@ -396,6 +397,10 @@ export default function CaseStudyViewer({ clinicalCase, reviewResources, caseOrd
                 )}
               </>
             )}
+            </div>
+            <div aria-hidden="true" className="mt-2 h-2 w-full overflow-hidden rounded-full bg-divider">
+              <div className="h-full rounded-full bg-[var(--tokiwa-green)] transition-[width] duration-300" style={{ width: `${progress.total ? (progress.answered / progress.total) * 100 : 0}%` }} />
+            </div>
           </div>
         )}
 
@@ -429,6 +434,8 @@ export default function CaseStudyViewer({ clinicalCase, reviewResources, caseOrd
                   {step.options.map((opt) => {
                     const isSelected = selected === opt.id;
                     const feedbackId = `${anchor}-${opt.id}-feedback`;
+                    const selectedOption = step.options.find(option => option.id === selected);
+                    const showAsAnswer = !isSelected && opt.isCorrect && selectedOption != null && !selectedOption.isCorrect;
                     return (
                       <div key={opt.id}>
                         <button
@@ -442,21 +449,26 @@ export default function CaseStudyViewer({ clinicalCase, reviewResources, caseOrd
                               ? opt.isCorrect
                                 ? "bg-green-50 dark:bg-green-950/40 border-green-500 text-green-900 dark:text-green-200 font-bold"
                                 : "bg-red-50 dark:bg-red-950/40 border-red-500 text-red-900 dark:text-red-200"
-                              : "border-field bg-panel text-ink hover:border-accent"
+                              : showAsAnswer
+                                ? "bg-green-50 dark:bg-green-950/40 border-green-500 text-green-900 dark:text-green-200"
+                                : "border-field bg-panel text-ink hover:border-accent"
                           }`}
                         >
                           <span aria-hidden="true" className="mt-1 shrink-0">
                             {isSelected ? (
                               opt.isCorrect ? <CheckCircle2 className="h-4 w-4 text-green-700 dark:text-green-300" /> : <XCircle className="h-4 w-4 text-red-700 dark:text-red-300" />
+                            ) : showAsAnswer ? (
+                              <CheckCircle2 className="h-4 w-4 text-green-700 dark:text-green-300" />
                             ) : (
-                              <span className="inline-block h-4 w-4 rounded-full border border-field" />
+                              <span className="inline-block h-4 w-4 rounded-full border-2 border-field" />
                             )}
                           </span>
                           <span className="min-w-0">{opt.label}</span>
+                          {showAsAnswer && <span className="ms-auto shrink-0 rounded-full border border-green-600 px-2 py-0.5 text-xs font-bold text-green-800 dark:border-green-400 dark:text-green-200">解答例</span>}
                         </button>
                         <div id={feedbackId} role="status">
                           {isSelected && (
-                            <p className="mt-2 rounded-lg border-s-2 border-frame bg-page px-3 py-2 text-sm leading-[1.75]">
+                            <p className={`mt-2 rounded-lg border-s-4 px-3 py-2 text-sm leading-[1.75] ${opt.isCorrect ? "border-green-600 bg-green-50 dark:bg-green-950/40" : "border-red-500 bg-red-50 dark:bg-red-950/40"}`}>
                               <strong className="block">{opt.isCorrect ? "正解" : "解答例と異なります"}</strong>
                               {opt.feedback}
                             </p>
@@ -502,22 +514,22 @@ export default function CaseStudyViewer({ clinicalCase, reviewResources, caseOrd
           {/* 確定診断要約テーブル */}
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-sm sm:text-base">
             <div className="p-4 rounded-2xl bg-panel border border-divider space-y-1">
-              <span className="text-muted text-xs font-semibold">教材上の証</span>
+              <span className="text-muted text-[.8125rem] font-semibold">教材上の証</span>
               <div className="text-base font-bold text-accent">
                 {clinicalCase.correctDiagnosis.pattern}
               </div>
-              <div className="text-xs text-muted">
+              <div className="text-sm text-muted">
                 八綱では「{clinicalCase.correctDiagnosis.hachiko}」
               </div>
             </div>
 
             <div className="p-4 rounded-2xl bg-panel border border-divider space-y-1">
-              <span className="text-muted text-xs font-semibold">治法（治療原則）</span>
+              <span className="text-muted text-[.8125rem] font-semibold">治法（治療原則）</span>
               <div className="text-base font-bold text-warm">
                 {clinicalCase.correctDiagnosis.treatmentPrinciple}
               </div>
               {clinicalCase.correctDiagnosis.formulaEquivalent && (
-                <div className="text-xs text-muted">
+                <div className="text-sm text-muted">
                   参考に挙がる方剤は「{clinicalCase.correctDiagnosis.formulaEquivalent}」
                 </div>
               )}

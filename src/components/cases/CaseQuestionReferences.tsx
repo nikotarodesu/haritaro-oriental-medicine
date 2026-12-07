@@ -70,7 +70,7 @@ export default function CaseQuestionReferences({ patient, examinations }: {
         {references.map(({ id, label }) => (
           <button key={id} type="button" aria-controls={panelId} aria-expanded={open === id}
             onClick={() => setOpen(open === id ? null : id)}
-            className="min-h-11 rounded-lg border border-field px-2.5 text-sm font-semibold text-accent aria-expanded:bg-panel-selected">
+            className="inline-flex min-h-11 items-center px-1 text-sm font-semibold text-accent underline decoration-dotted underline-offset-4 aria-expanded:decoration-solid">
             {label}
           </button>
         ))}

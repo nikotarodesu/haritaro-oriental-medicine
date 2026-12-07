@@ -129,7 +129,7 @@
 }
 .clinical-role-description {
   color: var(--text-secondary);
-  font-size: .875rem;
+  font-size: .9375rem;
   line-height: 1.55;
 }
 .clinical-role-points {
@@ -144,11 +144,12 @@
   border: 1px solid var(--border-washi);
   border-radius: .375rem;
   background: var(--bg-card);
-  overflow-wrap: anywhere;
+  overflow-wrap: normal;
+  white-space: nowrap;
   font-weight: 600;
 }
 .case-practice .clinical-role-points > li:has(> a) { padding: 0; }
-.case-practice .clinical-role-points a { overflow-wrap: anywhere; }
+.case-practice .clinical-role-points a { overflow-wrap: normal; white-space: nowrap; }
 .clinical-revision-figure {
   display: grid;
   gap: .75rem;
@@ -292,15 +293,18 @@
   inset-inline-start: .375rem;
   inline-size: .125rem;
   block-size: calc(100% + .125rem);
-  color: var(--border-control);
+  color: var(--accent-readable);
+  opacity: .65;
 }
+
+.case-history-connector path { stroke-width: 2.5; }
 
 .case-history-connector-across { display: none; }
 
 @container (min-width: 34rem) {
   .case-history-timeline {
     grid-auto-flow: column;
-    grid-auto-columns: minmax(0, 1fr);
+    grid-auto-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1.6fr);
     gap: .75rem;
   }
 
@@ -406,7 +410,7 @@
 .case-examination-options button span > span { display: block; }
 .case-examination-options button span > span {
   color: var(--text-secondary);
-  font-size: .875rem;
+  font-size: .9375rem;
   font-weight: 500;
   line-height: 1.4;
 }
@@ -414,7 +418,7 @@
 .case-examination-options button[aria-pressed="true"] {
   border-color: var(--accent-readable);
   background: var(--accent-soft);
-  box-shadow: inset 0 0 0 1px var(--accent-readable);
+  box-shadow: inset 0 0 0 1px var(--accent-readable), inset 0 -4px 0 var(--accent-readable);
 }
 
 .clinical-haiketsu .clinical-tool-bridge { margin-top: 1rem; }
