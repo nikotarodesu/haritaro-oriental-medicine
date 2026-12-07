@@ -386,7 +386,7 @@ export const PAGE_REVISIONS: Record<string, string> = {
   // 講義の初学者向け改訂（第1講の用語定義の追加・確認問題の差し替え、
   // 講義一覧の冒頭文と3講分の説明文、所要時間の表示）。
   ...Object.fromEntries([
-    '/learn',
+    '/', '/learn',
     ...['getting-started', 'body-functions', 'five-elements', 'daily-and-seasonal-changes'].map(slug => `/learn/lectures/${slug}`),
     ...CLINICAL_CASES.map(clinicalCase => `/cases/${clinicalCase.id}`),
   ].map(route => [route, '2026-12-07'])),
