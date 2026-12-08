@@ -302,6 +302,40 @@
   text-underline-offset: 3px;
 }
 
+@media (max-width: 30rem) {
+  .platform-symptom-chips {
+    flex-wrap: nowrap;
+    gap: .3rem;
+  }
+
+  .platform-symptom-label {
+    font-size: .75rem;
+    margin-inline-end: 0;
+    white-space: nowrap;
+  }
+
+  .platform-symptom-chip {
+    padding-inline: .55rem;
+    font-size: .75rem;
+    white-space: nowrap;
+  }
+}
+
+@media (max-width: 23rem) {
+  .platform-symptom-chips {
+    gap: .25rem;
+  }
+
+  .platform-symptom-label {
+    font-size: .72rem;
+  }
+
+  .platform-symptom-chip {
+    padding-inline: .45rem;
+    font-size: .72rem;
+  }
+}
+
 .platform-home a:focus-visible,
 .platform-result:focus-visible { outline: 2px solid var(--accent-readable); outline-offset: 3px; }
 .platform-home .platform-feature:focus-visible { outline: none; }
