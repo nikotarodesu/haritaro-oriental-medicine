@@ -1,6 +1,5 @@
 import { CURRICULUM_CHAPTERS_META } from '@/data/curriculumOutline';
 import { readingUnits } from '@/data/publicLectures/readingUnitCatalog';
-import { LEARNING_COURSES } from '@/data/learningCourses';
 import { KIKEI_VESSELS } from '@/data/kikeiData';
 import { SYMPTOMS } from '@/data/symptomData';
 import { SYMPTOM_RESEARCH_NOTES, SYMPTOM_RESEARCH_REVISED_AT } from '@/data/symptomResearchNotes';
@@ -196,14 +195,6 @@ export const NATURAL_JAPANESE_EDITORIAL_REVISIONS = [
   'lecture-practice-11',
   'lecture-practice-12',
 ] as const;
-export const NATURAL_JAPANESE_COURSE_REVISIONS = [
-  'oriental-medicine-introduction',
-  'qi-blood-fluid',
-  'life-functions-foundations',
-  'pathomechanism-foundations',
-  'treatment-foundations',
-  'clinical-process-foundations',
-] as const;
 const kneeStudyPoints = ATLAS_STUDIES.find(study => study.id === 'knee-osteoarthritis')?.points ?? [];
 const correctedAtlasStudyPoints = ATLAS_STUDIES.find(study => study.id === 'postherpetic-neuralgia')?.points ?? [];
 
@@ -235,24 +226,18 @@ export const PAGE_REVISIONS: Record<string, string> = {
   // 2026-10-08: chapter structure, learning order and lesson navigation were revised.
   ...Object.fromEntries(CURRICULUM_CHAPTERS_META.flatMap(chapter => chapter.lectureIds.map(id => [`/curriculum/${id}`, '2026-10-08']))),
   ...Object.fromEntries(CURRICULUM_EDITORIAL_REVISIONS.map(id => [`/curriculum/${id}`, '2026-10-09'])),
-  ...Object.fromEntries(LEARNING_COURSES.map(course => [`/learn/courses/${course.slug}`, '2026-10-08'])),
-  '/learn/courses': '2026-10-12',
   // Actual copy/navigation edits only; unchanged pages retain their revision dates.
   ...Object.fromEntries(READABILITY_EDITORIAL_REVISIONS.map(id => [`/curriculum/${id}`, '2026-10-12'])),
   ...Object.fromEntries(ARTICLE_EDITORIAL_REVISIONS.map(id => [`/articles/${id}`, '2026-10-12'])),
   ...Object.fromEntries(NATURAL_JAPANESE_EDITORIAL_REVISIONS.map(id => [`/curriculum/${id}`, '2026-10-12'])),
-  ...Object.fromEntries(NATURAL_JAPANESE_COURSE_REVISIONS.map(slug => [`/learn/courses/${slug}`, '2026-10-12'])),
   // 2026-10-12: all lesson page titles and reading layouts revised; not a clinical review date.
   ...Object.fromEntries(CURRICULUM_CHAPTERS_META.flatMap(chapter => chapter.lectureIds.map(id => [`/curriculum/${id}`, '2026-10-12']))),
   ...Object.fromEntries(['/clinical', '/notes', '/simulator', '/practice/haiketsu', ...['shoulder','back','headache','sleep','digestion','fatigue'].map(slug => '/clinical/symptoms/' + slug)].map(route => [route, '2026-10-18'])),
-  // Reading estimates were added to the actual detail pages of all 11 courses.
-  ...Object.fromEntries(LEARNING_COURSES.map(course => [`/learn/courses/${course.slug}`, '2026-10-12'])),
   // Shared reading/source/navigation presentation changed; this is not a clinical review date.
   ...Object.fromEntries(CURRICULUM_CHAPTERS_META.flatMap(chapter => chapter.lectureIds.map(id => [`/curriculum/${id}`, '2026-10-15']))),
   ...Object.fromEntries(ARTICLE_EDITORIAL_REVISIONS.map(id => [`/articles/${id}`, '2026-10-15'])),
   // Shared reader flow and course navigation changed; this is not a medical source review date.
   ...Object.fromEntries(CURRICULUM_CHAPTERS_META.flatMap(chapter => chapter.lectureIds.map(id => [`/curriculum/${id}`, '2026-10-18']))),
-  ...Object.fromEntries(LEARNING_COURSES.map(course => [`/learn/courses/${course.slug}`, '2026-10-18'])),
   '/notes': '2026-10-18', '/tsubo/compare': '2026-10-18',
   ...Object.fromEntries([
     '/about', '/curriculum', '/library',
@@ -267,7 +252,6 @@ export const PAGE_REVISIONS: Record<string, string> = {
     '/about', '/articles', '/contact', '/editorial-policy', '/glossary', '/kikei', '/library',
     '/learn/review', '/practice/haiketsu', '/privacy', '/tsubo/compare',
     ...ARTICLE_EDITORIAL_REVISIONS.map(id => `/articles/${id}`),
-    ...LEARNING_COURSES.map(course => `/learn/courses/${course.slug}`),
     ...['shoulder', 'back', 'headache', 'sleep', 'digestion', 'fatigue'].map(slug => `/clinical/symptoms/${slug}`),
   ].map(route => [route, '2026-11-20'])),
   ...Object.fromEntries([
@@ -328,7 +312,6 @@ export const PAGE_REVISIONS: Record<string, string> = {
     ...['lecture-intro-3', 'lecture-intro-4', 'lecture-diagnosis-11', 'lecture-practice-8'].map(id => '/curriculum/' + id),
     ...['science-of-pulse-diagnosis', 'science-of-abdominal-diagnosis', 'science-of-acupoints-mechanotransduction', 'science-of-meridians-network', 'east-west-integrative-unified-theory'].map(id => '/articles/' + id),
     ...['shoulder', 'back', 'headache', 'sleep', 'digestion', 'fatigue'].map(slug => '/clinical/symptoms/' + slug),
-    ...LEARNING_COURSES.map(course => '/learn/courses/' + course.slug),
     ...SYMPTOMS.map(guide => '/symptoms/' + guide.id),
   ].map(route => [route, PUBLIC_COPY_REVISED_AT])),
   ...Object.fromEntries([

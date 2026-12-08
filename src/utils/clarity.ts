@@ -1,5 +1,5 @@
 /** Replay is intentionally narrower than aggregate GA4 measurement. */
-const REPLAY_PAGES = new Set(["/", "/about", "/learn", "/learn/courses", "/articles"]);
+const REPLAY_PAGES = new Set(["/", "/about", "/learn", "/articles"]);
 
 export function isClarityPage(value: string, origin: string): boolean {
   try {

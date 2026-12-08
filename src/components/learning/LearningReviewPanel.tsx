@@ -7,7 +7,7 @@ import { useSearchParams } from 'next/navigation';
 import { useCurriculumProgress } from '@/contexts/CurriculumProgressContext';
 import { useLearningSync } from '@/contexts/LearningSyncContext';
 import { CURRICULUM_CHAPTERS_META } from '@/data/curriculumOutline';
-import { getLearningCourseForSeries } from '@/data/learningCourses';
+
 import { readCaseLearningRecords } from '@/utils/learningFocus';
 import { LEARNING_QUESTIONS, LearningQuestion } from '@/data/learningQuestionBank';
 import { restoreLegacyExerciseHref } from '@/utils/curriculumLegacyPaths';
@@ -68,8 +68,7 @@ function ReviewWorkspace({ owner, compact, readingQuestions, practiceQuestions }
     || Object.values(quizResults).some(result => (!result.kind || result.kind === 'lecture') && clinicalLectureIds.has(result.lectureId));
   const showCaseReview = hasCaseHistory || hasClinicalStudy;
   const currentChapter = CURRICULUM_CHAPTERS_META.find(chapter => lastVisitedLectureId && chapter.lectureIds.includes(lastVisitedLectureId)) ?? CURRICULUM_CHAPTERS_META[0];
-  const currentCourse = getLearningCourseForSeries(currentChapter.seriesId)!;
-  const shortExampleHref = `/learn/courses/${currentCourse.slug}#course-mini-case-${currentCourse.seriesId}`;
+  const shortExampleHref = `/curriculum#course-mini-case-${currentChapter.seriesId}`;
   const today = localStudyDate();
   const lectureQuestions = useMemo(() => [...(readingQuestions ?? []), ...lectureReviewQuestions], [readingQuestions]);
   const bank = useMemo(() => [...lectureQuestions, ...Object.values(quizResults).filter(r => r.kind === 'acupoint').map((r): LearningQuestion => ({

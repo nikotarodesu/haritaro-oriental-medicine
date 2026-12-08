@@ -23,9 +23,10 @@ import { trackEvent } from '@/utils/analytics';
 import { questionRevision, shuffledIndices } from '@/utils/learningReview';
 import QuestionEvidence from '@/components/learning/QuestionEvidence';
 import Link from 'next/link';
-import { getLearningCourse } from '@/data/learningCourses';
+
 import { CURRICULUM_CHAPTERS_META } from '@/data/curriculumOutline';
-import { getCourseNextAction, type CourseJourney } from '@/utils/courseJourney';
+import { COURSE_MINI_CASES } from '@/data/courseMiniCases';
+
 
 interface InteractiveQuizProps {
   quiz: LessonQuizGroup;
@@ -33,7 +34,6 @@ interface InteractiveQuizProps {
     id: string;
     title: string;
   } | null;
-  courseJourney?: CourseJourney | null;
 }
 
 // 選択肢のシャッフル関数 (Fisher-Yates)
@@ -75,7 +75,7 @@ const playCelebrationFanfare = () => {
   }
 };
 
-export const InteractiveQuiz: React.FC<InteractiveQuizProps> = ({ quiz, nextLecture, courseJourney }) => {
+export const InteractiveQuiz: React.FC<InteractiveQuizProps> = ({ quiz, nextLecture }) => {
   const router = useRouter();
   const {
     isMounted,
@@ -135,14 +135,12 @@ export const InteractiveQuiz: React.FC<InteractiveQuizProps> = ({ quiz, nextLect
   const isPassed = isAllAnswered && correctCount >= passingScore;
   const isPerfect = correctCount === totalQuestions && totalQuestions > 0;
   const showConfetti = isMounted && isPerfect && celebratingLectureId === quiz.lectureId;
-  const activeCourseJourney = courseJourney?.lectureId === quiz.lectureId ? courseJourney : null;
-  const courseNextAction = activeCourseJourney ? getCourseNextAction(activeCourseJourney, completedLectures) : null;
-  const nextCourse = activeCourseJourney?.course.nextCourseSlug ? getLearningCourse(activeCourseJourney.course.nextCourseSlug) : undefined;
   const chapter = CURRICULUM_CHAPTERS_META.find(item => item.lectureIds.includes(quiz.lectureId));
   const isClinicalStage = chapter?.stageId === 'stage-2' || chapter?.stageId === 'stage-3';
+  const hasMiniCase = Boolean(chapter && COURSE_MINI_CASES[chapter.seriesId]);
   const practiceHref = isClinicalStage ? '/simulator#case-training'
-    : activeCourseJourney ? `/learn/courses/${activeCourseJourney.course.slug}#course-mini-case-${activeCourseJourney.course.seriesId}` : '/glossary';
-  const practiceLabel = isClinicalStage ? '症例で確認' : activeCourseJourney ? '短い例で確認' : '用語を確認';
+    : hasMiniCase ? `/curriculum#course-mini-case-${chapter!.seriesId}` : '/glossary';
+  const practiceLabel = isClinicalStage ? '症例で確認' : hasMiniCase ? '短い例で確認' : '用語を確認';
 
   const celebrationTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const measuredAttempt = useRef({ scope: quizScope, started: false, answers: new Map<string, number>() });
@@ -269,13 +267,10 @@ export const InteractiveQuiz: React.FC<InteractiveQuizProps> = ({ quiz, nextLect
 
   // 次の講義へ進む
   const handleGoToNextLecture = useCallback(() => {
-    if (courseNextAction) {
-      trackEvent('context_link_click', { placement: courseNextAction.kind === 'complete' ? 'course_complete_return' : 'course_continue', course_id: activeCourseJourney?.course.slug, lecture_id: courseNextAction.lectureId });
-      router.push(courseNextAction.href);
-    } else if (nextLecture) {
+    if (nextLecture) {
       router.push(`/curriculum/${nextLecture.id}`);
     }
-  }, [courseNextAction, activeCourseJourney?.course.slug, nextLecture, router]);
+  }, [nextLecture, router]);
 
   const [focusedQuestionId, setFocusedQuestionId] = useState<string | null>(null);
   const currentQuestion = quiz.questions.find(q => q.id === focusedQuestionId)
@@ -300,7 +295,7 @@ export const InteractiveQuiz: React.FC<InteractiveQuizProps> = ({ quiz, nextLect
 
       // 1. 全問回答済みの場合のショートカット
       if (isAllAnswered) {
-        if (e.key === 'Enter' && isPassed && (courseNextAction || nextLecture)) {
+        if (e.key === 'Enter' && isPassed && nextLecture) {
           e.preventDefault();
           handleGoToNextLecture();
           return;
@@ -345,7 +340,6 @@ export const InteractiveQuiz: React.FC<InteractiveQuizProps> = ({ quiz, nextLect
     isAllAnswered,
     isPassed,
     nextLecture,
-    courseNextAction,
     missedCount,
     quiz.questions,
     selectedAnswers,
@@ -768,7 +762,7 @@ export const InteractiveQuiz: React.FC<InteractiveQuizProps> = ({ quiz, nextLect
                     </span>
                   </div>
                   <p className="text-xs sm:text-sm text-emerald-700/80 dark:text-emerald-300/80">
-                    {courseNextAction?.kind === 'complete' ? 'このコースのすべての講義を受講しました。振り返りと次のテーマへ進めます。' : completedLectures[quiz.lectureId] ? 'この講義は受講済みです。次の講義へ進めます。' : '今回は合格基準を満たしています。受講完了の記録は講義末尾で確認できます。'}
+                    {completedLectures[quiz.lectureId] ? 'この講義は受講済みです。次の講義へ進めます。' : '今回は合格基準を満たしています。受講完了の記録は講義末尾で確認できます。'}
                   </p>
                 </div>
               ) : (
@@ -785,14 +779,7 @@ export const InteractiveQuiz: React.FC<InteractiveQuizProps> = ({ quiz, nextLect
               {/* アクションボタン群 */}
               <div className="flex flex-wrap items-center justify-center gap-3 pt-2">
                 {/* 1. 次の講義へ進むボタン（合格時） */}
-                {isPassed && courseNextAction && <>
-                  <button type="button" onClick={handleGoToNextLecture} className="inline-flex min-h-11 items-center gap-2 rounded-xl bg-[#184F49] px-5 py-3 text-base font-bold text-white focus-visible:outline-2 focus-visible:outline-offset-4 dark:bg-[#285F54]">
-                    <span>{courseNextAction.label}</span><ArrowRight aria-hidden="true" className="h-4 w-4 shrink-0" />
-                  </button>
-                  {courseNextAction.kind === 'complete' && nextCourse && <Link href={`/learn/courses/${nextCourse.slug}`} onClick={() => trackEvent('context_link_click', { placement: 'course_next', course_id: activeCourseJourney?.course.slug })} className="inline-flex min-h-11 items-center gap-2 rounded-xl border border-[#C5DED4] px-4 py-3 text-base font-semibold text-[#184F49] focus-visible:outline-2 focus-visible:outline-offset-4 dark:border-[#2A5243] dark:text-[#9CCBBC]">次のテーマ：{nextCourse.title}<ArrowRight aria-hidden="true" className="h-4 w-4 shrink-0" /></Link>}
-                  {nextLecture && <Link href={`/curriculum/${nextLecture.id}`} className="inline-flex min-h-11 items-center px-3 text-sm font-semibold underline underline-offset-4">全講義の次のレッスンへ</Link>}
-                </>}
-                {isPassed && !activeCourseJourney && nextLecture && (
+                {isPassed && nextLecture && (
                   <button
                     type="button"
                     onClick={handleGoToNextLecture}
@@ -810,7 +797,7 @@ export const InteractiveQuiz: React.FC<InteractiveQuizProps> = ({ quiz, nextLect
                 )}
 
                 {/* 2. カリキュラム完走（最終レッスンの場合） */}
-                {isPassed && !activeCourseJourney && !nextLecture && (
+                {isPassed && !nextLecture && (
                   <button
                     type="button"
                     onClick={() => router.push('/curriculum')}

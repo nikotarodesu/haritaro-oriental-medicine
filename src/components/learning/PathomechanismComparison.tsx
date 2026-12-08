@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { createCourseLectureHref } from '@/utils/courseJourney';
+
 
 // Reuses the existing four-layer example in lecture-pathomechanism-1.
 const rows = [
@@ -25,7 +25,7 @@ export default function PathomechanismComparison() {
         <summary className="min-h-11 cursor-pointer content-center font-semibold focus-visible:outline-2 focus-visible:outline-offset-4">「残業が原因で肝気犯胃だ」とまとめてよい？</summary>
         <p className="mt-3 leading-relaxed">この記録だけでは決められません。残業の増加と症状は本人の報告ですが、原因や証は仮説です。食事内容・時刻、服薬、他の症状、発症前後の経過などを確認し、別の説明とも比べます。</p>
       </details>
-      <Link href={createCourseLectureHref('pathomechanism-foundations', 'lecture-pathomechanism-1')} className="inline-flex min-h-11 items-center font-semibold text-[#184F49] underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-4 dark:text-[#9CCBBC]">病機論の第1講で、根拠と未確認事項を確かめる →</Link>
+      <Link href={'/curriculum/lecture-pathomechanism-1'} className="inline-flex min-h-11 items-center font-semibold text-[#184F49] underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-4 dark:text-[#9CCBBC]">病機論の第1講で、根拠と未確認事項を確かめる →</Link>
     </section>
   );
 }

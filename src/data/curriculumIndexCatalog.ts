@@ -2,7 +2,6 @@ import "server-only";
 
 import { CURRICULUM_DATA, PLANNED_UNPUBLISHED_LESSONS } from "./curriculumData";
 import { CURRICULUM_CHAPTERS_META } from "./curriculumOutline";
-import { getLearningCourseForSeries } from "./learningCourses";
 import type { CurriculumIndexCatalog } from "@/types/curriculumIndexCatalog";
 
 /** Derive previews from the current source; lecture bodies stay on the server. */
@@ -11,14 +10,12 @@ export function getCurriculumIndexCatalog(): CurriculumIndexCatalog {
   return {
     chapters: CURRICULUM_CHAPTERS_META.map(chapter => {
       const lectures = allLectures.filter(lecture => lecture.seriesId === chapter.seriesId);
-      const course = getLearningCourseForSeries(chapter.seriesId);
       return {
         ...chapter,
         lectureIds: lectures.filter(lecture => lecture.isPublished !== false).map(lecture => lecture.id),
         firstLectureId: lectures.find(lecture => lecture.isPublished !== false)?.id,
         stageTitle: lectures[0]?.stageTitle || '',
-        goal: course?.goals[0] || chapter.description,
-        courseSlug: course?.slug || '',
+        goal: chapter.description,
       };
     }),
     lectures: allLectures.map(lecture => ({

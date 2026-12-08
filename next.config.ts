@@ -37,6 +37,25 @@ const nextConfig: NextConfig = {
         destination: `/tsubo/symptoms#symptom-${slug}`,
         permanent: true,
       })),
+      // 学習コースは廃止し、テーマが対応する読み物講義へ転送する。
+      { source: "/learn/courses", destination: "/learn", permanent: true },
+      ...[
+        ["oriental-medicine-introduction", "/learn/lectures/getting-started"],
+        ["yinyang-foundations", "/learn/lectures/yin-yang-basics"],
+        ["five-elements-relations", "/learn/lectures/five-elements"],
+        ["qi-blood-fluid", "/learn/lectures/qi-blood-fluids"],
+        ["zangfu-foundations", "/learn/lectures/zangfu-basics"],
+        ["life-functions-foundations", "/learn/lectures/body-functions"],
+        ["meridians-foundations", "/learn/lectures/meridians-and-points"],
+        ["pathomechanism-foundations", "/learn/lectures/pathomechanism-basics"],
+        ["diagnosis-foundations", "/learn/lectures/assessment-basics"],
+        ["treatment-foundations", "/learn/lectures/principles-and-goals"],
+        ["clinical-process-foundations", "/clinical"],
+      ].map(([slug, destination]) => ({
+        source: `/learn/courses/${slug}`,
+        destination,
+        permanent: true,
+      })),
     ];
   },
 };

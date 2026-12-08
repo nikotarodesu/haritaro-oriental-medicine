@@ -14,7 +14,7 @@ export const functionAndPatternsArticles: Record<string, PublicLectureArticle> =
     ],
     links: [
       { href: "/curriculum/lecture-lifedynamics-2", label: "精・気・血・津液・神を読む" },
-      { href: "/learn/courses/life-functions-foundations", label: "宗気・営気・衛気と三焦を順に学ぶ" },
+      { href: "/learn/lectures/triple-burner-and-movement", label: "宗気・営気・衛気と三焦を順に学ぶ" },
     ],
   },
   "lecture-lifedynamics-2": {
@@ -142,7 +142,7 @@ export const functionAndPatternsArticles: Record<string, PublicLectureArticle> =
     ],
     links: [
       { href: "/articles/science-of-meridians-network", label: "経絡の説明と研究の読み方" },
-      { href: "/learn/courses/meridians-foundations", label: "十二経脈の名前と図の読み方を順に学ぶ" },
+      { href: "/learn/lectures/meridians-and-points", label: "十二経脈の名前と図の読み方を順に学ぶ" },
     ],
   },
   "lecture-meridians-2": {

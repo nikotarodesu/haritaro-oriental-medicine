@@ -1,11 +1,9 @@
-import { LEARNING_COURSES, getCourseProgress } from '@/data/learningCourses';
-import { createCourseLectureHref } from '@/utils/courseJourney';
 import type { CaseLearningNeed } from '@/utils/learningFocus';
 import type { ResumeLecture } from '@/types/learningProgressCatalog';
 import type { QuizResultRecord } from '@/contexts/CurriculumProgressContext';
 
 export interface LearningRecommendation {
-  kind: 'safety' | 'due' | 'focus' | 'mistake' | 'course' | 'lecture' | 'case';
+  kind: 'safety' | 'due' | 'focus' | 'mistake' | 'lecture' | 'case';
   title: string; reason: string; href: string; action: string;
 }
 interface RecommendationInput {
@@ -46,35 +44,20 @@ export function getLearningRecommendation(input: RecommendationInput): LearningR
   const mistake = results.filter(record => !record.isCorrect).sort((a, b) => b.answeredAt.localeCompare(a.answeredAt))[0];
   if (mistake) {
     const lecture = lectures.find(item => item.id === mistake.lectureId);
-    const course = LEARNING_COURSES.find(item => item.steps.some(step => step.lectureId === lecture?.id));
-    const lectureHref = lecture && course ? createCourseLectureHref(course.slug, lecture.id) : `/curriculum/${lecture?.id}`;
     const href = lecture && mistake.kind !== 'acupoint' && /^[A-Za-z0-9_-]{1,140}$/.test(mistake.questionId)
-      ? `${lectureHref}${course ? '&' : '?'}review=${encodeURIComponent(mistake.questionId)}#review-question-card`
+      ? `/curriculum/${lecture.id}?review=${encodeURIComponent(mistake.questionId)}#review-question-card`
       : '/learn/review#learning-review';
     return { kind: 'mistake', title: lecture ? `${lecture.title}を確認する` : '前回間違えた問題を確認する',
       reason: '前回の回答で間違えた問題があります。解説を読んでから、もう一度理由を確かめましょう。', href, action: '苦手な問題を復習する' };
   }
-  const activeCourse = LEARNING_COURSES.find(course => course.steps.some(step => step.lectureId === lastVisitedLectureId));
-  if (activeCourse) {
-    const progress = getCourseProgress(activeCourse, completed, lastVisitedLectureId);
-    if (progress.nextStep) return { kind: 'course', title: progress.nextStep.title,
-      reason: `「${activeCourse.title}」は${progress.completedCount} / ${activeCourse.steps.length}講義完了。未完了のステップから続けられます。`,
-      href: createCourseLectureHref(activeCourse.slug, progress.nextStep.lectureId), action: 'コースを続ける' };
-  }
   const visited = lectures.find(lecture => lecture.id === lastVisitedLectureId && !completed[lecture.id]);
   if (visited) return { kind: 'lecture', title: visited.title, reason: '前回開いた講義です。読んだ内容を確認クイズで確かめてから次へ進みましょう。', href: `/curriculum/${visited.id}`, action: '前回の講義を続ける' };
-  const nextCourse = LEARNING_COURSES.find(course => !getCourseProgress(course, completed).finished);
-  if (nextCourse) {
-    const next = getCourseProgress(nextCourse, completed).nextStep!;
-    return { kind: 'course', title: next.title, reason: Object.values(completed).some(Boolean)
-      ? `「${nextCourse.title}」の未完了ステップから、基礎を一つずつ整理します。`
-      : 'はじめてなら東洋医学の概論から。学ぶ範囲と全体像を知り、短い例で観察と解釈を分けます。',
-      href: createCourseLectureHref(nextCourse.slug, next.lectureId), action: 'この講義を始める' };
-  }
   const nextLecture = lectures.find(lecture => !completed[lecture.id]);
   if (nextLecture) return { kind: 'lecture', title: nextLecture.title,
-    reason: '短いコースで学んだ内容を、体系講義で深めます。未完了の講義から続けられます。',
-    href: `/curriculum/${nextLecture.id}`, action: '体系講義を続ける' };
+    reason: Object.values(completed).some(Boolean)
+      ? '未完了の講義から、一つずつ整理します。'
+      : 'はじめてなら東洋医学の概論から。学ぶ範囲と全体像を知り、短い例で観察と解釈を分けます。',
+    href: `/curriculum/${nextLecture.id}`, action: 'この講義を始める' };
   const counts = new Map<string, number>();
   for (const attempt of caseAttempts) counts.set(attempt.caseId, (counts.get(attempt.caseId) || 0) + 1);
   const nextCase = [...CASES].sort((a, b) => (counts.get(a.id) || 0) - (counts.get(b.id) || 0))[0];

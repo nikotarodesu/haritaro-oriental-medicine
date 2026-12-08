@@ -1,13 +1,9 @@
 import { PUBLIC_CLINICAL_GUIDE_PATHS, PUBLIC_RESEARCH_PATHS, PUBLIC_SYMPTOM_PATHS } from '@/config/publicGuideRoutes';
-import { LEARNING_COURSES } from '@/data/learningCourses';
 import { SUBSCRIPTION_CONFIG } from '@/config/subscription';
 import { whoAtlasPages } from '@/data/tsubo/atlas/whoAtlasPages';
 import { EXTRA_POINTS } from '@/data/tsubo/extraPoints';
 import { BODY_REGIONS } from '@/data/tsubo/regionsData';
 import { MERIDIANS } from '@/data/tsubo/meridiansData';
-
-const PUBLIC_COURSE_SLUGS = new Set(LEARNING_COURSES.map(course => course.slug));
-const PUBLIC_COURSE_PATHS = new Set(LEARNING_COURSES.map(course => `/learn/courses/${course.slug}`));
 
 /** Public navigation and aggregate learning measurements only. */
 
@@ -77,14 +73,14 @@ export function trackEvent(name: AnalyticsEventName, params?: AnalyticsEventPara
   if (!pathname) return;
   const safe = sanitizeAnalyticsParams(params);
   emit({ name, params: safe, pathname });
-  if (LEARNING_ACTIONS.has(name) || (name === "context_link_click" && COURSE_ACTIONS.has(String(safe.placement)))) {
-    recordLearningActivity(name === "context_link_click" ? String(safe.placement) : name, pathname);
+  if (LEARNING_ACTIONS.has(name)) {
+    recordLearningActivity(name, pathname);
   }
 }
 
 // Allow only navigation attributes. Search text, note content and diagnostic results are excluded.
 export function sanitizeAnalyticsParams(params: AnalyticsEventParams = {}): Record<string, string | number | boolean> {
-  const allowedKeys = new Set(["entry_source", "destination_type", "tool_id", "placement", "context_pair", "preset", "plan", "result_type", "item_type", "method", "content_type", "lecture_id", "article_id", "course_id", "activity_type", "metric_name", "metric_rating", "navigation_type"]);
+  const allowedKeys = new Set(["entry_source", "destination_type", "tool_id", "placement", "context_pair", "preset", "plan", "result_type", "item_type", "method", "content_type", "lecture_id", "article_id", "activity_type", "metric_name", "metric_rating", "navigation_type"]);
   const safe: Record<string, string | number | boolean> = {};
   for (const [key, value] of Object.entries(params)) {
     if (allowedKeys.has(key) && typeof value === "string" && /^[a-z0-9_-]{1,80}$/i.test(value)) safe[key] = value;
@@ -92,7 +88,6 @@ export function sanitizeAnalyticsParams(params: AnalyticsEventParams = {}): Reco
     if (["metric_value", "value"].includes(key) && typeof value === "number" && Number.isFinite(value) && value >= 0 && value <= 600000) safe[key] = value;
     if (key === "passed" && typeof value === "boolean") safe[key] = value;
   }
-  if (safe.course_id && !PUBLIC_COURSE_SLUGS.has(String(safe.course_id))) delete safe.course_id;
   if (typeof safe.return_gap_days === "number" && (safe.return_gap_days < 1 || safe.return_gap_days > 7)) delete safe.return_gap_days;
   return safe;
 }
@@ -102,7 +97,7 @@ const PUBLIC_PAGES = new Set([
   "/", "/about", "/contact", "/editorial-policy", "/clinical", "/diagnosis", "/articles",
   "/cases", "/curriculum", "/kikei", "/glossary", "/learn/review", "/pricing", "/tsubo",
   "/tsubo/practice", "/tsubo/compare", "/tsubo/basics/bone-cun", "/practice/haiketsu",
-  "/library", "/learn", "/learn/courses", "/tokushoho", "/simulator", "/simulator/compare",
+  "/library", "/learn", "/tokushoho", "/simulator", "/simulator/compare",
   "/terms", "/safety", "/symptoms", "/privacy", "/updates", "/search",
   "/checkout/complete",
   ...PUBLIC_SYMPTOM_PATHS, ...PUBLIC_CLINICAL_GUIDE_PATHS, ...PUBLIC_RESEARCH_PATHS,
@@ -113,7 +108,7 @@ const PUBLIC_DETAIL = /^\/(?:articles|cases|curriculum|kikei|tsubo)\/[a-z0-9-]{1
 /** Unknown, private and user-created routes are excluded, including URL suffixes. */
 export function publicAnalyticsPath(value: string): string | null {
   const pathname = value.split(/[?#]/)[0].replace(/\/$/, "") || "/";
-  return PUBLIC_PAGES.has(pathname) || PUBLIC_DETAIL.test(pathname) || PUBLIC_COURSE_PATHS.has(pathname) ? pathname : null;
+  return PUBLIC_PAGES.has(pathname) || PUBLIC_DETAIL.test(pathname) ? pathname : null;
 }
 
 /** GA's own site-search measurement can inspect page URLs. Keep result documents out. */
@@ -359,8 +354,6 @@ const LEARNING_ACTIONS = new Set<AnalyticsEventName>([
   "quiz_start", "quiz_answer", "quiz_complete", "review_start", "review_complete", "case_training_start",
   "case_stage_complete", "case_training_complete", "case_study_start", "case_study_complete", "atlas_location_check_start",
 ]);
-const COURSE_ACTIONS = new Set(["course_start", "course_resume", "course_step"]);
-
 export function trackLearningPageView(pathname: string): void {
   const path = publicAnalyticsPath(pathname);
   if (!path) return;

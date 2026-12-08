@@ -8,7 +8,7 @@ import { ACUPUNCTURE_RESEARCH_ARTICLES } from "@/data/acupunctureResearch";
 import { getLectureIndexGroups, READING_LECTURES_REVISED_AT } from "@/data/publicLectures/readingUnits";
 import { CLINICAL_CASES } from "@/data/clinicalCasesData";
 import { KIKEI_VESSELS } from "@/data/kikeiData";
-import { LEARNING_COURSES } from "@/data/learningCourses";
+
 import { CLINICAL_COMPLAINTS } from "@/data/clinicalWorkflow";
 import { SYMPTOMS } from "@/data/symptomData";
 import { SYMPTOM_GUIDES_REVISED_AT, symptomGuidePath } from "@/utils/symptomGuidePaths";
@@ -198,7 +198,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...SYMPTOMS.map(guide => ({ url: `${baseUrl}${symptomGuidePath(guide)}`, lastModified: new Date(SYMPTOM_GUIDES_REVISED_AT) })),
     ...CLINICAL_COMPLAINTS.map(item => ({ url: `${baseUrl}/clinical/symptoms/${item.slug}`, lastModified: new Date('2026-10-04') })),
     { url: `${baseUrl}/glossary`, lastModified: new Date(SITE_REVISED_AT) },
-    ...LEARNING_COURSES.map(course => ({ url: `${baseUrl}/learn/courses/${course.slug}`, lastModified: new Date("2026-10-03") })),
     ...staticPages,
     ...ACUPUNCTURE_RESEARCH_ARTICLES.map(article => ({
       url: baseUrl + acupunctureResearchHref(article.slug),

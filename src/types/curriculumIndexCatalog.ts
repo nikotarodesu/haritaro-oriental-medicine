@@ -40,5 +40,4 @@ export interface CurriculumChapterPreview {
   stageId: string;
   stageTitle: string;
   goal: string;
-  courseSlug: string;
 }

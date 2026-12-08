@@ -18,7 +18,8 @@ import type { LearningQuestion } from "@/data/learningQuestionBank";
 import { useCurriculumProgress } from "@/contexts/CurriculumProgressContext";
 import type { LessonQuizGroup } from "@/data/curriculumQuizTypes";
 import { getCurriculumReadingInserts, CURRICULUM_READING_QUESTIONS } from "@/data/curriculumReadingGuides";
-import { getLearningCoursesForLecture } from "@/data/learningCourses";
+import { COURSE_MINI_CASES } from "@/data/courseMiniCases";
+
 import { parseMarkdownBlocks } from "@/utils/markdownParser";
 import type { ReadingLink } from "@/types/reading";
 import ReviewQuestionCard from "@/components/learning/ReviewQuestionCard";
@@ -39,10 +40,10 @@ import {
   GraduationCap,
   Activity,
 } from "lucide-react";
-import { trackEvent } from "@/utils/analytics";
+
 import FontSizeControl from "@/components/FontSizeControl";
-import { CourseJourneyResolver } from "@/components/learning/LearningCourseLink";
-import { createCourseLectureHref, getCourseNextAction, type CourseJourney } from "@/utils/courseJourney";
+
+
 import ClinicalLectureApplication from "@/components/clinical/ClinicalLectureApplication";
 import { getLectureShortcut } from "@/utils/lectureKeyboardNavigation";
 import { revealLectureSection } from "@/utils/lectureAnchors";
@@ -66,8 +67,6 @@ interface Props {
 export default function CurriculumLectureReader({ lecture, lectureNavigation, relatedReadingLinks = [], quiz, resolvedReferences, reviewQuestions, chapterAssessment, conceptArt = null }: Props) {
   const articleTopRef = useRef<HTMLDivElement | null>(null);
   const [focusBanner, setFocusBanner] = useState<string | null>(null);
-  const [resolvedCourse, setResolvedCourse] = useState<{ lectureId: string; journey: CourseJourney | null } | null>(null);
-  const courseJourney = resolvedCourse?.lectureId === lecture.id ? resolvedCourse.journey : null;
   const isClinicalStage = lecture.stageId === "stage-2" || lecture.stageId === "stage-3";
 
   const {
@@ -76,7 +75,6 @@ export default function CurriculumLectureReader({ lecture, lectureNavigation, re
     toggleLectureCompleted,
     recordVisitedLecture,
   } = useCurriculumProgress();
-  const courseNextAction = courseJourney ? getCourseNextAction(courseJourney, completedLectures) : null;
 
   const allLectures = lectureNavigation;
 
@@ -157,12 +155,8 @@ export default function CurriculumLectureReader({ lecture, lectureNavigation, re
     currentIndex >= 0 && currentIndex < allLectures.length - 1
       ? allLectures[currentIndex + 1]
       : null;
-  const previousHref = courseJourney
-    ? courseJourney.previousStep ? createCourseLectureHref(courseJourney.course.slug, courseJourney.previousStep.lectureId) : null
-    : prevLecture ? `/curriculum/${prevLecture.id}` : null;
-  const nextHref = courseNextAction?.href || (nextLecture ? `/curriculum/${nextLecture.id}` : null);
-  const allLecturesPreviousHref = prevLecture ? `/curriculum/${prevLecture.id}` : null;
-  const allLecturesNextHref = nextLecture ? `/curriculum/${nextLecture.id}` : null;
+  const previousHref = prevLecture ? `/curriculum/${prevLecture.id}` : null;
+  const nextHref = nextLecture ? `/curriculum/${nextLecture.id}` : null;
   const continuationHref = nextHref || "/curriculum";
 
   // 講義移動は修飾キーなしの [ / ] のみ。ブラウザ履歴の操作は上書きしない。
@@ -198,7 +192,6 @@ export default function CurriculumLectureReader({ lecture, lectureNavigation, re
     const heading = lectureHeadings.find((candidate) => candidate.label === item.heading);
     return heading ? [{ question: item.question, id: heading.id }] : [];
   });
-  const learningCourses = getLearningCoursesForLecture(lecture.id);
   const lessonTitle = lecture.title.match(/^(.+?)\s+レッスン\d+[：:]\s*(.+)$/);
   const displayLectureTitle = lessonTitle?.[2] || lecture.title;
   const articleReadingLinks = relatedReadingLinks.slice(0, 2);
@@ -252,8 +245,6 @@ export default function CurriculumLectureReader({ lecture, lectureNavigation, re
 
         <FontSizeControl variant="compact" />
       </div>
-
-      <Suspense fallback={null}><CourseJourneyResolver lectureId={lecture.id} onResolve={setResolvedCourse} /></Suspense>
 
       {/* 講義テキスト本体 */}
       <article className="lecture-article bg-white dark:bg-[#17212A] rounded-2xl sm:rounded-3xl border border-[#E5DEC9] dark:border-[#2A3B4A] px-3.5 py-6 sm:p-10 shadow-xs space-y-6 transition-colors" onClickCapture={event => {
@@ -382,7 +373,6 @@ export default function CurriculumLectureReader({ lecture, lectureNavigation, re
           <section id="lecture-quiz" aria-label="理解度チェック" className="scroll-mt-28">
           <InteractiveQuiz
             quiz={quiz}
-            courseJourney={courseJourney}
             nextLecture={
               nextLecture
                 ? {
@@ -414,12 +404,7 @@ export default function CurriculumLectureReader({ lecture, lectureNavigation, re
                 {!isMounted ? "進捗を確認中…" : isCompleted ? "受講完了（解除する）" : "受講済みにする"}
               </span>
             </button>
-            {courseJourney && courseNextAction && <Link href={courseNextAction.href}
-              onClick={() => trackEvent("context_link_click", { placement: courseNextAction.kind === 'complete' ? 'course_complete_return' : 'course_continue', course_id: courseJourney.course.slug, lecture_id: courseNextAction.lectureId })}
-              className="inline-flex min-h-11 items-center gap-2 rounded-xl bg-[#184F49] px-4 py-3 text-base font-bold text-white focus-visible:outline-2 focus-visible:outline-offset-4 dark:bg-[#285F54]">
-              <span>{courseNextAction.label}</span><ArrowRight aria-hidden="true" className="h-4 w-4 shrink-0" />
-            </Link>}
-            {!courseJourney && (nextLecture ? (
+            {(nextLecture ? (
               <Link
                 href={`/curriculum/${nextLecture.id}`}
                 className="curriculum-next-lecture curriculum-next-lecture--primary min-h-[44px] px-5 py-2.5 rounded-xl bg-[#1E3D34] hover:bg-[#2B5A46] text-white text-sm font-bold transition-all flex items-center gap-1.5 shadow-sm cursor-pointer"
@@ -441,20 +426,15 @@ export default function CurriculumLectureReader({ lecture, lectureNavigation, re
           </div>
 
           <nav aria-label="全講義の移動" className="curriculum-lecture-secondary-nav">
-            {prevLecture && allLecturesPreviousHref && allLecturesPreviousHref !== continuationHref && <Link
-              href={allLecturesPreviousHref}
-              title={courseJourney ? undefined : "前のレッスンへ（ショートカット: [ キー）"}
+            {prevLecture && previousHref && <Link
+              href={previousHref}
+              title="前のレッスンへ（ショートカット: [ キー）"
             >
               <ArrowLeft aria-hidden="true" className="h-4 w-4" />
               <ChapterEmblem seriesId={prevLecture.seriesId} className="curriculum-adjacent-emblem" />
-              <span>{courseJourney ? '全講義の前のレッスン' : '前のレッスン'}</span>
+              <span>前のレッスン</span>
             </Link>}
             {continuationHref !== "/curriculum" && <Link href="/curriculum">一覧に戻る</Link>}
-            {courseJourney && nextLecture && allLecturesNextHref && allLecturesNextHref !== continuationHref && <Link href={allLecturesNextHref}>
-              <span>全講義の次のレッスン</span>
-              <ChapterEmblem seriesId={nextLecture.seriesId} className="curriculum-adjacent-emblem" />
-              <ArrowRight aria-hidden="true" className="h-4 w-4" />
-            </Link>}
           </nav>
         </div>
 
@@ -466,26 +446,8 @@ export default function CurriculumLectureReader({ lecture, lectureNavigation, re
         {(isClinicalStage || ['intro', 'zangfu', 'meridians'].includes(lecture.seriesId ?? '')) && <ClinicalLectureApplication lectureId={lecture.id} takeaway={lecture.whatYouWillLearn.canDo} foundation={!isClinicalStage} />}
 
         <section aria-labelledby="lecture-course-progress-heading" className="space-y-4">
-          <h2 id="lecture-course-progress-heading" className="text-lg font-bold">この章の講義・コースの進捗</h2>
+          <h2 id="lecture-course-progress-heading" className="text-lg font-bold">この章の講義の進捗</h2>
           <div className="space-y-4">
-      {courseJourney && <section aria-label="学習中のコース" className="rounded-2xl border border-[#C5DED4] bg-[#EBF3EF] p-4 text-[#184F49] dark:border-[#2A5243] dark:bg-[#182823] dark:text-[#9CCBBC]">
-        <p className="text-sm font-semibold">{courseJourney.course.title} · ステップ {courseJourney.stepIndex + 1} / {courseJourney.course.steps.length}</p>
-        <Link href={`/learn/courses/${courseJourney.course.slug}#course-next`} className="mt-2 inline-flex min-h-11 items-center gap-2 text-base font-bold underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-4"><ArrowLeft aria-hidden="true" className="h-4 w-4" />コースの進捗・到達目標へ</Link>
-        {courseJourney.miniCaseId && <Link href={`/learn/courses/${courseJourney.course.slug}#course-mini-case-${courseJourney.miniCaseId}`} className="ml-4 mt-2 inline-flex min-h-11 items-center gap-2 text-base font-bold underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-4"><ArrowLeft aria-hidden="true" className="h-4 w-4" />短い例に戻る</Link>}
-      </section>}
-      {!courseJourney && learningCourses.length > 0 && (
-        <nav aria-label="この講義を含む学習コース" className="flex flex-wrap gap-2">
-          {learningCourses.map((course) => (
-            <Link key={course.slug} href={createCourseLectureHref(course.slug, lecture.id)}
-              onClick={() => trackEvent("context_link_click", { placement: "lecture_course_return", course_id: course.slug, lecture_id: lecture.id })}
-              className="inline-flex min-h-11 items-center gap-2 rounded-xl border border-[#D5E4DB] bg-white px-3.5 py-2 text-sm font-semibold leading-relaxed text-[#1E3D34] hover:bg-[#EBF3EF] focus-visible:outline-2 focus-visible:outline-offset-2 dark:border-[#2A5243] dark:bg-[#17212A] dark:text-[#83BEA8] dark:hover:bg-[#182823]">
-              <ArrowLeft aria-hidden="true" className="h-4 w-4 shrink-0" />
-              <span>「{course.title}」のコースで学ぶ</span>
-            </Link>
-          ))}
-        </nav>
-      )}
-
       {/* シリーズ進捗インジケーター */}
       {activeSeriesLessons.length > 1 && (
         <div className="bg-white dark:bg-[#17212A] rounded-2xl border border-[#E5DEC9] dark:border-[#2A3B4A] p-3 sm:p-4 shadow-2xs space-y-2">
@@ -614,7 +576,7 @@ export default function CurriculumLectureReader({ lecture, lectureNavigation, re
             <div className="mt-3 flex flex-wrap gap-3">
               <Link href="/learn" className="inline-flex min-h-11 items-center font-semibold text-[#1E3D34] underline underline-offset-4 dark:text-[#74BA9E]">学習ガイドを見る</Link>
               <Link href="/glossary" className="inline-flex min-h-11 items-center font-semibold text-[#1E3D34] underline underline-offset-4 dark:text-[#74BA9E]">用語辞典で振り返る</Link>
-              {courseJourney && <Link href={`/learn/courses/${courseJourney.course.slug}#course-mini-case-${courseJourney.course.seriesId}`} className="inline-flex min-h-11 items-center font-semibold text-[#1E3D34] underline underline-offset-4 dark:text-[#74BA9E]">このコースの短い例で考える</Link>}
+              {lecture.seriesId && COURSE_MINI_CASES[lecture.seriesId] && <Link href={`/curriculum#course-mini-case-${lecture.seriesId}`} className="inline-flex min-h-11 items-center font-semibold text-[#1E3D34] underline underline-offset-4 dark:text-[#74BA9E]">短い例で考える</Link>}
             </div>
           </section>
         ) : <div className="bg-gradient-to-r from-[#FAF8F5] to-[#EBF3EF] dark:from-[#17212A] dark:to-[#13221C] rounded-2xl border border-[#C5DED4] dark:border-[#2A5243] p-4 sm:p-5 shadow-2xs space-y-3">

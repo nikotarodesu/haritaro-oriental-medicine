@@ -7,7 +7,7 @@ import { ARTICLE_LEARNING_GUIDES } from "@/data/articleLearningGuides";
 import { ARTICLE_READING_GUIDES, getArticleReadingInserts } from "@/data/articleReadingGuides";
 import LearningPathLinks from "@/components/learning/LearningPathLinks";
 import ContentNavigationLink from "@/components/learning/ContentNavigationLink";
-import { LEARNING_COURSES } from "@/data/learningCourses";
+
 import { ARTICLES } from "@/data/articleData";
 import { getCurriculumIndexCatalog } from "@/data/curriculumIndexCatalog";
 import { PROGRESSIVE_CASES } from "@/data/progressiveCases";
@@ -89,9 +89,6 @@ export default async function ArticleDetailPage({ params }: Props) {
   const article = ARTICLES[articleIndex];
   const previousArticle = ARTICLES[articleIndex - 1];
   const nextArticle = ARTICLES[articleIndex + 1];
-  const relatedCourses = LEARNING_COURSES.filter(course =>
-    course.reading.some(item => item.href === `/articles/${article.id}`) ||
-    course.steps.some(step => step.lectureId === ARTICLE_LEARNING_GUIDES[article.id]?.lectureId));
   const readingGuide = ARTICLE_READING_GUIDES[article.id];
   const readingInserts = getArticleReadingInserts(article.id);
   const firstFigure = readingInserts[0]?.figure;
@@ -252,16 +249,9 @@ export default async function ArticleDetailPage({ params }: Props) {
             </ContentNavigationLink>)}</div>
           </section>}
 
-          {(learningGuide || relatedCourses.length > 0) && <section aria-labelledby="article-learning-next-title" className="space-y-4 border-t border-divider pt-6">
+          {learningGuide && <section aria-labelledby="article-learning-next-title" className="space-y-4 border-t border-divider pt-6">
             <h2 id="article-learning-next-title" className="reader-section-title">順に学ぶ</h2>
-            {relatedCourses.length > 0 && <div className="rounded-xl bg-panel-selected p-4">
-              <p className="font-semibold text-accent">このテーマの基礎コース</p>
-              <div className="mt-2 flex flex-wrap gap-x-5">{relatedCourses.map(course => <ContentNavigationLink key={course.slug} href={`/learn/courses/${course.slug}`} placement="article_course" courseId={course.slug} className="ui-text-link">{course.title}<ArrowRight aria-hidden="true" className="h-4 w-4" /></ContentNavigationLink>)}</div>
-            </div>}
-            {learningGuide && (relatedCourses.length > 0 ? <details className="article-learning-alternatives">
-              <summary>講義・クイズ・症例から選ぶ</summary>
-              <div><LearningPathLinks lectureId={learningGuide.lectureId} lectureHref={readingPartHref(learningGuide.lectureId)} caseId={learningGuide.caseId} lectureTitle={learningLectureTitle} caseTitle={learningCaseTitle} /></div>
-            </details> : <LearningPathLinks lectureId={learningGuide.lectureId} lectureHref={readingPartHref(learningGuide.lectureId)} caseId={learningGuide.caseId} lectureTitle={learningLectureTitle} caseTitle={learningCaseTitle} />)}
+            <LearningPathLinks lectureId={learningGuide.lectureId} lectureHref={readingPartHref(learningGuide.lectureId)} caseId={learningGuide.caseId} lectureTitle={learningLectureTitle} caseTitle={learningCaseTitle} />
           </section>}
           {/* 参考文献・学術エビデンス（PubMed・DOI・古典原典） */}
           <ArticleReferences references={resolvedReferences} />

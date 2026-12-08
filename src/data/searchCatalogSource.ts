@@ -15,7 +15,7 @@ import { getPublicLectureArticle, getPublicLectureSeries } from "@/data/publicLe
 import { readingUnits } from "@/data/publicLectures/readingUnits";
 import { PUBLIC_ARCHIVE_CASES } from "@/data/cases/archiveCases";
 import { TOOL_CATALOG } from "@/config/toolCatalog";
-import { LEARNING_COURSES } from "@/data/learningCourses";
+
 import { REFLECTION_CASES } from "@/data/learningReflectionCatalog";
 import { CLINICAL_COMPLAINTS } from "@/data/clinicalWorkflow";
 import type { SearchResultItem } from "@/types/searchCatalog";
@@ -237,11 +237,6 @@ export function buildSearchCatalog(): SearchResultItem[] {
       subtitle: article.description, badge: "研究解説",
       url: acupunctureResearchHref(article.slug),
       tags: [...article.tags],
-    })));
-    list.push(...LEARNING_COURSES.map((course): SearchResultItem => ({
-      id: `course-${course.slug}`, type: "lecture", title: course.title,
-      subtitle: `${course.steps.length}ステップ｜${course.description}`, badge: "目的別コース",
-      url: `/learn/courses/${course.slug}`, tags: ["コース", "学び直し", course.eyebrow, ...course.goals],
     })));
     list.push(...ARTICLES.map((article): SearchResultItem => ({
       id: article.id, type: "article", title: article.title,

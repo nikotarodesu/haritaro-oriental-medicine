@@ -5,7 +5,7 @@ import { useSearchParams } from 'next/navigation';
 import { useEffect } from 'react';
 import type { LearningQuestion } from '@/data/learningQuestionBank';
 import { CURRICULUM_CHAPTERS_META } from '@/data/curriculumOutline';
-import { getLearningCourseForSeries } from '@/data/learningCourses';
+
 import { reviewSessionReturnHref, validReviewSessionId } from '@/utils/reviewSession';
 import { useCurriculumProgress } from '@/contexts/CurriculumProgressContext';
 
@@ -19,11 +19,10 @@ export default function ReviewQuestionCard({ lectureId, questions }: { lectureId
   } : undefined);
   const reviewSession = params.get('reviewSession');
   const chapter = CURRICULUM_CHAPTERS_META.find(item => item.lectureIds.includes(lectureId));
-  const course = chapter ? getLearningCourseForSeries(chapter.seriesId) : undefined;
   const isClinicalStage = chapter?.stageId === 'stage-2' || chapter?.stageId === 'stage-3';
   const practiceHref = isClinicalStage ? '/simulator#case-training'
-    : course ? `/learn/courses/${course.slug}#course-mini-case-${course.seriesId}` : '/glossary';
-  const practiceLabel = isClinicalStage ? '症例で判断を練習' : course ? '短い例で振り返る' : '用語を確認する';
+    : chapter ? `/curriculum#course-mini-case-${chapter.seriesId}` : '/glossary';
+  const practiceLabel = isClinicalStage ? '症例で判断を練習' : chapter ? '短い例で振り返る' : '用語を確認する';
   useEffect(() => {
     if (question?.lectureId === lectureId && window.location.hash === '#review-question-card') {
       document.getElementById('review-question-card')?.scrollIntoView({ behavior: 'instant', block: 'start' });
