@@ -47,7 +47,6 @@ export default function HomePage() {
         <div className="platform-hero-tools">
           <p className="platform-catchcopy">ツボのぜんぶが、ここにある。</p>
           <p className="platform-intro-text">全361穴の図鑑・講義・模擬症例</p>
-          <p className="platform-intro-text">はり太郎は、鍼灸師が運営する東洋医学の学習サイトです。ツボ図鑑で経穴の場所を図で確認し、講義で陰陽や経絡の考え方を学び、臨床演習では模擬症例で見立てを練習できます。症状が気になるときは、受診の目安を案内する症状別ガイドからも探せます。</p>
           <PlatformSearchForm placeholder="合谷、肩こり、陰陽" />
           <nav className="platform-symptom-chips" aria-label="症状から探す">
             <span className="platform-symptom-label">症状から探す</span>

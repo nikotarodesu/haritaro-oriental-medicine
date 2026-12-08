@@ -6,7 +6,7 @@ import { getLectureIndexGroups } from "@/data/publicLectures/readingUnits";
 type LectureEntry = ReturnType<typeof getLectureIndexGroups>[number]["entries"][number];
 
 function renderLectureLink(entry: LectureEntry, chapterLabel?: string) {
-  const meta = entry as { minutes?: number; partCount?: number };
+  const meta = entry as { minutes?: number; partCount?: number; number?: number };
   return (
     <Link
       href={entry.href}
@@ -14,7 +14,9 @@ function renderLectureLink(entry: LectureEntry, chapterLabel?: string) {
       className={`lecture-index-link flex min-h-11 items-center justify-between gap-3 py-2.5 text-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent ${chapterLabel ? "reader-contents px-3" : "border-t border-divider"}`}
     >
       <span className="min-w-0">
-        {chapterLabel && <span className="mb-0.5 block text-sm text-muted">{chapterLabel}</span>}
+        {meta.number != null
+          ? <span className="mb-0.5 block text-sm text-muted">第{meta.number}講{chapterLabel ? ` — ${chapterLabel}` : ""}</span>
+          : chapterLabel && <span className="mb-0.5 block text-sm text-muted">{chapterLabel}</span>}
         <strong className="block font-semibold underline underline-offset-4">{entry.title}</strong>
         {meta.minutes != null && (
           <span className="mt-0.5 block text-[.8125rem] font-medium text-muted">約{meta.minutes}分{meta.partCount ? `・全${meta.partCount}節` : ""}</span>

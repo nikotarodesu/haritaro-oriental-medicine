@@ -22,17 +22,17 @@ const practiceIds = new Set([
 ]);
 
 const chapterLabels: Record<string, string> = {
-  intro: "入り口 — 東洋医学の全体像",
-  "yin-yang": "第1段・原理 — 陰陽",
-  "five-elements": "第2段・構造 — 五行",
-  "qi-blood-water": "第3段・実体 — 気・血・津液",
-  zangfu: "第4段・仕組み — 五臓・六腑",
-  "vital-function": "第4段・仕組み — 気の巡りと季節",
-  meridians: "第5段・伝達 — 経絡とツボ",
-  pathology: "第6段・進み方 — 不調はどう進むか",
-  diagnosis: "第7段・読み方 — 所見と見立て",
-  treatment: "第8段・方向 — 施術の方針",
-  practice: "実践 — 架空症例の演習",
+  intro: "東洋医学の入り口",
+  "yin-yang": "陰陽",
+  "qi-blood-water": "気・血・津液",
+  zangfu: "五臓・六腑",
+  "vital-function": "体の働きとつながり",
+  "five-elements": "五行",
+  meridians: "経絡とツボ",
+  pathology: "不調の経過をどう考えるか",
+  diagnosis: "所見の集め方と見立て",
+  treatment: "施術方針と振り返りの考え方",
+  practice: "架空症例の演習",
 };
 
 export function getPublicLectureSeries(id: string): PublicLectureSeries {

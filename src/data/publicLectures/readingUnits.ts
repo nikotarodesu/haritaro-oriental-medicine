@@ -21,7 +21,7 @@ export function getLectureIndexGroups(series?: PublicLectureSeries) {
     label: group.label,
     entries: [
       ...(!series || series === "reading" ? readingUnits.filter(unit => unit.chapter === group.id)
-        .map(unit => ({ id: unit.slug, href: unit.href, title: unit.title, description: unit.description, minutes: unit.minutes, partCount: unit.parts.length })) : []),
+        .map(unit => ({ id: unit.slug, href: unit.href, title: unit.title, description: unit.description, minutes: unit.minutes, partCount: unit.parts.length, number: readingUnits.indexOf(unit) + 1 })) : []),
       ...group.entries.filter(entry => getPublicLectureSeries(entry.id) !== "reading")
         .map(entry => ({ ...entry, href: `/curriculum/${entry.id}` })),
     ],
