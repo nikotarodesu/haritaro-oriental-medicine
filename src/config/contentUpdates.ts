@@ -215,7 +215,7 @@ export const PAGE_REVISIONS: Record<string, string> = {
   '/diagnosis': '2026-10-18', '/cases': '2026-11-20',
   // 実際に改訂したページだけを更新する。全教材の確認日には用いない。
   '/': '2026-11-20', '/about': '2026-10-12',
-  '/clinical': '2026-10-12', '/practice/haiketsu': '2026-10-12', '/safety': '2026-10-03', '/editorial-policy': '2026-10-08',
+  '/clinical': '2026-12-08', '/practice/haiketsu': '2026-10-12', '/safety': '2026-10-03', '/editorial-policy': '2026-10-08',
   '/library': '2026-10-12', '/glossary': '2026-10-12', '/curriculum': '2026-10-18',
   '/curriculum/lecture-yinyang-1': '2026-10-03',
   '/curriculum/lecture-yinyang-2': '2026-10-03',

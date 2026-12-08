@@ -6,8 +6,6 @@ import PageIntro from "@/components/design/PageIntro";
 import { collectionPageJsonLd, pageSocialMetadata, seriesPageTitle } from "@/config/seo";
 import { getArticlePreviews } from "@/data/articleData";
 import { readingUnits } from "@/data/publicLectures/readingUnits";
-import { LEARNING_COURSES } from "@/data/learningCourses";
-import { LEARNING_COURSES_SECTION_ID } from "@/utils/courseJourney";
 import { ACUPUNCTURE_GUIDE, ACUPUNCTURE_RESEARCH } from "@/config/acupunctureLearning";
 import styles from "./learning-entry.module.css";
 
@@ -72,20 +70,6 @@ export default function LearnGuidePage() {
           <Link href={ACUPUNCTURE_GUIDE.href} className="ui-text-link">{ACUPUNCTURE_GUIDE.label}<ArrowRight aria-hidden="true" /></Link>
           <Link href={ACUPUNCTURE_RESEARCH.href} className="ui-text-link">{ACUPUNCTURE_RESEARCH.title}<ArrowRight aria-hidden="true" /></Link>
         </div>
-      </section>
-
-      <section id={LEARNING_COURSES_SECTION_ID} aria-labelledby="learning-course-title" className="scroll-mt-28 space-y-3">
-        <h2 id="learning-course-title" className="reader-section-title">学習コース</h2>
-        <p>テーマを一つ選び、節ごとの確認問題に取り組みながら進めます。</p>
-        <ul className="page-link-grid">
-          {LEARNING_COURSES.map(course => (
-            <li key={course.slug}>
-              <Link href={`/learn/courses/${course.slug}`} className="ui-text-link">
-                {course.title}（{course.steps.length}ステップ）<ArrowRight size={16} aria-hidden="true" />
-              </Link>
-            </li>
-          ))}
-        </ul>
       </section>
 
       <div className={styles.resources}>

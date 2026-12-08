@@ -1,13 +1,12 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import { ArrowRight, BookOpen, Clock3, GitCompareArrows, GraduationCap, Info, MessageCircle, ShieldCheck, Stethoscope, Wrench } from 'lucide-react';
+import { ArrowRight, BookOpen, GitCompareArrows, GraduationCap, Info, ShieldCheck, Wrench } from 'lucide-react';
 import { PAGE_REVISIONS } from '@/config/contentUpdates';
 import { ALL_NAV_ITEMS } from '@/config/navigationItems';
 import { KNEE_RESEARCH_HREF, PATTERN_AGREEMENT_HREF } from '@/config/acupunctureLearning';
 import { pageSocialMetadata, SITE_ORIGIN } from '@/config/seo';
 import { CASE_STUDY_DESCRIPTORS } from '@/data/cases/caseStudyCatalog';
 import CaseStudyResume from '@/components/cases/CaseStudyResume';
-import { CASE_REASONING_ANCHOR } from '@/utils/caseStudyNavigation';
 import { ClinicalCheckArtwork } from '@/components/clinical/ClinicalArtwork';
 import ClinicalDashboard from '@/components/clinical/ClinicalDashboard';
 import styles from '@/components/clinical/ClinicalPractice.module.css';
@@ -47,12 +46,6 @@ const exercises = [
   { ...ALL_NAV_ITEMS.simulator, label: '弁証（所見から見立てる）', description: '3つの模擬症例を6段階で検討します。条件を変え、見立てを見直します。' },
   { ...ALL_NAV_ITEMS.haiketsu, label: '配穴を練習する', description: 'ツボを組み合わせ、選んだ理由を書きます。' },
 ];
-
-const casePreview = [
-  { label: '本人の訴え', text: '「こめかみがズキズキする」', icon: MessageCircle },
-  { label: '症状の経過', text: '1か月前から繰り返し、仕事が忙しい日に強くなる。', icon: Clock3 },
-  { label: '四診の所見', text: '目が充血し、脈は張りがあって速い。', icon: Stethoscope },
-] as const;
 
 const headacheCourseIntroHref = '/curriculum/lecture-practice-1';
 const headacheCourseStages = [
@@ -113,22 +106,6 @@ export default function ClinicalLandingPage() {
           </div>
           <Link href="/symptoms" className="ui-text-link mt-2 inline-flex min-h-11 items-center text-sm">症状から受診の目安を探す（一般向け）</Link>
         </div>
-        <figure className={styles.casePreview}>
-          <figcaption>頭痛症例のあらすじ</figcaption>
-          <dl>
-            {casePreview.map(({ label, text, icon: Icon }) => (
-              <div key={label}>
-                <dt><span className={styles.casePreviewIcon} aria-hidden="true"><Icon /></span>{label}</dt>
-                <dd>{text}</dd>
-              </div>
-            ))}
-          </dl>
-          {firstCaseHref && (
-            <Link href={`${firstCaseHref}#${CASE_REASONING_ANCHOR}`} scroll={false} className="ui-text-link inline-flex min-h-11 items-center text-sm print:hidden">
-              この症例の第1問へ
-            </Link>
-          )}
-        </figure>
       </header>
 
       <section id="headache-course" className={styles.caseCourse} aria-labelledby="headache-course-heading">
