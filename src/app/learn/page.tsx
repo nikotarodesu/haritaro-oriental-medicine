@@ -3,11 +3,9 @@ import Link from "next/link";
 import { ArrowRight, Droplets, Network, Scale } from "lucide-react";
 import PublicLectureIndex from "@/components/curriculum/PublicLectureIndex";
 import PageIntro from "@/components/design/PageIntro";
-import StudyDiagram from "@/components/reading/StudyDiagram";
 import { collectionPageJsonLd, pageSocialMetadata, seriesPageTitle } from "@/config/seo";
 import { getArticlePreviews } from "@/data/articleData";
-import { foundationDiagrams } from "@/data/publicLectures/diagrams/foundations";
-import { readingPartHref, readingUnits } from "@/data/publicLectures/readingUnits";
+import { readingUnits } from "@/data/publicLectures/readingUnits";
 import { LEARNING_COURSES } from "@/data/learningCourses";
 import { LEARNING_COURSES_SECTION_ID } from "@/utils/courseJourney";
 import { ACUPUNCTURE_GUIDE, ACUPUNCTURE_RESEARCH } from "@/config/acupunctureLearning";
@@ -15,7 +13,7 @@ import styles from "./learning-entry.module.css";
 
 const heading = "東洋医学の講義";
 const title = seriesPageTitle(`${heading}｜全${readingUnits.length}講と要点まとめ`, "reading");
-const introduction = "夕方の疲れ、眠り、食事。身近な例から、東洋医学の見方を少しずつ学びます。中心は全16講の講義で、1講ごとに要点まとめと確認問題があります。ほかに図解記事や用語集などの読み物もあり、合わせると全38本です。";
+const introduction = "夕方の疲れ、眠り、食事。身近な例から、東洋医学の見方を少しずつ学ぶ全16講です。1講ごとに、要点まとめと確認問題があります。";
 const description = `${introduction} 各講義に要点まとめと確認問題があります。`;
 
 export const metadata: Metadata = {
@@ -42,26 +40,11 @@ export default function LearnGuidePage() {
       ) }} />
       <div className="learning-guide-intro">
         <PageIntro title={heading} description={introduction} art="study" />
-        <nav aria-label="講義を読む・復習する">
-          <div className={styles.supplementaryOptions}>
-            <Link href="/learn/essentials" className="ui-text-link">要点を図で見る<ArrowRight aria-hidden="true" /></Link>
-            <Link href="/learn/review" className="ui-text-link">確認問題と復習<ArrowRight aria-hidden="true" /></Link>
-            <Link href="/curriculum" className="ui-text-link">読み物・講義 全38本の目次<ArrowRight aria-hidden="true" /></Link>
-          </div>
-        </nav>
       </div>
 
       <section id="learn-courses-heading" aria-labelledby="reading-topics" className={styles.contents}>
         <h2 id="reading-topics" className="reader-section-title"><span id="learning-path-title" className={styles.contentsAnchor} aria-hidden="true" />講義の目次</h2>
-        <div className={styles.lectureOverview}>
-          <PublicLectureIndex series="reading" openFirstChapter linkSingleLectures />
-          <div className={styles.diagramExample}>
-            <StudyDiagram id="learn-yin-yang-example" diagram={foundationDiagrams["lecture-yinyang-2"]} />
-            <Link href={readingPartHref("lecture-yinyang-2")} className="ui-text-link">
-              講義で陰陽の比べ方を読む<ArrowRight aria-hidden="true" />
-            </Link>
-          </div>
-        </div>
+        <PublicLectureIndex series="reading" openFirstChapter linkSingleLectures />
       </section>
 
       <section aria-labelledby="oriental-reading" className="space-y-4">

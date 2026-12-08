@@ -28,7 +28,7 @@ export default function HomePage() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: collectionPageJsonLd("/", HOME_HEADING, PLATFORM_DESCRIPTION, "目的から探す", SERIES_ENTRIES) }} />
       <section className="platform-container platform-hero-grid" aria-labelledby="platform-title">
         <h1 id="platform-title" className="platform-title"><span>東洋医学を、</span><span>図から学ぶ。</span></h1>
-        <Link href="/tsubo/li4#acupoint-diagram" className="platform-feature" aria-labelledby="platform-feature-name platform-feature-action">
+        <Link href="/tsubo/li4#acupoint-diagram" className="platform-feature" aria-labelledby="platform-feature-name">
           <span className="platform-feature-art">
             <PointPenPortrait code="li4" className="platform-hand-art" cover
               sizes="(max-width: 360px) 96px, (width < 44rem) clamp(102px, 29vw, 130px), (max-height: 52rem) min(23vw, 208px), min(23vw, 283px)"
@@ -39,14 +39,9 @@ export default function HomePage() {
             <strong id="platform-feature-name" className="platform-feature-name">合谷</strong>
             <span className="platform-feature-reading">ごうこく</span>
           </span>
-          <span className="platform-feature-caption">
-            <span>{POINT_LOCATION_LABELS.li4[0]}</span>
-            <span id="platform-feature-action" className="platform-feature-link">位置図を見る <ArrowRight aria-hidden="true" /></span>
-          </span>
         </Link>
         <div className="platform-hero-tools">
           <p className="platform-catchcopy">ツボのぜんぶが、ここにある。</p>
-          <p className="platform-intro-text">全361穴の図鑑・講義・模擬症例</p>
           <PlatformSearchForm placeholder="合谷、肩こり、陰陽" />
           <nav className="platform-symptom-chips" aria-label="症状から探す">
             <span className="platform-symptom-label">症状から探す</span>
@@ -54,25 +49,10 @@ export default function HomePage() {
               { href: "/symptoms/headache-stiff-neck", label: "頭痛・首肩こり" },
               { href: "/symptoms/lower-back-pain-sciatica", label: "腰痛" },
               { href: "/symptoms/stress-insomnia", label: "不眠・ストレス" },
-              { href: "/symptoms/stomach-fatigue", label: "胃の疲れ" },
-              { href: "/symptoms/dizziness-tinnitus", label: "めまい・耳鳴り" },
-              { href: "/symptoms/knee-joint-pain", label: "膝の痛み" },
-              { href: "/symptoms/menstrual-pain-chill", label: "生理痛・冷え" },
-              { href: "/symptoms/constipation-ibs", label: "便秘・お腹の張り" },
             ].map(({ href, label }) => (
               <Link key={href} href={href} className="platform-symptom-chip">{label}</Link>
             ))}
           </nav>
-          <Link href="/symptoms" className="platform-general-guide">
-            <span className="platform-general-label">一般向け</span>
-            <span>症状から受診の目安を探す</span>
-            <ArrowRight size={18} aria-hidden="true" />
-          </Link>
-          <Link href="/diagnosis" className="platform-general-guide">
-            <span className="platform-general-label">学習用</span>
-            <span>気血水の体質チェック（12の質問）</span>
-            <ArrowRight size={18} aria-hidden="true" />
-          </Link>
         </div>
       </section>
 
