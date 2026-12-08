@@ -5,6 +5,7 @@ import Link from "next/link";
 import { PATTERN_AGREEMENT_HREF } from "@/config/acupunctureLearning";
 import PageIntro from "@/components/design/PageIntro";
 import ClinicalInterviewBoard from "./ClinicalInterviewBoard";
+import DiagnosisTallyAnimation from "./DiagnosisTallyAnimation";
 import { useRouter } from "next/navigation";
 import MedicalSafetyNotice from "@/components/MedicalSafetyNotice";
 import { DIAGNOSIS_QUESTIONS, DIAGNOSIS_RESULTS, DIAGNOSIS_GUIDANCE_SCOPE, DIAGNOSIS_GUIDANCE_SUMMARY } from "@/data/diagnosisData";
@@ -448,6 +449,8 @@ ${DIAGNOSIS_QUESTIONS.map(question => `${question.text}：${statusLabels[questio
               急に体調が悪くなったときは、チェックを中断して医療機関を受診してください。急な息苦しさや意識の異常などがあるときは、すぐに119番へ連絡してください。
             </p>
           </div>
+
+          <DiagnosisTallyAnimation />
 
           {/* 設問一覧 */}
           <div className="bg-[#FFFFFF] dark:bg-[#17212A] p-3.5 sm:p-9 rounded-2xl sm:rounded-3xl border border-[#E5DEC9] dark:border-[#2A3B4A] shadow-sm space-y-4 sm:space-y-6 transition-colors">

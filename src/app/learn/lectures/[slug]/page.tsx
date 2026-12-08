@@ -13,6 +13,13 @@ import ReadingUnitCheck from "@/components/curriculum/ReadingUnitCheck";
 import PageBreadcrumb from "@/components/design/PageBreadcrumb";
 import ContentNavigationLink from "@/components/learning/ContentNavigationLink";
 import ReviewLectureReturnLink from "@/components/learning/ReviewLectureReturnLink";
+import FiveElementsAnimation from "@/components/reading/FiveElementsAnimation";
+import MovementDirectionsAnimation from "@/components/reading/MovementDirectionsAnimation";
+import YinYangCycleAnimation from "@/components/reading/YinYangCycleAnimation";
+import FourMethodsAnimation from "@/components/reading/FourMethodsAnimation";
+import TripleBurnerAnimation from "@/components/reading/TripleBurnerAnimation";
+import MeridianFlowAnimation from "@/components/reading/MeridianFlowAnimation";
+import YingWeiQiAnimation from "@/components/reading/YingWeiQiAnimation";
 import ReadingContents from "@/components/reading/ReadingContents";
 import ReadingSequence from "@/components/reading/ReadingSequence";
 import { pageSocialMetadata, SITE_AUTHOR, SITE_ORIGIN } from "@/config/seo";
@@ -213,6 +220,55 @@ export default async function ReadingLecturePage({ params }: Props) {
                   content: <Suspense fallback={null}><CaseCourseLectureContext /></Suspense>,
                 } : undefined}
               />
+              {part.lectureId === "lecture-meridians-1" && (
+                <figure className="study-diagram" aria-labelledby="meridian-flow-title">
+                  <figcaption id="meridian-flow-title">十二経脈は肺経から始めて一巡する</figcaption>
+                  <MeridianFlowAnimation />
+                  <p className="study-diagram-note">伝統理論で、気血が十二経脈を巡るとされる順序（流注）です。肝経の次は肺経に戻ります。</p>
+                </figure>
+              )}
+              {part.lectureId === "lecture-wuxing-3" && (
+                <figure className="study-diagram" aria-labelledby="five-elements-title">
+                  <figcaption id="five-elements-title">相生は外側、相剋は内側をたどる</figcaption>
+                  <FiveElementsAnimation />
+                  <p className="study-diagram-note">動いている矢印だけ色が付きます。相生は木から火、火から土の順に外側を巡り、相剋は木から土のように内側を交差します。</p>
+                </figure>
+              )}
+              {part.lectureId === "lecture-diagnosis-1" && (
+                <figure className="study-diagram" aria-labelledby="four-methods-caption">
+                  <figcaption id="four-methods-caption">四診の記録を合わせて、見立てを考える</figcaption>
+                  <FourMethodsAnimation />
+                  <p className="study-diagram-note">見た様子、声やにおい、本人の話、触れて分かったことを合わせて、見立て（証）を考えます。</p>
+                </figure>
+              )}
+              {part.lectureId === "lecture-yinyang-4" && (
+                <figure className="study-diagram" aria-labelledby="yinyang-anim-caption">
+                  <figcaption id="yinyang-anim-caption">少しずつ増え、極まると切り替わる</figcaption>
+                  <YinYangCycleAnimation />
+                  <p className="study-diagram-note">太極が回るにつれ、陽が上に多いときは太陽、陰が上に多いときは月へと、少しずつ姿を変えます。</p>
+                </figure>
+              )}
+              {part.lectureId === "lecture-lifedynamics-7" && (
+                <figure className="study-diagram" aria-labelledby="movement-directions-title">
+                  <figcaption id="movement-directions-title">四つの向きを、体の内側から読む</figcaption>
+                  <MovementDirectionsAnimation />
+                  <p className="study-diagram-note">何がどの方向に動くと説明されているかを読み取る図です。脾は得たものを上へ、胃は飲食を下へ送ると説明されます。</p>
+                </figure>
+              )}
+              {part.lectureId === "lecture-lifedynamics-5" && (
+                <figure className="study-diagram" aria-labelledby="triple-burner-title">
+                  <figcaption id="triple-burner-title">三焦は、水の通り道を上・中・下で読む</figcaption>
+                  <TripleBurnerAnimation />
+                  <p className="study-diagram-note">古典では、上焦は霧、中焦は水に浸すこと、下焦は水の通り道にたとえました。図は水分の動きの模式図です。</p>
+                </figure>
+              )}
+              {part.lectureId === "lecture-lifedynamics-4" && (
+                <figure className="study-diagram" aria-labelledby="yingwei-title">
+                  <figcaption id="yingwei-title">衛気は昼と夜で居場所が変わる</figcaption>
+                  <YingWeiQiAnimation />
+                  <p className="study-diagram-note">古典では、営気は脈の内を巡って体を養い、衛気は昼は体の表、夜は内を巡ると考えました。</p>
+                </figure>
+              )}
               {article.links?.length ? <PublicLectureLinks links={article.links} unitHref={unit.href} /> : null}
             </section>
           );

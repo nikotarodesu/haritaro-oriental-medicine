@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { BoneCunExampleFigure, FingerCunFigure } from "@/components/tsubo/CunGuideFigures";
+import FingerCunMeasureAnimation from "@/components/tsubo/FingerCunMeasureAnimation";
 import { PAGE_REVISIONS } from "@/config/contentUpdates";
 import { pageSocialMetadata, seriesPageTitle, SITE_AUTHOR } from "@/config/seo";
 import { WHO_ATLAS_PDF } from "@/data/tsubo/atlas/whoAtlasPages";
@@ -152,6 +153,10 @@ export default function BoneCunPage() {
             <dd><FingerCunFigure kind="four" /><p>人差し指から小指までを伸ばしてそろえます。中指の付け根に近い側の指関節のしわの高さで、手の甲側から4本の横幅を測ります。</p></dd>
           </div>
         </dl>
+        <figure className="cun-example">
+          <FingerCunMeasureAnimation />
+          <figcaption>四指寸（3寸）を進めていくと、前腕の12寸を4回で測り切ります。</figcaption>
+        </figure>
         <p className="cun-example-note">0.1指寸は、1指寸を10等分したうちの一区切りです。<Link href="/tsubo/li1#acupoint-who-location" className="cun-guide-link">商陽（LI1）</Link>では、爪の角からの距離に使います。</p>
         <a className="atlas-text-action" href={`${WHO_ATLAS_PDF}#page=30`}>WHO原本の指寸の図（図22–24、PDF）</a>
       </section>

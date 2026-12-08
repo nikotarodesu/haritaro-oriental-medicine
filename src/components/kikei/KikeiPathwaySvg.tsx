@@ -172,6 +172,12 @@ export default function KikeiPathwaySvg({ vessel, config }: Props) {
                   />
                 )}
                 {/* 下行枝（衝脈の下行など） */}
+                {/* 流注ドット（経路を進む点） */}
+                {config.mainPath && (
+                  <circle r="4" fill={glowColor} stroke="white" strokeWidth="1" pointerEvents="none" aria-hidden="true">
+                    <animateMotion dur="9s" repeatCount="indefinite" path={config.mainPath} />
+                  </circle>
+                )}
                 {config.downPath && (
                   <path
                     d={config.downPath}
@@ -186,7 +192,7 @@ export default function KikeiPathwaySvg({ vessel, config }: Props) {
             )}
 
             {/* ノード（経穴ポイント）の描画 */}
-            {config.nodes.map((node) => {
+            {config.nodes.map((node, index) => {
               const isSelected = activeNode?.name === node.name;
               const isMeetingPoint = node.code === vessel.masterPoint.code;
               const labelOnRight = node.x > 110;
@@ -237,6 +243,20 @@ export default function KikeiPathwaySvg({ vessel, config }: Props) {
                     stroke={primaryColor}
                     strokeWidth={isMeetingPoint || isSelected ? 2.5 : 1.8}
                     className="transition-all duration-150"
+                  />
+
+                  {/* 流注の到達パルス（ドットが通る順に灯る） */}
+                  <circle
+                    cx={node.x}
+                    cy={node.y}
+                    r="11"
+                    fill="none"
+                    stroke={glowColor}
+                    strokeWidth="2"
+                    className="kikei-flow-pulse"
+                    style={{ animationDelay: `${(index * 7.5) / Math.max(1, config.nodes.length - 1)}s` }}
+                    pointerEvents="none"
+                    aria-hidden="true"
                   />
 
                   {/* 八脈交会穴やハイライト時の中心ドット */}

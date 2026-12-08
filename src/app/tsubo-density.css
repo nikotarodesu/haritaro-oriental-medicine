@@ -257,3 +257,39 @@
   .meridian-relation-card::before { position: absolute; content: ''; left: -21px; top: 24px; width: 20px; border-top: 2px solid var(--accent-readable); }
   .meridian-relation-card--same::before { border-top-style: dashed; border-color: var(--amber-warm); }
 }
+
+.meridian-flow-strip { padding: 24px; border-top: 1px solid var(--border-washi); color: var(--text-sumi); }
+.meridian-flow-strip-note { margin-top: 6px; color: var(--text-secondary); font-size: .875rem; }
+.meridian-flow-strip-diagram { display: block; width: 100%; max-width: 34rem; margin: 12px auto 0; }
+.meridian-flow-strip-line { stroke: var(--atlas-line); stroke-width: 2; stroke-dasharray: 3 5; fill: none; }
+.meridian-flow-strip-arrow { fill: var(--atlas-muted); }
+.meridian-flow-strip-dot { fill: #D98E2B; stroke: #B98A5E; stroke-width: 1; animation: meridianStripDot 8s linear infinite; }
+.meridian-flow-strip-point { fill: var(--bg-card); stroke: var(--atlas-muted); stroke-width: 1.4; }
+.meridian-flow-strip-point--before { animation: meridianStripFlash 8s linear infinite; }
+.meridian-flow-strip-point--current { stroke: var(--accent-readable); stroke-width: 1.8; animation: meridianStripMain 8s linear infinite; }
+.meridian-flow-strip-ring { fill: none; stroke: var(--accent-readable); stroke-width: 1.6; opacity: 0; transform-box: fill-box; transform-origin: center; animation: meridianStripRing 8s linear infinite; }
+.meridian-flow-strip-code { fill: var(--text-secondary); font-size: 10px; text-anchor: middle; }
+.meridian-flow-strip-code--current { fill: var(--accent-readable); font-weight: 700; }
+.meridian-flow-strip-name { fill: var(--text-secondary); font-size: 10.5px; text-anchor: middle; }
+.meridian-flow-strip-name--current { fill: var(--text-sumi); font-weight: 700; }
+.meridian-flow-strip-direction { fill: var(--text-secondary); font-size: 10.5px; text-anchor: middle; }
+.meridian-flow-strip-captions { display: grid; min-height: 1.9em; max-width: 34rem; margin: 4px auto 0; font-size: .9rem; line-height: 1.6; }
+.meridian-flow-strip-caption { grid-area: 1 / 1; margin: 0; opacity: 0; }
+.meridian-flow-strip-caption-1 { animation: meridianStripCap1 8s linear infinite; }
+.meridian-flow-strip-caption-2 { animation: meridianStripCap2 8s linear infinite; }
+@keyframes meridianStripFlash { 0%, 10% { fill: #D98E2B; } 16%, 100% { fill: var(--bg-card); } }
+@keyframes meridianStripMain { 0%, 44% { fill: var(--bg-card); } 50%, 92% { fill: var(--tokiwa-light); } 98%, 100% { fill: var(--bg-card); } }
+@keyframes meridianStripRing { 0%, 46% { transform: scale(.6); opacity: 0; } 56% { opacity: .8; } 78% { transform: scale(1.5); opacity: 0; } 84%, 100% { transform: scale(.6); opacity: 0; } }
+@keyframes meridianStripDot { 0%, 44% { opacity: 1; } 52%, 100% { opacity: 0; } }
+@keyframes meridianStripCap1 { 0%, 42% { opacity: 1; } 47%, 100% { opacity: 0; } }
+@keyframes meridianStripCap2 { 0%, 42% { opacity: 0; } 47%, 94% { opacity: 1; } 99%, 100% { opacity: 0; } }
+@media (max-width: 40rem) {
+  .meridian-flow-strip { padding: 20px 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .meridian-flow-strip-dot { display: none; }
+  .meridian-flow-strip-point--before, .meridian-flow-strip-point--current, .meridian-flow-strip-ring, .meridian-flow-strip-caption { animation: none; }
+  .meridian-flow-strip-point--current { fill: var(--tokiwa-light); }
+  .meridian-flow-strip-captions { min-height: 0; }
+  .meridian-flow-strip-caption { position: static; grid-area: auto; opacity: 1; }
+}

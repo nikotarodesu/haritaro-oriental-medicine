@@ -597,3 +597,267 @@
     border-inline-start: 1px solid var(--border-subtle);
   }
 }
+
+.meridian-flow { display: grid; gap: .3rem; padding: .4rem .25rem 0; }
+.meridian-flow-diagram { display: block; width: 100%; max-width: 26rem; margin-inline: auto; }
+.meridian-flow-ring { fill: none; stroke: var(--text-secondary); stroke-width: 1.6; stroke-dasharray: 3 6; opacity: .55; }
+.meridian-flow-node { fill: var(--bg-card); stroke: var(--guide-green); stroke-width: 1.4; animation: meridianFlowNode 12s linear infinite; }
+.meridian-flow-node-label { fill: var(--text-sumi); font-size: 10.5px; text-anchor: middle; animation: meridianFlowLabel 12s linear infinite; }
+.meridian-flow-dot { fill: #D98E2B; stroke: #B98A5E; stroke-width: 1; }
+.meridian-flow-center { fill: var(--text-secondary); font-size: 12.5px; text-anchor: middle; }
+.meridian-flow-captions { display: grid; min-height: 1.9em; padding: 0 .35rem; font-size: .9rem; line-height: 1.6; }
+.meridian-flow-caption { grid-area: 1 / 1; margin: 0; opacity: 0; animation: meridianFlowCaption 12s linear infinite; }
+@keyframes meridianFlowNode {
+  0%, 7% { fill: var(--guide-green); }
+  13%, 100% { fill: var(--bg-card); }
+}
+@keyframes meridianFlowLabel {
+  0%, 7% { fill: var(--bg-card); font-weight: 700; }
+  13%, 100% { fill: var(--text-sumi); font-weight: 400; }
+}
+@keyframes meridianFlowCaption {
+  0%, 7% { opacity: 1; }
+  9.5%, 100% { opacity: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .meridian-flow-node, .meridian-flow-node-label, .meridian-flow-caption { animation: none; }
+  .meridian-flow-dot { display: none; }
+  .meridian-flow-captions { min-height: 0; }
+  .meridian-flow-caption { position: static; grid-area: auto; opacity: 1; }
+}
+
+.yingwei { display: grid; gap: .3rem; padding: .4rem .25rem 0; }
+.yingwei-diagram { display: block; width: 100%; max-width: 26rem; margin-inline: auto; }
+.yingwei-night { fill: #10161F; opacity: 0; animation: yingweiNight 12s linear infinite; }
+.yingwei-sun { animation: yingweiSun 12s linear infinite; }
+.yingwei-sun-disc { fill: #D98E2B; }
+.yingwei-sun-rays { stroke: #D98E2B; stroke-width: 2; stroke-linecap: round; fill: none; }
+.yingwei-sun-label { fill: #D98E2B; font-size: 11px; text-anchor: middle; }
+.yingwei-moon { opacity: 0; animation: yingweiMoon 12s linear infinite; }
+.yingwei-moon-shape { fill: var(--text-secondary); }
+.yingwei-moon-label { fill: var(--text-secondary); font-size: 11px; text-anchor: middle; }
+.yingwei-body { fill: color-mix(in srgb, var(--guide-green) 7%, var(--bg-card)); stroke: var(--text-secondary); stroke-width: 1.6; }
+.yingwei-side-label { fill: var(--text-secondary); font-size: 10.5px; }
+.yingwei-vessel { fill: none; stroke: var(--guide-rose); stroke-width: 2; }
+.yingwei-vessel-label { fill: var(--guide-rose); font-size: 10.5px; text-anchor: middle; }
+.yingwei-in { stroke: #D98E2B; stroke-width: 2; stroke-dasharray: 4 4; fill: none; opacity: 0; animation: yingweiIn 12s linear infinite; }
+.yingwei-ying-dot { fill: var(--guide-rose); }
+.yingwei-ying-label { fill: var(--guide-rose); font-size: 11px; }
+.yingwei-wei-dot { fill: #D98E2B; stroke: #B98A5E; stroke-width: 1; }
+.yingwei-wei-label { fill: #D98E2B; font-size: 11px; }
+.yingwei-day { animation: yingweiDay 12s linear infinite; }
+.yingwei-night-dot { opacity: 0; animation: yingweiNightDot 12s linear infinite; }
+.yingwei-captions { display: grid; min-height: 1.9em; padding: 0 .35rem; font-size: .9rem; line-height: 1.6; }
+.yingwei-caption { grid-area: 1 / 1; margin: 0; opacity: 0; }
+.yingwei-caption-1 { animation: yingweiCap1 12s linear infinite; }
+.yingwei-caption-2 { animation: yingweiCap2 12s linear infinite; }
+.yingwei-caption-3 { animation: yingweiCap3 12s linear infinite; }
+.yingwei-caption-4 { animation: yingweiCap4 12s linear infinite; }
+@keyframes yingweiNight { 0%, 46% { opacity: 0; } 54%, 92% { opacity: .35; } 98%, 100% { opacity: 0; } }
+@keyframes yingweiSun { 0%, 44% { opacity: 1; } 52%, 90% { opacity: 0; } 97%, 100% { opacity: 1; } }
+@keyframes yingweiMoon { 0%, 44% { opacity: 0; } 52%, 90% { opacity: 1; } 97%, 100% { opacity: 0; } }
+@keyframes yingweiDay { 0%, 46% { opacity: 1; } 54%, 92% { opacity: 0; } 98%, 100% { opacity: 1; } }
+@keyframes yingweiNightDot { 0%, 46% { opacity: 0; } 54%, 92% { opacity: 1; } 98%, 100% { opacity: 0; } }
+@keyframes yingweiIn { 0%, 47% { opacity: 0; } 51%, 55% { opacity: 1; } 60%, 90% { opacity: 0; } 94%, 97% { opacity: 1; } 100% { opacity: 0; } }
+@keyframes yingweiCap1 { 0%, 22% { opacity: 1; } 25%, 100% { opacity: 0; } }
+@keyframes yingweiCap2 { 0%, 22% { opacity: 0; } 25%, 47% { opacity: 1; } 50%, 100% { opacity: 0; } }
+@keyframes yingweiCap3 { 0%, 47% { opacity: 0; } 50%, 72% { opacity: 1; } 75%, 100% { opacity: 0; } }
+@keyframes yingweiCap4 { 0%, 72% { opacity: 0; } 75%, 95% { opacity: 1; } 99%, 100% { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) {
+  .yingwei-night, .yingwei-sun, .yingwei-moon, .yingwei-in, .yingwei-day, .yingwei-night-dot, .yingwei-caption { animation: none; }
+  .yingwei-moon, .yingwei-night-dot { display: none; }
+  .yingwei-captions { min-height: 0; }
+  .yingwei-caption { position: static; grid-area: auto; opacity: 1; }
+}
+
+.fe-anim { display: grid; gap: .3rem; padding: .4rem .25rem 0; }
+.fe-anim-diagram { display: block; width: 100%; max-width: 26rem; margin-inline: auto; }
+.fe-arrow-base-head { fill: var(--text-secondary); }
+.fe-base { fill: none; stroke: var(--text-secondary); stroke-width: 2.2; opacity: .3; }
+.fe-draw { fill: none; stroke-dasharray: 100; stroke-dashoffset: 100; opacity: 0; animation: feDraw 15s linear infinite; }
+.fe-draw-gen { stroke: var(--guide-green); stroke-width: 2.8; }
+.fe-draw-ke { stroke: var(--guide-rose); stroke-width: 2.6; }
+.fe-node { fill: var(--bg-card); stroke-width: 2.6; }
+.fe-node-a { animation: feNodeA 15s linear infinite; }
+.fe-node-b { animation: feNodeB 15s linear infinite; }
+.fe-node-c { animation: feNodeC 15s linear infinite; }
+.fe-node-d { animation: feNodeD 15s linear infinite; }
+.fe-node-e { animation: feNodeE 15s linear infinite; }
+.fe-node-label { fill: var(--text-sumi); font-size: 15px; font-weight: 700; text-anchor: middle; }
+.fe-center { fill: var(--text-secondary); font-size: 12px; text-anchor: middle; }
+.fe-captions { display: grid; min-height: 1.9em; padding: 0 .35rem; font-size: .9rem; line-height: 1.6; }
+.fe-caption { grid-area: 1 / 1; margin: 0; opacity: 0; }
+.fe-caption-1 { animation: feCap1 15s linear infinite; }
+.fe-caption-2 { animation: feCap2 15s linear infinite; }
+.fe-caption-3 { animation: feCap3 15s linear infinite; }
+@keyframes feDraw {
+  0% { stroke-dashoffset: 100; opacity: 1; }
+  7% { stroke-dashoffset: 0; opacity: 1; }
+  12% { opacity: 1; }
+  16%, 100% { opacity: 0; }
+}
+@keyframes feNodeA { 0%, 9% { fill: var(--nc); } 13%, 43% { fill: var(--bg-card); } 46%, 53% { fill: var(--nc); } 57%, 84% { fill: var(--bg-card); } 87%, 94% { fill: var(--nc); } 98%, 100% { fill: var(--bg-card); } }
+@keyframes feNodeB { 0%, 7% { fill: var(--bg-card); } 9%, 19% { fill: var(--nc); } 23%, 68% { fill: var(--bg-card); } 71%, 79% { fill: var(--nc); } 83%, 100% { fill: var(--bg-card); } }
+@keyframes feNodeC { 0%, 17% { fill: var(--bg-card); } 19%, 28% { fill: var(--nc); } 32%, 52% { fill: var(--bg-card); } 55%, 63% { fill: var(--nc); } 67%, 100% { fill: var(--bg-card); } }
+@keyframes feNodeD { 0%, 26% { fill: var(--bg-card); } 28%, 37% { fill: var(--nc); } 41%, 76% { fill: var(--bg-card); } 79%, 87% { fill: var(--nc); } 91%, 100% { fill: var(--bg-card); } }
+@keyframes feNodeE { 0%, 35% { fill: var(--bg-card); } 37%, 46% { fill: var(--nc); } 50%, 60% { fill: var(--bg-card); } 63%, 71% { fill: var(--nc); } 75%, 100% { fill: var(--bg-card); } }
+@keyframes feCap1 { 0%, 43% { opacity: 1; } 47%, 100% { opacity: 0; } }
+@keyframes feCap2 { 0%, 43% { opacity: 0; } 47%, 83% { opacity: 1; } 87%, 100% { opacity: 0; } }
+@keyframes feCap3 { 0%, 83% { opacity: 0; } 87%, 96% { opacity: 1; } 100% { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) {
+  .fe-draw, .fe-node, .fe-caption { animation: none; }
+  .fe-captions { min-height: 0; }
+  .fe-caption { position: static; grid-area: auto; opacity: 1; }
+}
+
+.tb-anim { display: grid; gap: .3rem; padding: .4rem .25rem 0; }
+.tb-anim-diagram { display: block; width: 100%; max-width: 24rem; margin-inline: auto; }
+.tb-body { fill: color-mix(in srgb, var(--text-secondary) 7%, var(--bg-card)); stroke: var(--text-secondary); stroke-width: 1.6; }
+.tb-divider { stroke: var(--text-secondary); stroke-width: 1.2; stroke-dasharray: 4 5; }
+.tb-zone-label { fill: var(--text-sumi); font-size: 12px; }
+.tb-drop { fill: #6FA8CF; animation: tbDrop 10s linear infinite; }
+.tb-mist { fill: #6FA8CF; opacity: 0; animation: tbMist 10s linear infinite; }
+.tb-stream { fill: none; stroke: #6FA8CF; stroke-width: 3; stroke-linecap: round; stroke-dasharray: 100; stroke-dashoffset: 100; opacity: 0; animation: tbStream 10s linear infinite; }
+.tb-spread { fill: #6FA8CF; opacity: 0; animation: tbSpread 10s linear infinite; }
+.tb-out { fill: #6FA8CF; opacity: 0; animation: tbOut 10s linear infinite; }
+.tb-captions { display: grid; min-height: 1.9em; padding: 0 .35rem; font-size: .9rem; line-height: 1.6; }
+.tb-caption { grid-area: 1 / 1; margin: 0; opacity: 0; }
+.tb-caption-1 { animation: tbCap1 10s linear infinite; }
+.tb-caption-2 { animation: tbCap2 10s linear infinite; }
+.tb-caption-3 { animation: tbCap3 10s linear infinite; }
+@keyframes tbDrop { 0% { transform: translateY(0); opacity: 0; } 6% { opacity: 1; } 16% { transform: translateY(52px); opacity: 1; } 20%, 100% { transform: translateY(52px); opacity: 0; } }
+@keyframes tbMist { 0%, 16% { transform: translate(0, 0); opacity: 0; } 24% { opacity: .9; } 42%, 100% { transform: translate(var(--dx), var(--dy)); opacity: 0; } }
+@keyframes tbStream { 0%, 38% { stroke-dashoffset: 100; opacity: 0; } 42% { opacity: 1; } 66% { stroke-dashoffset: 0; opacity: 1; } 76%, 100% { stroke-dashoffset: 0; opacity: 0; } }
+@keyframes tbSpread { 0%, 64% { opacity: 0; } 74%, 88% { opacity: .85; } 96%, 100% { opacity: 0; } }
+@keyframes tbOut { 0%, 70% { transform: translateY(0); opacity: 0; } 76% { opacity: 1; } 92%, 100% { transform: translateY(34px); opacity: 0; } }
+@keyframes tbCap1 { 0%, 36% { opacity: 1; } 41%, 100% { opacity: 0; } }
+@keyframes tbCap2 { 0%, 36% { opacity: 0; } 41%, 64% { opacity: 1; } 69%, 100% { opacity: 0; } }
+@keyframes tbCap3 { 0%, 64% { opacity: 0; } 69%, 94% { opacity: 1; } 99%, 100% { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) {
+  .tb-drop, .tb-mist, .tb-stream, .tb-spread, .tb-out, .tb-caption { animation: none; }
+  .tb-stream { stroke-dashoffset: 0; opacity: .8; }
+  .tb-spread { opacity: .85; }
+  .tb-captions { min-height: 0; }
+  .tb-caption { position: static; grid-area: auto; opacity: 1; }
+}
+
+.mv-anim { display: grid; gap: .3rem; padding: .4rem .25rem 0; }
+.mv-anim-diagram { display: block; width: 100%; max-width: 24rem; margin-inline: auto; }
+.mv-arrow-base-head { fill: var(--text-secondary); }
+.mv-body { fill: color-mix(in srgb, var(--text-secondary) 6%, var(--bg-card)); stroke: var(--text-secondary); stroke-width: 1.6; stroke-dasharray: 5 4; }
+.mv-body-label { fill: var(--text-secondary); font-size: 11.5px; text-anchor: middle; }
+.mv-base { fill: none; stroke: var(--text-secondary); stroke-width: 2.2; opacity: .3; }
+.mv-draw { fill: none; stroke-width: 3; stroke-dasharray: 100; stroke-dashoffset: 100; opacity: 0; animation: mvDraw 10s linear infinite; }
+.mv-draw--green { stroke: var(--guide-green); }
+.mv-draw--ochre { stroke: var(--guide-ochre); }
+.mv-label { font-size: 17px; font-weight: 700; text-anchor: middle; fill: var(--text-secondary); animation: mvLabel 10s linear infinite; }
+.mv-label--green { --lc: var(--guide-green); }
+.mv-label--ochre { --lc: var(--guide-ochre); }
+.mv-captions { display: grid; min-height: 1.9em; padding: 0 .35rem; font-size: .9rem; line-height: 1.6; }
+.mv-caption { grid-area: 1 / 1; margin: 0; opacity: 0; }
+.mv-caption-1 { animation: mvCap1 10s linear infinite; }
+.mv-caption-2 { animation: mvCap2 10s linear infinite; }
+.mv-caption-3 { animation: mvCap3 10s linear infinite; }
+.mv-caption-4 { animation: mvCap4 10s linear infinite; }
+@keyframes mvDraw { 0% { stroke-dashoffset: 100; opacity: 1; } 11% { stroke-dashoffset: 0; opacity: 1; } 17% { opacity: 1; } 22%, 100% { opacity: 0; } }
+@keyframes mvLabel { 0%, 2% { fill: var(--text-secondary); } 6%, 17% { fill: var(--lc); } 22%, 100% { fill: var(--text-secondary); } }
+@keyframes mvCap1 { 0%, 23% { opacity: 1; } 27%, 100% { opacity: 0; } }
+@keyframes mvCap2 { 0%, 23% { opacity: 0; } 27%, 48% { opacity: 1; } 52%, 100% { opacity: 0; } }
+@keyframes mvCap3 { 0%, 48% { opacity: 0; } 52%, 73% { opacity: 1; } 77%, 100% { opacity: 0; } }
+@keyframes mvCap4 { 0%, 73% { opacity: 0; } 77%, 95% { opacity: 1; } 99%, 100% { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) {
+  .mv-draw, .mv-label, .mv-caption { animation: none; }
+  .mv-captions { min-height: 0; }
+  .mv-caption { position: static; grid-area: auto; opacity: 1; }
+}
+
+.classif-anim { display: grid; gap: .3rem; padding: .4rem .25rem 0; }
+.classif-anim-diagram { display: block; width: 100%; max-width: 24rem; margin-inline: auto; }
+.classif-zone-surface { fill: var(--guide-green); opacity: 0; animation: classifSurface 10s linear infinite; }
+.classif-zone-middle { fill: var(--guide-ochre); opacity: 0; animation: classifMiddle 10s linear infinite; }
+.classif-zone-core { fill: var(--guide-rose); opacity: 0; animation: classifCore 10s linear infinite; }
+.classif-outline { fill: none; stroke: var(--text-secondary); stroke-width: 1.8; }
+.classif-outline--dashed { stroke-width: 1.2; stroke-dasharray: 4 4; }
+.classif-guide { stroke: var(--text-secondary); stroke-width: 1; stroke-dasharray: 2 5; opacity: .6; }
+.classif-label { fill: var(--text-sumi); font-size: 13px; font-weight: 700; }
+.classif-sublabel { fill: var(--text-secondary); font-size: 9px; }
+.classif-tick { stroke: var(--text-secondary); stroke-width: 1; }
+.classif-chip { opacity: 0; animation: classifChip 10s linear infinite; }
+.classif-chip-box { fill: var(--bg-card); stroke: var(--text-secondary); stroke-width: 1.2; }
+.classif-chip-text { fill: var(--text-sumi); font-size: 10.5px; text-anchor: middle; }
+.classif-tray-label { fill: var(--text-secondary); font-size: 9.5px; text-anchor: middle; }
+.classif-note { margin: 0; padding: 0 .35rem; color: var(--text-secondary); font-size: .82rem; text-align: center; }
+@keyframes classifSurface { 0%, 12% { opacity: 0; } 20%, 88% { opacity: .45; } 96%, 100% { opacity: 0; } }
+@keyframes classifMiddle { 0%, 38% { opacity: 0; } 46%, 88% { opacity: .45; } 96%, 100% { opacity: 0; } }
+@keyframes classifCore { 0%, 62% { opacity: 0; } 70%, 88% { opacity: .55; } 96%, 100% { opacity: 0; } }
+@keyframes classifChip { 0% { opacity: 0; transform: translateY(-4px) scale(.92); } 5% { opacity: 1; transform: translateY(0) scale(1); } 15% { transform: translateY(var(--ty)); opacity: 1; } 88% { transform: translateY(var(--ty)); opacity: 1; } 96%, 100% { transform: translateY(var(--ty)); opacity: 0; } }
+@media (prefers-reduced-motion: reduce) {
+  .classif-zone-surface, .classif-zone-middle, .classif-zone-core, .classif-chip { animation: none; }
+  .classif-chip { opacity: 1; transform: translateY(var(--ty)); }
+}
+
+.yinyang-anim-diagram { display: block; width: 100%; max-width: 22rem; margin-inline: auto; }
+.yinyang-taiji { transform-box: fill-box; transform-origin: center; animation: yinyangSpin 10s linear infinite; }
+.yinyang-yin { fill: #33393F; }
+.yinyang-yang { fill: #FFFFFF; }
+.yinyang-outline { fill: none; stroke: var(--text-secondary); stroke-width: 1.6; }
+.yinyang-rays { stroke: #E9B949; animation: yinyangRays 10s linear infinite; }
+.yinyang-sun-ring { fill: none; stroke: var(--text-secondary); stroke-width: .8; opacity: .5; }
+@keyframes yinyangSpin { from { transform: rotate(-30deg); } to { transform: rotate(330deg); } }
+@keyframes yinyangRays { 0%, 4% { opacity: 1; } 22%, 62% { opacity: 0; } 80%, 100% { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) {
+  .yinyang-taiji, .yinyang-rays { animation: none; }
+}
+
+.kikei-flow-pulse { opacity: 0; animation: kikeiFlowPulse 9s linear infinite; }
+@keyframes kikeiFlowPulse { 0% { opacity: 0; } 6% { opacity: .9; } 22%, 100% { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) {
+  .kikei-flow-pulse { animation: none; }
+}
+
+.tally-anim { margin: 0; }
+.tally-anim-diagram { display: block; width: 100%; max-width: 26rem; margin-inline: auto; }
+.tally-row-label { fill: var(--text-sumi); font-size: 13px; font-weight: 700; }
+.tally-slots rect { fill: none; stroke: var(--text-secondary); stroke-width: 1.2; }
+.tally-seg { opacity: 0; animation-duration: 14s; animation-timing-function: linear; animation-iteration-count: infinite; }
+.tally-chip { opacity: 0; animation: tallyChipMove 14s linear infinite; }
+.tally-chip-box { fill: var(--bg-card); stroke: var(--text-secondary); stroke-width: 1.2; }
+.tally-chip-text { fill: var(--text-sumi); font-size: 10px; text-anchor: middle; }
+.tally-tray-label { fill: var(--text-secondary); font-size: 9.5px; text-anchor: middle; }
+.tally-note { fill: var(--text-secondary); font-size: 10.5px; text-anchor: middle; }
+@keyframes tallyChipMove { 0% { opacity: 0; transform: translate(0, -4px) scale(.92); } 4% { opacity: 1; transform: translate(0, 0) scale(1); } 12% { transform: translate(var(--tx), var(--ty)); opacity: 1; } 16%, 100% { transform: translate(var(--tx), var(--ty)); opacity: 0; } }
+@keyframes tallySegA { 0%, 13% { opacity: 0; } 14% { opacity: 1; } 78% { opacity: 1; } 80%, 100% { opacity: 0; } }
+@keyframes tallySegB { 0%, 28% { opacity: 0; } 29% { opacity: 1; } 78% { opacity: 1; } 80%, 100% { opacity: 0; } }
+@keyframes tallySegC { 0%, 44% { opacity: 0; } 45% { opacity: 1; } 78% { opacity: 1; } 80%, 100% { opacity: 0; } }
+@keyframes tallySegD { 0%, 60% { opacity: 0; } 61% { opacity: 1; } 78% { opacity: 1; } 80%, 100% { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) {
+  .tally-chip, .tally-seg { animation: none; }
+}
+
+.four-methods-diagram { display: block; width: 100%; max-width: 26rem; margin-inline: auto; }
+.four-methods-guides path { stroke: var(--text-secondary); stroke-width: 1; stroke-dasharray: 2 5; opacity: .6; }
+.four-methods-card { fill: var(--bg-card); stroke: var(--text-secondary); stroke-width: 1.6; animation-duration: 13s; animation-timing-function: linear; animation-iteration-count: infinite; }
+.four-methods-name { fill: var(--text-sumi); font-size: 14px; font-weight: 700; text-anchor: middle; }
+.four-methods-panel { fill: var(--bg-card); stroke-width: 1.6; animation: fourPanelGlow 13s linear infinite; }
+.four-methods-panel-label { fill: var(--text-sumi); font-size: 12px; font-weight: 700; text-anchor: middle; }
+.four-methods-slot-outline { fill: none; stroke: var(--text-secondary); stroke-width: 1.2; }
+.four-methods-slot { fill: var(--guide-green); opacity: 0; animation-duration: 13s; animation-timing-function: linear; animation-iteration-count: infinite; }
+.four-methods-chip { opacity: 0; animation: fourChipDrop 13s linear infinite; }
+.four-methods-chip-box { fill: var(--bg-card); stroke: var(--text-secondary); stroke-width: 1.2; }
+.four-methods-chip-text { fill: var(--text-sumi); font-size: 10px; text-anchor: middle; }
+.four-methods-note { fill: var(--text-secondary); font-size: 10.5px; text-anchor: middle; }
+@keyframes fourCardA { 0%, 3% { stroke: var(--text-secondary); } 6%, 78% { stroke: var(--guide-ochre); } 79%, 100% { stroke: var(--text-secondary); } }
+@keyframes fourCardB { 0%, 18% { stroke: var(--text-secondary); } 21%, 78% { stroke: var(--guide-ochre); } 79%, 100% { stroke: var(--text-secondary); } }
+@keyframes fourCardC { 0%, 33% { stroke: var(--text-secondary); } 36%, 78% { stroke: var(--guide-ochre); } 79%, 100% { stroke: var(--text-secondary); } }
+@keyframes fourCardD { 0%, 48% { stroke: var(--text-secondary); } 51%, 78% { stroke: var(--guide-ochre); } 79%, 100% { stroke: var(--text-secondary); } }
+@keyframes fourSlotA { 0%, 11% { opacity: 0; } 12%, 78% { opacity: .45; } 79%, 100% { opacity: 0; } }
+@keyframes fourSlotB { 0%, 26% { opacity: 0; } 27%, 78% { opacity: .45; } 79%, 100% { opacity: 0; } }
+@keyframes fourSlotC { 0%, 41% { opacity: 0; } 42%, 78% { opacity: .45; } 79%, 100% { opacity: 0; } }
+@keyframes fourSlotD { 0%, 56% { opacity: 0; } 57%, 78% { opacity: .45; } 79%, 100% { opacity: 0; } }
+@keyframes fourPanelGlow { 0%, 60% { stroke: var(--text-secondary); } 64%, 78% { stroke: var(--guide-green); } 79%, 100% { stroke: var(--text-secondary); } }
+@keyframes fourChipDrop { 0% { opacity: 0; transform: translateY(-4px); } 5% { opacity: 1; transform: translateY(0); } 14% { transform: translateY(88px); opacity: 1; } 78% { transform: translateY(88px); opacity: 1; } 79%, 100% { transform: translateY(88px); opacity: 0; } }
+@media (prefers-reduced-motion: reduce) {
+  .four-methods-card, .four-methods-slot, .four-methods-panel, .four-methods-chip { animation: none; }
+  .four-methods-chip { opacity: 1; transform: translateY(88px); }
+  .four-methods-slot { opacity: .45; }
+}

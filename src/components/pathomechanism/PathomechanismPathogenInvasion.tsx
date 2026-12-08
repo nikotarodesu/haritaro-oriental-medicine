@@ -1,6 +1,7 @@
 "use client";
 
 import { useId, useState } from "react";
+import ClassificationLayersAnimation from "./ClassificationLayersAnimation";
 
 const CLASSIFICATIONS = [
   {
@@ -33,6 +34,7 @@ export default function PathomechanismPathogenInvasion() {
       <p className="text-xs font-bold text-[#1E3D34] dark:text-[#74BA9E]">外感の学習で使う分類</p>
       <h4 className="mt-1 font-serif text-lg font-bold text-[#232826] dark:text-[#FAF8F5]">表・半表半裏・裏を並べて比較する</h4>
       <p className="mt-3 text-sm leading-relaxed text-[#59615D] dark:text-[#CBD5E1]">外邪は伝統上の病因の表現です。ここでは所見を整理する観点を比べます。病原体の侵入経路や進行段階を示す図として読まないようにします。</p>
+      <ClassificationLayersAnimation />
       <div className="mt-5 grid gap-3 sm:grid-cols-3" role="group" aria-label="伝統分類を選ぶ">
         {CLASSIFICATIONS.map((item, index) => (
           <button key={item.name} type="button" aria-pressed={activeClassification === index} aria-controls={panelId} onClick={() => setActiveClassification(index)} className={`rounded-xl border p-4 text-left transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#B86924] ${activeClassification === index ? "border-[#1E3D34] bg-[#1E3D34] text-white dark:border-[#74BA9E]" : "border-[#E5DEC9] bg-[#FAF8F5] text-[#59615D] dark:border-[#2A3B4A] dark:bg-[#121920] dark:text-[#CBD5E1]"}`}>

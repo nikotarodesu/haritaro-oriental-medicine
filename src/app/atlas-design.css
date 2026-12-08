@@ -1183,3 +1183,28 @@
   font-size: .8125rem;
   color: var(--atlas-muted, inherit);
 }
+
+.cun-measure-diagram { display: block; width: 100%; max-width: 26rem; margin-inline: auto; }
+.cun-measure-heading { fill: var(--text-sumi); font-size: 11px; }
+.cun-measure-arm { fill: var(--bg-card); stroke: var(--text-secondary); stroke-width: 1.6; }
+.cun-measure-dot { fill: var(--text-sumi); }
+.cun-measure-endlabel { fill: var(--text-secondary); font-size: 10px; text-anchor: middle; }
+.cun-measure-tick { stroke: var(--guide-ochre); stroke-width: 2; opacity: 0; animation-duration: 10s; animation-timing-function: linear; animation-iteration-count: infinite; }
+.cun-measure-count { fill: var(--guide-ochre); font-size: 11px; text-anchor: middle; opacity: 0; animation-duration: 10s; animation-timing-function: linear; animation-iteration-count: infinite; }
+.cun-measure-fingers { animation: cunMeasureFingers 10s linear infinite; }
+.cun-measure-finger { fill: var(--bg-card); stroke: var(--text-secondary); stroke-width: 1.4; }
+.cun-measure-width { stroke: var(--guide-ochre); stroke-width: 2; }
+.cun-measure-bracket { opacity: 0; animation: cunMeasureBracket 10s linear infinite; }
+.cun-measure-bracket-line { fill: none; stroke: var(--text-secondary); stroke-width: 1.2; }
+.cun-measure-total { fill: var(--text-sumi); font-size: 11px; text-anchor: middle; }
+@keyframes cunMeasureFingers { 0%, 18% { transform: translateX(0); opacity: 1; } 28%, 43% { transform: translateX(70px); } 53%, 68% { transform: translateX(140px); } 78%, 89% { transform: translateX(210px); opacity: 1; } 90%, 100% { transform: translateX(210px); opacity: 0; } }
+@keyframes cunTickA { 0%, 19% { opacity: 0; } 20%, 89% { opacity: 1; } 90%, 100% { opacity: 0; } }
+@keyframes cunTickB { 0%, 44% { opacity: 0; } 45%, 89% { opacity: 1; } 90%, 100% { opacity: 0; } }
+@keyframes cunTickC { 0%, 69% { opacity: 0; } 70%, 89% { opacity: 1; } 90%, 100% { opacity: 0; } }
+@keyframes cunTickD { 0%, 81% { opacity: 0; } 82%, 89% { opacity: 1; } 90%, 100% { opacity: 0; } }
+@keyframes cunMeasureBracket { 0%, 81% { opacity: 0; } 84%, 89% { opacity: 1; } 90%, 100% { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) {
+  .cun-measure-fingers, .cun-measure-tick, .cun-measure-count, .cun-measure-bracket { animation: none; }
+  .cun-measure-tick, .cun-measure-count, .cun-measure-bracket { opacity: 1; }
+  .cun-measure-fingers { transform: translateX(210px); }
+}

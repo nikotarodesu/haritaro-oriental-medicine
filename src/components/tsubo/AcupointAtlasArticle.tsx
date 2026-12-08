@@ -6,6 +6,7 @@ import AcupointArticleHeader from "./AcupointArticleHeader";
 import AcupointCautions from "./AcupointCautions";
 import AcupointLocationComparison from "./AcupointLocationComparison";
 import { AcupointNameComparison, AcupointPairNotes, hasPointPairs } from "./AcupointPairNotes";
+import MeridianFlowStrip from "./MeridianFlowStrip";
 import AcupointNameGuide from "./AcupointNameGuide";
 import AcupointReferences from "./AcupointReferences";
 import AcupointKikeiLinks from "./AcupointKikeiLinks";
@@ -109,6 +110,7 @@ export default function AcupointAtlasArticle({ point, article, marker, meridianP
         </AcupointLocationRows>
       </AcupointTopic>
 
+      <MeridianFlowStrip point={point} meridianPoints={meridianPoints} />
       <AcupointClassificationLinks point={point} />
       <AcupointNameGuide code={point.codeLower} />
       {hasTraditional && (
