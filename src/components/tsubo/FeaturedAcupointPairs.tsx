@@ -18,7 +18,7 @@ const evidenceGroups = [
   { id: "classical-texts", label: "古典に出てくる組み合わせ", shortLabel: "古典", countUnit: "組", kind: "classic" },
   { id: "similar-names", label: "名前が似ているツボ", shortLabel: "似た名前", countUnit: "件", kind: "name" },
 ] as const;
-function pairPointData(point: AcupointMaster): PairCardPointData {
+function pairPointData(point: AcupointMaster, withFigure = true): PairCardPointData {
   const marker = ATLAS_POINT_MARKERS[point.codeLower];
   const illustration = ATLAS_ARTICLES[point.codeLower]?.illustration;
 
@@ -26,7 +26,7 @@ function pairPointData(point: AcupointMaster): PairCardPointData {
     codeLower: point.codeLower,
     name: point.name,
     code: point.code,
-    figure: hasPointPenPortrait(point.codeLower) ? <PointPenPortrait code={point.codeLower} sizes="88px" /> : marker && illustration ? (
+    figure: !withFigure ? null : hasPointPenPortrait(point.codeLower) ? <PointPenPortrait code={point.codeLower} sizes="88px" /> : marker && illustration ? (
       <PointAtlasThumbnail point={point} illustration={illustration} marker={marker} />
     ) : null,
   };
@@ -36,10 +36,11 @@ function pairPointData(point: AcupointMaster): PairCardPointData {
 // into the serializable PairCardData view model, then lets PairCardClient
 // render the card. This keeps the card's element tree out of the RSC payload
 // (only its data and the small figure nodes are serialized).
-export function PairCard({ pair, compact = false, initiallyOpen, children }: {
+export function PairCard({ pair, compact = false, initiallyOpen, withFigure = true, children }: {
   pair: FeaturedPair;
   compact?: boolean;
   initiallyOpen?: boolean;
+  withFigure?: boolean;
   children?: ReactNode;
 }) {
   const [firstId, secondId] = pair.pointIds;
@@ -52,7 +53,7 @@ export function PairCard({ pair, compact = false, initiallyOpen, children }: {
     name: pair.name,
     kind: pair.kind,
     pointIds: pair.pointIds,
-    points: [pairPointData(first), pairPointData(second)],
+    points: [pairPointData(first, withFigure), pairPointData(second, withFigure)],
     summary: pair.summary,
     evidenceSummary: pair.evidenceSummary,
     limits: pair.limits,
@@ -86,7 +87,7 @@ export default function FeaturedAcupointPairs({ directory = false }: {
           pair.name, pair.summary, pair.evidenceSummary, pair.limits, ...(pair.evidenceHighlights ?? []).map(({ text }) => text),
           ...pair.pointIds.map(code => getAcupointByCode(code)?.kana),
         ].join(" ")),
-        card: <PairCard pair={pair} />,
+        card: <PairCard pair={pair} withFigure={false} />,
       })),
     }));
     return (

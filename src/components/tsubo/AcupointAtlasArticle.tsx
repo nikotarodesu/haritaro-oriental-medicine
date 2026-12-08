@@ -108,6 +108,7 @@ export default function AcupointAtlasArticle({ point, article, marker, meridianP
             />
           )}
         </AcupointLocationRows>
+        <AcupointGuideNotes code={point.codeLower} variant="finding" />
       </AcupointTopic>
 
       <MeridianFlowStrip point={point} meridianPoints={meridianPoints} />
@@ -121,6 +122,7 @@ export default function AcupointAtlasArticle({ point, article, marker, meridianP
               <Paragraphs paragraphs={article.traditional} />
             </div>
           )}
+          <AcupointGuideNotes code={point.codeLower} variant="tradition" />
         </AcupointTopic>
       )}
 
@@ -133,7 +135,7 @@ export default function AcupointAtlasArticle({ point, article, marker, meridianP
           {article.selfCare.length > 0 && <Paragraphs paragraphs={article.selfCare} />}
         </AcupointCautions>
         <AcupointSelfCare code={point.codeLower} />
-        <AcupointGuideNotes code={point.codeLower} />
+        {!hasTraditional && <AcupointGuideNotes code={point.codeLower} variant="tradition" />}
         {!ATLAS_SELF_CARE[point.codeLower]?.length && <AcupointSelfPress code={point.codeLower} />}
         <AcupointResearch point={point} anchorId={hasTraditional ? "acupoint-study-overview" : undefined}
           context={researchNotes && { title: "出典に挙げた研究", paragraphs: researchNotes }} />

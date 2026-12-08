@@ -48,9 +48,11 @@ const evidenceLabel = {
 function PairPointLink({ point }: { point: PairCardPointData }) {
   return (
     <Link className={styles.point} href={`/tsubo/${point.codeLower}#acupoint-location`} prefetch={false}>
-      <span className={`${styles.figure} atlas-figure`} aria-hidden="true">
-        {point.figure}
-      </span>
+      {point.figure && (
+        <span className={`${styles.figure} atlas-figure`} aria-hidden="true">
+          {point.figure}
+        </span>
+      )}
       <span className={styles.pointLabel}>
         <strong>{point.name}</strong>
         <span>{point.code}</span>

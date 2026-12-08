@@ -491,6 +491,7 @@ export default async function AcupointDetailPage({ params }: Props) {
               </AcupointAnatomyDetails>
             ) : null}
           </AcupointLocationRows>
+          <AcupointGuideNotes code={point.codeLower} variant="finding" />
         </AcupointTopic>
 
         <AcupointNameGuide code={point.codeLower} />
@@ -570,6 +571,7 @@ export default async function AcupointDetailPage({ params }: Props) {
             )}
 
           </div>
+          <AcupointGuideNotes code={point.codeLower} variant="tradition" />
         </AcupointTopic>
 
         <AcupointCareAndResearch>
@@ -587,7 +589,6 @@ export default async function AcupointDetailPage({ params }: Props) {
             <p>押したときの痛みや響きだけでツボの位置を判断しないでください。</p>
             <p>{PROCEDURE_PUBLICATION_NOTICE}</p>
           </AcupointCautions>
-          <AcupointGuideNotes code={point.codeLower} />
           <AcupointSelfPress code={point.codeLower} />
           <AcupointResearch point={point} anchorId="acupoint-study-overview" />
         </AcupointCareAndResearch>
