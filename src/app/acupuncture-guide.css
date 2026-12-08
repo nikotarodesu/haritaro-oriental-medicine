@@ -163,6 +163,82 @@
 .needle-diagram-tube-inner { stroke: var(--guide-green); stroke-width: 1; opacity: .48; }
 .needle-diagram-tube-rim { fill: var(--bg-card); stroke: var(--guide-green); stroke-width: 1.2; }
 .needle-diagram-cross-section { fill: var(--bg-card); stroke: var(--guide-green); stroke-width: 1.2; }
+
+.insertion-anim { display: grid; gap: .3rem; padding: .6rem .5rem .35rem; }
+.insertion-anim-diagram { display: block; width: 100%; max-width: 30rem; margin-inline: auto; }
+.insertion-skin-epidermis { fill: #C98D5F; }
+.insertion-skin-dermis { fill: #A9714B; }
+.insertion-skin-subcutis { fill: #7D4F38; }
+.insertion-skin-muscle { fill: #63392F; }
+.insertion-skin-label { fill: #F6E8D2; font-size: 10px; }
+.insertion-skin-label--small { font-size: 8.5px; }
+.insertion-skin-surface { stroke: #E9D9BD; stroke-width: 1.4; }
+.insertion-finger-front { fill: #EEBD8D; stroke: #B98A5E; stroke-width: 1.2; }
+.insertion-finger-back { fill: #D99E6B; }
+.insertion-finger-nail { fill: none; stroke: #B98A5E; stroke-width: 1; opacity: .7; }
+.insertion-impact { fill: none; stroke: #D98E2B; stroke-width: 1.8; stroke-linecap: round; opacity: 0; }
+.insertion-ring { fill: none; stroke: #D98E2B; stroke-width: 1.6; opacity: 0; transform-box: fill-box; transform-origin: center; }
+.insertion-steps { display: grid; min-height: 1.9em; margin: 0; padding: 0 .35rem; list-style: none; font-size: .9rem; line-height: 1.6; }
+.insertion-step { grid-area: 1 / 1; display: flex; gap: .5rem; align-items: baseline; opacity: 0; }
+.insertion-step-number { flex: none; display: inline-grid; place-items: center; width: 1.35em; height: 1.35em; border-radius: 999px; background: var(--guide-green); color: var(--bg-card); font-size: .78em; font-weight: 700; transform: translateY(.18em); }
+.insertion-assembly { animation: insertionAssembly 7s ease-in-out infinite; }
+.insertion-needle { animation: insertionNeedle 7s ease-in-out infinite; }
+.insertion-tube { animation: insertionTube 7s ease-in-out infinite; }
+.insertion-finger { animation: insertionFinger 7s ease-in-out infinite; }
+.insertion-impact { animation: insertionImpact 7s linear infinite; }
+.insertion-ring { animation: insertionRing 7s ease-out infinite; }
+.insertion-step-1 { animation: insertionStep1 7s linear infinite; }
+.insertion-step-2 { animation: insertionStep2 7s linear infinite; }
+.insertion-step-3 { animation: insertionStep3 7s linear infinite; }
+.insertion-step-4 { animation: insertionStep4 7s linear infinite; }
+@keyframes insertionAssembly {
+  0% { transform: translateY(-54px); opacity: 0; }
+  5% { opacity: 1; }
+  15% { transform: translateY(0); }
+  92% { transform: translateY(0); opacity: 1; }
+  97%, 100% { transform: translateY(-54px); opacity: 0; }
+}
+@keyframes insertionNeedle {
+  0%, 16% { transform: translateY(0); }
+  21%, 45% { transform: translateY(7px); }
+  78%, 100% { transform: translateY(31px); }
+}
+@keyframes insertionTube {
+  0%, 45% { transform: translateY(0); opacity: 1; }
+  60%, 100% { transform: translateY(-34px); opacity: 0; }
+}
+@keyframes insertionFinger {
+  0%, 12% { transform: translateY(-36px); opacity: 0; }
+  15% { transform: translateY(-3px); opacity: 1; }
+  18.5% { transform: translateY(0); }
+  21.5% { transform: translateY(-4.5px); }
+  25% { transform: translateY(0); }
+  28% { transform: translateY(-4.5px); }
+  33%, 100% { transform: translateY(-36px); opacity: 0; }
+}
+@keyframes insertionImpact {
+  0%, 17% { opacity: 0; }
+  19.5% { opacity: 1; }
+  22.5%, 24% { opacity: 0; }
+  26.5% { opacity: 1; }
+  30%, 100% { opacity: 0; }
+}
+@keyframes insertionRing {
+  0%, 76% { opacity: 0; transform: scale(.4); }
+  83% { opacity: .85; }
+  91%, 100% { opacity: 0; transform: scale(1.7); }
+}
+@keyframes insertionStep1 { 0%, 24% { opacity: 1; } 29%, 100% { opacity: 0; } }
+@keyframes insertionStep2 { 0%, 24% { opacity: 0; } 29%, 44% { opacity: 1; } 49%, 100% { opacity: 0; } }
+@keyframes insertionStep3 { 0%, 44% { opacity: 0; } 49%, 59% { opacity: 1; } 64%, 100% { opacity: 0; } }
+@keyframes insertionStep4 { 0%, 59% { opacity: 0; } 64%, 93% { opacity: 1; } 98%, 100% { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) {
+  .insertion-assembly, .insertion-needle, .insertion-tube, .insertion-finger, .insertion-impact, .insertion-ring, .insertion-step { animation: none; }
+  .insertion-needle { transform: translateY(31px); }
+  .insertion-tube, .insertion-finger, .insertion-impact, .insertion-ring { display: none; }
+  .insertion-steps { min-height: 0; }
+  .insertion-step { position: static; grid-area: auto; opacity: 1; }
+}
 .moxa-diagram-skin { fill: var(--guide-rose-soft); }
 .moxa-diagram-surface, .moxa-diagram-warmth, .moxa-diagram-smoke, .moxa-diagram-fibres, .moxa-diagram-heat, .moxa-diagram-leaders { fill: none; stroke-linecap: round; stroke-linejoin: round; }
 .moxa-diagram-surface, .moxa-diagram-warmth { stroke: var(--guide-rose); stroke-width: 1.5; }

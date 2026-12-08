@@ -402,7 +402,7 @@ export const PAGE_REVISIONS: Record<string, string> = {
   // 2026-12-08: /learn の講義に note「東洋医学の基礎理論」の背骨（原理→構造→実体→
   // 仕組み→伝達→進み方→読み方→方向）を移植し、全体の地図と段ラベルを追加した。
   ...Object.fromEntries([
-    '/learn', '/',
+    '/learn', '/', ACUPUNCTURE_GUIDE.href,
     '/learn/lectures/getting-started', '/learn/lectures/reading-evidence',
     '/learn/lectures/yin-yang-basics', '/learn/lectures/five-elements',
     '/learn/lectures/qi-blood-fluids', '/learn/lectures/zangfu-basics',

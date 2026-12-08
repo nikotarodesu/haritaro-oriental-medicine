@@ -7,6 +7,7 @@ import PageBreadcrumb from "@/components/design/PageBreadcrumb";
 import AcupunctureMethodArt, { type AcupunctureMethod } from "@/components/learning/AcupunctureMethodArt";
 import AcupunctureTrialComparison from "@/components/learning/AcupunctureTrialComparison";
 import PedestalMoxaDiagram from "@/components/learning/PedestalMoxaDiagram";
+import NeedleInsertionAnimation from "@/components/learning/NeedleInsertionAnimation";
 import SeirinNeedleDiagram from "@/components/learning/SeirinNeedleDiagram";
 import HeguHandDiagram from "@/components/tsubo/atlas/HeguHandDiagram";
 import { ACUPUNCTURE_GUIDE, ACUPUNCTURE_RESEARCH, acupunctureResearchHref, AROMATASE_JOINT_PAIN_RESEARCH_HREF, MOXIBUSTION_KNEE_RESEARCH_HREF, NINE_NEEDLES_GUIDE } from "@/config/acupunctureLearning";
@@ -154,6 +155,10 @@ export default function AcupunctureGuidePage() {
               </dl>
               <p>Jタイプの3番には、40 mmのほかにも鍼体が30・50・60 mmのものがあります。鍼灸師は施術する部位や目的に応じて、太さと長さを選びます。</p>
               <p>滅菌済みの単回使用品で、鍼と鍼管が1本ずつ組になって包装されています。</p>
+              <figure>
+                <NeedleInsertionAnimation />
+                <figcaption>鍼管を使った刺入の流れです。皮膚の層と深さは模式図で、実際とは異なります。</figcaption>
+              </figure>
               <div className="acupuncture-inline-links">
                 <Link href="/tsubo/basics/bone-cun" className="ui-text-link">体の位置を示す「寸」の図解へ <ArrowRight size={16} aria-hidden="true" /></Link>
               </div>
