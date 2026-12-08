@@ -8,8 +8,8 @@ import { collectionPageJsonLd, SITE_AUTHOR } from "@/config/seo";
 import { PAGE_REVISIONS, PUBLIC_COPY_REVISED_AT } from "@/config/contentUpdates";
 import { SERIES } from "@/config/series";
 
-const title = "はり太郎の道具箱";
-const description = "臨床で実際に買って使った鍼灸の道具の記録です。製品の情報に加えて、使ってみて良かった点と気になった点、今も使っているかどうかを書いています。";
+const title = "鍼灸用品レビュー";
+const description = "臨床で実際に買って使った鍼灸用品の記録です。製品の情報に加えて、使ってみて良かった点と気になった点、今も使っているかどうかを書いています。";
 
 export default function ToolsIndexPage() {
   return (
@@ -27,6 +27,7 @@ export default function ToolsIndexPage() {
           ここに並ぶのは、開業以来、実際に買って臨床で使った道具です。販売ページではありませんし、購入をすすめるものでもありません。
           良かった点だけでなく、気になった点や、使わなくなった理由もそのまま書いています。
           道具そのものの使い心地の記録で、症状への効き目を語るページではない点も、あらかじめお断りしておきます。
+          鍼灸用品のレビューや掲載のご相談は、<Link href="/contact" className="underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-2">お問い合わせ</Link>から受け付けています。
         </p>
       </aside>
 

@@ -114,7 +114,7 @@ export default function ContactPage() {
           </Link>
         </div>
 
-        <PageIntro title="お問い合わせ" description="記事の訂正、サイトの使い方、取材や執筆について連絡できます。掲載内容については、該当するページのURLと文章を添えてください。" art="notes" compact />
+        <PageIntro title="お問い合わせ" description="記事の訂正、サイトの使い方、取材や執筆、鍼灸用品のレビューや広告掲載について連絡できます。掲載内容については、該当するページのURLと文章を添えてください。提供いただいた製品でも使用感は率直に記載し、広告・提供の関係は記事内に明記します。" art="notes" compact />
 
         {/* フォームカード */}
         <div className="bg-[#FFFFFF]/95 dark:bg-[#17212A]/95 backdrop-blur-sm rounded-2xl sm:rounded-3xl border border-[#E5DEC9] dark:border-[#2A3B4A] p-4 sm:p-10 shadow-sm transition-colors">
@@ -222,6 +222,7 @@ export default function ContactPage() {
                   <option value="サイト掲載内容・記事について">サイト掲載内容・記事について</option>
                   <option value="ご意見・ご要望・誤字等のご指摘">ご意見・ご要望・誤字等のご指摘</option>
                   <option value="取材・執筆・ビジネスのご相談">取材・執筆・ビジネスのご相談</option>
+                  <option value="鍼灸用品のレビュー・広告掲載のご相談（事業者の方へ）">鍼灸用品のレビュー・広告掲載のご相談（事業者の方へ）</option>
                   <option value="その他">その他</option>
                   <option value={LEGACY_SERVICES_CATEGORY}>{LEGACY_SERVICES_CATEGORY}</option>
                 </select>

@@ -376,7 +376,7 @@ export const PAGE_REVISIONS: Record<string, string> = {
     ...SYMPTOMS.map(guide => `/symptoms/${guide.id}`),
     ...ACUPOINTS_MASTER.map(point => `/tsubo/${point.codeLower}`),
   ].map(route => [route, '2026-12-07'])),
-  // 2026-12-08: 新コーナー「はり太郎の道具箱」（/tools と全24アイテム）を公開し、
+  // 2026-12-08: 新コーナー「鍼灸用品レビュー」（/tools と全24アイテム）を公開し、
   // 臨床演習ハブに導線カードを追加した。
   ...Object.fromEntries([
     '/clinical', '/tools',
@@ -394,6 +394,11 @@ export const PAGE_REVISIONS: Record<string, string> = {
     '/learn/lectures/pathomechanism-basics', '/learn/lectures/qi-blood-and-patterns',
     '/learn/lectures/how-patterns-change', '/learn/lectures/assessment-basics',
     '/learn/lectures/assessment-frameworks', '/learn/lectures/principles-and-goals',
+  ].map(route => [route, '2026-12-08'])),
+  // 2026-12-08: お問い合わせに事業者向け種別（鍼灸用品のレビュー・広告掲載）を追加し、
+  // 鍼灸用品に相談の導線を置いた。
+  ...Object.fromEntries([
+    '/contact', '/tools',
   ].map(route => [route, '2026-12-08'])),
 };
 export const SITE_UPDATES: readonly {

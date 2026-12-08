@@ -34,7 +34,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     };
   }
 
-  const title = `${item.name}｜はり太郎の道具箱`;
+  const title = `${item.name}｜鍼灸用品レビュー`;
   const description = toolDescription(item);
   const path = `/tools/${item.id}`;
 
@@ -66,7 +66,7 @@ export default async function ToolDetailPage({ params }: Props) {
     "@type": "WebPage",
     "@id": url,
     url,
-    name: `${item.name}｜はり太郎の道具箱`,
+    name: `${item.name}｜鍼灸用品レビュー`,
     description: toolDescription(item),
     inLanguage: "ja",
     author: SITE_AUTHOR,
@@ -79,11 +79,11 @@ export default async function ToolDetailPage({ params }: Props) {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }} />
       <PageBreadcrumb items={[
         { href: SERIES.practice.href, name: SERIES.practice.shortName },
-        { href: "/tools", name: "はり太郎の道具箱" },
+        { href: "/tools", name: "鍼灸用品レビュー" },
         { href: path, name: item.name },
       ]} />
 
-      <PageIntro eyebrow={`道具箱・${item.category}`} title={item.name} description={item.summary} art="practice" />
+      <PageIntro eyebrow={`鍼灸用品・${item.category}`} title={item.name} description={item.summary} art="practice" />
 
       {(item.maker || item.meta) && (
         <dl className="mt-4 space-y-1 text-sm text-muted">
@@ -124,7 +124,7 @@ export default async function ToolDetailPage({ params }: Props) {
           </Link>
         ) : (
           <Link href="/tools" className="page-secondary-action">
-            <ArrowLeft size={16} aria-hidden="true" />道具箱の一覧へ
+            <ArrowLeft size={16} aria-hidden="true" />鍼灸用品の一覧へ
           </Link>
         )}
         {nextItem ? (
@@ -133,7 +133,7 @@ export default async function ToolDetailPage({ params }: Props) {
           </Link>
         ) : (
           <Link href="/tools" className="page-secondary-action">
-            道具箱の一覧へ<ArrowRight size={16} aria-hidden="true" />
+            鍼灸用品の一覧へ<ArrowRight size={16} aria-hidden="true" />
           </Link>
         )}
       </nav>

@@ -171,7 +171,7 @@ export default function ClinicalLandingPage() {
       </section>
 
       <section id="toolbox" tabIndex={-1} className={styles.section} aria-labelledby="clinical-toolbox-heading">
-        <h2 id="clinical-toolbox-heading" className={styles.sectionTitle}>はり太郎の道具箱</h2>
+        <h2 id="clinical-toolbox-heading" className={styles.sectionTitle}>鍼灸用品レビュー</h2>
         <ul className={styles.exerciseGrid}>
           <li>
             <Link href="/tools" className={styles.exerciseCard}>

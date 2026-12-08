@@ -176,7 +176,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     lastModified: new Date(PUBLIC_COPY_REVISED_AT),
   }));
 
-  // はり太郎の道具箱（全24アイテム）
+  // 鍼灸用品レビュー（全24アイテム）
   const toolPages: MetadataRoute.Sitemap = TOOL_ITEMS.map((item) => ({
     url: `${baseUrl}/tools/${item.id}`,
     lastModified: new Date(PAGE_REVISIONS[`/tools/${item.id}`]),
