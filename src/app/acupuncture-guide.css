@@ -239,6 +239,88 @@
   .insertion-steps { min-height: 0; }
   .insertion-step { position: static; grid-area: auto; opacity: 1; }
 }
+
+.moxa-anim { display: grid; gap: .3rem; padding: .6rem .5rem .35rem; }
+.moxa-anim-diagram { display: block; width: 100%; max-width: 30rem; margin-inline: auto; }
+.moxa-anim-skin-label { fill: var(--text-secondary); font-size: 10px; }
+.moxa-anim-skinglow { fill: #E2703A; opacity: 0; }
+.moxa-anim-glow { fill: #FF9A3C; opacity: 0; }
+.moxa-anim-steps { display: grid; min-height: 1.9em; margin: 0; padding: 0 .35rem; list-style: none; font-size: .9rem; line-height: 1.6; }
+.moxa-anim-step { grid-area: 1 / 1; display: flex; gap: .5rem; align-items: baseline; opacity: 0; }
+.moxa-anim-step-number { flex: none; display: inline-grid; place-items: center; width: 1.35em; height: 1.35em; border-radius: 999px; background: var(--guide-ochre); color: var(--bg-card); font-size: .78em; font-weight: 700; transform: translateY(.18em); }
+.moxa-anim-assembly { animation: moxaAssembly 9s ease-in-out infinite; }
+.moxa-anim-roll { animation: moxaRoll 9s ease-in-out infinite; transform-box: fill-box; transform-origin: 50% 100%; }
+.moxa-anim-ember { animation: moxaEmber 9s linear infinite; }
+.moxa-anim-glow { animation: moxaGlow 9s linear infinite; }
+.moxa-anim-smoke { stroke-dasharray: 26; animation: moxaSmoke 9s linear infinite; }
+.moxa-anim-heat { animation: moxaHeat 9s linear infinite; }
+.moxa-anim-warm { animation: moxaWarm 9s linear infinite; }
+.moxa-anim-skinglow { animation: moxaSkinGlow 9s linear infinite; }
+.moxa-anim-step-1 { animation: moxaStep1 9s linear infinite; }
+.moxa-anim-step-2 { animation: moxaStep2 9s linear infinite; }
+.moxa-anim-step-3 { animation: moxaStep3 9s linear infinite; }
+.moxa-anim-step-4 { animation: moxaStep4 9s linear infinite; }
+.moxa-anim-step-5 { animation: moxaStep5 9s linear infinite; }
+@keyframes moxaAssembly {
+  0% { transform: translateY(-30px); opacity: 0; }
+  5% { opacity: 1; }
+  15% { transform: translateY(0); }
+  92% { transform: translateY(0); opacity: 1; }
+  97%, 100% { transform: translateY(-30px); opacity: 0; }
+}
+@keyframes moxaRoll {
+  0%, 25% { transform: scaleY(1); }
+  60%, 100% { transform: scaleY(.66); }
+}
+@keyframes moxaEmber {
+  0%, 14% { fill: #6E6A63; }
+  22%, 57% { fill: #FF9E45; }
+  68%, 100% { fill: #8B8880; }
+}
+@keyframes moxaGlow {
+  0%, 14% { opacity: 0; }
+  22%, 57% { opacity: .45; }
+  68%, 100% { opacity: 0; }
+}
+@keyframes moxaSmoke {
+  0%, 19% { opacity: 0; stroke-dashoffset: 26; }
+  26%, 58% { opacity: .75; }
+  72%, 100% { opacity: 0; stroke-dashoffset: 0; }
+}
+@keyframes moxaHeat {
+  0%, 24% { opacity: 0; }
+  30% { opacity: .95; }
+  40% { opacity: .35; }
+  50% { opacity: .95; }
+  60% { opacity: .35; }
+  70% { opacity: .8; }
+  80%, 100% { opacity: 0; }
+}
+@keyframes moxaWarm {
+  0%, 28% { opacity: 0; }
+  40% { opacity: 1; }
+  55% { opacity: .55; }
+  70% { opacity: 1; }
+  85% { opacity: .6; }
+  93% { opacity: .85; }
+  98%, 100% { opacity: 0; }
+}
+@keyframes moxaSkinGlow {
+  0%, 26% { opacity: 0; }
+  45%, 93% { opacity: .5; }
+  98%, 100% { opacity: 0; }
+}
+@keyframes moxaStep1 { 0%, 15% { opacity: 1; } 20%, 100% { opacity: 0; } }
+@keyframes moxaStep2 { 0%, 15% { opacity: 0; } 20%, 29% { opacity: 1; } 34%, 100% { opacity: 0; } }
+@keyframes moxaStep3 { 0%, 29% { opacity: 0; } 34%, 57% { opacity: 1; } 62%, 100% { opacity: 0; } }
+@keyframes moxaStep4 { 0%, 57% { opacity: 0; } 62%, 73% { opacity: 1; } 78%, 100% { opacity: 0; } }
+@keyframes moxaStep5 { 0%, 73% { opacity: 0; } 78%, 94% { opacity: 1; } 99%, 100% { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) {
+  .moxa-anim-assembly, .moxa-anim-roll, .moxa-anim-ember, .moxa-anim-glow, .moxa-anim-smoke, .moxa-anim-heat, .moxa-anim-warm, .moxa-anim-skinglow, .moxa-anim-step { animation: none; }
+  .moxa-anim-smoke, .moxa-anim-glow, .moxa-anim-skinglow { display: none; }
+  .moxa-anim-steps { min-height: 0; }
+  .moxa-anim-step { position: static; grid-area: auto; opacity: 1; }
+}
 .moxa-diagram-skin { fill: var(--guide-rose-soft); }
 .moxa-diagram-surface, .moxa-diagram-warmth, .moxa-diagram-smoke, .moxa-diagram-fibres, .moxa-diagram-heat, .moxa-diagram-leaders { fill: none; stroke-linecap: round; stroke-linejoin: round; }
 .moxa-diagram-surface, .moxa-diagram-warmth { stroke: var(--guide-rose); stroke-width: 1.5; }

@@ -8,6 +8,7 @@ import AcupunctureMethodArt, { type AcupunctureMethod } from "@/components/learn
 import AcupunctureTrialComparison from "@/components/learning/AcupunctureTrialComparison";
 import PedestalMoxaDiagram from "@/components/learning/PedestalMoxaDiagram";
 import NeedleInsertionAnimation from "@/components/learning/NeedleInsertionAnimation";
+import PedestalMoxaAnimation from "@/components/learning/PedestalMoxaAnimation";
 import SeirinNeedleDiagram from "@/components/learning/SeirinNeedleDiagram";
 import HeguHandDiagram from "@/components/tsubo/atlas/HeguHandDiagram";
 import { ACUPUNCTURE_GUIDE, ACUPUNCTURE_RESEARCH, acupunctureResearchHref, AROMATASE_JOINT_PAIN_RESEARCH_HREF, MOXIBUSTION_KNEE_RESEARCH_HREF, NINE_NEEDLES_GUIDE } from "@/config/acupunctureLearning";
@@ -183,6 +184,10 @@ export default function AcupunctureGuidePage() {
                 <div><dt>台座の穴</dt><dd>中央の小さな穴です。もぐさの熱がこの穴を通って皮膚へ伝わります。</dd></div>
               </dl>
               <p>煙が見えなくなったあとも熱は残ります。感じる熱さは人や部位で変わり、台座灸でもやけどや水ぶくれが起こることがあります。</p>
+              <figure>
+                <PedestalMoxaAnimation />
+                <figcaption>台座灸の流れです。燃える速さと熱の伝わり方は模式図で、実際とは異なります。</figcaption>
+              </figure>
               <p className="acupuncture-section-sources">
                 <SourceLink id="moxa-pedestal">メーカーの構造資料</SourceLink>
                 <SourceLink id="moxa-instructions">製品の説明書</SourceLink>
