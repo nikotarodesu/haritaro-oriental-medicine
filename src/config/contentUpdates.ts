@@ -399,6 +399,19 @@ export const PAGE_REVISIONS: Record<string, string> = {
     '/clinical', '/tools',
     ...TOOL_ITEMS.map(item => `/tools/${item.id}`),
   ].map(route => [route, '2026-12-08'])),
+  // 2026-12-08: /learn の講義に note「東洋医学の基礎理論」の背骨（原理→構造→実体→
+  // 仕組み→伝達→進み方→読み方→方向）を移植し、全体の地図と段ラベルを追加した。
+  ...Object.fromEntries([
+    '/learn',
+    '/learn/lectures/getting-started', '/learn/lectures/reading-evidence',
+    '/learn/lectures/yin-yang-basics', '/learn/lectures/five-elements',
+    '/learn/lectures/qi-blood-fluids', '/learn/lectures/zangfu-basics',
+    '/learn/lectures/body-functions', '/learn/lectures/triple-burner-and-movement',
+    '/learn/lectures/daily-and-seasonal-changes', '/learn/lectures/meridians-and-points',
+    '/learn/lectures/pathomechanism-basics', '/learn/lectures/qi-blood-and-patterns',
+    '/learn/lectures/how-patterns-change', '/learn/lectures/assessment-basics',
+    '/learn/lectures/assessment-frameworks', '/learn/lectures/principles-and-goals',
+  ].map(route => [route, '2026-12-08'])),
 };
 export const SITE_UPDATES: readonly {
   date: string;

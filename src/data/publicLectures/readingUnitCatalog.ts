@@ -43,6 +43,23 @@ const units: readonly UnitDefinition[] = [
     ],
   },
   {
+    slug: "five-elements", chapter: "five-elements", minutes: 7, title: "五行とは？ 矢印と表の読み方",
+    description: "木・火・土・金・水の五つが、助け合ったり抑え合ったりする関係で結ばれる、という考え方です。木から火へ向かう関係を相生、木から土へ向かう関係を相剋といいます。図の矢印と五行表でたどります。",
+    opening: [
+      "五行の図には、相手を支える「相生」と、相手の働きを抑える「相剋」の矢印があります。矢印の行き先を確かめてから、五臓や季節が表のどこに並ぶかを見ます。",
+    ],
+    parts: [
+      ["lecture-wuxing-1", "五つの名前で何を表す？"],
+      ["lecture-wuxing-2", "木は伸び、火は上る"],
+      ["lecture-wuxing-3", "相生は支え、相剋は抑える"],
+      ["lecture-wuxing-8", "同じ水でも母にも子にもなる"],
+      ["lecture-wuxing-4", "五行表から五臓を探す"],
+      ["lecture-wuxing-5", "口と唇は同じ行で、列が違う"],
+      ["lecture-wuxing-6", "五神は心の働き、五志は感情"],
+      ["lecture-wuxing-7", "季節と味を横に読む"],
+    ],
+  },
+  {
     slug: "qi-blood-fluids", chapter: "qi-blood-water", minutes: 5, title: "気・血・津液とは？",
     description: "東洋医学でいう気・血・津液（気血水）を、体を動かす、養う、潤すという働きから見分けます。",
     opening: [
@@ -93,23 +110,6 @@ const units: readonly UnitDefinition[] = [
       "「冬は疲れやすい」と感じた日、どこで過ごし、前の晩はどれくらい眠れたでしょうか。季節と一緒にその日の過ごし方を記録すると、後で比べやすくなります。",
     ],
     parts: [["lecture-lifedynamics-8", "夜中に目が覚めた日の記録"], ["lecture-lifedynamics-9", "季節の名前と、その日の気温"], ["lecture-lifedynamics-10", "普段の買い物でも疲れる？"]],
-  },
-  {
-    slug: "five-elements", chapter: "five-elements", minutes: 7, title: "五行とは？ 矢印と表の読み方",
-    description: "木・火・土・金・水の五つが、助け合ったり抑え合ったりする関係で結ばれる、という考え方です。木から火へ向かう関係を相生、木から土へ向かう関係を相剋といいます。図の矢印と五行表でたどります。",
-    opening: [
-      "五行の図には、相手を支える「相生」と、相手の働きを抑える「相剋」の矢印があります。矢印の行き先を確かめてから、五臓や季節が表のどこに並ぶかを見ます。",
-    ],
-    parts: [
-      ["lecture-wuxing-1", "五つの名前で何を表す？"],
-      ["lecture-wuxing-2", "木は伸び、火は上る"],
-      ["lecture-wuxing-3", "相生は支え、相剋は抑える"],
-      ["lecture-wuxing-8", "同じ水でも母にも子にもなる"],
-      ["lecture-wuxing-4", "五行表から五臓を探す"],
-      ["lecture-wuxing-5", "口と唇は同じ行で、列が違う"],
-      ["lecture-wuxing-6", "五神は心の働き、五志は感情"],
-      ["lecture-wuxing-7", "季節と味を横に読む"],
-    ],
   },
   {
     slug: "meridians-and-points", chapter: "meridians", minutes: 3, title: "経絡・経脈・経穴の違い",

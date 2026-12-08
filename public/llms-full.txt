@@ -59,53 +59,53 @@
 
 ### テーマ別の読み物と演習
 
-#### 東洋医学の入り口
+#### 入り口 — 東洋医学の全体像
 - [東洋医学とは？](https://www.haritaro.jp/learn/lectures/getting-started)
 - [用語集・研究・体調メモの読み方](https://www.haritaro.jp/learn/lectures/reading-evidence)
 
-#### 陰陽
+#### 第1段・原理 — 陰陽
 - [陰陽とは？ 比べ方と変わり方](https://www.haritaro.jp/learn/lectures/yin-yang-basics)
 
-#### 気・血・津液
+#### 第2段・構造 — 五行
+- [五行とは？ 矢印と表の読み方](https://www.haritaro.jp/learn/lectures/five-elements)
+
+#### 第3段・実体 — 気・血・津液
 - [気・血・津液とは？](https://www.haritaro.jp/learn/lectures/qi-blood-fluids)
 
-#### 五臓・六腑
+#### 第4段・仕組み — 五臓・六腑
 - [五臓と六腑は何をする？](https://www.haritaro.jp/learn/lectures/zangfu-basics)
 
-#### 体の働きとつながり
+#### 第4段・仕組み — 気の巡りと季節
 - [宗気・営気・衛気の違い](https://www.haritaro.jp/learn/lectures/body-functions)
 - [三焦と体の中を巡る津液](https://www.haritaro.jp/learn/lectures/triple-burner-and-movement)
 - [昼と夜、季節と体調](https://www.haritaro.jp/learn/lectures/daily-and-seasonal-changes)
 
-#### 五行
-- [五行とは？ 矢印と表の読み方](https://www.haritaro.jp/learn/lectures/five-elements)
-
-#### 経絡とツボ
+#### 第5段・伝達 — 経絡とツボ
 - [経絡・経脈・経穴の違い](https://www.haritaro.jp/learn/lectures/meridians-and-points)
 - [十二経脈の名前と略号｜手と足の経絡索引](https://www.haritaro.jp/curriculum/lecture-meridians-2)
 - [ツボの場所の読み方｜経穴コード・体の目印・骨度法](https://www.haritaro.jp/curriculum/lecture-meridians-3)
 - [架空の手の違和感で練習する経絡図の読み方](https://www.haritaro.jp/curriculum/lecture-meridians-4)
 
-#### 不調の経過をどう考えるか
+#### 第6段・進み方 — 不調はどう進むか
 - [病因と病機はどう違う？](https://www.haritaro.jp/learn/lectures/pathomechanism-basics)
 - [気・血・津液の不足と滞り](https://www.haritaro.jp/learn/lectures/qi-blood-and-patterns)
 - [不調の経過から、次に何を聞く？](https://www.haritaro.jp/learn/lectures/how-patterns-change)
 
-#### 所見の集め方と見立て
+#### 第7段・読み方 — 所見と見立て
 - [四診と弁証、何を確かめる？](https://www.haritaro.jp/learn/lectures/assessment-basics)
 - [八綱で体の状態をどう読む？](https://www.haritaro.jp/learn/lectures/assessment-frameworks)
 - [弁証の演習｜最初の仮説と合わない所見が出たら？](https://www.haritaro.jp/curriculum/lecture-diagnosis-10)
 - [弁証とSOAP｜頭痛と胃もたれの架空例を四つに分けて書く](https://www.haritaro.jp/curriculum/lecture-diagnosis-11)
 - [弁証の総合演習｜めまい・頭痛に追加情報が出たときの判断](https://www.haritaro.jp/curriculum/lecture-diagnosis-12)
 
-#### 施術方針と振り返りの考え方
+#### 第8段・方向 — 施術の方針
 - [施術の目標と、治法の読み方](https://www.haritaro.jp/learn/lectures/principles-and-goals)
 - [配穴の演習｜近いツボ・離れたツボを選ぶ理由を比べる](https://www.haritaro.jp/curriculum/lecture-treatment-8)
 - [鍼灸の安全性を考える演習｜方法や刺激量を決める前に](https://www.haritaro.jp/curriculum/lecture-treatment-9)
 - [施術後の評価を考える演習｜痛み・仕事・負担をどう比べる？](https://www.haritaro.jp/curriculum/lecture-treatment-11)
 - [頭痛の架空例で計画を立てる｜施術方法を保留する理由](https://www.haritaro.jp/curriculum/lecture-treatment-12)
 
-#### 架空症例の演習
+#### 実践 — 架空症例の演習
 - [頭痛の症例演習の進め方｜相談から再評価まで考える](https://www.haritaro.jp/curriculum/lecture-practice-1)
 - [頭痛の症例演習｜本人の訴え・推測・まだ不明なことを分ける](https://www.haritaro.jp/curriculum/lecture-practice-2)
 - [頭痛の症例演習｜受診歴があっても新しい症状を確認する](https://www.haritaro.jp/curriculum/lecture-practice-3)

@@ -145,3 +145,60 @@
 .resources :global(.page-actions) {
   margin-block-start: 0;
 }
+
+.theoryMap {
+  display: grid;
+  gap: .8rem;
+  margin-block-end: 1.1rem;
+  padding: 1rem 1.1rem 1.1rem;
+  border: 1px solid color-mix(in srgb, var(--tokiwa-green) 30%, var(--border-washi));
+  border-radius: .9rem;
+  background: var(--bg-card);
+}
+
+.theoryMapLead {
+  font-size: .9375rem;
+  line-height: 1.85;
+}
+
+.theoryMapSteps {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .45rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.theoryMapStep {
+  display: grid;
+  gap: .1rem;
+  padding: .5rem .7rem;
+  border: 1px solid var(--border-washi);
+  border-radius: .6rem;
+  background: var(--tokiwa-light);
+  color: var(--learn-ink);
+  text-decoration: none;
+}
+
+.theoryMapStep:hover {
+  border-color: var(--tokiwa-green);
+}
+
+.theoryMapStage {
+  font-size: .72rem;
+  font-weight: 600;
+  letter-spacing: .04em;
+  color: var(--text-muted, #6b6b6b);
+}
+
+.theoryMapStep strong {
+  font-size: .9rem;
+  line-height: 1.4;
+}
+
+.theoryMapNote {
+  font-size: .78rem;
+  line-height: 1.5;
+  color: var(--text-muted, #6b6b6b);
+}

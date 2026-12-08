@@ -26,6 +26,18 @@ export const metadata: Metadata = {
   ...pageSocialMetadata(title, description, "/learn"),
 };
 
+const THEORY_MAP_STEPS = [
+  { stage: "入り口", label: "全体像", note: "東洋医学とは何か", href: "#chapter-intro" },
+  { stage: "第1段・原理", label: "陰陽", note: "比べ方で変わる二つの面", href: "#chapter-yin-yang" },
+  { stage: "第2段・構造", label: "五行", note: "五つの働きの関係", href: "#chapter-five-elements" },
+  { stage: "第3段・実体", label: "気・血・津液", note: "動かす・養う・潤す", href: "#chapter-qi-blood-water" },
+  { stage: "第4段・仕組み", label: "臓腑と巡り", note: "受け持ちと、気の巡り", href: "#chapter-zangfu" },
+  { stage: "第5段・伝達", label: "経絡とツボ", note: "働きが届く道筋", href: "#chapter-meridians" },
+  { stage: "第6段・進み方", label: "病因と病機", note: "きっかけと、進む順序", href: "#chapter-pathology" },
+  { stage: "第7段・読み方", label: "四診と八綱", note: "所見から状態を見立てる", href: "#chapter-diagnosis" },
+  { stage: "第8段・方向", label: "治法", note: "どちらへ動かすか", href: "#chapter-treatment" },
+] as const;
+
 const FEATURED_ARTICLES = [
   { id: "science-of-yinyang-gogyo", icon: Scale, summary: "陰陽で何を比べるか、五行でどう分けるか。" },
   { id: "science-of-qi-blood-fluid", icon: Droplets, summary: "気・血・津液の意味と、古典での使い分け。" },
@@ -62,6 +74,22 @@ export default function LearnGuidePage() {
 
       <section id="learn-courses-heading" aria-labelledby="reading-topics" className={styles.contents}>
         <h2 id="reading-topics" className="reader-section-title"><span id="learning-path-title" className={styles.contentsAnchor} aria-hidden="true" />講義の目次</h2>
+        <div className={styles.theoryMap}>
+          <p className={styles.theoryMapLead}>
+            東洋医学の理論は、陰陽という<strong>原理</strong>から始まり、五行の<strong>構造</strong>、気・血・津液という<strong>実体</strong>、体の<strong>仕組み</strong>、働きを届ける<strong>伝達</strong>、不調の<strong>進み方</strong>、状態の<strong>読み方</strong>、施術の<strong>方向</strong>へと積み上がります。講義はこの順に並んでいます。
+          </p>
+          <ol className={styles.theoryMapSteps}>
+            {THEORY_MAP_STEPS.map(step => (
+              <li key={step.label}>
+                <a href={step.href} className={styles.theoryMapStep}>
+                  <span className={styles.theoryMapStage}>{step.stage}</span>
+                  <strong>{step.label}</strong>
+                  <span className={styles.theoryMapNote}>{step.note}</span>
+                </a>
+              </li>
+            ))}
+          </ol>
+        </div>
         <div className={styles.lectureOverview}>
           <PublicLectureIndex series="reading" openFirstChapter linkSingleLectures />
           <div className={styles.diagramExample}>
