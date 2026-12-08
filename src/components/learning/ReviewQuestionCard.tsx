@@ -21,7 +21,7 @@ export default function ReviewQuestionCard({ lectureId, questions }: { lectureId
   const chapter = CURRICULUM_CHAPTERS_META.find(item => item.lectureIds.includes(lectureId));
   const isClinicalStage = chapter?.stageId === 'stage-2' || chapter?.stageId === 'stage-3';
   const practiceHref = isClinicalStage ? '/simulator#case-training'
-    : chapter ? `/curriculum#course-mini-case-${chapter.seriesId}` : '/glossary';
+    : chapter ? `/learn#course-mini-case-${chapter.seriesId}` : '/glossary';
   const practiceLabel = isClinicalStage ? '症例で判断を練習' : chapter ? '短い例で振り返る' : '用語を確認する';
   useEffect(() => {
     if (question?.lectureId === lectureId && window.location.hash === '#review-question-card') {

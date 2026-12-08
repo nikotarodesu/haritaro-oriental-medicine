@@ -33,10 +33,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
       lastModified: new Date(PAGE_REVISIONS["/"]),
     },
     {
-      url: `${baseUrl}/curriculum`,
-      lastModified: new Date("2026-09-20"),
-    },
-    {
       url: `${baseUrl}/learn`,
       lastModified: new Date(PAGE_REVISIONS["/learn"]),
     },

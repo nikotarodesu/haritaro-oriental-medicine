@@ -157,7 +157,7 @@ export default function CurriculumLectureReader({ lecture, lectureNavigation, re
       : null;
   const previousHref = prevLecture ? `/curriculum/${prevLecture.id}` : null;
   const nextHref = nextLecture ? `/curriculum/${nextLecture.id}` : null;
-  const continuationHref = nextHref || "/curriculum";
+  const continuationHref = nextHref || "/learn";
 
   // 講義移動は修飾キーなしの [ / ] のみ。ブラウザ履歴の操作は上書きしない。
   useEffect(() => {
@@ -236,7 +236,7 @@ export default function CurriculumLectureReader({ lecture, lectureNavigation, re
       {/* 最上部ナビゲーション */}
       <div className="flex flex-wrap items-center justify-between gap-3">
         <Link
-          href="/curriculum"
+          href="/learn"
           className="min-h-[44px] inline-flex items-center gap-1.5 text-sm font-semibold text-[#1E3D34] dark:text-[#74BA9E] hover:underline bg-[#EBF3EF] dark:bg-[#182823] px-3.5 py-2 rounded-xl transition-colors cursor-pointer"
         >
           <ArrowLeft className="w-4 h-4" />
@@ -416,7 +416,7 @@ export default function CurriculumLectureReader({ lecture, lectureNavigation, re
               </Link>
             ) : (
               <Link
-                href="/curriculum"
+                href="/learn"
                 className="min-h-[44px] px-5 py-2.5 rounded-xl bg-[#B86924] hover:bg-[#9E571B] text-white text-sm font-bold transition-all flex items-center gap-1.5 shadow-sm cursor-pointer"
               >
                 <span>全講義の一覧へ</span>
@@ -434,7 +434,7 @@ export default function CurriculumLectureReader({ lecture, lectureNavigation, re
               <ChapterEmblem seriesId={prevLecture.seriesId} className="curriculum-adjacent-emblem" />
               <span>前のレッスン</span>
             </Link>}
-            {continuationHref !== "/curriculum" && <Link href="/curriculum">一覧に戻る</Link>}
+            {continuationHref !== "/learn" && <Link href="/learn">一覧に戻る</Link>}
           </nav>
         </div>
 
@@ -576,7 +576,7 @@ export default function CurriculumLectureReader({ lecture, lectureNavigation, re
             <div className="mt-3 flex flex-wrap gap-3">
               <Link href="/learn" className="inline-flex min-h-11 items-center font-semibold text-[#1E3D34] underline underline-offset-4 dark:text-[#74BA9E]">学習ガイドを見る</Link>
               <Link href="/glossary" className="inline-flex min-h-11 items-center font-semibold text-[#1E3D34] underline underline-offset-4 dark:text-[#74BA9E]">用語辞典で振り返る</Link>
-              {lecture.seriesId && COURSE_MINI_CASES[lecture.seriesId] && <Link href={`/curriculum#course-mini-case-${lecture.seriesId}`} className="inline-flex min-h-11 items-center font-semibold text-[#1E3D34] underline underline-offset-4 dark:text-[#74BA9E]">短い例で考える</Link>}
+              {lecture.seriesId && COURSE_MINI_CASES[lecture.seriesId] && <Link href={`/learn#course-mini-case-${lecture.seriesId}`} className="inline-flex min-h-11 items-center font-semibold text-[#1E3D34] underline underline-offset-4 dark:text-[#74BA9E]">短い例で考える</Link>}
             </div>
           </section>
         ) : <div className="bg-gradient-to-r from-[#FAF8F5] to-[#EBF3EF] dark:from-[#17212A] dark:to-[#13221C] rounded-2xl border border-[#C5DED4] dark:border-[#2A5243] p-4 sm:p-5 shadow-2xs space-y-3">

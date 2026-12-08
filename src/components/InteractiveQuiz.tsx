@@ -139,7 +139,7 @@ export const InteractiveQuiz: React.FC<InteractiveQuizProps> = ({ quiz, nextLect
   const isClinicalStage = chapter?.stageId === 'stage-2' || chapter?.stageId === 'stage-3';
   const hasMiniCase = Boolean(chapter && COURSE_MINI_CASES[chapter.seriesId]);
   const practiceHref = isClinicalStage ? '/simulator#case-training'
-    : hasMiniCase ? `/curriculum#course-mini-case-${chapter!.seriesId}` : '/glossary';
+    : hasMiniCase ? `/learn#course-mini-case-${chapter!.seriesId}` : '/glossary';
   const practiceLabel = isClinicalStage ? '症例で確認' : hasMiniCase ? '短い例で確認' : '用語を確認';
 
   const celebrationTimer = useRef<ReturnType<typeof setTimeout> | null>(null);

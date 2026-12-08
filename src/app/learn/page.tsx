@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowRight, Droplets, Network, Scale } from "lucide-react";
 import PublicLectureIndex from "@/components/curriculum/PublicLectureIndex";
+import CourseMiniCase from "@/components/learning/CourseMiniCase";
+import { COURSE_MINI_CASES } from "@/data/courseMiniCases";
 import PageIntro from "@/components/design/PageIntro";
 import { collectionPageJsonLd, pageSocialMetadata, seriesPageTitle } from "@/config/seo";
 import { getArticlePreviews } from "@/data/articleData";
@@ -45,6 +47,18 @@ export default function LearnGuidePage() {
         <PublicLectureIndex series="reading" openFirstChapter linkSingleLectures />
       </section>
 
+      <section aria-labelledby="exercise-topics" className={styles.contents}>
+        <h2 id="exercise-topics" className="reader-section-title">演習の目次</h2>
+        <PublicLectureIndex excludeHrefs={readingUnits.map(unit => unit.href)} />
+      </section>
+
+      <section aria-labelledby="mini-case-topics" className="space-y-4">
+        <h2 id="mini-case-topics" className="reader-section-title">ミニケース</h2>
+        {Object.keys(COURSE_MINI_CASES).map(seriesId => (
+          <CourseMiniCase key={seriesId} seriesId={seriesId} headingLevel={3} />
+        ))}
+      </section>
+
       <section aria-labelledby="oriental-reading" className="space-y-4">
         <h2 id="oriental-reading" className="reader-section-title">図解記事</h2>
         <ul className="page-link-grid">
@@ -82,7 +96,6 @@ export default function LearnGuidePage() {
           <Link href="/glossary" className="ui-text-link">用語集</Link>
           <Link href="/library" className="ui-text-link">古典・論文</Link>
           <Link href="/editorial-policy" className="ui-text-link">出典の確認方法と監修状況</Link>
-          <Link href="/curriculum" className="ui-text-link">講義・読み物・演習の全目次<ArrowRight aria-hidden="true" /></Link>
         </nav>
       </div>
     </div>

@@ -649,7 +649,7 @@ export default async function AcupointDetailPage({ params }: Props) {
           <section className="dictionary-related-lectures" aria-labelledby="related-lectures-title">
             <div className="dictionary-section-heading">
               <h2 id="related-lectures-title">このツボが登場する読み物</h2>
-              <Link href="/curriculum">読み物・演習の目次<ArrowRight aria-hidden="true" className="h-4 w-4" /></Link>
+              <Link href="/learn">読み物・演習の目次<ArrowRight aria-hidden="true" className="h-4 w-4" /></Link>
             </div>
             <ul>
               {relatedLectures.slice(0, 2).map((lecture) => (

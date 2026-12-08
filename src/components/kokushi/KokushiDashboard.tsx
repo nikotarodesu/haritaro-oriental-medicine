@@ -922,7 +922,7 @@ export default function KokushiDashboard() {
             </div>
           </div>
           <Link
-            href="/curriculum"
+            href="/learn"
             className="text-xs font-bold text-[#1E3D34] dark:text-[#74BA9E] hover:underline flex items-center gap-1"
           >
             <span>全カリキュラム ➜</span>

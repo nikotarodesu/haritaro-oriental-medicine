@@ -182,7 +182,7 @@ const GLOSSARY_DEFINITIONS: Record<string, GlossaryTerm> = {
     analogy: "コインの表と裏のように、一つの対象の異なる面を比較するための比喩。",
     summary: "明暗なら明るさ、寒熱なら温度のように、何を基準に何と何を比べたかを示して使う。対立・制約・互根・消長・転化などの関係を学ぶが、交感神経と副交感神経などの生理機構と一対一に対応する分類ではない。陰陽の説明だけで病気や治療方法を確定しない。",
     relatedLectureId: "lecture-yinyang-1",
-    relatedToolUrl: "/curriculum",
+    relatedToolUrl: "/learn",
     relatedToolTitle: "体系学習カリキュラム・陰陽論"
   },
   相生: {

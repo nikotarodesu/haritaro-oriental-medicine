@@ -667,7 +667,7 @@ export default function CaseStudyViewer({ clinicalCase, reviewResources, caseOrd
                 )}
 
                 <Link
-                  href="/curriculum"
+                  href="/learn"
                   className="p-3.5 rounded-xl bg-panel border border-frame hover:border-accent text-left space-y-1 group transition-all block"
                 >
                   <div className="flex items-center justify-between text-xs font-bold text-accent">

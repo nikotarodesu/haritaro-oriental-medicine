@@ -21,7 +21,7 @@ const learningLinks = [
   { href: "/tsubo", label: "ツボの位置を図鑑で調べる" },
   { href: "/symptoms", label: "症状別に受診の目安を見る" },
   { href: "/learn", label: "東洋医学の基本から学ぶ" },
-  { href: "/curriculum", label: "講義・演習の目次から選ぶ" },
+  { href: "/learn", label: "講義・演習の目次から選ぶ" },
   { href: "/clinical", label: "模擬症例で考え方を練習する" },
   { href: "/library", label: "古典の原文と研究の出典を読む" },
 ];

@@ -47,7 +47,7 @@ export default function EightSystemsRoadmap() {
           </div>
 
           <Link
-            href="/curriculum"
+            href="/learn"
             className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-bold text-[#1E3D34] dark:text-[#74BA9E] hover:underline shrink-0 group self-start sm:self-auto"
           >
             <span>カリキュラムで全章を見る</span>
