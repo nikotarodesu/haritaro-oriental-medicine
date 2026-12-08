@@ -104,7 +104,7 @@ export default async function ToolDetailPage({ params }: Props) {
 
       {item.image && (
         <figure className="mt-6">
-          <Image src={item.image} alt={`${item.name}の実物の写真`} width={800} height={600} className="h-auto w-full rounded-xl border border-frame" />
+          <Image src={item.image} alt={`${item.name}の写真`} width={800} height={600} className="h-auto w-full rounded-xl border border-frame" />
         </figure>
       )}
 

@@ -39,6 +39,7 @@ export const TOOL_ITEMS: readonly ToolItem[] = [
   // ── 機器 ─────────────────────────────
   {
     id: "ohm-pulser-lfp4000a",
+    image: "/images/tools/ohm-pulser-lfp4000a.jpg",
     name: "オームパルサー LFP-4000A",
     category: "機器",
     maker: "株式会社全医療器",
@@ -91,6 +92,7 @@ export const TOOL_ITEMS: readonly ToolItem[] = [
   },
   {
     id: "sennenkyu-tenkaki-handy",
+    image: "/images/tools/sennenkyu-tenkaki-handy.jpg",
     name: "せんねん灸 点火器ハンディータイプ",
     category: "機器",
     maker: "セネファ株式会社",
@@ -119,6 +121,7 @@ export const TOOL_ITEMS: readonly ToolItem[] = [
   // ── 鍼 ─────────────────────────────
   {
     id: "sarasa-medical-needle",
+    image: "/images/tools/sarasa-medical-needle.jpg",
     name: "SARASA メディカルニードル",
     category: "鍼",
     maker: "株式会社ファロス",
@@ -145,6 +148,7 @@ export const TOOL_ITEMS: readonly ToolItem[] = [
   },
   {
     id: "isshin-mstyle",
+    image: "/images/tools/isshin-mstyle.jpg",
     name: "I'SSHIN ディスポ鍼 Mstyle",
     category: "鍼",
     maker: "株式会社いっしん",
@@ -171,6 +175,7 @@ export const TOOL_ITEMS: readonly ToolItem[] = [
   },
   {
     id: "isshin-bstyle",
+    image: "/images/tools/isshin-bstyle.jpg",
     name: "I'SSHIN ディスポ鍼 Bstyle 美容鍼",
     category: "鍼",
     maker: "株式会社いっしん",
@@ -188,6 +193,7 @@ export const TOOL_ITEMS: readonly ToolItem[] = [
   },
   {
     id: "seirin-jsp",
+    image: "/images/tools/seirin-jsp.jpg",
     name: "セイリン JSPタイプ",
     category: "鍼",
     maker: "セイリン株式会社",
@@ -209,6 +215,7 @@ export const TOOL_ITEMS: readonly ToolItem[] = [
   },
   {
     id: "seirin-j15sp",
+    image: "/images/tools/seirin-j15sp.jpg",
     name: "セイリン J15SP",
     category: "鍼",
     maker: "セイリン株式会社",
@@ -234,6 +241,7 @@ export const TOOL_ITEMS: readonly ToolItem[] = [
   },
   {
     id: "sarasa-beauty-needle",
+    image: "/images/tools/sarasa-beauty-needle.jpg",
     name: "SARASAビューティーニードル",
     category: "鍼",
     maker: "株式会社ファロス",
@@ -259,6 +267,7 @@ export const TOOL_ITEMS: readonly ToolItem[] = [
   },
   {
     id: "shokuninshin-c300",
+    image: "/images/tools/shokuninshin-c300.jpg",
     name: "職人鍼C300",
     category: "鍼",
     maker: "株式会社ファロス",
@@ -286,6 +295,7 @@ export const TOOL_ITEMS: readonly ToolItem[] = [
   // ── 円皮鍼・粒系 ─────────────────────────────
   {
     id: "pyonex-zero",
+    image: "/images/tools/pyonex-zero.jpg",
     name: "パイオネックスゼロ 9mm",
     category: "円皮鍼・粒系",
     maker: "セイリン株式会社",
@@ -303,6 +313,7 @@ export const TOOL_ITEMS: readonly ToolItem[] = [
   },
   {
     id: "sporu-ban",
+    image: "/images/tools/sporu-ban.jpg",
     name: "スポールバン",
     category: "円皮鍼・粒系",
     maker: "祐徳薬品工業株式会社",
@@ -320,6 +331,7 @@ export const TOOL_ITEMS: readonly ToolItem[] = [
   },
   {
     id: "royal-top",
+    image: "/images/tools/royal-top.jpg",
     name: "ロイヤルトップ",
     category: "円皮鍼・粒系",
     maker: "和光電研株式会社",
@@ -347,6 +359,7 @@ export const TOOL_ITEMS: readonly ToolItem[] = [
   // ── 灸・温灸 ─────────────────────────────
   {
     id: "tsubokyu-neo-next",
+    image: "/images/tools/tsubokyu-neo-next.jpg",
     name: "つぼ灸NEO NEXT（レギュラー／マイルド）",
     category: "灸・温灸",
     maker: "株式会社山正",
@@ -368,6 +381,7 @@ export const TOOL_ITEMS: readonly ToolItem[] = [
   },
   {
     id: "choan-neo-dx",
+    image: "/images/tools/choan-neo-dx.jpg",
     name: "長安NEO DX レギュラー",
     category: "灸・温灸",
     maker: "株式会社山正",
@@ -385,6 +399,7 @@ export const TOOL_ITEMS: readonly ToolItem[] = [
   },
   {
     id: "kamaya-mini",
+    image: "/images/tools/kamaya-mini.jpg",
     name: "カマヤミニ 強",
     category: "灸・温灸",
     maker: "株式会社釜屋もぐさ",
@@ -406,6 +421,7 @@ export const TOOL_ITEMS: readonly ToolItem[] = [
   },
   {
     id: "shokunin-kyu",
+    image: "/images/tools/shokunin-kyu.jpg",
     name: "ファロス 職人灸 のり付き 600壮 強",
     category: "灸・温灸",
     maker: "株式会社ファロス",
@@ -427,6 +443,7 @@ export const TOOL_ITEMS: readonly ToolItem[] = [
   },
   {
     id: "seirin-rack-kyu",
+    image: "/images/tools/seirin-rack-kyu.jpg",
     name: "セイリン ラック灸",
     category: "灸・温灸",
     maker: "セイリン株式会社",
@@ -444,6 +461,7 @@ export const TOOL_ITEMS: readonly ToolItem[] = [
   },
   {
     id: "mogusan-hakokyu-set",
+    image: "/images/tools/mogusan-hakokyu-set.jpg",
     name: "山正 もぐさんの箱きゅうセット",
     category: "灸・温灸",
     maker: "株式会社山正",
@@ -513,6 +531,7 @@ export const TOOL_ITEMS: readonly ToolItem[] = [
   // ── 院内設備・消耗品 ─────────────────────────────
   {
     id: "care-bust-pillows",
+    image: "/images/tools/care-bust-pillows.jpg",
     name: "ケアーバスト／カラー額マクラ／フットスリープ",
     category: "院内設備・消耗品",
     maker: "高田ベッド製作所",
@@ -534,6 +553,7 @@ export const TOOL_ITEMS: readonly ToolItem[] = [
   },
   {
     id: "face-mat-daiza",
+    image: "/images/tools/face-mat-daiza.jpg",
     name: "フェイスマット台座",
     category: "院内設備・消耗品",
     maker: "",
@@ -551,6 +571,7 @@ export const TOOL_ITEMS: readonly ToolItem[] = [
   },
   {
     id: "ciana-gel-cream",
+    image: "/images/tools/ciana-gel-cream.jpg",
     name: "CIANA ハイブリッドマッサージ ジェルクリーム",
     category: "院内設備・消耗品",
     maker: "株式会社医道の日本社",
