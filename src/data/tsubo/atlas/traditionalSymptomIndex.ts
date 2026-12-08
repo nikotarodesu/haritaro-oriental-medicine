@@ -115,8 +115,14 @@ function getSymptomSlug(label: string) {
   return slug;
 }
 
+export function consolidatedSymptomHref(slug: string) {
+  return `${TSUBO_SYMPTOM_INDEX_PATH}#symptom-${slug}`;
+}
+
 export function traditionalSymptomPath(label: string) {
-  return `${TSUBO_SYMPTOM_INDEX_PATH}/${getSymptomSlug(label)}`;
+  const slug = getSymptomSlug(label);
+  const points = pointsByLabel.get(normalizeLabel(label)) ?? [];
+  return points.length === 1 ? consolidatedSymptomHref(slug) : `${TSUBO_SYMPTOM_INDEX_PATH}/${slug}`;
 }
 
 type SymptomPoint = {
@@ -154,13 +160,22 @@ for (const [code, use] of Object.entries(TRADITIONAL_POINT_USES)) {
   }
 }
 
-export const TRADITIONAL_SYMPTOMS = Array.from(pointsByLabel, ([label, points]) => ({
-  label,
-  slug: getSymptomSlug(label),
-  href: traditionalSymptomPath(label),
-  points,
-})).sort((a, b) => a.label.localeCompare(b.label, "ja"));
+export const TRADITIONAL_SYMPTOMS = Array.from(pointsByLabel, ([label, points]) => {
+  const slug = getSymptomSlug(label);
+  return {
+    label,
+    slug,
+    // 1穴のみの症状は専用ページを持たず、索引ページ内の節へのアンカーを指す。
+    href: points.length === 1 ? consolidatedSymptomHref(slug) : traditionalSymptomPath(label),
+    points,
+  };
+}).sort((a, b) => a.label.localeCompare(b.label, "ja"));
+
+// 専用ページを持つのは、伝統資料に2穴以上の記載がある症状だけ。
+export const TRADITIONAL_SYMPTOM_PAGES = TRADITIONAL_SYMPTOMS.filter(symptom => symptom.points.length >= 2);
+// 1穴のみの症状は索引ページの節にまとめ、旧URLはその節へ転送する。
+export const CONSOLIDATED_SYMPTOMS = TRADITIONAL_SYMPTOMS.filter(symptom => symptom.points.length === 1);
 
 export function getTraditionalSymptom(slug: string) {
-  return TRADITIONAL_SYMPTOMS.find(symptom => symptom.slug === slug);
+  return TRADITIONAL_SYMPTOM_PAGES.find(symptom => symptom.slug === slug);
 }

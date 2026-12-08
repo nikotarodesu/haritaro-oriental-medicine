@@ -6,7 +6,7 @@ import PageBreadcrumb from "@/components/design/PageBreadcrumb";
 import AuthorSupervisorCard from "@/components/common/AuthorSupervisorCard";
 import { collectionPageJsonLd, pageSocialMetadata, seriesPageTitle, SITE_AUTHOR } from "@/config/seo";
 import { ATLAS_READABILITY_REVISED_AT, PAGE_REVISIONS } from "@/config/contentUpdates";
-import { getTraditionalSymptom, TRADITIONAL_SYMPTOMS, TSUBO_SYMPTOM_INDEX_PATH, TSUBO_SYMPTOM_INDEX_TITLE } from "@/data/tsubo/atlas/traditionalSymptomIndex";
+import { getTraditionalSymptom, TRADITIONAL_SYMPTOMS, TRADITIONAL_SYMPTOM_PAGES, TSUBO_SYMPTOM_INDEX_PATH, TSUBO_SYMPTOM_INDEX_TITLE } from "@/data/tsubo/atlas/traditionalSymptomIndex";
 import { getSymptomCategory } from "../directoryEntries";
 import { getSymptomGuide, symptomGuidePath } from "@/utils/symptomGuides";
 import styles from "../symptom-atlas.module.css";
@@ -41,7 +41,7 @@ type Props = { params: Promise<{ symptom: string }> };
 export const dynamicParams = false;
 
 export function generateStaticParams() {
-  return TRADITIONAL_SYMPTOMS.map(({ slug }) => ({ symptom: slug }));
+  return TRADITIONAL_SYMPTOM_PAGES.map(({ slug }) => ({ symptom: slug }));
 }
 
 async function symptomFromParams(params: Props["params"]) {

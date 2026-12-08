@@ -1,5 +1,6 @@
 import type { NextConfig } from "next";
 import { readingLectureMerges } from "./src/data/publicLectures/readingLectureMerges";
+import { CONSOLIDATED_SYMPTOMS } from "./src/data/tsubo/atlas/traditionalSymptomIndex";
 
 const nextConfig: NextConfig = {
   // セキュリティ向上と不要なHTTPレスポンスヘッダーの削減
@@ -28,6 +29,12 @@ const nextConfig: NextConfig = {
       ...readingLectureMerges.map(([formerSlug, slug]) => ({
         source: `/learn/lectures/${formerSlug}`,
         destination: `/learn/lectures/${slug}`,
+        permanent: true,
+      })),
+      // 1穴のみの症状ページは索引ページの節に統合したため、旧URLは該当の節へ転送する。
+      ...CONSOLIDATED_SYMPTOMS.map(({ slug }) => ({
+        source: `/tsubo/symptoms/${slug}`,
+        destination: `/tsubo/symptoms#symptom-${slug}`,
         permanent: true,
       })),
     ];

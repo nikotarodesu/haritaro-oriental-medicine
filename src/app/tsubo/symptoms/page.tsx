@@ -3,8 +3,9 @@ import Link from "next/link";
 import PageBreadcrumb from "@/components/design/PageBreadcrumb";
 import { collectionPageJsonLd, pageSocialMetadata, seriesPageTitle, SITE_AUTHOR } from "@/config/seo";
 import { ATLAS_READABILITY_REVISED_AT, PAGE_REVISIONS } from "@/config/contentUpdates";
-import { TRADITIONAL_SYMPTOMS, TSUBO_SYMPTOM_INDEX_PATH, TSUBO_SYMPTOM_INDEX_TITLE } from "@/data/tsubo/atlas/traditionalSymptomIndex";
+import { CONSOLIDATED_SYMPTOMS, TRADITIONAL_SYMPTOMS, TSUBO_SYMPTOM_INDEX_PATH, TSUBO_SYMPTOM_INDEX_TITLE } from "@/data/tsubo/atlas/traditionalSymptomIndex";
 import SymptomDirectory from "./SymptomDirectory";
+import ConsolidatedSymptoms from "./ConsolidatedSymptoms";
 import styles from "./symptom-atlas.module.css";
 
 const title = seriesPageTitle(TSUBO_SYMPTOM_INDEX_TITLE, "dictionary");
@@ -35,6 +36,7 @@ export default function TsuboSymptomIndexPage() {
         { author: SITE_AUTHOR, dateModified: PAGE_REVISIONS[TSUBO_SYMPTOM_INDEX_PATH] ?? ATLAS_READABILITY_REVISED_AT },
       ) }} />
       <SymptomDirectory entries={TRADITIONAL_SYMPTOMS.map(({ slug, label, href, points }) => ({ slug, label, href, count: points.length }))} />
+      <ConsolidatedSymptoms symptoms={CONSOLIDATED_SYMPTOMS.map(({ slug, label, points }) => ({ slug, label, point: points[0] }))} />
     </article>
   );
 }
