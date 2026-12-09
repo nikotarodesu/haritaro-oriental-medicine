@@ -1,0 +1,14 @@
+/* ツボ図鑑以外のページ（症例・奇経・研究ページなど）でも使う atlas 系の共通ルール。
+   atlas-design.css から分離し、全ページで読み込む。 */
+
+.atlas-source-link, .atlas-source-links a { color: var(--atlas-accent); font-weight: 600; text-decoration: underline; text-underline-offset: .23em; }
+
+.atlas-source-link:hover, .atlas-source-links a:hover, .atlas-text-action:hover { text-decoration-thickness: 2px; }
+
+.atlas-disclosure > summary { display: flex; min-height: 2.75rem; align-items: center; gap: .5rem; cursor: pointer; color: var(--atlas-accent); font-size: .875rem; font-weight: 600; list-style: none; }
+
+.atlas-disclosure > summary::-webkit-details-marker { display: none; }
+
+.atlas-disclosure > summary::after { content: ''; display: block; flex: none; width: .43rem; height: .43rem; margin-inline: auto .2rem; border-right: 1.5px solid currentColor; border-bottom: 1.5px solid currentColor; transform: rotate(45deg); }
+
+.atlas-disclosure[open] > summary::after { transform: rotate(225deg); }
