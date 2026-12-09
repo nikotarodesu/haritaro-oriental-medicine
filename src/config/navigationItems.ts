@@ -115,7 +115,7 @@ export const ALL_NAV_ITEMS: Record<NavItemId, NavItemDefinition> = {
   },
   gorou: {
     id: "gorou",
-    label: "五労チェック",
+    label: "五労チェッカー",
     shortLabel: "五労",
     description: "長く続く生活動作と五労の関係を振り返る",
     icon: Activity,

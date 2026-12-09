@@ -167,7 +167,7 @@ export default function LibraryClient() {
           </div>
         </section>}
 
-        {activeTab === "archives" && <div className="[&_p]:text-base [&_a]:inline-flex [&_a]:min-h-11 [&_a]:items-center [&_a]:text-sm"><MedicalSafetyNotice title="症例演習の教材について" message={ARCHIVE_CASES_NOTICE} /></div>}
+        {activeTab === "archives" && <div className="[&_p]:text-base [&_a]:inline-flex [&_a]:min-h-11 [&_a]:items-center [&_a]:text-sm"><MedicalSafetyNotice title="模擬症例の教材について" message={ARCHIVE_CASES_NOTICE} /></div>}
 
         {/* コンテンツエリア */}
         {visibleResultCount > 0 && <div className="space-y-8">
@@ -459,7 +459,7 @@ export default function LibraryClient() {
                     <div className="space-y-2">
                       <div className="flex flex-wrap items-center justify-between gap-2 text-sm">
                         <span className="font-bold text-muted">
-                          症例演習 · {c.category}
+                          模擬症例 · {c.category}
                         </span>
                       </div>
 
@@ -568,7 +568,7 @@ export default function LibraryClient() {
 
         </div>}
 
-        {activeTab === "all" && <div className="[&_p]:text-base [&_a]:inline-flex [&_a]:min-h-11 [&_a]:items-center [&_a]:text-sm"><MedicalSafetyNotice title="症例演習の教材について" message={ARCHIVE_CASES_NOTICE} /></div>}
+        {activeTab === "all" && <div className="[&_p]:text-base [&_a]:inline-flex [&_a]:min-h-11 [&_a]:items-center [&_a]:text-sm"><MedicalSafetyNotice title="模擬症例の教材について" message={ARCHIVE_CASES_NOTICE} /></div>}
 
 
       </div>

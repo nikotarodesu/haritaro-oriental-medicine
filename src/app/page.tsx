@@ -43,8 +43,8 @@ export default function HomePage() {
         <div className="platform-hero-tools">
           <p className="platform-catchcopy">ツボのぜんぶが、ここにある。</p>
           <PlatformSearchForm placeholder="合谷、肩こり、陰陽" />
-          <nav className="platform-symptom-chips" aria-label="症状から探す">
-            <span className="platform-symptom-label">症状から探す</span>
+          <nav className="platform-symptom-chips" aria-label="気になる症状から探す">
+            <span className="platform-symptom-label">気になる症状から探す</span>
             {[
               { href: "/symptoms/headache-stiff-neck", label: "頭痛・首肩こり" },
               { href: "/symptoms/lower-back-pain-sciatica", label: "腰痛" },

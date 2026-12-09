@@ -14,7 +14,7 @@ import styles from "./learning-entry.module.css";
 const heading = "東洋医学の講義";
 const title = seriesPageTitle(`${heading}｜全${readingUnits.length}講と要点まとめ`, "reading");
 const introduction = "夕方の疲れ、眠り、食事。身近な例から、東洋医学の見方を少しずつ学ぶ全16講です。1講ごとに、要点まとめと確認問題があります。";
-const description = `${introduction} 各講義に要点まとめと確認問題があります。`;
+const description = introduction;
 
 export const metadata: Metadata = {
   title: { absolute: title },
@@ -40,20 +40,23 @@ export default function LearnGuidePage() {
       ) }} />
       <div className="learning-guide-intro">
         <PageIntro title={heading} description={introduction} art="study" />
+        <p>
+          <Link href={ACUPUNCTURE_GUIDE.href} className="ui-text-link">初めての方は「{ACUPUNCTURE_GUIDE.label}」から<ArrowRight aria-hidden="true" /></Link>
+        </p>
       </div>
 
       <section id="learn-courses-heading" aria-labelledby="reading-topics" className={styles.contents}>
-        <h2 id="reading-topics" className="reader-section-title"><span id="learning-path-title" className={styles.contentsAnchor} aria-hidden="true" />講義の目次</h2>
+        <h2 id="reading-topics" className="reader-section-title"><span id="learning-path-title" className={styles.contentsAnchor} aria-hidden="true" />講義の目次（読む）</h2>
         <PublicLectureIndex series="reading" openFirstChapter linkSingleLectures />
       </section>
 
       <section aria-labelledby="exercise-topics" className={styles.contents}>
-        <h2 id="exercise-topics" className="reader-section-title">演習の目次</h2>
+        <h2 id="exercise-topics" className="reader-section-title">演習の目次（解く）</h2>
         <PublicLectureIndex excludeHrefs={readingUnits.map(unit => unit.href)} />
       </section>
 
       <section aria-labelledby="mini-case-topics" className="space-y-4">
-        <h2 id="mini-case-topics" className="reader-section-title">ミニケース</h2>
+        <h2 id="mini-case-topics" className="reader-section-title">ミニケース（短い症例で考える）</h2>
         {Object.keys(COURSE_MINI_CASES).map(seriesId => (
           <CourseMiniCase key={seriesId} seriesId={seriesId} headingLevel={3} />
         ))}

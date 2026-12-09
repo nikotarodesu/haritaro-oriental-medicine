@@ -192,7 +192,7 @@ export default function CaseStudyViewer({ clinicalCase, reviewResources, caseOrd
         </ol>
       </nav>
 
-      <aside aria-label="症例演習の注意" className="rounded-xl border border-frame px-3 text-sm sm:px-4">
+      <aside aria-label="模擬症例の注意" className="rounded-xl border border-frame px-3 text-sm sm:px-4">
         <div className="flex flex-wrap items-center justify-between gap-x-4">
           <p className="py-2 font-medium">架空の症例です。受診を急ぐ所見を先に確認します。</p>
           <Link href="/safety" className="ui-text-link inline-flex min-h-11 items-center">受診の目安と鍼灸の安全性</Link>

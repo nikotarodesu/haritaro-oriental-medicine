@@ -142,7 +142,7 @@ export default function PrivacyPage() {
               <span>6. 教材の利用と免責事項</span>
             </h2>
             <p>
-              ツボ図鑑、気血水 体質チェック、弁証演習、症例演習や記事は、東洋医学・鍼灸を学ぶための資料です。医療情報の範囲は<Link href="/terms#policy-section-8" className="underline">利用規約</Link>をご確認ください。
+              ツボ図鑑、気血水 体質チェック、弁証演習、模擬症例や記事は、東洋医学・鍼灸を学ぶための資料です。医療情報の範囲は<Link href="/terms#policy-section-8" className="underline">利用規約</Link>をご確認ください。
             </p>
             <p>
               激しい痛み、急な体調の変化、妊娠中の重い症状があるときは、ツボ押しを試す前に速やかに医療機関を受診してください。具体的な案内は<Link href="/safety" className="underline">受診の目安と鍼灸の安全性</Link>に掲載しています。

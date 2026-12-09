@@ -13,7 +13,7 @@ import CaseCourseComparison from "@/components/cases/CaseCourseComparison";
 import CaseStudyResume from "@/components/cases/CaseStudyResume";
 import { CASE_COURSE_COMPARISON_ANCHOR } from "@/utils/caseStudyNavigation";
 
-const title = "症例演習";
+const title = "模擬症例";
 const description = "模擬症例の訴え・経過・四診の所見を読み、見立ての根拠を探し、ツボを選ぶ理由を考えます。回答すると解答例と理由を読めます。";
 
 export default function CasesIndexPage() {
@@ -35,13 +35,13 @@ export default function CasesIndexPage() {
         </div>
       </PageIntro>
 
-      <aside aria-label="症例演習の注意" className="rounded-xl border border-frame px-3 text-sm sm:px-4">
+      <aside aria-label="模擬症例の注意" className="rounded-xl border border-frame px-3 text-sm sm:px-4">
         <div className="flex flex-wrap items-center justify-between gap-x-4">
           <p className="py-2 font-medium">すべて学習用の架空症例です。</p>
           <Link href="/safety" className="ui-text-link inline-flex min-h-11 items-center">受診の目安と鍼灸の安全性</Link>
         </div>
         <details className="border-t border-divider">
-          <summary className="min-h-11 cursor-pointer content-center py-2 font-semibold focus-visible:outline-2 focus-visible:outline-offset-2">症例演習で扱う範囲</summary>
+          <summary className="min-h-11 cursor-pointer content-center py-2 font-semibold focus-visible:outline-2 focus-visible:outline-offset-2">模擬症例で扱う範囲</summary>
           <p className="pb-3 leading-relaxed text-muted">
             実際の診断や施術については、担当する医療従事者の指導に従ってください。
           </p>

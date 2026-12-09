@@ -54,7 +54,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (!clinicalCase) {
     return {
       title: "症例が見つかりません",
-      description: "指定された症例演習データは存在しないか、移動した可能性があります。",
+      description: "指定された模擬症例データは存在しないか、移動した可能性があります。",
     };
   }
 
@@ -106,7 +106,7 @@ export default async function CaseDetailPage({ params }: Props) {
     name: `模擬症例｜${clinicalCase.title}`,
     description: caseSummary(clinicalCase.subTitle),
     inLanguage: "ja",
-    learningResourceType: "模擬症例演習",
+    learningResourceType: "模擬症例",
     author: SITE_AUTHOR,
     dateModified: PAGE_REVISIONS[path] ?? PUBLIC_COPY_REVISED_AT,
     isPartOf: { "@type": "CollectionPage", "@id": SITE_ORIGIN + "/cases" },
@@ -117,7 +117,7 @@ export default async function CaseDetailPage({ params }: Props) {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(resourceJsonLd).replace(/</g, "\\u003c") }} />
       <PageBreadcrumb items={[
         { href: SERIES.practice.href, name: SERIES.practice.shortName },
-        { href: "/cases", name: "症例演習" },
+        { href: "/cases", name: "模擬症例" },
         { href: path, name: clinicalCase.title },
       ]} />
       <CaseStudyViewer
