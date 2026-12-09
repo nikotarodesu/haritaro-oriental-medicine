@@ -124,6 +124,17 @@
   font-weight: 600;
 }
 
+.reader-contents > .reader-contents-heading {
+  display: flex;
+  align-items: center;
+  min-height: 48px;
+  gap: .6rem;
+  padding: .55rem .8rem;
+  color: var(--accent-readable);
+  font-weight: 600;
+  font-size: 1rem;
+}
+
 :is(.reader-contents, .lecture-check) > summary::-webkit-details-marker {
   display: none;
 }

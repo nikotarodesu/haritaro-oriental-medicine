@@ -47,12 +47,12 @@ export default function LearnGuidePage() {
 
       <section id="learn-courses-heading" aria-labelledby="reading-topics" className={styles.contents}>
         <h2 id="reading-topics" className="reader-section-title"><span id="learning-path-title" className={styles.contentsAnchor} aria-hidden="true" />講義の目次（読む）</h2>
-        <PublicLectureIndex series="reading" openFirstChapter linkSingleLectures />
+        <PublicLectureIndex series="reading" linkSingleLectures expandAll />
       </section>
 
       <section aria-labelledby="exercise-topics" className={styles.contents}>
         <h2 id="exercise-topics" className="reader-section-title">演習の目次（解く）</h2>
-        <PublicLectureIndex excludeHrefs={readingUnits.map(unit => unit.href)} />
+        <PublicLectureIndex expandAll excludeHrefs={readingUnits.map(unit => unit.href)} />
       </section>
 
       <section aria-labelledby="mini-case-topics" className="space-y-4">
