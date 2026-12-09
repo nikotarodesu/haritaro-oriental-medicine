@@ -23,6 +23,7 @@ const notoSerifJP = Noto_Serif_JP({
   variable: "--font-noto-serif",
   subsets: ["latin"],
   weight: "variable",
+  preload: false,
   display: "swap",
 });
 

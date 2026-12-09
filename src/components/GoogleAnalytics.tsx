@@ -66,7 +66,7 @@ export default function GoogleAnalytics() {
 
   return <>
     {/* Initialize privacy controls before loading the externally configured tag. */}
-    {safePath && ready && <Script strategy="afterInteractive" src={`https://www.googletagmanager.com/gtag/js?id=${gaId}`} />}
+    {safePath && ready && <Script strategy="lazyOnload" src={`https://www.googletagmanager.com/gtag/js?id=${gaId}`} />}
     {safePath && <Script id="google-analytics-init" strategy="afterInteractive" onReady={() => setReady(true)}
       dangerouslySetInnerHTML={{ __html: `
         // This linked destination emitted automatic, unsanitized private-route URLs.
