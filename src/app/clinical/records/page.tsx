@@ -106,15 +106,15 @@ const CHART_BANDS: { band: string; rows: { label: string; body: string }[] }[] =
 function NeedleMark({ x, y, tx, ty }: { x: number; y: number; tx: number; ty: number }) {
   return (
     <g>
-      <line x1={x} y1={y} x2={tx} y2={ty} stroke="#7F3520" strokeWidth="1.8" strokeLinecap="round" />
-      <circle cx={x} cy={y} r="3.6" fill="#7F3520" stroke="#FFF9F0" strokeWidth="1.6" />
-      <circle cx={tx} cy={ty} r="2.1" fill="#7F3520" />
+      <line x1={x} y1={y} x2={tx} y2={ty} className="stroke-[#7F3520] dark:stroke-[#E59A7E]" strokeWidth="1.8" strokeLinecap="round" />
+      <circle cx={x} cy={y} r="3.6" className="fill-[#7F3520] dark:fill-[#E59A7E]" stroke="#FFF9F0" strokeWidth="1.6" />
+      <circle cx={tx} cy={ty} r="2.1" className="fill-[#7F3520] dark:fill-[#E59A7E]" />
     </g>
   );
 }
 
 function FigureLabel({ x, y, children }: { x: number; y: number; children: string }) {
-  return <text x={x} y={y} fontSize="10.5" fontWeight="700" fill="#4a382c">{children}</text>;
+  return <text x={x} y={y} fontSize="10.5" fontWeight="700" style={{ fill: "var(--text-sumi)" }}>{children}</text>;
 }
 
 function BodyFigure({ back = false, label, children }: { back?: boolean; label: string; children: React.ReactNode }) {
@@ -186,7 +186,7 @@ export default function ClinicalRecordsPage() {
       </section>
 
       <section id="example" className="page-section space-y-3">
-        <h2 className="page-section-heading">3. 記録の例（頭痛・架空の記録例）</h2>
+        <h2 className="page-section-heading">3. 記録の例（頭痛の場合）</h2>
         <p className="leading-relaxed">事実と見立てを分けることが、この型の中心です。同じ内容でも、書き方で伝わり方が変わります。</p>
         <div className="rounded-xl border border-frame bg-panel p-3.5 sm:p-4">
           <h3 className="font-bold">混ぜて書いた例</h3>
@@ -212,7 +212,7 @@ export default function ClinicalRecordsPage() {
         <div className="rounded-xl border border-frame bg-panel p-3.5 sm:p-5">
           <div className="flex flex-wrap items-baseline justify-between gap-2 border-b-2 border-current pb-2">
             <p className="font-bold tracking-widest">施術録（カルテ）見本</p>
-            <p className="text-xs page-muted">架空の記録例・頭痛（第1回）</p>
+            <p className="text-xs page-muted">頭痛（第1回）</p>
           </div>
           <p className="flex flex-wrap gap-x-4 gap-y-1 pt-2 text-xs page-muted"><span>日付：2026年○月○日</span><span>氏名：（見本のため空欄）</span></p>
           {CHART_BANDS.map(({ band, rows }) => (
@@ -289,7 +289,7 @@ export default function ClinicalRecordsPage() {
           <figcaption className="font-bold">図2 ― 補法中心の処方例（針と灸）</figcaption>
           <figure className="space-y-1">
             <BodyFigure label="前面図。足三里と三陰交に鍼、気海に灸">
-              <polygon points="93,129 107,129 100,115" fill="#7F3520" />
+              <polygon points="93,129 107,129 100,115" className="fill-[#7F3520] dark:fill-[#E59A7E]" />
               <NeedleMark x={80} y={218} tx={71} ty={207} />
               <NeedleMark x={120} y={218} tx={129} ty={207} />
               <NeedleMark x={92} y={231} tx={84} ty={221} />
