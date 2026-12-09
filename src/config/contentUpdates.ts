@@ -404,6 +404,8 @@ export const PAGE_REVISIONS: Record<string, string> = {
   // /cases の呼称を模擬症例に統一、五労チェッカーの表記統一、/learn の説明文の重複解消）。
   ...Object.fromEntries([
     '/', '/learn', '/cases', '/clinical', '/clinical/records', '/tools', '/diagnosis', '/tsubo/symptoms',
+    '/diagnosis/guide', '/diagnosis/guide/kikyo', '/diagnosis/guide/kitai', '/diagnosis/guide/kekkyo',
+    '/diagnosis/guide/oketsu', '/diagnosis/guide/suitai', '/diagnosis/guide/yokyo',
   ].map(route => [route, '2026-12-09'])),
 };
 export const SITE_UPDATES: readonly {

@@ -47,6 +47,13 @@ const STATIC_TOOLS: SearchResultItem[] = [
   ...TOOL_ITEMS.map(item => ({ id: `tool-${item.id}`, type: 'tool' as const, title: item.name, subtitle: item.summary, badge: '鍼灸用品', url: `/tools/${item.id}`, tags: [item.name, item.category, item.maker, '道具', '使用感'].filter(Boolean) })),
   ...CLINICAL_COMPLAINTS.map(item => ({ id: `clinical-${item.slug}`, type: 'tool' as const, searchRole: 'professional-guide' as const, title: `${item.title}の問診・再評価`, subtitle: item.summary, badge: '臨床演習ガイド', url: `/clinical/symptoms/${item.slug}`, tags: [item.title,'主訴','問診','四診','再評価','鍼灸師の確認ガイド'] })),
   { id: 'clinical-records', type: 'tool' as const, searchRole: 'professional-guide' as const, title: '鍼灸のカルテ（施術録）の書き方', subtitle: '書く項目の型とSOAPの記入例・見本、処方の記法、保存期間をまとめた鍼灸師向けガイド', badge: '臨床演習ガイド', url: '/clinical/records', tags: ['カルテ','施術録','書き方','SOAP','記入例','記録','処方','配穴','保存期間','鍼灸師の確認ガイド'] },
+  { id: 'yosei-guide-index', type: 'tool', title: '結果別の養生ガイド', subtitle: '気血水チェックの6分類ごとに、起居・食・運動・気持ちの養生をまとめたガイド', badge: '養生', url: '/diagnosis/guide', tags: ['養生','気血水','体質','気虚','気滞','血虚','瘀血','痰湿','陽虚'] },
+  { id: 'yosei-kikyo', type: 'tool', title: '気虚の養生ガイド', subtitle: '疲れやすさのタイプに、起居・食・運動・気持ちの工夫と関連するツボ', badge: '養生', url: '/diagnosis/guide/kikyo', tags: ['気虚','養生','疲れ','食欲','足三里','気海'] },
+  { id: 'yosei-kitai', type: 'tool', title: '気滞の養生ガイド', subtitle: '張りやつかえが出やすいタイプに、巡りを止めない生活の工夫と関連するツボ', badge: '養生', url: '/diagnosis/guide/kitai', tags: ['気滞','養生','張り','イライラ','太衝','内関'] },
+  { id: 'yosei-kekkyo', type: 'tool', title: '血虚の養生ガイド', subtitle: '乾きや立ちくらみのタイプに、食事と目の使い方の工夫と関連するツボ', badge: '養生', url: '/diagnosis/guide/kekkyo', tags: ['血虚','養生','乾燥','めまい','三陰交','血海'] },
+  { id: 'yosei-oketsu', type: 'tool', title: '瘀血の養生ガイド', subtitle: '同じ場所の痛みが出やすいタイプに、固めない生活と全身を動かす習慣', badge: '養生', url: '/diagnosis/guide/oketsu', tags: ['瘀血','養生','生理痛','合谷','三陰交'] },
+  { id: 'yosei-suitai', type: 'tool', title: '水滞・痰湿の養生ガイド', subtitle: 'むくみや体の重さのタイプに、巡る条件をそろえる工夫と関連するツボ', badge: '養生', url: '/diagnosis/guide/suitai', tags: ['水滞','痰湿','養生','むくみ','陰陵泉','豊隆'] },
+  { id: 'yosei-yokyo', type: 'tool', title: '陽虚の養生ガイド', subtitle: '冷えのタイプに、冷やさない暮らしと温かい食事の工夫と関連するツボ', badge: '養生', url: '/diagnosis/guide/yokyo', tags: ['陽虚','養生','冷え','命門','腎兪','関元'] },
   {
     id: "tool-kokushi",
     type: "tool",

@@ -10,6 +10,7 @@ import { CLINICAL_CASES } from "@/data/clinicalCasesData";
 import { KIKEI_VESSELS } from "@/data/kikeiData";
 
 import { CLINICAL_COMPLAINTS } from "@/data/clinicalWorkflow";
+import { YOSEI_GUIDES } from "@/data/yoseiGuides";
 import { SYMPTOMS } from "@/data/symptomData";
 import { SYMPTOM_GUIDES_REVISED_AT, symptomGuidePath } from "@/utils/symptomGuidePaths";
 import { EXTRA_POINTS, EXTRA_POINTS_PATH, EXTRA_POINTS_REVISED_AT } from "@/data/tsubo/extraPoints";
@@ -194,6 +195,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...SYMPTOMS.map(guide => ({ url: `${baseUrl}${symptomGuidePath(guide)}`, lastModified: new Date(SYMPTOM_GUIDES_REVISED_AT) })),
     ...CLINICAL_COMPLAINTS.map(item => ({ url: `${baseUrl}/clinical/symptoms/${item.slug}`, lastModified: new Date('2026-10-04') })),
     { url: `${baseUrl}/clinical/records`, lastModified: new Date(PAGE_REVISIONS['/clinical/records'] ?? '2026-12-09') },
+    { url: `${baseUrl}/diagnosis/guide`, lastModified: new Date(PAGE_REVISIONS['/diagnosis/guide'] ?? '2026-12-09') },
+    ...YOSEI_GUIDES.map(guide => ({ url: `${baseUrl}/diagnosis/guide/${guide.slug}`, lastModified: new Date(PAGE_REVISIONS[`/diagnosis/guide/${guide.slug}`] ?? '2026-12-09') })),
     { url: `${baseUrl}/glossary`, lastModified: new Date(SITE_REVISED_AT) },
     ...staticPages,
     ...ACUPUNCTURE_RESEARCH_ARTICLES.map(article => ({

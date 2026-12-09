@@ -37,6 +37,7 @@ import { readClinicalEncounter, writeClinicalEncounter, type ClinicalEncounter }
 import { readClinicalInterview, writeClinicalInterview, clearClinicalInterview, type ClinicalInterviewDraft } from "@/utils/clinicalInterview";
 import { trackEvent } from "@/utils/analytics";
 import type { DiagnosisStudyLinks } from "@/utils/diagnosisStudyLinks";
+import { YOSEI_SLUG_BY_TYPE } from "@/data/yoseiGuides";
 
 const TYPE_LECTURE_MAP: Record<string, { lectureId: string; lectureTitle: string; conceptName: string }> = {
   qi_deficiency: {
@@ -434,6 +435,7 @@ ${DIAGNOSIS_QUESTIONS.map(question => `${question.text}：${statusLabels[questio
         summary={activeTab === "self" ? DIAGNOSIS_GUIDANCE_SUMMARY : undefined}
       />
       <Link href="/symptoms" className="ui-text-link inline-flex min-h-11 items-center">症状から受診の目安を探す（一般向け）</Link>
+      <Link href="/diagnosis/guide" className="ui-text-link inline-flex min-h-11 items-center">結果別の養生ガイド（気虚・気滞・血虚・瘀血・水滞・痰湿・陽虚）</Link>
       <nav aria-label="東洋医学の学習用チェック" className="grid gap-2 sm:grid-cols-2">
         <Link href="/diagnosis" scroll={false} aria-current={activeTab === "self" ? "page" : undefined} className={checkLinkClass}>
           <Stethoscope className="size-4 shrink-0" aria-hidden="true" />
@@ -626,6 +628,12 @@ ${DIAGNOSIS_QUESTIONS.map(question => `${question.text}：${statusLabels[questio
                       <span>症状別ガイドを見る</span>
                       <ArrowRight className="w-3.5 h-3.5" />
                     </Link>
+                    {YOSEI_SLUG_BY_TYPE[selfResult.type] && (
+                      <Link href={`/diagnosis/guide/${YOSEI_SLUG_BY_TYPE[selfResult.type]}`} className="flex items-center gap-1.5 pt-1 text-xs font-bold text-accent underline underline-offset-4">
+                        <span>{selfResult.name}の養生ガイドを読む（起居・食・運動・気持ち）</span>
+                        <ArrowRight className="w-3.5 h-3.5" />
+                      </Link>
+                    )}
                   </div>
                 )}
 
