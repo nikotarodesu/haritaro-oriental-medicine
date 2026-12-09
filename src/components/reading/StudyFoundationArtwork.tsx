@@ -124,9 +124,53 @@ function FiveElementsFamily({ id }: ArtworkProps) {
   );
 }
 
+function MeridianBranch() {
+  return (
+    <ArtworkPlot height={150} labels={[["経脈", 84, 104], ["絡脈", 272, 22]]}>
+      <path d="M38 28C130 54 214 84 322 120" className="study-artwork-accent" strokeWidth="5" />
+      <path d="M163 62C196 42 232 34 266 38" className="study-artwork-accent" strokeWidth="1.5" />
+      <path d="M233 90C254 112 282 126 310 130" className="study-artwork-accent" strokeWidth="1.5" />
+      <circle cx="108" cy="46" r="5" className="study-artwork-accent study-artwork-paper" />
+      <circle cx="198" cy="76" r="5" className="study-artwork-accent study-artwork-paper" />
+      <circle cx="284" cy="106" r="5" className="study-artwork-accent study-artwork-paper" />
+      <circle cx="266" cy="38" r="3.5" className="study-artwork-accent study-artwork-paper" />
+      <circle cx="310" cy="130" r="3.5" className="study-artwork-accent study-artwork-paper" />
+    </ArtworkPlot>
+  );
+}
+
+const bodyTorso = "M85 53h30l27 16 11 39 17 40-16 8-23-38-8-21 3 49-3 50-5 57h-16l-2-97-5 97H79l-5-57-3-50 4-49-8 21-23 38-16-8 17-40 11-39z";
+const bodyHandsAndFeet = "M29 144l16 8-5 16-7 7-10-7 1-11zM155 152l16-8 5 13 1 11-10 7-7-7zM79 247h16l-1 15H70q-1-7 9-15Zm23 0h16q11 8 10 15h-25Z";
+const bodyHead = "M100 13C112 13 119 20 119 31Q118 40 113 44Q107 51 100 51Q93 50 87 43Q81 37 81 30C81 20 89 13 100 13Z";
+
+function BodyFrontBack() {
+  return (
+    <>
+      <ArtworkPlot height={180} labels={[["体の右手", 51, 76], ["体の右手", 309, 76]]}>
+        <g transform="translate(30 10) scale(0.58)">
+          <path d={bodyTorso} className="study-artwork-accent study-artwork-paper" />
+          <path d={bodyHandsAndFeet} className="study-artwork-accent study-artwork-paper" />
+          <path d={bodyHead} className="study-artwork-accent study-artwork-paper" />
+        </g>
+        <g transform="translate(214 10) scale(0.58)">
+          <path d={bodyTorso} className="study-artwork-accent study-artwork-paper" />
+          <path d={bodyHandsAndFeet} className="study-artwork-accent study-artwork-paper" />
+          <path d={bodyHead} className="study-artwork-accent study-artwork-paper" />
+          <path d="M100 58v74" className="study-artwork-guide" />
+        </g>
+        <circle cx="51" cy="98" r="6" className="study-artwork-warm study-artwork-highlight" />
+        <circle cx="309" cy="98" r="6" className="study-artwork-warm study-artwork-highlight" />
+      </ArtworkPlot>
+      <div className="study-artwork-scale study-artwork-scale--two"><span>前面図</span><span>背面図</span></div>
+    </>
+  );
+}
+
 export const foundationArtwork = {
   "zong-qi": ZongQi,
   "movement-directions": MovementDirections,
   "lung-movement": LungMovement,
   "five-elements-family": FiveElementsFamily,
+  "meridian-branch": MeridianBranch,
+  "body-front-back": BodyFrontBack,
 };

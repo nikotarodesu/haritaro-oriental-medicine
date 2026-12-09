@@ -60,7 +60,7 @@ const units: readonly UnitDefinition[] = [
     ],
   },
   {
-    slug: "qi-blood-fluids", chapter: "qi-blood-water", minutes: 5, title: "気・血・津液とは？",
+    slug: "qi-blood-fluids", chapter: "qi-blood-water", minutes: 7, title: "気・血・津液とは？",
     description: "東洋医学でいう気・血・津液（気血水）を、体を動かす、養う、潤すという働きから見分けます。",
     opening: [
       "東洋医学では、体を動かす働きを主に「気」、養う働きを「血」、潤す働きを「津液」で説明します。気と血は、体を養ううえで互いに支え合うと考えられてきました。",
@@ -88,7 +88,7 @@ const units: readonly UnitDefinition[] = [
     ],
   },
   {
-    slug: "body-functions", chapter: "vital-function", minutes: 3, title: "宗気・営気・衛気の違い",
+    slug: "body-functions", chapter: "vital-function", minutes: 7, title: "宗気・営気・衛気の違い",
     description: "呼吸で取り入れた空気と、食事から得た力が、体の中でどう働くか。古典ではその働きを宗気・営気・衛気の三つに呼び分けてきました。食事と呼吸を例に、三つを見比べます。",
     opening: [
       "古典では、食事から得たものと呼吸で取り込んだ気が合わさり、胸に「宗気（そうき）」が集まると考えます。「営気（えいき）」と「衛気（えき）」は、それぞれ体のどこで働くのでしょうか。",
@@ -96,7 +96,7 @@ const units: readonly UnitDefinition[] = [
     parts: [["lecture-lifedynamics-1", "食べる、歩く、休む"], ["lecture-lifedynamics-2", "成長の「精」と心の「神」"], ["lecture-lifedynamics-3", "食べものと呼吸から生まれる宗気"], ["lecture-lifedynamics-4", "内を養う営気、表を守る衛気"]],
   },
   {
-    slug: "triple-burner-and-movement", chapter: "vital-function", minutes: 3, title: "三焦と体の中を巡る津液",
+    slug: "triple-burner-and-movement", chapter: "vital-function", minutes: 7, title: "三焦と体の中を巡る津液",
     description: "一杯の汁物を例に、三焦の上・中・下にどんな働きがあると考えられてきたかをたどります。図の矢印は、気や津液が動く向きです。",
     opening: [
       "汁物を飲んだあと、取り込んだ水分を体に配り、不要なものを外に出します。東洋医学では、三焦（さんしょう）という言葉を使って、こうした働きを体の上・中・下に分けて説明します。",
@@ -104,7 +104,7 @@ const units: readonly UnitDefinition[] = [
     parts: [["lecture-lifedynamics-5", "三焦の上・中・下"], ["lecture-lifedynamics-6", "脾と胃で分けて考える"], ["lecture-lifedynamics-7", "上へ、下へ、外へ、内へ"], ["lecture-lifedynamics-11", "水分を変える、配る、調整する"], ["lecture-lifedynamics-12", "朝の一杯に戻って考える"]],
   },
   {
-    slug: "daily-and-seasonal-changes", chapter: "vital-function", minutes: 3, title: "昼と夜、季節と体調",
+    slug: "daily-and-seasonal-changes", chapter: "vital-function", minutes: 7, title: "昼と夜、季節と体調",
     description: "寝た時刻、夜に目が覚めた回数、翌日の疲れ。眠りの記録を並べて、古典の昼夜と四季の考え方を学びます。",
     opening: [
       "「冬は疲れやすい」と感じた日、どこで過ごし、前の晩はどれくらい眠れたでしょうか。季節と一緒にその日の過ごし方を記録すると、後で比べやすくなります。",
@@ -112,7 +112,7 @@ const units: readonly UnitDefinition[] = [
     parts: [["lecture-lifedynamics-8", "夜中に目が覚めた日の記録"], ["lecture-lifedynamics-9", "季節の名前と、その日の気温"], ["lecture-lifedynamics-10", "普段の買い物でも疲れる？"]],
   },
   {
-    slug: "meridians-and-points", chapter: "meridians", minutes: 3, title: "経絡・経脈・経穴の違い",
+    slug: "meridians-and-points", chapter: "meridians", minutes: 7, title: "経絡・経脈・経穴の違い",
     description: "経絡図で大腸経の道筋をたどり、経穴（ツボ）の番号「LI4」を手がかりに、手の甲にある合谷を探します。",
     opening: [
       "合谷（ごうこく）の「LI4」は、大腸経を示す「LI」と、その経脈での順番を示す「4」を合わせた番号です。経絡図で前後のツボをたどり、ツボ図鑑で手の甲のどこにあるかを確かめます。",
@@ -120,7 +120,7 @@ const units: readonly UnitDefinition[] = [
     parts: [["lecture-meridians-1", "道筋をたどり、一つのツボを探す"]],
   },
   {
-    slug: "pathomechanism-basics", chapter: "pathology", minutes: 5, title: "病因と病機はどう違う？",
+    slug: "pathomechanism-basics", chapter: "pathology", minutes: 7, title: "病因と病機はどう違う？",
     description: "雨にぬれて夜更かしした翌朝に、だるさが出た例です。本人が経験した出来事と、そこから考えた病因・病機を書き分けます。",
     opening: [
       "帰り道で雨にぬれ、その晩は夜更かしした。翌朝は体がだるかった。ここまでが本人の話です。どの出来事が関わったと考えるかが「病因」、どんな変化を経てだるさが出たと考えるかが「病機」です。",
@@ -128,7 +128,7 @@ const units: readonly UnitDefinition[] = [
     parts: [["lecture-pathomechanism-1", "症状・病因・病機・証の違い"], ["lecture-pathomechanism-2", "出来事とだるさを順に並べる"], ["lecture-pathomechanism-7", "風や寒さを表す古典の言葉"], ["lecture-pathomechanism-8", "食事や休み方が変わった日"]],
   },
   {
-    slug: "qi-blood-and-patterns", chapter: "pathology", minutes: 5, title: "気・血・津液の不足と滞り",
+    slug: "qi-blood-and-patterns", chapter: "pathology", minutes: 7, title: "気・血・津液の不足と滞り",
     description: "疲れやすさとお腹の張りでは、どこに着目するのでしょうか。気虚と気滞、血虚と瘀血を、症状の出方から考えます。",
     opening: [
       "階段を上るとすぐ疲れる人と、緊張するとお腹が張る人がいます。東洋医学では、疲れや張りがいつ出て、何をすると変わるかを聞き、気の不足や滞りといった候補を考えます。",
@@ -136,7 +136,7 @@ const units: readonly UnitDefinition[] = [
     parts: [["lecture-pathomechanism-3", "気虚・気滞・気逆・気陥の違い"], ["lecture-pathomechanism-4", "口の乾きと水分の滞り"], ["lecture-pathomechanism-5", "血虚と瘀血はどう違う？"], ["lecture-pathomechanism-6", "寒熱と虚実を掛け合わせる"]],
   },
   {
-    slug: "how-patterns-change", chapter: "pathology", minutes: 5, title: "不調の経過から、次に何を聞く？",
+    slug: "how-patterns-change", chapter: "pathology", minutes: 7, title: "不調の経過から、次に何を聞く？",
     description: "食欲が落ちた日と、寝つきが悪くなった日を並べます。食欲が戻った後の眠りも聞くと、二つの不調の経過を比べられます。",
     opening: [
       "食欲が落ちた数日後から、寝つきも悪くなったそうです。「食べられるようになった日の夜も、寝つきにくかったですか」。始まった順番に加え、食欲が戻ったあとも眠りづらさが続いたかを確かめます。",
@@ -164,7 +164,7 @@ const units: readonly UnitDefinition[] = [
     ],
   },
   {
-    slug: "assessment-frameworks", chapter: "diagnosis", minutes: 4, title: "八綱で体の状態をどう読む？",
+    slug: "assessment-frameworks", chapter: "diagnosis", minutes: 7, title: "八綱で体の状態をどう読む？",
     description: "夕方の顔のほてりと寝る前の足先の冷えを、場所と時間に分けて記録します。この例を手がかりに、八綱の四つの軸と臓腑・経絡の見方を学びます。",
     opening: [
       "「夕方に顔がほてる。寝る前には足先が冷える」と聞きました。どこで何時ごろ感じたかを書き、同じ時間にも両方あったかを尋ねます。東洋医学で体の状態を捉える四組の見方が「八綱」です。この例では、そのうちの「寒熱」で冷えとほてりを読みます。",

@@ -2,6 +2,7 @@ export type DiagramIllustration =
   | "temperature" | "dawn" | "qi-blood" | "five-elements" | "meridian" | "water"
   | "reading-sources" | "daily-goals" | "research-reading"
   | "zong-qi" | "movement-directions" | "lung-movement" | "five-elements-family"
+  | "meridian-branch" | "body-front-back"
   | "assessment-observations" | "assessment-consent" | "assessment-axes" | "treatment-outcome" | "treatment-timeline"
   | "case-time-comparison" | "soap-record" | "case-visit-response" | "case-follow-up";
 export type DiagramIcon = "sun" | "footprints" | "rain" | "moon" | "sunrise" | "eye" | "ear" | "speech" | "hand";
@@ -13,7 +14,7 @@ type DiagramCell = string | readonly { label: string; tone?: "warm" | "cool" | "
 interface DiagramBase {
   title: string;
   note?: string;
-  afterSection?: 1 | 2 | 3;
+  afterSection?: number;
   anchor?: string;
   illustration?: DiagramIllustration;
 }

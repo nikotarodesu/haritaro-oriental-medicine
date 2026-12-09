@@ -407,6 +407,16 @@ export const PAGE_REVISIONS: Record<string, string> = {
     '/diagnosis/guide', '/diagnosis/guide/kikyo', '/diagnosis/guide/kitai', '/diagnosis/guide/kekkyo',
     '/diagnosis/guide/oketsu', '/diagnosis/guide/suitai', '/diagnosis/guide/yokyo',
   ].map(route => [route, '2026-12-09'])),
+  // 2026-12-09: 読み物（東洋医学）で本文の薄かった9講を増補。note「東洋医学の基礎理論」の
+  // 具体例と記録の取り方を、各講でしか扱わない切り口に絞って足した。隣接講と重なる
+  // 定義の繰り返しは避け、所要時間も本文量に合わせて見直した。
+  ...Object.fromEntries([
+    '/learn/lectures/daily-and-seasonal-changes', '/learn/lectures/meridians-and-points',
+    '/learn/lectures/body-functions', '/learn/lectures/assessment-frameworks',
+    '/learn/lectures/qi-blood-and-patterns', '/learn/lectures/triple-burner-and-movement',
+    '/learn/lectures/pathomechanism-basics', '/learn/lectures/qi-blood-fluids',
+    '/learn/lectures/how-patterns-change',
+  ].map(route => [route, '2026-12-09'])),
 };
 export const SITE_UPDATES: readonly {
   date: string;

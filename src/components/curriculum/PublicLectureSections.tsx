@@ -27,7 +27,7 @@ export default function PublicLectureSections({ lectureId, sections, partAnchor,
 }) {
   const diagram = getPublicLectureDiagram(lectureId);
   const diagramIndex = (diagram?.afterSection ?? 1) - 1;
-  const supportingDiagram = supportingLectureDiagrams[lectureId];
+  const supportingDiagrams = supportingLectureDiagrams[lectureId] ?? [];
   const readingInserts = getCurriculumReadingInserts(lectureId);
   const prefix = partAnchor ?? "lecture";
   const Heading = partAnchor ? "h3" : "h2";
@@ -59,11 +59,13 @@ export default function PublicLectureSections({ lectureId, sections, partAnchor,
         <Fragment key={paragraphIndex}>
           <p>{paragraph}</p>
           {paragraphIndex === 0 && index === diagramIndex && !figureAfterSection && figure}
-          {paragraphIndex === 0 && supportingDiagram?.afterSection === index + 1 && (
-            <div className="lecture-diagram">
-              <StudyDiagram id={`reading-figure-${supportingDiagram.anchor}`} diagram={supportingDiagram} />
-            </div>
-          )}
+          {paragraphIndex === 0 && supportingDiagrams
+            .filter(supporting => supporting.afterSection === index + 1)
+            .map(supporting => (
+              <div key={supporting.anchor} className="lecture-diagram">
+                <StudyDiagram id={`reading-figure-${supporting.anchor}`} diagram={supporting} />
+              </div>
+            ))}
         </Fragment>
       ))}
       {figureAfterSection && index === diagramIndex && figure}
