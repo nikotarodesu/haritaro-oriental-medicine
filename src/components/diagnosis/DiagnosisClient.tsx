@@ -86,6 +86,14 @@ const SELF_CHECK_QUESTION_TEXT: Readonly<Record<number, string>> = {
   12: "寒さが気になる日が続いた",
 };
 const SELF_CHECK_LABEL = "気血水の体質チェック（学習用）";
+const SELF_CHECK_GLOSSES: { type: string; gloss: string }[] = [
+  { type: "qi_deficiency", gloss: "気の働きが足りないと考える分類" },
+  { type: "qi_stagnation", gloss: "気がうまく巡らないと考える分類" },
+  { type: "blood_deficiency", gloss: "体を養う血の働きが足りないと考える分類" },
+  { type: "blood_stasis", gloss: "血の巡りが滞ると考える分類" },
+  { type: "water_retention", gloss: "体の水分の巡りが滞ると考える分類" },
+  { type: "yang_deficiency", gloss: "体を温める働きが足りないと考える分類" },
+];
 const SELF_CHECK_RESULT_SCOPE = "病気の診断や治療・施術の判断には使えません。";
 
 // 該当項目なしの場合は健康や体質を推定せず、分類を保留する。
@@ -448,6 +456,26 @@ ${DIAGNOSIS_QUESTIONS.map(question => `${question.text}：${statusLabels[questio
             <p className="leading-relaxed">
               急に体調が悪くなったときは、チェックを中断して医療機関を受診してください。急な息苦しさや意識の異常などがあるときは、すぐに119番へ連絡してください。
             </p>
+          </div>
+
+          {/* 6つの分類のことば（初出の用語をその場で引けるように） */}
+          <div className="rounded-2xl border border-[#E5DEC9] bg-[#FFFFFF] p-4 dark:border-[#2A3B4A] dark:bg-[#17212A] sm:p-5">
+            <h2 className="text-sm font-bold">6つの分類</h2>
+            <dl className="mt-2.5 grid gap-x-6 gap-y-2 sm:grid-cols-2 lg:grid-cols-3">
+              {SELF_CHECK_GLOSSES.map(({ type, gloss }) => {
+                const result = DIAGNOSIS_RESULTS[type];
+                if (!result) return null;
+                return (
+                  <div key={type} className="flex items-baseline gap-2 text-sm leading-relaxed">
+                    <dt className="shrink-0 font-semibold whitespace-nowrap">
+                      {result.name}
+                      <span className="ml-1 text-xs font-normal text-[#59615D] dark:text-[#96A6B2]">{result.reading}</span>
+                    </dt>
+                    <dd className="text-[#59615D] dark:text-[#96A6B2]">{gloss}</dd>
+                  </div>
+                );
+              })}
+            </dl>
           </div>
 
           <DiagnosisTallyAnimation />

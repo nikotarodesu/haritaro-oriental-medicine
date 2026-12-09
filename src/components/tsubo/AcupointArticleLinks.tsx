@@ -4,7 +4,8 @@ import { getDiagnosisStudyLinks } from "@/utils/diagnosisStudyLinks";
 import { getAcupointGuideLinks } from "@/utils/symptomGuides";
 import type { AcupointAtlasArticle } from "@/data/tsubo/atlas/types";
 import type { AcupointMaster } from "@/data/tsubo/types";
-import { getAcupointKeyPointTypes, KEY_POINT_TYPES_GUIDE } from "@/data/tsubo/keyPointTypes";
+import { getAcupointKeyPointTypes, KEY_POINT_TYPES, FIVE_TRANSPORT_STAGES, KEY_POINT_TYPES_GUIDE } from "@/data/tsubo/keyPointTypes";
+import AcupointKeyPointChips from "@/components/tsubo/AcupointKeyPointChips";
 import { ATLAS_LEARNING_PAIRS, atlasLearningPairHref } from "@/data/tsubo/atlas/learningPairs";
 import { readingPartHref } from "@/data/publicLectures/readingUnitCatalog";
 import { ATLAS_STUDY_ROUTES, atlasStudyExercise } from "@/data/tsubo/atlas/studyRoutes";
@@ -75,15 +76,20 @@ export function AcupointKeyPointLinks({ code }: { code: string }) {
   return (
     <div id="acupoint-classifications" className="atlas-target flex min-w-0 max-w-full flex-wrap items-center gap-x-2">
       <span id="acupoint-classifications-label" className="text-xs ui-muted">要穴分類</span>
-      <ul className="flex min-w-0 flex-wrap gap-x-1.5" role="list" aria-labelledby="acupoint-classifications-label">
-        {types.map(({ id, label }) => (
-          <li key={id}>
-            <Link href={`${KEY_POINT_TYPES_GUIDE}#${id}`} prefetch={false} className="atlas-source-link inline-flex min-h-11 min-w-11 items-center justify-center text-sm whitespace-nowrap">
-              <span className="rounded-md bg-panel-selected px-1.5 py-1">{label}</span>
-            </Link>
-          </li>
-        ))}
-      </ul>
+      <AcupointKeyPointChips
+        types={types.map(({ id, label }) => {
+          const full = KEY_POINT_TYPES.find(type => type.id === id);
+          if (full) return { id, label, reading: full.reading, description: full.description };
+          const stage = FIVE_TRANSPORT_STAGES.find(candidate => candidate.id === id);
+          if (stage) {
+            return {
+              id, label, reading: stage.reading,
+              description: `五輸穴（井・滎・兪・経・合）の一つで、${stage.image}にたとえられます。`,
+            };
+          }
+          return { id, label, reading: "", description: "" };
+        })}
+      />
     </div>
   );
 }
