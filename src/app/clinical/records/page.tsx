@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowLeft, ClipboardList, FileText, PenLine, Save, Syringe } from "lucide-react";
+import { ArrowLeft, ClipboardList, FileText, HelpCircle, PenLine, Save, Syringe } from "lucide-react";
 import PageIntro from "@/components/design/PageIntro";
 import PageBreadcrumb from "@/components/design/PageBreadcrumb";
 import ContentEndAd from "@/components/ads/ContentEndAd";
@@ -9,8 +9,8 @@ import { pageSocialMetadata, seriesPageTitle, SITE_AUTHOR, SITE_ORIGIN } from "@
 import { PAGE_REVISIONS } from "@/config/contentUpdates";
 
 const path = "/clinical/records";
-const title = seriesPageTitle("カルテ（施術録）の書き方｜臨床演習ガイド", "practice");
-const description = "鍼灸師・学習者向け。カルテ（施術録）に書く項目の型、SOAPで事実と見立てを分ける書き方、処方の古典的な記法を、頭痛の記録例でまとめています。";
+const title = seriesPageTitle("鍼灸のカルテ（施術録）の書き方｜SOAPの記入例・見本と保存期間", "practice");
+const description = "鍼灸のカルテ（施術録）の書き方を、SOAPの記入例とカルテ見本で解説します。書く項目の型、処方（配穴）の記法、療養費の施術録の保存期間（完結日から5年）まで、鍼灸師・学生向けにまとめました。";
 
 export const metadata: Metadata = {
   title: { absolute: title },
@@ -25,6 +25,14 @@ const guideSections = [
   { href: "#example", label: "記録の例", Icon: PenLine },
   { href: "#prescription", label: "処方の記法", Icon: Syringe },
   { href: "#keeping", label: "保存と扱い", Icon: Save },
+  { href: "#faq", label: "よくある質問", Icon: HelpCircle },
+];
+
+const FAQS: { q: string; a: string }[] = [
+  { q: "鍼灸のカルテに、決まった書式はありますか？", a: "ありません。あはき法に施術録の書式を定めた条文はなく、医師の診療録のような法定の型はありません。療養費（保険）を使う場合は、受領委任の取扱規程に施術録の記載と保存が定められ、国が様式の参考例を示しています。" },
+  { q: "カルテと施術録は、違うものですか？", a: "指している記録は、ほぼ同じです。日常的にはカルテ、療養費の制度の文脈では施術録と呼ばれます。このページでは「カルテ（施術録）」と併記しています。" },
+  { q: "カルテの保存期間は、何年ですか？", a: "療養費の受領委任を扱う場合は、施術が完結した日から5年です。同意書の写しも同じ期間です。自費のみの施術には法律上の保存義務はありませんが、扱いを分けないために同じ期間にそろえる運用が一般的です。" },
+  { q: "SOAPとは何ですか？", a: "本人が話したこと（S）、施術者が確認したこと（O）、見立て（A）、計画と実施したこと（P）に分けて書く、記録の方法です。事実と判断を分けて残せるため、学校教育や臨床で広く使われています。このページの型も、SOAPに沿って並べています。" },
 ];
 
 const ITEM_GROUPS: { key: string; heading: string; items: { name: string; body: string }[] }[] = [
@@ -140,13 +148,24 @@ export default function ClinicalRecordsPage() {
     dateModified: PAGE_REVISIONS[path] ?? "2026-12-09",
     isPartOf: { "@id": `${SITE_ORIGIN}/#website` },
   };
+  const faqJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "@id": `${SITE_ORIGIN}${path}#faq`,
+    mainEntity: FAQS.map(({ q, a }) => ({
+      "@type": "Question",
+      name: q,
+      acceptedAnswer: { "@type": "Answer", text: a },
+    })),
+  };
 
   return (
     <article className="page-layout page-layout--reading space-y-7">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd).replace(/</g, "\\u003c") }} />
       <PageBreadcrumb items={[{ href: "/clinical", name: "臨床演習" }, { href: path, name: "カルテ（施術録）の書き方" }]} />
       <Link className="inline-flex min-h-11 items-center gap-2 text-sm page-muted" href="/clinical"><ArrowLeft aria-hidden="true" className="h-4 w-4" />臨床演習に戻る</Link>
-      <PageIntro compact art="care" eyebrow="鍼灸学生・鍼灸師向けの臨床演習ガイド" title="カルテ（施術録）の書き方" description={description} />
+      <PageIntro compact art="care" eyebrow="鍼灸学生・鍼灸師向けの臨床演習ガイド" title="鍼灸のカルテ（施術録）の書き方" description={description} />
       <nav aria-label="ガイドの項目" className="grid grid-cols-2 gap-2 sm:grid-cols-3">
         {guideSections.map(({ href, label, Icon }) => (
           <a href={href} key={href} className="flex min-h-11 min-w-0 items-center gap-2 rounded-lg border border-frame bg-panel px-3 py-2 text-sm font-semibold text-accent hover:border-accent focus-visible:outline-2 focus-visible:outline-offset-2">
@@ -158,7 +177,7 @@ export default function ClinicalRecordsPage() {
 
       <section id="purpose" className="page-section space-y-3">
         <h2 className="page-section-heading">1. カルテを書く目的と根拠</h2>
-        <p className="leading-relaxed">カルテは、次回の施術で経過を比べるためと、本人への説明の材料として書きます。施術の根拠をあとから確かめられることも、記録の役割です。</p>
+        <p className="leading-relaxed">鍼灸のカルテ（施術録）は、次回の施術で経過を比べるためと、本人への説明の材料として書きます。施術の根拠をあとから確かめられることも、記録の役割です。このページでは、書く項目の型から、SOAPでの記入例とカルテ見本、処方の書き方、保存期間までをまとめます。</p>
         <p className="leading-relaxed">日本では、あはき法（あん摩マッサージ指圧師、はり師、きゆう師等に関する法律）に施術録の書式を定めた条文はなく、医師の診療録のような法定の型はありません。このページの型は、次の3つに沿って組み立てています。</p>
         <ul className="list-disc space-y-2 pl-5 leading-relaxed">
           <li>療養費（保険）を使う場合は、厚生労働省の受領委任の取扱規程に施術録の記載と保存が定められ、国が様式の参考例を示しています。書く項目の骨格は、この様式に沿います。</li>
@@ -322,6 +341,18 @@ export default function ClinicalRecordsPage() {
           <li>カルテは個人情報です。保管場所を決め、持ち出さず、本人からの開示の求めには個人情報保護法に沿って対応します。</li>
         </ul>
         <p className="text-sm leading-relaxed">根拠とした資料：厚生労働省「はり師、きゆう師及びあん摩マッサージ指圧師の施術に係る療養費に関する受領委任の取扱いについて」（受領委任の取扱規程・施術録の様式参考例）。処方の記法は、中国の鍼灸教科書に記載された処方の原則と記号によります。</p>
+      </section>
+
+      <section id="faq" className="page-section space-y-3">
+        <h2 className="page-section-heading">6. よくある質問</h2>
+        <dl className="space-y-4">
+          {FAQS.map(({ q, a }) => (
+            <div key={q} className="space-y-1.5">
+              <dt className="font-bold">{q}</dt>
+              <dd className="leading-relaxed">{a}</dd>
+            </div>
+          ))}
+        </dl>
       </section>
 
       <section aria-labelledby="records-related" className="page-section space-y-3">

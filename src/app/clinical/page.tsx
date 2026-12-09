@@ -187,7 +187,7 @@ export default function ClinicalLandingPage() {
       </section>
 
       <section id="records" tabIndex={-1} className={styles.section} aria-labelledby="clinical-records-heading">
-        <h2 id="clinical-records-heading" className={styles.sectionTitle}>カルテ（施術録）の書き方</h2>
+        <h2 id="clinical-records-heading" className={styles.sectionTitle}>鍼灸のカルテ（施術録）の書き方</h2>
         <ul className={styles.exerciseGrid}>
           <li>
             <Link href="/clinical/records" className={styles.exerciseCard}>

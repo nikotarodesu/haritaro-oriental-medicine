@@ -104,7 +104,7 @@ export default async function Page({ params }: Props) {
         ))}
       </nav>
     </section>
-    <section id="record" className="page-section space-y-3"><h2 className="page-section-heading">3. ツボを組み合わせる理由を残す</h2><p className="leading-relaxed">{item.recordPrompt}</p><Link className="page-secondary-action" href="/tsubo">候補にしたツボの位置と分類を調べる<ArrowRight aria-hidden="true" /></Link></section>
+    <section id="record" className="page-section space-y-3"><h2 className="page-section-heading">3. ツボを組み合わせる理由を残す</h2><p className="leading-relaxed">{item.recordPrompt}</p><Link className="page-secondary-action" href="/tsubo">候補にしたツボの位置と分類を調べる<ArrowRight aria-hidden="true" /></Link><Link className="page-secondary-action" href="/clinical/records">カルテ（施術録）の書き方を見る<ArrowRight aria-hidden="true" /></Link></section>
     {relatedPoints.length > 0 && (
       <section id="points" className="page-section space-y-3">
         <h2 className="page-section-heading">4. 関連するツボ</h2>
