@@ -8,6 +8,7 @@ import { collectionPageJsonLd, pageSocialMetadata, seriesPageTitle, SITE_AUTHOR 
 import { ATLAS_READABILITY_REVISED_AT, PAGE_REVISIONS } from "@/config/contentUpdates";
 import { getTraditionalSymptom, TRADITIONAL_SYMPTOMS, TRADITIONAL_SYMPTOM_PAGES, TSUBO_SYMPTOM_INDEX_PATH, TSUBO_SYMPTOM_INDEX_TITLE } from "@/data/tsubo/atlas/traditionalSymptomIndex";
 import { getSymptomCategory } from "../directoryEntries";
+import SymptomIndexNotice from "../SymptomIndexNotice";
 import { getSymptomGuide, symptomGuidePath } from "@/utils/symptomGuides";
 import styles from "../symptom-atlas.module.css";
 
@@ -108,6 +109,10 @@ export default async function TsuboSymptomPage({ params }: Props) {
           <a className="atlas-source-link" href="https://kakarikata.mhlw.go.jp/kakaritsuke/urgency.html">厚生労働省「こんな時は迷わず119へ」</a>
         </aside>
       )}
+      <SymptomIndexNotice
+        href={guide ? symptomGuidePath(guide) : "/symptoms"}
+        linkText={guide ? `「${guide.title}」のガイドで受診の目安を調べる` : "症状別ガイド（受診の目安）を見る"}
+      />
       <ul className={styles.results} aria-label="該当するツボ" role="list">
         {points.map(({ code, name, kana, meridian, bodyPart, location, href, source }) => (
           <li key={code} className={styles.result}>

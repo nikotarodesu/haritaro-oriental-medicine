@@ -10,7 +10,7 @@ export const SERIES = {
     href: "/tsubo",
     icon: MapPin,
     description: "名前・部位・経絡からツボを探せます。骨や筋を目印にした図と注意点を掲載しています。",
-    links: [{ href: "/tsubo", label: "ツボ図鑑" }, { href: "/symptoms", label: "症状別ガイド（一般向け）" }],
+    links: [{ href: "/tsubo", label: "ツボ図鑑" }, { href: "/symptoms", label: "症状別ガイド（受診の目安）" }],
   },
   reading: {
     name: "はり太郎の東洋医学",

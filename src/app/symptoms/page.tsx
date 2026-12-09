@@ -38,11 +38,11 @@ export default function SymptomsPage() {
       <section aria-labelledby="symptoms-index-guide" className="space-y-2">
         <h2 id="symptoms-index-guide" className="text-lg font-bold">症状からツボを探す</h2>
         <p className="leading-relaxed">受診の目安を知りたいときはこのガイド、症状に関わるツボを伝統資料から探したいときは症状別索引が向いています。</p>
-        <Link href="/tsubo/symptoms" className="ui-text-link inline-flex min-h-11 items-center">伝統資料に載るツボを症状別に見る<ArrowRight size={16} aria-hidden="true" /></Link>
+        <Link href="/tsubo/symptoms" className="ui-text-link inline-flex min-h-11 items-center">症状からツボを引く（伝統資料）<ArrowRight size={16} aria-hidden="true" /></Link>
       </section>
       <nav aria-label="受診と学習の案内" className="atlas-directory-actions">
         <Link href="/tsubo#tsubo-search" className="ui-text-link inline-flex min-h-11 items-center">ツボ図鑑で名前や場所を調べる</Link>
-        <Link href="/clinical#chief-complaints" className="ui-text-link inline-flex min-h-11 items-center">症状別の臨床演習ガイド（鍼灸学生・鍼灸師向け）</Link>
+        <Link href="/clinical#chief-complaints" className="ui-text-link inline-flex min-h-11 items-center">症状別の問診ガイド（鍼灸学生・鍼灸師向け）</Link>
       </nav>
       <details className="atlas-disclosure atlas-guide-scope">
         <summary>このガイドで確認できること</summary>

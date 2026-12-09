@@ -1,10 +1,10 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import PageBreadcrumb from "@/components/design/PageBreadcrumb";
 import { collectionPageJsonLd, pageSocialMetadata, seriesPageTitle, SITE_AUTHOR } from "@/config/seo";
 import { ATLAS_READABILITY_REVISED_AT, PAGE_REVISIONS } from "@/config/contentUpdates";
 import { CONSOLIDATED_SYMPTOMS, TRADITIONAL_SYMPTOMS, TSUBO_SYMPTOM_INDEX_PATH, TSUBO_SYMPTOM_INDEX_TITLE } from "@/data/tsubo/atlas/traditionalSymptomIndex";
 import SymptomDirectory from "./SymptomDirectory";
+import SymptomIndexNotice from "./SymptomIndexNotice";
 import ConsolidatedSymptoms from "./ConsolidatedSymptoms";
 import styles from "./symptom-atlas.module.css";
 
@@ -28,8 +28,8 @@ export default function TsuboSymptomIndexPage() {
       <header className={styles.heading}>
         <h1>{TSUBO_SYMPTOM_INDEX_TITLE}</h1>
         <p>{description}</p>
-        <div><Link href="/symptoms" className="atlas-text-action">今の症状から受診の目安を調べる</Link></div>
       </header>
+      <SymptomIndexNotice href="/symptoms" linkText="今の症状で困っている方は、症状別ガイド（受診の目安）へ" />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: collectionPageJsonLd(
         TSUBO_SYMPTOM_INDEX_PATH, TSUBO_SYMPTOM_INDEX_TITLE, description, "伝統資料に記載された症状",
         TRADITIONAL_SYMPTOMS.map(({ href, label }) => ({ href, name: label })),

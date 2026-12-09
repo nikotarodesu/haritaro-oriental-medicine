@@ -163,7 +163,7 @@ export const ALL_NAV_ITEMS: Record<NavItemId, NavItemDefinition> = {
   },
   symptoms: {
     id: "symptoms",
-    label: "症状別ガイド（一般向け）",
+    label: "症状別ガイド（受診の目安）",
     shortLabel: "症状",
     description: "一般向けの症状別ガイド。受診の目安と記録例",
     icon: HeartPulse,

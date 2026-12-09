@@ -7,7 +7,7 @@ export default function ClinicalDashboard() {
   return (
     <section id="chief-complaints" tabIndex={-1} className="clinical-section" aria-labelledby="clinical-lookup-heading">
       <div className="clinical-section-heading">
-        <h2 id="clinical-lookup-heading">症状別の臨床演習ガイド</h2>
+        <h2 id="clinical-lookup-heading">症状別の問診ガイド</h2>
         <p className="text-sm ui-muted">鍼灸学生・鍼灸師向けに、症状ごとの問診と、次回に確かめる項目をまとめています。</p>
       </div>
       <div className="clinical-complaint-grid">
