@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import { ArrowRight, BookOpen, GitCompareArrows, GraduationCap, Info, ShieldCheck, Wrench } from 'lucide-react';
+import { ArrowRight, BookOpen, GitCompareArrows, GraduationCap, Info, NotebookPen, ShieldCheck, Wrench } from 'lucide-react';
 import { PAGE_REVISIONS } from '@/config/contentUpdates';
 import { ALL_NAV_ITEMS } from '@/config/navigationItems';
 import { KNEE_RESEARCH_HREF, PATTERN_AGREEMENT_HREF } from '@/config/acupunctureLearning';
@@ -179,6 +179,22 @@ export default function ClinicalLandingPage() {
               <div className={styles.cardCopy}>
                 <h3>実際に買って使った道具の記録</h3>
                 <p>鍼・灸・機器など24点について、良かった点と気になった点、今も使っているかどうかを書いています。</p>
+              </div>
+              <ArrowRight className={styles.cardArrow} aria-hidden="true" />
+            </Link>
+          </li>
+        </ul>
+      </section>
+
+      <section id="records" tabIndex={-1} className={styles.section} aria-labelledby="clinical-records-heading">
+        <h2 id="clinical-records-heading" className={styles.sectionTitle}>カルテ（施術録）の書き方</h2>
+        <ul className={styles.exerciseGrid}>
+          <li>
+            <Link href="/clinical/records" className={styles.exerciseCard}>
+              <span className={styles.exerciseIcon}><NotebookPen aria-hidden="true" /></span>
+              <div className={styles.cardCopy}>
+                <h3>項目の型と、処方の記法</h3>
+                <p>書く項目をSOAPで分け、施術内容は順序と記号で短く残します。頭痛の記録例で、混ぜて書いた例との違いを確認できます。</p>
               </div>
               <ArrowRight className={styles.cardArrow} aria-hidden="true" />
             </Link>

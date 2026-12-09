@@ -46,6 +46,7 @@ const STATIC_TOOLS: SearchResultItem[] = [
   { id: 'tools-home', type: 'tool', title: '鍼灸用品レビュー', subtitle: '臨床で実際に買って使った鍼灸の道具24点の記録', badge: '鍼灸用品', url: '/tools', tags: ['道具','鍼','灸','用品','レビュー','鍼灸師'] },
   ...TOOL_ITEMS.map(item => ({ id: `tool-${item.id}`, type: 'tool' as const, title: item.name, subtitle: item.summary, badge: '鍼灸用品', url: `/tools/${item.id}`, tags: [item.name, item.category, item.maker, '道具', '使用感'].filter(Boolean) })),
   ...CLINICAL_COMPLAINTS.map(item => ({ id: `clinical-${item.slug}`, type: 'tool' as const, searchRole: 'professional-guide' as const, title: `${item.title}の問診・再評価`, subtitle: item.summary, badge: '臨床演習ガイド', url: `/clinical/symptoms/${item.slug}`, tags: [item.title,'主訴','問診','四診','再評価','鍼灸師の確認ガイド'] })),
+  { id: 'clinical-records', type: 'tool' as const, searchRole: 'professional-guide' as const, title: 'カルテ（施術録）の書き方', subtitle: '書く項目の型とSOAPでの分け方、処方の古典的な記法を頭痛の記録例で確認する', badge: '臨床演習ガイド', url: '/clinical/records', tags: ['カルテ','施術録','SOAP','記録','処方','配穴','鍼灸師の確認ガイド'] },
   {
     id: "tool-kokushi",
     type: "tool",

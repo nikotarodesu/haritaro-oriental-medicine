@@ -403,7 +403,7 @@ export const PAGE_REVISIONS: Record<string, string> = {
   // 2026-12-09: 初見向けの案内を整理（/learn の見出しに役割と初心者導線、トップの症状ラベル、
   // /cases の呼称を模擬症例に統一、五労チェッカーの表記統一、/learn の説明文の重複解消）。
   ...Object.fromEntries([
-    '/', '/learn', '/cases', '/clinical', '/tools', '/diagnosis', '/tsubo/symptoms',
+    '/', '/learn', '/cases', '/clinical', '/clinical/records', '/tools', '/diagnosis', '/tsubo/symptoms',
   ].map(route => [route, '2026-12-09'])),
 };
 export const SITE_UPDATES: readonly {

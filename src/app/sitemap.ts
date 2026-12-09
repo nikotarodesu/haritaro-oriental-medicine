@@ -193,6 +193,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...TRADITIONAL_SYMPTOM_PAGES.map(({ href }) => ({ url: baseUrl + href, lastModified: new Date(PAGE_REVISIONS[href] ?? ATLAS_READABILITY_REVISED_AT) })),
     ...SYMPTOMS.map(guide => ({ url: `${baseUrl}${symptomGuidePath(guide)}`, lastModified: new Date(SYMPTOM_GUIDES_REVISED_AT) })),
     ...CLINICAL_COMPLAINTS.map(item => ({ url: `${baseUrl}/clinical/symptoms/${item.slug}`, lastModified: new Date('2026-10-04') })),
+    { url: `${baseUrl}/clinical/records`, lastModified: new Date(PAGE_REVISIONS['/clinical/records'] ?? '2026-12-09') },
     { url: `${baseUrl}/glossary`, lastModified: new Date(SITE_REVISED_AT) },
     ...staticPages,
     ...ACUPUNCTURE_RESEARCH_ARTICLES.map(article => ({
