@@ -1,0 +1,113 @@
+/* study-diagram.css から切り出した共有ルール（症状ガイド・奇経ページの study-diagram 図、診断ページの tally アニメーション、奇経の flow pulse）。読み物セグメントでは study-diagram.css 本体も併せて読み込まれる（同一宣言の複製で競合しない）。 */
+
+.study-diagram {
+  container-type: inline-size;
+  min-width: 0;
+  margin: 0;
+  padding: clamp(.75rem, 3vw, 1.15rem);
+  border: 1px solid var(--border-washi);
+  border-radius: var(--radius-control);
+  background: var(--bg-washi);
+  color: var(--text-sumi);
+  font-size: .9375rem;
+  line-height: 1.65;
+  overflow-wrap: anywhere;
+}
+
+.study-diagram > figcaption {
+  margin-bottom: .7rem;
+  font-family: var(--font-serif);
+  font-size: 1.0625rem;
+  font-weight: 600;
+}
+
+.study-diagram-point > span,
+.study-diagram-note {
+  color: var(--text-secondary);
+}
+
+.study-diagram-matrix {
+  width: 100%;
+  border: 1px solid var(--border-washi);
+  border-collapse: separate;
+  border-spacing: 0;
+  table-layout: fixed;
+  border-radius: var(--radius-tag);
+  background: var(--bg-card);
+  font-size: .9375rem;
+  line-height: 1.5;
+}
+
+.study-diagram-matrix :is(th, td) {
+  padding: clamp(.35rem, 2cqi, .65rem);
+  vertical-align: top;
+  overflow-wrap: anywhere;
+}
+
+.study-diagram-matrix th {
+  color: var(--accent-readable);
+  font-weight: 650;
+  text-align: start;
+}
+
+.study-diagram-matrix tr > :not(:first-child) { border-inline-start: 1px solid var(--border-subtle); }
+
+.study-diagram-matrix tbody tr > * { border-block-start: 1px solid var(--border-subtle); }
+
+.study-diagram-matrix thead > tr > :first-child { width: 25%; }
+
+.study-diagram-matrix thead th { background: var(--accent-soft); }
+
+.study-diagram-matrix tbody th { background: var(--bg-washi); }
+
+.study-diagram-note {
+  margin-top: .65rem;
+  padding-top: .55rem;
+  border-top: 1px solid var(--border-subtle);
+}
+
+.essentials-diagram > .study-diagram {
+  margin-block-start: .25rem;
+}
+
+.kikei-flow-pulse { opacity: 0; animation: kikeiFlowPulse 9s linear infinite; }
+
+@media (prefers-reduced-motion: reduce) {
+.kikei-flow-pulse { animation: none; }
+}
+
+.tally-anim { margin: 0; }
+
+.tally-anim-diagram { display: block; width: 100%; max-width: 26rem; margin-inline: auto; }
+
+.tally-row-label { fill: var(--text-sumi); font-size: 13px; font-weight: 700; }
+
+.tally-slots rect { fill: none; stroke: var(--text-secondary); stroke-width: 1.2; }
+
+.tally-seg { opacity: 0; animation-duration: 14s; animation-timing-function: linear; animation-iteration-count: infinite; }
+
+.tally-chip { opacity: 0; animation: tallyChipMove 14s linear infinite; }
+
+.tally-chip-box { fill: var(--bg-card); stroke: var(--text-secondary); stroke-width: 1.2; }
+
+.tally-chip-text { fill: var(--text-sumi); font-size: 10px; text-anchor: middle; }
+
+.tally-tray-label { fill: var(--text-secondary); font-size: 9.5px; text-anchor: middle; }
+
+.tally-note { fill: var(--text-secondary); font-size: 10.5px; text-anchor: middle; }
+
+@media (prefers-reduced-motion: reduce) {
+.tally-chip, .tally-seg { animation: none; }
+}
+
+@keyframes kikeiFlowPulse { 0% { opacity: 0; } 6% { opacity: .9; } 22%, 100% { opacity: 0; } }
+
+@keyframes tallyChipMove { 0% { opacity: 0; transform: translate(0, -4px) scale(.92); } 4% { opacity: 1; transform: translate(0, 0) scale(1); } 12% { transform: translate(var(--tx), var(--ty)); opacity: 1; } 16%, 100% { transform: translate(var(--tx), var(--ty)); opacity: 0; } }
+
+@keyframes tallySegA { 0%, 13% { opacity: 0; } 14% { opacity: 1; } 78% { opacity: 1; } 80%, 100% { opacity: 0; } }
+
+@keyframes tallySegB { 0%, 28% { opacity: 0; } 29% { opacity: 1; } 78% { opacity: 1; } 80%, 100% { opacity: 0; } }
+
+@keyframes tallySegC { 0%, 44% { opacity: 0; } 45% { opacity: 1; } 78% { opacity: 1; } 80%, 100% { opacity: 0; } }
+
+@keyframes tallySegD { 0%, 60% { opacity: 0; } 61% { opacity: 1; } 78% { opacity: 1; } 80%, 100% { opacity: 0; } }

@@ -1,6 +1,9 @@
 import { SHARED_OG_IMAGES, SITE_NAME } from "@/config/seo";
 import { Metadata } from "next";
 import React from "react";
+import "../clinical-notes.css";
+import "../clinical-exercises.css";
+import "../exercises-refinement.css";
 
 export const metadata: Metadata = {
   title: "弁証演習｜はり太郎の臨床演習",

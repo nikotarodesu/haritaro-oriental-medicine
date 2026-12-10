@@ -1,6 +1,7 @@
 import { SHARED_OG_IMAGES, SITE_NAME } from "@/config/seo";
 import { Metadata } from "next";
 import React from "react";
+import "../learning-density.css";
 import "../tsubo-density.css";
 import "../dictionary-refinement.css";
 import "../atlas-design.css";

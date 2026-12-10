@@ -1,0 +1,103 @@
+/* reading-design.css から切り出した共有ルール（tools / tsubo / practice 等、読み物セグメント外でも使う reader-* 系）。読み物セグメントでは reading-design.css 本体も併せて読み込まれる（同一宣言の複製で競合しない）。 */
+
+.reader-navigation {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .5rem;
+  align-items: center;
+}
+
+.reader-navigation :is(.page-primary-action, .page-secondary-action) {
+  min-height: 44px;
+  padding: .55rem .85rem;
+  border-radius: var(--radius-tag);
+}
+
+.reader-back svg,
+.reader-contents svg,
+.lecture-check > summary > svg {
+  width: 1rem;
+  height: 1rem;
+  flex: none;
+}
+
+.reader-contents {
+  border: 1px solid var(--border-washi);
+  border-radius: var(--radius-control);
+  background: var(--bg-washi);
+}
+
+:is(.reader-contents, .lecture-check) > summary {
+  display: flex;
+  align-items: center;
+  list-style: none;
+  cursor: pointer;
+}
+
+.reader-contents > summary {
+  min-height: 48px;
+  gap: .6rem;
+  padding: .55rem .8rem;
+  color: var(--accent-readable);
+  font-weight: 600;
+}
+
+.reader-contents > .reader-contents-heading {
+  display: flex;
+  align-items: center;
+  min-height: 48px;
+  gap: .6rem;
+  padding: .55rem .8rem;
+  color: var(--accent-readable);
+  font-weight: 600;
+  font-size: 1rem;
+}
+
+:is(.reader-contents, .lecture-check) > summary::-webkit-details-marker {
+  display: none;
+}
+
+:is(.reader-contents, .lecture-check) > summary > svg:last-child {
+  margin-inline-start: auto;
+}
+
+:is(.reader-contents, .lecture-check)[open] > summary > svg:last-child {
+  transform: rotate(180deg);
+}
+
+.reader-contents nav {
+  padding: 0 .8rem .6rem;
+}
+
+.reader-contents li > a {
+  display: flex;
+  min-height: 44px;
+  align-items: center;
+  padding-block: .5rem;
+  border-top: 1px solid var(--border-subtle);
+  color: var(--accent-readable);
+  font-size: .9375rem;
+  line-height: 1.55;
+  text-decoration: underline;
+  text-underline-offset: .2em;
+  overflow-wrap: anywhere;
+}
+
+.reader-contents li > .lecture-index-link {
+  text-decoration: none;
+}
+
+.reader-contents li > .reader-contents-diagram {
+  gap: .5rem;
+  padding-inline-start: .9rem;
+  border-top: 0;
+  font-size: .875rem;
+}
+
+.reader-section-title {
+  color: var(--text-sumi);
+  font-family: var(--font-serif);
+  font-size: clamp(1.2rem, 2.75vw, 1.55rem);
+  font-weight: 600;
+  line-height: 1.55;
+}

@@ -1,31 +1,13 @@
 @import "tailwindcss";
 @import "./page-design.css";
-@import "./curriculum-navigation.css";
-@import "./article-covers.css";
-@import "./learning-visuals.css";
-@import "./learning-density.css";
-@import "./curriculum-density.css";
-@import "./reference-density.css";
-@import "./clinical-navigation.css";
-@import "./clinical-notes.css";
-@import "./clinical-exercises.css";
-@import "./clinical-workspace.css";
 @import "./site-simplification.css";
 @import "./unified-navigation.css";
-@import "./clinical-home-refinement.css";
-@import "./clinical-candidate-workflow.css";
-@import "./clinical-candidates.css";
-@import "./clinical-workspace-usability.css";
-@import "./exercises-refinement.css";
 @import "./clinical-menu-refinement.css";
 @import "./tablet-usability.css";
-@import "./clinical-record-board.css";
-@import "./clinical-choice-buttons.css";
 @import "./platform.css";
 @import "./atlas-shared.css";
-@import "./reading-design.css";
-@import "./study-diagram.css";
-@import "./acupuncture-guide.css";
+@import "./reading-shared.css";
+@import "./study-diagram-shared.css";
 
 @custom-variant dark (&:where(.dark, .dark *));
 
