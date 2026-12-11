@@ -1,10 +1,11 @@
-import type { PublicLectureArticle } from "../types";
+import type { PublicLectureArticle, PublicLectureLink } from "../types";
 
 export interface ReadingCheckQuestion {
   question: string;
   choices: readonly [string, string, string];
   answer: 0 | 1 | 2;
   explanation: string;
+  explanationLink?: PublicLectureLink;
   reviewAt: readonly [lectureId: string, section: number | "diagram"];
 }
 

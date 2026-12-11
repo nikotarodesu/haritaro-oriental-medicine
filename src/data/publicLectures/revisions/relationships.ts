@@ -1,4 +1,4 @@
-import { KNEE_LOCATION_READING } from "../functionAndPatterns";
+import { HEGU_LOCATION_LINK, KNEE_LOCATION_READING } from "../functionAndPatterns";
 import type { ReadingUnitRevision } from "./types";
 
 export const relationshipRevisions = {
@@ -123,6 +123,7 @@ export const relationshipRevisions = {
         choices: ["五行の季節の表", "臓腑の組み合わせ", "LI4の番号と、近くにある骨などの目印"],
         answer: 2,
         explanation: "番号で点を選び、図と目印の説明で場所を確かめます。",
+        explanationLink: HEGU_LOCATION_LINK,
       },
     ],
   },

@@ -227,8 +227,8 @@ for (const query of ['陰陽', '陰陽とは', '陰陽 意味', 'いんよう'])
 assert.equal(optionUrls(points)[0], '/tsubo/li4', 'The whole catalog retains exact point-code lookup');
 const research = render('肩こり 論文');
 assert(optionUrls(research)[0]?.startsWith('/library#paper-'), 'Explicit research intent promotes a relevant paper: ' + optionUrls(research).slice(0, 3).join(', '));
-assert(research.includes('論文：原典要約の照合済み'), 'Checked interpretations show their source-review status');
-assert(!research.includes('書誌照合済み・解釈確認待ち'), 'All published shoulder summaries have been checked');
+assert(research.includes('論文：原典要約を確認済み'), 'Checked interpretations show their source-review status');
+assert(!research.includes('書誌を確認済み（解釈の確認はまだ）'), 'All published shoulder summaries have been checked');
 assert.equal(preparePurposeSearchQuery('眠れない').matchedTopic, '不眠');
 assert.equal(preparePurposeSearchQuery('ずつう').matchedTopic, '頭痛');
 assert(shoulder.includes('検索の目的に合わせて表示順を変える'));
@@ -251,6 +251,25 @@ const researchModal = renderToStaticMarkup(React.createElement(GlobalSearchModal
 assert.match(researchModal, /href="[^"]*category=reading&amp;purpose=research"/);
 assert(findPublicReadingResults('肩こり', 'research')[0].href.startsWith('/library#paper-'));
 assert.equal(findPublicReadingResults('肩こり 論文', 'guide')[0].href, '/symptoms/headache-stiff-neck');
+for (const query of ['あしのさんり', 'あしさんり', 'アシノサンリ']) {
+  const results = findPublicReadingResults(query);
+  assert.equal(results[0].href, '/tsubo/st36', query + ' opens the same atlas point');
+  assert(results.some(result => result.item.id === 'glossary-足三里'), query + ' also finds the glossary');
+  assert.equal(optionUrls(render(query))[0], '/tsubo/st36', query + ' ranks the point first in quick search');
+}
+for (const [query, slug] of [
+  ['突然の頭痛', 'headache-stiff-neck'], ['突然 激しい 頭痛', 'headache-stiff-neck'], ['急に頭が痛い？', 'headache-stiff-neck'],
+  ['突然の激しい腹痛', 'stomach-fatigue'], ['腰痛 尿が出ない', 'lower-back-pain-sciatica'],
+  ['急に目が強く痛む', 'eye-strain-fatigue'], ['めまいで歩けない', 'dizziness-tinnitus'],
+]) {
+  const href = '/symptoms/' + slug + '#safety';
+  assert.equal(findPublicReadingResults(query)[0].href, href, query + ' opens the existing safety section');
+  assert.equal(optionUrls(render(query))[0], href, query + ' opens the same section from quick search');
+}
+for (const query of ['頭痛', '頭が痛い', '肩こり', '腰痛']) {
+  assert(!findPublicReadingResults(query).some(({ item }) => item.searchRole === 'symptom-safety'),
+    query + ' retains general topic results');
+}
 for (const [query, code] of [
   ['ひざの下', 'st36'], ['膝の下', 'st36'], ['手首の近く', 'pc6'], ['足の甲', 'lr3'],
   ['足裏', 'ki1'], ['足の裏', 'ki1'], ['親指と人差し指の骨の間', 'li4'], ['手の甲', 'li4'],

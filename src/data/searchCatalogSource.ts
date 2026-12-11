@@ -8,9 +8,9 @@ import { CLASSICAL_TEXTS } from "@/data/classicalTextsData";
 import { VERIFIED_PAPERS as PAPERS_DATABASE } from "@/data/references/papersData";
 import { ARTICLES } from "@/data/articleData";
 import { ACUPUNCTURE_RESEARCH_ARTICLES } from "@/data/acupunctureResearch/index";
-import { SYMPTOMS } from "@/data/symptomData";
+import { SYMPTOMS, SYMPTOM_SAFETY_GUIDANCE } from "@/data/symptomData";
 import { PUBLIC_SYMPTOM_CONTENT } from "@/data/publicSymptoms";
-import { symptomLookupTerms } from "@/data/symptomLookupTerms";
+import { symptomLookupTerms, symptomSafetySearch } from "@/data/symptomLookupTerms";
 import { getPublicLectureArticle, getPublicLectureSeries } from "@/data/publicLectures/index";
 import { readingUnits } from "@/data/publicLectures/readingUnits";
 import { PUBLIC_ARCHIVE_CASES } from "@/data/cases/archiveCases";
@@ -301,7 +301,17 @@ export function buildSearchCatalog(): SearchResultItem[] {
 
     // 3. 経穴（全361穴）
     const acupoints = getAllAcupoints();
+    const glossaryTerms = Object.values(GLOSSARY_TERMS);
+    const pointsByPath = new Map(acupoints.map(point => [`/tsubo/${point.codeLower}`, point]));
+    const glossaryReadingsByPath = new Map(glossaryTerms.flatMap(term => {
+      const path = term.relatedToolUrl;
+      const point = path && pointsByPath.get(path);
+      return path && point && point.name === term.term ? [[path, term.reading] as const] : [];
+    }));
     acupoints.forEach((pt) => {
+      const url = `/tsubo/${pt.codeLower}`;
+      const glossaryReading = glossaryReadingsByPath.get(url);
+      const readings = glossaryReading && glossaryReading !== pt.kana ? [pt.kana, glossaryReading] : [pt.kana];
       list.push({
         id: `tsubo-${pt.codeLower}`,
         type: "acupoint",
@@ -310,12 +320,12 @@ export function buildSearchCatalog(): SearchResultItem[] {
         context: `${pt.meridian}・${pt.bodyPart}`,
         subtitle: atlasLocationWithoutUnitNote(pt.locationSimple),
         badge: "ツボ図鑑",
-        url: `/tsubo/${pt.codeLower}`,
+        url,
         exactCode: pt.code.toLowerCase(),
-        exactTerms: [pt.name, pt.kana, pt.romaji, pt.legacyId, ...(pt.aliases || [])],
+        exactTerms: [pt.name, ...readings, pt.romaji, pt.legacyId, ...(pt.aliases || [])],
         tags: [
           pt.name,
-          pt.kana,
+          ...readings,
           pt.code,
           pt.codeLower,
           pt.romaji,
@@ -392,13 +402,14 @@ export function buildSearchCatalog(): SearchResultItem[] {
     // 7. お悩み・症状別ガイド（SYMPTOMS）
     SYMPTOMS.forEach((s) => {
       const summary = PUBLIC_SYMPTOM_CONTENT[s.id]?.summary ?? s.summary;
+      const url = `/symptoms/${s.id}`;
       list.push({
         id: `symptom-${s.id}`,
         type: "symptom",
         title: s.title,
         subtitle: summary,
         badge: "一般向け症状ガイド",
-        url: `/symptoms/${s.id}`,
+        url,
         tags: [
           s.title,
           s.category,
@@ -406,6 +417,18 @@ export function buildSearchCatalog(): SearchResultItem[] {
           ...(symptomLookupTerms[s.id] ?? []),
         ],
       });
+      const safety = symptomSafetySearch[s.id];
+      if (safety && SYMPTOM_SAFETY_GUIDANCE[s.id]) {
+        list.push({
+          id: `symptom-safety-${s.id}`,
+          type: "symptom",
+          searchRole: "symptom-safety",
+          title: `${safety.label}の受診の目安`,
+          badge: "一般向け症状ガイド",
+          url: `${url}#safety`,
+          exactTerms: [...safety.phrases],
+        });
+      }
     });
 
     // 8. 症例演習（全20症例）
@@ -448,7 +471,10 @@ export function buildSearchCatalog(): SearchResultItem[] {
     });
 
     // 10. 専門用語（Glossary）
-    Object.values(GLOSSARY_TERMS).forEach((term) => {
+    glossaryTerms.forEach((term) => {
+      const point = term.relatedToolUrl && pointsByPath.get(term.relatedToolUrl);
+      const readings = point && point.name === term.term && point.kana !== term.reading
+        ? [term.reading, point.kana] : [term.reading];
       list.push({
         id: `glossary-${term.term}`,
         type: "glossary",
@@ -456,8 +482,8 @@ export function buildSearchCatalog(): SearchResultItem[] {
         subtitle: term.oneLiner,
         badge: `用語：${term.category}`,
         url: `/glossary#term-${encodeURIComponent(term.term)}`,
-        exactTerms: [term.term, term.reading],
-        tags: [term.term, term.reading, term.oneLiner],
+        exactTerms: [term.term, ...readings],
+        tags: [term.term, ...readings, term.oneLiner],
       });
     });
 

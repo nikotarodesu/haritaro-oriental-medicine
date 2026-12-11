@@ -2,15 +2,17 @@ import type { LearningQuestion } from "@/data/learningQuestionBank";
 import { questionRevision } from "@/utils/learningReview";
 import { readingPartAnchor, readingUnits } from "./readingUnitCatalog";
 import { readingUnitRevisions } from "./revisions/index";
+import type { PublicLectureLink } from "./types";
 
 export type ReadingUnitQuestion = LearningQuestion & {
   reviewHref: string;
   reviewLabel: string;
+  explanationLink?: PublicLectureLink;
 };
 
 const questionsByUnit = new Map(readingUnits.map(unit => {
   const questions = (readingUnitRevisions[unit.slug]?.questions ?? []).map(
-    ({ question, choices, answer, explanation, reviewAt: [lectureId, section] }, index): ReadingUnitQuestion => {
+    ({ question, choices, answer, explanation, explanationLink, reviewAt: [lectureId, section] }, index): ReadingUnitQuestion => {
       const anchor = readingPartAnchor(lectureId);
       const isDiagram = section === "diagram";
       return {
@@ -19,6 +21,7 @@ const questionsByUnit = new Map(readingUnits.map(unit => {
         options: choices,
         correctIndex: answer,
         explanation,
+        explanationLink,
         lectureId: unit.parts[0].lectureId,
         lectureTitle: unit.title,
         chapterId: unit.chapter,

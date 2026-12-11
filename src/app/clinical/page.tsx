@@ -17,7 +17,7 @@ const path = '/clinical';
 const url = SITE_ORIGIN + path;
 const revisedAt = PAGE_REVISIONS[path];
 const title = '鍼灸の症例演習・配穴演習・見立ての練習｜はり太郎の臨床演習';
-const description = '架空の症例で、本人が話したことと四診の所見を読み、見立てや配穴を考えます。五労チェッカーと気血水の体質チェックも使えます。';
+const description = '登録なしで利用できる鍼灸の臨床演習です。架空の症例で、本人が話したことと四診の所見を読み、見立てや配穴を考えます。五労チェッカーと気血水の体質チェックも使えます。';
 export const metadata: Metadata = {
   title: { absolute: title }, description,
   alternates: { canonical: url },
@@ -93,7 +93,7 @@ export default function ClinicalLandingPage() {
         <div>
           <span className={styles.heroKicker}>臨床演習 · 鍼灸学生・鍼灸師向け</span>
           <h1 id="clinical-series-heading">症例で練習する</h1>
-          <p>架空の症例を読み、所見から見立てとツボの組み合わせを考えます。</p>
+          <p>登録なしで架空の症例を読み、所見から見立てとツボの組み合わせを考えます。</p>
           <div className={`${styles.caseActions} print:hidden`}>
             <CaseStudyResume studies={CASE_STUDY_DESCRIPTORS} className="w-full" fallback={firstCaseHref && (
               <Link href={firstCaseHref} className="page-primary-action">

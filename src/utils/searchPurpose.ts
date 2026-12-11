@@ -13,7 +13,7 @@ export const SEARCH_PURPOSES: ReadonlyArray<{ id: SearchPurpose; label: string }
 export interface PurposeSearchItem extends SearchableItem {
   type: SearchItemType;
   bodyPart?: string;
-  searchRole?: "professional-guide";
+  searchRole?: "professional-guide" | "symptom-safety";
   reviewStatus?: "source-checked" | "needs-review" | "do-not-use";
   comparisonCodes?: readonly string[];
 }
@@ -119,10 +119,15 @@ export function rankPurposeSearchResults<T extends PurposeSearchItem>(
 ) {
   const { classification } = context;
   const pointLookup = classification || context.purpose === "research" ? undefined : pointLookupResult(indexes, context.query.normalized);
+  const compactQuery = context.query.normalized.replace(/\s+/gu, "");
   const matches = indexes
     .filter(index => index.item.reviewStatus !== "do-not-use")
     .map(index => {
       const { item } = index;
+      if (item.searchRole === "symptom-safety") {
+        const matchesPhrase = index.exactTerms.some(term => term.replace(/\s+/gu, "") === compactQuery);
+        return { index, item, score: matchesPhrase ? 150 : 0, hint: null };
+      }
       if (classification && item.type === "acupoint") {
         const belongs = classification.type === "region" ? item.bodyPart === classification.name
           : Boolean(item.bodyPart) && index.code.startsWith(classification.codePrefix.toLowerCase());
@@ -148,6 +153,7 @@ export function rankPurposeSearchResults<T extends PurposeSearchItem>(
       if (item.type === "classic") return context.researchFocus === "classic" ? 95 : context.researchFocus === "paper" ? 70 : 85;
       return 60;
     }
+    if (item.searchRole === "symptom-safety") return 105;
     if (classification && item.type === "acupoint") return 95;
     if (item.type === "article" && index.exactTerms.includes(context.query.normalized)) return 99;
     if (item.type === "tool" && index.exactTerms.includes(context.query.normalized)) return 99;

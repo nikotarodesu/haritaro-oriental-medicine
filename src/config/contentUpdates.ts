@@ -206,7 +206,7 @@ export const PAGE_REVISIONS: Record<string, string> = {
   '/diagnosis': '2026-10-18', '/cases': '2026-11-20',
   // 実際に改訂したページだけを更新する。全教材の確認日には用いない。
   '/': '2026-11-20', '/about': '2026-10-12',
-  '/clinical': '2026-12-08', '/practice/haiketsu': '2026-10-12', '/safety': '2026-10-03', '/editorial-policy': '2026-10-08',
+  '/practice/haiketsu': '2026-10-12', '/safety': '2026-10-03', '/editorial-policy': '2026-10-08',
   '/library': '2026-10-12', '/glossary': '2026-10-12', '/curriculum': '2026-10-18',
   '/curriculum/lecture-yinyang-1': '2026-10-03',
   '/curriculum/lecture-yinyang-2': '2026-10-03',
@@ -417,11 +417,15 @@ export const PAGE_REVISIONS: Record<string, string> = {
     '/learn/lectures/pathomechanism-basics', '/learn/lectures/qi-blood-fluids',
     '/learn/lectures/how-patterns-change',
   ].map(route => [route, '2026-12-09'])),
+  '/updates': '2026-12-11',
+  '/clinical': '2026-12-11',
+  '/learn/lectures/meridians-and-points': '2026-12-11',
 };
 export const SITE_UPDATES: readonly {
   date: string;
   label: string;
   text: string;
+  retiredService?: true;
   href?: string;
   links?: readonly { href: string; label: string }[];
 }[] = [
@@ -452,10 +456,10 @@ export const SITE_UPDATES: readonly {
   { date: '2026-11-19', label: '足裏・ひざ・すね・ふくらはぎの30穴を図解', href: '/tsubo#illustrated-points', text: 'くるぶしやひざ裏を起点にした距離と骨の前後を見分けられるように、30のツボに場所の説明と3種類の図を追加しました。' },
   { date: '2026-11-19', label: '足の甲・足首・足の縁の26穴を図解', href: '/tsubo#illustrated-points', text: 'くるぶしの前・下・後ろや、足の指の付け根と指のまたを見分けられるように、26のツボに場所の説明と3種類の図を追加しました。' },
   { date: '2026-11-18', label: 'ツボ図鑑・東洋医学・臨床演習を公開', href: '/', text: 'ツボや症状を名前で探せるようになりました。読み物、体質チェック、症例演習も会員登録なしで利用できます。' },
-  { date: '2026-11-10', label: '当時の料金案内・問い合わせ・学習の入口を整理', text: '当時の料金プランやお問い合わせをメニューから開けるようにしました。資料一覧には論文や古典の件数を表示しました。運営者の開業年月は2023年7月にそろえました。' },
+  { date: '2026-11-10', label: '当時の料金案内・問い合わせ・学習の入口を整理', retiredService: true, text: '当時の料金プランやお問い合わせをメニューから開けるようにしました。資料一覧には論文や古典の件数を表示しました。運営者の開業年月は2023年7月にそろえました。' },
   { date: '2026-10-18', label: 'PC・iPadの操作と記録・学習の流れを改善', href: '/learn', text: 'iPadのメニューや比較表、図を操作しやすくし、ツボの別の表記でも検索できるようにしました。講義は本文を読み、確認問題を解いて次へ進める流れに整えました。' },
   { date: '2026-10-18', label: '臨床メニューと演習の入口を再整理', href: '/clinical', text: '主訴別ガイドやツボの比較を開きやすくしました。演習の名前をそろえ、臨床演習の一覧と余白を整えました。' },
-  { date: '2026-10-18', label: '保存一覧・スマホメニュー・経穴辞典を整理', href: '/tsubo', text: '当時の保存一覧には最近の5件を表示しました。スマホのメニューをそろえ、ツボのページでは同じ操作のボタンを整理しました。' },
+  { date: '2026-10-18', label: '保存一覧・スマホメニュー・経穴辞典を整理', href: '/tsubo', retiredService: true, text: '当時の保存一覧には最近の5件を表示しました。スマホのメニューをそろえ、ツボのページでは同じ操作のボタンを整理しました。' },
   { date: '2026-10-15', label: '本文・図解・理解度チェックを改善', href: '/curriculum/lecture-qiblood-2', text: '重なる説明を整理し、概念の比較や短い例から考える問題へ見直しました。同じ節の図解と挿絵の重複を減らし、WHO原資料で確認した定義と合谷の位置には、確認範囲と日付を掲載しています。' },
   { date: "2026-10-15", label: "講義の学習と復習に集中する構成へ", href: "/learn/review", text: "国家試験向けの専用演習を終了し、講義の復習にまとめました。解き直したときの復習予定と類題からの復帰を改善し、再訪時の入口、用語説明の操作、図の読み方を整えました。" },
   { date: '2026-10-12', label: 'ページの重複を減らし、検索と配穴メモを改善', href: '/learn', text: '講義とツボの説明、学習案内、メニューを整理しました。用語を検索したときは、短い定義を先に読めるようにしました。' },
@@ -482,7 +486,7 @@ export const SITE_UPDATES: readonly {
   { date: '2026-10-03', label: '経穴の情報と操作', href: '/tsubo/li4', text: '合谷の位置が分かりやすいよう、図の目印と説明をそろえました。スマホでツボを比較したり復習したりしやすくしました。' },
   { date: SITE_REVISED_AT, label: '受診と施術の安全性', href: '/safety', text: '受診を急ぐ症状を読みやすくしました。図鑑はツボの目印と周りの構造を確認できる説明にしました。' },
   { date: SITE_REVISED_AT, label: '文献の照合', href: '/editorial-policy', text: '出典の誤りを直し、文献の題名・著者の確認と、本文のどこを参照したかを分けて示しました。' },
-  { date: SITE_REVISED_AT, label: 'ログイン・契約管理', href: '/auth/login', text: '当時の会員サービスでは、Googleでログインし、契約や支払いの状況を確認できるようにしました。' },
+  { date: SITE_REVISED_AT, label: '当時のログイン・契約管理', retiredService: true, links: [{ href: '#membership-ended', label: '会員サービス終了のお知らせ' }], text: '当時の会員サービスでは、Googleでログインし、契約や支払いの状況を確認できるようにしました。' },
   { date: SITE_REVISED_AT, label: '検索・情報表示', href: '/tsubo/li4', text: 'ツボを別の書き方でも探せるようにしました。参照した文献を図鑑から直接開けるようにしました。' },
   { date: SITE_REVISED_AT, label: '学習・復習', href: '/learn/review#learning-review', text: '問題の内容を見直し、復習する問題の解説から講義や症例へ進みやすくしました。' },
   { date: SITE_REVISED_AT, label: '症例演習', href: '/simulator#case-training', text: '症例演習で、選んだ答えとその理由を別々に確かめられるようにしました。追加で確認したい情報も解説に示しました。' },

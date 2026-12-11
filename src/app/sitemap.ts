@@ -42,7 +42,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${baseUrl}${ACUPUNCTURE_RESEARCH.href}`, lastModified: new Date(ACUPUNCTURE_RESEARCH.revisedAt) },
     {
       url: `${baseUrl}/clinical`,
-      lastModified: new Date("2026-09-29"),
+      lastModified: new Date(PAGE_REVISIONS["/clinical"]),
     },
     {
       url: `${baseUrl}/learn/review`,
@@ -152,7 +152,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   const curriculumLessonPages: MetadataRoute.Sitemap = getLectureIndexGroups().flatMap(group => group.entries).map(lecture => ({
     url: baseUrl + lecture.href,
-    lastModified: new Date(lecture.href.startsWith("/learn/lectures/") ? READING_LECTURES_REVISED_AT : SITE_REVISED_AT),
+    lastModified: new Date(PAGE_REVISIONS[lecture.href]
+      ?? (lecture.href.startsWith("/learn/lectures/") ? READING_LECTURES_REVISED_AT : SITE_REVISED_AT)),
   }));
 
   // 全361経穴詳細ページ

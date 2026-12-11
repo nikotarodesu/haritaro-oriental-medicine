@@ -105,18 +105,24 @@ for (const unit of readingUnits) {
   for (const { lectureId, anchor } of unit.parts) {
     const original = getPublicLectureArticle(lectureId);
     const copy = revision.copy[lectureId];
-    assert.equal(copy?.length, original.sections.length, lectureId + ' keeps every existing section and figure position');
-    assert(copy.every(text => text != null), lectureId + ' uses edited prose in every section');
+    assert(copy?.length > 0 && copy.length <= original.sections.length, lectureId + ' edited prose targets existing sections');
     const edited = reviseLectureSections(original.sections, copy);
+    for (const [index, section] of original.sections.entries()) {
+      const replacement = copy[index];
+      const expected = replacement == null ? section.paragraphs : typeof replacement === 'string' ? [replacement] : replacement;
+      assert.equal(JSON.stringify(edited[index].paragraphs), JSON.stringify(expected), lectureId + ' keeps authored prose for each section');
+    }
     assert(edited.every(section => section.paragraphs.length && section.paragraphs.every(text => text.trim())), lectureId);
     assert.equal(JSON.stringify(edited.map(section => [section.heading, section.links])), JSON.stringify(original.sections.map(section => [section.heading, section.links])), lectureId);
     const html = renderToStaticMarkup(React.createElement(PublicLectureSections, { lectureId, sections: edited, partAnchor: anchor, unitHref: unit.href }));
     assert(html.includes(`id="${anchor}-diagram"`) && !html.includes('lecture-figure-details'), lectureId + ' primary figure is visible with its existing anchor');
-    const supporting = supportingLectureDiagrams[lectureId];
-    if (supporting) {
+    for (const supporting of supportingLectureDiagrams[lectureId] ?? []) {
       assert(edited[supporting.afterSection - 1], lectureId + ' supplemental figure has a section');
       const subsection = html.split(`id="${anchor}-section-${supporting.afterSection}"`)[1].split('</section>')[0];
-      assert(subsection.includes(`id="reading-figure-${supporting.anchor}"`) && subsection.includes(`data-study-illustration="${supporting.illustration}"`), lectureId + ' supporting SVG shown near its explanation');
+      assert(subsection.includes(`id="reading-figure-${supporting.anchor}"`), lectureId + ' supplemental figure is shown near its explanation');
+      if (supporting.illustration) {
+        assert(subsection.includes(`data-study-illustration="${supporting.illustration}"`), lectureId + ' supplemental figure includes its illustration');
+      }
     }
     before += original.lead.length + original.sections.flatMap(section => section.paragraphs).join('').length;
     after += edited.flatMap(section => section.paragraphs).join('').length;
@@ -141,6 +147,22 @@ for (const unit of readingUnits) {
   }
 }
 console.log(`Passed: ${readingUnits.length} consolidated lectures preserve section anchors, source links, a three-point recap, and all optional questions.`);
+
+const meridiansUnit = readingUnits.find(unit => unit.slug === 'meridians-and-points');
+const meridiansPart = meridiansUnit.parts[0];
+const meridiansSections = reviseLectureSections(
+  getPublicLectureArticle(meridiansPart.lectureId).sections,
+  readingUnitRevisions[meridiansUnit.slug].copy[meridiansPart.lectureId],
+);
+const meridiansMarkup = renderToStaticMarkup(React.createElement(PublicLectureSections, {
+  lectureId: meridiansPart.lectureId, sections: meridiansSections, partAnchor: meridiansPart.anchor, unitHref: meridiansUnit.href,
+}));
+const pointLocationHref = '/tsubo/li4#acupoint-diagram';
+const diagramExplanation = meridiansMarkup.split(`id="${meridiansPart.anchor}-section-2"`)[1].split('</section>')[0];
+assert(diagramExplanation.includes(`href="${pointLocationHref}"`), 'The section about looking up LI4 links directly to its atlas diagram');
+const pointLocationQuestion = getReadingUnitQuestions(meridiansUnit.slug).find(item => item.question.includes('合谷の場所'));
+assert.equal(pointLocationQuestion?.explanationLink?.href, pointLocationHref, 'The location question includes the same atlas link in its explanation');
+assert.equal(pointLocationQuestion.reviewHref, `#${meridiansPart.anchor}-section-2`, 'The atlas link preserves the jump back to the lecture');
 
 const origin = 'https://www.haritaro.jp';
 const legacyResponse = path => proxy(new NextRequest(new URL(path, origin)));

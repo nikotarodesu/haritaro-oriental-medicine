@@ -2,6 +2,7 @@
 
 import { useCurriculumProgress } from "@/contexts/CurriculumProgressContext";
 import type { ReadingUnitQuestion } from "@/data/publicLectures/readingUnitQuestions";
+import Link from "next/link";
 import { useRef, useState } from "react";
 
 export default function ReadingUnitCheck({ unitId, questions }: {
@@ -17,7 +18,7 @@ export default function ReadingUnitCheck({ unitId, questions }: {
 
 function ReadingQuestion({ question, number }: { question: ReadingUnitQuestion; number: number }) {
   const { isMounted, quizResults, saveQuizResult } = useCurriculumProgress();
-  const { id, options, correctIndex, explanation, reviewHref, reviewLabel } = question;
+  const { id, options, correctIndex, explanation, explanationLink, reviewHref, reviewLabel } = question;
   // An empty retry is distinct from the confirmed answer already in the history.
   const [draft, setDraft] = useState<number | null | undefined>(undefined);
   const saved = quizResults[id]?.userAnswerIndex;
@@ -26,6 +27,9 @@ function ReadingQuestion({ question, number }: { question: ReadingUnitQuestion; 
   const firstChoice = useRef<HTMLInputElement>(null);
   const feedback = useRef<HTMLDivElement>(null);
   const submitting = useRef(false);
+  const explanationAction = explanationLink && (
+    <Link href={explanationLink.href} className="ui-text-link inline-flex min-h-11 items-center">{explanationLink.label}</Link>
+  );
 
   function confirmAnswer() {
     if (!isMounted || typeof draft !== "number" || submitting.current) return;
@@ -86,6 +90,7 @@ function ReadingQuestion({ question, number }: { question: ReadingUnitQuestion; 
         )}
       </div>
       {confirmed && <div className="flex flex-wrap gap-x-4">
+        {explanationAction}
         {selected !== correctIndex && <a href={reviewHref} className="ui-text-link inline-flex min-h-11 items-center">{reviewLabel}</a>}
         <button type="button" onClick={retry} className="ui-text-link inline-flex min-h-11 items-center">もう一度解く</button>
       </div>}
@@ -93,6 +98,7 @@ function ReadingQuestion({ question, number }: { question: ReadingUnitQuestion; 
         <details className="lecture-check-fallback">
           <summary>答えと解説を見る</summary>
           <p>{options[correctIndex]}。{explanation}</p>
+          {explanationAction}
           <a href={reviewHref} className="ui-text-link inline-flex min-h-11 items-center">
             {reviewLabel}
           </a>

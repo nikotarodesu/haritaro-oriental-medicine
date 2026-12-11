@@ -37,3 +37,43 @@ export const symptomLookupTerms: Readonly<Partial<Record<string, readonly string
     '膝痛', '膝の痛み', '階段昇降', 'ひざの痛み', 'ひざのいたみ', '膝が痛い', 'ひざが痛い', 'ひざがいたい',
   ],
 };
+
+// Each phrase opens the existing guide's safety section. No symptom is classified here.
+export const symptomSafetySearch: Readonly<Partial<Record<string, { label: string; phrases: readonly string[] }>>> = {
+  'headache-stiff-neck': {
+    label: '頭痛',
+    phrases: [
+      '突然の頭痛', '突然頭痛', '突然の激しい頭痛', '突然激しい頭痛', '急な頭痛', '急な激しい頭痛',
+      '急に頭が痛い', '突然頭が痛い', 'あたまが急に痛い', '急にあたまがいたい', '激しい頭痛',
+      '頭痛が急に悪化', 'いつもと違う頭痛', '頭痛の受診の目安', '頭痛 受診の目安', '頭痛 受診',
+    ],
+  },
+  'stomach-fatigue': {
+    label: '腹痛',
+    phrases: [
+      '突然の腹痛', '突然の激しい腹痛', '突然激しい腹痛', '急な腹痛', '激しい腹痛',
+      '急にお腹が痛い', '急におなかがいたい', '腹痛の受診の目安', '腹痛 受診の目安', '腹痛 受診',
+    ],
+  },
+  'lower-back-pain-sciatica': {
+    label: '腰の痛み',
+    phrases: [
+      '腰痛で足に力が入らない', '腰痛で脚に力が入らない', '腰痛で尿が出ない', '腰痛で尿が出にくい',
+      '腰痛 尿が出ない', '腰痛 受診の目安', '腰痛の受診の目安', '腰痛 受診', '腰の痛み 受診',
+    ],
+  },
+  'eye-strain-fatigue': {
+    label: '目の痛み',
+    phrases: [
+      '急な目の痛み', '急に目が痛い', '急に目が強く痛む', '目が痛くて見え方が変わった',
+      '目の痛みの受診の目安', '目の痛み 受診の目安',
+    ],
+  },
+  'dizziness-tinnitus': {
+    label: 'めまい・聞こえ方の変化',
+    phrases: [
+      '急なめまい', '突然のめまい', 'めまいで歩けない', '急に聞こえにくい', '急に耳が聞こえにくい',
+      'めまいの受診の目安', 'めまい 受診の目安', 'めまい 受診',
+    ],
+  },
+};
