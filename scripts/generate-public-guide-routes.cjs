@@ -10,6 +10,7 @@ function generatePublicGuideRoutes() {
   const { CLINICAL_COMPLAINTS } = load('src/data/clinicalWorkflow');
   const { ACUPUNCTURE_RESEARCH_ARTICLES } = load('src/data/acupunctureResearch/index');
   const { ACUPUNCTURE_RESEARCH } = load('src/config/acupunctureLearning');
+  const { readingUnits } = load('src/data/publicLectures/readingUnitCatalog');
   const paths = (items, key, prefix) => {
     const slugs = items.map(item => item[key]);
     if (slugs.some(slug => typeof slug !== 'string' || !/^[a-z0-9-]{1,80}$/.test(slug)) || new Set(slugs).size !== slugs.length) {
@@ -21,6 +22,7 @@ function generatePublicGuideRoutes() {
     + '// Keep the analytics bundle small; do not import medical guide bodies here.\n'
     + `export const PUBLIC_SYMPTOM_PATHS = ${JSON.stringify(paths(SYMPTOMS, 'id', '/symptoms/'), null, 2)} as const;\n`
     + `export const PUBLIC_CLINICAL_GUIDE_PATHS = ${JSON.stringify(paths(CLINICAL_COMPLAINTS, 'slug', '/clinical/symptoms/'), null, 2)} as const;\n`
+    + `export const PUBLIC_READING_LECTURE_PATHS = ${JSON.stringify(paths(readingUnits, 'slug', '/learn/lectures/'), null, 2)} as const;\n`
     + `export const PUBLIC_RESEARCH_PATHS = ${JSON.stringify([
       ACUPUNCTURE_RESEARCH.href,
       ...paths(ACUPUNCTURE_RESEARCH_ARTICLES, 'slug', ACUPUNCTURE_RESEARCH.href + '/'),
@@ -34,7 +36,7 @@ if (require.main === module) {
     if (!fs.existsSync(target) || fs.readFileSync(target, 'utf8').replace(/\r\n/g, '\n') !== content) {
       throw new Error('Public guide routes are stale. Run npm run generate:guides.');
     }
-    console.log('Passed: analytics routes match the published symptom guides, clinical guides and research pages.');
+    console.log('Passed: analytics routes match the published symptom guides, clinical guides, lectures and research pages.');
   } else {
     fs.writeFileSync(target, content, 'utf8');
     console.log('Generated public guide routes.');

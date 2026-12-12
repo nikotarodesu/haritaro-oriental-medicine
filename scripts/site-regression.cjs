@@ -56,13 +56,16 @@ assert(detailed.st36.researchEvidence.findings.includes('マウス'));
 assert(detailed.pc6.researchEvidence.findings.includes('術後')); 
 for(const point of Object.values(detailed)) for(const source of point.researchEvidence?.sources || []) assert(!['23758253','26385317','24562388'].includes(source.pmid));
 const sitemap=load('src/app/sitemap').default();
+const {
+  CURRICULUM_EDITORIAL_REVISIONS, READABILITY_EDITORIAL_REVISIONS, NATURAL_JAPANESE_EDITORIAL_REVISIONS,
+  PAGE_REVISIONS, SITE_REVISED_AT, ATLAS_READABILITY_REVISED_AT,
+} = load('src/config/contentUpdates');
 const queryPages = sitemap.filter(page=>new URL(page.url).search);
 assert.equal(queryPages.length, 1, 'Only the independently described Gorou checker has a query canonical');
 assert.equal(queryPages[0].url, 'https://www.haritaro.jp/diagnosis?tab=gorou');
-assert.equal(queryPages[0].lastModified.toISOString().slice(0,10), '2026-11-25', 'Gorou has its own publication revision date');
+assert.equal(queryPages[0].lastModified.toISOString().slice(0,10), PAGE_REVISIONS['/diagnosis?tab=gorou'], 'Gorou has its own publication revision date');
 assert(!sitemap.some(page=>new URL(page.url).pathname==='/notes'));
 assert.equal(new Set(sitemap.map(page=>page.url)).size,sitemap.length);
-const { CURRICULUM_EDITORIAL_REVISIONS, READABILITY_EDITORIAL_REVISIONS, NATURAL_JAPANESE_EDITORIAL_REVISIONS } = load('src/config/contentUpdates');
 assert.equal(CURRICULUM_EDITORIAL_REVISIONS.length, 55);
 assert.equal(new Set(CURRICULUM_EDITORIAL_REVISIONS).size, 55);
 assert.equal(READABILITY_EDITORIAL_REVISIONS.length, 43);
@@ -71,35 +74,40 @@ for(const lectureId of READABILITY_EDITORIAL_REVISIONS) assert(lectureIds.has(le
 assert.equal(NATURAL_JAPANESE_EDITORIAL_REVISIONS.length, 93);
 assert.equal(new Set(NATURAL_JAPANESE_EDITORIAL_REVISIONS).size, 93);
 for(const lectureId of NATURAL_JAPANESE_EDITORIAL_REVISIONS) assert(lectureIds.has(lectureId), lectureId);
-const dateAt = pathname => sitemap.find(page=>new URL(page.url).pathname===pathname)?.lastModified.toISOString().slice(0,10);
+const sitemapDates = new Map(sitemap.map(page => {
+  const url = new URL(page.url);
+  return [url.pathname + url.search, page.lastModified.toISOString().slice(0, 10)];
+}));
+const dateAt = pathname => sitemapDates.get(pathname);
+const assertRevision = (pathname, publishedRevision = PAGE_REVISIONS[pathname]) => {
+  assert(publishedRevision, pathname + ' has a declared publication revision');
+  const newestRevision = [publishedRevision, PAGE_REVISIONS[pathname]].filter(Boolean).sort().at(-1);
+  assert.equal(dateAt(pathname), newestRevision, pathname + ' uses the most recent declared revision');
+};
 const { getPublicLectureSeries } = load('src/data/publicLectures/index');
-const { readingUnits } = load('src/data/publicLectures/readingUnits');
+const { readingUnits, READING_LECTURES_REVISED_AT } = load('src/data/publicLectures/readingUnits');
 for (const lectureId of lectureIds) {
-  const date = dateAt(`/curriculum/${lectureId}`);
-  assert.equal(date, getPublicLectureSeries(lectureId) === 'reading' ? undefined : '2026-12-02', lectureId);
+  const route = `/curriculum/${lectureId}`;
+  if (getPublicLectureSeries(lectureId) === 'reading') assert(!sitemapDates.has(route), lectureId + ' redirects to the consolidated reading syllabus');
+  else assertRevision(route, SITE_REVISED_AT);
 }
-for (const unit of readingUnits) assert.equal(dateAt(unit.href), '2026-12-02', unit.href);
-for (const path of ['/learn', '/curriculum', '/articles', '/learn/acupuncture/research']) {
-  assert.equal(dateAt(path), '2026-12-02', path);
-}
+for (const unit of readingUnits) assertRevision(unit.href, READING_LECTURES_REVISED_AT);
+for (const path of ['/learn', '/articles', '/learn/acupuncture/research']) assertRevision(path);
+assert(!sitemapDates.has('/curriculum'), 'The former syllabus index redirects to /learn');
 const { KEY_POINT_TYPES_GUIDE } = load('src/data/tsubo/keyPointTypes');
-const { EXTRA_POINTS, EXTRA_POINTS_PATH } = load('src/data/tsubo/extraPoints');
+const { EXTRA_POINTS, EXTRA_POINTS_PATH, EXTRA_POINTS_REVISED_AT } = load('src/data/tsubo/extraPoints');
 const { ALL_ACUPOINTS } = load('src/data/tsubo/index');
-const { TRADITIONAL_SYMPTOMS } = load('src/data/tsubo/atlas/traditionalSymptomIndex');
+const { TRADITIONAL_SYMPTOM_PAGES, CONSOLIDATED_SYMPTOMS } = load('src/data/tsubo/atlas/traditionalSymptomIndex');
 const { ACUPOINT_PAIRS_PATH, featuredPairs, featuredPairPreview } = load('src/data/tsubo/atlas/featuredPairs');
 const { ATLAS_POINT_MARKERS } = load('src/data/tsubo/atlas/markers');
 const { ATLAS_ARTICLES } = load('src/data/tsubo/atlas/articles');
 for (const pathname of [
   KEY_POINT_TYPES_GUIDE, '/tsubo/basics/bone-cun', '/tsubo/compare', ACUPOINT_PAIRS_PATH, '/tsubo/names', '/tsubo/practice',
-  ...TRADITIONAL_SYMPTOMS.map(group => group.href),
-  EXTRA_POINTS_PATH, ...EXTRA_POINTS.map(point => point.href),
-]) assert.equal(dateAt(pathname), '2026-12-02', pathname);
-// 2026-12-05 の監査対応で実際に変更した経穴（薄い34穴の底上げ＋主要6穴の押すブロック）だけは新しい日付。
-const { POINT_GUIDES } = load('src/data/tsubo/pointGuides');
-const revisedPointCodes = new Set([...Object.keys(POINT_GUIDES), 'st36', 'li4', 'pc6', 'sp6', 'cv12', 'gv20']);
-for (const point of ALL_ACUPOINTS) {
-  assert.equal(dateAt('/tsubo/' + point.codeLower), revisedPointCodes.has(point.codeLower) ? '2026-12-05' : '2026-12-02', '/tsubo/' + point.codeLower);
-}
+]) assertRevision(pathname);
+for (const { href } of TRADITIONAL_SYMPTOM_PAGES) assertRevision(href, ATLAS_READABILITY_REVISED_AT);
+for (const { slug } of CONSOLIDATED_SYMPTOMS) assert(!sitemapDates.has('/tsubo/symptoms/' + slug), slug + ' redirects to the symptom index');
+for (const pathname of [EXTRA_POINTS_PATH, ...EXTRA_POINTS.map(point => point.href)]) assertRevision(pathname, EXTRA_POINTS_REVISED_AT);
+for (const point of ALL_ACUPOINTS) assertRevision('/tsubo/' + point.codeLower, ATLAS_READABILITY_REVISED_AT);
 assert.equal(featuredPairPreview.length, 4);
 assert(featuredPairs.length > featuredPairPreview.length, 'The directory includes more examples than the atlas preview');
 assert.equal(new Set(featuredPairs.map(pair => pair.id)).size, featuredPairs.length, 'Pair anchors are unique');
@@ -114,57 +122,33 @@ for (const pair of featuredPairs) {
   if (pair.limits) assert(!pair.details.some(detail => detail.text.includes(pair.limits)), pair.id + ' does not repeat the same limit in its methods');
 }
 const { KIKEI_VESSELS } = load('src/data/kikeiData');
-const revisedThisRound = new Set([
-  '/clinical',
-  '/learn/essentials', '/learn/review',
-  '/updates',
-]);
-for (const pathname of revisedThisRound) assert.equal(dateAt(pathname), '2026-11-27', pathname);
 const { SYMPTOMS } = load('src/data/symptomData');
-for (const pathname of ['/diagnosis']) {
-  assert.equal(dateAt(pathname), '2026-11-26', pathname);
-}
-for (const pathname of [
-  '/simulator', '/safety', '/practice/haiketsu',
-]) assert.equal(dateAt(pathname), '2026-11-25', pathname);
-// 2026-12-05 の監査対応（前回＋SEO/GEO）で実際に変更したページ群。
+const { SYMPTOM_GUIDES_REVISED_AT } = load('src/utils/symptomGuidePaths');
 const { CLINICAL_CASES } = load('src/data/clinicalCasesData');
-const { ACUPUNCTURE_GUIDE } = load('src/config/acupunctureLearning');
+const { ACUPUNCTURE_GUIDE, ACUPUNCTURE_RESEARCH, acupunctureResearchHref } = load('src/config/acupunctureLearning');
 for (const pathname of [
   '/', '/about', '/glossary', '/library', '/symptoms', '/tsubo', '/cases', '/kikei',
-  ACUPUNCTURE_GUIDE.href,
-  ...SYMPTOMS.map(guide => '/symptoms/' + guide.id),
+  '/clinical', '/learn/essentials', '/learn/review', '/updates', '/diagnosis',
+  '/simulator', '/safety', '/practice/haiketsu',
   ...['shoulder', 'back', 'headache', 'sleep', 'digestion', 'fatigue'].map(slug => '/clinical/symptoms/' + slug),
   ...CLINICAL_CASES.map(clinicalCase => '/cases/' + clinicalCase.id),
   ...KIKEI_VESSELS.map(vessel => '/kikei/' + vessel.slug),
-]) assert.equal(dateAt(pathname), '2026-12-05', pathname);
-const { acupunctureResearchHref } = load('src/config/acupunctureLearning');
+]) assertRevision(pathname);
+assertRevision(ACUPUNCTURE_GUIDE.href, ACUPUNCTURE_GUIDE.revisedAt);
+for (const guide of SYMPTOMS) assertRevision('/symptoms/' + guide.id, SYMPTOM_GUIDES_REVISED_AT);
 const { ACUPUNCTURE_RESEARCH_ARTICLES } = load('src/data/acupunctureResearch');
 for (const article of ACUPUNCTURE_RESEARCH_ARTICLES) {
   const route = acupunctureResearchHref(article.slug);
   const knownSources = new Set(article.sources.map(source => source.id));
-  assert.equal(dateAt(route), '2026-12-02', route + ' sitemap revision');
+  assertRevision(route, ACUPUNCTURE_RESEARCH.revisedAt);
   assert.equal(knownSources.size, article.sources.length, route + ' source IDs are unique');
   assert(article.sources.every(source => new URL(source.url).protocol === 'https:' && source.scope), route + ' direct sources and their scope');
   assert(article.sections.every(section => (section.sources.length > 0 || section.exercise) && section.sources.every(id => knownSources.has(id))), route + ' evidence sections cite originals and uncovered fictional exercises stay distinct');
 }
 assert(!sitemap.some(page => ['/pricing','/notes','/auth/login','/account/subscription'].includes(new URL(page.url).pathname)), 'Retired services are no longer indexable sitemap destinations');
-assert(!sitemap.some(page => new URL(page.url).pathname === '/learn/courses'), 'The merged course index redirects to the learning home instead of appearing in the sitemap');
+assert(![...sitemapDates.keys()].some(path => /^\/learn\/courses(?:\/|$)/.test(path)), 'Retired course URLs are excluded from the sitemap');
 assert(!sitemap.some(page => new URL(page.url).pathname === '/kokushi'), 'The retired exam landing page is no longer an indexable sitemap destination');
 for(const article of ARTICLES) assert.equal(sitemap.find(page=>new URL(page.url).pathname===`/articles/${article.id}`).lastModified.toISOString().slice(0,10),article.updatedAt);
-const { LEARNING_COURSES, getCourseProgress } = load('src/data/learningCourses');
-const { CURRICULUM_TOTAL_CHAPTERS } = load('src/data/curriculumOutline');
-assert.equal(new Set(LEARNING_COURSES.map(course=>course.slug)).size, CURRICULUM_TOTAL_CHAPTERS);
-for (const course of LEARNING_COURSES) {
- assert.equal(dateAt(`/learn/courses/${course.slug}`), '2026-11-25', course.slug + ' actual revision date');
- assert(sitemap.some(page=>page.url===`https://www.haritaro.jp/learn/courses/${course.slug}`),course.slug+' sitemap');
- assert(course.steps.every(step=>lectureIds.has(step.lectureId) && CURRICULUM_QUIZZES[step.lectureId]),course.slug+' live lesson and quiz');
- const complete=Object.fromEntries(course.steps.map(step=>[step.lectureId,'2026-10-03']));
- assert(getCourseProgress(course,complete).finished,course.slug+' completed');
- assert.equal(getCourseProgress(course,{},'unrelated-lecture').nextStep.lectureId,course.steps[0].lectureId,course.slug+' isolated resume');
- const undone={...complete}; delete undone[course.steps[1].lectureId];
- assert.equal(getCourseProgress(course,undone).nextStep.lectureId,course.steps[1].lectureId,course.slug+' completion removal');
-}
 const { LEARNING_DISCOVERY } = load('src/data/learningDiscovery');
 for(const item of LEARNING_DISCOVERY) assert(item.articleId ? ARTICLES.some(article=>article.id===item.articleId) : lectureIds.has(item.lectureId),item.id+' question target');
 const { sanitizeAnalyticsParams } = load('src/utils/analytics');

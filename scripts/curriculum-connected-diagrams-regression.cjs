@@ -3,6 +3,7 @@ const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
 const vm = require('node:vm');
+const { createRequire } = require('node:module');
 const ts = require('typescript');
 const React = require('react');
 const { renderToStaticMarkup } = require('react-dom/server');
@@ -23,7 +24,7 @@ const cases = [
     diagram: 'pathomechanism-pathogen-invasion', lecture: 'lecture-pathomechanism-7',
     buttons: 3, caption: '必ずこの順に進む悪化段階ではありません',
     forbidden: /葛根湯|麻黄湯|小柴胡湯|防壁.*突破|器質化|自律神経.*プログラム/,
-    required: ['記録する事実', 'まだ分からないこと', '六つの分類'],
+    required: ['記録する事実', 'まだ分からないこと', '六つの分類', '表・半表半裏・裏への振り分け'],
     panels: ['実際の皮膚から病原体が侵入したことを意味しません', '自律神経の異常や身体の中間層と一対一に対応する用語ではありません', '器質的な損傷、重症度'],
   },
   {
@@ -45,14 +46,32 @@ const cases = [
 ];
 
 function loadComponent(file, hookReact = React) {
-  const absolute = path.join(root, file);
-  const code = ts.transpileModule(fs.readFileSync(absolute, 'utf8'), {
-    fileName: absolute,
-    compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2022, jsx: ts.JsxEmit.ReactJSX },
-  }).outputText;
-  const exports = {};
-  vm.runInNewContext(code, { exports, require: id => id === 'react' ? hookReact : require(id) }, { filename: absolute });
-  return exports.default;
+  const cache = new Map();
+
+  function load(candidate) {
+    const filename = path.extname(candidate) ? candidate : [candidate + '.ts', candidate + '.tsx'].find(fs.existsSync);
+    assert(filename, `Cannot resolve component module ${candidate}`);
+    if (cache.has(filename)) return cache.get(filename).exports;
+
+    const componentModule = { exports: {} };
+    cache.set(filename, componentModule);
+    const code = ts.transpileModule(fs.readFileSync(filename, 'utf8'), {
+      fileName: filename,
+      compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2022, jsx: ts.JsxEmit.ReactJSX },
+    }).outputText;
+    const requirePackage = createRequire(filename);
+    function localRequire(id) {
+      if (id === 'react') return hookReact;
+      if (id.startsWith('@/')) return load(path.resolve(root, 'src', id.slice(2)));
+      if (id.startsWith('.')) return load(path.resolve(path.dirname(filename), id));
+      return requirePackage(id);
+    }
+
+    vm.runInNewContext(code, { module: componentModule, exports: componentModule.exports, require: localRequire }, { filename });
+    return componentModule.exports;
+  }
+
+  return load(path.resolve(root, file)).default;
 }
 
 function buttonsIn(element) {

@@ -4,6 +4,8 @@ const fs = require('node:fs');
 const path = require('node:path');
 const vm = require('node:vm');
 const ts = require('typescript');
+const { createDataLoader } = require('./data-loader.cjs');
+const load = createDataLoader();
 
 function nodes(node) {
   if (!node || typeof node !== 'object') return [];
@@ -39,6 +41,8 @@ function client(relative, overrides = {}, location = { hash: '', search: '' }) {
       if (id === 'react') return react;
       if (id === 'next/navigation') return { useRouter: () => ({ push: href => pushes.push(href) }) };
       if (id === 'next/link' || id.startsWith('@/components/')) return Empty;
+      if (id.startsWith('@/')) return load('src/' + id.slice(2));
+      if (id.startsWith('.')) return load(path.resolve(path.dirname(file), id));
       return require(id);
     } }, { filename: file });
   const api = {

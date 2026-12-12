@@ -52,7 +52,7 @@ export default function LearnGuidePage() {
 
       <section aria-labelledby="exercise-topics" className={styles.contents}>
         <h2 id="exercise-topics" className="reader-section-title">演習の目次（解く）</h2>
-        <PublicLectureIndex expandAll excludeHrefs={readingUnits.map(unit => unit.href)} />
+        <PublicLectureIndex expandAll separateChapterAnchors excludeHrefs={readingUnits.map(unit => unit.href)} />
       </section>
 
       <section aria-labelledby="mini-case-topics" className="space-y-4">

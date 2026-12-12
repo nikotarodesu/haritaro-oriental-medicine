@@ -83,7 +83,8 @@ for (const id of Array.from({ length: 8 }, (_, index) => `lecture-yinyang-${inde
     const reference = lecture.references.find(ref => typeof ref === 'object' && ref.id === referenceId);
     assert.equal(reference?.bibliographyStatus, 'unverified', `${id}: unchecked edition must be visible`);
     assert.equal(reference.claimsStatus, 'needs-review');
-    assert.match(reference.note, /未完了|未確認/);
+    assert.match(reference.note, /未完了|未確認|確認が済んでいません/, `${id}: the source note must disclose incomplete verification`);
+    assert.match(reference.note, /(?:実証した|確認済みの)資料としては扱いません/, `${id}: the scope of the unverified reference must be explicit`);
     assert(!/完全収録/.test(reference.note));
   }
   assert.equal(quizzes[id].questions.length, 3, `${id}: preserve learning progress`);
@@ -111,13 +112,13 @@ for (const id of quotationIds) {
     assert.match(quote.edition, /1601年.*趙文炳/);
     assert.match(quote.sourceUrl, /NCL-06063_.+\.pdf#page=156$/);
     assert.match(quote.page, /156ページ目・見開き右側/);
-    assert.match(quote.limitation, /この版の画像/);
+    assert.match(quote.limitation, /^引用はこの版の画像に基づきます/, `${id}: the visible note scopes the facsimile check to this quotation and edition`);
     assert.match(quote.text, /面口合谷收/);
   } else {
     assert.equal(quote.verificationScope, 'electronic_text', `${id}: do not claim image or all-edition verification`);
     assert.match(quote.limitation, /電子本文/, `${id}: the visible note identifies the electronic source`);
+    assert.match(quote.limitation, /該当箇所|この箇所|引用した箇所|一文/, `${id}: the visible note scopes verification to the quoted passage`);
   }
-  assert.match(quote.limitation, /該当箇所|この箇所|引用した箇所|一文/, `${id}: the visible note scopes verification to the quoted passage`);
   assert.match(quote.checkedAt, /^\d{4}-\d{2}-\d{2}$/);
   assert.equal(published.originalPublicationStatus, 'withheld_pending_verification');
 }

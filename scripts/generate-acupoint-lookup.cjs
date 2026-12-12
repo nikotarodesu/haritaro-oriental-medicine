@@ -14,6 +14,6 @@ const rows = ACUPOINTS_MASTER.map(({ legacyId, name, code, codeLower, meridianSh
 const content = '// Generated from the public acupoint catalog. Run generate-acupoint-lookup.cjs after changes.\nexport const ACUPOINT_LOOKUP = ' + JSON.stringify(rows, null, 2) + ' as const;\n';
 const file = path.join(root, 'src/data/acupointLookup.ts');
 if (process.argv.includes('--check')) {
-  if (!fs.existsSync(file) || fs.readFileSync(file, 'utf8') !== content) throw new Error('Acupoint lookup is stale');
+  if (!fs.existsSync(file) || fs.readFileSync(file, 'utf8').replace(/\r\n/g, '\n') !== content) throw new Error('Acupoint lookup is stale');
 } else fs.writeFileSync(file, content);
 console.log(`Public acupoint lookup: ${rows.length} points, position and identity fields only.`);

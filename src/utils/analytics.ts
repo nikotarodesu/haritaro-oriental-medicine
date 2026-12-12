@@ -1,4 +1,4 @@
-import { PUBLIC_CLINICAL_GUIDE_PATHS, PUBLIC_RESEARCH_PATHS, PUBLIC_SYMPTOM_PATHS } from '@/config/publicGuideRoutes';
+import { PUBLIC_CLINICAL_GUIDE_PATHS, PUBLIC_READING_LECTURE_PATHS, PUBLIC_RESEARCH_PATHS, PUBLIC_SYMPTOM_PATHS } from '@/config/publicGuideRoutes';
 import { SUBSCRIPTION_CONFIG } from '@/config/subscription';
 import { whoAtlasPages } from '@/data/tsubo/atlas/whoAtlasPages';
 import { EXTRA_POINTS } from '@/data/tsubo/extraPoints';
@@ -93,6 +93,7 @@ export function sanitizeAnalyticsParams(params: AnalyticsEventParams = {}): Reco
 }
 
 const EXTRA_POINT_PATHS = new Set<string>(EXTRA_POINTS.map(point => point.href));
+const READING_LECTURE_PATHS = new Set<string>(PUBLIC_READING_LECTURE_PATHS);
 const PUBLIC_PAGES = new Set([
   "/", "/about", "/contact", "/editorial-policy", "/clinical", "/diagnosis", "/articles",
   "/cases", "/curriculum", "/kikei", "/glossary", "/learn/review", "/pricing", "/tsubo",
@@ -101,6 +102,7 @@ const PUBLIC_PAGES = new Set([
   "/terms", "/safety", "/symptoms", "/privacy", "/updates", "/search",
   "/checkout/complete",
   ...PUBLIC_SYMPTOM_PATHS, ...PUBLIC_CLINICAL_GUIDE_PATHS, ...PUBLIC_RESEARCH_PATHS,
+  ...READING_LECTURE_PATHS,
   ...EXTRA_POINT_PATHS,
 ]);
 const PUBLIC_DETAIL = /^\/(?:articles|cases|curriculum|kikei|tsubo)\/[a-z0-9-]{1,80}$/i;
@@ -357,7 +359,9 @@ const LEARNING_ACTIONS = new Set<AnalyticsEventName>([
 export function trackLearningPageView(pathname: string): void {
   const path = publicAnalyticsPath(pathname);
   if (!path) return;
-  if (/^\/curriculum\/lecture-[a-z0-9-]+$/i.test(path)) trackEvent("lecture_view", { lecture_id: path.split("/").at(-1)! });
+  if (READING_LECTURE_PATHS.has(path) || /^\/curriculum\/lecture-[a-z0-9-]+$/i.test(path)) {
+    trackEvent("lecture_view", { lecture_id: path.split("/").at(-1)! });
+  }
   if (/^\/articles\/[a-z0-9-]+$/i.test(path)) trackEvent("article_view", { article_id: path.split("/").at(-1)! });
 }
 

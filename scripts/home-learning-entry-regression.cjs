@@ -8,7 +8,6 @@ const React = require('react');
 const { renderToStaticMarkup } = require('react-dom/server');
 const root = path.resolve(__dirname, '..');
 const cache = new Map();
-let lastVisitedLectureId = null;
 function load(name) {
   const base = path.resolve(root, name);
   const file = [base + '.ts', base + '.tsx', path.join(base, 'index.ts')].find(candidate => fs.existsSync(candidate));
@@ -26,7 +25,6 @@ function load(name) {
     if (id.endsWith('.module.css')) return { __esModule: true, default: new Proxy({}, { get: (_, name) => String(name) }) };
     if (id === 'next/link') return { __esModule: true, default: props => React.createElement('a', { href: props.href, className: props.className }, props.children) };
     if (id === '@/components/design/PageIntro') return { __esModule: true, default: ({ title, children }) => React.createElement('header', null, title, children) };
-    if (id === '@/contexts/CurriculumProgressContext') return { useCurriculumProgress: () => ({ isMounted: true, lastVisitedLectureId }) };
     if (id === '@/utils/analytics') return { trackEvent() {} };
     if (id.startsWith('@/')) return load('src/' + id.slice(2));
     if (id.startsWith('.')) return load(path.resolve(path.dirname(file), id));
@@ -34,21 +32,6 @@ function load(name) {
   } }, { filename: file });
   return exports;
 }
-const { getHomeLearningEntry: entry } = load('src/utils/homeLearningEntry');
-const { LEARNING_COURSES } = load('src/data/learningCourses');
-const lectures = [...LEARNING_COURSES.flatMap(course => course.steps.map(step => ({ id: step.lectureId, title: step.title }))), { id: 'lecture-diagnosis-1', title: '四診' }];
-assert.equal(entry(lectures, {}, null).href, '/learn/courses/oriental-medicine-introduction');
-assert.equal(entry(lectures, {}, null).started, false);
-assert.equal(entry(lectures, {}, 'lecture-yinyang-2').href, '/curriculum/lecture-yinyang-2?course=yinyang-foundations');
-assert.equal(entry(lectures, { 'lecture-yinyang-1': true, 'lecture-yinyang-2': true }, 'lecture-yinyang-2').href, '/curriculum/lecture-yinyang-3?course=yinyang-foundations');
-const diagnosisCourse = LEARNING_COURSES.find(course => course.seriesId === 'diagnosis');
-assert.equal(entry(lectures, {}, 'lecture-diagnosis-1').href, `/curriculum/lecture-diagnosis-1?course=${diagnosisCourse.slug}`);
-assert.equal(entry([...lectures, { id: 'lecture-yinyang-5', title: '各論' }], {}, 'lecture-yinyang-5').href, '/curriculum/lecture-yinyang-5');
-assert(!entry(lectures, {}, 'https://invalid.example').href.includes('invalid'));
-const complete = Object.fromEntries(lectures.map(lecture => [lecture.id, true]));
-assert.equal(entry(lectures, complete, 'lecture-yinyang-4').href, '/learn#learning-course-list');
-
-
 const home = renderToStaticMarkup(React.createElement(load('src/app/page').default));
 assert.match(home, /role="search"/);
 assert.match(home, /action="\/search"/);
@@ -59,12 +42,12 @@ for (const [[href, name], action] of destinationPairs.map((pair, index) => [pair
   const card = homeActions.split('</li>').find(item => item.includes(`href="${href}"`));
   assert(card?.includes(action) && card.includes('<svg'), `${name} is reachable through its illustrated homepage action`);
 }
-assert(home.includes('href="/symptoms"'));
+assert.match(home, /aria-label="気になる症状から探す"[^>]*>.*?href="\/symptoms\/headache-stiff-neck"/);
 assert.doesNotMatch(home, />\s*知\s*</);
 assert.match(home, /<h1[^>]*><span>東洋医学を、<\/span><span>図から学ぶ。<\/span><\/h1>/);
 assert(home.includes('href="/learn/acupuncture"'), 'The acupuncture guide remains available from home');
-assert(home.indexOf('role="search"') < home.indexOf('href="/symptoms"'));
-assert(home.indexOf('href="/symptoms"') < home.indexOf('class="platform-series-grid"'), 'The general guide follows search and precedes the learning paths');
+assert(home.indexOf('role="search"') < home.indexOf('href="/symptoms/headache-stiff-neck"'));
+assert(home.indexOf('href="/symptoms/headache-stiff-neck"') < home.indexOf('class="platform-series-grid"'), 'The general guide follows search and precedes the learning paths');
 const figure = home.match(/<a[^>]+href="\/tsubo\/li4#acupoint-diagram"[^>]*>[\s\S]*?<\/a>/)?.[0];
 assert(figure?.includes('hegu-ink.webp') && figure.includes('platform-hand-point'), 'The cover links the marked hand illustration to the position diagram');
 for (const [code, name, reading] of [['st36', '足三里', 'あしさんり'], ['pc6', '内関', 'ないかん'], ['lr3', '太衝', 'たいしょう']]) {
@@ -75,7 +58,7 @@ for (const [code, name, reading] of [['st36', '足三里', 'あしさんり'], [
 assert(home.indexOf(figure) < home.indexOf('role="search"'), 'The featured hand opens the homepage before search and the learning paths');
 const collection = JSON.parse(home.match(/<script type="application\/ld\+json">(.*?)<\/script>/)[1]);
 assert.equal(collection.name, '東洋医学を学ぶ');
-assert.match(home, /全361穴の図鑑・講義・模擬症例/);
+for (const service of ['361のツボ', '講義', '模擬症例']) assert(collection.description.includes(service));
 assert.equal(collection.description, load('src/config/series').PLATFORM_DESCRIPTION, 'The collection keeps the existing site description');
 assert.equal(collection.isPartOf['@id'], 'https://www.haritaro.jp/#website');
 assert.deepEqual(collection.mainEntity.itemListElement.map(item => [new URL(item.url).pathname, item.name]), destinationPairs);
@@ -86,22 +69,10 @@ const reading = renderToStaticMarkup(React.createElement(load('src/app/learn/pag
 const { getPublicLectureGroups } = load('src/data/publicLectures');
 const { readingUnits, getLectureIndexGroups, readingPartHref, readingLinkHref } = load('src/data/publicLectures/readingUnits');
 const { readingLectureMerges } = load('src/data/publicLectures/readingLectureMerges');
-for (const href of [readingUnits[0].href, '/learn/essentials', '/diagnosis', '/articles', '/curriculum']) assert(reading.includes('href="' + href + '"'), href);
-const ReadingStart = load('src/components/curriculum/PublicReadingStart').default;
-assert.match(reading, /第1講を読む/);
-const chooseLectureLabel = `全${readingUnits.length}講から選ぶ`;
-assert(reading.includes('href="#learn-courses-heading"') && reading.includes('id="learn-courses-heading"'));
-assert(reading.indexOf('第1講を読む') < reading.indexOf(chooseLectureLabel));
-assert(reading.indexOf(chooseLectureLabel) < reading.indexOf('要点を図で見る'));
-assert(reading.includes('疲れを例に、東洋医学の見立てを学ぶ'));
-assert(reading.includes('href="/learn/review"') && reading.includes('確認問題と復習'));
-assert(reading.includes('講義・読み物・演習の全目次'));
-lastVisitedLectureId = 'lecture-diagnosis-4';
-const resumedReading = renderToStaticMarkup(React.createElement(ReadingStart, { firstHref: readingUnits[0].href }));
-assert(resumedReading.includes('href="' + readingPartHref(lastVisitedLectureId) + '"') && resumedReading.includes('続きから読む'));
-lastVisitedLectureId = 'unknown-lecture';
-assert.match(renderToStaticMarkup(React.createElement(ReadingStart, { firstHref: readingUnits[0].href })), /第1講を読む/);
-lastVisitedLectureId = null;
+for (const href of [readingUnits[0].href, '/learn/acupuncture', '/diagnosis', '/articles', '/clinical']) assert(reading.includes('href="' + href + '"'), href);
+assert.match(reading, /初めての方は「はじめての鍼灸」から/);
+assert(reading.includes(`全${readingUnits.length}講`) && reading.includes('要点まとめと確認問題'));
+assert(!reading.includes('href="/curriculum"') && !reading.includes('href="/learn/courses'));
 const readingChapters = getLectureIndexGroups('reading');
 const sourceChapters = getPublicLectureGroups('reading');
 const readingOrder = readingChapters.flatMap(group => group.entries.map(entry => entry.href));
@@ -113,7 +84,6 @@ for (const [former, current] of readingLectureMerges) {
 assert.equal(readingOrder.join('|'), readingUnits.map(unit => unit.href).join('|'));
 assert.equal(new Set(readingOrder).size, readingOrder.length);
 for (const href of readingOrder) assert(reading.includes(`href="${href}"`), href);
-assert(!reading.includes('href="/curriculum/lecture-'));
 for (const chapter of sourceChapters) {
   const contained = readingUnits.filter(unit => unit.chapter === chapter.id).flatMap(unit => unit.parts.map(part => part.lectureId));
   assert.equal([...contained].sort().join('|'), chapter.entries.map(entry => entry.id).sort().join('|'), chapter.id + ' contains each original part once');
@@ -125,13 +95,19 @@ for (const unit of readingUnits) {
   }
 }
 const contentsStart = reading.indexOf('<section id="learn-courses-heading"');
-const contentsEnd = reading.indexOf('id="oriental-reading"', contentsStart);
+const contentsEnd = reading.indexOf('aria-labelledby="exercise-topics"', contentsStart);
 assert(contentsStart >= 0 && contentsEnd > contentsStart, 'Lecture contents are the first group after the introduction');
 const contents = reading.slice(contentsStart, contentsEnd);
 assert.equal((reading.match(/id="learn-courses-heading"/g) || []).length, 1, 'The hub has one lecture index');
-assert(reading.includes('href="#learn-courses-heading"'), 'The introduction links to the index');
 assert(contents.includes('id="learning-path-title"') && contents.includes('id="reading-topics"'), 'Existing lecture index bookmarks reach the same section');
-assert(contents.includes('id="learn-yin-yang-example"'), 'The illustrated example remains with the lecture index');
+assert(!contents.includes('href="/curriculum/lecture-'), 'The reading index uses the consolidated URLs; original exercise addresses have their own index');
+const exerciseEnd = reading.indexOf('aria-labelledby="mini-case-topics"', contentsEnd);
+assert(exerciseEnd > contentsEnd, 'The exercise index precedes the mini cases');
+const exercises = reading.slice(contentsEnd, exerciseEnd);
+const exerciseOrder = getLectureIndexGroups().flatMap(group => group.entries).map(entry => entry.href).filter(href => !readingOrder.includes(href));
+assert(exerciseOrder.length > 0);
+const exerciseLinks = Array.from(exercises.matchAll(/href="([^"]+)"/g), match => match[1]);
+assert.equal(exerciseLinks.join('|'), exerciseOrder.join('|'), 'The exercise section links every original exercise once');
 const chapterAnchors = Array.from(contents.matchAll(/<section id="chapter-([^"]+)"/g), match => match[1]);
 assert.equal(chapterAnchors.join('|'), readingChapters.map(chapter => chapter.id).join('|'), 'All chapter anchors remain in the published order');
 const contentsLinks = Array.from(contents.matchAll(/href="(\/learn\/lectures\/[a-z0-9-]+)"/g), match => match[1]);
@@ -145,11 +121,10 @@ for (const chapter of readingChapters) {
     assert(row.startsWith('<a ') && row.endsWith('</a>') && !row.includes('<details'), chapter.id + ' is a direct link');
     assert(row.includes(`href="${lecture.href}"`) && row.includes(lecture.title) && row.includes(lecture.description), chapter.id + ' displays the lecture and its description');
   } else {
-    assert(row.startsWith('<details ') && row.includes('<summary>'), chapter.id + ' retains a native disclosure');
+    assert.match(row, /<h3[^>]*>.*<ul/, chapter.id + ' shows the chapter and all links immediately');
   }
 }
-assert(contents.includes('<section id="chapter-intro"><details class="reader-contents" open="">'), 'The first chapter shows its lectures before interaction');
-assert.equal((contents.match(/<details[^>]*\sopen=""/g) || []).length, 1, 'Other chapters can be opened when needed');
+assert(!contents.includes('<details'), 'Every reading chapter is visible without expanding a control');
 assert(!reading.includes('学習履歴を確認中') && !reading.includes('href="/notes"'));
 const essentials = renderToStaticMarkup(React.createElement(load('src/app/learn/essentials/page').default));
 const essentialTopics = [...essentials.matchAll(/<article[^>]*class="essentials-topic"[^>]*>/g)];

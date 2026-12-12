@@ -178,7 +178,7 @@ assert(button('最初の確認問題を解く'));
 assert(text(tree).includes('回答履歴はまだありません'));
 assert(!text(tree).includes('今日の復習：0問') && !text(tree).includes('間違えた問題：0問') && !text(tree).includes('前回の講義を読む'));
 assert(nodes(tree).some(node => node.type === Link && node.props.href === '/learn/lectures/getting-started' && text(node) === '第1講を読む'));
-assert(nodes(tree).some(node => node.type === Link && node.props.href === '/learn/courses/oriental-medicine-introduction#course-mini-case-intro'));
+assert(nodes(tree).some(node => node.type === Link && node.props.href === '/learn#course-mini-case-intro'));
 progress.revisedQuestionCount = 1;
 mount();
 assert(text(tree).includes('更新前に答えた問題が1問あります。以前の回答は採点に含めません。'));
@@ -186,7 +186,7 @@ assert(!text(tree).includes('回答履歴はまだありません'));
 progress.revisedQuestionCount = 0;
 progress.completedLectures = { 'lecture-yinyang-1': true }; progress.lastVisitedLectureId = 'lecture-yinyang-2'; mount();
 assert(!showsCaseReview(), 'Basic study remains focused on review and short examples');
-assert(nodes(tree).some(node => node.type === Link && node.props.href === '/learn/courses/yinyang-foundations#course-mini-case-yinyang'));
+assert(nodes(tree).some(node => node.type === Link && node.props.href === '/learn#course-mini-case-yinyang'));
 progress.completedLectures = { 'lecture-diagnosis-1': false }; progress.lastVisitedLectureId = null; mount();
 assert(!showsCaseReview(), 'An unchecked completion flag does not imply clinical study');
 for (const chapter of CURRICULUM_CHAPTERS_META.filter(chapter => ['stage-2', 'stage-3'].includes(chapter.stageId))) {

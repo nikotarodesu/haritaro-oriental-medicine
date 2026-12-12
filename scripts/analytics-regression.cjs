@@ -6,10 +6,12 @@ const vm = require('node:vm');
 const ts = require('typescript');
 const root = path.resolve(__dirname, '..');
 process.env.NEXT_PUBLIC_GA_ID='G-HARITARO123';
+const lecturePath = '/learn/lectures/yin-yang-basics';
+const lectureId = 'yin-yang-basics';
 const events = [];
 const storage = new Map();
 const windowStub = {
-  location: { origin: 'https://www.haritaro.jp', pathname: '/curriculum/lecture-yinyang-1', search: '?query=private', hash: '#patient' },
+  location: { origin: 'https://www.haritaro.jp', pathname: lecturePath, search: '?query=private', hash: '#patient' },
   localStorage: { getItem: key => storage.get(key) || null, setItem: (key, value) => storage.set(key, value) },
   sessionStorage: { getItem: key => storage.get(key) || null, setItem: (key, value) => storage.set(key, value) },
 };
@@ -24,7 +26,9 @@ assert.equal(publicAnalyticsPath('/auth/login#secret'), null);
 assert.equal(publicAnalyticsPath('/account/subscription'), null);
 assert.equal(publicAnalyticsPath('/api/contact'), null);
 assert.equal(publicAnalyticsPath('/unknown/patient-123'), null);
-assert.equal(publicAnalyticsPath('/learn/courses/yinyang-foundations?query=private#answer'), '/learn/courses/yinyang-foundations');
+assert.equal(publicAnalyticsPath('/learn/courses/yinyang-foundations?query=private#answer'), null);
+assert.equal(publicAnalyticsPath(lecturePath + '?query=private#answer'), lecturePath);
+assert.equal(publicAnalyticsPath('/learn/lectures/private-draft'), null);
 assert.equal(analyticsDocumentPath('/search', false), '/search', 'The bare search landing page can be measured');
 assert.equal(analyticsDocumentPath('/search', true), null, 'Query-bearing results are outside Google tag initialization');
 assert.equal(analyticsDocumentPath('/tsubo', true), null, 'The atlas search also accepts private search text');
@@ -40,9 +44,8 @@ assert.equal(analyticsReferrer('https://www.haritaro.jp/articles/example?query=p
 assert.equal(learningReturnGap('2026-10-01', '2026-10-02'), 1);
 assert.equal(learningReturnGap('2026-10-01', '2026-10-08'), 7);
 for (const previous of ['2026-10-02', '2026-09-24', '2026-10-03', '2026-02-30', 'private']) assert.equal(learningReturnGap(previous, '2026-10-02'), null);
-const safe = sanitizeAnalyticsParams({ course_id: 'yinyang-foundations', lecture_id: 'lecture-yinyang-1', score: 2, total: 3, passed: true, metric_value: 0.05, return_gap_days: 8, query: 'private', answers: 'private', patient_name: 'private', note: 'private', user_id: 'private' });
-assert.deepEqual(Object.keys(safe).sort(), ['course_id', 'lecture_id', 'metric_value', 'passed', 'score', 'total']);
-assert.equal(sanitizeAnalyticsParams({ course_id: 'patient-123' }).course_id, undefined);
+const safe = sanitizeAnalyticsParams({ course_id: 'yinyang-foundations', lecture_id: lectureId, score: 2, total: 3, passed: true, metric_value: 0.05, return_gap_days: 8, query: 'private', answers: 'private', patient_name: 'private', note: 'private', user_id: 'private' });
+assert.deepEqual(Object.keys(safe).sort(), ['lecture_id', 'metric_value', 'passed', 'score', 'total']);
 
 // Early actions retain only sanitized parameters until the Google tag is ready.
 trackEvent('search_submit', { placement: 'hero_quick_search', query: 'private' });
@@ -50,19 +53,22 @@ windowStub.gtag = (command, name, params) => events.push({ command, name, params
 flushAnalyticsEvents();
 assert.equal(events[0].name, 'search_submit');
 assert.equal(events[0].params.query, undefined);
-assert.equal(events[0].params.page_location, 'https://www.haritaro.jp/curriculum/lecture-yinyang-1');
+assert.equal(events[0].params.page_location, windowStub.location.origin + lecturePath);
 assert.equal(events[0].params.page_referrer, '');
 assert.equal(events[0].params.send_to,'G-HARITARO123');
 const previous = new Date(); previous.setDate(previous.getDate() - 1);
 storage.set('haritaro:analytics:learning-day:v1', `${previous.getFullYear()}-${String(previous.getMonth() + 1).padStart(2, '0')}-${String(previous.getDate()).padStart(2, '0')}`);
-trackEvent('quiz_start', { lecture_id: 'lecture-yinyang-1' });
-trackEvent('quiz_answer', { lecture_id: 'lecture-yinyang-1', passed: true, answers: 'private' });
-trackEvent('quiz_complete', { lecture_id: 'lecture-yinyang-1', total: 3, score: 2 });
+trackEvent('quiz_start', { lecture_id: lectureId });
+trackEvent('quiz_answer', { lecture_id: lectureId, passed: true, answers: 'private' });
+trackEvent('quiz_complete', { lecture_id: lectureId, total: 3, score: 2 });
 assert.equal(events.filter(event => event.name === 'learning_activity').length, 1);
 assert.equal(events.filter(event => event.name === 'learning_return_7d').length, 1);
 assert.equal(events.find(event => event.name === 'learning_return_7d').params.return_gap_days, 1);
-trackLearningPageView('/curriculum/lecture-yinyang-1');
-trackWebVital({ name: 'CLS', value: 0.05, rating: 'good', navigationType: 'navigate' }, '/curriculum/lecture-yinyang-1?patient=private');
+trackLearningPageView(lecturePath);
+assert.equal(events.at(-1).name, 'lecture_view');
+assert.equal(events.at(-1).params.lecture_id, lectureId);
+assert.equal(events.at(-1).params.page_path, lecturePath);
+trackWebVital({ name: 'CLS', value: 0.05, rating: 'good', navigationType: 'navigate' }, lecturePath + '?patient=private');
 assert.equal(events.at(-1).name, 'web_vital_cls_good');
 assert.equal(events.at(-1).params.value, 50);
 assert.equal(events.at(-1).params.metric_value, 0.05);

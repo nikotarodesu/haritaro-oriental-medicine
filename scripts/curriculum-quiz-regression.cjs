@@ -9,8 +9,6 @@ const { createDataLoader } = require('./data-loader.cjs');
 const root = path.resolve(__dirname, '..');
 const load = createDataLoader();
 const { CURRICULUM_QUIZZES } = load('src/data/curriculumQuizzes');
-const { LEARNING_COURSES } = load('src/data/learningCourses');
-const { resolveCourseJourney } = load('src/utils/courseJourney');
 const { shuffledIndices } = load('src/utils/learningReview');
 const quiz = CURRICULUM_QUIZZES['lecture-intro-1'];
 const sourceFile = path.join(root, 'src/components/InteractiveQuiz.tsx');
@@ -232,20 +230,16 @@ check('native and modified keyboard actions are preserved', () => {
   assert.equal(client.key('Enter', {}, true), false, 'An open glossary dialog does not trigger lecture navigation');
   assert.equal(client.pushes.length, 0);
 });
-check('course continuation, incomplete steps and final return use actual routing handlers', () => {
-  for (const course of LEARNING_COURSES) {
-    const first = course.steps[0].lectureId;
-    const ownQuiz = CURRICULUM_QUIZZES[first];
-    const client = harness({ quiz: ownQuiz, courseJourney: resolveCourseJourney(first, course.slug), nextLecture: { id: 'lecture-practice-1', title: '全講義順' } });
-    ownQuiz.questions.forEach(question => { client.choose(question, question.correctIndex); client.render(); });
-    client.button('コースの次のステップへ').props.onClick();
-    assert.equal(client.pushes[0], `/curriculum/${course.steps[1].lectureId}?course=${course.slug}`);
-    const last = course.steps.at(-1).lectureId, lastQuiz = CURRICULUM_QUIZZES[last];
-    const lastClient = harness({ quiz: lastQuiz, courseJourney: resolveCourseJourney(last, course.slug) }, { completedLectures: Object.fromEntries(course.steps.slice(0, -1).map(step => [step.lectureId, true])) });
-    lastQuiz.questions.forEach(question => { lastClient.choose(question, question.correctIndex); lastClient.render(); });
-    assert.equal(lastClient.key('Enter'), true);
-    assert.equal(lastClient.pushes[0], `/learn/courses/${course.slug}#course-next`);
-  }
+check('quiz continuation uses the next lesson or the consolidated learning index', () => {
+  const nextLecture = { id: 'lecture-practice-1', title: '続きの講義' };
+  const continued = harness({ quiz, nextLecture });
+  answerAll(continued);
+  continued.button('次のレッスンへ進む').props.onClick();
+  assert.equal(continued.pushes[0], '/curriculum/' + nextLecture.id);
+  const complete = harness({ quiz });
+  answerAll(complete);
+  complete.button('カリキュラム一覧へ').props.onClick();
+  assert.equal(complete.pushes[0], '/curriculum', 'The compatibility URL forwards to the learning index');
 });
 check('restored success does not falsely claim an unchecked lecture is recorded', () => {
   const client = harness({ quiz }, { quizResults: Object.fromEntries(quiz.questions.map(question => [question.id, { userAnswerIndex: question.correctIndex }])) });
@@ -323,4 +317,4 @@ check('every published lecture grades real option clicks for perfect and incorre
   }
 });
 if (failures.length) assert.fail(failures.join('\n'));
-console.log(`Passed: ${checks} actual quiz-handler flows, ${Object.keys(CURRICULUM_QUIZZES).length} lectures / ${questionGrades} option grades, ${LEARNING_COURSES.length} course routes, partial/final grading, retries, shuffle, pending batches, ready/reset isolation, native keyboard behavior and reading focus.`);
+console.log(`Passed: ${checks} actual quiz-handler flows, ${Object.keys(CURRICULUM_QUIZZES).length} lectures / ${questionGrades} option grades, partial/final grading, retries, shuffle, pending batches, ready/reset isolation, native keyboard behavior and reading focus.`);

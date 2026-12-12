@@ -22,6 +22,24 @@ export const PUBLIC_CLINICAL_GUIDE_PATHS = [
   "/clinical/symptoms/digestion",
   "/clinical/symptoms/fatigue"
 ] as const;
+export const PUBLIC_READING_LECTURE_PATHS = [
+  "/learn/lectures/getting-started",
+  "/learn/lectures/reading-evidence",
+  "/learn/lectures/yin-yang-basics",
+  "/learn/lectures/five-elements",
+  "/learn/lectures/qi-blood-fluids",
+  "/learn/lectures/zangfu-basics",
+  "/learn/lectures/body-functions",
+  "/learn/lectures/triple-burner-and-movement",
+  "/learn/lectures/daily-and-seasonal-changes",
+  "/learn/lectures/meridians-and-points",
+  "/learn/lectures/pathomechanism-basics",
+  "/learn/lectures/qi-blood-and-patterns",
+  "/learn/lectures/how-patterns-change",
+  "/learn/lectures/assessment-basics",
+  "/learn/lectures/assessment-frameworks",
+  "/learn/lectures/principles-and-goals"
+] as const;
 export const PUBLIC_RESEARCH_PATHS = [
   "/learn/acupuncture/research",
   "/learn/acupuncture/research/low-back-pain-sciatica",

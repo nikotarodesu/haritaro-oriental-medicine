@@ -5,17 +5,14 @@ const path = require('node:path');
 const vm = require('node:vm');
 const ts = require('typescript');
 const React = require('react');
-const { renderToStaticMarkup } = require('react-dom/server');
 const { createDataLoader } = require('./data-loader.cjs');
 const root = path.resolve(__dirname, '..');
 const load = createDataLoader({ Intl });
 const { CURRICULUM_DATA } = load('src/data/curriculumData');
 const { CURRICULUM_QUIZZES } = load('src/data/curriculumQuizzes');
-const { LEARNING_COURSES } = load('src/data/learningCourses');
-const { LEARNING_COURSES_HREF, resolveCourseJourney, getCourseNextAction } = load('src/utils/courseJourney');
+const { COURSE_MINI_CASES } = load('src/data/courseMiniCases');
 const { revealLectureSection } = load('src/utils/lectureAnchors');
 const lectures = CURRICULUM_DATA.flatMap(chapter => chapter.lectures);
-const plain = value => JSON.parse(JSON.stringify(value));
 const Empty = () => null;
 const Link = ({ href, children }) => React.createElement('a', { href }, children);
 const Markdown = () => null;
@@ -66,37 +63,34 @@ function readerHost() {
 (async () => {
   // The reading hub links to the public lecture index. Legacy course URLs are checked below.
   const PublicIndex = () => null;
-  const ReadingStart = () => null;
+  const MiniCase = () => null;
   const Hub = component('src/app/learn/page.tsx', id => ({
     '@/components/curriculum/PublicLectureIndex': PublicIndex,
-    '@/components/curriculum/PublicReadingStart': ReadingStart,
+    '@/components/learning/CourseMiniCase': MiniCase,
   })[id]).default;
   const { getLectureIndexGroups, readingUnits } = load('src/data/publicLectures/readingUnits');
   const hub = flatten(Hub());
-  const courseIndex = hub.find(node => node.props?.id === 'learn-courses-heading');
-  assert(courseIndex && courseIndex.type === 'section');
-  assert(flatten(courseIndex).some(node => node.type === PublicIndex && node.props.series === 'reading'));
+  const readingIndex = hub.find(node => node.props?.['aria-labelledby'] === 'reading-topics');
+  const exerciseIndex = hub.find(node => node.props?.['aria-labelledby'] === 'exercise-topics');
+  const miniCaseIndex = hub.find(node => node.props?.['aria-labelledby'] === 'mini-case-topics');
+  assert(readingIndex?.type === 'section' && exerciseIndex?.type === 'section' && miniCaseIndex?.type === 'section');
+  assert(flatten(readingIndex).some(node => node.type === PublicIndex && node.props.series === 'reading' && node.props.linkSingleLectures));
+  const exerciseLinks = flatten(exerciseIndex).find(node => node.type === PublicIndex);
+  assert(exerciseLinks?.props.expandAll);
+  assert.equal(JSON.stringify(exerciseLinks.props.excludeHrefs), JSON.stringify(readingUnits.map(unit => unit.href)), 'Reading lectures are not duplicated in the exercise index');
+  const cases = flatten(miniCaseIndex).filter(node => node.type === MiniCase);
+  assert.deepEqual(cases.map(node => node.props.seriesId), Object.keys(COURSE_MINI_CASES), 'Every short example keeps a stable hub entry');
+  assert(cases.every(node => node.props.headingLevel === 3), 'Mini-case headings fit the surrounding document hierarchy');
   const LectureIndex = component('src/components/curriculum/PublicLectureIndex.tsx').default;
   const [firstPracticeGroup, ...otherPracticeGroups] = getLectureIndexGroups('practice');
   const withoutCourse = flatten(LectureIndex({ series: 'practice', excludeHrefs: firstPracticeGroup.entries.map(({ href }) => href) }));
   assert(!withoutCourse.some(node => node.props?.id === 'chapter-' + firstPracticeGroup.id), 'Do not show an empty lecture chapter');
   assert.equal(withoutCourse.filter(node => node.type === Link).length, otherPracticeGroups.reduce((count, group) => count + group.entries.length, 0));
-  const courseList = hub.find(node => node.props?.id === LEARNING_COURSES_HREF.split('#')[1]);
-  assert(courseList && courseList !== courseIndex, 'Courses and full lectures have distinct destinations');
-  for (const course of LEARNING_COURSES) {
-    assert(flatten(courseList).some(node => node.type === Link && node.props.href === '/learn/courses/' + course.slug), course.slug + ': listed on the course index');
-  }
-  assert(hub.some(node => node.type === ReadingStart && node.props.firstHref === readingUnits[0].href));
   assert(hub.some(node => node.type === Link && node.props.href === '/diagnosis'));
-  const Redirect = component('src/app/learn/courses/page.tsx', id => id === 'next/navigation' ? { permanentRedirect(destination) { throw Object.assign(new Error('redirect'), { destination }); } } : undefined).default;
-  assert.throws(() => Redirect(), error => error.destination === LEARNING_COURSES_HREF);
-  const Course = component('src/app/learn/courses/[slug]/page.tsx', id => id === 'next/navigation' ? { notFound() { throw new Error('not found'); } } : undefined);
-  for (const course of LEARNING_COURSES) {
-    const page = flatten(await Course.default({ params: Promise.resolve({ slug: course.slug }) }));
-    assert(page.some(node => node.type === Link && node.props.href === LEARNING_COURSES_HREF), course.slug + ': back to canonical list');
-    const metadata = await Course.generateMetadata({ params: Promise.resolve({ slug: course.slug }) });
-    assert.equal(metadata.alternates.canonical, 'https://www.haritaro.jp/learn/courses/' + course.slug, course.slug + ': preserve individual course URL');
-  }
+  assert(hub.some(node => node.type === Link && node.props.href === '/clinical'));
+  assert(!hub.some(node => node.type === Link && node.props.href.startsWith('/learn/courses')));
+  const Redirect = component('src/app/curriculum/page.tsx', id => id === 'next/navigation' ? { permanentRedirect(destination) { throw Object.assign(new Error('redirect'), { destination }); } } : undefined).default;
+  assert.throws(() => Redirect(), error => error.destination === '/learn');
 
   const GuideStart = component('src/components/learning/LearningGuideStart.tsx').default;
   progress = { ...progress, totalCompleted: 2, completedLectures: { [lectures[0].id]: true, [lectures[1].id]: true }, lastVisitedLectureId: lectures[1].id };
@@ -106,14 +100,11 @@ function readerHost() {
   for (const state of ['loading', 'unavailable']) {
     availability = state; guide = flatten(GuideStart({ lectures }));
     assert(!guide.some(node => node.type === 'progress'), state + ': no previous owner progress');
-    assert(guide.some(node => node.type === Link && node.props.href.includes(LEARNING_COURSES[0].steps[0].lectureId)));
+    assert(guide.some(node => node.type === Link && node.props.href === '/curriculum/' + lectures[0].id));
   }
   availability = 'ready';
-  const CardClient = component('src/components/learning/LearningCourseCardsClient.tsx').default;
-  const cardTree = flatten(CardClient({ courses: LEARNING_COURSES, readingMinutes: Object.fromEntries(LEARNING_COURSES.map(course => [course.slug, 10])) }));
-  assert.equal(cardTree.filter(node => node.type === 'progress').length, LEARNING_COURSES.length, 'Each course displays its own progress');
   const completed = Object.fromEntries(lectures.map(lecture => [lecture.id, true]));
-  assert.equal(load('src/utils/homeLearningEntry').getHomeLearningEntry(lectures, completed, lectures.at(-1).id).href, LEARNING_COURSES_HREF);
+  assert.equal(load('src/utils/homeLearningEntry').getHomeLearningEntry(lectures, completed, lectures.at(-1).id).href, '/learn');
 
   // Render every actual lesson: no supplemental block sits between its body, existing quiz and continuation.
   progress = { ...progress, completedLectures: {}, totalCompleted: 0, lastVisitedLectureId: null };
@@ -134,12 +125,9 @@ function readerHost() {
     assert(reader.nodes().some(node => node.type === References), lecture.id + ': sources remain available outside supplement');
     if (['intro', 'zangfu', 'meridians'].includes(lecture.seriesId) || ['stage-2', 'stage-3'].includes(lecture.stageId)) assert(flatten(children[supplements]).some(node => node.type === Application));
   }
-  const course = LEARNING_COURSES[0], first = lectures.find(lecture => lecture.id === course.steps[0].lectureId);
-  reader.render(first);
-  reader.nodes().find(node => typeof node.props?.onResolve === 'function').props.onResolve({ lectureId: first.id, journey: resolveCourseJourney(first.id, course.slug) });
-  reader.render(first);
+  reader.render(lectures[0]);
   const actions = reader.nodes().find(node => node.props?.className === 'curriculum-lecture-primary-actions');
-  assert(flatten(actions).some(node => node.type === Link && node.props.href === getCourseNextAction(resolveCourseJourney(first.id, course.slug), {}).href), 'The primary next action retains its course context');
+  assert(flatten(actions).some(node => node.type === Link && node.props.href === '/curriculum/' + lectures[1].id), 'The primary next action follows the teaching order');
 
   // Existing fragment links reveal collapsed ancestors, both from in-page clicks and browser hash navigation.
   const outer = { tagName: 'DETAILS', open: false, parentElement: null }, inner = { tagName: 'DETAILS', open: false, parentElement: outer };
@@ -160,7 +148,6 @@ function readerHost() {
   reader.render(clinical);
   assert(reader.nodes().some(node => node.type === Link && node.props.href === '/practice/haiketsu'));
   assert(!reader.nodes().some(node => node.props?.href?.startsWith('/notes')));
-  const markup = renderToStaticMarkup(React.createElement(CardClient, { courses: LEARNING_COURSES, readingMinutes: Object.fromEntries(LEARNING_COURSES.map(course => [course.slug, 10])) }));
-  assert.equal((markup.match(/クイズ・演習の時間は別です/g) || []).length, 0, 'Shared timing explanation is not repeated on eleven cards');
-  console.log('Learning usability: canonical hub/legacy redirect, 11 preserved course URLs and progress cards, all 94 body→quiz→next flows, course context, fragment access and public clinical links passed.');
+  assert(!reader.nodes().some(node => node.props?.href?.startsWith('/learn/courses')));
+  console.log('Learning usability: current reading, exercise and mini-case indexes, progress states, reader sequence, fragment navigation and public clinical links passed.');
 })().catch(error => { console.error(error); process.exitCode = 1; });

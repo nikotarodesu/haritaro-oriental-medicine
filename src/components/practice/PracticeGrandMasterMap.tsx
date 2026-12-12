@@ -39,7 +39,7 @@ export default function PracticeGrandMasterMap({ onNextLecture }: Props) {
         <p className="font-semibold">{current.lead}</p>
         <p className="text-base leading-relaxed">{current.description}</p>
         <p className="text-sm leading-relaxed">説明できることと、もう一度確認したい用語や判断の理由を一つずつ挙げてみてください。</p>
-        <Link href={`/curriculum#chapter-${current.id}`} className="inline-flex min-h-11 items-center gap-2 font-semibold text-[#184F49] underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-4 dark:text-[#9CCBBC]"><RotateCcw className="h-4 w-4" aria-hidden="true" />この章の講義を確認する</Link>
+        <Link href={`/learn#chapter-${current.id}`} className="inline-flex min-h-11 items-center gap-2 font-semibold text-[#184F49] underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-4 dark:text-[#9CCBBC]"><RotateCcw className="h-4 w-4" aria-hidden="true" />この章の講義を確認する</Link>
       </div>
 
       <div className="mt-6 space-y-3 rounded-2xl bg-[#1E3D34] p-5 text-white">

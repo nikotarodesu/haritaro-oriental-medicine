@@ -38,6 +38,7 @@ function component(file, exportName = 'default') {
     'next/link': ({ href, children }) => React.createElement('a', { href }, children),
     '@/components/design/PageIntro': ({ title, children }) => React.createElement('header', null, title, children),
     '@/components/design/PageArtwork': () => null,
+    '@/components/ads/ContentEndAd': () => null,
     '@/components/MedicalSafetyNotice': () => null,
     '@/components/clinical/ClinicalToolBridge': () => null,
     '@/components/learning/PrescriptionScoringGuide': () => null,

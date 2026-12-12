@@ -5,10 +5,9 @@ const load = createDataLoader();
 const { CURRICULUM_DATA, getCurriculumStats } = load('src/data/curriculumData');
 const { CURRICULUM_CHAPTERS_META, CURRICULUM_TOTAL_LESSONS, FIRST_CURRICULUM_LECTURE_ID } = load('src/data/curriculumOutline');
 const { CURRICULUM_QUIZZES } = load('src/data/curriculumQuizzes');
-const { LEARNING_COURSES } = load('src/data/learningCourses');
 const { COURSE_MINI_CASES } = load('src/data/courseMiniCases');
 const { getHomeLearningEntry } = load('src/utils/homeLearningEntry');
-const { readCourseMiniCase, resolveCourseJourney } = load('src/utils/courseJourney');
+const { readingUnits, getReadingUnitForLecture, readingPartHref } = load('src/data/publicLectures/readingUnits');
 const { parseMarkdownBlocks } = load('src/utils/markdownParser');
 const lectures = CURRICULUM_DATA.flatMap(stage => stage.lectures);
 const ids = lectures.map(lecture => lecture.id);
@@ -48,34 +47,26 @@ for (const stage of CURRICULUM_DATA) for (const lecture of stage.lectures) {
 }
 assert.equal(Object.keys(CURRICULUM_QUIZZES).length, lectures.length, 'No orphaned or missing quiz');
 
-for (const [index, course] of LEARNING_COURSES.entries()) {
-  assert(course.steps.length >= 3 && course.steps.length <= 5, `${course.slug}: a short guided route remains distinct from the full curriculum`);
-  assert.equal(course.prerequisiteSlug, LEARNING_COURSES[index - 1]?.slug);
-  assert.equal(course.nextCourseSlug, LEARNING_COURSES[index + 1]?.slug);
-  let previous = -1;
-  for (const step of course.steps) {
-    const position = ids.indexOf(step.lectureId);
-    assert.equal(lectures[position]?.seriesId, course.seriesId, `${course.slug}: every step belongs to its chapter`);
-    assert(position > previous, `${course.slug}: steps follow the teaching order`);
-    previous = position;
+assert.equal(readingUnits[0].parts[0].lectureId, FIRST_CURRICULUM_LECTURE_ID);
+assert.equal(new Set(readingUnits.map(unit => unit.href)).size, readingUnits.length, 'Every public reading lecture has a unique URL');
+const readingParts = new Set();
+for (const unit of readingUnits) {
+  assert(unit.parts.length > 0, unit.href + ': every published reading lecture has at least one part');
+  for (const part of unit.parts) {
+    assert(idSet.has(part.lectureId), part.lectureId + ': reading units reference existing lectures');
+    assert(!readingParts.has(part.lectureId), part.lectureId + ': each legacy lecture has exactly one reading destination');
+    readingParts.add(part.lectureId);
+    assert.equal(getReadingUnitForLecture(part.lectureId).href, unit.href);
+    assert.equal(readingPartHref(part.lectureId), `${unit.href}#part-${part.lectureId}`, 'Mapped lecture links preserve the exact section');
   }
-  assert(course.steps.some(step => step.lectureId === COURSE_MINI_CASES[course.seriesId]?.lectureId), `${course.slug}: reading the short example's theory keeps its return context`);
-  const firstLecture = course.steps[0].lectureId;
-  const params = new URLSearchParams(`miniCase=${course.seriesId}`);
-  assert.equal(readCourseMiniCase(params, course.slug), course.seriesId);
-  assert.equal(resolveCourseJourney(firstLecture, course.slug, course.seriesId).miniCaseId, course.seriesId);
-  assert.equal(readCourseMiniCase(new URLSearchParams('miniCase=https://example.com'), course.slug), undefined);
-  assert.equal(readCourseMiniCase(new URLSearchParams(`miniCase=${course.seriesId}&miniCase=${course.seriesId}`), course.slug), undefined);
-  assert.equal(resolveCourseJourney(firstLecture, course.slug, 'unrelated').miniCaseId, undefined);
 }
-same(LEARNING_COURSES.map(course => course.seriesId), CURRICULUM_CHAPTERS_META.map(chapter => chapter.seriesId), 'Every chapter has exactly one guided course in the same order');
 for (const [seriesId, terms] of Object.entries({ qiblood: ['滋養', '滋潤'], zangfu: ['受納', '運化'], lifedynamics: ['気血津液論', '臓腑論', '生命機能論'], wuxing: ['相生', '相剋'] })) {
   const example = COURSE_MINI_CASES[seriesId];
   assert(/学習場面/.test(example.presentation), `${seriesId}: the concept task is a teaching example, not a patient diagnosis`);
   for (const term of terms) assert(example.answer.includes(term), `${seriesId}: the answer explains the concrete concept ${term}`);
   assert(!/診断|治療|配穴/.test(example.question), `${seriesId}: early concept tasks do not demand advanced clinical decisions`);
 }
-assert.equal(getHomeLearningEntry(lectures, {}, null).href, '/learn/courses/oriental-medicine-introduction');
+assert.equal(getHomeLearningEntry(lectures, {}, null).href, '/curriculum/lecture-intro-1');
 const previousLearner = getHomeLearningEntry(lectures, { 'lecture-yinyang-1': true }, 'lecture-yinyang-2');
-assert.equal(previousLearner.href, '/curriculum/lecture-yinyang-2?course=yinyang-foundations', 'Existing learners resume their current course');
-console.log(`Passed: ${lectures.length} lecture URLs, ${CURRICULUM_CHAPTERS_META.length} chapters, ${LEARNING_COURSES.length} ordered courses, quizzes, preserved progress and safe example return links.`);
+assert.equal(previousLearner.href, '/curriculum/lecture-yinyang-2', 'Existing learners resume their current lecture');
+console.log(`Passed: ${lectures.length} lecture URLs, ${CURRICULUM_CHAPTERS_META.length} chapters, ${readingUnits.length} reading routes, quizzes, preserved progress and concept exercises.`);

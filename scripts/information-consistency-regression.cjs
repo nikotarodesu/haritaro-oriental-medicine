@@ -5,6 +5,7 @@ const vm = require('node:vm');
 const ts = require('typescript');
 const { createDataLoader } = require('./data-loader.cjs');
 const load = createDataLoader();
+const { PAGE_REVISIONS } = load('src/config/contentUpdates');
 const lectures = load('src/data/curriculumData.ts').CURRICULUM_DATA.flatMap(stage => stage.lectures);
 const glossary = Object.values(load('src/data/glossaryData.ts').GLOSSARY_TERMS);
 const normaliseTerm = text => text.replaceAll('相克', '相剋').replaceAll('瘀血', '血瘀');
@@ -218,7 +219,7 @@ vm.runInNewContext(pageJs, {
     if (id === 'react/jsx-runtime') return { jsx, jsxs: jsx, Fragment: 'Fragment' };
     if (id === 'next/navigation') return { redirect: href => { throw new Error('Redirect to ' + href); } };
     if (id === '@/config/seo') return load('src/config/seo');
-    if (id === '@/config/contentUpdates') return load('src/config/contentUpdates');
+    if (id === '@/config/contentUpdates') return { PAGE_REVISIONS };
     if (id === '@/components/common/LearningCredits') return { default: 'LearningCredits' };
     if (id === '@/data/articleData') return { getArticlePreviews: () => [] };
     if (id === '@/components/diagnosis/DiagnosisClient') return { default: 'DiagnosisClient' };
@@ -233,6 +234,7 @@ function findScript(node) {
 }
 (async () => {
   for (const tab of [undefined, 'gorou', 'workstyle', 'checker']) {
+    const expectedPath = tab ? '/diagnosis?tab=gorou' : '/diagnosis';
     const props = { searchParams: Promise.resolve({ tab }) };
     const meta = await pageExports.generateMetadata(props);
     const script = findScript(await pageExports.default(props));
@@ -243,9 +245,11 @@ function findScript(node) {
     assert.equal(meta.openGraph.description, meta.description);
     assert.equal(meta.twitter.title, meta.title);
     assert.equal(meta.twitter.description, meta.description);
+    assert.equal(meta.alternates.canonical, `https://www.haritaro.jp${expectedPath}`);
     assert.equal(webPage.url, meta.alternates.canonical);
     assert(webPage['@type'].includes('LearningResource'));
-    assert.equal(webPage.dateModified, tab ? '2026-11-25' : '2026-11-26');
+    assert.match(webPage.dateModified, /^\d{4}-\d{2}-\d{2}$/, `${tab}: publication date must be present`);
+    assert.equal(webPage.dateModified, PAGE_REVISIONS[expectedPath], `${tab}: use the canonical page's revision date`);
     assert.equal(webPage.breadcrumb['@id'], breadcrumbs['@id']);
     assert.equal(breadcrumbs.itemListElement[1].item, 'https://www.haritaro.jp/clinical');
     assert.equal(breadcrumbs.itemListElement.at(-1).item, webPage.url);

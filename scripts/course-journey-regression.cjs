@@ -8,7 +8,6 @@ const React = require('react');
 const { renderToStaticMarkup } = require('react-dom/server');
 const root = path.resolve(__dirname, '..');
 const cache = new Map();
-let progress = {};
 
 function load(relative) {
   let file = path.resolve(root, relative);
@@ -23,10 +22,6 @@ function load(relative) {
   const localRequire = id => {
     if (id === 'next/link') return ({ href, children, ...props }) => React.createElement('a', { href, ...props }, children);
     if (id === 'next/navigation') return { useRouter: () => ({ push() {} }), useSearchParams: () => new URLSearchParams() };
-    if (id === '@/contexts/CurriculumProgressContext') return { useCurriculumProgress: () => progress };
-    if (id === '@/contexts/AuthContext') return { useAuth: () => ({ user: null }) };
-    if (id === './LearningSyncStatus') return () => null;
-    if (id === '@/components/learning/QuestionEvidence') return () => null;
     if (id.startsWith('@/')) return load('src/' + id.slice(2));
     if (id.startsWith('.')) return load(path.resolve(path.dirname(file), id));
     return require(id);
@@ -35,105 +30,36 @@ function load(relative) {
   return exports;
 }
 
-const { LEARNING_COURSES } = load('src/data/learningCourses');
-const { readCourseSlug, resolveCourseJourney, createCourseLectureHref, getCourseNextAction } = load('src/utils/courseJourney');
-const { CURRICULUM_QUIZZES } = load('src/data/curriculumQuizzes');
-const { CURRICULUM_CHAPTERS_META } = load('src/data/curriculumOutline');
-const { InteractiveQuiz } = load('src/components/InteractiveQuiz');
-const CourseProgress = load('src/components/learning/LearningCourseProgress').default;
-let navigationCases = 0;
-let progressCases = 0;
+const expectedCourseRedirects = new Map([
+  ['/learn/courses', '/learn'],
+  ['/learn/courses/oriental-medicine-introduction', '/learn/lectures/getting-started'],
+  ['/learn/courses/yinyang-foundations', '/learn/lectures/yin-yang-basics'],
+  ['/learn/courses/five-elements-relations', '/learn/lectures/five-elements'],
+  ['/learn/courses/qi-blood-fluid', '/learn/lectures/qi-blood-fluids'],
+  ['/learn/courses/zangfu-foundations', '/learn/lectures/zangfu-basics'],
+  ['/learn/courses/life-functions-foundations', '/learn/lectures/body-functions'],
+  ['/learn/courses/meridians-foundations', '/learn/lectures/meridians-and-points'],
+  ['/learn/courses/pathomechanism-foundations', '/learn/lectures/pathomechanism-basics'],
+  ['/learn/courses/diagnosis-foundations', '/learn/lectures/assessment-basics'],
+  ['/learn/courses/treatment-foundations', '/learn/lectures/principles-and-goals'],
+  ['/learn/courses/clinical-process-foundations', '/clinical'],
+]);
 
-function primaryCourseHref(course) {
-  const markup = renderToStaticMarkup(React.createElement(CourseProgress, { course }));
-  const section = markup.match(/<section id="course-next"(?:\s|>)[\s\S]*?<\/section>/)?.[0];
-  assert(section, 'The primary action belongs to the course-progress section');
-  const href = section.match(/href="([^"]+)"/)?.[1]?.replaceAll('&amp;', '&');
-  assert(href, 'A primary course action is available');
-  return { href, section };
-}
-
-for (const course of LEARNING_COURSES) {
-  const first = course.steps[0].lectureId;
-  const last = course.steps.at(-1).lectureId;
-  const allComplete = Object.fromEntries(course.steps.map(step => [step.lectureId, true]));
-  const firstJourney = resolveCourseJourney(first, course.slug);
-  const lastJourney = resolveCourseJourney(last, course.slug);
-  assert(firstJourney && lastJourney);
-  assert.equal(firstJourney.previousStep, null);
-  assert.equal(getCourseNextAction(firstJourney, { [first]: true }).lectureId, course.steps[1].lectureId);
-  assert.equal(getCourseNextAction(lastJourney, { [last]: true }).lectureId, first, 'Opening only the final lesson cannot finish a course');
-  assert.equal(getCourseNextAction(lastJourney, allComplete).href, `/learn/courses/${course.slug}#course-next`);
-  assert.equal(createCourseLectureHref(course.slug, last, 'interactive-quiz-container'), `/curriculum/${last}?course=${course.slug}#interactive-quiz-container`);
-  assert.equal(resolveCourseJourney(last, null), null, 'Direct visits retain the full curriculum');
-  assert.equal(resolveCourseJourney(last, 'untrusted-course'), null);
-  const outsideLecture = course.seriesId === 'practice' ? 'lecture-intro-1' : 'lecture-practice-1';
-  assert.equal(resolveCourseJourney(outsideLecture, course.slug), null);
-  assert(!createCourseLectureHref('untrusted-course', last).includes('course='));
-  assert(!createCourseLectureHref(course.slug, outsideLecture).includes('course='));
-  progress = { isMounted: true, completedLectures: {}, lastVisitedLectureId: null, quizResults: {} };
-  let primary = primaryCourseHref(course);
-  assert.equal(primary.href, createCourseLectureHref(course.slug, first), 'An untouched course starts at its own first lecture');
-  assert(primary.section.includes('このコースを始める'));
-  progress = { ...progress, completedLectures: { [first]: true }, lastVisitedLectureId: course.steps[1].lectureId };
-  primary = primaryCourseHref(course);
-  assert.equal(primary.href, createCourseLectureHref(course.slug, course.steps[1].lectureId), 'An unfinished course resumes its next step');
-  assert(primary.section.includes('コースの続きを学ぶ'));
-  progress = { ...progress, completedLectures: allComplete, quizResults: { outside: { questionId: 'outside', lectureId: outsideLecture, isCorrect: false } } };
-  primary = primaryCourseHref(course);
-  assert.equal(primary.href, `#course-mini-case-${course.seriesId}`, 'Completed lectures lead back to the same short example before the next theme');
-  assert(primary.section.includes('このコースの全ステップが完了しました'));
-  assert(primary.section.includes('短い例で振り返る'));
-  const weakQuestion = CURRICULUM_QUIZZES[first].questions[0];
-  progress.quizResults = { [weakQuestion.id]: { questionId: weakQuestion.id, lectureId: first, isCorrect: false } };
-  primary = primaryCourseHref(course);
-  const weakHref = new URL(primary.href, 'https://www.haritaro.jp');
-  assert.equal(weakHref.pathname, '/curriculum/' + first);
-  assert.equal(weakHref.searchParams.get('course'), course.slug);
-  assert.equal(weakHref.searchParams.get('review'), weakQuestion.id);
-  assert.equal(weakHref.hash, '#review-question-card');
-  assert(primary.section.includes('苦手の解説を確認する'), 'A remaining misconception receives an explanation before the reflection');
-  progress.quizResults[weakQuestion.id].isCorrect = true;
-  assert.equal(primaryCourseHref(course).href, `#course-mini-case-${course.seriesId}`, 'Corrected answers stop being prioritized as weak items');
-  progressCases += 5;
-  const quiz = CURRICULUM_QUIZZES[last];
-  progress = { isMounted: true, completedLectures: allComplete, quizResults: Object.fromEntries(quiz.questions.map(q => [q.id, { userAnswerIndex: q.correctIndex }])), saveQuizResult() {}, clearQuizResult() {}, setLectureCompleted() {} };
-  const html = renderToStaticMarkup(React.createElement(InteractiveQuiz, { quiz, courseJourney: lastJourney, nextLecture: { id: 'lecture-practice-1', title: '従来の全講義順' } }));
-  const chapter = CURRICULUM_CHAPTERS_META.find(item => item.seriesId === course.seriesId);
-  const clinicalStage = ['stage-2', 'stage-3'].includes(chapter.stageId);
-  if (clinicalStage) {
-    assert(html.includes('href="/simulator#case-training"') && html.includes('症例で確認'), course.slug + ': later quiz answers preserve case practice');
-  } else {
-    assert(html.includes(`href="/learn/courses/${course.slug}#course-mini-case-${course.seriesId}"`) && html.includes('短い例で確認'), course.slug + ': early quiz answers return to their own example');
-    assert(!html.includes('href="/simulator#case-training"'), course.slug + ': a basic quiz does not rush learners to clinical cases');
+async function checkCourseRedirects() {
+  const { readingUnits } = load('src/data/publicLectures/readingUnitCatalog');
+  const current = new Set(['/learn', '/clinical', ...readingUnits.map(unit => unit.href)]);
+  const redirects = await load('next.config.ts').default.redirects();
+  const retiring = redirects.filter(({ source }) => source === '/learn/courses' || source.startsWith('/learn/courses/'));
+  assert.equal(retiring.length, expectedCourseRedirects.size, 'Every public former course has one explicit migration');
+  for (const [source, destination] of expectedCourseRedirects) {
+    const matching = retiring.filter(redirect => redirect.source === source);
+    assert.equal(matching.length, 1, source);
+    assert.equal(matching[0].destination, destination, source + ': preserve the corresponding topic');
+    assert.equal(matching[0].permanent, true, source);
+    assert(current.has(destination), destination + ': destination is a current public route');
+    assert(!retiring.some(redirect => redirect.source === destination), destination + ': no retired-course redirect chain');
   }
-  assert(html.includes('このコースのすべての講義を受講しました'));
-  assert(html.includes('コースを振り返る'));
-  assert(html.includes('全講義の次のレッスンへ'));
-  if (course.nextCourseSlug) assert(html.includes(`/learn/courses/${course.nextCourseSlug}`));
-  progress.completedLectures = { [last]: true };
-  const incompleteHtml = renderToStaticMarkup(React.createElement(InteractiveQuiz, { quiz, courseJourney: lastJourney }));
-  assert(!incompleteHtml.includes('このコースのすべての講義を受講しました'));
-  assert(incompleteHtml.includes('未完了のステップを学ぶ'));
-  const directHtml = renderToStaticMarkup(React.createElement(InteractiveQuiz, { quiz, nextLecture: { id: 'lecture-practice-1', title: '従来の全講義順' } }));
-  if (!clinicalStage) assert(directHtml.includes('href="/glossary"') && directHtml.includes('用語を確認'), 'Direct basic quiz visits retain a foundational review destination');
-  assert(directHtml.includes('次のレッスンへ進む'));
-  assert(!directHtml.includes('コースを振り返る'));
-  navigationCases += 13;
 }
-
-const firstCourse = LEARNING_COURSES[0];
-assert.equal(readCourseSlug(new URLSearchParams(`course=${firstCourse.slug}`)), firstCourse.slug);
-assert.equal(readCourseSlug(new URLSearchParams(`course=${firstCourse.slug}&course=${firstCourse.slug}`)), null);
-assert.equal(readCourseSlug(new URLSearchParams('course=unknown')), null);
-assert.equal(readCourseSlug(new URLSearchParams('course=https%3A%2F%2Funtrusted.example')), null);
-assert.equal(readCourseSlug(new URLSearchParams()), null);
-const sharedLecture = firstCourse.steps[0].lectureId;
-LEARNING_COURSES.push({ ...firstCourse, slug: 'overlapping-test-course' });
-assert.equal(resolveCourseJourney(sharedLecture, firstCourse.slug).course.slug, firstCourse.slug);
-assert.equal(resolveCourseJourney(sharedLecture, 'overlapping-test-course').course.slug, 'overlapping-test-course');
-LEARNING_COURSES.pop();
-
 const { LEARNING_DISCOVERY } = load('src/data/learningDiscovery');
 const { ARTICLES } = load('src/data/articleData');
 const { CURRICULUM_DATA } = load('src/data/curriculumData');
@@ -159,4 +85,6 @@ for (const item of LEARNING_DISCOVERY) {
 const { ALL_NAV_ITEMS } = load('src/config/navigationItems');
 assert.equal(ALL_NAV_ITEMS.curriculum.href, '/learn');
 assert.equal(ALL_NAV_ITEMS.review.href, '/learn/review#learning-review');
-console.log(JSON.stringify({ passed: true, navigationCases, progressCases, overlappingCourses: 2, discoveryAnchors: LEARNING_DISCOVERY.length, mobileDestinations: 2 }));
+checkCourseRedirects().then(() => {
+  console.log('Passed: all ' + expectedCourseRedirects.size + ' retired course routes, learning discovery anchors, and mobile navigation destinations.');
+}).catch(error => { console.error(error); process.exitCode = 1; });

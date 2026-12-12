@@ -45,8 +45,8 @@ function load(candidate) {
 const { CURRICULUM_DATA, PLANNED_UNPUBLISHED_LESSONS, getCurriculumStats } = load('src/data/curriculumData');
 const { getCurriculumIndexCatalog } = load('src/data/curriculumIndexCatalog');
 const { CURRICULUM_CHAPTERS_META } = load('src/data/curriculumOutline');
-const { LEARNING_COURSES } = load('src/data/learningCourses');
 const { COURSE_MINI_CASES } = load('src/data/courseMiniCases');
+const { getLectureIndexGroups, readingUnits } = load('src/data/publicLectures/readingUnits');
 const lectures = CURRICULUM_DATA.flatMap(stage => stage.lectures);
 const catalog = getCurriculumIndexCatalog();
 const same = (actual, expected, message) => assert.equal(JSON.stringify(actual), JSON.stringify(expected), message);
@@ -68,7 +68,6 @@ for (const chapter of catalog.chapters) {
   same(chapter.lectureIds, currentLectures.map(lecture => lecture.id), chapter.id + ': progress uses the current public IDs');
   assert.equal(chapter.firstLectureId, currentLectures[0]?.id);
   assert.equal(chapter.stageTitle, currentLectures[0]?.stageTitle);
-  assert.equal(chapter.courseSlug, LEARNING_COURSES.find(course => course.seriesId === chapter.seriesId)?.slug);
 }
 assert(!/"(?:contentMarkdown|references|keyPoints|nationalExamPoints|integrativeMedicine)"\s*:/.test(JSON.stringify(catalog)), 'Large lecture-only fields must not cross the index boundary');
 assert(Buffer.byteLength(JSON.stringify(catalog)) < Buffer.byteLength(JSON.stringify(CURRICULUM_DATA)) / 4, 'The index receives a substantially smaller catalog');
@@ -109,50 +108,47 @@ function eagerDependencies(entry, visited = new Set()) {
   }
   return visited;
 }
-for (const entry of ['src/components/curriculum/CurriculumIndexClient.tsx', 'src/components/kokushi/KokushiDashboard.tsx', 'src/contexts/CurriculumProgressContext.tsx', 'src/components/practice/PracticeGrandMasterMap.tsx']) {
+for (const entry of ['src/components/kokushi/KokushiDashboard.tsx', 'src/contexts/CurriculumProgressContext.tsx', 'src/components/practice/PracticeGrandMasterMap.tsx']) {
+  assert(resolveSource(entry), entry + ': the checked client entry exists');
   const graph = eagerDependencies(entry);
   assert(!graph.has(resolveSource('src/data/curriculumData')), entry + ': the initial client dependency graph must not import every lecture body');
   assert(!graph.has(resolveSource('src/data/curriculumIndexCatalog')), entry + ': the catalog builder stays on the server');
 }
-const serverPage = fs.readFileSync(path.join(root, 'src/app/curriculum/page.tsx'), 'utf8');
-assert.match(serverPage, /<PublicLectureIndex\b/, 'The server page renders the public lecture index');
-
-// The older progress-aware index still exercises the original catalog and progress records.
-let resumeId = null;
-const stats = getCurriculumStats();
-mocks.set('next/link', ({ href, children, ...props }) => React.createElement('a', { href, ...props }, children));
-mocks.set('next/navigation', { useRouter: () => ({ push() {} }) });
-mocks.set('@/components/learning/LearningSyncStatus', () => null);
-mocks.set('@/components/learning/LearningReviewPanel', () => null);
-mocks.set('@/components/LearningMap', { LearningMap: () => null });
-mocks.set('@/components/IncorrectQuestionsModal', { IncorrectQuestionsModal: () => null });
-mocks.set('@/contexts/AuthContext', { useAuth: () => ({ user: null, isLoading: false }) });
-mocks.set('@/contexts/CurriculumProgressContext', { useCurriculumProgress: () => ({
-  isMounted: true, completedLectures: { [lectures[0].id]: true }, toggleLectureCompleted() {},
-  totalCompleted: 1, totalPercentage: 1, totalPublished: stats.totalPublishedLessons, totalPlanned: stats.totalPlannedLessons,
-  getChapterProgress: () => ({ completedCount: 1, percentage: 13 }),
-  getNextResumeLectureId: ids => { same(ids, lectures.map(lecture => lecture.id), 'Resume receives all stable lecture IDs'); return resumeId; },
-  getIncorrectQuestions: () => [], resetAllProgress() {},
-}) });
-const Index = load('src/components/curriculum/CurriculumIndexClient').default;
-const renderIndex = () => renderToStaticMarkup(React.createElement(Index, { catalog, relatedArticles: [] }));
-let html = renderIndex();
-assert(html.includes(`href="/curriculum/${lectures[0].id}"`), 'The first lecture link remains visible');
-assert(html.includes('受講完了（クリックで解除）'), 'Completion toggle state remains visible');
-assert(html.includes(`course-mini-case-${catalog.chapters[0].seriesId}`), 'The actual index includes the first chapter short exercise');
+// The consolidated table of contents and its legacy redirect are real page entry points.
+let indexRedirect;
+mocks.set('next/navigation', { permanentRedirect: href => { indexRedirect = href; } });
+load('src/app/curriculum/page').default();
+assert.equal(indexRedirect, '/learn');
+mocks.set('next/link', ({ href, children, ...props }) => {
+  delete props.prefetch;
+  return React.createElement('a', { href, ...props }, children);
+});
+mocks.set('./learning-entry.module.css', {});
+const Index = load('src/app/learn/page').default;
+const html = renderToStaticMarkup(React.createElement(Index));
+const readingIndex = html.split('id="reading-topics"')[1].split('id="exercise-topics"')[0];
+const exerciseIndex = html.split('id="exercise-topics"')[1].split('id="mini-case-topics"')[0];
+for (const unit of readingUnits) {
+  assert(readingIndex.includes(`href="${unit.href}"`), unit.slug + ': visible in the reading index');
+  assert(!exerciseIndex.includes(`href="${unit.href}"`), unit.slug + ': listed only once');
+}
+for (const entry of getLectureIndexGroups().flatMap(group => group.entries).filter(entry => entry.href.startsWith('/curriculum/'))) {
+  assert(exerciseIndex.includes(`href="${entry.href}"`), entry.id + ': exercises keep their stable URLs');
+}
+const chapterAnchors = [...html.matchAll(/id="((?:exercise-)?chapter-[^"]+)"/g)].map(match => match[1]);
+assert.equal(new Set(chapterAnchors).size, chapterAnchors.length, 'Reading and exercises do not share duplicate chapter IDs');
+assert(html.includes('id="chapter-meridians"') && html.includes('id="exercise-chapter-meridians"'));
+for (const seriesId of Object.keys(COURSE_MINI_CASES)) {
+  assert(html.includes(`id="course-mini-case-${seriesId}"`), seriesId + ': the actual index renders the short exercise');
+}
 assert(html.includes('解答例を読む'), 'The actual short exercise is rendered, not replaced by a placeholder');
 for (const anchor of html.matchAll(/<a\b[^>]*>[\s\S]*?<\/a>/g)) {
-  assert(!/<button\b/.test(anchor[0]), 'Completion controls are separate from lecture links');
+  assert(!/<button\b/.test(anchor[0]), 'Index controls are separate from lecture links');
 }
-resumeId = lectures.at(-1).id;
-html = renderIndex();
-assert(html.includes(`href="/curriculum/${resumeId}"`), 'Resume supports the last lecture in another chapter');
-assert(html.includes(lectures.at(-1).title), 'Resume shows the current lecture title');
 
 // Render the real shared exercise: question, native disclosure and theory-return context.
 const MiniCase = load('src/components/learning/CourseMiniCase').default;
 for (const chapter of catalog.chapters) {
-  const course = LEARNING_COURSES.find(item => item.seriesId === chapter.seriesId);
   const example = COURSE_MINI_CASES[chapter.seriesId];
   const markup = renderToStaticMarkup(React.createElement(MiniCase, { seriesId: chapter.seriesId }));
   assert(markup.includes(`id="course-mini-case-${chapter.seriesId}"`));
@@ -162,9 +158,8 @@ for (const chapter of catalog.chapters) {
   const links = [...markup.matchAll(/href="([^"]+)"/g)].map(match => match[1].replaceAll('&amp;', '&'));
   const theory = new URL(links.find(href => href.startsWith('/curriculum/')), 'https://www.haritaro.jp');
   assert.equal(theory.pathname, '/curriculum/' + example.lectureId);
-  assert.equal(theory.searchParams.get('course'), course.slug);
-  assert.equal(theory.searchParams.get('miniCase'), course.seriesId);
-  assert(course.steps.some(step => step.lectureId === example.lectureId), chapter.id + ': reader can resolve the same course and return to this example');
+  assert.equal(theory.search, '', chapter.id + ': no retired course parameters');
+  assert(chapter.lectureIds.includes(example.lectureId), chapter.id + ': the example links to an existing lesson in its chapter');
   const laterStage = ['stage-2', 'stage-3'].includes(chapter.stageId);
   assert.equal(links.includes('/simulator#case-training'), laterStage, chapter.id + ': full staged cases are an advanced step');
   assert(!/<form\b|<input\b|<button\b/.test(markup), chapter.id + ': reflection is not presented as a graded or saved attempt');
@@ -186,7 +181,9 @@ for (const chapter of CURRICULUM_CHAPTERS_META) {
   assert(position > previousChapter, chapter.id + ': reflection selectors follow the shared teaching order');
   previousChapter = position;
 }
-assert(reflection.includes(`/curriculum#chapter-${CURRICULUM_CHAPTERS_META.at(-1).id}`), 'The selected chapter links to the same index anchor');
+const reflectionAnchor = `chapter-${CURRICULUM_CHAPTERS_META.at(-1).id}`;
+assert(reflection.includes(`/learn#${reflectionAnchor}`), 'The selected chapter links directly to the consolidated index');
+assert(chapterAnchors.includes(reflectionAnchor), 'The selected chapter anchor exists in the rendered index');
 assert(reflection.includes('/learn/review'));
 assert(reflection.includes('学んだ内容を振り返る'));
 assert(!/全8|公式修了認定|完全走破|CURRICULUM COMPLETE/.test(reflection), 'Rendering a diagram never grants an unverified completion or clinical qualification');

@@ -12,7 +12,6 @@ const { CURRICULUM_CHAPTERS_META } = load('src/data/curriculumOutline');
 const { getChapterAssessment } = load('src/data/curriculumAssessments');
 const { CURRICULUM_QUIZZES } = load('src/data/curriculumQuizzes');
 const { CHAPTER_APPLIED_QUESTIONS, CHAPTER_WRITING_EXERCISES } = load('src/data/curriculumAssessmentQuestions');
-const { getLearningCourse } = load('src/data/learningCourses');
 const { parseMarkdownBlocks } = load('src/utils/markdownParser');
 const { shuffledIndices } = load('src/utils/learningReview');
 const lectures = CURRICULUM_DATA.flatMap(s => s.lectures);
@@ -78,7 +77,7 @@ assert.equal(parseMarkdownBlocks(':::unknown\ntext')[0].content, ':::unknown');
 const card = parseMarkdownBlocks(':::card\nlabel\n\ndetails\n:::\n## next');
 assert.equal(card[0].content, 'label\n\ndetails');
 assert.equal(card[1].type, 'h2');
-assert(getLearningCourse('diagnosis-foundations').steps.some(step => step.lectureId === 'lecture-diagnosis-7'));
+assert(CURRICULUM_CHAPTERS_META.find(chapter => chapter.seriesId === 'diagnosis').lectureIds.includes('lecture-diagnosis-7'));
 assert(lectureMap.get('lecture-treatment-8').contentMarkdown.includes('学習の前提：要穴'));
 for (const id of ['lecture-lifedynamics-1', 'lecture-lifedynamics-2']) {
   assert(lectureMap.get(id).integrativeMedicine.explanation.includes('同一'));

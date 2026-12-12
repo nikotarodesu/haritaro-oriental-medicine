@@ -20,8 +20,8 @@ for (const liveEnvelope of [null, { sequence: 999 }]) {
   vm.runInNewContext(uploadCall, { payload: 'public-payload', zipped: null, e: JSON.stringify(['0.8.71', 3]), last: false, data$1: liveEnvelope, send: (...args) => { received = args; } });
   assert.equal(received[2], 3);
 }
-for (const route of ['/', '/about', '/learn', '/learn/courses', '/articles']) assert(policy.isClarityPage(route, origin));
-for (const route of ['/notes', '/clinical', '/clinical/workspace', '/diagnosis', '/simulator', '/practice/haiketsu', '/curriculum/lecture-yinyang-1', '/auth/login', '/account/subscription', '/contact', '/?q=private', '/learn#private', 'https://evil.example/learn']) assert(!policy.isClarityPage(route, origin));
+for (const route of ['/', '/about', '/learn', '/articles']) assert(policy.isClarityPage(route, origin), route);
+for (const route of ['/learn/courses', '/learn/lectures/getting-started', '/notes', '/clinical', '/clinical/workspace', '/diagnosis', '/simulator', '/practice/haiketsu', '/curriculum/lecture-yinyang-1', '/auth/login', '/account/subscription', '/contact', '/?q=private', '/learn#private', 'https://evil.example/learn']) assert(!policy.isClarityPage(route, origin), route);
 for (const referrer of ['', origin + '/learn', 'https://external.example/']) assert(policy.isClarityReferrer(referrer, origin));
 for (const referrer of [origin + '/notes', origin + '/?query=private', 'https://external.example/?q=private', 'https://external.example/private-person', 'invalid']) assert(!policy.isClarityReferrer(referrer, origin));
 

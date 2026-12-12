@@ -70,6 +70,7 @@ function client(env) {
       if (id === './ClinicalInterviewBoard') return { __esModule: true, default: InterviewBoard };
       if (id === 'next/link' || id.startsWith('@/components/')) return Empty;
       if (id.startsWith('@/')) return load('src/' + id.slice(2));
+      if (id.startsWith('.')) return load(path.resolve(path.dirname(file), id));
       return require(id);
     },
   }, { filename: file });
