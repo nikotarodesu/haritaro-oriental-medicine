@@ -11,6 +11,7 @@ import { pageSocialMetadata, seriesPageTitle, SITE_AUTHOR, SITE_ORIGIN } from '@
 import PageBreadcrumb from '@/components/design/PageBreadcrumb';
 import { PAGE_REVISIONS } from '@/config/contentUpdates';
 import { PATTERN_AGREEMENT_HREF, SYMPTOM_RESEARCH_LINKS } from '@/config/acupunctureLearning';
+import { getResearchArticlesMatchingSymptom } from '@/data/researchData';
 import { readingPartHref } from '@/data/publicLectures/readingUnitCatalog';
 import { SYMPTOM_LEARNING_RESOURCES } from '@/utils/symptomGuides';
 import { ACUPOINT_LOOKUP } from '@/data/acupointLookup';
@@ -40,6 +41,7 @@ export default async function Page({ params }: Props) {
   if (!item) notFound();
   const researchLink = slug === 'back' ? SYMPTOM_RESEARCH_LINKS['lower-back-pain-sciatica']
     : slug === 'headache' ? SYMPTOM_RESEARCH_LINKS['headache-stiff-neck'] : undefined;
+  const archiveArticles = getResearchArticlesMatchingSymptom([item.title]);
   const publicGuide = Object.entries(SYMPTOM_LEARNING_RESOURCES).find(([, guide]) => guide.clinicalSlug === slug);
   const patterns = item.patternIds.map(id => CLINICAL_PATTERNS.find(candidate => candidate.id === id)!);
   const relatedPoints = [...new Map(patterns.flatMap(pattern => pattern.points).map(point => [point.code.toUpperCase(), point])).values()]
@@ -129,6 +131,7 @@ export default async function Page({ params }: Props) {
     </section>
     <ClinicalEvidenceKey sourceKeys={item.sourceKeys} />
     {researchLink && <p><Link href={researchLink.href} className="ui-text-link">{researchLink.label}</Link></p>}
+    {archiveArticles.map(article => <p key={article.slug}><Link href={`/research/${article.slug}`} className="ui-text-link">{article.title}（研究アーカイブ）</Link></p>)}
     {slug === 'back' && <p><Link href={PATTERN_AGREEMENT_HREF} className="ui-text-link">腰痛の所見から、二人の見立てを比べる</Link></p>}
     <AuthorSupervisorCard revisedAt={PAGE_REVISIONS[pagePath] ?? '2026-10-04'} />
     <ContentEndAd key={slug} />

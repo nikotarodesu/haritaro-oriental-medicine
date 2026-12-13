@@ -180,3 +180,21 @@ export function getResearchArticlesNewestFirst(): ResearchArticle[] {
 export const RESEARCH_SYMPTOM_TAGS: readonly string[] = Array.from(
   new Set(RESEARCH_ARTICLES.flatMap((article) => article.symptomTags)),
 );
+
+/** そのツボを使った研究記事（新しい順）。ツボページの横リンク用。 */
+export function getResearchArticlesByPointCode(code: string): ResearchArticle[] {
+  const codeLower = code.toLowerCase();
+  return RESEARCH_ARTICLES
+    .filter((article) => article.points.some((point) => point.code === codeLower))
+    .sort((a, b) => b.publishedAt.localeCompare(a.publishedAt));
+}
+
+/**
+ * 症状ガイド側の見出し文（タイトル・分類名など）に、記事の症状タグが含まれる記事（新しい順）。
+ * 症状ガイドと臨床症状ガイドの横リンク用。タグが一致しない記事は出ない。
+ */
+export function getResearchArticlesMatchingSymptom(texts: readonly string[]): ResearchArticle[] {
+  return RESEARCH_ARTICLES
+    .filter((article) => article.symptomTags.some((tag) => texts.some((text) => text.includes(tag))))
+    .sort((a, b) => b.publishedAt.localeCompare(a.publishedAt));
+}

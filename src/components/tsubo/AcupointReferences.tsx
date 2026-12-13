@@ -1,9 +1,11 @@
 import type { ReactNode } from "react";
+import Link from "next/link";
 import AuthorSupervisorCard from "@/components/common/AuthorSupervisorCard";
 import HashTargetDetails from "@/components/common/HashTargetDetails";
 import type { AcupointDetail } from "@/data/tsubo/types";
 import type { AcupointAtlasArticle } from "@/data/tsubo/atlas/types";
 import { ATLAS_READABILITY_REVISED_AT, PAGE_REVISIONS } from "@/config/contentUpdates";
+import { getResearchArticlesByPointCode } from "@/data/researchData";
 import { AcupointReadingLinks } from "./AcupointArticleLinks";
 
 export default function AcupointReferences({ point, editorialLinks, sources, sourceNote }: {
@@ -14,9 +16,23 @@ export default function AcupointReferences({ point, editorialLinks, sources, sou
 }) {
   const pointRevisedAt = PAGE_REVISIONS[`/tsubo/${point.codeLower}`];
   const revisedAt = pointRevisedAt && pointRevisedAt > ATLAS_READABILITY_REVISED_AT ? pointRevisedAt : ATLAS_READABILITY_REVISED_AT;
+  const researchArticles = getResearchArticlesByPointCode(point.codeLower);
   return (
     <div className="atlas-reference-list">
       <AcupointReadingLinks code={point.codeLower} editorialLinks={editorialLinks} />
+      {researchArticles.length > 0 && (
+        <section aria-label="このツボを使った研究" className="atlas-reference-content">
+          <h3 className="text-sm font-semibold">このツボを使った研究</h3>
+          <ul className="space-y-1 text-sm leading-6">
+            {researchArticles.map((article) => (
+              <li key={article.slug}>
+                <Link href={`/research/${article.slug}`} className="atlas-source-link" prefetch={false}>{article.title}</Link>
+                <span className="atlas-muted">（研究アーカイブ）</span>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
       <HashTargetDetails className="atlas-disclosure atlas-reference-row" summary="出典・執筆者">
         <section id="acupoint-sources" className="atlas-reference-content atlas-target" aria-label="出典と執筆者">
           {sourceNote}

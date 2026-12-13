@@ -21,6 +21,7 @@ import { CLINICAL_CASES } from '@/data/clinicalCasesData';
 import { getPublicLectureArticle } from '@/data/publicLectures';
 import { pageSocialMetadata } from '@/config/seo';
 import { ACUPUNCTURE_GUIDE, MOXIBUSTION_KNEE_RESEARCH_HREF, SYMPTOM_RESEARCH_LINKS } from '@/config/acupunctureLearning';
+import { getResearchArticlesMatchingSymptom } from '@/data/researchData';
 import { getSymptomGuide, getSymptomGuideFaqs, getSymptomGuideJsonLd, getSymptomGuideRevision, getSymptomGuideSources, getSymptomRelatedPapers, SYMPTOM_LEARNING_RESOURCES, symptomGuideDescription, symptomGuidePath, symptomGuideTitle } from '@/utils/symptomGuides';
 
 type Props = { params: Promise<{ slug: string }> };
@@ -61,7 +62,8 @@ export default async function SymptomGuidePage({ params }: Props) {
   const pointStudies = getSymptomStudies(guide.id);
   const researchNote = SYMPTOM_RESEARCH_NOTES[guide.id];
   const researchLink = SYMPTOM_RESEARCH_LINKS[guide.id];
-  const hasResearch = pointStudies.length > 0 || !!researchNote || !!researchLink;
+  const archiveArticles = getResearchArticlesMatchingSymptom([guide.title, guide.category]);
+  const hasResearch = pointStudies.length > 0 || !!researchNote || !!researchLink || archiveArticles.length > 0;
   const recordingExample = SYMPTOM_RECORDING_EXAMPLES[guide.id];
   const relatedGuides = SYMPTOMS.filter(item => item.id !== guide.id && item.category === guide.category);
   const faqs = getSymptomGuideFaqs(guide);
@@ -177,6 +179,9 @@ export default async function SymptomGuidePage({ params }: Props) {
         {researchLink && (
           <p><Link href={researchLink.href} className={linkClass}>{researchLink.label}</Link></p>
         )}
+        {archiveArticles.map(article => (
+          <p key={article.slug}><Link href={`/research/${article.slug}`} className={linkClass}>{article.title}（研究アーカイブ）</Link></p>
+        ))}
         {slug === 'knee-joint-pain' && (
           <p><Link href={MOXIBUSTION_KNEE_RESEARCH_HREF} className={linkClass}>膝のお灸で、痛みとやけどをどう調べたか</Link></p>
         )}
