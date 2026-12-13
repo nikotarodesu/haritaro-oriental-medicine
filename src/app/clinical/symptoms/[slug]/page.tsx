@@ -6,6 +6,7 @@ import ClinicalEvidenceKey from '@/components/clinical/ClinicalEvidenceKey';
 import InlineConceptFigure from '@/components/reading/InlineConceptFigure';
 import PageIntro from '@/components/design/PageIntro';
 import ContentEndAd from '@/components/ads/ContentEndAd';
+import AuthorSupervisorCard from '@/components/common/AuthorSupervisorCard';
 import { pageSocialMetadata, seriesPageTitle, SITE_AUTHOR, SITE_ORIGIN } from '@/config/seo';
 import PageBreadcrumb from '@/components/design/PageBreadcrumb';
 import { PAGE_REVISIONS } from '@/config/contentUpdates';
@@ -129,6 +130,7 @@ export default async function Page({ params }: Props) {
     <ClinicalEvidenceKey sourceKeys={item.sourceKeys} />
     {researchLink && <p><Link href={researchLink.href} className="ui-text-link">{researchLink.label}</Link></p>}
     {slug === 'back' && <p><Link href={PATTERN_AGREEMENT_HREF} className="ui-text-link">腰痛の所見から、二人の見立てを比べる</Link></p>}
+    <AuthorSupervisorCard revisedAt={PAGE_REVISIONS[pagePath] ?? '2026-10-04'} />
     <ContentEndAd key={slug} />
   </article>;
 }

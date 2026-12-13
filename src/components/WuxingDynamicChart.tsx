@@ -198,21 +198,21 @@ export default function WuxingDynamicChart() {
   ];
 
   return (
-    <div className="my-8 bg-[#FFFFFF] dark:bg-[#17212A] rounded-3xl border border-[#E5DEC9] dark:border-[#2A3B4A] p-6 sm:p-8 shadow-sm transition-colors">
+    <div className="my-8 bg-snow  rounded-3xl border border-linen  p-6 sm:p-8 shadow-sm transition-colors">
       {/* コンポーネントヘッダー */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-[#F2ECE0] dark:border-[#22303D] pb-5">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-linen-pale  pb-5">
         <div>
-          <div className="flex items-center gap-2 text-xs font-bold text-[#1E3D34] dark:text-[#74BA9E] uppercase tracking-wider mb-1">
-            <Sparkles className="w-4 h-4 text-[#B86924] dark:text-[#E6C387]" />
+          <div className="flex items-center gap-2 text-xs font-bold text-pine  uppercase tracking-wider mb-1">
+            <Sparkles className="w-4 h-4 text-ochre " />
             <span>五行論ダイナミック・インタラクティブチャート</span>
           </div>
-          <h3 className="text-xl sm:text-2xl font-serif font-bold text-[#232826] dark:text-[#FAF8F5]">
+          <h3 className="text-xl sm:text-2xl font-serif font-bold text-coal ">
             五行相関動態と生克乗侮（複雑適応ネットワーク）
           </h3>
         </div>
 
         {/* 表示モード切り替えタブ */}
-        <div className="flex flex-wrap items-center gap-1.5 bg-[#FAF8F5] dark:bg-[#121920] p-1 rounded-xl border border-[#E8E1D1] dark:border-[#22303D] text-xs">
+        <div className="flex flex-wrap items-center gap-1.5 bg-paper  p-1 rounded-xl border border-linen-soft  text-xs">
           <button
             onClick={() => setViewMode("all")}
             className={`px-3 py-1.5 rounded-lg font-medium transition-all ${
@@ -554,15 +554,15 @@ export default function WuxingDynamicChart() {
             </svg>
           </div>
 
-          <p className="text-[11px] text-[#737C77] dark:text-[#8899A6] text-center mt-3">
+          <p className="text-[11px] text-fog  text-center mt-3">
             ※ 上の要素（木・火・土・金・水）をタップすると、生剋関係と五行色体表が連動して切り替わります。
           </p>
         </div>
 
         {/* 右側：選択要素の連動詳細パネル（6カラム） */}
-        <div className="lg:col-span-6 space-y-5 bg-[#FAF8F5] dark:bg-[#121920] p-6 sm:p-7 rounded-2xl border border-[#E8E1D1] dark:border-[#22303D]">
+        <div className="lg:col-span-6 space-y-5 bg-paper  p-6 sm:p-7 rounded-2xl border border-linen-soft ">
           {/* 選択要素のヘッダー */}
-          <div className="flex items-center justify-between border-b border-[#E8E1D1] dark:border-[#22303D] pb-3.5">
+          <div className="flex items-center justify-between border-b border-linen-soft  pb-3.5">
             <div className="flex items-center gap-3">
               <div
                 className="w-10 h-10 rounded-xl text-white font-serif font-bold text-xl flex items-center justify-center shadow-sm"
@@ -571,7 +571,7 @@ export default function WuxingDynamicChart() {
                 {selected.kanji}
               </div>
               <div>
-                <h4 className="font-serif text-lg sm:text-xl font-bold text-[#232826] dark:text-[#FAF8F5]">
+                <h4 className="font-serif text-lg sm:text-xl font-bold text-coal ">
                   【{selected.name}】の特性と生体配当
                 </h4>
                 <span className="text-xs text-[#59615D] dark:text-[#96A6B2]">
@@ -590,24 +590,24 @@ export default function WuxingDynamicChart() {
               【{selected.name}】を軸とするネットワーク動態:
             </span>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs">
-              <div className="bg-[#FFFFFF] dark:bg-[#17212A] p-2.5 rounded-xl border border-[#E5DEC9] dark:border-[#2A3B4A] flex items-center gap-2">
+              <div className="bg-snow  p-2.5 rounded-xl border border-linen  flex items-center gap-2">
                 <span className="w-2 h-2 rounded-full bg-[#4E8C76]" />
-                <span className="font-bold text-[#1E3D34] dark:text-[#74BA9E]">生我（母）:</span>
+                <span className="font-bold text-pine ">生我（母）:</span>
                 <span>{WUXING_ELEMENTS[selected.generatedBy].name}（{WUXING_ELEMENTS[selected.generatedBy].zang.split("（")[0]}）</span>
               </div>
-              <div className="bg-[#FFFFFF] dark:bg-[#17212A] p-2.5 rounded-xl border border-[#E5DEC9] dark:border-[#2A3B4A] flex items-center gap-2">
+              <div className="bg-snow  p-2.5 rounded-xl border border-linen  flex items-center gap-2">
                 <span className="w-2 h-2 rounded-full bg-[#4E8C76]" />
-                <span className="font-bold text-[#1E3D34] dark:text-[#74BA9E]">我生（子）:</span>
+                <span className="font-bold text-pine ">我生（子）:</span>
                 <span>{WUXING_ELEMENTS[selected.generates].name}（{WUXING_ELEMENTS[selected.generates].zang.split("（")[0]}）</span>
               </div>
-              <div className="bg-[#FFFFFF] dark:bg-[#17212A] p-2.5 rounded-xl border border-[#E5DEC9] dark:border-[#2A3B4A] flex items-center gap-2">
+              <div className="bg-snow  p-2.5 rounded-xl border border-linen  flex items-center gap-2">
                 <span className="w-2 h-2 rounded-full bg-[#B86924]" />
-                <span className="font-bold text-[#B86924] dark:text-[#E6C387]">剋我（所不勝）:</span>
+                <span className="font-bold text-ochre ">剋我（所不勝）:</span>
                 <span>{WUXING_ELEMENTS[selected.controlledBy].name}（{WUXING_ELEMENTS[selected.controlledBy].zang.split("（")[0]}）</span>
               </div>
-              <div className="bg-[#FFFFFF] dark:bg-[#17212A] p-2.5 rounded-xl border border-[#E5DEC9] dark:border-[#2A3B4A] flex items-center gap-2">
+              <div className="bg-snow  p-2.5 rounded-xl border border-linen  flex items-center gap-2">
                 <span className="w-2 h-2 rounded-full bg-[#B86924]" />
-                <span className="font-bold text-[#B86924] dark:text-[#E6C387]">我剋（所勝）:</span>
+                <span className="font-bold text-ochre ">我剋（所勝）:</span>
                 <span>{WUXING_ELEMENTS[selected.controls].name}（{WUXING_ELEMENTS[selected.controls].zang.split("（")[0]}）</span>
               </div>
             </div>
@@ -627,39 +627,39 @@ export default function WuxingDynamicChart() {
 
           {/* 五行色体表グリッド（臓腑・感情・味・官・体） */}
           <div className="grid grid-cols-2 sm:grid-cols-3 gap-2 text-xs">
-            <div className="bg-[#FFFFFF] dark:bg-[#17212A] p-3 rounded-xl border border-[#E5DEC9] dark:border-[#2A3B4A]">
-              <span className="text-[10px] text-[#737C77] dark:text-[#8899A6] block">五臓・五腑</span>
-              <strong className="text-sm font-bold text-[#232826] dark:text-[#FAF8F5] block mt-0.5">
+            <div className="bg-snow  p-3 rounded-xl border border-linen ">
+              <span className="text-[10px] text-fog  block">五臓・五腑</span>
+              <strong className="text-sm font-bold text-coal  block mt-0.5">
                 {selected.zang} / {selected.fu}
               </strong>
             </div>
-            <div className="bg-[#FFFFFF] dark:bg-[#17212A] p-3 rounded-xl border border-[#E5DEC9] dark:border-[#2A3B4A]">
-              <span className="text-[10px] text-[#737C77] dark:text-[#8899A6] block">五志（感情・心理）</span>
-              <strong className="text-sm font-bold text-[#232826] dark:text-[#FAF8F5] block mt-0.5">
+            <div className="bg-snow  p-3 rounded-xl border border-linen ">
+              <span className="text-[10px] text-fog  block">五志（感情・心理）</span>
+              <strong className="text-sm font-bold text-coal  block mt-0.5">
                 {selected.emotion}
               </strong>
             </div>
-            <div className="bg-[#FFFFFF] dark:bg-[#17212A] p-3 rounded-xl border border-[#E5DEC9] dark:border-[#2A3B4A]">
-              <span className="text-[10px] text-[#737C77] dark:text-[#8899A6] block">五味（味覚・薬膳）</span>
-              <strong className="text-sm font-bold text-[#232826] dark:text-[#FAF8F5] block mt-0.5">
+            <div className="bg-snow  p-3 rounded-xl border border-linen ">
+              <span className="text-[10px] text-fog  block">五味（味覚・薬膳）</span>
+              <strong className="text-sm font-bold text-coal  block mt-0.5">
                 {selected.taste}
               </strong>
             </div>
-            <div className="bg-[#FFFFFF] dark:bg-[#17212A] p-3 rounded-xl border border-[#E5DEC9] dark:border-[#2A3B4A]">
-              <span className="text-[10px] text-[#737C77] dark:text-[#8899A6] block">五官（感覚器）</span>
-              <strong className="text-sm font-bold text-[#232826] dark:text-[#FAF8F5] block mt-0.5">
+            <div className="bg-snow  p-3 rounded-xl border border-linen ">
+              <span className="text-[10px] text-fog  block">五官（感覚器）</span>
+              <strong className="text-sm font-bold text-coal  block mt-0.5">
                 {selected.sense}
               </strong>
             </div>
-            <div className="bg-[#FFFFFF] dark:bg-[#17212A] p-3 rounded-xl border border-[#E5DEC9] dark:border-[#2A3B4A]">
-              <span className="text-[10px] text-[#737C77] dark:text-[#8899A6] block">五体（組織・支配領域）</span>
-              <strong className="text-sm font-bold text-[#232826] dark:text-[#FAF8F5] block mt-0.5">
+            <div className="bg-snow  p-3 rounded-xl border border-linen ">
+              <span className="text-[10px] text-fog  block">五体（組織・支配領域）</span>
+              <strong className="text-sm font-bold text-coal  block mt-0.5">
                 {selected.tissue}
               </strong>
             </div>
-            <div className="bg-[#FFFFFF] dark:bg-[#17212A] p-3 rounded-xl border border-[#E5DEC9] dark:border-[#2A3B4A]">
-              <span className="text-[10px] text-[#737C77] dark:text-[#8899A6] block">季節・気候</span>
-              <strong className="text-sm font-bold text-[#232826] dark:text-[#FAF8F5] block mt-0.5">
+            <div className="bg-snow  p-3 rounded-xl border border-linen ">
+              <span className="text-[10px] text-fog  block">季節・気候</span>
+              <strong className="text-sm font-bold text-coal  block mt-0.5">
                 {selected.season}
               </strong>
             </div>
@@ -667,22 +667,22 @@ export default function WuxingDynamicChart() {
 
           {/* 現代医学的解釈と臨床への応用 */}
           <div className="space-y-2 pt-1 text-xs">
-            <div className="bg-[#FFFFFF] dark:bg-[#17212A] p-3.5 rounded-xl border border-[#E5DEC9] dark:border-[#2A3B4A] space-y-1">
-              <span className="text-[11px] font-bold text-[#1E3D34] dark:text-[#74BA9E] flex items-center gap-1">
-                <Activity className="w-3.5 h-3.5 text-[#B86924] dark:text-[#E6C387]" />
+            <div className="bg-snow  p-3.5 rounded-xl border border-linen  space-y-1">
+              <span className="text-[11px] font-bold text-pine  flex items-center gap-1">
+                <Activity className="w-3.5 h-3.5 text-ochre " />
                 <span>現代科学・システム医学でのアナロジー</span>
               </span>
-              <p className="text-[#404743] dark:text-[#C5D2DB] leading-relaxed">
+              <p className="text-moss  leading-relaxed">
                 {selected.modernAnalogy}
               </p>
             </div>
 
-            <div className="bg-[#FFFFFF] dark:bg-[#17212A] p-3.5 rounded-xl border border-[#E5DEC9] dark:border-[#2A3B4A] space-y-1">
-              <span className="text-[11px] font-bold text-[#1E3D34] dark:text-[#74BA9E] flex items-center gap-1">
-                <Info className="w-3.5 h-3.5 text-[#B86924] dark:text-[#E6C387]" />
+            <div className="bg-snow  p-3.5 rounded-xl border border-linen  space-y-1">
+              <span className="text-[11px] font-bold text-pine  flex items-center gap-1">
+                <Info className="w-3.5 h-3.5 text-ochre " />
                 <span>臨床知見・病態の現れ方</span>
               </span>
-              <p className="text-[#404743] dark:text-[#C5D2DB] leading-relaxed">
+              <p className="text-moss  leading-relaxed">
                 {selected.clinicalNote}
               </p>
             </div>

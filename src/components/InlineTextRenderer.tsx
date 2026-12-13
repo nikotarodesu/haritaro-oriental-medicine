@@ -24,7 +24,7 @@ export default function InlineTextRenderer({ text }: InlineTextRendererProps) {
         index % 2 === 1 ? (
           <strong
             key={`bold-${index}`}
-            className="font-bold text-[#1E3D34] dark:text-[#74BA9E]"
+            className="font-bold text-pine "
           >
             {renderTextWithBreaks(part, `bold-${index}`)}
           </strong>

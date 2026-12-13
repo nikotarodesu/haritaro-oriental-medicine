@@ -10,7 +10,7 @@ export default function CourseMiniCase({ seriesId, headingLevel = 2 }: { seriesI
   const theoryHref = `/curriculum/${example.lectureId}`;
   const laterStage = ['pathomechanism', 'diagnosis', 'treatment', 'practice'].includes(seriesId);
   return (
-    <section id={anchor} aria-labelledby={`${anchor}-title`} className="scroll-mt-28 space-y-4 rounded-2xl border border-[#D9E3DD] bg-[#F6F4EE] p-5 text-[#232826] dark:border-[#2A3B4A] dark:bg-[#1E2B36] dark:text-[#FAF8F5] sm:p-6">
+    <section id={anchor} aria-labelledby={`${anchor}-title`} className="scroll-mt-28 space-y-4 rounded-2xl border border-[#D9E3DD] bg-[#F6F4EE] p-5 text-coal dark:border-[#2A3B4A] dark:bg-[#1E2B36]  sm:p-6">
       <div className="space-y-2">
         <p className="text-sm font-semibold text-[#184F49] dark:text-[#9CCBBC]">この段階の練習：{example.stage}</p>
         <Heading id={`${anchor}-title`} className="font-serif text-xl font-bold">短い例で、一つだけ考える</Heading>

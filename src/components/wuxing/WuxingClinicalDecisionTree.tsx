@@ -9,65 +9,65 @@ interface Props {
 
 export default function WuxingClinicalDecisionTree({ onNextLecture }: Props) {
   return (
-    <figure className="my-8 bg-[#FFFFFF] dark:bg-[#17212A] rounded-3xl border border-[#E5DEC9] dark:border-[#2A3B4A] p-6 sm:p-8 shadow-sm transition-colors overflow-hidden relative">
+    <figure className="my-8 bg-snow  rounded-3xl border border-linen  p-6 sm:p-8 shadow-sm transition-colors overflow-hidden relative">
       {/* 背景装飾 */}
       <div className="absolute right-0 bottom-0 w-80 h-80 bg-gradient-to-tl from-[#EBF5EE] to-transparent dark:from-[#2E7D32]/10 rounded-full blur-3xl pointer-events-none" />
 
       {/* ヘッダー */}
-      <div className="relative z-10 flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-[#F2ECE0] dark:border-[#22303D] pb-4 mb-6">
+      <div className="relative z-10 flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-linen-pale  pb-4 mb-6">
         <div>
-          <span className="text-[11px] font-bold text-[#1E3D34] dark:text-[#74BA9E] uppercase tracking-wider flex items-center gap-1.5">
-            <Sparkles className="w-3.5 h-3.5 text-[#B86924] dark:text-[#E6C387]" />
+          <span className="text-[11px] font-bold text-pine  uppercase tracking-wider flex items-center gap-1.5">
+            <Sparkles className="w-3.5 h-3.5 text-ochre " />
             <span>画像解説⑧：臨床思考の2ステップ・ツリーチャート</span>
           </span>
-          <h4 className="font-serif font-bold text-lg sm:text-xl text-[#232826] dark:text-[#FAF8F5] mt-1">
+          <h4 className="font-serif font-bold text-lg sm:text-xl text-coal  mt-1">
             陰陽で「方向」を決め、五行で「ターゲットと連鎖」を射抜く
           </h4>
         </div>
       </div>
 
       {/* 2ステップツリーチャート */}
-      <div className="relative z-10 bg-[#FAF8F5] dark:bg-[#121920] rounded-2xl border border-[#E8E1D1] dark:border-[#22303D] p-6 sm:p-8 mb-6">
+      <div className="relative z-10 bg-paper  rounded-2xl border border-linen-soft  p-6 sm:p-8 mb-6">
         <div className="grid grid-cols-1 md:grid-cols-12 gap-6 items-center">
           {/* Step 1：陰陽論 */}
           <div className="md:col-span-5 p-5 rounded-2xl bg-white dark:bg-[#1A2530] border-2 border-[#1E3D34]/40 dark:border-[#74BA9E]/40 shadow-sm space-y-3">
             <div className="flex items-center justify-between">
-              <span className="px-2.5 py-0.5 rounded-full bg-[#EBF3EF] dark:bg-[#182823] text-[#1E3D34] dark:text-[#74BA9E] text-xs font-bold">
+              <span className="px-2.5 py-0.5 rounded-full bg-[#EBF3EF] dark:bg-[#182823] text-pine  text-xs font-bold">
                 Step 1：陰陽論（大局判断）
               </span>
-              <Compass className="w-5 h-5 text-[#B86924] dark:text-[#E6C387]" />
+              <Compass className="w-5 h-5 text-ochre " />
             </div>
 
-            <h5 className="font-serif font-bold text-base text-[#232826] dark:text-[#FAF8F5]">
+            <h5 className="font-serif font-bold text-base text-coal ">
               進むべき「ベクトル」の決定
             </h5>
 
             <ul className="space-y-2 text-xs text-[#59615D] dark:text-[#A0B0BC]">
               <li className="flex items-start gap-1.5">
-                <Check className="w-3.5 h-3.5 text-[#1E3D34] dark:text-[#74BA9E] shrink-0 mt-0.5" />
+                <Check className="w-3.5 h-3.5 text-pine  shrink-0 mt-0.5" />
                 <span><strong>病位の判定：</strong>表（浅い）か 裏（深い）か</span>
               </li>
               <li className="flex items-start gap-1.5">
-                <Check className="w-3.5 h-3.5 text-[#1E3D34] dark:text-[#74BA9E] shrink-0 mt-0.5" />
+                <Check className="w-3.5 h-3.5 text-pine  shrink-0 mt-0.5" />
                 <span><strong>温度の判定：</strong>熱（炎症・興奮）か 寒（冷却・沈滞）か</span>
               </li>
               <li className="flex items-start gap-1.5">
-                <Check className="w-3.5 h-3.5 text-[#1E3D34] dark:text-[#74BA9E] shrink-0 mt-0.5" />
+                <Check className="w-3.5 h-3.5 text-pine  shrink-0 mt-0.5" />
                 <span><strong>勢力の判定：</strong>実（邪気過剰）か 虚（正気不足）か</span>
               </li>
             </ul>
 
-            <div className="p-2.5 rounded-xl bg-[#FAF8F5] dark:bg-[#121920] border border-[#E8E1D1] dark:border-[#2A3B4A] text-[11px] font-bold text-[#1E3D34] dark:text-[#74BA9E] text-center">
+            <div className="p-2.5 rounded-xl bg-paper  border border-[#E8E1D1] dark:border-[#2A3B4A] text-[11px] font-bold text-pine  text-center">
               ➜ 結論：「補法」か「瀉法」か、「温」か「清」か
             </div>
           </div>
 
           {/* 中央の矢印 */}
           <div className="md:col-span-2 flex flex-col items-center justify-center py-2">
-            <div className="w-10 h-10 rounded-full bg-[#EBF3EF] dark:bg-[#182823] text-[#1E3D34] dark:text-[#74BA9E] flex items-center justify-center shadow-xs">
+            <div className="w-10 h-10 rounded-full bg-[#EBF3EF] dark:bg-[#182823] text-pine  flex items-center justify-center shadow-xs">
               <ArrowRight className="w-5 h-5" />
             </div>
-            <span className="text-[10px] font-bold text-[#737C77] dark:text-[#8899A6] mt-1.5 text-center">
+            <span className="text-[10px] font-bold text-fog  mt-1.5 text-center">
               詳細化
             </span>
           </div>
@@ -81,7 +81,7 @@ export default function WuxingClinicalDecisionTree({ onNextLecture }: Props) {
               <Network className="w-5 h-5 text-[#2E7D32] dark:text-[#81C784]" />
             </div>
 
-            <h5 className="font-serif font-bold text-base text-[#232826] dark:text-[#FAF8F5]">
+            <h5 className="font-serif font-bold text-base text-coal ">
               病根と「波及連鎖」の特定
             </h5>
 
@@ -100,7 +100,7 @@ export default function WuxingClinicalDecisionTree({ onNextLecture }: Props) {
               </li>
             </ul>
 
-            <div className="p-2.5 rounded-xl bg-[#FAF8F5] dark:bg-[#121920] border border-[#E8E1D1] dark:border-[#2A3B4A] text-[11px] font-bold text-[#2E7D32] dark:text-[#81C784] text-center">
+            <div className="p-2.5 rounded-xl bg-paper  border border-[#E8E1D1] dark:border-[#2A3B4A] text-[11px] font-bold text-[#2E7D32] dark:text-[#81C784] text-center">
               ➜ 結論：経穴（ツボ）と配穴、生薬処方の決定
             </div>
           </div>

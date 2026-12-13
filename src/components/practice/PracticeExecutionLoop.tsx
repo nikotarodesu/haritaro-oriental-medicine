@@ -88,20 +88,20 @@ export default function PracticeExecutionLoop() {
     EXECUTION_PHASES.find((p) => p.id === selectedPhaseId) || EXECUTION_PHASES[0];
 
   return (
-    <figure className="my-8 bg-[#FFFFFF] dark:bg-[#17212A] rounded-3xl border border-[#E5DEC9] dark:border-[#2A3B4A] p-6 sm:p-8 shadow-sm transition-colors overflow-hidden">
+    <figure className="my-8 bg-snow  rounded-3xl border border-linen  p-6 sm:p-8 shadow-sm transition-colors overflow-hidden">
       {/* ヘッダー */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-[#F2ECE0] dark:border-[#22303D] pb-4 mb-6">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-linen-pale  pb-4 mb-6">
         <div>
-          <span className="text-[11px] font-bold text-[#1E3D34] dark:text-[#74BA9E] uppercase tracking-wider flex items-center gap-1.5">
-            <Sparkles className="w-3.5 h-3.5 text-[#B86924] dark:text-[#E6C387]" />
+          <span className="text-[11px] font-bold text-pine  uppercase tracking-wider flex items-center gap-1.5">
+            <Sparkles className="w-3.5 h-3.5 text-ochre " />
             <span>画像解説①：臨床アルゴリズムの動的ループ全体図</span>
           </span>
-          <h4 className="font-serif font-bold text-lg sm:text-xl text-[#232826] dark:text-[#FAF8F5] mt-1">
+          <h4 className="font-serif font-bold text-lg sm:text-xl text-coal  mt-1">
             情報を構造に変換し、操作を自己修正ループへ落とし込む
           </h4>
         </div>
         <div className="flex items-center gap-2 text-xs font-mono text-[#59615D] dark:text-[#96A6B2]">
-          <RefreshCw className="w-3.5 h-3.5 text-[#1E3D34] dark:text-[#74BA9E] animate-spin" style={{ animationDuration: "14s" }} />
+          <RefreshCw className="w-3.5 h-3.5 text-pine  animate-spin" style={{ animationDuration: "14s" }} />
           <span>CLOSED-LOOP ALGORITHM</span>
         </div>
       </div>
@@ -123,7 +123,7 @@ export default function PracticeExecutionLoop() {
               className={`p-3 rounded-xl text-left border transition-all relative overflow-hidden flex flex-col justify-between ${
                 isSelected
                   ? "bg-[#1E3D34] text-white border-[#1E3D34] shadow-sm ring-2 ring-[#1E3D34]/20 scale-[1.02]"
-                  : "bg-[#FAF8F5] dark:bg-[#121920] text-[#59615D] dark:text-[#96A6B2] border-[#E8E1D1] dark:border-[#22303D] hover:border-[#1E3D34]/40"
+                  : "bg-paper  text-[#59615D] dark:text-[#96A6B2] border-linen-soft  hover:border-[#1E3D34]/40"
               }`}
             >
               <div>
@@ -143,24 +143,24 @@ export default function PracticeExecutionLoop() {
       </div>
 
       {/* 選択したフェーズの解説パネル */}
-      <div className="bg-[#FAF8F5] dark:bg-[#121920] rounded-2xl border border-[#E8E1D1] dark:border-[#22303D] p-5 sm:p-7 space-y-4">
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-3 border-b border-[#E5DEC9] dark:border-[#2A3B4A]">
+      <div className="bg-paper  rounded-2xl border border-linen-soft  p-5 sm:p-7 space-y-4">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-3 border-b border-linen ">
           <div>
-            <span className="text-[10px] font-bold text-[#8C9691] dark:text-[#64748B]">
+            <span className="text-[10px] font-bold text-ash ">
               臨床フェーズ 0{activePhase.stepNum} の詳細仕様
             </span>
-            <h5 className="font-bold text-base sm:text-lg text-[#232826] dark:text-[#FAF8F5] mt-0.5">
+            <h5 className="font-bold text-base sm:text-lg text-coal  mt-0.5">
               {activePhase.name}：{activePhase.action}
             </h5>
           </div>
-          <span className="text-xs font-bold text-[#1E3D34] dark:text-[#74BA9E] bg-[#EBF3EF] dark:bg-[#182823] px-3 py-1 rounded-full self-start sm:self-auto">
+          <span className="text-xs font-bold text-pine  bg-[#EBF3EF] dark:bg-[#182823] px-3 py-1 rounded-full self-start sm:self-auto">
             プロトコル Step {activePhase.stepNum} / 6
           </span>
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
-          <div className="bg-white dark:bg-[#17212A] p-4 rounded-xl border border-[#E5DEC9] dark:border-[#2A3B4A] space-y-2">
-            <strong className="text-[10px] font-mono font-bold text-[#1E3D34] dark:text-[#74BA9E] block">
+          <div className="bg-white dark:bg-[#17212A] p-4 rounded-xl border border-linen  space-y-2">
+            <strong className="text-[10px] font-mono font-bold text-pine  block">
               臨床アクションの核心
             </strong>
             <p className="text-[#59615D] dark:text-[#CBD5E1] leading-relaxed">
@@ -168,8 +168,8 @@ export default function PracticeExecutionLoop() {
             </p>
           </div>
 
-          <div className="bg-white dark:bg-[#17212A] p-4 rounded-xl border border-[#E5DEC9] dark:border-[#2A3B4A] space-y-2">
-            <strong className="text-[10px] font-mono font-bold text-[#B86924] dark:text-[#E6C387] block">
+          <div className="bg-white dark:bg-[#17212A] p-4 rounded-xl border border-linen  space-y-2">
+            <strong className="text-[10px] font-mono font-bold text-ochre  block">
               フィードバック制御における役割
             </strong>
             <p className="text-[#59615D] dark:text-[#CBD5E1] leading-relaxed">
@@ -179,12 +179,12 @@ export default function PracticeExecutionLoop() {
         </div>
 
         {/* 3分岐フィードバックの要約バー */}
-        <div className="p-3 rounded-xl bg-white dark:bg-[#17212A] border border-[#E5DEC9] dark:border-[#2A3B4A] flex flex-wrap items-center justify-between gap-2 text-xs">
-          <div className="flex items-center gap-1.5 text-[#1E3D34] dark:text-[#74BA9E] font-bold">
+        <div className="p-3 rounded-xl bg-white dark:bg-[#17212A] border border-linen  flex flex-wrap items-center justify-between gap-2 text-xs">
+          <div className="flex items-center gap-1.5 text-pine  font-bold">
             <CheckCircle2 className="w-4 h-4" />
             <span>改善 ➜ 方針維持・微調整</span>
           </div>
-          <div className="flex items-center gap-1.5 text-[#B86924] dark:text-[#E6C387] font-bold">
+          <div className="flex items-center gap-1.5 text-ochre  font-bold">
             <Activity className="w-4 h-4" />
             <span>不十分 ➜ 刺激総量（ドーゼ）を再考</span>
           </div>

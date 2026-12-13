@@ -82,15 +82,15 @@ export default function PathomechanismFluidDegeneration() {
   const current = FLUID_STEPS[selectedStepIndex];
 
   return (
-    <figure className="my-8 bg-[#FFFFFF] dark:bg-[#17212A] rounded-3xl border border-[#E5DEC9] dark:border-[#2A3B4A] p-6 sm:p-8 shadow-sm transition-colors overflow-hidden">
+    <figure className="my-8 bg-snow  rounded-3xl border border-linen  p-6 sm:p-8 shadow-sm transition-colors overflow-hidden">
       {/* ヘッダー */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-[#F2ECE0] dark:border-[#22303D] pb-4 mb-6">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-linen-pale  pb-4 mb-6">
         <div>
-          <span className="text-[11px] font-bold text-[#1E3D34] dark:text-[#74BA9E] uppercase tracking-wider flex items-center gap-1.5">
-            <Sparkles className="w-3.5 h-3.5 text-[#B86924] dark:text-[#E6C387]" />
+          <span className="text-[11px] font-bold text-pine  uppercase tracking-wider flex items-center gap-1.5">
+            <Sparkles className="w-3.5 h-3.5 text-ochre " />
             <span>画像解説④：水の変質 4ステップ・グラデーションカード</span>
           </span>
-          <h4 className="font-serif font-bold text-lg sm:text-xl text-[#232826] dark:text-[#FAF8F5] mt-1">
+          <h4 className="font-serif font-bold text-lg sm:text-xl text-coal  mt-1">
             清らかな津液が「高粘稠な病理的停滞物（痰飲）」へと固まる ── 流体システムの破綻4段階
           </h4>
         </div>
@@ -110,7 +110,7 @@ export default function PathomechanismFluidDegeneration() {
               className={`cursor-pointer rounded-2xl p-4 border-2 transition-all flex flex-col justify-between ${
                 isSelected
                   ? "bg-white dark:bg-[#17212A] shadow-md scale-[1.02]"
-                  : "bg-[#FAF8F5] dark:bg-[#121920] border-[#E8E1D1] dark:border-[#22303D] opacity-75 hover:opacity-100"
+                  : "bg-paper  border-linen-soft  opacity-75 hover:opacity-100"
               }`}
               style={{
                 borderColor: isSelected ? s.color : undefined,
@@ -125,7 +125,7 @@ export default function PathomechanismFluidDegeneration() {
                     粘度: {s.viscosity.split("（")[0]}
                   </span>
                 </div>
-                <h5 className="font-bold text-sm text-[#232826] dark:text-[#FAF8F5] mb-1">
+                <h5 className="font-bold text-sm text-coal  mb-1">
                   {s.name.split("（")[0]}
                 </h5>
                 <p className="text-[11px] text-[#59615D] dark:text-[#96A6B2] font-medium">
@@ -133,7 +133,7 @@ export default function PathomechanismFluidDegeneration() {
                 </p>
               </div>
 
-              <div className="mt-3 pt-2 border-t border-[#F2ECE0] dark:border-[#22303D] flex items-center justify-between text-[10px] text-[#8C9691] dark:text-[#64748B]">
+              <div className="mt-3 pt-2 border-t border-linen-pale  flex items-center justify-between text-[10px] text-ash ">
                 <span>{s.stageBadge}</span>
                 {isSelected && <span className="w-2 h-2 rounded-full" style={{ backgroundColor: s.color }} />}
               </div>
@@ -143,11 +143,11 @@ export default function PathomechanismFluidDegeneration() {
       </div>
 
       {/* 選択されたステップの詳細解説 */}
-      <div className="bg-[#FAF8F5] dark:bg-[#121920] rounded-2xl border border-[#E8E1D1] dark:border-[#22303D] p-5 sm:p-6 space-y-4">
+      <div className="bg-paper  rounded-2xl border border-linen-soft  p-5 sm:p-6 space-y-4">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-[#EAE4D5] dark:border-[#22303D] pb-3">
           <div className="flex items-center gap-2">
             <span className="w-3.5 h-3.5 rounded-full" style={{ backgroundColor: current.color }} />
-            <h5 className="font-bold text-base text-[#232826] dark:text-[#FAF8F5]">
+            <h5 className="font-bold text-base text-coal ">
               STEP {current.step}：{current.name} ── {current.state}
             </h5>
           </div>
@@ -162,7 +162,7 @@ export default function PathomechanismFluidDegeneration() {
 
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
           {/* 自覚症状 */}
-          <div className="bg-white dark:bg-[#17212A] p-3.5 rounded-xl border border-[#E5DEC9] dark:border-[#2A3B4A]">
+          <div className="bg-white dark:bg-[#17212A] p-3.5 rounded-xl border border-linen ">
             <span className="font-bold text-[#D32F2F] dark:text-[#EF5350] block mb-1.5 flex items-center gap-1">
               <AlertTriangle className="w-3.5 h-3.5" />
               現れる典型症状：
@@ -178,8 +178,8 @@ export default function PathomechanismFluidDegeneration() {
           </div>
 
           {/* 臨床アプローチ */}
-          <div className="bg-white dark:bg-[#17212A] p-3.5 rounded-xl border border-[#E5DEC9] dark:border-[#2A3B4A]">
-            <span className="font-bold text-[#1E3D34] dark:text-[#74BA9E] block mb-1.5 flex items-center gap-1">
+          <div className="bg-white dark:bg-[#17212A] p-3.5 rounded-xl border border-linen ">
+            <span className="font-bold text-pine  block mb-1.5 flex items-center gap-1">
               <CheckCircle2 className="w-3.5 h-3.5" />
               攻略アクション・処方：
             </span>
@@ -190,8 +190,8 @@ export default function PathomechanismFluidDegeneration() {
         </div>
 
         {/* 攻略の順序解説 */}
-        <div className="p-3 rounded-xl bg-white dark:bg-[#17212A] border border-[#E5DEC9] dark:border-[#2A3B4A] text-xs leading-relaxed text-[#59615D] dark:text-[#CBD5E1]">
-          <strong className="text-[#1E3D34] dark:text-[#74BA9E]">水毒攻略の3ステップ順序：</strong>
+        <div className="p-3 rounded-xl bg-white dark:bg-[#17212A] border border-linen  text-xs leading-relaxed text-[#59615D] dark:text-[#CBD5E1]">
+          <strong className="text-pine ">水毒攻略の3ステップ順序：</strong>
           病理産物が鬱滞している部位に無秩序な補法を注いではなりません。
           <strong>「① 水を動かす（利水） ➜ ② 気を巡らす（理気） ➜ ③ 陽気を起こす（温陽）」</strong>
           という順序を守ることで、頑固な痰湿と瘀血の結託を安全に解体できます。

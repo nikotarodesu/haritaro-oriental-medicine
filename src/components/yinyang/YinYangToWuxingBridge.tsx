@@ -9,25 +9,25 @@ interface Props {
 
 export default function YinYangToWuxingBridge({ onNextLecture }: Props) {
   return (
-    <figure className="my-6 sm:my-8 bg-[#FFFFFF] dark:bg-[#17212A] rounded-2xl sm:rounded-3xl border border-[#E5DEC9] dark:border-[#2A3B4A] p-3 sm:p-6 md:p-8 shadow-sm transition-colors overflow-hidden relative">
+    <figure className="my-6 sm:my-8 bg-snow  rounded-2xl sm:rounded-3xl border border-linen  p-3 sm:p-6 md:p-8 shadow-sm transition-colors overflow-hidden relative">
       {/* 背景装飾 */}
       <div className="absolute right-0 bottom-0 w-80 h-80 bg-gradient-to-tl from-[#EBF3EF] to-transparent dark:from-[#1E3D34]/20 rounded-full blur-3xl pointer-events-none" />
 
       {/* ヘッダー */}
-      <div className="relative z-10 flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-[#F2ECE0] dark:border-[#22303D] pb-3 mb-4 sm:mb-6">
+      <div className="relative z-10 flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-linen-pale  pb-3 mb-4 sm:mb-6">
         <div>
-          <span className="text-[11px] font-bold text-[#1E3D34] dark:text-[#74BA9E] uppercase tracking-wider flex items-center gap-1.5">
-            <Sparkles className="w-3.5 h-3.5 text-[#B86924] dark:text-[#E6C387]" />
+          <span className="text-[11px] font-bold text-pine  uppercase tracking-wider flex items-center gap-1.5">
+            <Sparkles className="w-3.5 h-3.5 text-ochre " />
             <span>画像解説⑨：陰陽から五行への展開概念図</span>
           </span>
-          <h4 className="font-serif font-bold text-base sm:text-xl text-[#232826] dark:text-[#FAF8F5] mt-1">
+          <h4 className="font-serif font-bold text-base sm:text-xl text-coal  mt-1">
             陰陽の二つの側面から五行の関係へ ── 学習の架け橋
           </h4>
         </div>
       </div>
 
       {/* メイングラフィック：陰陽から五行への分化 */}
-      <div className="relative z-10 bg-[#FAF8F5] dark:bg-[#121920] rounded-xl sm:rounded-2xl border border-[#E8E1D1] dark:border-[#22303D] p-3 sm:p-6 mb-4 sm:mb-6">
+      <div className="relative z-10 bg-paper  rounded-xl sm:rounded-2xl border border-linen-soft  p-3 sm:p-6 mb-4 sm:mb-6">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 sm:gap-8 items-center">
           {/* 左側：SVG概念図（陰陽太極から5つのノードへの展開） */}
           <div className="lg:col-span-6 flex flex-col items-center justify-center">
@@ -107,11 +107,11 @@ export default function YinYangToWuxingBridge({ onNextLecture }: Props) {
 
             <div className="grid grid-cols-2 gap-2 text-[11px]">
               <div className="p-2.5 rounded-lg bg-white dark:bg-[#1A2530] border border-[#E8E1D1] dark:border-[#2A3B4A]">
-                <strong className="text-[#1E3D34] dark:text-[#74BA9E] block mb-0.5">陰陽論の役割</strong>
+                <strong className="text-pine  block mb-0.5">陰陽論の役割</strong>
                 <span>寒熱などの相対的な分類と、その関係を捉える</span>
               </div>
               <div className="p-2.5 rounded-lg bg-white dark:bg-[#1A2530] border border-[#E8E1D1] dark:border-[#2A3B4A]">
-                <strong className="text-[#B86924] dark:text-[#E6C387] block mb-0.5">五行論の役割</strong>
+                <strong className="text-ochre  block mb-0.5">五行論の役割</strong>
                 <span>五つの伝統分類と相生・相剋の関係を学ぶ</span>
               </div>
             </div>

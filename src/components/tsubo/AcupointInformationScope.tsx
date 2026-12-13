@@ -4,7 +4,7 @@ import { VERIFIED_POINT_LOCATIONS } from '@/data/sourceVerification';
 
 export default function AcupointInformationScope({ code, locationSource, individualModel, individuallyEdited }: { code: string; locationSource: string; individualModel: boolean; individuallyEdited: boolean }) {
   const verifiedLocation = VERIFIED_POINT_LOCATIONS[code.toLowerCase()];
-  return <section id="acupoint-sources" aria-label="経穴情報の出典と確認範囲" className="scroll-mt-28 rounded-2xl border border-[#C5DED4] dark:border-[#2A5243] bg-[#EBF3EF] dark:bg-[#182823] p-4 sm:p-5 space-y-3 text-sm text-[#404743] dark:text-[#C5D2DB]">
+  return <section id="acupoint-sources" aria-label="経穴情報の出典と確認範囲" className="scroll-mt-28 rounded-2xl border border-[#C5DED4] dark:border-[#2A5243] bg-[#EBF3EF] dark:bg-[#182823] p-4 sm:p-5 space-y-3 text-sm text-moss ">
     <h2 className="font-bold text-[#1E3D34] dark:text-[#83BEA8]">情報の出典と確認範囲</h2>
     <p>掲載内容の区分：{individuallyEdited ? '個別編集データあり' : '標準取穴情報'}。編集の区分であり、専門家監修の完了を示すものではありません。</p>
     <dl className="grid gap-3 sm:grid-cols-2">

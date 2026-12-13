@@ -100,15 +100,15 @@ export default function YinYangDisharmonyMap() {
   const diagramId = useId();
 
   return (
-    <figure className="my-6 sm:my-8 bg-[#FFFFFF] dark:bg-[#17212A] rounded-2xl sm:rounded-3xl border border-[#E5DEC9] dark:border-[#2A3B4A] p-3 sm:p-6 md:p-8 shadow-sm transition-colors">
+    <figure className="my-6 sm:my-8 bg-snow  rounded-2xl sm:rounded-3xl border border-linen  p-3 sm:p-6 md:p-8 shadow-sm transition-colors">
       {/* ヘッダー */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-[#F2ECE0] dark:border-[#22303D] pb-3 mb-4 sm:mb-6">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-linen-pale  pb-3 mb-4 sm:mb-6">
         <div>
-          <span className="text-[11px] font-bold text-[#1E3D34] dark:text-[#74BA9E] uppercase tracking-wider flex items-center gap-1.5">
-            <Sparkles className="w-3.5 h-3.5 text-[#B86924] dark:text-[#E6C387]" />
+          <span className="text-[11px] font-bold text-pine  uppercase tracking-wider flex items-center gap-1.5">
+            <Sparkles className="w-3.5 h-3.5 text-ochre " />
             <span>画像解説④：陰陽失調の分類を比べる模式図</span>
           </span>
-          <h4 className="font-serif font-bold text-base sm:text-xl text-[#232826] dark:text-[#FAF8F5] mt-1">
+          <h4 className="font-serif font-bold text-base sm:text-xl text-coal  mt-1">
             「火（陽）」と「水（陰）」の比喩で学ぶ陰陽失調
           </h4>
         </div>
@@ -118,10 +118,10 @@ export default function YinYangDisharmonyMap() {
       </div>
 
       {/* 基準説明バー */}
-      <div className="mb-4 sm:mb-6 p-3 sm:p-4 rounded-xl sm:rounded-2xl bg-[#FAF8F5] dark:bg-[#121920] border border-[#E8E1D1] dark:border-[#22303D] flex flex-col sm:flex-row items-center justify-between gap-2 sm:gap-3 text-xs">
+      <div className="mb-4 sm:mb-6 p-3 sm:p-4 rounded-xl sm:rounded-2xl bg-paper  border border-linen-soft  flex flex-col sm:flex-row items-center justify-between gap-2 sm:gap-3 text-xs">
         <div className="flex items-center gap-2">
           <span className="w-2.5 h-2.5 rounded-full bg-[#1E3D34] shrink-0" />
-          <strong className="text-[#232826] dark:text-[#FAF8F5]">学習用の比喩：</strong>
+          <strong className="text-coal ">学習用の比喩：</strong>
           <span className="text-[#59615D] dark:text-[#96A6B2]">陰陽の偏り・不足を相対的に比較</span>
         </div>
         <div className="flex items-center gap-4 text-[11px]">
@@ -136,7 +136,7 @@ export default function YinYangDisharmonyMap() {
 
       <p className="mb-4 text-xs leading-relaxed text-[#59615D] dark:text-[#96A6B2]">
         バーの長さは概念の模式図で、体温・体液量・検査値を示しません。所見だけで分類や病気を確定することはできず、経穴名は教材内の例示です。治療効果、選穴や自己刺激の可否、薬・冷却・加熱の判断には使えません。
-        <a href="/safety" className="ml-1 inline-flex min-h-11 items-center font-semibold text-[#1E3D34] underline underline-offset-2 dark:text-[#74BA9E] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#B86924]">受診の目安</a>
+        <a href="/safety" className="ml-1 inline-flex min-h-11 items-center font-semibold text-pine underline underline-offset-2  focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#B86924]">受診の目安</a>
         を確認してください。
       </p>
 
@@ -151,7 +151,7 @@ export default function YinYangDisharmonyMap() {
               className={`rounded-xl sm:rounded-2xl border transition-all overflow-hidden ${
                 isExpanded
                   ? "bg-[#FFFFFF] dark:bg-[#1C2834] border-[#1E3D34] dark:border-[#74BA9E] shadow-md ring-1 ring-[#1E3D34]/15"
-                  : "bg-[#FAF8F5] dark:bg-[#121920] border-[#E8E1D1] dark:border-[#22303D] hover:border-[#1E3D34]/50"
+                  : "bg-paper  border-linen-soft  hover:border-[#1E3D34]/50"
               }`}
             >
               {/* カードヘッダー（クリックでトグル） */}
@@ -168,11 +168,11 @@ export default function YinYangDisharmonyMap() {
                     <span className={`text-[10px] font-bold px-2 py-0.5 rounded-full ${item.typeColor}`}>
                       {item.typeBadge}
                     </span>
-                    <h5 className="font-serif font-bold text-sm sm:text-base text-[#232826] dark:text-[#FAF8F5]">
+                    <h5 className="font-serif font-bold text-sm sm:text-base text-coal ">
                       {item.name}
                     </h5>
                   </div>
-                  <p className="text-xs text-[#737C77] dark:text-[#8899A6]">
+                  <p className="text-xs text-fog ">
                     {item.formula}
                   </p>
                 </div>
@@ -215,42 +215,42 @@ export default function YinYangDisharmonyMap() {
               </button>
 
               {/* アコーディオン展開部分 */}
-                <div id={panelId} hidden={!isExpanded} className="px-4 pb-5 sm:px-6 sm:pb-6 border-t border-[#E8E1D1] dark:border-[#22303D] pt-4 space-y-4 animate-in fade-in duration-200">
+                <div id={panelId} hidden={!isExpanded} className="px-4 pb-5 sm:px-6 sm:pb-6 border-t border-linen-soft  pt-4 space-y-4 animate-in fade-in duration-200">
                   {/* 分類を理解するための比喩 */}
-                  <div className="p-3.5 rounded-xl bg-[#FAF8F5] dark:bg-[#15202B] border-l-4 border-[#1E3D34] dark:border-[#74BA9E] text-xs text-[#404743] dark:text-[#C5D2DB] leading-relaxed">
-                    <strong className="text-[#1E3D34] dark:text-[#74BA9E] block mb-0.5">【伝統的な分類を理解する比喩】</strong>
+                  <div className="p-3.5 rounded-xl bg-[#FAF8F5] dark:bg-[#15202B] border-l-4 border-[#1E3D34] dark:border-[#74BA9E] text-xs text-moss  leading-relaxed">
+                    <strong className="text-pine  block mb-0.5">【伝統的な分類を理解する比喩】</strong>
                     {item.metaphor}
                   </div>
 
                   {/* 3分割詳細グリッド */}
                   <div className="grid grid-cols-1 md:grid-cols-3 gap-3.5 text-xs">
                     {/* 主症状と舌脈 */}
-                    <div className="p-3.5 rounded-xl bg-white dark:bg-[#121920] border border-[#E8E1D1] dark:border-[#22303D] space-y-2">
-                      <span className="font-bold text-[#232826] dark:text-[#FAF8F5] flex items-center gap-1.5">
+                    <div className="p-3.5 rounded-xl bg-white dark:bg-[#121920] border border-linen-soft  space-y-2">
+                      <span className="font-bold text-coal  flex items-center gap-1.5">
                         <AlertCircle className="w-3.5 h-3.5 text-[#C45A4A]" />
                         <span>伝統的に関連づける所見の例</span>
                       </span>
                       <ul className="space-y-1 text-[11px] text-[#59615D] dark:text-[#96A6B2]">
                         {item.symptoms.map((s, sIdx) => (
                           <li key={sIdx} className="flex items-start gap-1.5">
-                            <span className="text-[#1E3D34] dark:text-[#74BA9E] font-bold">•</span>
+                            <span className="text-pine  font-bold">•</span>
                             <span>{s}</span>
                           </li>
                         ))}
                       </ul>
-                      <div className="pt-2 border-t border-[#F2ECE0] dark:border-[#22303D] text-[11px]">
+                      <div className="pt-2 border-t border-linen-pale  text-[11px]">
                         <span className="font-semibold text-[#232826] dark:text-[#D5E0DC] block">舌・脈の伝統的な観察語：</span>
-                        <span className="text-[#737C77] dark:text-[#8899A6]">{item.tonguePulse}</span>
+                        <span className="text-fog ">{item.tonguePulse}</span>
                       </div>
                     </div>
 
                     {/* 教材内の関連経穴名 */}
-                    <div className="p-3.5 rounded-xl bg-white dark:bg-[#121920] border border-[#E8E1D1] dark:border-[#22303D] space-y-2">
-                      <span className="font-bold text-[#1E3D34] dark:text-[#74BA9E] flex items-center gap-1.5">
-                        <Compass className="w-3.5 h-3.5 text-[#1E3D34] dark:text-[#74BA9E]" />
+                    <div className="p-3.5 rounded-xl bg-white dark:bg-[#121920] border border-linen-soft  space-y-2">
+                      <span className="font-bold text-pine  flex items-center gap-1.5">
+                        <Compass className="w-3.5 h-3.5 text-pine " />
                         <span>教材の関連経穴</span>
                       </span>
-                      <ul className="space-y-1.5 text-[11px] text-[#404743] dark:text-[#C5D2DB]">
+                      <ul className="space-y-1.5 text-[11px] text-moss ">
                         {item.tsubo.map((t, tIdx) => (
                           <li key={tIdx} className="p-1.5 rounded-lg bg-[#FAF8F5] dark:bg-[#1A2530] border border-[#E8E1D1]/60 dark:border-[#2A3B4A]">
                             {t}
@@ -260,9 +260,9 @@ export default function YinYangDisharmonyMap() {
                     </div>
 
                     {/* 分類から治療を判断しないための注意 */}
-                    <div className="p-3.5 rounded-xl bg-white dark:bg-[#121920] border border-[#E8E1D1] dark:border-[#22303D] space-y-2">
-                      <span className="font-bold text-[#B86924] dark:text-[#E6C387] flex items-center gap-1.5">
-                        <AlertCircle className="w-3.5 h-3.5 text-[#B86924] dark:text-[#E6C387]" />
+                    <div className="p-3.5 rounded-xl bg-white dark:bg-[#121920] border border-linen-soft  space-y-2">
+                      <span className="font-bold text-ochre  flex items-center gap-1.5">
+                        <AlertCircle className="w-3.5 h-3.5 text-ochre " />
                         <span>判断の注意点</span>
                       </span>
                       <p className="text-[11px] text-[#59615D] dark:text-[#96A6B2] leading-relaxed">

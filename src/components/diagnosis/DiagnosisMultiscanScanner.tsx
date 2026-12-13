@@ -62,15 +62,15 @@ export default function DiagnosisMultiscanScanner() {
   const current = layers.find((l) => l.layer === activeLayer)!;
 
   return (
-    <figure className="my-8 bg-[#FFFFFF] dark:bg-[#17212A] rounded-3xl border border-[#E5DEC9] dark:border-[#2A3B4A] p-6 sm:p-8 shadow-sm transition-colors overflow-hidden">
+    <figure className="my-8 bg-snow  rounded-3xl border border-linen  p-6 sm:p-8 shadow-sm transition-colors overflow-hidden">
       {/* ヘッダー */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-[#F2ECE0] dark:border-[#22303D] pb-4 mb-6">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-linen-pale  pb-4 mb-6">
         <div>
-          <span className="text-[11px] font-bold text-[#1E3D34] dark:text-[#74BA9E] uppercase tracking-wider flex items-center gap-1.5">
-            <Sparkles className="w-3.5 h-3.5 text-[#B86924] dark:text-[#E6C387]" />
+          <span className="text-[11px] font-bold text-pine  uppercase tracking-wider flex items-center gap-1.5">
+            <Sparkles className="w-3.5 h-3.5 text-ochre " />
             <span>画像解説④：望診・聞診の多層スキャナー図</span>
           </span>
-          <h4 className="font-serif font-bold text-lg sm:text-xl text-[#232826] dark:text-[#FAF8F5] mt-1">
+          <h4 className="font-serif font-bold text-lg sm:text-xl text-coal  mt-1">
             感覚のノイズを排し、全体から局所へ ── 4層のスキャンフィルター処理
           </h4>
         </div>
@@ -89,17 +89,17 @@ export default function DiagnosisMultiscanScanner() {
               onClick={() => setActiveLayer(l.layer)}
               className={`p-3 rounded-2xl text-left border transition-all ${
                 isSelected
-                  ? "bg-white dark:bg-[#121920] shadow-sm border-2 ring-1 scale-[1.02]"
-                  : "bg-[#FAF8F5] dark:bg-[#121920] border-[#E8E1D1] dark:border-[#22303D] opacity-75 hover:opacity-100"
+                  ? "bg-white  shadow-sm border-2 ring-1 scale-[1.02]"
+                  : "bg-paper  border-linen-soft  opacity-75 hover:opacity-100"
               }`}
               style={{
                 borderColor: isSelected ? l.color : undefined,
               }}
             >
-              <div className="text-[10px] font-bold text-[#8C9691] dark:text-[#64748B] mb-0.5">
+              <div className="text-[10px] font-bold text-ash  mb-0.5">
                 FILTER 0{l.layer}
               </div>
-              <div className="font-bold text-xs text-[#232826] dark:text-[#FAF8F5] line-clamp-1">
+              <div className="font-bold text-xs text-coal  line-clamp-1">
                 {l.name.split("（")[0]}
               </div>
             </button>
@@ -108,17 +108,17 @@ export default function DiagnosisMultiscanScanner() {
       </div>
 
       {/* 選択されたレイヤーの詳細 */}
-      <div className="bg-[#FAF8F5] dark:bg-[#121920] rounded-2xl border border-[#E8E1D1] dark:border-[#22303D] p-5 sm:p-7 space-y-4 mb-6">
+      <div className="bg-paper  rounded-2xl border border-linen-soft  p-5 sm:p-7 space-y-4 mb-6">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-[#EAE4D5] dark:border-[#22303D] pb-3">
           <div>
-            <span className="text-xs font-bold text-[#1E3D34] dark:text-[#74BA9E]">
+            <span className="text-xs font-bold text-pine ">
               スキャン対象：{current.target}
             </span>
-            <h5 className="font-bold text-base text-[#232826] dark:text-[#FAF8F5] mt-0.5">
+            <h5 className="font-bold text-base text-coal  mt-0.5">
               {current.name}
             </h5>
           </div>
-          <span className="text-xs font-bold px-3 py-1 rounded-full bg-white dark:bg-[#17212A] border border-[#E5DEC9] dark:border-[#2A3B4A]" style={{ color: current.color }}>
+          <span className="text-xs font-bold px-3 py-1 rounded-full bg-white dark:bg-[#17212A] border border-linen " style={{ color: current.color }}>
             深度ステップ 0{current.layer} / 04
           </span>
         </div>
@@ -128,8 +128,8 @@ export default function DiagnosisMultiscanScanner() {
         </p>
 
         {/* チェックポイント */}
-        <div className="bg-white dark:bg-[#17212A] p-4 rounded-xl border border-[#E5DEC9] dark:border-[#2A3B4A]">
-          <span className="font-bold text-xs text-[#1E3D34] dark:text-[#74BA9E] block mb-2 flex items-center gap-1.5">
+        <div className="bg-white dark:bg-[#17212A] p-4 rounded-xl border border-linen ">
+          <span className="font-bold text-xs text-pine  block mb-2 flex items-center gap-1.5">
             <Scan className="w-3.5 h-3.5" />
             スキャン時の具体的チェック項目：
           </span>
@@ -153,7 +153,7 @@ export default function DiagnosisMultiscanScanner() {
         <p className="text-[#5D4037] dark:text-[#FFCDD2] leading-relaxed mb-3">
           望診や聞診で最も価値が高いのは、直感と検査結果が一致することではなく、<strong>「所見同士の矛盾（不一致）」</strong>に気づくことです。
         </p>
-        <div className="p-3 bg-white dark:bg-[#17212A] rounded-xl border border-[#FFCDD2] dark:border-[#D32F2F]/40 space-y-1 text-[#232826] dark:text-[#FAF8F5]">
+        <div className="p-3 bg-white dark:bg-[#17212A] rounded-xl border border-[#FFCDD2] dark:border-[#D32F2F]/40 space-y-1 text-coal ">
           <div className="font-bold text-[#D32F2F]">
             ⚠️ 【真寒仮熱（しんかんかねつ）の罠】：
           </div>

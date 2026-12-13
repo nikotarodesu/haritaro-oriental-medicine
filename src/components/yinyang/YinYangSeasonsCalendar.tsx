@@ -13,8 +13,8 @@ export default function YinYangSeasonsCalendar() {
       name: "春（木・発陳）",
       yangWave: "陽気の立ち上がり（少陽）",
       waveLevel: "35% ➜ 70% 急上昇",
-      color: "text-[#1E3D34] dark:text-[#74BA9E]",
-      badgeBg: "bg-[#EBF3EF] dark:bg-[#182823] text-[#1E3D34] dark:text-[#74BA9E]",
+      color: "text-pine ",
+      badgeBg: "bg-[#EBF3EF] dark:bg-[#182823] text-pine ",
       icon: <Leaf className="w-5 h-5 text-[#2E7D32]" />,
       summary: "冬に潜んでいた万物が芽吹き、陽気が上へ外へと伸びやかに立ち上がる季節。",
       habit: "「夜臥早起、広歩於庭」── 少し夜更かししても朝は早起きし、ゆったりと庭や公園を散歩。髪をほどいて体を締め付けず、心をのびのびと解放する。",
@@ -37,8 +37,8 @@ export default function YinYangSeasonsCalendar() {
       name: "秋（金・容平）",
       yangWave: "陰気の上昇・陽気の収斂（少陰）",
       waveLevel: "70% ➜ 35% 急下降",
-      color: "text-[#B86924] dark:text-[#E6C387]",
-      badgeBg: "bg-[#FCF4EB] dark:bg-[#251D14] text-[#B86924] dark:text-[#E6C387]",
+      color: "text-ochre ",
+      badgeBg: "bg-[#FCF4EB] dark:bg-[#251D14] text-ochre ",
       icon: <Wind className="w-5 h-5 text-[#B86924]" />,
       summary: "万物が実を結び、天地の気が引き締まる季節。陽気が体内深部へと戻り始める。",
       habit: "「早臥早起、与鶏倶興」── 鶏とともに早寝早起き。秋の涼気（燥邪）から肺を守り、心を穏やかに保って物悲しさ（悲憂の感情）を和らげる。",
@@ -62,15 +62,15 @@ export default function YinYangSeasonsCalendar() {
   const active = seasonsData[selectedSeason];
 
   return (
-    <figure className="my-6 sm:my-8 bg-[#FFFFFF] dark:bg-[#17212A] rounded-2xl sm:rounded-3xl border border-[#E5DEC9] dark:border-[#2A3B4A] p-3 sm:p-6 md:p-8 shadow-sm transition-colors">
+    <figure className="my-6 sm:my-8 bg-snow  rounded-2xl sm:rounded-3xl border border-linen  p-3 sm:p-6 md:p-8 shadow-sm transition-colors">
       {/* ヘッダー */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-[#F2ECE0] dark:border-[#22303D] pb-3 mb-4 sm:mb-6">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-linen-pale  pb-3 mb-4 sm:mb-6">
         <div>
-          <span className="text-[11px] font-bold text-[#1E3D34] dark:text-[#74BA9E] uppercase tracking-wider flex items-center gap-1.5">
-            <Sparkles className="w-3.5 h-3.5 text-[#B86924] dark:text-[#E6C387]" />
+          <span className="text-[11px] font-bold text-pine  uppercase tracking-wider flex items-center gap-1.5">
+            <Sparkles className="w-3.5 h-3.5 text-ochre " />
             <span>画像解説⑦：四季の陰陽消長サークルカレンダー</span>
           </span>
-          <h4 className="font-serif font-bold text-base sm:text-xl text-[#232826] dark:text-[#FAF8F5] mt-1">
+          <h4 className="font-serif font-bold text-base sm:text-xl text-coal  mt-1">
             自然界の陽気の波に呼吸を合わせる「四季の養生サークル」
           </h4>
         </div>
@@ -80,7 +80,7 @@ export default function YinYangSeasonsCalendar() {
       </div>
 
       {/* 四季サークルと陽気の波 */}
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 sm:gap-8 items-center bg-[#FAF8F5] dark:bg-[#121920] rounded-xl sm:rounded-2xl border border-[#E8E1D1] dark:border-[#22303D] p-3 sm:p-6 md:p-8">
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 sm:gap-8 items-center bg-paper  rounded-xl sm:rounded-2xl border border-linen-soft  p-3 sm:p-6 md:p-8">
         {/* 左側：円環サークルナビゲーション */}
         <div className="lg:col-span-5 flex flex-col items-center justify-center">
           <div className="relative w-56 h-56 sm:w-72 sm:h-72 flex items-center justify-center">
@@ -118,12 +118,12 @@ export default function YinYangSeasonsCalendar() {
             </svg>
 
             {/* 中央の現在季節サマリー */}
-            <div className="text-center p-4 rounded-full bg-white dark:bg-[#1A2530] border border-[#E5DEC9] dark:border-[#2A3B4A] shadow-sm w-36 h-36 flex flex-col items-center justify-center">
+            <div className="text-center p-4 rounded-full bg-white dark:bg-[#1A2530] border border-linen  shadow-sm w-36 h-36 flex flex-col items-center justify-center">
               {active.icon}
-              <span className="font-serif font-bold text-sm sm:text-base text-[#232826] dark:text-[#FAF8F5] mt-1">
+              <span className="font-serif font-bold text-sm sm:text-base text-coal  mt-1">
                 {active.name.split("（")[0]}
               </span>
-              <span className="text-[10px] text-[#737C77] dark:text-[#8899A6] mt-0.5 font-mono">
+              <span className="text-[10px] text-fog  mt-0.5 font-mono">
                 {active.waveLevel}
               </span>
             </div>
@@ -174,7 +174,7 @@ export default function YinYangSeasonsCalendar() {
               className={`absolute left-0 px-3 py-1.5 rounded-full text-xs font-bold transition-all shadow-sm flex items-center gap-1 ${
                 selectedSeason === "spring"
                   ? "bg-[#1E3D34] text-white scale-110 ring-2 ring-[#1E3D34]/30"
-                  : "bg-white dark:bg-[#1A2530] text-[#1E3D34] dark:text-[#74BA9E] border border-[#1E3D34]/40 hover:bg-[#EBF3EF]"
+                  : "bg-white dark:bg-[#1A2530] text-pine  border border-[#1E3D34]/40 hover:bg-[#EBF3EF]"
               }`}
             >
               <Leaf className="w-3 h-3" />
@@ -182,7 +182,7 @@ export default function YinYangSeasonsCalendar() {
             </button>
           </div>
 
-          <p className="mt-4 text-[11px] text-[#737C77] dark:text-[#8899A6] text-center">
+          <p className="mt-4 text-[11px] text-fog  text-center">
             ※ 春生・夏長・秋収・冬蔵（天人合一のリズム）
           </p>
         </div>
@@ -194,7 +194,7 @@ export default function YinYangSeasonsCalendar() {
               <span className={`text-xs font-bold px-3 py-1 rounded-full ${active.badgeBg}`}>
                 {active.name}
               </span>
-              <span className="text-xs font-semibold text-[#737C77] dark:text-[#8899A6]">
+              <span className="text-xs font-semibold text-fog ">
                 波の状態：{active.yangWave}
               </span>
             </div>
@@ -206,8 +206,8 @@ export default function YinYangSeasonsCalendar() {
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1 text-xs">
             {/* 生活習慣 */}
-            <div className="p-3.5 rounded-xl bg-white dark:bg-[#1A2530] border border-[#E5DEC9] dark:border-[#2A3B4A] space-y-1.5 shadow-xs">
-              <span className="font-bold text-[#1E3D34] dark:text-[#74BA9E] flex items-center gap-1.5">
+            <div className="p-3.5 rounded-xl bg-white dark:bg-[#1A2530] border border-linen  space-y-1.5 shadow-xs">
+              <span className="font-bold text-pine  flex items-center gap-1.5">
                 <Compass className="w-3.5 h-3.5 text-[#B86924]" />
                 <span>起居・生活習慣の極意</span>
               </span>
@@ -217,8 +217,8 @@ export default function YinYangSeasonsCalendar() {
             </div>
 
             {/* 食養生 */}
-            <div className="p-3.5 rounded-xl bg-white dark:bg-[#1A2530] border border-[#E5DEC9] dark:border-[#2A3B4A] space-y-1.5 shadow-xs">
-              <span className="font-bold text-[#B86924] dark:text-[#E6C387] flex items-center gap-1.5">
+            <div className="p-3.5 rounded-xl bg-white dark:bg-[#1A2530] border border-linen  space-y-1.5 shadow-xs">
+              <span className="font-bold text-ochre  flex items-center gap-1.5">
                 <Utensils className="w-3.5 h-3.5 text-[#B86924]" />
                 <span>おすすめの食養生</span>
               </span>
@@ -230,7 +230,7 @@ export default function YinYangSeasonsCalendar() {
 
           {/* 季節の注意点 */}
           <div className="p-3 rounded-xl bg-[#FAF8F5] dark:bg-[#15202B] border-l-4 border-[#B86924] text-[11px] text-[#59615D] dark:text-[#A0B0BC] leading-relaxed">
-            <strong className="text-[#B86924] dark:text-[#E6C387] block mb-0.5">【この季節に気をつけたい病理サイン】</strong>
+            <strong className="text-ochre  block mb-0.5">【この季節に気をつけたい病理サイン】</strong>
             {active.caution}
           </div>
         </div>

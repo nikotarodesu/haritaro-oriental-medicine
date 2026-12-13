@@ -131,15 +131,15 @@ export default function LifeDynamicsBiaoliPipeline() {
   const currentPair = PAIRS.find((p) => p.id === selectedPairId)!;
 
   return (
-    <figure className="my-8 bg-[#FFFFFF] dark:bg-[#17212A] rounded-3xl border border-[#E5DEC9] dark:border-[#2A3B4A] p-6 sm:p-8 shadow-sm transition-colors overflow-hidden">
+    <figure className="my-8 bg-snow  rounded-3xl border border-linen  p-6 sm:p-8 shadow-sm transition-colors overflow-hidden">
       {/* ヘッダー */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-[#F2ECE0] dark:border-[#22303D] pb-4 mb-6">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-linen-pale  pb-4 mb-6">
         <div>
-          <span className="text-[11px] font-bold text-[#1E3D34] dark:text-[#74BA9E] uppercase tracking-wider flex items-center gap-1.5">
-            <Sparkles className="w-3.5 h-3.5 text-[#B86924] dark:text-[#E6C387]" />
+          <span className="text-[11px] font-bold text-pine  uppercase tracking-wider flex items-center gap-1.5">
+            <Sparkles className="w-3.5 h-3.5 text-ochre " />
             <span>画像解説④：臓腑表裏の6大ペア・パイプラインカード</span>
           </span>
-          <h4 className="font-serif font-bold text-lg sm:text-xl text-[#232826] dark:text-[#FAF8F5] mt-1">
+          <h4 className="font-serif font-bold text-lg sm:text-xl text-coal  mt-1">
             陰の「蔵（貯蔵）」と陽の「写（流動）」── 内外を直結する6本の機能ライン
           </h4>
         </div>
@@ -158,17 +158,17 @@ export default function LifeDynamicsBiaoliPipeline() {
               onClick={() => setSelectedPairId(pair.id)}
               className={`p-3 rounded-2xl text-left border transition-all ${
                 isSelected
-                  ? "bg-white dark:bg-[#121920] shadow-sm border-2 ring-1 scale-[1.02]"
-                  : "bg-[#FAF8F5] dark:bg-[#121920] border-[#E8E1D1] dark:border-[#22303D] opacity-75 hover:opacity-100"
+                  ? "bg-white  shadow-sm border-2 ring-1 scale-[1.02]"
+                  : "bg-paper  border-linen-soft  opacity-75 hover:opacity-100"
               }`}
               style={{
                 borderColor: isSelected ? pair.themeColor : undefined,
               }}
             >
-              <div className="text-[10px] font-bold text-[#8C9691] dark:text-[#64748B] mb-0.5">
+              <div className="text-[10px] font-bold text-ash  mb-0.5">
                 表裏ペア
               </div>
-              <div className="font-bold text-xs text-[#232826] dark:text-[#FAF8F5]">
+              <div className="font-bold text-xs text-coal ">
                 {pair.yin.split("（")[0]} ⇄ {pair.yang.split("（")[0]}
               </div>
             </button>
@@ -177,11 +177,11 @@ export default function LifeDynamicsBiaoliPipeline() {
       </div>
 
       {/* 選択されたペアのパイプライン詳細カード */}
-      <div className="bg-[#FAF8F5] dark:bg-[#121920] rounded-2xl border border-[#E8E1D1] dark:border-[#22303D] p-5 sm:p-7">
+      <div className="bg-paper  rounded-2xl border border-linen-soft  p-5 sm:p-7">
         {/* パイプライン対向ビジュアル */}
-        <div className="flex flex-col md:flex-row items-center justify-between gap-4 mb-6 bg-white dark:bg-[#17212A] p-5 rounded-2xl border border-[#E5DEC9] dark:border-[#2A3B4A]">
+        <div className="flex flex-col md:flex-row items-center justify-between gap-4 mb-6 bg-white dark:bg-[#17212A] p-5 rounded-2xl border border-linen ">
           {/* 陰の臓（内側・貯蔵） */}
-          <div className="w-full md:w-5/12 p-4 rounded-xl bg-[#FAF8F5] dark:bg-[#121920] border border-[#E8E1D1] dark:border-[#22303D]">
+          <div className="w-full md:w-5/12 p-4 rounded-xl bg-paper  border border-linen-soft ">
             <div className="flex items-center justify-between mb-1">
               <span className="text-[10px] font-bold px-2 py-0.5 rounded bg-[#1E3D34] text-white">
                 陰の臓（蔵して写さず）
@@ -190,7 +190,7 @@ export default function LifeDynamicsBiaoliPipeline() {
                 深部統括
               </span>
             </div>
-            <h5 className="font-bold text-base text-[#232826] dark:text-[#FAF8F5] mt-1">
+            <h5 className="font-bold text-base text-coal  mt-1">
               {currentPair.yin}
             </h5>
             <p className="text-xs text-[#59615D] dark:text-[#96A6B2] mt-1">
@@ -206,13 +206,13 @@ export default function LifeDynamicsBiaoliPipeline() {
             >
               <ArrowLeftRight className="w-5 h-5 animate-pulse" />
             </div>
-            <span className="text-[10px] font-bold text-[#8C9691] dark:text-[#64748B] mt-1">
+            <span className="text-[10px] font-bold text-ash  mt-1">
               経絡表裏連動
             </span>
           </div>
 
           {/* 陽の腑（外側・流動排泄） */}
-          <div className="w-full md:w-5/12 p-4 rounded-xl bg-[#FAF8F5] dark:bg-[#121920] border border-[#E8E1D1] dark:border-[#22303D]">
+          <div className="w-full md:w-5/12 p-4 rounded-xl bg-paper  border border-linen-soft ">
             <div className="flex items-center justify-between mb-1">
               <span className="text-[10px] font-bold px-2 py-0.5 rounded bg-[#B86924] text-white">
                 陽の腑（写して蔵さず）
@@ -221,7 +221,7 @@ export default function LifeDynamicsBiaoliPipeline() {
                 流動排泄
               </span>
             </div>
-            <h5 className="font-bold text-base text-[#232826] dark:text-[#FAF8F5] mt-1">
+            <h5 className="font-bold text-base text-coal  mt-1">
               {currentPair.yang}
             </h5>
             <p className="text-xs text-[#59615D] dark:text-[#96A6B2] mt-1">
@@ -232,8 +232,8 @@ export default function LifeDynamicsBiaoliPipeline() {
 
         {/* 連係メカニズム解説 */}
         <div className="mb-5">
-          <h5 className="font-bold text-sm text-[#232826] dark:text-[#FAF8F5] mb-2 flex items-center gap-1.5">
-            <Activity className="w-4 h-4 text-[#1E3D34] dark:text-[#74BA9E]" />
+          <h5 className="font-bold text-sm text-coal  mb-2 flex items-center gap-1.5">
+            <Activity className="w-4 h-4 text-pine " />
             <span>連携メカニズム：{currentPair.relationTitle}</span>
           </h5>
           <p className="text-xs sm:text-sm text-[#59615D] dark:text-[#D1D5DB] leading-relaxed">
@@ -242,30 +242,30 @@ export default function LifeDynamicsBiaoliPipeline() {
         </div>
 
         {/* 臨床応用カード */}
-        <div className="bg-white dark:bg-[#17212A] rounded-xl p-4 border border-[#E5DEC9] dark:border-[#2A3B4A]">
-          <div className="flex items-center gap-1.5 font-bold text-xs text-[#B86924] dark:text-[#E6C387] mb-2">
+        <div className="bg-white dark:bg-[#17212A] rounded-xl p-4 border border-linen ">
+          <div className="flex items-center gap-1.5 font-bold text-xs text-ochre  mb-2">
             <Zap className="w-4 h-4" />
             <span>臨床での表裏活用（遠隔配穴の妙技）</span>
           </div>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs">
             <div>
-              <span className="text-[#8C9691] dark:text-[#64748B] block text-[11px]">
+              <span className="text-ash  block text-[11px]">
                 狙う症状・病態：
               </span>
-              <span className="font-bold text-[#232826] dark:text-[#FAF8F5]">
+              <span className="font-bold text-coal ">
                 {currentPair.exampleClinical.symptom}
               </span>
             </div>
             <div>
-              <span className="text-[#8C9691] dark:text-[#64748B] block text-[11px]">
+              <span className="text-ash  block text-[11px]">
                 表裏ツボの処方例：
               </span>
-              <span className="font-bold text-[#1E3D34] dark:text-[#74BA9E]">
+              <span className="font-bold text-pine ">
                 {currentPair.exampleClinical.action}
               </span>
             </div>
           </div>
-          <div className="mt-2 pt-2 border-t border-[#F2ECE0] dark:border-[#22303D] text-[11px] text-[#59615D] dark:text-[#96A6B2]">
+          <div className="mt-2 pt-2 border-t border-linen-pale  text-[11px] text-[#59615D] dark:text-[#96A6B2]">
             走行ルート：{currentPair.exampleClinical.meridianPair}（内外を繋ぐ回線）
           </div>
         </div>

@@ -36,15 +36,15 @@ export default function TreatmentSystemToPracticeBridge({ onNextLecture }: Props
   const activeGear = SYSTEM_GEARS.find((g) => g.number === activeGearNum) || SYSTEM_GEARS[6];
 
   return (
-    <figure className="my-8 bg-[#FFFFFF] dark:bg-[#17212A] rounded-3xl border border-[#E5DEC9] dark:border-[#2A3B4A] p-6 sm:p-8 shadow-sm transition-colors overflow-hidden">
+    <figure className="my-8 bg-snow  rounded-3xl border border-linen  p-6 sm:p-8 shadow-sm transition-colors overflow-hidden">
       {/* ヘッダー */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-[#F2ECE0] dark:border-[#22303D] pb-4 mb-6">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-linen-pale  pb-4 mb-6">
         <div>
-          <span className="text-[11px] font-bold text-[#1E3D34] dark:text-[#74BA9E] uppercase tracking-wider flex items-center gap-1.5">
-            <Sparkles className="w-3.5 h-3.5 text-[#B86924] dark:text-[#E6C387]" />
+          <span className="text-[11px] font-bold text-pine  uppercase tracking-wider flex items-center gap-1.5">
+            <Sparkles className="w-3.5 h-3.5 text-ochre " />
             <span>画像解説⑨：全体系の完結から臨床実践へのトランスフォーム図</span>
           </span>
-          <h4 className="font-serif font-bold text-lg sm:text-xl text-[#232826] dark:text-[#FAF8F5] mt-1">
+          <h4 className="font-serif font-bold text-lg sm:text-xl text-coal  mt-1">
             7つの歯車が連動し、臨床現場の「生体介入アルゴリズム」が起動する
           </h4>
         </div>
@@ -59,13 +59,13 @@ export default function TreatmentSystemToPracticeBridge({ onNextLecture }: Props
       </p>
 
       {/* 7つの歯車インフォグラフィック */}
-      <div className="bg-[#FAF8F5] dark:bg-[#121920] rounded-2xl border border-[#E8E1D1] dark:border-[#22303D] p-5 sm:p-7 mb-6 space-y-6">
-        <div className="flex items-center justify-between pb-2 border-b border-[#E5DEC9] dark:border-[#2A3B4A]">
-          <div className="flex items-center gap-2 text-xs font-bold text-[#232826] dark:text-[#FAF8F5]">
-            <Cog className="w-4 h-4 text-[#1E3D34] dark:text-[#74BA9E] animate-spin" style={{ animationDuration: "12s" }} />
+      <div className="bg-paper  rounded-2xl border border-linen-soft  p-5 sm:p-7 mb-6 space-y-6">
+        <div className="flex items-center justify-between pb-2 border-b border-linen ">
+          <div className="flex items-center gap-2 text-xs font-bold text-coal ">
+            <Cog className="w-4 h-4 text-pine  animate-spin" style={{ animationDuration: "12s" }} />
             <span>7連ギアドライブ（タップして各理論の役割を確認）</span>
           </div>
-          <span className="text-[11px] font-mono text-[#8C9691] dark:text-[#64748B]">
+          <span className="text-[11px] font-mono text-ash ">
             GEAR 0{activeGear.number} / 07
           </span>
         </div>
@@ -81,7 +81,7 @@ export default function TreatmentSystemToPracticeBridge({ onNextLecture }: Props
                 className={`p-3 rounded-xl text-left border transition-all relative overflow-hidden flex flex-col justify-between ${
                   isSelected
                     ? "bg-[#1E3D34] text-white border-[#1E3D34] shadow-sm ring-2 ring-[#1E3D34]/20 scale-[1.03]"
-                    : "bg-white dark:bg-[#17212A] border-[#E5DEC9] dark:border-[#2A3B4A] opacity-80 hover:opacity-100"
+                    : "bg-white dark:bg-[#17212A] border-linen  opacity-80 hover:opacity-100"
                 }`}
               >
                 <div>
@@ -101,26 +101,26 @@ export default function TreatmentSystemToPracticeBridge({ onNextLecture }: Props
         </div>
 
         {/* 選択した理論の臨床出力カード */}
-        <div className="bg-white dark:bg-[#17212A] rounded-xl p-5 border border-[#E5DEC9] dark:border-[#2A3B4A] space-y-3">
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-2 border-b border-[#F2ECE0] dark:border-[#22303D]">
+        <div className="bg-white dark:bg-[#17212A] rounded-xl p-5 border border-linen  space-y-3">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-2 border-b border-linen-pale ">
             <div className="flex items-center gap-2">
               <span className="text-xs font-bold px-2 py-0.5 rounded bg-[#1E3D34] text-white">
                 第 {activeGear.number} 講
               </span>
-              <h5 className="font-bold text-base text-[#232826] dark:text-[#FAF8F5]">
+              <h5 className="font-bold text-base text-coal ">
                 {activeGear.title}：{activeGear.role}
               </h5>
             </div>
-            <span className="text-xs text-[#B86924] dark:text-[#E6C387] font-bold">
+            <span className="text-xs text-ochre  font-bold">
               臨床システムにおける役割
             </span>
           </div>
 
-          <div className="p-3.5 rounded-lg bg-[#FAF8F5] dark:bg-[#121920] border border-[#E8E1D1] dark:border-[#22303D] text-xs">
-            <strong className="text-[10px] font-bold text-[#1E3D34] dark:text-[#74BA9E] block mb-1">
+          <div className="p-3.5 rounded-lg bg-paper  border border-linen-soft  text-xs">
+            <strong className="text-[10px] font-bold text-pine  block mb-1">
               治療現場への実戦的還元
             </strong>
-            <p className="text-sm font-bold text-[#232826] dark:text-[#FAF8F5] leading-relaxed">
+            <p className="text-sm font-bold text-coal  leading-relaxed">
               {activeGear.clinicalOutput}
             </p>
           </div>

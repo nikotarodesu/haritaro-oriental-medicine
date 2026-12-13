@@ -1,16 +1,4 @@
-.study-diagram {
-  container-type: inline-size;
-  min-width: 0;
-  margin: 0;
-  padding: clamp(.75rem, 3vw, 1.15rem);
-  border: 1px solid var(--border-washi);
-  border-radius: var(--radius-control);
-  background: var(--bg-washi);
-  color: var(--text-sumi);
-  font-size: .9375rem;
-  line-height: 1.65;
-  overflow-wrap: anywhere;
-}
+
 
 .study-diagram > figcaption {
   margin-bottom: .7rem;
@@ -81,18 +69,6 @@
   [data-study-diagram="compare"] .study-diagram-points:has(> li:nth-child(2):last-child) .study-diagram-point > svg:not(.study-diagram-point-icon) {
     display: none;
   }
-}
-
-.study-diagram-matrix {
-  width: 100%;
-  border: 1px solid var(--border-washi);
-  border-collapse: separate;
-  border-spacing: 0;
-  table-layout: fixed;
-  border-radius: var(--radius-tag);
-  background: var(--bg-card);
-  font-size: .9375rem;
-  line-height: 1.5;
 }
 
 .study-diagram-matrix :is(th, td) {
@@ -218,12 +194,6 @@
   font-size: .875rem;
   font-weight: 600;
   text-align: center;
-}
-
-.study-diagram-note {
-  margin-top: .65rem;
-  padding-top: .55rem;
-  border-top: 1px solid var(--border-subtle);
 }
 
 .study-artwork {
@@ -603,7 +573,7 @@
 .meridian-flow-ring { fill: none; stroke: var(--text-secondary); stroke-width: 1.6; stroke-dasharray: 3 6; opacity: .55; }
 .meridian-flow-node { fill: var(--bg-card); stroke: var(--guide-green); stroke-width: 1.4; animation: meridianFlowNode 12s linear infinite; }
 .meridian-flow-node-label { fill: var(--text-sumi); font-size: 10.5px; text-anchor: middle; animation: meridianFlowLabel 12s linear infinite; }
-.meridian-flow-dot { fill: #D98E2B; stroke: #B98A5E; stroke-width: 1; }
+.meridian-flow-dot { fill: var(--diagram-amber); stroke: #B98A5E; stroke-width: 1; }
 .meridian-flow-center { fill: var(--text-secondary); font-size: 12.5px; text-anchor: middle; }
 .meridian-flow-captions { display: grid; min-height: 1.9em; padding: 0 .35rem; font-size: .9rem; line-height: 1.6; }
 .meridian-flow-caption { grid-area: 1 / 1; margin: 0; opacity: 0; animation: meridianFlowCaption 12s linear infinite; }
@@ -630,9 +600,9 @@
 .yingwei-diagram { display: block; width: 100%; max-width: 26rem; margin-inline: auto; }
 .yingwei-night { fill: #10161F; opacity: 0; animation: yingweiNight 12s linear infinite; }
 .yingwei-sun { animation: yingweiSun 12s linear infinite; }
-.yingwei-sun-disc { fill: #D98E2B; }
-.yingwei-sun-rays { stroke: #D98E2B; stroke-width: 2; stroke-linecap: round; fill: none; }
-.yingwei-sun-label { fill: #D98E2B; font-size: 11px; text-anchor: middle; }
+.yingwei-sun-disc { fill: var(--diagram-amber); }
+.yingwei-sun-rays { stroke: var(--diagram-amber); stroke-width: 2; stroke-linecap: round; fill: none; }
+.yingwei-sun-label { fill: var(--diagram-amber); font-size: 11px; text-anchor: middle; }
 .yingwei-moon { opacity: 0; animation: yingweiMoon 12s linear infinite; }
 .yingwei-moon-shape { fill: var(--text-secondary); }
 .yingwei-moon-label { fill: var(--text-secondary); font-size: 11px; text-anchor: middle; }
@@ -640,11 +610,11 @@
 .yingwei-side-label { fill: var(--text-secondary); font-size: 10.5px; }
 .yingwei-vessel { fill: none; stroke: var(--guide-rose); stroke-width: 2; }
 .yingwei-vessel-label { fill: var(--guide-rose); font-size: 10.5px; text-anchor: middle; }
-.yingwei-in { stroke: #D98E2B; stroke-width: 2; stroke-dasharray: 4 4; fill: none; opacity: 0; animation: yingweiIn 12s linear infinite; }
+.yingwei-in { stroke: var(--diagram-amber); stroke-width: 2; stroke-dasharray: 4 4; fill: none; opacity: 0; animation: yingweiIn 12s linear infinite; }
 .yingwei-ying-dot { fill: var(--guide-rose); }
 .yingwei-ying-label { fill: var(--guide-rose); font-size: 11px; }
-.yingwei-wei-dot { fill: #D98E2B; stroke: #B98A5E; stroke-width: 1; }
-.yingwei-wei-label { fill: #D98E2B; font-size: 11px; }
+.yingwei-wei-dot { fill: var(--diagram-amber); stroke: #B98A5E; stroke-width: 1; }
+.yingwei-wei-label { fill: var(--diagram-amber); font-size: 11px; }
 .yingwei-day { animation: yingweiDay 12s linear infinite; }
 .yingwei-night-dot { opacity: 0; animation: yingweiNightDot 12s linear infinite; }
 .yingwei-captions { display: grid; min-height: 1.9em; padding: 0 .35rem; font-size: .9rem; line-height: 1.6; }
@@ -809,22 +779,13 @@
   .yinyang-taiji, .yinyang-rays { animation: none; }
 }
 
-.kikei-flow-pulse { opacity: 0; animation: kikeiFlowPulse 9s linear infinite; }
 @keyframes kikeiFlowPulse { 0% { opacity: 0; } 6% { opacity: .9; } 22%, 100% { opacity: 0; } }
 @media (prefers-reduced-motion: reduce) {
-  .kikei-flow-pulse { animation: none; }
+  
 }
 
-.tally-anim { margin: 0; }
-.tally-anim-diagram { display: block; width: 100%; max-width: 26rem; margin-inline: auto; }
-.tally-row-label { fill: var(--text-sumi); font-size: 13px; font-weight: 700; }
 .tally-slots rect { fill: none; stroke: var(--text-secondary); stroke-width: 1.2; }
-.tally-seg { opacity: 0; animation-duration: 14s; animation-timing-function: linear; animation-iteration-count: infinite; }
-.tally-chip { opacity: 0; animation: tallyChipMove 14s linear infinite; }
-.tally-chip-box { fill: var(--bg-card); stroke: var(--text-secondary); stroke-width: 1.2; }
-.tally-chip-text { fill: var(--text-sumi); font-size: 10px; text-anchor: middle; }
-.tally-tray-label { fill: var(--text-secondary); font-size: 9.5px; text-anchor: middle; }
-.tally-note { fill: var(--text-secondary); font-size: 10.5px; text-anchor: middle; }
+
 @keyframes tallyChipMove { 0% { opacity: 0; transform: translate(0, -4px) scale(.92); } 4% { opacity: 1; transform: translate(0, 0) scale(1); } 12% { transform: translate(var(--tx), var(--ty)); opacity: 1; } 16%, 100% { transform: translate(var(--tx), var(--ty)); opacity: 0; } }
 @keyframes tallySegA { 0%, 13% { opacity: 0; } 14% { opacity: 1; } 78% { opacity: 1; } 80%, 100% { opacity: 0; } }
 @keyframes tallySegB { 0%, 28% { opacity: 0; } 29% { opacity: 1; } 78% { opacity: 1; } 80%, 100% { opacity: 0; } }

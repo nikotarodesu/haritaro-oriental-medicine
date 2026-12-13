@@ -76,15 +76,15 @@ export default function TreatmentFeedbackLoop() {
   const activeStep = LOOP_STEPS[currentStepIndex];
 
   return (
-    <figure className="my-8 bg-[#FFFFFF] dark:bg-[#17212A] rounded-3xl border border-[#E5DEC9] dark:border-[#2A3B4A] p-6 sm:p-8 shadow-sm transition-colors overflow-hidden">
+    <figure className="my-8 bg-snow  rounded-3xl border border-linen  p-6 sm:p-8 shadow-sm transition-colors overflow-hidden">
       {/* ヘッダー */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-[#F2ECE0] dark:border-[#22303D] pb-4 mb-6">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-linen-pale  pb-4 mb-6">
         <div>
-          <span className="text-[11px] font-bold text-[#1E3D34] dark:text-[#74BA9E] uppercase tracking-wider flex items-center gap-1.5">
-            <Sparkles className="w-3.5 h-3.5 text-[#B86924] dark:text-[#E6C387]" />
+          <span className="text-[11px] font-bold text-pine  uppercase tracking-wider flex items-center gap-1.5">
+            <Sparkles className="w-3.5 h-3.5 text-ochre " />
             <span>画像解説①：治療の動的制御ループ</span>
           </span>
-          <h4 className="font-serif font-bold text-lg sm:text-xl text-[#232826] dark:text-[#FAF8F5] mt-1">
+          <h4 className="font-serif font-bold text-lg sm:text-xl text-coal  mt-1">
             診断の「静的スナップショット」から「リアルタイム動的制御」へ
           </h4>
         </div>
@@ -110,7 +110,7 @@ export default function TreatmentFeedbackLoop() {
               className={`p-3 rounded-xl text-left border transition-all relative overflow-hidden ${
                 isSelected
                   ? "bg-[#1E3D34] text-white border-[#1E3D34] shadow-sm ring-2 ring-[#1E3D34]/20"
-                  : "bg-[#FAF8F5] dark:bg-[#121920] text-[#59615D] dark:text-[#96A6B2] border-[#E8E1D1] dark:border-[#22303D] hover:border-[#1E3D34]/50"
+                  : "bg-paper  text-[#59615D] dark:text-[#96A6B2] border-linen-soft  hover:border-[#1E3D34]/50"
               }`}
             >
               <div className="flex items-center justify-between mb-1">
@@ -128,38 +128,38 @@ export default function TreatmentFeedbackLoop() {
       </div>
 
       {/* アクティブフェーズの詳細解説カード */}
-      <div className="bg-[#FAF8F5] dark:bg-[#121920] rounded-2xl border border-[#E8E1D1] dark:border-[#22303D] p-5 sm:p-7 space-y-5">
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-[#E5DEC9] dark:border-[#2A3B4A]">
+      <div className="bg-paper  rounded-2xl border border-linen-soft  p-5 sm:p-7 space-y-5">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-linen ">
           <div>
-            <span className="text-[10px] font-bold text-[#8C9691] dark:text-[#64748B]">
+            <span className="text-[10px] font-bold text-ash ">
               現在の制御フェーズ：【{activeStep.name}】
             </span>
-            <h5 className="text-base sm:text-lg font-bold text-[#232826] dark:text-[#FAF8F5] mt-0.5">
+            <h5 className="text-base sm:text-lg font-bold text-coal  mt-0.5">
               {activeStep.name}：{activeStep.action}
             </h5>
           </div>
-          <span className="text-xs font-bold px-3 py-1 rounded-full bg-[#1E3D34]/10 dark:bg-[#74BA9E]/20 text-[#1E3D34] dark:text-[#74BA9E] self-start sm:self-auto">
+          <span className="text-xs font-bold px-3 py-1 rounded-full bg-[#1E3D34]/10 dark:bg-[#74BA9E]/20 text-pine  self-start sm:self-auto">
             Step {activeStep.stepNumber} / 4
           </span>
         </div>
 
         {/* 臨床詳細とエンジニアリング視点 */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
-          <div className="bg-white dark:bg-[#17212A] p-4 rounded-xl border border-[#E5DEC9] dark:border-[#2A3B4A] space-y-2">
-            <span className="text-[10px] font-mono font-bold text-[#1E3D34] dark:text-[#74BA9E] block">
+          <div className="bg-white dark:bg-[#17212A] p-4 rounded-xl border border-linen  space-y-2">
+            <span className="text-[10px] font-mono font-bold text-pine  block">
               CLINICAL PROTOCOL
             </span>
             <p className="text-[#59615D] dark:text-[#CBD5E1] leading-relaxed">
               {activeStep.clinicalDetail}
             </p>
-            <div className="pt-2 border-t border-[#F2ECE0] dark:border-[#22303D]">
-              <span className="text-[10px] font-bold text-[#232826] dark:text-[#FAF8F5] block mb-1">
+            <div className="pt-2 border-t border-linen-pale ">
+              <span className="text-[10px] font-bold text-coal  block mb-1">
                 重要チェック項目：
               </span>
               <ul className="space-y-1 text-[#59615D] dark:text-[#96A6B2]">
                 {activeStep.indicators.map((ind, i) => (
                   <li key={i} className="flex items-center gap-1.5">
-                    <CheckCircle2 className="w-3 h-3 text-[#1E3D34] dark:text-[#74BA9E] shrink-0" />
+                    <CheckCircle2 className="w-3 h-3 text-pine  shrink-0" />
                     <span>{ind}</span>
                   </li>
                 ))}
@@ -167,13 +167,13 @@ export default function TreatmentFeedbackLoop() {
             </div>
           </div>
 
-          <div className="bg-white dark:bg-[#17212A] p-4 rounded-xl border border-[#E5DEC9] dark:border-[#2A3B4A] flex flex-col justify-between">
+          <div className="bg-white dark:bg-[#17212A] p-4 rounded-xl border border-linen  flex flex-col justify-between">
             <div>
-              <span className="text-[10px] font-mono font-bold text-[#B86924] dark:text-[#E6C387] block mb-2">
+              <span className="text-[10px] font-mono font-bold text-ochre  block mb-2">
                 SYSTEM DESIGN PERSPECTIVE
               </span>
               <div className="p-3 rounded-lg bg-[#FFF3E0] dark:bg-[#2C1F15] border border-[#FFE0B2] dark:border-[#3D2817]">
-                <strong className="text-xs text-[#B86924] dark:text-[#E6C387] block mb-1">
+                <strong className="text-xs text-ochre  block mb-1">
                   生命システム制御の極意：
                 </strong>
                 <p className="text-xs text-[#59615D] dark:text-[#E0D5C1] leading-relaxed">
@@ -182,8 +182,8 @@ export default function TreatmentFeedbackLoop() {
               </div>
             </div>
 
-            <div className="mt-4 pt-3 border-t border-[#F2ECE0] dark:border-[#22303D] flex items-center justify-between">
-              <span className="text-[11px] text-[#8C9691] dark:text-[#64748B]">
+            <div className="mt-4 pt-3 border-t border-linen-pale  flex items-center justify-between">
+              <span className="text-[11px] text-ash ">
                 次の制御フェーズへ
               </span>
               <button

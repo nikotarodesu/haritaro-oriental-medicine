@@ -12,6 +12,8 @@ import { AcupointTraditionalUses } from "@/components/tsubo/AcupointUses";
 import { AcupointPairNotes } from "./AcupointPairNotes";
 import { AcupointCareAndResearch, AcupointContentsNav, AcupointLocationDetails, AcupointLocationRows, AcupointTopic } from "./AcupointTopics";
 import WhoPointLocation from "@/components/tsubo/WhoPointLocation";
+import MeridianFlowStrip from "./MeridianFlowStrip";
+import AcupointKikeiLinks from "./AcupointKikeiLinks";
 import AcupointAtlasDiagrams, { AcupointAtlasLocationSupplement } from "@/components/tsubo/AcupointAtlasDiagrams";
 import { getMeridianPoints } from "@/data/tsubo";
 import { ATLAS_SELF_CARE } from "@/data/tsubo/atlas/selfCare";
@@ -35,7 +37,7 @@ export default function HeguAtlasPreview({ point }: { point: AcupointDetail }) {
   return (
     <article data-atlas-point={point.code} className={`page-layout atlas-page atlas-entry ${styles.folio}`}>
       <AcupointArticleHeader point={point} />
-      <AcupointContentsNav hasPairs />
+      <AcupointContentsNav hasTraditional hasPairs />
       <section className="point-quick-summary" aria-label="まずここだけ">
         <h2 className="point-quick-summary-title">まずここだけ</h2>
         <dl className="point-quick-summary-list">
@@ -70,6 +72,7 @@ export default function HeguAtlasPreview({ point }: { point: AcupointDetail }) {
         </AcupointLocationRows>
       </AcupointTopic>
 
+      <MeridianFlowStrip point={point} meridianPoints={getMeridianPoints(point.meridianId)} />
       <AcupointClassificationLinks point={point} />
       <AcupointNameGuide code={point.codeLower} />
       <AcupointTopic topic="uses">
@@ -99,6 +102,8 @@ export default function HeguAtlasPreview({ point }: { point: AcupointDetail }) {
       <AcupointTopic topic="pairs">
         <AcupointPairNotes point={point} />
       </AcupointTopic>
+
+      <AcupointKikeiLinks code={point.code} />
 
       <div className="atlas-secondary-sections">
         <AcupointReferences

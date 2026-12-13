@@ -14,7 +14,7 @@ export default function LifeDynamicsFourLayers() {
       desc: "陰陽・五行・気血水がリアルタイムに結合し、昼夜の生体リズム、内外の防衛、季節への同調を駆動する生きた動態システム。",
       color: "#1E3D34",
       accent: "#74BA9E",
-      bgClass: "bg-[#EBF3EF] dark:bg-[#182823] text-[#1E3D34] dark:text-[#74BA9E] border-[#74BA9E]/40",
+      bgClass: "bg-[#EBF3EF] dark:bg-[#182823] text-pine  border-[#74BA9E]/40",
       tag: "最上層：システム統括・動態制御",
       icon: Activity,
     },
@@ -56,19 +56,19 @@ export default function LifeDynamicsFourLayers() {
   const current = layers.find((l) => l.level === selectedLayer)!;
 
   return (
-    <figure className="my-8 bg-[#FFFFFF] dark:bg-[#17212A] rounded-3xl border border-[#E5DEC9] dark:border-[#2A3B4A] p-6 sm:p-8 shadow-sm transition-colors overflow-hidden relative">
+    <figure className="my-8 bg-snow  rounded-3xl border border-linen  p-6 sm:p-8 shadow-sm transition-colors overflow-hidden relative">
       {/* 背景装飾 */}
       <div className="absolute -top-24 -right-24 w-80 h-80 rounded-full bg-[#EBF3EF] dark:bg-[#1E3D34]/20 blur-3xl pointer-events-none" />
       <div className="absolute -bottom-24 -left-24 w-80 h-80 rounded-full bg-[#FFF8E1] dark:bg-[#B86924]/15 blur-3xl pointer-events-none" />
 
       {/* ヘッダー */}
-      <div className="relative z-10 flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-[#F2ECE0] dark:border-[#22303D] pb-4 mb-6">
+      <div className="relative z-10 flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-linen-pale  pb-4 mb-6">
         <div>
-          <span className="text-[11px] font-bold text-[#1E3D34] dark:text-[#74BA9E] uppercase tracking-wider flex items-center gap-1.5">
-            <Sparkles className="w-3.5 h-3.5 text-[#B86924] dark:text-[#E6C387]" />
+          <span className="text-[11px] font-bold text-pine  uppercase tracking-wider flex items-center gap-1.5">
+            <Sparkles className="w-3.5 h-3.5 text-ochre " />
             <span>画像解説①：生命システムの四層統合アーキテクチャ図</span>
           </span>
-          <h4 className="font-serif font-bold text-lg sm:text-xl text-[#232826] dark:text-[#FAF8F5] mt-1">
+          <h4 className="font-serif font-bold text-lg sm:text-xl text-coal  mt-1">
             陰陽 ➜ 五行 ➜ 気血水 ➜ 生命機能論：多層スタックが描く生命の動態
           </h4>
         </div>
@@ -246,7 +246,7 @@ export default function LifeDynamicsFourLayers() {
                 className={`w-7 h-7 rounded-lg text-xs font-bold font-mono transition-all ${
                   selectedLayer === lvl
                     ? "bg-[#1E3D34] text-white shadow-xs scale-110"
-                    : "bg-[#FAF8F5] dark:bg-[#121920] border border-[#E8E1D1] dark:border-[#2A3B4A] text-[#59615D]"
+                    : "bg-paper  border border-[#E8E1D1] dark:border-[#2A3B4A] text-[#59615D]"
                 }`}
               >
                 L{lvl}
@@ -267,7 +267,7 @@ export default function LifeDynamicsFourLayers() {
                 className={`cursor-pointer rounded-2xl p-4 transition-all border text-left ${
                   isSelected
                     ? `bg-[#FAF8F5] dark:bg-[#121920] border-2 shadow-sm scale-[1.01]`
-                    : "bg-white dark:bg-[#17212A] border-[#E8E1D1] dark:border-[#22303D] opacity-60 hover:opacity-100"
+                    : "bg-white dark:bg-[#17212A] border-linen-soft  opacity-60 hover:opacity-100"
                 }`}
                 style={{
                   borderColor: isSelected ? layer.accent : undefined,
@@ -281,7 +281,7 @@ export default function LifeDynamicsFourLayers() {
                     >
                       <Icon className="w-3.5 h-3.5" />
                     </div>
-                    <span className="font-bold text-sm text-[#232826] dark:text-[#FAF8F5]">
+                    <span className="font-bold text-sm text-coal ">
                       {layer.name}
                     </span>
                   </div>
@@ -290,7 +290,7 @@ export default function LifeDynamicsFourLayers() {
                   </span>
                 </div>
 
-                <div className="text-xs font-medium text-[#1E3D34] dark:text-[#74BA9E] mb-1">
+                <div className="text-xs font-medium text-pine  mb-1">
                   {layer.subtitle}
                 </div>
                 <p className="text-xs text-[#59615D] dark:text-[#96A6B2] leading-relaxed">

@@ -61,7 +61,7 @@ const COMPARISON_FIELDS = [
   { key: 'conflicting', title: '合いにくい所見', icon: GitFork },
   { key: 'unknown', title: '追加確認する所見', icon: Search },
 ] as const;
-const FIELD = 'w-full min-h-11 rounded-lg border border-[#C8D4CD] bg-white px-3 py-2 text-base text-[#232826] dark:border-[#496153] dark:bg-[#121B22] dark:text-[#FAF8F5]';
+const FIELD = 'w-full min-h-11 rounded-lg border border-[#C8D4CD] bg-white px-3 py-2 text-base text-coal dark:border-[#496153] dark:bg-[#121B22] ';
 const BUTTON = 'inline-flex min-h-11 items-center justify-center rounded-lg border border-[#B9CDC0] px-4 py-2 text-sm font-semibold focus-visible:outline-2 focus-visible:outline-offset-2 dark:border-[#496153]';
 const PRIMARY = `${BUTTON} bg-[#1E3D34] text-white hover:bg-[#2B5A46] dark:bg-[#9CCDB8] dark:text-[#11291F]`;
 const BOX = 'rounded-xl border border-[#D6DED7] bg-white p-4 sm:p-5 dark:border-[#34483C] dark:bg-[#17212A]';

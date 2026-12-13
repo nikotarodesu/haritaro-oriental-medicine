@@ -18,13 +18,13 @@ export default function PrivacyPage() {
     <div className="page-layout page-layout--reading">
       <div className="max-w-4xl mx-auto space-y-8 sm:space-y-10">
         {/* パンくず・戻るリンク */}
-        <nav aria-label="パンくず" className="flex flex-wrap items-center gap-2 text-sm text-[#737C77] dark:text-[#8899A6]">
+        <nav aria-label="パンくず" className="flex flex-wrap items-center gap-2 text-sm text-fog ">
           <Link href="/" className="hover:text-[#1E3D34] dark:hover:text-[#74BA9E] transition-colors flex items-center gap-1">
             <ArrowLeft className="w-3.5 h-3.5" />
             <span>ホーム</span>
           </Link>
           <span>/</span>
-          <span className="text-[#232826] dark:text-[#FAF8F5] font-semibold">
+          <span className="text-coal  font-semibold">
             プライバシーポリシー・免責事項
           </span>
         </nav>
@@ -39,11 +39,11 @@ export default function PrivacyPage() {
         </nav>
 
         {/* 本文カード */}
-        <div className="bg-[#FFFFFF]/95 dark:bg-[#17212A]/95 backdrop-blur-sm rounded-2xl sm:rounded-3xl border border-[#E5DEC9] dark:border-[#2A3B4A] p-4 sm:p-10 shadow-sm space-y-8 text-[#333835] dark:text-[#C5D2DB] text-sm sm:text-base leading-relaxed transition-colors">
+        <div className="bg-[#FFFFFF]/95 dark:bg-[#17212A]/95 backdrop-blur-sm rounded-2xl sm:rounded-3xl border border-linen  p-4 sm:p-10 shadow-sm space-y-8 text-[#333835] dark:text-[#C5D2DB] text-sm sm:text-base leading-relaxed transition-colors">
           
           {/* 1. 基本方針 */}
           <section id="policy-section-1" className="scroll-mt-28 space-y-3">
-            <h2 className="text-base sm:text-lg font-serif font-bold text-[#1E3D34] dark:text-[#74BA9E] border-b border-[#F2ECE0] dark:border-[#22303D] pb-2 flex items-center gap-2">
+            <h2 className="text-base sm:text-lg font-serif font-bold text-pine  border-b border-linen-pale  pb-2 flex items-center gap-2">
               <Lock className="w-4 h-4" />
               <span>1. 基本方針</span>
             </h2>
@@ -54,7 +54,7 @@ export default function PrivacyPage() {
 
           {/* 2. 個人情報の収集と利用目的 */}
           <section id="policy-section-2" className="scroll-mt-28 space-y-3">
-            <h2 className="text-base sm:text-lg font-serif font-bold text-[#1E3D34] dark:text-[#74BA9E] border-b border-[#F2ECE0] dark:border-[#22303D] pb-2 flex items-center gap-2">
+            <h2 className="text-base sm:text-lg font-serif font-bold text-pine  border-b border-linen-pale  pb-2 flex items-center gap-2">
               <UserCheck className="w-4 h-4" />
               <span>2. 取得する情報およびその利用目的</span>
             </h2>
@@ -63,7 +63,7 @@ export default function PrivacyPage() {
             </p>
             <div className="space-y-3 pl-2">
               <div>
-                <h3 className="font-bold text-[#232826] dark:text-[#FAF8F5] text-sm sm:text-base">
+                <h3 className="font-bold text-coal  text-sm sm:text-base">
                   （1）お問い合わせ情報
                 </h3>
                 <p className="text-sm text-[#59615D] dark:text-[#A0B0BC] mt-0.5">
@@ -72,7 +72,7 @@ export default function PrivacyPage() {
               </div>
 
               <div>
-                <h3 className="font-bold text-[#232826] dark:text-[#FAF8F5] text-sm sm:text-base">
+                <h3 className="font-bold text-coal  text-sm sm:text-base">
                   （2）ブラウザに保存する情報
                 </h3>
                 <p className="text-sm text-[#59615D] dark:text-[#A0B0BC] mt-0.5">
@@ -84,7 +84,7 @@ export default function PrivacyPage() {
 
           {/* 3. 終了した会員サービスの情報 */}
           <section id="policy-section-3" className="scroll-mt-28 space-y-3">
-            <h2 className="text-base sm:text-lg font-serif font-bold text-[#1E3D34] dark:text-[#74BA9E] border-b border-[#F2ECE0] dark:border-[#22303D] pb-2 flex items-center gap-2">
+            <h2 className="text-base sm:text-lg font-serif font-bold text-pine  border-b border-linen-pale  pb-2 flex items-center gap-2">
               <Lock className="w-4 h-4" />
               <span>3. 終了した会員サービスの情報</span>
             </h2>
@@ -101,7 +101,7 @@ export default function PrivacyPage() {
 
           {/* 4. 広告配信 */}
           <section id="policy-section-4" className="scroll-mt-28 space-y-3">
-            <h2 className="text-base sm:text-lg font-serif font-bold text-[#1E3D34] dark:text-[#74BA9E] border-b border-[#F2ECE0] dark:border-[#22303D] pb-2">
+            <h2 className="text-base sm:text-lg font-serif font-bold text-pine  border-b border-linen-pale  pb-2">
               4. Google AdSenseによる広告配信
             </h2>
             <p>
@@ -117,7 +117,7 @@ export default function PrivacyPage() {
 
           {/* 5. アクセス解析ツールについて */}
           <section id="policy-section-5" className="scroll-mt-28 space-y-3">
-            <h2 className="text-base sm:text-lg font-serif font-bold text-[#1E3D34] dark:text-[#74BA9E] border-b border-[#F2ECE0] dark:border-[#22303D] pb-2 flex items-center gap-2">
+            <h2 className="text-base sm:text-lg font-serif font-bold text-pine  border-b border-linen-pale  pb-2 flex items-center gap-2">
               <Eye className="w-4 h-4" />
               <span>5. アクセス解析ツールについて</span>
             </h2>
@@ -137,7 +137,7 @@ export default function PrivacyPage() {
 
           {/* 6. 免責事項 */}
           <section id="policy-section-6" className="scroll-mt-28 space-y-3">
-            <h2 className="text-base sm:text-lg font-serif font-bold text-[#1E3D34] dark:text-[#74BA9E] border-b border-[#F2ECE0] dark:border-[#22303D] pb-2 flex items-center gap-2">
+            <h2 className="text-base sm:text-lg font-serif font-bold text-pine  border-b border-linen-pale  pb-2 flex items-center gap-2">
               <AlertCircle className="w-4 h-4" />
               <span>6. 教材の利用と免責事項</span>
             </h2>
@@ -154,7 +154,7 @@ export default function PrivacyPage() {
 
           {/* 7. 著作権・引用・リンクについて */}
           <section id="policy-section-7" className="scroll-mt-28 space-y-3">
-            <h2 className="text-base sm:text-lg font-serif font-bold text-[#1E3D34] dark:text-[#74BA9E] border-b border-[#F2ECE0] dark:border-[#22303D] pb-2">
+            <h2 className="text-base sm:text-lg font-serif font-bold text-pine  border-b border-linen-pale  pb-2">
               7. 著作権・引用・リンクについて
             </h2>
             <p>
@@ -166,15 +166,15 @@ export default function PrivacyPage() {
           </section>
 
           {/* 8. 法令情報・お問い合わせ */}
-          <section className="pt-4 border-t border-[#F2ECE0] dark:border-[#22303D] flex flex-col sm:flex-row items-center justify-between gap-4">
-            <p className="text-sm text-[#737C77] dark:text-[#8899A6]">
+          <section className="pt-4 border-t border-linen-pale  flex flex-col sm:flex-row items-center justify-between gap-4">
+            <p className="text-sm text-fog ">
               制定日：2024年4月1日<br />
               最終改定日：2026年11月18日
             </p>
             <div className="flex items-center gap-3">
               <Link
                 href="/terms"
-                className="text-sm text-[#1E3D34] dark:text-[#74BA9E] hover:underline font-medium"
+                className="text-sm text-pine  hover:underline font-medium"
               >
                 利用規約
               </Link>

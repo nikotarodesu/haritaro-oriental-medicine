@@ -7,15 +7,15 @@ export default function YinYangTreatmentFlow() {
   const [hasEmergency, setHasEmergency] = useState<boolean | null>(null);
 
   return (
-    <figure className="my-6 sm:my-8 bg-[#FFFFFF] dark:bg-[#17212A] rounded-2xl sm:rounded-3xl border border-[#E5DEC9] dark:border-[#2A3B4A] p-3 sm:p-6 md:p-8 shadow-sm transition-colors">
+    <figure className="my-6 sm:my-8 bg-snow  rounded-2xl sm:rounded-3xl border border-linen  p-3 sm:p-6 md:p-8 shadow-sm transition-colors">
       {/* ヘッダー */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-[#F2ECE0] dark:border-[#22303D] pb-3 mb-4 sm:mb-6">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-linen-pale  pb-3 mb-4 sm:mb-6">
         <div>
-          <span className="text-[11px] font-bold text-[#1E3D34] dark:text-[#74BA9E] uppercase tracking-wider flex items-center gap-1.5">
-            <Sparkles className="w-3.5 h-3.5 text-[#B86924] dark:text-[#E6C387]" />
+          <span className="text-[11px] font-bold text-pine  uppercase tracking-wider flex items-center gap-1.5">
+            <Sparkles className="w-3.5 h-3.5 text-ochre " />
             <span>画像解説⑥：本治・標治の考え方と救急対応の区別</span>
           </span>
-          <h4 className="font-serif font-bold text-base sm:text-xl text-[#232826] dark:text-[#FAF8F5] mt-1">
+          <h4 className="font-serif font-bold text-base sm:text-xl text-coal  mt-1">
             救急対応を優先し、本治・標治の学習と区別する
           </h4>
         </div>
@@ -29,15 +29,15 @@ export default function YinYangTreatmentFlow() {
       </p>
 
       {/* フローチャート判定エリア */}
-      <div className="bg-[#FAF8F5] dark:bg-[#121920] rounded-xl sm:rounded-2xl border border-[#E8E1D1] dark:border-[#22303D] p-3 sm:p-8 mb-4 sm:mb-6">
+      <div className="bg-paper  rounded-xl sm:rounded-2xl border border-linen-soft  p-3 sm:p-8 mb-4 sm:mb-6">
         <div className="max-w-2xl mx-auto space-y-4 sm:space-y-6 text-center">
           {/* 第1ステップ：判定の問い */}
           <div className="p-3.5 sm:p-5 rounded-xl sm:rounded-2xl bg-white dark:bg-[#1A2530] border-2 border-[#1E3D34]/30 dark:border-[#74BA9E]/40 shadow-sm space-y-3">
-            <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#EBF3EF] dark:bg-[#182823] text-xs font-bold text-[#1E3D34] dark:text-[#74BA9E]">
+            <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#EBF3EF] dark:bg-[#182823] text-xs font-bold text-pine ">
               <HelpCircle className="w-3.5 h-3.5" />
               <span>Step 1：救急対応を優先する例を確認</span>
             </div>
-            <h5 className="font-serif font-bold text-sm sm:text-lg text-[#232826] dark:text-[#FAF8F5] leading-snug">
+            <h5 className="font-serif font-bold text-sm sm:text-lg text-coal  leading-snug">
               急な強い息苦しさ、止まらないけいれん、意識の異常、<br className="hidden sm:inline" />
               突然の激しい痛みなど、救急が疑われる症状がある例か？
             </h5>
@@ -74,7 +74,7 @@ export default function YinYangTreatmentFlow() {
           </div>
 
           <div className="flex justify-center">
-            <ArrowDown className="w-6 h-6 text-[#1E3D34] dark:text-[#74BA9E] animate-bounce" />
+            <ArrowDown className="w-6 h-6 text-pine  animate-bounce" />
           </div>
 
           {/* 分岐結果カード */}
@@ -84,7 +84,7 @@ export default function YinYangTreatmentFlow() {
               className={`p-5 rounded-2xl border-2 transition-all ${
                 hasEmergency === true
                   ? "bg-white dark:bg-[#1A2530] border-[#C45A4A] ring-2 ring-[#C45A4A]/20 shadow-md"
-                  : "bg-white/60 dark:bg-[#17212A]/60 border-[#E8E1D1] dark:border-[#22303D] opacity-70"
+                  : "bg-white/60 dark:bg-[#17212A]/60 border-linen-soft  opacity-70"
               }`}
             >
               <div className="flex items-center justify-between mb-2">
@@ -93,13 +93,13 @@ export default function YinYangTreatmentFlow() {
                 </span>
                 <span className="font-serif font-bold text-sm text-[#C45A4A]">【医学的評価・救急対応】</span>
               </div>
-              <h6 className="font-bold text-sm text-[#232826] dark:text-[#FAF8F5] mb-1">
+              <h6 className="font-bold text-sm text-coal  mb-1">
                 救急対応を鍼灸で代替しない
               </h6>
               <p className="text-xs text-[#59615D] dark:text-[#96A6B2] leading-relaxed mb-3">
                 強い息苦しさ、止まらないけいれん、けいれん後に意識が戻らない、突然の激痛などがあるときは、すぐに119番へ連絡してください。高熱を伴うけいれんでも、鍼灸を試すために救急対応を遅らせないでください。
               </p>
-              <div className="p-2.5 rounded-lg bg-[#FAF8F5] dark:bg-[#121920] border border-[#E8E1D1] dark:border-[#2A3B4A] text-[11px] text-[#404743] dark:text-[#C5D2DB] space-y-1">
+              <div className="p-2.5 rounded-lg bg-paper  border border-[#E8E1D1] dark:border-[#2A3B4A] text-[11px] text-moss  space-y-1">
                 <div><strong>対応：</strong>119番通報後は通信指令員の案内に従います。</div>
                 <div><strong>学習上の注意：</strong>「標を先に考える」という伝統的な整理から、救急時の鍼灸手技は導けません。</div>
               </div>
@@ -110,22 +110,22 @@ export default function YinYangTreatmentFlow() {
               className={`p-5 rounded-2xl border-2 transition-all ${
                 hasEmergency === false
                   ? "bg-white dark:bg-[#1A2530] border-[#1E3D34] dark:border-[#74BA9E] ring-2 ring-[#1E3D34]/20 shadow-md"
-                  : "bg-white/60 dark:bg-[#17212A]/60 border-[#E8E1D1] dark:border-[#22303D] opacity-70"
+                  : "bg-white/60 dark:bg-[#17212A]/60 border-linen-soft  opacity-70"
               }`}
             >
               <div className="flex items-center justify-between mb-2">
                 <span className="px-2 py-0.5 rounded-md bg-[#1E3D34] text-white text-[10px] font-bold">
                   救急症状が示されない例
                 </span>
-                <span className="font-serif font-bold text-sm text-[#1E3D34] dark:text-[#74BA9E]">【本治・標治を比較】</span>
+                <span className="font-serif font-bold text-sm text-pine ">【本治・標治を比較】</span>
               </div>
-              <h6 className="font-bold text-sm text-[#232826] dark:text-[#FAF8F5] mb-1">
+              <h6 className="font-bold text-sm text-coal  mb-1">
                 現れている所見と背景を分けて考える
               </h6>
               <p className="text-xs text-[#59615D] dark:text-[#96A6B2] leading-relaxed mb-3">
                 本治・標治は伝統的な治療の考え方を整理する用語です。症状が慢性であることだけで、安全な状態・五臓の虚損・施術の適応を確定することはできません。
               </p>
-              <div className="p-2.5 rounded-lg bg-[#FAF8F5] dark:bg-[#121920] border border-[#E8E1D1] dark:border-[#2A3B4A] text-[11px] text-[#404743] dark:text-[#C5D2DB] space-y-1">
+              <div className="p-2.5 rounded-lg bg-paper  border border-[#E8E1D1] dark:border-[#2A3B4A] text-[11px] text-moss  space-y-1">
                 <div><strong>学習の観点：</strong>所見の内容と経過、既往歴、受けた医学的評価を記録し、追加で確認する情報を挙げます。</div>
                 <div><strong>保留する判断：</strong>具体的な選穴・刺入・留針・施灸の条件は、この図では案内しません。</div>
               </div>
@@ -135,8 +135,8 @@ export default function YinYangTreatmentFlow() {
       </div>
 
       {/* 伝統的な深浅の分類と施術条件の区別 */}
-      <div className="p-5 rounded-2xl bg-[#FAF8F5] dark:bg-[#121920] border border-[#E8E1D1] dark:border-[#22303D]">
-        <div className="flex items-center gap-2 text-xs font-bold text-[#1E3D34] dark:text-[#74BA9E] mb-3">
+      <div className="p-5 rounded-2xl bg-paper  border border-linen-soft ">
+        <div className="flex items-center gap-2 text-xs font-bold text-pine  mb-3">
           <Crosshair className="w-4 h-4 text-[#B86924]" />
           <span>伝統的な深浅の分類から、刺鍼深度は決められない</span>
         </div>
@@ -174,7 +174,7 @@ export default function YinYangTreatmentFlow() {
         、
         <a href="https://safety.jsam.jp/img/file.pdf" target="_blank" rel="noopener noreferrer" className="ml-1 underline underline-offset-2">全日本鍼灸学会：鍼灸安全対策ガイドライン2025年版（印刷頁33・35）</a>
         。119番に連絡する目安と、施術を受けるときの一般的な注意を参照しました。個々の病態・配穴・実技条件を検証済みとするものではありません。
-        <a href="/safety" className="ml-1 inline-flex min-h-11 items-center font-semibold text-[#1E3D34] underline underline-offset-2 dark:text-[#74BA9E] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#B86924]">受診の目安</a>
+        <a href="/safety" className="ml-1 inline-flex min-h-11 items-center font-semibold text-pine underline underline-offset-2  focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#B86924]">受診の目安</a>
       </div>
     </figure>
   );

@@ -15,11 +15,11 @@ export default function PathomechanismThermoXushi() {
   const coolId = `${figureId}-cool`;
 
   return (
-    <figure className="my-8 overflow-hidden rounded-3xl border border-[#E5DEC9] bg-white p-6 shadow-sm dark:border-[#2A3B4A] dark:bg-[#17212A] sm:p-8">
-      <div className="mb-6 flex flex-col justify-between gap-4 border-b border-[#F2ECE0] pb-4 dark:border-[#22303D] sm:flex-row sm:items-center">
+    <figure className="my-8 overflow-hidden rounded-3xl border border-linen bg-white p-6 shadow-sm  dark:bg-[#17212A] sm:p-8">
+      <div className="mb-6 flex flex-col justify-between gap-4 border-b border-linen-pale pb-4  sm:flex-row sm:items-center">
         <div>
-          <p className="text-xs font-bold text-[#1E3D34] dark:text-[#74BA9E]">寒熱錯雑の比較図</p>
-          <h4 className="mt-1 font-serif text-lg font-bold text-[#232826] dark:text-[#FAF8F5]">「顔が熱く、足が冷たい」という訴えを分けて読む</h4>
+          <p className="text-xs font-bold text-pine ">寒熱錯雑の比較図</p>
+          <h4 className="mt-1 font-serif text-lg font-bold text-coal ">「顔が熱く、足が冷たい」という訴えを分けて読む</h4>
         </div>
         <div className="flex flex-wrap gap-1" role="group" aria-label="比較する部位">
           {ZONES.map((zone) => (
@@ -29,7 +29,7 @@ export default function PathomechanismThermoXushi() {
           ))}
         </div>
       </div>
-      <div className="grid items-center gap-6 rounded-2xl bg-[#FAF8F5] p-5 dark:bg-[#121920] lg:grid-cols-2">
+      <div className="grid items-center gap-6 rounded-2xl bg-paper p-5  lg:grid-cols-2">
         <div className="mx-auto w-full max-w-[280px]">
           <svg viewBox="0 0 240 320" className="w-full" role="img" aria-label="上部に熱感、下部に冷感がある架空例。色は自覚的な訴えの区分で、測定温度を示さない。">
             <defs>
@@ -54,12 +54,12 @@ export default function PathomechanismThermoXushi() {
           <p className="mt-2 text-center text-xs text-[#59615D] dark:text-[#96A6B2]">色は訴えを見分けるための表示です。サーモグラフィではありません。</p>
         </div>
         <div className="space-y-4 text-sm leading-relaxed text-[#59615D] dark:text-[#CBD5E1]">
-          <section className="rounded-xl border border-[#E5DEC9] bg-white p-4 dark:border-[#2A3B4A] dark:bg-[#17212A]">
-            <h5 className="mb-2 font-bold text-[#232826] dark:text-[#FAF8F5]">観察した事実</h5>
+          <section className="rounded-xl border border-linen bg-white p-4  dark:bg-[#17212A]">
+            <h5 className="mb-2 font-bold text-coal ">観察した事実</h5>
             <p>架空例では「作業中に顔が熱い」「足先は冷たい」という本人の訴えがあります。測定した体温や皮膚温、始まった時期、周囲の温度は別に記録します。</p>
           </section>
-          <section className="rounded-xl border border-[#E5DEC9] bg-white p-4 dark:border-[#2A3B4A] dark:bg-[#17212A]">
-            <h5 className="mb-2 font-bold text-[#232826] dark:text-[#FAF8F5]">伝統上の解釈候補</h5>
+          <section className="rounded-xl border border-linen bg-white p-4  dark:bg-[#17212A]">
+            <h5 className="mb-2 font-bold text-coal ">伝統上の解釈候補</h5>
             <p>上下で寒熱の特徴が異なるなら「上熱下寒」という候補を考えられます。これだけで上部が実、下部が虚とは決まりません。寒熱と虚実はそれぞれの所見から検討します。</p>
           </section>
           <section className="rounded-xl bg-[#FFF8E1] p-4 dark:bg-[#FFA000]/10">

@@ -19,27 +19,27 @@ export default function KikeiPathwaySvg({ vessel, config }: Props) {
   const [activeNode, setActiveNode] = useState<PathwayNode | null>(null);
 
   return (
-    <div id="kikei-pathway" className={`scroll-mt-28 ${isYang ? "[--kikei-route:#95501a] dark:[--kikei-route:#e6c387]" : "[--kikei-route:#285646] dark:[--kikei-route:#83c7ab]"} bg-white dark:bg-[#17212A] rounded-2xl border border-[#E5DEC9] dark:border-[#2A3B4A] p-5 sm:p-6 shadow-sm space-y-4`}>
+    <div id="kikei-pathway" className={`scroll-mt-28 ${isYang ? "[--kikei-route:#95501a] dark:[--kikei-route:#e6c387]" : "[--kikei-route:#285646] dark:[--kikei-route:#83c7ab]"} bg-white dark:bg-[#17212A] rounded-2xl border border-linen  p-5 sm:p-6 shadow-sm space-y-4`}>
       {/* ヘッダー情報 */}
-      <div className="flex flex-wrap items-center justify-between border-b border-[#E5DEC9] dark:border-[#2A3B4A] pb-3 gap-2">
+      <div className="flex flex-wrap items-center justify-between border-b border-linen  pb-3 gap-2">
         <div className="space-y-0.5">
           <div className="flex items-center gap-2">
-            <span className="text-[10px] px-2 py-0.5 rounded-full font-bold bg-[#FAF8F5] dark:bg-[#121920] border border-[#E5DEC9] dark:border-[#2A3B4A] text-[#737C77] dark:text-[#8899A6]">
+            <span className="text-[10px] px-2 py-0.5 rounded-full font-bold bg-paper  border border-linen  text-fog ">
               {config.viewLabel}
             </span>
           </div>
-          <h2 className="font-serif text-base sm:text-lg font-bold text-[#232826] dark:text-[#FAF8F5]">
+          <h2 className="font-serif text-base sm:text-lg font-bold text-coal ">
             {vessel.name}の流注図
           </h2>
           <p className="text-xs text-muted">伝統医学で、この脈が体のどこを通ると考えられてきたかを示す模式図です。</p>
         </div>
 
         <div className="flex flex-wrap items-center gap-2 text-xs">
-          <span className="flex items-center gap-1 text-[11px] text-[#737C77] dark:text-[#8899A6]">
+          <span className="flex items-center gap-1 text-[11px] text-fog ">
             <span className="h-0.5 w-4" style={{ backgroundColor: primaryColor }} />
             <span>線：伝統理論の経路</span>
           </span>
-          <span className="flex items-center gap-1 text-[11px] text-[#737C77] dark:text-[#8899A6]">
+          <span className="flex items-center gap-1 text-[11px] text-fog ">
             <span className="w-2.5 h-2.5 rounded-full border-2" style={{ borderColor: primaryColor, backgroundColor: "white" }} />
             <span id="kikei-landmark-legend">丸：図中の目印</span>
           </span>
@@ -53,12 +53,12 @@ export default function KikeiPathwaySvg({ vessel, config }: Props) {
 
       <div className="flex flex-col lg:flex-row items-center lg:items-start justify-center gap-6 pt-2">
         {/* SVGグラフィックエリア */}
-        <div className="relative w-64 max-w-full h-96 sm:w-72 sm:h-[400px] rounded-2xl bg-[#FAF8F5] dark:bg-[#10161C] border border-[#E5DEC9] dark:border-[#2A3B4A] p-2 flex items-center justify-center overflow-hidden shrink-0 shadow-inner">
+        <div className="relative w-64 max-w-full h-96 sm:w-72 sm:h-[400px] rounded-2xl bg-[#FAF8F5] dark:bg-[#10161C] border border-linen  p-2 flex items-center justify-center overflow-hidden shrink-0 shadow-inner">
           <svg
             viewBox="0 0 220 390"
             role="group"
             aria-label={vessel.name + "の流注図。印を選ぶと説明を表示します"}
-            className="w-full h-full text-[#232826] dark:text-[#FAF8F5] select-none"
+            className="w-full h-full text-coal  select-none"
           >
             <defs>
               {/* 矢印マーカー */}
@@ -302,12 +302,12 @@ export default function KikeiPathwaySvg({ vessel, config }: Props) {
                 <div className="flex items-center justify-between">
                   <div className="flex items-center gap-1.5">
                     <span className="w-2.5 h-2.5 rounded-full" style={{ backgroundColor: primaryColor }} />
-                    <strong className="text-sm sm:text-base text-[#232826] dark:text-[#FAF8F5]">
+                    <strong className="text-sm sm:text-base text-coal ">
                       {activeNode.name}
                     </strong>
                   </div>
                   {activeNode.code && (
-                    <span className="text-xs px-2 py-0.5 rounded-full font-mono font-bold bg-white dark:bg-[#17212A] text-[#B86924] dark:text-[#E6C387] border border-[#F3DEC5] dark:border-[#4A321E]">
+                    <span className="text-xs px-2 py-0.5 rounded-full font-mono font-bold bg-white dark:bg-[#17212A] text-ochre  border border-[#F3DEC5] dark:border-[#4A321E]">
                       {activeNode.code}
                     </span>
                   )}
@@ -315,13 +315,13 @@ export default function KikeiPathwaySvg({ vessel, config }: Props) {
                 <p className="text-xs text-[#59615D] dark:text-[#C5D2DB] leading-relaxed">
                   {activeNode.desc}
                 </p>
-                <div className="text-[11px] text-[#B86924] dark:text-[#E6C387] font-semibold flex items-center gap-1 pt-1">
+                <div className="text-[11px] text-ochre  font-semibold flex items-center gap-1 pt-1">
                   <span>{activeNode.code === vessel.masterPoint.code ? "この脈に対応する八脈交会穴" : "経路の目印"}</span>
                 </div>
                 {activeNode.code && <Link href={"/tsubo/" + activeNode.code.toLowerCase() + "#acupoint-location"} className="inline-flex min-h-11 items-center font-semibold text-accent underline underline-offset-4">{activeNode.name}の位置図を開く</Link>}
               </div>
             ) : (
-              <div className="p-3.5 rounded-2xl bg-[#FAF8F5] dark:bg-[#121920] border border-[#E5DEC9] dark:border-[#2A3B4A] flex items-center gap-2.5 text-xs text-[#737C77] dark:text-[#8899A6]">
+              <div className="p-3.5 rounded-2xl bg-paper  border border-linen  flex items-center gap-2.5 text-xs text-fog ">
                 <Info className="w-4 h-4 text-[#B86924] shrink-0" />
                 <span>
                   図の丸い印を選ぶと、その部位の説明が開きます。
@@ -332,14 +332,14 @@ export default function KikeiPathwaySvg({ vessel, config }: Props) {
 
           {/* 流注ステップ詳細リスト */}
           <div className="space-y-2">
-            <span className="font-bold text-[#232826] dark:text-[#FAF8F5] text-xs block">
+            <span className="font-bold text-coal  text-xs block">
               経路をたどる
             </span>
             <ol className="space-y-2">
               {vessel.pathway.map((step, idx) => (
                 <li
                   key={idx}
-                  className="p-3 rounded-xl bg-[#FAF8F5] dark:bg-[#121920] border border-[#E5DEC9] dark:border-[#2A3B4A] flex items-start gap-2.5"
+                  className="p-3 rounded-xl bg-paper  border border-linen  flex items-start gap-2.5"
                 >
                   <span
                     className="w-5 h-5 rounded-full text-white dark:text-[#10161C] font-bold text-[10px] flex items-center justify-center shrink-0 mt-0.5 shadow-xs"
@@ -348,7 +348,7 @@ export default function KikeiPathwaySvg({ vessel, config }: Props) {
                     {idx + 1}
                   </span>
                   <div className="space-y-0.5">
-                    <p className="text-[#404743] dark:text-[#C5D2DB] leading-relaxed text-xs">
+                    <p className="text-moss  leading-relaxed text-xs">
                       {step}
                     </p>
                   </div>

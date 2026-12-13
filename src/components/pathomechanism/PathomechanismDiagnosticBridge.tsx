@@ -9,15 +9,15 @@ interface Props {
 
 export default function PathomechanismDiagnosticBridge({ onNextLecture }: Props) {
   return (
-    <figure className="my-8 bg-[#FFFFFF] dark:bg-[#17212A] rounded-3xl border border-[#E5DEC9] dark:border-[#2A3B4A] p-6 sm:p-8 shadow-sm transition-colors overflow-hidden">
+    <figure className="my-8 bg-snow  rounded-3xl border border-linen  p-6 sm:p-8 shadow-sm transition-colors overflow-hidden">
       {/* ヘッダー */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-[#F2ECE0] dark:border-[#22303D] pb-4 mb-6">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-linen-pale  pb-4 mb-6">
         <div>
-          <span className="text-[11px] font-bold text-[#1E3D34] dark:text-[#74BA9E] uppercase tracking-wider flex items-center gap-1.5">
-            <Sparkles className="w-3.5 h-3.5 text-[#B86924] dark:text-[#E6C387]" />
+          <span className="text-[11px] font-bold text-pine  uppercase tracking-wider flex items-center gap-1.5">
+            <Sparkles className="w-3.5 h-3.5 text-ochre " />
             <span>画像解説⑧：病態の解読から確定診断へのブリッジ図</span>
           </span>
-          <h4 className="font-serif font-bold text-lg sm:text-xl text-[#232826] dark:text-[#FAF8F5] mt-1">
+          <h4 className="font-serif font-bold text-lg sm:text-xl text-coal  mt-1">
             絡み合う病機をスキャンし「確定証」へ収束させる ── 診断学へのゲートウェイ
           </h4>
         </div>
@@ -27,17 +27,17 @@ export default function PathomechanismDiagnosticBridge({ onNextLecture }: Props)
       </div>
 
       {/* フロー模式図（3ステップ収束） */}
-      <div className="bg-[#FAF8F5] dark:bg-[#121920] rounded-2xl border border-[#E8E1D1] dark:border-[#22303D] p-5 sm:p-7 mb-6">
+      <div className="bg-paper  rounded-2xl border border-linen-soft  p-5 sm:p-7 mb-6">
         <div className="grid grid-cols-1 md:grid-cols-3 gap-4 relative">
           {/* STEP 1: 混沌とした病態 */}
-          <div className="bg-white dark:bg-[#17212A] p-4 rounded-xl border border-[#E5DEC9] dark:border-[#2A3B4A] relative">
-            <div className="text-[10px] font-mono font-bold text-[#8C9691] dark:text-[#64748B] mb-1">
+          <div className="bg-white dark:bg-[#17212A] p-4 rounded-xl border border-linen  relative">
+            <div className="text-[10px] font-mono font-bold text-ash  mb-1">
               INPUT 01
             </div>
             <div className="text-xs font-bold text-[#D32F2F] dark:text-[#EF5350] mb-2 flex items-center gap-1">
               <span>複雑な病態カオス</span>
             </div>
-            <div className="text-sm font-bold text-[#232826] dark:text-[#FAF8F5] mb-1">
+            <div className="text-sm font-bold text-coal  mb-1">
               気機失調 ＋ 痰湿 ＋ 瘀血
             </div>
             <p className="text-[11px] text-[#59615D] dark:text-[#96A6B2] leading-relaxed">
@@ -47,14 +47,14 @@ export default function PathomechanismDiagnosticBridge({ onNextLecture }: Props)
 
           {/* STEP 2: 四診スキャナー */}
           <div className="bg-white dark:bg-[#17212A] p-4 rounded-xl border-2 border-[#1E3D34] dark:border-[#74BA9E] relative shadow-xs">
-            <div className="text-[10px] font-mono font-bold text-[#1E3D34] dark:text-[#74BA9E] mb-1">
+            <div className="text-[10px] font-mono font-bold text-pine  mb-1">
               PROCESSING 02
             </div>
-            <div className="text-xs font-bold text-[#1E3D34] dark:text-[#74BA9E] mb-2 flex items-center gap-1">
+            <div className="text-xs font-bold text-pine  mb-2 flex items-center gap-1">
               <Scan className="w-3.5 h-3.5" />
               <span>四診フィルター（望・聞・問・切）</span>
             </div>
-            <div className="text-sm font-bold text-[#232826] dark:text-[#FAF8F5] mb-1">
+            <div className="text-sm font-bold text-coal  mb-1">
               身体サインの客観スキャン
             </div>
             <p className="text-[11px] text-[#59615D] dark:text-[#96A6B2] leading-relaxed">
@@ -63,15 +63,15 @@ export default function PathomechanismDiagnosticBridge({ onNextLecture }: Props)
           </div>
 
           {/* STEP 3: 確定診断（証） */}
-          <div className="bg-white dark:bg-[#17212A] p-4 rounded-xl border border-[#E5DEC9] dark:border-[#2A3B4A]">
-            <div className="text-[10px] font-mono font-bold text-[#8C9691] dark:text-[#64748B] mb-1">
+          <div className="bg-white dark:bg-[#17212A] p-4 rounded-xl border border-linen ">
+            <div className="text-[10px] font-mono font-bold text-ash  mb-1">
               OUTPUT 03
             </div>
-            <div className="text-xs font-bold text-[#B86924] dark:text-[#E6C387] mb-2 flex items-center gap-1">
+            <div className="text-xs font-bold text-ochre  mb-2 flex items-center gap-1">
               <Compass className="w-3.5 h-3.5" />
               <span>八綱弁証 ＆ 臓腑弁証</span>
             </div>
-            <div className="text-sm font-bold text-[#232826] dark:text-[#FAF8F5] mb-1">
+            <div className="text-sm font-bold text-coal  mb-1">
               確定診断（証）の同定
             </div>
             <p className="text-[11px] text-[#59615D] dark:text-[#96A6B2] leading-relaxed">
@@ -81,10 +81,10 @@ export default function PathomechanismDiagnosticBridge({ onNextLecture }: Props)
         </div>
 
         {/* 診断論への導入解説 */}
-        <div className="mt-5 p-4 rounded-xl bg-white dark:bg-[#17212A] border border-[#E5DEC9] dark:border-[#2A3B4A] text-xs text-[#59615D] dark:text-[#CBD5E1] leading-relaxed flex items-start gap-2.5">
-          <CheckCircle2 className="w-4 h-4 text-[#1E3D34] dark:text-[#74BA9E] shrink-0 mt-0.5" />
+        <div className="mt-5 p-4 rounded-xl bg-white dark:bg-[#17212A] border border-linen  text-xs text-[#59615D] dark:text-[#CBD5E1] leading-relaxed flex items-start gap-2.5">
+          <CheckCircle2 className="w-4 h-4 text-pine  shrink-0 mt-0.5" />
           <div>
-            <strong className="text-[#232826] dark:text-[#FAF8F5]">病機論がもたらす最大の臨床的武器：</strong>
+            <strong className="text-coal ">病機論がもたらす最大の臨床的武器：</strong>
             病機（破綻プロセス）を知っている施術者は、患者の1つの症状だけを見て場当たり的にツボを選ぶことがありません。
             「この症状はどのドミノ倒しのどこに位置しているのか」を正確に逆算し、根っこのドミノを狙い撃つことができるようになります。
           </div>

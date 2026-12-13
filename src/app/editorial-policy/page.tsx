@@ -42,7 +42,7 @@ export default function EditorialPolicyPage() {
       <p>執筆者が出典を確認しています。第三者の専門家による監修は完了していません。</p>
       <p>監修を実施した項目は、監修者の氏名・資格、対象の版と範囲、確認日、修正内容を記録します。本文を改訂した場合は、変更した箇所を改めて確認します。</p>
     </section>
-    <section id="revision-history" className="scroll-mt-28 space-y-6 border-t border-[#E5DEC9] pt-6 dark:border-[#2A3B4A]">
+    <section id="revision-history" className="scroll-mt-28 space-y-6 border-t border-linen pt-6 ">
       <h2 className="font-serif text-xl font-bold">教材改訂の履歴</h2>
       <section className="space-y-3">
         <h3 className="font-serif text-lg font-bold">安全性を優先した修正</h3>

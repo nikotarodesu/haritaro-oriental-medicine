@@ -340,7 +340,7 @@ export default async function AcupointDetailPage({ params }: Props) {
               {point.meridianShort}
             </Link>
             <span>/</span>
-            <span className="text-[#232826] dark:text-[#FAF8F5] font-bold">
+            <span className="text-coal  font-bold">
               {point.name}（{point.code}）
             </span>
           </div>
@@ -350,7 +350,7 @@ export default async function AcupointDetailPage({ params }: Props) {
             {prevPoint && (
               <Link
                 href={`/tsubo/${prevPoint.codeLower}`}
-                className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-white/80 dark:bg-[#17212A]/80 border border-[#E5DEC9] dark:border-[#2A3B4A] hover:border-[#1E3D34] dark:hover:border-[#74BA9E] text-sm font-semibold text-[#404743] dark:text-[#C5D2DB] hover:text-[#1E3D34] dark:hover:text-[#74BA9E] transition-all"
+                className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-white/80 dark:bg-[#17212A]/80 border border-linen  hover:border-[#1E3D34] dark:hover:border-[#74BA9E] text-sm font-semibold text-moss  hover:text-[#1E3D34] dark:hover:text-[#74BA9E] transition-all"
                 title={`前の経穴: ${prevPoint.name}（${prevPoint.code}）`}
               >
                 <ArrowLeft className="w-3 h-3" />
@@ -360,7 +360,7 @@ export default async function AcupointDetailPage({ params }: Props) {
             {nextPoint && (
               <Link
                 href={`/tsubo/${nextPoint.codeLower}`}
-                className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-white/80 dark:bg-[#17212A]/80 border border-[#E5DEC9] dark:border-[#2A3B4A] hover:border-[#1E3D34] dark:hover:border-[#74BA9E] text-sm font-semibold text-[#404743] dark:text-[#C5D2DB] hover:text-[#1E3D34] dark:hover:text-[#74BA9E] transition-all"
+                className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-white/80 dark:bg-[#17212A]/80 border border-linen  hover:border-[#1E3D34] dark:hover:border-[#74BA9E] text-sm font-semibold text-moss  hover:text-[#1E3D34] dark:hover:text-[#74BA9E] transition-all"
                 title={`次の経穴: ${nextPoint.name}（${nextPoint.code}）`}
               >
                 <span>{nextPoint.code} {nextPoint.name}</span>
@@ -371,14 +371,14 @@ export default async function AcupointDetailPage({ params }: Props) {
         </nav>
 
         {/* 1. 基本情報ヘッダーカード */}
-        <div className="acupoint-header space-y-5 border-b border-[#E5DEC9] pb-6 dark:border-[#2A3B4A]">
+        <div className="acupoint-header space-y-5 border-b border-linen pb-6 ">
           <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-4">
             <div className="space-y-2">
               <div className="acupoint-metadata flex flex-wrap items-center gap-2">
                 <span className="font-mono text-sm font-bold px-2.5 py-1 rounded-lg bg-[#1E3D34] dark:bg-[#2B6958] text-[#FAF8F5]">
                   {point.code}
                 </span>
-                <span className="text-sm px-2.5 py-1 rounded-lg bg-[#FAF8F5] dark:bg-[#10171F] border border-[#E8E1D1] dark:border-[#2D3E50] text-[#1E3D34] dark:text-[#74BA9E] font-semibold">
+                <span className="text-sm px-2.5 py-1 rounded-lg bg-[#FAF8F5] dark:bg-[#10171F] border border-[#E8E1D1] dark:border-[#2D3E50] text-pine  font-semibold">
                   {point.meridian}
                 </span>
                 <span className="text-sm px-2 py-1 rounded-lg bg-[#FAF8F5] dark:bg-[#10171F] border border-[#E8E1D1] dark:border-[#263542] text-[#59615D] dark:text-[#A0B0BC]">
@@ -388,7 +388,7 @@ export default async function AcupointDetailPage({ params }: Props) {
 
               {/* 経穴名・読み */}
               <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1 pt-1">
-                <h1 className="font-serif text-3xl sm:text-5xl font-bold text-[#232826] dark:text-[#FAF8F5] tracking-tight">
+                <h1 className="font-serif text-3xl sm:text-5xl font-bold text-coal  tracking-tight">
                   {point.name}
                 </h1>
                 <span className="text-sm sm:text-lg text-[#59615D] dark:text-[#A0B0BC] font-medium">
@@ -442,10 +442,10 @@ export default async function AcupointDetailPage({ params }: Props) {
             )}
             {point.howToLocate && point.howToLocate.length > 0 && (
               <div className="space-y-3 pt-2">
-                <h3 className="font-serif text-sm font-bold text-[#232826] dark:text-[#FAF8F5]">
+                <h3 className="font-serif text-sm font-bold text-coal ">
                   位置を確認する手順
                 </h3>
-                <ol className="space-y-2 text-base text-[#404743] dark:text-[#C5D2DB]">
+                <ol className="space-y-2 text-base text-moss ">
                   {point.howToLocate.map((step, idx) => (
                     <li key={idx} className="flex items-start gap-2.5">
                       <span className="w-5 h-5 rounded-full bg-[#1E3D34] dark:bg-[#2B6958] text-white text-sm font-bold flex items-center justify-center shrink-0 mt-0.5">
@@ -459,8 +459,8 @@ export default async function AcupointDetailPage({ params }: Props) {
             )}
 
             {point.palpationLandmarks && (
-              <div className="p-3.5 rounded-xl bg-[#FAF8F5] dark:bg-[#121920] border border-[#E8E1D1] dark:border-[#22303D] space-y-1.5">
-                <h3 className="text-sm font-bold text-[#1E3D34] dark:text-[#74BA9E]">目印になる骨や腱</h3>
+              <div className="p-3.5 rounded-xl bg-paper  border border-linen-soft  space-y-1.5">
+                <h3 className="text-sm font-bold text-pine ">目印になる骨や腱</h3>
                 <ul className="list-disc list-inside space-y-1 text-[#59615D] dark:text-[#A0B0BC] text-base">
                   {point.palpationLandmarks.map((lm, i) => (
                     <li key={i}>{lm}</li>
@@ -496,7 +496,7 @@ export default async function AcupointDetailPage({ params }: Props) {
 
         <AcupointNameGuide code={point.codeLower} />
         <AcupointTopic topic="uses">
-          <div id="acupoint-traditional" className="scroll-mt-28 bg-[#FFFFFF] dark:bg-[#17212A] rounded-2xl sm:rounded-3xl border border-[#E5DEC9] dark:border-[#2A3B4A] p-4 sm:p-8 shadow-sm space-y-6 transition-colors">
+          <div id="acupoint-traditional" className="scroll-mt-28 bg-snow  rounded-2xl sm:rounded-3xl border border-linen  p-4 sm:p-8 shadow-sm space-y-6 transition-colors">
             {/* 主治症タグ一覧 */}
             <div className="space-y-2">
               <span className="text-sm font-semibold text-[#59615D] dark:text-[#AFBDC8] block">
@@ -516,8 +516,8 @@ export default async function AcupointDetailPage({ params }: Props) {
 
             {/* 臨床応用・取穴のポイント */}
             <div className="p-4 sm:p-5 rounded-2xl bg-[#EBF3EF] dark:bg-[#162A24] border border-[#C5DED4] dark:border-[#2A5243] space-y-2">
-              <div className="flex items-center gap-2 text-sm font-bold text-[#1E3D34] dark:text-[#74BA9E]">
-                <Sparkles className="w-4 h-4 text-[#B86924] dark:text-[#E6C387]" />
+              <div className="flex items-center gap-2 text-sm font-bold text-pine ">
+                <Sparkles className="w-4 h-4 text-ochre " />
                 <span>学習上の補足</span>
               </div>
               <p className="text-base text-[#232826] dark:text-[#E6EFEA] leading-relaxed">
@@ -536,12 +536,12 @@ export default async function AcupointDetailPage({ params }: Props) {
                   {point.classicalReferences.map((cr, idx) => (
                     <div
                       key={idx}
-                      className="p-3 rounded-xl bg-[#FAF8F5] dark:bg-[#10171F] border border-[#E8E1D1] dark:border-[#22303D] text-sm space-y-1"
+                      className="p-3 rounded-xl bg-[#FAF8F5] dark:bg-[#10171F] border border-linen-soft  text-sm space-y-1"
                     >
-                      <div className="flex flex-wrap items-center justify-between gap-2 text-[#1E3D34] dark:text-[#74BA9E] font-bold">
+                      <div className="flex flex-wrap items-center justify-between gap-2 text-pine  font-bold">
                         <span>{cr.book}</span>
                       </div>
-                      <p className="font-serif italic text-[#404743] dark:text-[#C5D2DB] text-base">
+                      <p className="font-serif italic text-moss  text-base">
                         「{cr.quote}」
                       </p>
                       <p className="text-base text-[#59615D] dark:text-[#AFBDC8]">
@@ -616,16 +616,16 @@ export default async function AcupointDetailPage({ params }: Props) {
                       >
                         <div>
                           <div className="flex flex-wrap items-center justify-between gap-2">
-                            <span className="text-sm font-bold text-[#B86924] dark:text-[#E6C387]">
+                            <span className="text-sm font-bold text-ochre ">
                               【{pair.prescriptionName}】
                             </span>
                             {partner ? <Link
                               href={`/tsubo/${partner.codeLower}`}
-                              className="text-sm font-bold text-[#1E3D34] dark:text-[#74BA9E] hover:underline inline-flex items-center gap-1"
+                              className="text-sm font-bold text-pine  hover:underline inline-flex items-center gap-1"
                             >
                               <span>＋ {pair.partnerName}（{pair.partnerCode}）</span>
                               <ArrowRight className="w-3 h-3" />
-                            </Link> : <span className="text-sm font-bold text-[#1E3D34] dark:text-[#74BA9E]">
+                            </Link> : <span className="text-sm font-bold text-pine ">
                               ＋ {pair.partnerName}（{pair.partnerCode}）
                             </span>}
                           </div>
@@ -673,17 +673,17 @@ export default async function AcupointDetailPage({ params }: Props) {
           {prevPoint ? (
             <Link
               href={`/tsubo/${prevPoint.codeLower}`}
-              className="p-4 rounded-2xl bg-[#FFFFFF] dark:bg-[#17212A] border border-[#E5DEC9] dark:border-[#2A3B4A] hover:border-[#1E3D34] dark:hover:border-[#74BA9E] hover:shadow-sm transition-all group flex flex-wrap items-center justify-between gap-2"
+              className="p-4 rounded-2xl bg-snow  border border-linen  hover:border-[#1E3D34] dark:hover:border-[#74BA9E] hover:shadow-sm transition-all group flex flex-wrap items-center justify-between gap-2"
             >
               <div className="flex items-center gap-3">
-                <div className="w-8 h-8 rounded-full bg-[#FAF8F5] dark:bg-[#10171F] text-[#1E3D34] dark:text-[#74BA9E] flex items-center justify-center shrink-0 group-hover:-translate-x-1 transition-transform">
+                <div className="w-8 h-8 rounded-full bg-[#FAF8F5] dark:bg-[#10171F] text-pine  flex items-center justify-center shrink-0 group-hover:-translate-x-1 transition-transform">
                   <ArrowLeft className="w-4 h-4" />
                 </div>
                 <div>
                   <span className="text-sm text-[#59615D] dark:text-[#AFBDC8] block">
                     前穴（{point.meridianShort}）
                   </span>
-                  <span className="font-serif text-sm font-bold text-[#232826] dark:text-[#FAF8F5]">
+                  <span className="font-serif text-sm font-bold text-coal ">
                     {prevPoint.name}（{prevPoint.code}）
                   </span>
                 </div>
@@ -698,18 +698,18 @@ export default async function AcupointDetailPage({ params }: Props) {
           {nextPoint ? (
             <Link
               href={`/tsubo/${nextPoint.codeLower}`}
-              className="p-4 rounded-2xl bg-[#FFFFFF] dark:bg-[#17212A] border border-[#E5DEC9] dark:border-[#2A3B4A] hover:border-[#1E3D34] dark:hover:border-[#74BA9E] hover:shadow-sm transition-all group flex flex-wrap items-center justify-between gap-2"
+              className="p-4 rounded-2xl bg-snow  border border-linen  hover:border-[#1E3D34] dark:hover:border-[#74BA9E] hover:shadow-sm transition-all group flex flex-wrap items-center justify-between gap-2"
             >
               <div className="flex items-center gap-3 justify-end text-right">
                 <div>
                   <span className="text-sm text-[#59615D] dark:text-[#AFBDC8] block">
                     次穴（{point.meridianShort}）
                   </span>
-                  <span className="font-serif text-sm font-bold text-[#232826] dark:text-[#FAF8F5]">
+                  <span className="font-serif text-sm font-bold text-coal ">
                     {nextPoint.name}（{nextPoint.code}）
                   </span>
                 </div>
-                <div className="w-8 h-8 rounded-full bg-[#FAF8F5] dark:bg-[#10171F] text-[#1E3D34] dark:text-[#74BA9E] flex items-center justify-center shrink-0 group-hover:translate-x-1 transition-transform">
+                <div className="w-8 h-8 rounded-full bg-[#FAF8F5] dark:bg-[#10171F] text-pine  flex items-center justify-center shrink-0 group-hover:translate-x-1 transition-transform">
                   <ArrowRight className="w-4 h-4" />
                 </div>
               </div>

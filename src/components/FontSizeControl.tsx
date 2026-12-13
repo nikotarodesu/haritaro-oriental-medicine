@@ -27,12 +27,12 @@ export default function FontSizeControl({
       <button
         type="button"
         onClick={cycleFontSize}
-        className={`relative min-h-11 flex items-center justify-center gap-1.5 px-3 py-2 rounded-full border border-[#E5DEC9] dark:border-[#2D3E50] bg-[#FAF8F5] dark:bg-[#151D25] text-[#404743] dark:text-[#C5D2DB] hover:bg-[#EBF3EF] dark:hover:bg-[#1C2834] transition-colors focus-visible:outline-2 focus-visible:outline-offset-4 ${className}`}
+        className={`relative min-h-11 flex items-center justify-center gap-1.5 px-3 py-2 rounded-full border border-[#E5DEC9] dark:border-[#2D3E50] bg-[#FAF8F5] dark:bg-[#151D25] text-moss  hover:bg-[#EBF3EF] dark:hover:bg-[#1C2834] transition-colors focus-visible:outline-2 focus-visible:outline-offset-4 ${className}`}
         title={`文字サイズ切り替え（現在: ${labels[fontSize]}）`}
         aria-label={`文字サイズ切り替え 現在は${labels[fontSize]}`}
       >
-        <Type className="w-3.5 h-3.5 text-[#1E3D34] dark:text-[#74BA9E]" />
-        <span className="text-sm font-bold text-[#1E3D34] dark:text-[#74BA9E]">
+        <Type className="w-3.5 h-3.5 text-pine " />
+        <span className="text-sm font-bold text-pine ">
           {labels[fontSize]}
         </span>
       </button>
@@ -44,7 +44,7 @@ export default function FontSizeControl({
     return (
       <div className={`p-3 rounded-2xl bg-[#F2EDE4] dark:bg-[#17212A] border border-[#E5DEC9] dark:border-[#2D3E50] space-y-2 ${className}`}>
         <div className="flex flex-wrap gap-2 items-center justify-between text-sm font-bold text-[#59615D] dark:text-[#96A6B2]">
-          <span className="flex items-center gap-1.5 text-[#1E3D34] dark:text-[#74BA9E]">
+          <span className="flex items-center gap-1.5 text-pine ">
             <Type className="w-4 h-4" />
             <span>文字サイズ変更</span>
           </span>
@@ -83,8 +83,8 @@ export default function FontSizeControl({
       role="group"
       aria-label="文字サイズ変更"
     >
-      <div className="flex items-center gap-1 pl-2 pr-1 text-[#737C77] dark:text-[#8899A6] select-none">
-        <Type className="w-3.5 h-3.5 text-[#1E3D34] dark:text-[#74BA9E]" />
+      <div className="flex items-center gap-1 pl-2 pr-1 text-fog  select-none">
+        <Type className="w-3.5 h-3.5 text-pine " />
         <span className="text-sm font-bold hidden xl:inline">文字</span>
       </div>
 

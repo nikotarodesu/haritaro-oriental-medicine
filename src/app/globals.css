@@ -41,6 +41,18 @@
   --color-primary-hover: var(--action-hover);
   --color-on-primary: var(--action-text);
   --color-warm: var(--warm-readable);
+  /* B-05: コンポーネントで多用される直書き色ペアをトークン化（値は従来の解決値と同一） */
+  --color-pine: var(--c-pine);
+  --color-linen: var(--c-linen);
+  --color-coal: var(--c-coal);
+  --color-paper: var(--c-paper);
+  --color-ochre: var(--c-ochre);
+  --color-linen-soft: var(--c-linen-soft);
+  --color-linen-pale: var(--c-linen-pale);
+  --color-fog: var(--c-fog);
+  --color-moss: var(--c-moss);
+  --color-ash: var(--c-ash);
+  --color-snow: var(--c-snow);
 }
 
 @layer base {
@@ -64,6 +76,18 @@
     --radius-tag: 8px;
     --accent-readable: #344F61;
     --accent-soft: #E9EDF0;
+    --c-pine: #1E3D34;
+    --c-linen: #E5DEC9;
+    --c-coal: #232826;
+    --c-paper: #FAF8F5;
+    --c-ochre: #B86924;
+    --c-linen-soft: #E8E1D1;
+    --c-linen-pale: #F2ECE0;
+    --c-fog: #737C77;
+    --c-moss: #404743;
+    --c-ash: #8C9691;
+    --c-snow: #FFFFFF;
+    --diagram-amber: #D98E2B;
     --action-bg: #874438;
     --action-hover: #71372E;
     --action-text: #FFFAF4;
@@ -105,9 +129,20 @@
     color-scheme: dark;
     --accent-readable: #BDD1DE;
     --accent-soft: #283643;
-    --action-bg: #E8B1A4;
-    --action-hover: #F3C4B9;
-    --action-text: #261B1B;
+    --c-pine: #74BA9E;
+    --c-linen: #2A3B4A;
+    --c-coal: #FAF8F5;
+    --c-paper: #121920;
+    --c-ochre: #E6C387;
+    --c-linen-soft: #22303D;
+    --c-linen-pale: #22303D;
+    --c-fog: #8899A6;
+    --c-moss: #C5D2DB;
+    --c-ash: #64748B;
+    --c-snow: #17212A;
+    --action-bg: #AE5340;
+    --action-hover: #C06A56;
+    --action-text: #FFFAF4;
     --action-soft: #302B2B;
     --warm-readable: #E3BBA7;
     --notice-bg: #2D2825;

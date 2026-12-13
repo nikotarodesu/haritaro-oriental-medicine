@@ -33,9 +33,9 @@ export async function POST(request: Request) {
           access_key: accessKey,
           name: name,
           email: email,
-          subject: `【はり太郎の東洋医学】[${category || "お問い合わせ"}] ${subject || "無題"}`,
+          subject: `【はり太郎】[${category || "お問い合わせ"}] ${subject || "無題"}`,
           message: `【お問い合わせ種別】: ${category || "未指定"}\n【お名前】: ${name}\n【返信先メールアドレス】: ${email}\n【件名】: ${subject || "無題"}\n\n【本文】:\n${message}`,
-          from_name: "はり太郎の東洋医学 お問い合わせフォーム",
+          from_name: "はり太郎 お問い合わせフォーム",
         }),
       });
 

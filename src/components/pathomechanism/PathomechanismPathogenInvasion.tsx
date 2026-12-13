@@ -30,29 +30,29 @@ export default function PathomechanismPathogenInvasion() {
   const selected = CLASSIFICATIONS[activeClassification];
 
   return (
-    <figure className="my-8 overflow-hidden rounded-3xl border border-[#E5DEC9] bg-white p-6 shadow-sm dark:border-[#2A3B4A] dark:bg-[#17212A] sm:p-8">
-      <p className="text-xs font-bold text-[#1E3D34] dark:text-[#74BA9E]">外感の学習で使う分類</p>
-      <h4 className="mt-1 font-serif text-lg font-bold text-[#232826] dark:text-[#FAF8F5]">表・半表半裏・裏を並べて比較する</h4>
+    <figure className="my-8 overflow-hidden rounded-3xl border border-linen bg-white p-6 shadow-sm  dark:bg-[#17212A] sm:p-8">
+      <p className="text-xs font-bold text-pine ">外感の学習で使う分類</p>
+      <h4 className="mt-1 font-serif text-lg font-bold text-coal ">表・半表半裏・裏を並べて比較する</h4>
       <p className="mt-3 text-sm leading-relaxed text-[#59615D] dark:text-[#CBD5E1]">外邪は伝統上の病因の表現です。ここでは所見を整理する観点を比べます。病原体の侵入経路や進行段階を示す図として読まないようにします。</p>
       <ClassificationLayersAnimation />
       <div className="mt-5 grid gap-3 sm:grid-cols-3" role="group" aria-label="伝統分類を選ぶ">
         {CLASSIFICATIONS.map((item, index) => (
-          <button key={item.name} type="button" aria-pressed={activeClassification === index} aria-controls={panelId} onClick={() => setActiveClassification(index)} className={`rounded-xl border p-4 text-left transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#B86924] ${activeClassification === index ? "border-[#1E3D34] bg-[#1E3D34] text-white dark:border-[#74BA9E]" : "border-[#E5DEC9] bg-[#FAF8F5] text-[#59615D] dark:border-[#2A3B4A] dark:bg-[#121920] dark:text-[#CBD5E1]"}`}>
+          <button key={item.name} type="button" aria-pressed={activeClassification === index} aria-controls={panelId} onClick={() => setActiveClassification(index)} className={`rounded-xl border p-4 text-left transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#B86924] ${activeClassification === index ? "border-[#1E3D34] bg-[#1E3D34] text-white dark:border-[#74BA9E]" : "border-linen bg-paper text-[#59615D]   dark:text-[#CBD5E1]"}`}>
             <span className="block text-lg font-bold">{item.name}</span>
             <span className="mt-1 block text-xs leading-relaxed">{item.subtitle}</span>
           </button>
         ))}
       </div>
-      <section id={panelId} aria-live="polite" className="mt-5 rounded-2xl border border-[#E8E1D1] bg-[#FAF8F5] p-5 dark:border-[#22303D] dark:bg-[#121920]">
-        <h5 className="font-bold text-[#232826] dark:text-[#FAF8F5]">{selected.name}という分類で何を考えるか</h5>
+      <section id={panelId} aria-live="polite" className="mt-5 rounded-2xl border border-linen-soft bg-paper p-5  ">
+        <h5 className="font-bold text-coal ">{selected.name}という分類で何を考えるか</h5>
         <p className="mt-2 text-sm leading-relaxed text-[#59615D] dark:text-[#CBD5E1]">{selected.explanation}</p>
         <dl className="mt-4 space-y-3 text-sm leading-relaxed text-[#59615D] dark:text-[#CBD5E1]">
-          <div><dt className="font-bold text-[#1E3D34] dark:text-[#74BA9E]">記録する事実</dt><dd className="mt-1">{selected.observation}</dd></div>
-          <div><dt className="font-bold text-[#B86924] dark:text-[#E6C387]">まだ分からないこと</dt><dd className="mt-1">{selected.unknown}</dd></div>
+          <div><dt className="font-bold text-pine ">記録する事実</dt><dd className="mt-1">{selected.observation}</dd></div>
+          <div><dt className="font-bold text-ochre ">まだ分からないこと</dt><dd className="mt-1">{selected.unknown}</dd></div>
         </dl>
       </section>
-      <div className="mt-5 rounded-xl border border-[#E5DEC9] p-4 dark:border-[#2A3B4A]">
-        <p className="text-xs font-bold text-[#232826] dark:text-[#FAF8F5]">六気・六淫で扱う六つの分類</p>
+      <div className="mt-5 rounded-xl border border-linen p-4 ">
+        <p className="text-xs font-bold text-coal ">六気・六淫で扱う六つの分類</p>
         <ul className="mt-3 flex flex-wrap gap-2 text-sm font-bold text-[#59615D] dark:text-[#CBD5E1]">
           {["風", "寒", "暑", "湿", "燥", "火"].map((name) => <li key={name} className="rounded-lg bg-[#F2ECE0] px-4 py-2 dark:bg-[#22303D]">{name}</li>)}
         </ul>

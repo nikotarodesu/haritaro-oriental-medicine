@@ -60,15 +60,15 @@ export default function DiagnosisFunnelModel() {
   const current = levels.find((l) => l.level === activeLevel)!;
 
   return (
-    <figure className="my-8 bg-[#FFFFFF] dark:bg-[#17212A] rounded-3xl border border-[#E5DEC9] dark:border-[#2A3B4A] p-6 sm:p-8 shadow-sm transition-colors overflow-hidden">
+    <figure className="my-8 bg-snow  rounded-3xl border border-linen  p-6 sm:p-8 shadow-sm transition-colors overflow-hidden">
       {/* ヘッダー */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-[#F2ECE0] dark:border-[#22303D] pb-4 mb-6">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-linen-pale  pb-4 mb-6">
         <div>
-          <span className="text-[11px] font-bold text-[#1E3D34] dark:text-[#74BA9E] uppercase tracking-wider flex items-center gap-1.5">
-            <Sparkles className="w-3.5 h-3.5 text-[#B86924] dark:text-[#E6C387]" />
+          <span className="text-[11px] font-bold text-pine  uppercase tracking-wider flex items-center gap-1.5">
+            <Sparkles className="w-3.5 h-3.5 text-ochre " />
             <span>画像解説①：診断の思考アルゴリズム・漏斗（ファンネル）モデル</span>
           </span>
-          <h4 className="font-serif font-bold text-lg sm:text-xl text-[#232826] dark:text-[#FAF8F5] mt-1">
+          <h4 className="font-serif font-bold text-lg sm:text-xl text-coal  mt-1">
             膨大な生体情報から一文の「証」へ ── 4段階の絞り込みアルゴリズム
           </h4>
         </div>
@@ -78,7 +78,7 @@ export default function DiagnosisFunnelModel() {
       </div>
 
       {/* メインレイアウト：漏斗SVG ＆ 解説カード */}
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center bg-[#FAF8F5] dark:bg-[#121920] rounded-2xl border border-[#E8E1D1] dark:border-[#22303D] p-5 sm:p-7 mb-6">
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center bg-paper  rounded-2xl border border-linen-soft  p-5 sm:p-7 mb-6">
         {/* 左側：漏斗ファンネルSVG */}
         <div className="lg:col-span-5 flex flex-col items-center justify-center">
           <div className="relative w-full max-w-[280px] aspect-[1/1.2]">
@@ -160,7 +160,7 @@ export default function DiagnosisFunnelModel() {
                 className={`cursor-pointer rounded-2xl p-4 border-2 transition-all ${
                   isSelected
                     ? "bg-white dark:bg-[#17212A] shadow-md scale-[1.01]"
-                    : "bg-white/60 dark:bg-[#17212A]/60 border-[#E8E1D1] dark:border-[#22303D] opacity-75 hover:opacity-100"
+                    : "bg-white/60 dark:bg-[#17212A]/60 border-linen-soft  opacity-75 hover:opacity-100"
                 }`}
                 style={{
                   borderColor: isSelected ? lvl.color : undefined,
@@ -174,7 +174,7 @@ export default function DiagnosisFunnelModel() {
                     >
                       <Icon className="w-3.5 h-3.5" />
                     </div>
-                    <h5 className="font-bold text-xs sm:text-sm text-[#232826] dark:text-[#FAF8F5]">
+                    <h5 className="font-bold text-xs sm:text-sm text-coal ">
                       {lvl.title}
                     </h5>
                   </div>
@@ -183,19 +183,19 @@ export default function DiagnosisFunnelModel() {
                   </span>
                 </div>
 
-                <div className="text-[11px] font-medium text-[#1E3D34] dark:text-[#74BA9E] mb-1">
+                <div className="text-[11px] font-medium text-pine  mb-1">
                   手法：{lvl.method}
                 </div>
 
                 {isSelected && (
-                  <div className="space-y-1.5 text-xs pt-2 border-t border-[#F2ECE0] dark:border-[#22303D]">
+                  <div className="space-y-1.5 text-xs pt-2 border-t border-linen-pale ">
                     <div className="text-[#59615D] dark:text-[#CBD5E1]">
                       <strong>入力：</strong>{lvl.input}
                     </div>
                     <div className="text-[#59615D] dark:text-[#CBD5E1]">
                       <strong>処理：</strong>{lvl.process}
                     </div>
-                    <div className="text-[#232826] dark:text-[#FAF8F5] font-bold">
+                    <div className="text-coal  font-bold">
                       <strong>到達出力：</strong>{lvl.output}
                     </div>
                   </div>

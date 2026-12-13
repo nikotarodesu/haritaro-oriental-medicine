@@ -52,15 +52,15 @@ export default function PracticeThreeStepFilter() {
   const [currentStep, setCurrentStep] = useState<number>(1);
 
   return (
-    <figure className="my-8 bg-[#FFFFFF] dark:bg-[#17212A] rounded-3xl border border-[#E5DEC9] dark:border-[#2A3B4A] p-6 sm:p-8 shadow-sm transition-colors overflow-hidden">
+    <figure className="my-8 bg-snow  rounded-3xl border border-linen  p-6 sm:p-8 shadow-sm transition-colors overflow-hidden">
       {/* ヘッダー */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-[#F2ECE0] dark:border-[#22303D] pb-4 mb-6">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-linen-pale  pb-4 mb-6">
         <div>
-          <span className="text-[11px] font-bold text-[#1E3D34] dark:text-[#74BA9E] uppercase tracking-wider flex items-center gap-1.5">
-            <Sparkles className="w-3.5 h-3.5 text-[#B86924] dark:text-[#E6C387]" />
+          <span className="text-[11px] font-bold text-pine  uppercase tracking-wider flex items-center gap-1.5">
+            <Sparkles className="w-3.5 h-3.5 text-ochre " />
             <span>画像解説③：三段階フィルタリングの実演（3-Stage Filter Workflow）</span>
           </span>
-          <h4 className="font-serif font-bold text-lg sm:text-xl text-[#232826] dark:text-[#FAF8F5] mt-1">
+          <h4 className="font-serif font-bold text-lg sm:text-xl text-coal  mt-1">
             40代女性・頭痛症例で実演するブレゼロの推論プロセス
           </h4>
         </div>
@@ -85,7 +85,7 @@ export default function PracticeThreeStepFilter() {
               className={`p-3.5 rounded-xl text-left border transition-all ${
                 isSelected
                   ? "bg-[#1E3D34] text-white border-[#1E3D34] shadow-sm ring-2 ring-[#1E3D34]/20"
-                  : "bg-[#FAF8F5] dark:bg-[#121920] text-[#59615D] dark:text-[#96A6B2] border-[#E8E1D1] dark:border-[#22303D] hover:border-[#1E3D34]/50"
+                  : "bg-paper  text-[#59615D] dark:text-[#96A6B2] border-linen-soft  hover:border-[#1E3D34]/50"
               }`}
             >
               <div className="flex items-center justify-between mb-1">
@@ -101,24 +101,24 @@ export default function PracticeThreeStepFilter() {
       </div>
 
       {/* 選択したステップの推論詳細カード */}
-      <div className="bg-[#FAF8F5] dark:bg-[#121920] rounded-2xl border border-[#E8E1D1] dark:border-[#22303D] p-5 sm:p-7 space-y-5 mb-6">
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-3 border-b border-[#E5DEC9] dark:border-[#2A3B4A]">
+      <div className="bg-paper  rounded-2xl border border-linen-soft  p-5 sm:p-7 space-y-5 mb-6">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-3 border-b border-linen ">
           <div>
-            <span className="text-[10px] font-mono font-bold text-[#8C9691] dark:text-[#64748B]">
+            <span className="text-[10px] font-mono font-bold text-ash ">
               STEP {currentStep} REASONING LOGIC
             </span>
-            <h5 className="font-bold text-base text-[#232826] dark:text-[#FAF8F5] mt-0.5">
+            <h5 className="font-bold text-base text-coal  mt-0.5">
               {STEPS_DATA[currentStep - 1].title}
             </h5>
           </div>
-          <span className="text-xs font-bold text-[#B86924] dark:text-[#E6C387]">
+          <span className="text-xs font-bold text-ochre ">
             {STEPS_DATA[currentStep - 1].focus}
           </span>
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
-          <div className="bg-white dark:bg-[#17212A] p-4 rounded-xl border border-[#E5DEC9] dark:border-[#2A3B4A] space-y-1.5">
-            <strong className="text-[10px] font-mono font-bold text-[#1E3D34] dark:text-[#74BA9E] block">
+          <div className="bg-white dark:bg-[#17212A] p-4 rounded-xl border border-linen  space-y-1.5">
+            <strong className="text-[10px] font-mono font-bold text-pine  block">
               【臨床データの分析】
             </strong>
             <p className="text-[#59615D] dark:text-[#CBD5E1] leading-relaxed">
@@ -126,11 +126,11 @@ export default function PracticeThreeStepFilter() {
             </p>
           </div>
 
-          <div className="bg-white dark:bg-[#17212A] p-4 rounded-xl border border-[#E5DEC9] dark:border-[#2A3B4A] space-y-1.5">
+          <div className="bg-white dark:bg-[#17212A] p-4 rounded-xl border border-linen  space-y-1.5">
             <strong className="text-[10px] font-mono font-bold text-[#0288D1] dark:text-[#38BDF8] block">
               【導き出された判定結果】
             </strong>
-            <p className="font-bold text-[#232826] dark:text-[#FAF8F5] leading-relaxed">
+            <p className="font-bold text-coal  leading-relaxed">
               {STEPS_DATA[currentStep - 1].result}
             </p>
           </div>
@@ -154,7 +154,7 @@ export default function PracticeThreeStepFilter() {
               <ArrowRight className="w-3.5 h-3.5" />
             </button>
           ) : (
-            <span className="text-xs font-bold text-[#1E3D34] dark:text-[#74BA9E]">
+            <span className="text-xs font-bold text-pine ">
               全3ステップ完了 ✓
             </span>
           )}

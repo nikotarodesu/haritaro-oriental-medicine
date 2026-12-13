@@ -220,15 +220,15 @@ export default function DiagnosisPulseAbdomenMap() {
   const activeFinding = abdomenFinding === "empty" ? currentRegion.findingEmpty : currentRegion.findingFull;
 
   return (
-    <figure className="my-8 bg-[#FFFFFF] dark:bg-[#17212A] rounded-3xl border border-[#E5DEC9] dark:border-[#2A3B4A] p-6 sm:p-8 shadow-sm transition-colors overflow-hidden">
+    <figure className="my-8 bg-snow  rounded-3xl border border-linen  p-6 sm:p-8 shadow-sm transition-colors overflow-hidden">
       {/* ヘッダー */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-[#F2ECE0] dark:border-[#22303D] pb-4 mb-6">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-linen-pale  pb-4 mb-6">
         <div>
-          <span className="text-[11px] font-bold text-[#1E3D34] dark:text-[#74BA9E] uppercase tracking-wider flex items-center gap-1.5">
-            <Sparkles className="w-3.5 h-3.5 text-[#B86924] dark:text-[#E6C387]" />
+          <span className="text-[11px] font-bold text-pine  uppercase tracking-wider flex items-center gap-1.5">
+            <Sparkles className="w-3.5 h-3.5 text-ochre " />
             <span>画像解説⑤：切診の客観物理化</span>
           </span>
-          <h4 className="font-serif font-bold text-lg sm:text-xl text-[#232826] dark:text-[#FAF8F5] mt-1">
+          <h4 className="font-serif font-bold text-lg sm:text-xl text-coal  mt-1">
             脈診4層物理ゲージ ＆ 腹診トポロジーマップ
           </h4>
         </div>
@@ -237,7 +237,7 @@ export default function DiagnosisPulseAbdomenMap() {
             onClick={() => setActiveTab("pulse")}
             className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-all flex items-center gap-1.5 ${
               activeTab === "pulse"
-                ? "bg-white dark:bg-[#22303D] text-[#1E3D34] dark:text-[#74BA9E] shadow-xs"
+                ? "bg-white dark:bg-[#22303D] text-pine  shadow-xs"
                 : "text-[#59615D] dark:text-[#96A6B2] hover:text-[#232826] dark:hover:text-[#FAF8F5]"
             }`}
           >
@@ -248,7 +248,7 @@ export default function DiagnosisPulseAbdomenMap() {
             onClick={() => setActiveTab("abdomen")}
             className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-all flex items-center gap-1.5 ${
               activeTab === "abdomen"
-                ? "bg-white dark:bg-[#22303D] text-[#1E3D34] dark:text-[#74BA9E] shadow-xs"
+                ? "bg-white dark:bg-[#22303D] text-pine  shadow-xs"
                 : "text-[#59615D] dark:text-[#96A6B2] hover:text-[#232826] dark:hover:text-[#FAF8F5]"
             }`}
           >
@@ -274,7 +274,7 @@ export default function DiagnosisPulseAbdomenMap() {
                 className={`p-3 rounded-xl text-left border transition-all ${
                   selectedPulse === dim.id
                     ? "bg-[#1E3D34] text-white border-[#1E3D34] shadow-sm"
-                    : "bg-[#FAF8F5] dark:bg-[#121920] text-[#59615D] dark:text-[#96A6B2] border-[#E8E1D1] dark:border-[#22303D] hover:border-[#1E3D34]/50"
+                    : "bg-paper  text-[#59615D] dark:text-[#96A6B2] border-linen-soft  hover:border-[#1E3D34]/50"
                 }`}
               >
                 <div className="text-xs font-bold">{dim.name}</div>
@@ -283,17 +283,17 @@ export default function DiagnosisPulseAbdomenMap() {
           </div>
 
           {/* 物理ゲージ操作インターフェース */}
-          <div className="bg-[#FAF8F5] dark:bg-[#121920] rounded-2xl border border-[#E8E1D1] dark:border-[#22303D] p-5 sm:p-7">
-            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4 pb-3 border-b border-[#E5DEC9] dark:border-[#2A3B4A]">
+          <div className="bg-paper  rounded-2xl border border-linen-soft  p-5 sm:p-7">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4 pb-3 border-b border-linen ">
               <div>
-                <span className="text-[10px] font-bold text-[#8C9691] dark:text-[#64748B]">
+                <span className="text-[10px] font-bold text-ash ">
                   脈象の物理測定パラメータ
                 </span>
-                <h5 className="font-bold text-sm sm:text-base text-[#232826] dark:text-[#FAF8F5]">
+                <h5 className="font-bold text-sm sm:text-base text-coal ">
                   {currentPulse.name} ── {currentPulse.metric}
                 </h5>
               </div>
-              <span className="text-xs text-[#1E3D34] dark:text-[#74BA9E] font-medium">
+              <span className="text-xs text-pine  font-medium">
                 左右の極をタップして物理変化を切り替え
               </span>
             </div>
@@ -309,14 +309,14 @@ export default function DiagnosisPulseAbdomenMap() {
                 }`}
               >
                 <div className="flex items-center justify-between mb-2">
-                  <span className="text-xs font-bold text-[#1E3D34] dark:text-[#74BA9E] bg-[#E8F5E9] dark:bg-[#1B382B] px-2 py-0.5 rounded">
+                  <span className="text-xs font-bold text-pine  bg-[#E8F5E9] dark:bg-[#1B382B] px-2 py-0.5 rounded">
                     {currentPulse.leftState.tag}
                   </span>
                   {pulseState === "left" && (
                     <span className="w-2 h-2 rounded-full bg-[#1E3D34] dark:bg-[#74BA9E] animate-ping" />
                   )}
                 </div>
-                <div className="font-bold text-sm sm:text-base text-[#232826] dark:text-[#FAF8F5]">
+                <div className="font-bold text-sm sm:text-base text-coal ">
                   {currentPulse.leftState.label}
                 </div>
                 <p className="text-[11px] text-[#59615D] dark:text-[#96A6B2] mt-1 leading-relaxed">
@@ -333,14 +333,14 @@ export default function DiagnosisPulseAbdomenMap() {
                 }`}
               >
                 <div className="flex items-center justify-between mb-2">
-                  <span className="text-xs font-bold text-[#B86924] dark:text-[#E6C387] bg-[#FFF3E0] dark:bg-[#3D2817] px-2 py-0.5 rounded">
+                  <span className="text-xs font-bold text-ochre  bg-[#FFF3E0] dark:bg-[#3D2817] px-2 py-0.5 rounded">
                     {currentPulse.rightState.tag}
                   </span>
                   {pulseState === "right" && (
                     <span className="w-2 h-2 rounded-full bg-[#B86924] dark:bg-[#E6C387] animate-ping" />
                   )}
                 </div>
-                <div className="font-bold text-sm sm:text-base text-[#232826] dark:text-[#FAF8F5]">
+                <div className="font-bold text-sm sm:text-base text-coal ">
                   {currentPulse.rightState.label}
                 </div>
                 <p className="text-[11px] text-[#59615D] dark:text-[#96A6B2] mt-1 leading-relaxed">
@@ -350,25 +350,25 @@ export default function DiagnosisPulseAbdomenMap() {
             </div>
 
             {/* 解析結果パネル */}
-            <div className="bg-white dark:bg-[#17212A] rounded-xl p-4 sm:p-5 border border-[#E5DEC9] dark:border-[#2A3B4A]">
-              <div className="flex items-center gap-2 text-xs font-bold text-[#1E3D34] dark:text-[#74BA9E] mb-2">
+            <div className="bg-white dark:bg-[#17212A] rounded-xl p-4 sm:p-5 border border-linen ">
+              <div className="flex items-center gap-2 text-xs font-bold text-pine  mb-2">
                 <Compass className="w-4 h-4" />
                 <span>臨床デコード結果：{activePulseSide.label}</span>
               </div>
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
-                <div className="bg-[#FAF8F5] dark:bg-[#121920] p-3 rounded-lg border border-[#E8E1D1] dark:border-[#22303D]">
-                  <span className="text-[10px] font-mono font-bold text-[#8C9691] dark:text-[#64748B] block mb-1">
+                <div className="bg-paper  p-3 rounded-lg border border-linen-soft ">
+                  <span className="text-[10px] font-mono font-bold text-ash  block mb-1">
                     PHYSIOLOGICAL MECHANISM
                   </span>
-                  <div className="font-medium text-[#232826] dark:text-[#FAF8F5] leading-relaxed">
+                  <div className="font-medium text-coal  leading-relaxed">
                     {activePulseSide.clinical}
                   </div>
                 </div>
-                <div className="bg-[#FAF8F5] dark:bg-[#121920] p-3 rounded-lg border border-[#E8E1D1] dark:border-[#22303D]">
-                  <span className="text-[10px] font-mono font-bold text-[#8C9691] dark:text-[#64748B] block mb-1">
+                <div className="bg-paper  p-3 rounded-lg border border-linen-soft ">
+                  <span className="text-[10px] font-mono font-bold text-ash  block mb-1">
                     PATHOLOGY & PRINCIPLE
                   </span>
-                  <div className="font-bold text-[#B86924] dark:text-[#E6C387]">
+                  <div className="font-bold text-ochre ">
                     {activePulseSide.pathology}
                   </div>
                 </div>
@@ -384,7 +384,7 @@ export default function DiagnosisPulseAbdomenMap() {
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-5">
             {/* 左側：腹部領域選択 */}
             <div className="lg:col-span-5 space-y-2">
-              <span className="text-[11px] font-bold text-[#8C9691] dark:text-[#64748B] uppercase tracking-wider block mb-1">
+              <span className="text-[11px] font-bold text-ash  uppercase tracking-wider block mb-1">
                 腹部診断トポロジー（部位を選択）
               </span>
               {ABDOMEN_REGIONS.map((reg) => (
@@ -394,7 +394,7 @@ export default function DiagnosisPulseAbdomenMap() {
                   className={`w-full p-3.5 rounded-xl text-left border transition-all flex items-center justify-between ${
                     selectedRegion === reg.id
                       ? "bg-[#1E3D34] text-white border-[#1E3D34] shadow-sm"
-                      : "bg-[#FAF8F5] dark:bg-[#121920] text-[#232826] dark:text-[#FAF8F5] border-[#E8E1D1] dark:border-[#22303D] hover:border-[#1E3D34]/50"
+                      : "bg-paper  text-coal  border-linen-soft  hover:border-[#1E3D34]/50"
                   }`}
                 >
                   <div>
@@ -413,18 +413,18 @@ export default function DiagnosisPulseAbdomenMap() {
             </div>
 
             {/* 右側：選択部位の虚実比較 */}
-            <div className="lg:col-span-7 bg-[#FAF8F5] dark:bg-[#121920] rounded-2xl border border-[#E8E1D1] dark:border-[#22303D] p-5 sm:p-6 flex flex-col justify-between">
+            <div className="lg:col-span-7 bg-paper  rounded-2xl border border-linen-soft  p-5 sm:p-6 flex flex-col justify-between">
               <div>
-                <div className="flex items-center justify-between pb-3 border-b border-[#E5DEC9] dark:border-[#2A3B4A] mb-4">
+                <div className="flex items-center justify-between pb-3 border-b border-linen  mb-4">
                   <div>
-                    <span className="text-[10px] font-mono text-[#8C9691] dark:text-[#64748B] block">
+                    <span className="text-[10px] font-mono text-ash  block">
                       REGION DETAILS
                     </span>
-                    <h5 className="font-bold text-base text-[#232826] dark:text-[#FAF8F5]">
+                    <h5 className="font-bold text-base text-coal ">
                       {currentRegion.name}（{currentRegion.anatomy}）
                     </h5>
                   </div>
-                  <span className="text-[11px] font-bold text-[#1E3D34] dark:text-[#74BA9E] bg-[#E8F5E9] dark:bg-[#1B382B] px-2.5 py-1 rounded-lg">
+                  <span className="text-[11px] font-bold text-pine  bg-[#E8F5E9] dark:bg-[#1B382B] px-2.5 py-1 rounded-lg">
                     {currentRegion.organs}
                   </span>
                 </div>
@@ -435,7 +435,7 @@ export default function DiagnosisPulseAbdomenMap() {
                     onClick={() => setAbdomenFinding("empty")}
                     className={`flex-1 py-1.5 rounded-lg text-xs font-bold transition-all ${
                       abdomenFinding === "empty"
-                        ? "bg-white dark:bg-[#22303D] text-[#1E3D34] dark:text-[#74BA9E] shadow-xs"
+                        ? "bg-white dark:bg-[#22303D] text-pine  shadow-xs"
                         : "text-[#59615D] dark:text-[#96A6B2]"
                     }`}
                   >
@@ -445,7 +445,7 @@ export default function DiagnosisPulseAbdomenMap() {
                     onClick={() => setAbdomenFinding("full")}
                     className={`flex-1 py-1.5 rounded-lg text-xs font-bold transition-all ${
                       abdomenFinding === "full"
-                        ? "bg-white dark:bg-[#22303D] text-[#B86924] dark:text-[#E6C387] shadow-xs"
+                        ? "bg-white dark:bg-[#22303D] text-ochre  shadow-xs"
                         : "text-[#59615D] dark:text-[#96A6B2]"
                     }`}
                   >
@@ -454,33 +454,33 @@ export default function DiagnosisPulseAbdomenMap() {
                 </div>
 
                 {/* 所見内容 */}
-                <div className="bg-white dark:bg-[#17212A] p-4 rounded-xl border border-[#E5DEC9] dark:border-[#2A3B4A] space-y-3">
+                <div className="bg-white dark:bg-[#17212A] p-4 rounded-xl border border-linen  space-y-3">
                   <div className="flex items-center gap-2">
                     <span
                       className={`w-2 h-2 rounded-full ${
                         abdomenFinding === "empty" ? "bg-[#0288D1]" : "bg-[#D32F2F]"
                       }`}
                     />
-                    <h6 className="font-bold text-sm text-[#232826] dark:text-[#FAF8F5]">
+                    <h6 className="font-bold text-sm text-coal ">
                       {activeFinding.title}
                     </h6>
                   </div>
                   <p className="text-xs text-[#59615D] dark:text-[#CBD5E1] leading-relaxed">
                     {activeFinding.desc}
                   </p>
-                  <div className="pt-2 border-t border-[#F2ECE0] dark:border-[#22303D]">
-                    <span className="text-[10px] font-mono font-bold text-[#8C9691] dark:text-[#64748B] block mb-0.5">
+                  <div className="pt-2 border-t border-linen-pale ">
+                    <span className="text-[10px] font-mono font-bold text-ash  block mb-0.5">
                       病機と適応証
                     </span>
-                    <p className="text-xs font-bold text-[#1E3D34] dark:text-[#74BA9E]">
+                    <p className="text-xs font-bold text-pine ">
                       {activeFinding.pathology}
                     </p>
                   </div>
                 </div>
               </div>
 
-              <div className="mt-4 pt-3 border-t border-[#E5DEC9] dark:border-[#2A3B4A] flex items-center gap-2 text-[11px] text-[#59615D] dark:text-[#96A6B2]">
-                <Info className="w-3.5 h-3.5 text-[#B86924] dark:text-[#E6C387] shrink-0" />
+              <div className="mt-4 pt-3 border-t border-linen  flex items-center gap-2 text-[11px] text-[#59615D] dark:text-[#96A6B2]">
+                <Info className="w-3.5 h-3.5 text-ochre  shrink-0" />
                 <span>腹診時は膝を軽く曲げさせ、患者の腹直筋の緊張を緩めてから呼気に合わせて押圧します。</span>
               </div>
             </div>

@@ -18,15 +18,15 @@ export default function TreatmentStrataModel() {
   const [selectedLayer, setSelectedLayer] = useState<"biao" | "ben">("ben");
 
   return (
-    <figure className="my-8 bg-[#FFFFFF] dark:bg-[#17212A] rounded-3xl border border-[#E5DEC9] dark:border-[#2A3B4A] p-6 sm:p-8 shadow-sm transition-colors overflow-hidden">
+    <figure className="my-8 bg-snow  rounded-3xl border border-linen  p-6 sm:p-8 shadow-sm transition-colors overflow-hidden">
       {/* ヘッダー */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-[#F2ECE0] dark:border-[#22303D] pb-4 mb-6">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-linen-pale  pb-4 mb-6">
         <div>
-          <span className="text-[11px] font-bold text-[#1E3D34] dark:text-[#74BA9E] uppercase tracking-wider flex items-center gap-1.5">
-            <Sparkles className="w-3.5 h-3.5 text-[#B86924] dark:text-[#E6C387]" />
+          <span className="text-[11px] font-bold text-pine  uppercase tracking-wider flex items-center gap-1.5">
+            <Sparkles className="w-3.5 h-3.5 text-ochre " />
             <span>画像解説④：本虚標実の地層モデルと介入ジレンマ解法図</span>
           </span>
-          <h4 className="font-serif font-bold text-lg sm:text-xl text-[#232826] dark:text-[#FAF8F5] mt-1">
+          <h4 className="font-serif font-bold text-lg sm:text-xl text-coal  mt-1">
             表層の渋滞（標実）と深層の枯渇（本虚）を同時に解くタイムライン設計
           </h4>
         </div>
@@ -41,12 +41,12 @@ export default function TreatmentStrataModel() {
       </p>
 
       {/* 地層ビジュアル表示 */}
-      <div className="bg-[#FAF8F5] dark:bg-[#121920] rounded-2xl border border-[#E8E1D1] dark:border-[#22303D] p-5 sm:p-7 mb-6">
+      <div className="bg-paper  rounded-2xl border border-linen-soft  p-5 sm:p-7 mb-6">
         <div className="flex items-center justify-between mb-4">
-          <span className="text-xs font-bold text-[#232826] dark:text-[#FAF8F5]">
+          <span className="text-xs font-bold text-coal ">
             人体の「病態地層断面」と介入ターゲット
           </span>
-          <span className="text-[11px] font-mono text-[#8C9691] dark:text-[#64748B]">
+          <span className="text-[11px] font-mono text-ash ">
             STRATIFIED PATHOLOGY
           </span>
         </div>
@@ -59,7 +59,7 @@ export default function TreatmentStrataModel() {
             className={`w-full p-4 rounded-xl text-left border transition-all relative overflow-hidden ${
               selectedLayer === "biao"
                 ? "bg-[#FFF3E0] dark:bg-[#2D1F15] border-[#B86924] dark:border-[#E6C387] shadow-sm ring-2 ring-[#B86924]/20"
-                : "bg-white dark:bg-[#17212A] border-[#E5DEC9] dark:border-[#2A3B4A] opacity-80 hover:opacity-100"
+                : "bg-white dark:bg-[#17212A] border-linen  opacity-80 hover:opacity-100"
             }`}
           >
             <div className="flex items-center justify-between mb-1">
@@ -70,7 +70,7 @@ export default function TreatmentStrataModel() {
                 標治（通法・瀉法）
               </span>
             </div>
-            <div className="text-sm font-bold text-[#232826] dark:text-[#FAF8F5]">
+            <div className="text-sm font-bold text-coal ">
               激烈な肩こり、締め付けられる頭痛、むくみ、イライラ、胃のつかえ
             </div>
             <p className="text-[11px] text-[#59615D] dark:text-[#CBD5E1] mt-1 leading-relaxed">
@@ -84,18 +84,18 @@ export default function TreatmentStrataModel() {
             className={`w-full p-4 rounded-xl text-left border transition-all relative overflow-hidden ${
               selectedLayer === "ben"
                 ? "bg-[#E8F5E9] dark:bg-[#132A1C] border-[#1E3D34] dark:border-[#74BA9E] shadow-sm ring-2 ring-[#1E3D34]/20"
-                : "bg-white dark:bg-[#17212A] border-[#E5DEC9] dark:border-[#2A3B4A] opacity-80 hover:opacity-100"
+                : "bg-white dark:bg-[#17212A] border-linen  opacity-80 hover:opacity-100"
             }`}
           >
             <div className="flex items-center justify-between mb-1">
-              <span className="text-[10px] font-mono font-bold text-[#1E3D34] dark:text-[#74BA9E] uppercase">
+              <span className="text-[10px] font-mono font-bold text-pine  uppercase">
                 DEEP ROOT LAYER（深層・本虚：生命バッテリー枯渇）
               </span>
               <span className="text-xs font-bold px-2 py-0.5 rounded bg-[#1E3D34] text-white">
                 本治（補法・温陽）
               </span>
             </div>
-            <div className="text-sm font-bold text-[#232826] dark:text-[#FAF8F5]">
+            <div className="text-sm font-bold text-coal ">
               脾気虚弱（胃腸吸収力低下）、腎陽虚（先天バッテリーの消耗）、気血両虚
             </div>
             <p className="text-[11px] text-[#59615D] dark:text-[#CBD5E1] mt-1 leading-relaxed">
@@ -107,8 +107,8 @@ export default function TreatmentStrataModel() {
 
       {/* 介入シミュレーション（ジレンマ解法 vs 失敗パターン） */}
       <div className="space-y-4">
-        <div className="flex items-center justify-between pb-2 border-b border-[#F2ECE0] dark:border-[#22303D]">
-          <span className="text-xs font-bold text-[#232826] dark:text-[#FAF8F5]">
+        <div className="flex items-center justify-between pb-2 border-b border-linen-pale ">
+          <span className="text-xs font-bold text-coal ">
             介入シミュレーション：アプローチを選択
           </span>
           <span className="text-[10px] text-[#59615D] dark:text-[#96A6B2]">
@@ -122,7 +122,7 @@ export default function TreatmentStrataModel() {
             className={`px-3.5 py-2 rounded-xl text-xs font-bold transition-all flex items-center gap-1.5 ${
               selectedMode === "ok"
                 ? "bg-[#1E3D34] text-white shadow-xs"
-                : "bg-[#FAF8F5] dark:bg-[#121920] text-[#59615D] dark:text-[#96A6B2] border border-[#E8E1D1] dark:border-[#22303D]"
+                : "bg-paper  text-[#59615D] dark:text-[#96A6B2] border border-linen-soft "
             }`}
           >
             <CheckCircle2 className="w-3.5 h-3.5" />
@@ -133,7 +133,7 @@ export default function TreatmentStrataModel() {
             className={`px-3.5 py-2 rounded-xl text-xs font-bold transition-all flex items-center gap-1.5 ${
               selectedMode === "ng-drain"
                 ? "bg-[#D32F2F] text-white shadow-xs"
-                : "bg-[#FAF8F5] dark:bg-[#121920] text-[#59615D] dark:text-[#96A6B2] border border-[#E8E1D1] dark:border-[#22303D]"
+                : "bg-paper  text-[#59615D] dark:text-[#96A6B2] border border-linen-soft "
             }`}
           >
             <AlertTriangle className="w-3.5 h-3.5" />
@@ -144,7 +144,7 @@ export default function TreatmentStrataModel() {
             className={`px-3.5 py-2 rounded-xl text-xs font-bold transition-all flex items-center gap-1.5 ${
               selectedMode === "ng-tonify"
                 ? "bg-[#B86924] text-white shadow-xs"
-                : "bg-[#FAF8F5] dark:bg-[#121920] text-[#59615D] dark:text-[#96A6B2] border border-[#E8E1D1] dark:border-[#22303D]"
+                : "bg-paper  text-[#59615D] dark:text-[#96A6B2] border border-linen-soft "
             }`}
           >
             <AlertTriangle className="w-3.5 h-3.5" />
@@ -153,21 +153,21 @@ export default function TreatmentStrataModel() {
         </div>
 
         {/* 選択モードの解説カード */}
-        <div className="bg-[#FAF8F5] dark:bg-[#121920] rounded-2xl border border-[#E8E1D1] dark:border-[#22303D] p-5 sm:p-6">
+        <div className="bg-paper  rounded-2xl border border-linen-soft  p-5 sm:p-6">
           {selectedMode === "ok" && (
             <div className="space-y-3">
-              <div className="flex items-center gap-2 text-xs font-bold text-[#1E3D34] dark:text-[#74BA9E]">
+              <div className="flex items-center gap-2 text-xs font-bold text-pine ">
                 <CheckCircle2 className="w-4 h-4" />
                 <span>プロの設計：主証（本治7割） ＋ 客証（標治3割）の立体配穴</span>
               </div>
               <p className="text-xs text-[#59615D] dark:text-[#CBD5E1] leading-relaxed">
                 まず<strong>「足三里・中脘（本治）」</strong>で胃腸の消化吸収エンジンを静かに補益し、気血の産生基盤を整えます。その上で、二次的に上逆した肩や側頭部の詰まりを<strong>「太衝・風池（標治）」</strong>で軽やかに疏通します。土台を守りながら渋滞を解くため、もみ返しや虚脱が一切なく、翌朝劇的なスッキリ感が訪れます。
               </p>
-              <div className="p-3 bg-white dark:bg-[#17212A] rounded-xl border border-[#E5DEC9] dark:border-[#2A3B4A] text-xs">
-                <strong className="text-[10px] font-mono font-bold text-[#1E3D34] dark:text-[#74BA9E] block mb-1">
+              <div className="p-3 bg-white dark:bg-[#17212A] rounded-xl border border-linen  text-xs">
+                <strong className="text-[10px] font-mono font-bold text-pine  block mb-1">
                   TIMELINE STRATEGY
                 </strong>
-                <span className="text-[#232826] dark:text-[#FAF8F5]">
+                <span className="text-coal ">
                   施術前半で本治（補法・置鍼） ➜ 施術後半で標治（通法・軽瀉） ➜ 最後に脈の充実を確認して終了。
                 </span>
               </div>
@@ -188,7 +188,7 @@ export default function TreatmentStrataModel() {
 
           {selectedMode === "ng-tonify" && (
             <div className="space-y-3">
-              <div className="flex items-center gap-2 text-xs font-bold text-[#B86924] dark:text-[#E6C387]">
+              <div className="flex items-center gap-2 text-xs font-bold text-ochre ">
                 <AlertTriangle className="w-4 h-4" />
                 <span>誤治メカニズム：渋滞への燃料投下（腹満・のぼせ）</span>
               </div>

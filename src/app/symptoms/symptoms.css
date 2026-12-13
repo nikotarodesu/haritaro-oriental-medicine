@@ -1,3 +1,5 @@
+/* 系列色のルール（B-08で明文化）: 症状系の差し色は常磐グリーンを系列色として使う。
+   ただし主アクションの塗り色には系列色を使わず、全ページ --action-bg に統一する（B-02）。 */
 .symptoms-directory,
 .symptoms-guide {
   --atlas-accent: var(--tokiwa-green);

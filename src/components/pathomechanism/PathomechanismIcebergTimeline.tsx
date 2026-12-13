@@ -44,15 +44,15 @@ export default function PathomechanismIcebergTimeline() {
   const current = stages.find((s) => s.stage === activeStage)!;
 
   return (
-    <figure className="my-8 bg-[#FFFFFF] dark:bg-[#17212A] rounded-3xl border border-[#E5DEC9] dark:border-[#2A3B4A] p-6 sm:p-8 shadow-sm transition-colors overflow-hidden">
+    <figure className="my-8 bg-snow  rounded-3xl border border-linen  p-6 sm:p-8 shadow-sm transition-colors overflow-hidden">
       {/* ヘッダー */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-[#F2ECE0] dark:border-[#22303D] pb-4 mb-6">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-linen-pale  pb-4 mb-6">
         <div>
-          <span className="text-[11px] font-bold text-[#1E3D34] dark:text-[#74BA9E] uppercase tracking-wider flex items-center gap-1.5">
-            <Sparkles className="w-3.5 h-3.5 text-[#B86924] dark:text-[#E6C387]" />
+          <span className="text-[11px] font-bold text-pine  uppercase tracking-wider flex items-center gap-1.5">
+            <Sparkles className="w-3.5 h-3.5 text-ochre " />
             <span>画像解説①：病の氷山モデルと病機タイムライン</span>
           </span>
-          <h4 className="font-serif font-bold text-lg sm:text-xl text-[#232826] dark:text-[#FAF8F5] mt-1">
+          <h4 className="font-serif font-bold text-lg sm:text-xl text-coal  mt-1">
             症状は氷山の一角 ── 海面下に連鎖する「破綻の歴史（病機）」を読み解く
           </h4>
         </div>
@@ -62,7 +62,7 @@ export default function PathomechanismIcebergTimeline() {
       </div>
 
       {/* メインダイアグラム：氷山SVG ＆ タイムライン */}
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center bg-[#FAF8F5] dark:bg-[#121920] rounded-2xl border border-[#E8E1D1] dark:border-[#22303D] p-5 sm:p-7 mb-6">
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center bg-paper  rounded-2xl border border-linen-soft  p-5 sm:p-7 mb-6">
         {/* 左側：氷山モデルSVG */}
         <div className="lg:col-span-5 flex flex-col items-center justify-center">
           <div className="relative w-full max-w-[300px] aspect-[1/1.2]">
@@ -146,7 +146,7 @@ export default function PathomechanismIcebergTimeline() {
         {/* 右側：タイムライン進行カード */}
         <div className="lg:col-span-7 space-y-3">
           {/* ステージセレクター */}
-          <div className="grid grid-cols-4 gap-1.5 p-1 bg-white dark:bg-[#17212A] rounded-xl border border-[#E5DEC9] dark:border-[#2A3B4A]">
+          <div className="grid grid-cols-4 gap-1.5 p-1 bg-white dark:bg-[#17212A] rounded-xl border border-linen ">
             {stages.map((s) => (
               <button
                 key={s.stage}
@@ -163,9 +163,9 @@ export default function PathomechanismIcebergTimeline() {
           </div>
 
           {/* 選択されたステージの詳細 */}
-          <div className="bg-white dark:bg-[#17212A] rounded-xl p-5 border border-[#E5DEC9] dark:border-[#2A3B4A] space-y-3">
-            <div className="flex items-center justify-between border-b border-[#F2ECE0] dark:border-[#22303D] pb-2.5">
-              <span className="font-bold text-sm sm:text-base text-[#232826] dark:text-[#FAF8F5]">
+          <div className="bg-white dark:bg-[#17212A] rounded-xl p-5 border border-linen  space-y-3">
+            <div className="flex items-center justify-between border-b border-linen-pale  pb-2.5">
+              <span className="font-bold text-sm sm:text-base text-coal ">
                 {current.name}
               </span>
               <span
@@ -175,7 +175,7 @@ export default function PathomechanismIcebergTimeline() {
             </div>
 
             <div className="space-y-2 text-xs">
-              <div className="p-3 rounded-lg bg-[#FAF8F5] dark:bg-[#121920] border border-[#E8E1D1] dark:border-[#22303D]">
+              <div className="p-3 rounded-lg bg-paper  border border-linen-soft ">
                 <span className="font-bold text-[#D32F2F] dark:text-[#EF5350] block mb-1">
                   ▲ 海面上（患者が自覚する症状）：
                 </span>
@@ -184,7 +184,7 @@ export default function PathomechanismIcebergTimeline() {
                 </p>
               </div>
 
-              <div className="p-3 rounded-lg bg-[#FAF8F5] dark:bg-[#121920] border border-[#E8E1D1] dark:border-[#22303D]">
+              <div className="p-3 rounded-lg bg-paper  border border-linen-soft ">
                 <span className="font-bold text-[#0288D1] dark:text-[#81D4FA] block mb-1">
                   ▼ 海面下（深部で進行する病機メカニズム）：
                 </span>

@@ -701,7 +701,7 @@ export const InteractiveQuiz: React.FC<InteractiveQuizProps> = ({ quiz, nextLect
                                 }
                               }
                             }}
-                            className="inline-flex min-h-11 items-center gap-2 py-2 text-base font-semibold text-[#1E3D34] dark:text-[#74BA9E] underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-4 cursor-pointer group"
+                            className="inline-flex min-h-11 items-center gap-2 py-2 text-base font-semibold text-pine  underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-4 cursor-pointer group"
                           >
                             <BookOpen className="w-3.5 h-3.5" />
                             <span>講義本文で復習する</span>

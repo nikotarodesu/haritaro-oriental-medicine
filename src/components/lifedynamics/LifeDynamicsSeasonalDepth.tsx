@@ -116,15 +116,15 @@ export default function LifeDynamicsSeasonalDepth() {
   const season = SEASONS.find((s) => s.key === activeSeasonKey)!;
 
   return (
-    <figure className="my-8 bg-[#FFFFFF] dark:bg-[#17212A] rounded-3xl border border-[#E5DEC9] dark:border-[#2A3B4A] p-6 sm:p-8 shadow-sm transition-colors overflow-hidden">
+    <figure className="my-8 bg-snow  rounded-3xl border border-linen  p-6 sm:p-8 shadow-sm transition-colors overflow-hidden">
       {/* ヘッダー */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-[#F2ECE0] dark:border-[#22303D] pb-4 mb-6">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-linen-pale  pb-4 mb-6">
         <div>
-          <span className="text-[11px] font-bold text-[#1E3D34] dark:text-[#74BA9E] uppercase tracking-wider flex items-center gap-1.5">
-            <Sparkles className="w-3.5 h-3.5 text-[#B86924] dark:text-[#E6C387]" />
+          <span className="text-[11px] font-bold text-pine  uppercase tracking-wider flex items-center gap-1.5">
+            <Sparkles className="w-3.5 h-3.5 text-ochre " />
             <span>画像解説⑤：四季の気の重心移動・身体深度マップ</span>
           </span>
-          <h4 className="font-serif font-bold text-lg sm:text-xl text-[#232826] dark:text-[#FAF8F5] mt-1">
+          <h4 className="font-serif font-bold text-lg sm:text-xl text-coal  mt-1">
             病は「外界とのズレ」から生じる ── 五季の気の深度ヒートマップ
           </h4>
         </div>
@@ -134,7 +134,7 @@ export default function LifeDynamicsSeasonalDepth() {
       </div>
 
       {/* 季節セレクタースライダー風タブ */}
-      <div className="grid grid-cols-5 gap-1.5 p-1.5 bg-[#FAF8F5] dark:bg-[#121920] rounded-2xl border border-[#E8E1D1] dark:border-[#2A3B4A] mb-6">
+      <div className="grid grid-cols-5 gap-1.5 p-1.5 bg-paper  rounded-2xl border border-[#E8E1D1] dark:border-[#2A3B4A] mb-6">
         {SEASONS.map((s) => {
           const isSelected = activeSeasonKey === s.key;
           return (
@@ -152,7 +152,7 @@ export default function LifeDynamicsSeasonalDepth() {
               }}
             >
               <div className="text-sm sm:text-base">{s.name}</div>
-              <div className="text-[10px] text-[#8C9691] dark:text-[#64748B] hidden sm:block">
+              <div className="text-[10px] text-ash  hidden sm:block">
                 {s.vector.split("（")[0]}
               </div>
             </button>
@@ -161,7 +161,7 @@ export default function LifeDynamicsSeasonalDepth() {
       </div>
 
       {/* インフォグラフィック本体 */}
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center bg-[#FAF8F5] dark:bg-[#121920] rounded-2xl border border-[#E8E1D1] dark:border-[#22303D] p-5 sm:p-7">
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center bg-paper  rounded-2xl border border-linen-soft  p-5 sm:p-7">
         {/* 左側：身体深度ヒートマップSVG */}
         <div className="lg:col-span-5 flex flex-col items-center justify-center">
           <div className="relative w-full max-w-[280px] aspect-[1/1.2]">
@@ -248,9 +248,9 @@ export default function LifeDynamicsSeasonalDepth() {
 
         {/* 右側：選択季節の臨床詳細 */}
         <div className="lg:col-span-7 space-y-3.5">
-          <div className="bg-white dark:bg-[#17212A] p-4 rounded-xl border border-[#E5DEC9] dark:border-[#2A3B4A]">
+          <div className="bg-white dark:bg-[#17212A] p-4 rounded-xl border border-linen ">
             <div className="flex items-center justify-between mb-2">
-              <span className="font-bold text-base text-[#232826] dark:text-[#FAF8F5] flex items-center gap-2">
+              <span className="font-bold text-base text-coal  flex items-center gap-2">
                 <span
                   className="w-3.5 h-3.5 rounded-full"
                   style={{ backgroundColor: season.color }}
@@ -268,8 +268,8 @@ export default function LifeDynamicsSeasonalDepth() {
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
             {/* 三焦と集中深度 */}
-            <div className="bg-white dark:bg-[#17212A] p-3.5 rounded-xl border border-[#E5DEC9] dark:border-[#2A3B4A]">
-              <span className="font-bold text-[#1E3D34] dark:text-[#74BA9E] block mb-1">
+            <div className="bg-white dark:bg-[#17212A] p-3.5 rounded-xl border border-linen ">
+              <span className="font-bold text-pine  block mb-1">
                 気の集中深度と空間重心：
               </span>
               <p className="text-[#59615D] dark:text-[#CBD5E1]">
@@ -279,7 +279,7 @@ export default function LifeDynamicsSeasonalDepth() {
             </div>
 
             {/* 同調失敗による疾患 */}
-            <div className="bg-white dark:bg-[#17212A] p-3.5 rounded-xl border border-[#E5DEC9] dark:border-[#2A3B4A]">
+            <div className="bg-white dark:bg-[#17212A] p-3.5 rounded-xl border border-linen ">
               <span className="font-bold text-[#D32F2F] dark:text-[#EF5350] block mb-1 flex items-center gap-1">
                 <ShieldAlert className="w-3.5 h-3.5" />
                 同調失敗による季節病：
@@ -291,21 +291,21 @@ export default function LifeDynamicsSeasonalDepth() {
           </div>
 
           {/* 治療・養生ポイント */}
-          <div className="bg-white dark:bg-[#17212A] p-3.5 rounded-xl border border-[#E5DEC9] dark:border-[#2A3B4A] text-xs">
+          <div className="bg-white dark:bg-[#17212A] p-3.5 rounded-xl border border-linen  text-xs">
             <div className="flex items-center justify-between">
               <div>
-                <span className="text-[#8C9691] dark:text-[#64748B] block text-[10px]">
+                <span className="text-ash  block text-[10px]">
                   臨床ケアの最重要部位：
                 </span>
-                <span className="font-bold text-[#232826] dark:text-[#FAF8F5]">
+                <span className="font-bold text-coal ">
                   {season.careArea}
                 </span>
               </div>
               <div className="text-right">
-                <span className="text-[#8C9691] dark:text-[#64748B] block text-[10px]">
+                <span className="text-ash  block text-[10px]">
                   特効配穴：
                 </span>
-                <span className="font-bold text-[#1E3D34] dark:text-[#74BA9E]">
+                <span className="font-bold text-pine ">
                   {season.keyAcupoints}
                 </span>
               </div>

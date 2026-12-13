@@ -135,20 +135,20 @@ export default function TreatmentFourPrinciplesCompass() {
     PRINCIPLE_AXES.find((a) => a.id === selectedAxisId) || PRINCIPLE_AXES[0];
 
   return (
-    <figure className="my-8 bg-[#FFFFFF] dark:bg-[#17212A] rounded-3xl border border-[#E5DEC9] dark:border-[#2A3B4A] p-6 sm:p-8 shadow-sm transition-colors overflow-hidden">
+    <figure className="my-8 bg-snow  rounded-3xl border border-linen  p-6 sm:p-8 shadow-sm transition-colors overflow-hidden">
       {/* ヘッダー */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-[#F2ECE0] dark:border-[#22303D] pb-4 mb-6">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-linen-pale  pb-4 mb-6">
         <div>
-          <span className="text-[11px] font-bold text-[#1E3D34] dark:text-[#74BA9E] uppercase tracking-wider flex items-center gap-1.5">
-            <Sparkles className="w-3.5 h-3.5 text-[#B86924] dark:text-[#E6C387]" />
+          <span className="text-[11px] font-bold text-pine  uppercase tracking-wider flex items-center gap-1.5">
+            <Sparkles className="w-3.5 h-3.5 text-ochre " />
             <span>画像解説③：治則の4次元コンパス</span>
           </span>
-          <h4 className="font-serif font-bold text-lg sm:text-xl text-[#232826] dark:text-[#FAF8F5] mt-1">
+          <h4 className="font-serif font-bold text-lg sm:text-xl text-coal  mt-1">
             座標（診断） ＋ ベクトル（治則） ＝ 再現性のある治療
           </h4>
         </div>
         <div className="flex items-center gap-2 text-xs font-mono text-[#59615D] dark:text-[#96A6B2]">
-          <Compass className="w-4 h-4 text-[#1E3D34] dark:text-[#74BA9E]" />
+          <Compass className="w-4 h-4 text-pine " />
           <span>4D NAVIGATION</span>
         </div>
       </div>
@@ -168,7 +168,7 @@ export default function TreatmentFourPrinciplesCompass() {
               className={`p-3 rounded-xl text-left border transition-all ${
                 isSelected
                   ? "bg-[#1E3D34] text-white border-[#1E3D34] shadow-sm ring-2 ring-[#1E3D34]/20"
-                  : "bg-[#FAF8F5] dark:bg-[#121920] text-[#59615D] dark:text-[#96A6B2] border-[#E8E1D1] dark:border-[#22303D] hover:border-[#1E3D34]/50"
+                  : "bg-paper  text-[#59615D] dark:text-[#96A6B2] border-linen-soft  hover:border-[#1E3D34]/50"
               }`}
             >
               <div className="text-xs sm:text-sm font-bold">{axis.name}</div>
@@ -178,17 +178,17 @@ export default function TreatmentFourPrinciplesCompass() {
       </div>
 
       {/* 選択した軸の双極対比コンパスUI */}
-      <div className="bg-[#FAF8F5] dark:bg-[#121920] rounded-2xl border border-[#E8E1D1] dark:border-[#22303D] p-5 sm:p-7 space-y-5">
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-3 border-b border-[#E5DEC9] dark:border-[#2A3B4A]">
+      <div className="bg-paper  rounded-2xl border border-linen-soft  p-5 sm:p-7 space-y-5">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-3 border-b border-linen ">
           <div>
-            <span className="text-[10px] font-bold text-[#8C9691] dark:text-[#64748B]">
+            <span className="text-[10px] font-bold text-ash ">
               治則の基本軸
             </span>
-            <h5 className="font-bold text-base text-[#232826] dark:text-[#FAF8F5]">
+            <h5 className="font-bold text-base text-coal ">
               {activeAxis.name} ── {activeAxis.axisDesc}
             </h5>
           </div>
-          <span className="text-xs text-[#B86924] dark:text-[#E6C387] font-bold">
+          <span className="text-xs text-ochre  font-bold">
             双極バランス制御
           </span>
         </div>
@@ -196,34 +196,34 @@ export default function TreatmentFourPrinciplesCompass() {
         {/* 左右の極（Left vs Right） */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
           {/* 左極 */}
-          <div className="bg-white dark:bg-[#17212A] p-4 rounded-xl border border-[#E5DEC9] dark:border-[#2A3B4A] space-y-3">
+          <div className="bg-white dark:bg-[#17212A] p-4 rounded-xl border border-linen  space-y-3">
             <div className="flex items-center justify-between">
-              <span className="text-xs font-bold px-2.5 py-1 rounded bg-[#EBF3EF] dark:bg-[#182823] text-[#1E3D34] dark:text-[#74BA9E]">
+              <span className="text-xs font-bold px-2.5 py-1 rounded bg-[#EBF3EF] dark:bg-[#182823] text-pine ">
                 {activeAxis.leftPolar.label}
               </span>
-              <span className="text-xs font-bold text-[#1E3D34] dark:text-[#74BA9E]">
+              <span className="text-xs font-bold text-pine ">
                 {activeAxis.leftPolar.vector}
               </span>
             </div>
             <div className="space-y-1.5 text-xs">
               <div>
-                <strong className="text-[10px] font-mono text-[#8C9691] dark:text-[#64748B] block">
+                <strong className="text-[10px] font-mono text-ash  block">
                   対象病態：
                 </strong>
-                <span className="text-[#232826] dark:text-[#FAF8F5] font-medium">
+                <span className="text-coal  font-medium">
                   {activeAxis.leftPolar.target}
                 </span>
               </div>
               <div>
-                <strong className="text-[10px] font-mono text-[#8C9691] dark:text-[#64748B] block">
+                <strong className="text-[10px] font-mono text-ash  block">
                   手技・介入アプローチ：
                 </strong>
                 <span className="text-[#59615D] dark:text-[#CBD5E1]">
                   {activeAxis.leftPolar.method}
                 </span>
               </div>
-              <div className="pt-2 border-t border-[#F2ECE0] dark:border-[#22303D]">
-                <strong className="text-[10px] font-bold text-[#1E3D34] dark:text-[#74BA9E] block mb-0.5">
+              <div className="pt-2 border-t border-linen-pale ">
+                <strong className="text-[10px] font-bold text-pine  block mb-0.5">
                   臨床判断のポイント：
                 </strong>
                 <p className="text-[11px] text-[#59615D] dark:text-[#CBD5E1] leading-relaxed">
@@ -234,34 +234,34 @@ export default function TreatmentFourPrinciplesCompass() {
           </div>
 
           {/* 右極 */}
-          <div className="bg-white dark:bg-[#17212A] p-4 rounded-xl border border-[#E5DEC9] dark:border-[#2A3B4A] space-y-3">
+          <div className="bg-white dark:bg-[#17212A] p-4 rounded-xl border border-linen  space-y-3">
             <div className="flex items-center justify-between">
-              <span className="text-xs font-bold px-2.5 py-1 rounded bg-[#FFF3E0] dark:bg-[#3D2817] text-[#B86924] dark:text-[#E6C387]">
+              <span className="text-xs font-bold px-2.5 py-1 rounded bg-[#FFF3E0] dark:bg-[#3D2817] text-ochre ">
                 {activeAxis.rightPolar.label}
               </span>
-              <span className="text-xs font-bold text-[#B86924] dark:text-[#E6C387]">
+              <span className="text-xs font-bold text-ochre ">
                 {activeAxis.rightPolar.vector}
               </span>
             </div>
             <div className="space-y-1.5 text-xs">
               <div>
-                <strong className="text-[10px] font-mono text-[#8C9691] dark:text-[#64748B] block">
+                <strong className="text-[10px] font-mono text-ash  block">
                   対象病態：
                 </strong>
-                <span className="text-[#232826] dark:text-[#FAF8F5] font-medium">
+                <span className="text-coal  font-medium">
                   {activeAxis.rightPolar.target}
                 </span>
               </div>
               <div>
-                <strong className="text-[10px] font-mono text-[#8C9691] dark:text-[#64748B] block">
+                <strong className="text-[10px] font-mono text-ash  block">
                   手技・介入アプローチ：
                 </strong>
                 <span className="text-[#59615D] dark:text-[#CBD5E1]">
                   {activeAxis.rightPolar.method}
                 </span>
               </div>
-              <div className="pt-2 border-t border-[#F2ECE0] dark:border-[#22303D]">
-                <strong className="text-[10px] font-bold text-[#B86924] dark:text-[#E6C387] block mb-0.5">
+              <div className="pt-2 border-t border-linen-pale ">
+                <strong className="text-[10px] font-bold text-ochre  block mb-0.5">
                   臨床判断のポイント：
                 </strong>
                 <p className="text-[11px] text-[#59615D] dark:text-[#CBD5E1] leading-relaxed">
@@ -273,10 +273,10 @@ export default function TreatmentFourPrinciplesCompass() {
         </div>
 
         {/* 軸の核心インサイト */}
-        <div className="p-4 rounded-xl bg-white dark:bg-[#17212A] border border-[#E5DEC9] dark:border-[#2A3B4A] flex items-start gap-2.5 text-xs">
-          <CheckCircle2 className="w-4 h-4 text-[#1E3D34] dark:text-[#74BA9E] shrink-0 mt-0.5" />
+        <div className="p-4 rounded-xl bg-white dark:bg-[#17212A] border border-linen  flex items-start gap-2.5 text-xs">
+          <CheckCircle2 className="w-4 h-4 text-pine  shrink-0 mt-0.5" />
           <div>
-            <strong className="text-[#232826] dark:text-[#FAF8F5]">治則適用の最重要原則：</strong>{" "}
+            <strong className="text-coal ">治則適用の最重要原則：</strong>{" "}
             <span className="text-[#59615D] dark:text-[#CBD5E1]">{activeAxis.coreInsight}</span>
           </div>
         </div>

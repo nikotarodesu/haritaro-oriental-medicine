@@ -59,21 +59,21 @@ export default function WuxingFiveRelationsChart() {
   const current = relationDetails[activeRelation];
 
   return (
-    <figure className="my-8 bg-[#FFFFFF] dark:bg-[#17212A] rounded-3xl border border-[#E5DEC9] dark:border-[#2A3B4A] p-6 sm:p-8 shadow-sm transition-colors">
+    <figure className="my-8 bg-snow  rounded-3xl border border-linen  p-6 sm:p-8 shadow-sm transition-colors">
       {/* ヘッダー */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-[#F2ECE0] dark:border-[#22303D] pb-4 mb-6">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-linen-pale  pb-4 mb-6">
         <div>
-          <span className="text-[11px] font-bold text-[#1E3D34] dark:text-[#74BA9E] uppercase tracking-wider flex items-center gap-1.5">
-            <Sparkles className="w-3.5 h-3.5 text-[#B86924] dark:text-[#E6C387]" />
+          <span className="text-[11px] font-bold text-pine  uppercase tracking-wider flex items-center gap-1.5">
+            <Sparkles className="w-3.5 h-3.5 text-ochre " />
             <span>画像解説②：五行の5大相互関係ダイナミック相関チャート</span>
           </span>
-          <h4 className="font-serif font-bold text-lg sm:text-xl text-[#232826] dark:text-[#FAF8F5] mt-1">
+          <h4 className="font-serif font-bold text-lg sm:text-xl text-coal  mt-1">
             生剋乗侮・比和 ── 生命ネットワークを自律制御する力学モデル
           </h4>
         </div>
 
         {/* 5関係切り替えタブ */}
-        <div className="flex flex-wrap items-center gap-1 bg-[#FAF8F5] dark:bg-[#121920] p-1 rounded-xl border border-[#E8E1D1] dark:border-[#2A3B4A] text-xs">
+        <div className="flex flex-wrap items-center gap-1 bg-paper  p-1 rounded-xl border border-[#E8E1D1] dark:border-[#2A3B4A] text-xs">
           <button
             onClick={() => setActiveRelation("sousei")}
             className={`px-2.5 py-1.5 rounded-lg font-bold transition-all ${
@@ -118,7 +118,7 @@ export default function WuxingFiveRelationsChart() {
       </div>
 
       {/* 相関チャートSVG ＋ 詳細パネル */}
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center bg-[#FAF8F5] dark:bg-[#121920] rounded-2xl border border-[#E8E1D1] dark:border-[#22303D] p-6 sm:p-8">
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center bg-paper  rounded-2xl border border-linen-soft  p-6 sm:p-8">
         {/* 左側：SVG五行相関ダイアグラム */}
         <div className="lg:col-span-6 flex flex-col items-center justify-center">
           <div className="relative w-full max-w-[320px] aspect-square">
@@ -216,20 +216,20 @@ export default function WuxingFiveRelationsChart() {
               <text x="55" y="130" textAnchor="middle" fill="#FFF" fontSize="12" fontWeight="bold">木</text>
             </svg>
           </div>
-          <span className="text-[11px] text-[#737C77] dark:text-[#8899A6] mt-2 text-center">
+          <span className="text-[11px] text-fog  mt-2 text-center">
             外周の円環＝相生（生かす） ／ 内側の星型＝相剋（制する）
           </span>
         </div>
 
         {/* 右側：選択された関係の詳しい解説 */}
         <div className="lg:col-span-6 space-y-4">
-          <div className="p-4 rounded-2xl bg-white dark:bg-[#1A2530] border border-[#E5DEC9] dark:border-[#2A3B4A] shadow-sm space-y-2">
+          <div className="p-4 rounded-2xl bg-white dark:bg-[#1A2530] border border-linen  shadow-sm space-y-2">
             <div className="flex items-center justify-between">
               <span className={`text-xs font-bold px-2.5 py-0.5 rounded-full ${current.badgeColor}`}>
                 {current.name.split("｜")[0]}
               </span>
             </div>
-            <h5 className="font-serif font-bold text-base text-[#232826] dark:text-[#FAF8F5]">
+            <h5 className="font-serif font-bold text-base text-coal ">
               {current.formula}
             </h5>
             <p className="text-xs text-[#59615D] dark:text-[#A0B0BC] leading-relaxed">
@@ -238,16 +238,16 @@ export default function WuxingFiveRelationsChart() {
           </div>
 
           <div className="p-3.5 rounded-xl bg-[#FAF8F5] dark:bg-[#15202B] border-l-4 border-[#1E3D34] dark:border-[#74BA9E] text-xs space-y-1">
-            <strong className="text-[#1E3D34] dark:text-[#74BA9E] block">
+            <strong className="text-pine  block">
               【臨床処方の鉄則・法則】
             </strong>
-            <p className="text-[#404743] dark:text-[#C5D2DB] font-mono text-[11px]">
+            <p className="text-moss  font-mono text-[11px]">
               {current.clinicalRule}
             </p>
           </div>
 
           <div className="p-3.5 rounded-xl bg-white dark:bg-[#1A2530] border border-[#E8E1D1] dark:border-[#2A3B4A] text-xs space-y-1">
-            <strong className="text-[#B86924] dark:text-[#E6C387] block">
+            <strong className="text-ochre  block">
               【具体的な身体の連動例】
             </strong>
             <p className="text-[#59615D] dark:text-[#96A6B2] text-[11px] leading-relaxed">

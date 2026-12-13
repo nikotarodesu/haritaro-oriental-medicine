@@ -16,7 +16,7 @@ interface Props {
 
 export default function KikeiDetailClient({ vessel }: Props) {
   return (
-    <div className="min-h-screen bg-[#FAF8F5] dark:bg-[#10161C] text-[#232826] dark:text-[#FAF8F5]">
+    <div className="min-h-screen bg-[#FAF8F5] dark:bg-[#10161C] text-coal ">
       <div className="page-layout page-layout--reading space-y-8">
         <PageBreadcrumb items={[{ href: "/kikei", name: "奇経八脈" }, { href: "/kikei/" + vessel.slug, name: vessel.name }]} hideCurrent />
         <section className="space-y-5">
@@ -25,22 +25,22 @@ export default function KikeiDetailClient({ vessel }: Props) {
               <Link href={"/kikei/" + vessel.slug + "/quiz"} className="ui-text-link inline-flex min-h-11 items-center">答えを隠して挑戦</Link></div>
           </PageIntro>
           {/* 八脈交会穴ハイライトボックス */}
-          <div id="kikei-meeting-points" className="scroll-mt-28 bg-[#FAF8F5] dark:bg-[#121920] rounded-xl border border-[#E5DEC9] dark:border-[#2A3B4A] p-4 sm:p-5 mt-4">
+          <div id="kikei-meeting-points" className="scroll-mt-28 bg-paper  rounded-xl border border-linen  p-4 sm:p-5 mt-4">
             <div className="flex items-center gap-2 mb-2">
               <Compass className="w-4 h-4 text-[#B86924]" />
-              <span className="text-xs font-bold text-[#B86924] dark:text-[#E6C387] uppercase tracking-wider">
+              <span className="text-xs font-bold text-ochre  uppercase tracking-wider">
                 八脈交会穴（通穴）
               </span>
             </div>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-              <div className="bg-white dark:bg-[#17212A] p-3 rounded-lg border border-[#E5DEC9] dark:border-[#2A3B4A]">
+              <div className="bg-white dark:bg-[#17212A] p-3 rounded-lg border border-linen ">
                 <span className="text-xs text-muted block">{vessel.name}に対応するツボ</span>
-                <Link className="text-base font-bold text-[#1E3D34] underline dark:text-[#74BA9E]" href={"/tsubo/" + vessel.masterPoint.code.toLowerCase() + "#acupoint-location"}>{vessel.masterPoint.name}</Link>
+                <Link className="text-base font-bold text-pine underline " href={"/tsubo/" + vessel.masterPoint.code.toLowerCase() + "#acupoint-location"}>{vessel.masterPoint.name}</Link>
                 <span className="text-xs text-[#737C77] ml-1">({vessel.masterPoint.meridian} / {vessel.masterPoint.code})</span>
               </div>
-              <div className="bg-white dark:bg-[#17212A] p-3 rounded-lg border border-[#E5DEC9] dark:border-[#2A3B4A]">
+              <div className="bg-white dark:bg-[#17212A] p-3 rounded-lg border border-linen ">
                 <span className="text-xs text-[#737C77] block">組み合わせるツボ</span>
-                <Link className="text-base font-bold text-[#B86924] underline dark:text-[#E6C387]" href={"/tsubo/" + vessel.couplePoint.code.toLowerCase() + "#acupoint-location"}>{vessel.couplePoint.name}</Link>
+                <Link className="text-base font-bold text-ochre underline " href={"/tsubo/" + vessel.couplePoint.code.toLowerCase() + "#acupoint-location"}>{vessel.couplePoint.name}</Link>
                 <span className="text-xs text-[#737C77] ml-1">({vessel.couplePoint.meridian} / {vessel.couplePoint.code})</span>
               </div>
             </div>
@@ -64,16 +64,16 @@ export default function KikeiDetailClient({ vessel }: Props) {
         )}
 
         {/* 古典条文（難経・素問） */}
-        <div id="kikei-classic" className="scroll-mt-28 bg-[#FAF8F5] dark:bg-[#151D25] rounded-2xl border border-[#E5DEC9] dark:border-[#2A3B4A] p-6 sm:p-8 space-y-4">
+        <div id="kikei-classic" className="scroll-mt-28 bg-[#FAF8F5] dark:bg-[#151D25] rounded-2xl border border-linen  p-6 sm:p-8 space-y-4">
           <div className="flex items-center gap-2">
             <BookOpen className="w-5 h-5 text-[#B86924]" />
-            <h2 className="font-serif text-base sm:text-lg font-bold text-[#232826] dark:text-[#FAF8F5]">
+            <h2 className="font-serif text-base sm:text-lg font-bold text-coal ">
               『{vessel.classicQuote.book}』{vessel.classicQuote.chapter}の記述
             </h2>
           </div>
 
-          <div className="bg-white dark:bg-[#11171E] p-4 sm:p-5 rounded-xl border border-[#E5DEC9] dark:border-[#2A3B4A] space-y-3">
-            <p className="font-serif text-sm sm:text-base font-bold text-[#232826] dark:text-[#FAF8F5] leading-relaxed tracking-wide">
+          <div className="bg-white dark:bg-[#11171E] p-4 sm:p-5 rounded-xl border border-linen  space-y-3">
+            <p className="font-serif text-sm sm:text-base font-bold text-coal  leading-relaxed tracking-wide">
               {vessel.classicQuote.text}
             </p>
             <p className="text-xs sm:text-sm text-[#59615D] dark:text-[#96A6B2] leading-relaxed pt-2 border-t border-[#E5DEC9]/60 dark:border-[#2A3B4A]/60">

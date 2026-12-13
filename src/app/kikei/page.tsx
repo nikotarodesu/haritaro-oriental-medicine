@@ -45,7 +45,7 @@ function MeetingPoint({ point }: { point: HachimyakuPair["master1"] }) {
 
 export default function KikeiIndexPage() {
   return (
-    <div className="min-h-screen bg-[#FAF8F5] dark:bg-[#10161C] text-[#232826] dark:text-[#FAF8F5]">
+    <div className="min-h-screen bg-[#FAF8F5] dark:bg-[#10161C] text-coal ">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: collectionPageJsonLd(
         "/kikei", "奇経八脈と八脈交会穴", pageDescription, "八つの脈と流注図",
         KIKEI_VESSELS.map(vessel => ({ name: vessel.name + "の流注図", href: "/kikei/" + vessel.slug })),
@@ -59,7 +59,7 @@ export default function KikeiIndexPage() {
       <div className="page-layout page-layout--continuation space-y-12">
         {/* セクション 1: 全8脈の体系別カード */}
         <div id="eight-vessels" className="space-y-6 scroll-mt-28">
-          <div className="flex flex-wrap items-end justify-between gap-2 border-b border-[#E5DEC9] dark:border-[#2A3B4A] pb-3">
+          <div className="flex flex-wrap items-end justify-between gap-2 border-b border-linen  pb-3">
             <h2 className="font-serif text-xl font-bold sm:text-2xl">八つの脈と流注図</h2>
             <p className="text-sm text-muted">督脈と任脈には、それぞれ固有のツボがあります。</p>
           </div>

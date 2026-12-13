@@ -148,20 +148,20 @@ export default function DiagnosisDecisionTreeSimulator() {
   };
 
   return (
-    <figure className="my-8 bg-[#FFFFFF] dark:bg-[#17212A] rounded-3xl border border-[#E5DEC9] dark:border-[#2A3B4A] p-6 sm:p-8 shadow-sm transition-colors overflow-hidden">
+    <figure className="my-8 bg-snow  rounded-3xl border border-linen  p-6 sm:p-8 shadow-sm transition-colors overflow-hidden">
       {/* ヘッダー */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-[#F2ECE0] dark:border-[#22303D] pb-4 mb-6">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-linen-pale  pb-4 mb-6">
         <div>
-          <span className="text-[11px] font-bold text-[#1E3D34] dark:text-[#74BA9E] uppercase tracking-wider flex items-center gap-1.5">
-            <Sparkles className="w-3.5 h-3.5 text-[#B86924] dark:text-[#E6C387]" />
+          <span className="text-[11px] font-bold text-pine  uppercase tracking-wider flex items-center gap-1.5">
+            <Sparkles className="w-3.5 h-3.5 text-ochre " />
             <span>画像解説⑦：機能特定ディシジョンツリー ＆ 症例シミュレーターUI</span>
           </span>
-          <h4 className="font-serif font-bold text-lg sm:text-xl text-[#232826] dark:text-[#FAF8F5] mt-1">
+          <h4 className="font-serif font-bold text-lg sm:text-xl text-coal  mt-1">
             素材（気血水）から拠点（五臓）へ ── 破綻ストーリーの再構成
           </h4>
         </div>
         <div className="flex items-center gap-1 bg-[#F5F2EB] dark:bg-[#1C2630] px-3 py-1.5 rounded-xl border border-[#E8E1D1] dark:border-[#2A3B4A] text-xs font-mono text-[#59615D] dark:text-[#96A6B2]">
-          <GitFork className="w-3.5 h-3.5 text-[#1E3D34] dark:text-[#74BA9E]" />
+          <GitFork className="w-3.5 h-3.5 text-pine " />
           <span>2-STEP DECISION ENGINE</span>
         </div>
       </div>
@@ -182,7 +182,7 @@ export default function DiagnosisDecisionTreeSimulator() {
             className={`p-3.5 rounded-xl text-left border transition-all ${
               selectedCaseId === c.id
                 ? "bg-[#1E3D34] text-white border-[#1E3D34] shadow-sm ring-2 ring-[#1E3D34]/20"
-                : "bg-[#FAF8F5] dark:bg-[#121920] text-[#59615D] dark:text-[#96A6B2] border-[#E8E1D1] dark:border-[#22303D] hover:border-[#1E3D34]/40"
+                : "bg-paper  text-[#59615D] dark:text-[#96A6B2] border-linen-soft  hover:border-[#1E3D34]/40"
             }`}
           >
             <div className="text-[10px] font-mono uppercase opacity-75">
@@ -195,24 +195,24 @@ export default function DiagnosisDecisionTreeSimulator() {
       </div>
 
       {/* シミュレーションワークスペース */}
-      <div className="bg-[#FAF8F5] dark:bg-[#121920] rounded-2xl border border-[#E8E1D1] dark:border-[#22303D] p-5 sm:p-7 space-y-6">
+      <div className="bg-paper  rounded-2xl border border-linen-soft  p-5 sm:p-7 space-y-6">
         {/* 患者プロファイルカード */}
-        <div className="bg-white dark:bg-[#17212A] rounded-xl p-4 sm:p-5 border border-[#E5DEC9] dark:border-[#2A3B4A]">
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-3 border-b border-[#F2ECE0] dark:border-[#22303D] mb-4">
+        <div className="bg-white dark:bg-[#17212A] rounded-xl p-4 sm:p-5 border border-linen ">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-3 border-b border-linen-pale  mb-4">
             <div className="flex items-center gap-2">
-              <Stethoscope className="w-4 h-4 text-[#1E3D34] dark:text-[#74BA9E]" />
-              <h5 className="font-bold text-sm sm:text-base text-[#232826] dark:text-[#FAF8F5]">
+              <Stethoscope className="w-4 h-4 text-pine " />
+              <h5 className="font-bold text-sm sm:text-base text-coal ">
                 {activeCase.title}
               </h5>
             </div>
-            <span className="text-xs text-[#B86924] dark:text-[#E6C387] font-bold">
+            <span className="text-xs text-ochre  font-bold">
               {activeCase.patient}
             </span>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
             <div>
-              <span className="text-[10px] font-mono font-bold text-[#8C9691] dark:text-[#64748B] block mb-1">
+              <span className="text-[10px] font-mono font-bold text-ash  block mb-1">
                 CHIEF COMPLAINT（主訴と自覚症状）
               </span>
               <div className="font-bold text-[#D32F2F] dark:text-[#EF5350] mb-2">
@@ -221,7 +221,7 @@ export default function DiagnosisDecisionTreeSimulator() {
               <ul className="space-y-1 text-[#59615D] dark:text-[#CBD5E1]">
                 {activeCase.symptoms.map((s, idx) => (
                   <li key={idx} className="flex items-start gap-1.5">
-                    <span className="text-[#1E3D34] dark:text-[#74BA9E] font-bold">•</span>
+                    <span className="text-pine  font-bold">•</span>
                     <span>{s}</span>
                   </li>
                 ))}
@@ -229,21 +229,21 @@ export default function DiagnosisDecisionTreeSimulator() {
             </div>
 
             <div className="space-y-2.5">
-              <span className="text-[10px] font-mono font-bold text-[#8C9691] dark:text-[#64748B] block mb-1">
+              <span className="text-[10px] font-mono font-bold text-ash  block mb-1">
                 OBJECTIVE DATA（他覚的四診サイン）
               </span>
-              <div className="bg-[#FAF8F5] dark:bg-[#121920] p-2.5 rounded-lg border border-[#E8E1D1] dark:border-[#22303D]">
-                <strong className="text-[11px] text-[#232826] dark:text-[#FAF8F5] block">
+              <div className="bg-paper  p-2.5 rounded-lg border border-linen-soft ">
+                <strong className="text-[11px] text-coal  block">
                   【脈診】 {activeCase.pulse}
                 </strong>
               </div>
-              <div className="bg-[#FAF8F5] dark:bg-[#121920] p-2.5 rounded-lg border border-[#E8E1D1] dark:border-[#22303D]">
-                <strong className="text-[11px] text-[#232826] dark:text-[#FAF8F5] block">
+              <div className="bg-paper  p-2.5 rounded-lg border border-linen-soft ">
+                <strong className="text-[11px] text-coal  block">
                   【舌診】 {activeCase.tongue}
                 </strong>
               </div>
-              <div className="bg-[#FAF8F5] dark:bg-[#121920] p-2.5 rounded-lg border border-[#E8E1D1] dark:border-[#22303D]">
-                <strong className="text-[11px] text-[#232826] dark:text-[#FAF8F5] block">
+              <div className="bg-paper  p-2.5 rounded-lg border border-linen-soft ">
+                <strong className="text-[11px] text-coal  block">
                   【腹診】 {activeCase.abdomen}
                 </strong>
               </div>
@@ -252,8 +252,8 @@ export default function DiagnosisDecisionTreeSimulator() {
         </div>
 
         {/* ディシジョン進行ステップバー */}
-        <div className="flex items-center justify-between gap-2 border-t border-b border-[#E5DEC9] dark:border-[#2A3B4A] py-3">
-          <span className="text-xs font-bold text-[#232826] dark:text-[#FAF8F5]">
+        <div className="flex items-center justify-between gap-2 border-t border-b border-linen  py-3">
+          <span className="text-xs font-bold text-coal ">
             思考シミュレーション進行度：
           </span>
           <div className="flex gap-2">
@@ -265,8 +265,8 @@ export default function DiagnosisDecisionTreeSimulator() {
                   simStep === step
                     ? "bg-[#1E3D34] text-white shadow-xs"
                     : simStep > step
-                    ? "bg-[#E8F5E9] dark:bg-[#1B382B] text-[#1E3D34] dark:text-[#74BA9E]"
-                    : "bg-[#E8E1D1]/60 dark:bg-[#1C2630] text-[#8C9691] dark:text-[#64748B]"
+                    ? "bg-[#E8F5E9] dark:bg-[#1B382B] text-pine "
+                    : "bg-[#E8E1D1]/60 dark:bg-[#1C2630] text-ash "
                 }`}
               >
                 {step === 1 && "Step 1: 気血水特定"}
@@ -278,7 +278,7 @@ export default function DiagnosisDecisionTreeSimulator() {
         </div>
 
         {/* 思考推論ステップ表示 */}
-        <div className="bg-white dark:bg-[#17212A] rounded-xl p-5 border border-[#E5DEC9] dark:border-[#2A3B4A]">
+        <div className="bg-white dark:bg-[#17212A] rounded-xl p-5 border border-linen ">
           {simStep === 1 && (
             <div className="space-y-4">
               <div className="flex items-center justify-between">
@@ -286,17 +286,17 @@ export default function DiagnosisDecisionTreeSimulator() {
                   <span className="w-6 h-6 rounded-full bg-[#1E3D34] text-white text-xs font-bold flex items-center justify-center">
                     1
                   </span>
-                  <h6 className="font-bold text-sm sm:text-base text-[#232826] dark:text-[#FAF8F5]">
+                  <h6 className="font-bold text-sm sm:text-base text-coal ">
                     Step 1：乱れている生体材料（気血水）の特定
                   </h6>
                 </div>
-                <span className="text-xs font-bold text-[#B86924] dark:text-[#E6C387] bg-[#FFF3E0] dark:bg-[#3D2817] px-2.5 py-0.5 rounded">
+                <span className="text-xs font-bold text-ochre  bg-[#FFF3E0] dark:bg-[#3D2817] px-2.5 py-0.5 rounded">
                   動態材料の判定
                 </span>
               </div>
 
-              <div className="p-4 rounded-xl bg-[#FAF8F5] dark:bg-[#121920] border border-[#E8E1D1] dark:border-[#22303D]">
-                <div className="text-sm font-bold text-[#1E3D34] dark:text-[#74BA9E] mb-1">
+              <div className="p-4 rounded-xl bg-paper  border border-linen-soft ">
+                <div className="text-sm font-bold text-pine  mb-1">
                   検出された病理実体：{activeCase.step1Material.title}
                 </div>
                 <p className="text-xs text-[#59615D] dark:text-[#CBD5E1] leading-relaxed">
@@ -323,20 +323,20 @@ export default function DiagnosisDecisionTreeSimulator() {
                   <span className="w-6 h-6 rounded-full bg-[#1E3D34] text-white text-xs font-bold flex items-center justify-center">
                     2
                   </span>
-                  <h6 className="font-bold text-sm sm:text-base text-[#232826] dark:text-[#FAF8F5]">
+                  <h6 className="font-bold text-sm sm:text-base text-coal ">
                     Step 2：五臓の機能破綻ネットワーク（本と標）の同定
                   </h6>
                 </div>
-                <span className="text-xs font-bold text-[#1E3D34] dark:text-[#74BA9E] bg-[#E8F5E9] dark:bg-[#1B382B] px-2.5 py-0.5 rounded">
+                <span className="text-xs font-bold text-pine  bg-[#E8F5E9] dark:bg-[#1B382B] px-2.5 py-0.5 rounded">
                   システム拠点の特定
                 </span>
               </div>
 
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                 {/* 根幹（本） */}
-                <div className="p-4 rounded-xl bg-[#FAF8F5] dark:bg-[#121920] border-2 border-[#1E3D34] dark:border-[#74BA9E]">
+                <div className="p-4 rounded-xl bg-paper  border-2 border-[#1E3D34] dark:border-[#74BA9E]">
                   <div className="flex items-center justify-between mb-1.5">
-                    <span className="text-[10px] font-mono font-bold text-[#1E3D34] dark:text-[#74BA9E]">
+                    <span className="text-[10px] font-mono font-bold text-pine ">
                       ROOT CAUSE（本：根本原因）
                     </span>
                     <span className="text-xs font-bold px-2 py-0.5 rounded bg-[#1E3D34] text-white">
@@ -349,9 +349,9 @@ export default function DiagnosisDecisionTreeSimulator() {
                 </div>
 
                 {/* 表層（標） */}
-                <div className="p-4 rounded-xl bg-[#FAF8F5] dark:bg-[#121920] border border-[#B86924] dark:border-[#E6C387]">
+                <div className="p-4 rounded-xl bg-paper  border border-[#B86924] dark:border-[#E6C387]">
                   <div className="flex items-center justify-between mb-1.5">
-                    <span className="text-[10px] font-mono font-bold text-[#B86924] dark:text-[#E6C387]">
+                    <span className="text-[10px] font-mono font-bold text-ochre ">
                       BRANCH PHENOMENON（標：表面症状）
                     </span>
                     <span className="text-xs font-bold px-2 py-0.5 rounded bg-[#B86924] text-white">
@@ -389,11 +389,11 @@ export default function DiagnosisDecisionTreeSimulator() {
                   <span className="w-6 h-6 rounded-full bg-[#B86924] text-white text-xs font-bold flex items-center justify-center">
                     3
                   </span>
-                  <h6 className="font-bold text-sm sm:text-base text-[#232826] dark:text-[#FAF8F5]">
+                  <h6 className="font-bold text-sm sm:text-base text-coal ">
                     Step 3：確定診断（証）の一文化 ＆ 治療介入の宣言
                   </h6>
                 </div>
-                <span className="text-xs font-bold text-[#B86924] dark:text-[#E6C387] bg-[#FFF3E0] dark:bg-[#3D2817] px-2.5 py-0.5 rounded">
+                <span className="text-xs font-bold text-ochre  bg-[#FFF3E0] dark:bg-[#3D2817] px-2.5 py-0.5 rounded">
                   {activeCase.conclusion.patternType}
                 </span>
               </div>
@@ -418,9 +418,9 @@ export default function DiagnosisDecisionTreeSimulator() {
 
               {/* 臨床的注意メモ */}
               <div className="p-3.5 rounded-xl bg-[#FFF3E0] dark:bg-[#2C1F15] border border-[#FFE0B2] dark:border-[#3D2817] text-xs flex items-start gap-2">
-                <ShieldCheck className="w-4 h-4 text-[#B86924] dark:text-[#E6C387] shrink-0 mt-0.5" />
+                <ShieldCheck className="w-4 h-4 text-ochre  shrink-0 mt-0.5" />
                 <div>
-                  <strong className="text-[#B86924] dark:text-[#E6C387]">臨床設計の重要ポイント：</strong>{" "}
+                  <strong className="text-ochre ">臨床設計の重要ポイント：</strong>{" "}
                   <span className="text-[#59615D] dark:text-[#E0D5C1]">
                     {activeCase.conclusion.clinicalNote}
                   </span>
@@ -436,7 +436,7 @@ export default function DiagnosisDecisionTreeSimulator() {
                 </button>
                 <button
                   onClick={() => setSimStep(1)}
-                  className="px-3 py-1.5 rounded-lg border border-[#E5DEC9] dark:border-[#2A3B4A] text-xs font-bold text-[#59615D] dark:text-[#96A6B2] flex items-center gap-1.5 hover:bg-[#FAF8F5]"
+                  className="px-3 py-1.5 rounded-lg border border-linen  text-xs font-bold text-[#59615D] dark:text-[#96A6B2] flex items-center gap-1.5 hover:bg-[#FAF8F5]"
                 >
                   <RotateCcw className="w-3.5 h-3.5" />
                   <span>最初からやり直す</span>

@@ -5,30 +5,30 @@ import { Sparkles, Activity, RefreshCw } from "lucide-react";
 
 export default function YinYangTaijiCycle() {
   return (
-    <figure className="my-6 sm:my-8 bg-[#FFFFFF] dark:bg-[#17212A] rounded-2xl sm:rounded-3xl border border-[#E5DEC9] dark:border-[#2A3B4A] p-3 sm:p-6 md:p-8 shadow-sm transition-colors overflow-hidden relative">
+    <figure className="my-6 sm:my-8 bg-snow  rounded-2xl sm:rounded-3xl border border-linen  p-3 sm:p-6 md:p-8 shadow-sm transition-colors overflow-hidden relative">
       {/* 背景装飾 */}
       <div className="absolute -right-20 -top-20 w-64 h-64 rounded-full bg-[#FCF4EB] dark:bg-[#C45A4A]/10 blur-3xl pointer-events-none" />
       <div className="absolute -left-20 -bottom-20 w-64 h-64 rounded-full bg-[#EBF3EF] dark:bg-[#1E3A5F]/20 blur-3xl pointer-events-none" />
 
       {/* ヘッダー */}
-      <div className="relative z-10 flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-[#F2ECE0] dark:border-[#22303D] pb-3 mb-4 sm:mb-6">
+      <div className="relative z-10 flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-linen-pale  pb-3 mb-4 sm:mb-6">
         <div>
-          <span className="text-sm font-bold text-[#1E3D34] dark:text-[#74BA9E] uppercase tracking-wider flex items-center gap-1.5">
-            <Sparkles className="w-3.5 h-3.5 text-[#B86924] dark:text-[#E6C387]" />
+          <span className="text-sm font-bold text-pine  uppercase tracking-wider flex items-center gap-1.5">
+            <Sparkles className="w-3.5 h-3.5 text-ochre " />
             <span>画像解説①：陰陽太極図と陰陽の移り変わり</span>
           </span>
-          <h4 className="font-serif font-bold text-base sm:text-xl text-[#232826] dark:text-[#FAF8F5] mt-1">
+          <h4 className="font-serif font-bold text-base sm:text-xl text-coal  mt-1">
             陰陽の変化を表す太極図
           </h4>
         </div>
-        <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#FAF8F5] dark:bg-[#121920] border border-[#E8E1D1] dark:border-[#2A3B4A] text-sm text-[#59615D] dark:text-[#96A6B2] self-start sm:self-auto">
-          <RefreshCw className="w-3.5 h-3.5 text-[#1E3D34] dark:text-[#74BA9E] animate-spin" style={{ animationDuration: "12s" }} />
+        <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-paper  border border-[#E8E1D1] dark:border-[#2A3B4A] text-sm text-[#59615D] dark:text-[#96A6B2] self-start sm:self-auto">
+          <RefreshCw className="w-3.5 h-3.5 text-pine  animate-spin" style={{ animationDuration: "12s" }} />
           <span>時計回りの回転表示</span>
         </div>
       </div>
 
       {/* ビジュアル本体 */}
-      <div className="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-5 sm:gap-8 items-center bg-[#FAF8F5] dark:bg-[#121920] rounded-xl sm:rounded-2xl border border-[#E8E1D1] dark:border-[#22303D] p-3 sm:p-6 md:p-8">
+      <div className="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-5 sm:gap-8 items-center bg-paper  rounded-xl sm:rounded-2xl border border-linen-soft  p-3 sm:p-6 md:p-8">
         {/* 左側：回転する太極図と循環矢印SVG */}
         <div className="lg:col-span-6 flex flex-col items-center justify-center">
           <p className="taiji-label mb-2 rounded-lg bg-[#A83629] px-2.5 py-1 text-sm font-semibold text-white">極陽（正午・盛夏）</p>
@@ -155,13 +155,13 @@ export default function YinYangTaijiCycle() {
         <div className="lg:col-span-6 space-y-4">
           {/* キャッチコピーバナー */}
           <div className="p-3.5 sm:p-5 rounded-xl sm:rounded-2xl bg-[#FFFFFF] dark:bg-[#1A2530] border-2 border-[#1E3D34]/30 dark:border-[#74BA9E]/40 shadow-sm space-y-2">
-            <div className="flex items-center gap-2 text-sm font-bold text-[#1E3D34] dark:text-[#74BA9E]">
-              <Activity className="w-4 h-4 text-[#B86924] dark:text-[#E6C387]" />
+            <div className="flex items-center gap-2 text-sm font-bold text-pine ">
+              <Activity className="w-4 h-4 text-ochre " />
               <span>陰陽論で学ぶ調和のイメージ</span>
             </div>
-            <p className="font-serif text-base sm:text-xl font-bold text-[#232826] dark:text-[#FAF8F5] leading-snug">
+            <p className="font-serif text-base sm:text-xl font-bold text-coal  leading-snug">
               「止まらず、偏らず、<br className="hidden sm:inline" />
-              行き来できている状態 ＝ <span className="text-[#1E3D34] dark:text-[#74BA9E] underline decoration-[#E6C387] decoration-2">調和の比喩</span>」
+              行き来できている状態 ＝ <span className="text-pine  underline decoration-[#E6C387] decoration-2">調和の比喩</span>」
             </p>
             <p className="text-sm text-[#59615D] dark:text-[#A0B0BC] leading-relaxed">
               陰陽論では、二つの側面の関係と変化を捉えます。

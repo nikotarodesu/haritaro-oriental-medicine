@@ -88,15 +88,15 @@ export default function DiagnosisEightPrinciples3D() {
   const guideline = getTreatmentGuideline();
 
   return (
-    <figure className="my-8 bg-[#FFFFFF] dark:bg-[#17212A] rounded-3xl border border-[#E5DEC9] dark:border-[#2A3B4A] p-6 sm:p-8 shadow-sm transition-colors overflow-hidden">
+    <figure className="my-8 bg-snow  rounded-3xl border border-linen  p-6 sm:p-8 shadow-sm transition-colors overflow-hidden">
       {/* ヘッダー */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-[#F2ECE0] dark:border-[#22303D] pb-4 mb-6">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-linen-pale  pb-4 mb-6">
         <div>
-          <span className="text-[11px] font-bold text-[#1E3D34] dark:text-[#74BA9E] uppercase tracking-wider flex items-center gap-1.5">
-            <Sparkles className="w-3.5 h-3.5 text-[#B86924] dark:text-[#E6C387]" />
+          <span className="text-[11px] font-bold text-pine  uppercase tracking-wider flex items-center gap-1.5">
+            <Sparkles className="w-3.5 h-3.5 text-ochre " />
             <span>画像解説⑥：八綱弁証の4次元立体座標マップ（4D Coordinate Model）</span>
           </span>
-          <h4 className="font-serif font-bold text-lg sm:text-xl text-[#232826] dark:text-[#FAF8F5] mt-1">
+          <h4 className="font-serif font-bold text-lg sm:text-xl text-coal  mt-1">
             病態の「深度・性質・強度・統括」を固定するナビゲーション座標
           </h4>
         </div>
@@ -110,15 +110,15 @@ export default function DiagnosisEightPrinciples3D() {
       </p>
 
       {/* インタラクティブ座標シミュレーター */}
-      <div className="bg-[#FAF8F5] dark:bg-[#121920] rounded-2xl border border-[#E8E1D1] dark:border-[#22303D] p-5 sm:p-7 mb-6">
-        <div className="flex items-center justify-between mb-5 pb-3 border-b border-[#E5DEC9] dark:border-[#2A3B4A]">
+      <div className="bg-paper  rounded-2xl border border-linen-soft  p-5 sm:p-7 mb-6">
+        <div className="flex items-center justify-between mb-5 pb-3 border-b border-linen ">
           <div className="flex items-center gap-2">
-            <Box className="w-4 h-4 text-[#1E3D34] dark:text-[#74BA9E]" />
-            <h5 className="font-bold text-sm sm:text-base text-[#232826] dark:text-[#FAF8F5]">
+            <Box className="w-4 h-4 text-pine " />
+            <h5 className="font-bold text-sm sm:text-base text-coal ">
               3次元スライサー：八綱パラメータを選択して座標をプロット
             </h5>
           </div>
-          <span className="text-[11px] font-mono text-[#8C9691] dark:text-[#64748B]">
+          <span className="text-[11px] font-mono text-ash ">
             COORDINATE: [{biaoLi.toUpperCase()}, {hanRe.toUpperCase()}, {xuShi.toUpperCase()}]
           </span>
         </div>
@@ -126,12 +126,12 @@ export default function DiagnosisEightPrinciples3D() {
         {/* 3軸選択コントロール */}
         <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6">
           {/* Z軸：表裏（深度） */}
-          <div className="bg-white dark:bg-[#17212A] p-4 rounded-xl border border-[#E5DEC9] dark:border-[#2A3B4A]">
+          <div className="bg-white dark:bg-[#17212A] p-4 rounded-xl border border-linen ">
             <div className="flex items-center justify-between mb-2">
-              <span className="text-[10px] font-mono font-bold text-[#8C9691] dark:text-[#64748B]">
+              <span className="text-[10px] font-mono font-bold text-ash ">
                 Z-AXIS（病変深度）
               </span>
-              <span className="text-xs font-bold text-[#1E3D34] dark:text-[#74BA9E]">表 ⇄ 裏</span>
+              <span className="text-xs font-bold text-pine ">表 ⇄ 裏</span>
             </div>
             <div className="grid grid-cols-2 gap-2">
               <button
@@ -139,7 +139,7 @@ export default function DiagnosisEightPrinciples3D() {
                 className={`p-2.5 rounded-lg text-xs font-bold transition-all ${
                   biaoLi === "biao"
                     ? "bg-[#1E3D34] text-white shadow-xs"
-                    : "bg-[#FAF8F5] dark:bg-[#121920] text-[#59615D] dark:text-[#96A6B2] hover:bg-[#E8E1D1]"
+                    : "bg-paper  text-[#59615D] dark:text-[#96A6B2] hover:bg-[#E8E1D1]"
                 }`}
               >
                 <div>表証</div>
@@ -150,7 +150,7 @@ export default function DiagnosisEightPrinciples3D() {
                 className={`p-2.5 rounded-lg text-xs font-bold transition-all ${
                   biaoLi === "li"
                     ? "bg-[#1E3D34] text-white shadow-xs"
-                    : "bg-[#FAF8F5] dark:bg-[#121920] text-[#59615D] dark:text-[#96A6B2] hover:bg-[#E8E1D1]"
+                    : "bg-paper  text-[#59615D] dark:text-[#96A6B2] hover:bg-[#E8E1D1]"
                 }`}
               >
                 <div>裏証</div>
@@ -160,9 +160,9 @@ export default function DiagnosisEightPrinciples3D() {
           </div>
 
           {/* X軸：寒熱（性質） */}
-          <div className="bg-white dark:bg-[#17212A] p-4 rounded-xl border border-[#E5DEC9] dark:border-[#2A3B4A]">
+          <div className="bg-white dark:bg-[#17212A] p-4 rounded-xl border border-linen ">
             <div className="flex items-center justify-between mb-2">
-              <span className="text-[10px] font-mono font-bold text-[#8C9691] dark:text-[#64748B]">
+              <span className="text-[10px] font-mono font-bold text-ash ">
                 X-AXIS（エネルギー性質）
               </span>
               <span className="text-xs font-bold text-[#0288D1] dark:text-[#4FC3F7]">寒 ⇄ 熱</span>
@@ -173,7 +173,7 @@ export default function DiagnosisEightPrinciples3D() {
                 className={`p-2.5 rounded-lg text-xs font-bold transition-all flex flex-col items-center ${
                   hanRe === "han"
                     ? "bg-[#0288D1] text-white shadow-xs"
-                    : "bg-[#FAF8F5] dark:bg-[#121920] text-[#59615D] dark:text-[#96A6B2] hover:bg-[#E8E1D1]"
+                    : "bg-paper  text-[#59615D] dark:text-[#96A6B2] hover:bg-[#E8E1D1]"
                 }`}
               >
                 <div className="flex items-center gap-1">
@@ -187,7 +187,7 @@ export default function DiagnosisEightPrinciples3D() {
                 className={`p-2.5 rounded-lg text-xs font-bold transition-all flex flex-col items-center ${
                   hanRe === "re"
                     ? "bg-[#D32F2F] text-white shadow-xs"
-                    : "bg-[#FAF8F5] dark:bg-[#121920] text-[#59615D] dark:text-[#96A6B2] hover:bg-[#E8E1D1]"
+                    : "bg-paper  text-[#59615D] dark:text-[#96A6B2] hover:bg-[#E8E1D1]"
                 }`}
               >
                 <div className="flex items-center gap-1">
@@ -200,12 +200,12 @@ export default function DiagnosisEightPrinciples3D() {
           </div>
 
           {/* Y軸：虚実（生体反応強度） */}
-          <div className="bg-white dark:bg-[#17212A] p-4 rounded-xl border border-[#E5DEC9] dark:border-[#2A3B4A]">
+          <div className="bg-white dark:bg-[#17212A] p-4 rounded-xl border border-linen ">
             <div className="flex items-center justify-between mb-2">
-              <span className="text-[10px] font-mono font-bold text-[#8C9691] dark:text-[#64748B]">
+              <span className="text-[10px] font-mono font-bold text-ash ">
                 Y-AXIS（反応強度・最重要）
               </span>
-              <span className="text-xs font-bold text-[#B86924] dark:text-[#E6C387]">虚 ⇄ 実</span>
+              <span className="text-xs font-bold text-ochre ">虚 ⇄ 実</span>
             </div>
             <div className="grid grid-cols-2 gap-2">
               <button
@@ -213,7 +213,7 @@ export default function DiagnosisEightPrinciples3D() {
                 className={`p-2.5 rounded-lg text-xs font-bold transition-all flex flex-col items-center ${
                   xuShi === "xu"
                     ? "bg-[#B86924] text-white shadow-xs"
-                    : "bg-[#FAF8F5] dark:bg-[#121920] text-[#59615D] dark:text-[#96A6B2] hover:bg-[#E8E1D1]"
+                    : "bg-paper  text-[#59615D] dark:text-[#96A6B2] hover:bg-[#E8E1D1]"
                 }`}
               >
                 <div className="flex items-center gap-1">
@@ -227,7 +227,7 @@ export default function DiagnosisEightPrinciples3D() {
                 className={`p-2.5 rounded-lg text-xs font-bold transition-all flex flex-col items-center ${
                   xuShi === "shi"
                     ? "bg-[#B86924] text-white shadow-xs"
-                    : "bg-[#FAF8F5] dark:bg-[#121920] text-[#59615D] dark:text-[#96A6B2] hover:bg-[#E8E1D1]"
+                    : "bg-paper  text-[#59615D] dark:text-[#96A6B2] hover:bg-[#E8E1D1]"
                 }`}
               >
                 <div className="flex items-center gap-1">
@@ -241,17 +241,17 @@ export default function DiagnosisEightPrinciples3D() {
         </div>
 
         {/* 座標固定からの自動演繹（ディシジョンアウトプット） */}
-        <div className="bg-white dark:bg-[#17212A] rounded-xl p-5 border border-[#E5DEC9] dark:border-[#2A3B4A] space-y-4">
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-3 border-b border-[#F2ECE0] dark:border-[#22303D]">
+        <div className="bg-white dark:bg-[#17212A] rounded-xl p-5 border border-linen  space-y-4">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-3 border-b border-linen-pale ">
             <div>
-              <span className="text-[10px] font-mono font-bold text-[#8C9691] dark:text-[#64748B]">
+              <span className="text-[10px] font-mono font-bold text-ash ">
                 4D FIXED COORDINATE
               </span>
-              <div className="text-base sm:text-lg font-bold text-[#232826] dark:text-[#FAF8F5] flex items-center gap-2">
+              <div className="text-base sm:text-lg font-bold text-coal  flex items-center gap-2">
                 <span>{guideline.syndrome}</span>
                 <span className={`text-xs px-2.5 py-0.5 rounded-full font-bold ${
                   isYang
-                    ? "bg-[#FFF3E0] text-[#B86924] dark:bg-[#3D2817] dark:text-[#E6C387]"
+                    ? "bg-[#FFF3E0] text-ochre dark:bg-[#3D2817] "
                     : "bg-[#E0F2FE] text-[#0288D1] dark:bg-[#0C2D48] dark:text-[#38BDF8]"
                 }`}>
                   {yinYangLabel}
@@ -259,21 +259,21 @@ export default function DiagnosisEightPrinciples3D() {
               </div>
             </div>
             <div className="text-right">
-              <span className="text-[10px] font-mono text-[#8C9691] dark:text-[#64748B] block">
+              <span className="text-[10px] font-mono text-ash  block">
                 治療の最優先指令（治則）
               </span>
-              <span className="text-xs sm:text-sm font-bold text-[#1E3D34] dark:text-[#74BA9E]">
+              <span className="text-xs sm:text-sm font-bold text-pine ">
                 {guideline.principle}
               </span>
             </div>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs">
-            <div className="bg-[#FAF8F5] dark:bg-[#121920] p-3 rounded-lg border border-[#E8E1D1] dark:border-[#22303D]">
-              <span className="text-[10px] font-bold text-[#1E3D34] dark:text-[#74BA9E] block mb-1">
+            <div className="bg-paper  p-3 rounded-lg border border-linen-soft ">
+              <span className="text-[10px] font-bold text-pine  block mb-1">
                 代表的経穴配穴プラン
               </span>
-              <p className="font-bold text-[#232826] dark:text-[#FAF8F5]">
+              <p className="font-bold text-coal ">
                 {guideline.targetPoints}
               </p>
             </div>
@@ -290,17 +290,17 @@ export default function DiagnosisEightPrinciples3D() {
       </div>
 
       {/* なぜ臓腑より先に八綱なのか？（比較トグルカード） */}
-      <div className="border border-[#E5DEC9] dark:border-[#2A3B4A] rounded-2xl p-5 bg-[#FAF8F5]/60 dark:bg-[#151F28]">
+      <div className="border border-linen  rounded-2xl p-5 bg-[#FAF8F5]/60 dark:bg-[#151F28]">
         <div className="flex items-center justify-between mb-3">
           <div className="flex items-center gap-2">
-            <HelpCircle className="w-4 h-4 text-[#B86924] dark:text-[#E6C387]" />
-            <h5 className="font-bold text-sm text-[#232826] dark:text-[#FAF8F5]">
+            <HelpCircle className="w-4 h-4 text-ochre " />
+            <h5 className="font-bold text-sm text-coal ">
               臨床の核心：なぜ「臓腑」より先に「八綱」を固定するのか？
             </h5>
           </div>
           <button
             onClick={() => setShowCaseCompare(!showCaseCompare)}
-            className="text-xs font-bold text-[#1E3D34] dark:text-[#74BA9E] hover:underline flex items-center gap-1"
+            className="text-xs font-bold text-pine  hover:underline flex items-center gap-1"
           >
             <span>{showCaseCompare ? "解説を閉じる" : "具体例で確認する"}</span>
           </button>
@@ -311,7 +311,7 @@ export default function DiagnosisEightPrinciples3D() {
         </p>
 
         {showCaseCompare && (
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mt-4 pt-3 border-t border-[#E5DEC9] dark:border-[#2A3B4A] text-xs">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mt-4 pt-3 border-t border-linen  text-xs">
             {/* NGケース */}
             <div className="p-4 rounded-xl bg-[#FFEBEE] dark:bg-[#2D1517] border border-[#FFCDD2] dark:border-[#4C1D24]">
               <div className="flex items-center gap-1.5 text-[#D32F2F] dark:text-[#EF5350] font-bold mb-2">
@@ -325,7 +325,7 @@ export default function DiagnosisEightPrinciples3D() {
 
             {/* OKケース */}
             <div className="p-4 rounded-xl bg-[#E8F5E9] dark:bg-[#132A1C] border border-[#C8E6C9] dark:border-[#1E4D2B]">
-              <div className="flex items-center gap-1.5 text-[#1E3D34] dark:text-[#74BA9E] font-bold mb-2">
+              <div className="flex items-center gap-1.5 text-pine  font-bold mb-2">
                 <CheckCircle2 className="w-4 h-4" />
                 <span>成功パターン：八綱で［裏・寒・虚］の座標を固定</span>
               </div>

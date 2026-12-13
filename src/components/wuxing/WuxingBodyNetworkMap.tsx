@@ -82,21 +82,21 @@ export default function WuxingBodyNetworkMap() {
   ];
 
   return (
-    <figure className="my-8 bg-[#FFFFFF] dark:bg-[#17212A] rounded-3xl border border-[#E5DEC9] dark:border-[#2A3B4A] p-6 sm:p-8 shadow-sm transition-colors">
+    <figure className="my-8 bg-snow  rounded-3xl border border-linen  p-6 sm:p-8 shadow-sm transition-colors">
       {/* ヘッダー */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-[#F2ECE0] dark:border-[#22303D] pb-4 mb-6">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-linen-pale  pb-4 mb-6">
         <div>
-          <span className="text-[11px] font-bold text-[#1E3D34] dark:text-[#74BA9E] uppercase tracking-wider flex items-center gap-1.5">
-            <Sparkles className="w-3.5 h-3.5 text-[#B86924] dark:text-[#E6C387]" />
+          <span className="text-[11px] font-bold text-pine  uppercase tracking-wider flex items-center gap-1.5">
+            <Sparkles className="w-3.5 h-3.5 text-ochre " />
             <span>画像解説③：五臓六腑と身体部位の5層フルスキャンマップ（5-Layer Mapping）</span>
           </span>
-          <h4 className="font-serif font-bold text-lg sm:text-xl text-[#232826] dark:text-[#FAF8F5] mt-1">
+          <h4 className="font-serif font-bold text-lg sm:text-xl text-coal  mt-1">
             臓 ⇄ 腑 ⇄ 組織（主） ⇄ モニター（華） ⇄ 感覚器（根）の立体連動
           </h4>
         </div>
 
         {/* タブ切り替え */}
-        <div className="flex flex-wrap items-center gap-1 bg-[#FAF8F5] dark:bg-[#121920] p-1 rounded-xl border border-[#E8E1D1] dark:border-[#2A3B4A] text-xs">
+        <div className="flex flex-wrap items-center gap-1 bg-paper  p-1 rounded-xl border border-[#E8E1D1] dark:border-[#2A3B4A] text-xs">
           <button
             onClick={() => setSelectedRow("all")}
             className={`px-2.5 py-1 rounded-lg font-bold transition-all ${
@@ -126,7 +126,7 @@ export default function WuxingBodyNetworkMap() {
           .map((r) => (
             <div
               key={r.id}
-              className="p-4 sm:p-5 rounded-2xl border border-[#E8E1D1] dark:border-[#22303D] bg-[#FAF8F5] dark:bg-[#121920] transition-all space-y-3"
+              className="p-4 sm:p-5 rounded-2xl border border-linen-soft  bg-paper  transition-all space-y-3"
               style={{ borderLeftWidth: "6px", borderLeftColor: r.color }}
             >
               {/* 行ヘッダー */}
@@ -135,11 +135,11 @@ export default function WuxingBodyNetworkMap() {
                   <span className={`text-xs font-bold px-2.5 py-0.5 rounded-full ${r.bgClass}`}>
                     {r.element}行
                   </span>
-                  <h5 className="font-serif font-bold text-base text-[#232826] dark:text-[#FAF8F5]">
+                  <h5 className="font-serif font-bold text-base text-coal ">
                     {r.name}
                   </h5>
                 </div>
-                <span className="text-[11px] text-[#737C77] dark:text-[#8899A6]">
+                <span className="text-[11px] text-fog ">
                   {r.summary}
                 </span>
               </div>
@@ -147,51 +147,51 @@ export default function WuxingBodyNetworkMap() {
               {/* 5つの連動ノードカード（横並び） */}
               <div className="grid grid-cols-2 sm:grid-cols-5 gap-2.5 text-xs">
                 {/* 五臓（陰） */}
-                <div className="p-2.5 rounded-xl bg-white dark:bg-[#1A2530] border border-[#E5DEC9] dark:border-[#2A3B4A]">
-                  <span className="text-[10px] font-bold text-[#1E3D34] dark:text-[#74BA9E] uppercase block mb-1">
+                <div className="p-2.5 rounded-xl bg-white dark:bg-[#1A2530] border border-linen ">
+                  <span className="text-[10px] font-bold text-pine  uppercase block mb-1">
                     ① 五臓（中心ユニット）
                   </span>
-                  <span className="font-bold text-[#232826] dark:text-[#FAF8F5] block text-[11px]">
+                  <span className="font-bold text-coal  block text-[11px]">
                     {r.zang}
                   </span>
                 </div>
 
                 {/* 五腑（陽） */}
-                <div className="p-2.5 rounded-xl bg-white dark:bg-[#1A2530] border border-[#E5DEC9] dark:border-[#2A3B4A]">
-                  <span className="text-[10px] font-bold text-[#B86924] dark:text-[#E6C387] uppercase block mb-1">
+                <div className="p-2.5 rounded-xl bg-white dark:bg-[#1A2530] border border-linen ">
+                  <span className="text-[10px] font-bold text-ochre  uppercase block mb-1">
                     ② 五腑（伝化・消化管）
                   </span>
-                  <span className="font-bold text-[#232826] dark:text-[#FAF8F5] block text-[11px]">
+                  <span className="font-bold text-coal  block text-[11px]">
                     {r.fu}
                   </span>
                 </div>
 
                 {/* 五主（運動組織） */}
-                <div className="p-2.5 rounded-xl bg-white dark:bg-[#1A2530] border border-[#E5DEC9] dark:border-[#2A3B4A]">
+                <div className="p-2.5 rounded-xl bg-white dark:bg-[#1A2530] border border-linen ">
                   <span className="text-[10px] font-bold text-[#59615D] dark:text-[#96A6B2] uppercase block mb-1">
                     ③ 五主（支配組織）
                   </span>
-                  <span className="font-bold text-[#232826] dark:text-[#FAF8F5] block text-[11px]">
+                  <span className="font-bold text-coal  block text-[11px]">
                     {r.shu}
                   </span>
                 </div>
 
                 {/* 五華（外表モニター） */}
-                <div className="p-2.5 rounded-xl bg-white dark:bg-[#1A2530] border border-[#E5DEC9] dark:border-[#2A3B4A]">
+                <div className="p-2.5 rounded-xl bg-white dark:bg-[#1A2530] border border-linen ">
                   <span className="text-[10px] font-bold text-[#C62828] dark:text-[#EF5350] uppercase block mb-1">
                     ④ 五華（外表サイン）
                   </span>
-                  <span className="font-bold text-[#232826] dark:text-[#FAF8F5] block text-[11px]">
+                  <span className="font-bold text-coal  block text-[11px]">
                     {r.ka}
                   </span>
                 </div>
 
                 {/* 五根（感覚開竅） */}
-                <div className="p-2.5 rounded-xl bg-white dark:bg-[#1A2530] border border-[#E5DEC9] dark:border-[#2A3B4A] col-span-2 sm:col-span-1">
+                <div className="p-2.5 rounded-xl bg-white dark:bg-[#1A2530] border border-linen  col-span-2 sm:col-span-1">
                   <span className="text-[10px] font-bold text-[#1A237E] dark:text-[#9FA8DA] uppercase block mb-1">
                     ⑤ 五根（感覚器）
                   </span>
-                  <span className="font-bold text-[#232826] dark:text-[#FAF8F5] block text-[11px]">
+                  <span className="font-bold text-coal  block text-[11px]">
                     {r.kon}
                   </span>
                 </div>

@@ -75,6 +75,8 @@
   border-block: 1px solid var(--atlas-line);
 }
 .atlas-directory-guides .atlas-text-action { gap: .35rem; }
+/* 見出しの色のルール（B-11で明文化）: 差し色（--atlas-accent）にするのは資料・研究・ガイド系の見出し
+   （名前の由来、研究で調べたこと、研究から探す、掲載範囲と参照資料など）だけ。本文系の見出しは本文色にする。 */
 .atlas-section-title { margin-bottom: .625rem; font-size: clamp(1.25rem, 3vw, 1.6rem); font-weight: 700; line-height: 1.45; }
 .atlas-who-location { margin-top: 1.125rem; padding: .75rem 1rem .25rem; border: 1px solid var(--atlas-line); border-radius: .65rem; background: var(--atlas-paper); }
 .atlas-who-location h3 { display: flex; flex-wrap: wrap; align-items: baseline; gap: .125rem .65rem; margin-bottom: .35rem; font-weight: 700; }

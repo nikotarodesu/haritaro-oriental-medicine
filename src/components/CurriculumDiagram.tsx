@@ -356,15 +356,15 @@ export default function CurriculumDiagram({ id, onNextLecture }: CurriculumDiagr
 
   if (id === "yinyang-homeostasis") {
     return (
-      <figure className="my-8 bg-[#FFFFFF] dark:bg-[#17212A] rounded-3xl border border-[#E5DEC9] dark:border-[#2A3B4A] p-6 sm:p-8 shadow-sm transition-colors">
+      <figure className="my-8 bg-snow  rounded-3xl border border-linen  p-6 sm:p-8 shadow-sm transition-colors">
         {/* ヘッダー */}
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-[#F2ECE0] dark:border-[#22303D] pb-4 mb-6">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-linen-pale  pb-4 mb-6">
           <div>
-            <span className="text-[11px] font-bold text-[#1E3D34] dark:text-[#74BA9E] uppercase tracking-wider flex items-center gap-1.5">
-              <Sparkles className="w-3.5 h-3.5 text-[#B86924] dark:text-[#E6C387]" />
+            <span className="text-[11px] font-bold text-pine  uppercase tracking-wider flex items-center gap-1.5">
+              <Sparkles className="w-3.5 h-3.5 text-ochre " />
               <span>講義解説図</span>
             </span>
-            <h4 className="font-serif font-bold text-lg text-[#232826] dark:text-[#FAF8F5] mt-1">
+            <h4 className="font-serif font-bold text-lg text-coal  mt-1">
               生体ホメオスタシスと陰陽の動的平衡（二値状態モデル）
             </h4>
           </div>
@@ -374,7 +374,7 @@ export default function CurriculumDiagram({ id, onNextLecture }: CurriculumDiagr
         </div>
 
         {/* SVG ダイアグラム本体 */}
-        <div className="w-full overflow-hidden bg-[#FAF8F5] dark:bg-[#121920] rounded-2xl border border-[#E8E1D1] dark:border-[#22303D] p-4 sm:p-6">
+        <div className="w-full overflow-hidden bg-paper  rounded-2xl border border-linen-soft  p-4 sm:p-6">
           <svg
             viewBox="0 0 700 320"
             className="w-full h-auto max-w-full mx-auto"
@@ -473,26 +473,26 @@ export default function CurriculumDiagram({ id, onNextLecture }: CurriculumDiagr
           </p>
 
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5 pt-2 text-[11px]">
-            <div className="bg-[#FAF8F5] dark:bg-[#121920] p-3 rounded-xl border border-[#E8E1D1] dark:border-[#22303D]">
-              <span className="font-bold text-[#1E3D34] dark:text-[#74BA9E] block mb-0.5">① 対立制約</span>
+            <div className="bg-paper  p-3 rounded-xl border border-linen-soft ">
+              <span className="font-bold text-pine  block mb-0.5">① 対立制約</span>
               <span className="text-[#59615D] dark:text-[#96A6B2] text-[10px] leading-tight block">
                 交感神経と副交感神経が拮抗して暴走を防ぐ
               </span>
             </div>
-            <div className="bg-[#FAF8F5] dark:bg-[#121920] p-3 rounded-xl border border-[#E8E1D1] dark:border-[#22303D]">
-              <span className="font-bold text-[#1E3D34] dark:text-[#74BA9E] block mb-0.5">② 互根互用</span>
+            <div className="bg-paper  p-3 rounded-xl border border-linen-soft ">
+              <span className="font-bold text-pine  block mb-0.5">② 互根互用</span>
               <span className="text-[#59615D] dark:text-[#96A6B2] text-[10px] leading-tight block">
                 機能（エネルギー）と物質（身体構造）の不可分性
               </span>
             </div>
-            <div className="bg-[#FAF8F5] dark:bg-[#121920] p-3 rounded-xl border border-[#E8E1D1] dark:border-[#22303D]">
-              <span className="font-bold text-[#1E3D34] dark:text-[#74BA9E] block mb-0.5">③ 消長平衡</span>
+            <div className="bg-paper  p-3 rounded-xl border border-linen-soft ">
+              <span className="font-bold text-pine  block mb-0.5">③ 消長平衡</span>
               <span className="text-[#59615D] dark:text-[#96A6B2] text-[10px] leading-tight block">
                 朝昼夜のサーカディアンリズムに合わせた自然な満ち引き
               </span>
             </div>
-            <div className="bg-[#FAF8F5] dark:bg-[#121920] p-3 rounded-xl border border-[#E8E1D1] dark:border-[#22303D]">
-              <span className="font-bold text-[#1E3D34] dark:text-[#74BA9E] block mb-0.5">④ 転化</span>
+            <div className="bg-paper  p-3 rounded-xl border border-linen-soft ">
+              <span className="font-bold text-pine  block mb-0.5">④ 転化</span>
               <span className="text-[#59615D] dark:text-[#96A6B2] text-[10px] leading-tight block">
                 限界（極点）に達したときに逆の極性へと相転移する
               </span>

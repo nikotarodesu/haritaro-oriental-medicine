@@ -22,22 +22,22 @@ const SYSTEMS: SystemStep[] = CURRICULUM_CHAPTERS_META.map(chapter => ({
   phase: chapter.stageId === 'stage-0' ? '導入' : chapter.stageId === 'stage-1' ? '身体の基本' : chapter.stageId === 'stage-2' ? '病態と診察・治療' : '統合',
   keyword: chapter.lead,
   lectureId: chapter.lectureIds[0],
-  tagColor: 'bg-[#1E3D34]/10 text-[#1E3D34] dark:bg-[#74BA9E]/15 dark:text-[#74BA9E] border-[#1E3D34]/20 dark:border-[#74BA9E]/30',
+  tagColor: 'bg-[#1E3D34]/10 text-pine dark:bg-[#74BA9E]/15  border-[#1E3D34]/20 dark:border-[#74BA9E]/30',
 }));
 
 export default function EightSystemsRoadmap() {
   return (
     <section className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8">
-      <div className="bg-[#FAF8F5] dark:bg-[#15202B] rounded-2xl border border-[#E5DEC9] dark:border-[#2A3B4A] p-4 sm:p-6 shadow-2xs space-y-4">
+      <div className="bg-[#FAF8F5] dark:bg-[#15202B] rounded-2xl border border-linen  p-4 sm:p-6 shadow-2xs space-y-4">
         {/* セクションヘッダー（3.5項 見出し文言） */}
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-[#EDE7D8] dark:border-[#22303D] pb-3.5">
           <div className="space-y-1">
             <div className="flex items-center gap-2">
-              <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-bold bg-[#1E3D34]/10 dark:bg-[#74BA9E]/15 text-[#1E3D34] dark:text-[#74BA9E] border border-[#1E3D34]/20 dark:border-[#74BA9E]/30">
+              <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-bold bg-[#1E3D34]/10 dark:bg-[#74BA9E]/15 text-pine  border border-[#1E3D34]/20 dark:border-[#74BA9E]/30">
                 <BookOpen className="w-3.5 h-3.5" />
                 体系カリキュラム
               </span>
-              <h2 className="text-lg sm:text-xl font-serif font-bold text-[#232826] dark:text-[#FAF8F5]">
+              <h2 className="text-lg sm:text-xl font-serif font-bold text-coal ">
                 東洋医学を、基礎から順番に。
               </h2>
             </div>
@@ -48,7 +48,7 @@ export default function EightSystemsRoadmap() {
 
           <Link
             href="/learn"
-            className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-bold text-[#1E3D34] dark:text-[#74BA9E] hover:underline shrink-0 group self-start sm:self-auto"
+            className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-bold text-pine  hover:underline shrink-0 group self-start sm:self-auto"
           >
             <span>カリキュラムで全章を見る</span>
             <ArrowRight className="w-4 h-4 group-hover:translate-x-0.5 transition-transform" />
@@ -68,12 +68,12 @@ export default function EightSystemsRoadmap() {
                   <span className={`text-[10px] font-mono font-bold px-1.5 py-0.2 rounded border ${sys.tagColor}`}>
                     {sys.number}
                   </span>
-                  <span className="text-[10px] font-medium text-[#737C77] dark:text-[#8899A6]">
+                  <span className="text-[10px] font-medium text-fog ">
                     {sys.phase}
                   </span>
                 </div>
 
-                <h3 className="font-serif font-bold text-xs sm:text-sm text-[#232826] dark:text-[#FAF8F5] group-hover:text-[#1E3D34] dark:group-hover:text-[#74BA9E] transition-colors leading-snug">
+                <h3 className="font-serif font-bold text-xs sm:text-sm text-coal  group-hover:text-[#1E3D34] dark:group-hover:text-[#74BA9E] transition-colors leading-snug">
                   {sys.title}
                 </h3>
 
@@ -82,7 +82,7 @@ export default function EightSystemsRoadmap() {
                 </p>
               </div>
 
-              <div className="pt-2 mt-1.5 border-t border-[#F2ECE0]/80 dark:border-[#22303D]/80 flex items-center justify-between text-[11px] text-[#1E3D34] dark:text-[#74BA9E] font-medium">
+              <div className="pt-2 mt-1.5 border-t border-[#F2ECE0]/80 dark:border-[#22303D]/80 flex items-center justify-between text-[11px] text-pine  font-medium">
                 <span>この章を始める</span>
                 <ArrowRight className="w-3 h-3 group-hover:translate-x-0.5 transition-transform" />
               </div>

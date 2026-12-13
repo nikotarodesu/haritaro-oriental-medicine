@@ -62,15 +62,15 @@ export default function WuxingGokinFilter() {
   const active = gokinData.find((g) => g.id === selectedElement) || gokinData[0];
 
   return (
-    <figure className="my-8 bg-[#FFFFFF] dark:bg-[#17212A] rounded-3xl border border-[#E5DEC9] dark:border-[#2A3B4A] p-6 sm:p-8 shadow-sm transition-colors">
+    <figure className="my-8 bg-snow  rounded-3xl border border-linen  p-6 sm:p-8 shadow-sm transition-colors">
       {/* ヘッダー */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-[#F2ECE0] dark:border-[#22303D] pb-4 mb-6">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-linen-pale  pb-4 mb-6">
         <div>
-          <span className="text-[11px] font-bold text-[#1E3D34] dark:text-[#74BA9E] uppercase tracking-wider flex items-center gap-1.5">
-            <Sparkles className="w-3.5 h-3.5 text-[#B86924] dark:text-[#E6C387]" />
+          <span className="text-[11px] font-bold text-pine  uppercase tracking-wider flex items-center gap-1.5">
+            <Sparkles className="w-3.5 h-3.5 text-ochre " />
             <span>画像解説⑦：食養生の安全装置「五禁」の相剋フィルター</span>
           </span>
-          <h4 className="font-serif font-bold text-lg sm:text-xl text-[#232826] dark:text-[#FAF8F5] mt-1">
+          <h4 className="font-serif font-bold text-lg sm:text-xl text-coal  mt-1">
             弱った五臓に「入れてはいけない味」 ── 食養生のブレーキ機能
           </h4>
         </div>
@@ -90,13 +90,13 @@ export default function WuxingGokinFilter() {
               className={`p-3 rounded-2xl text-center transition-all border ${
                 isSelected
                   ? "bg-white dark:bg-[#1C2834] border-[#C62828] shadow-sm ring-2 ring-[#C62828]/20"
-                  : "bg-[#FAF8F5] dark:bg-[#121920] border-[#E8E1D1] dark:border-[#22303D] hover:bg-white"
+                  : "bg-paper  border-linen-soft  hover:bg-white"
               }`}
             >
-              <div className="flex items-center justify-center gap-1.5 text-xs font-bold text-[#232826] dark:text-[#FAF8F5] mb-1">
+              <div className="flex items-center justify-center gap-1.5 text-xs font-bold text-coal  mb-1">
                 <span>{g.disease.split("（")[0]}</span>
               </div>
-              <span className="text-[10px] text-[#737C77] dark:text-[#8899A6] block">
+              <span className="text-[10px] text-fog  block">
                 禁ず：{g.bannedFlavor.split("（")[0]}
               </span>
             </button>
@@ -105,7 +105,7 @@ export default function WuxingGokinFilter() {
       </div>
 
       {/* 選択された臓の禁忌フィルター詳細 */}
-      <div className="bg-[#FAF8F5] dark:bg-[#121920] rounded-2xl border border-[#E8E1D1] dark:border-[#22303D] p-5 sm:p-7 space-y-4">
+      <div className="bg-paper  rounded-2xl border border-linen-soft  p-5 sm:p-7 space-y-4">
         {/* 警告バナー */}
         <div className="p-4 rounded-xl bg-[#FDECEC] dark:bg-[#2B1516] border-2 border-[#C62828]/50 flex items-start gap-3">
           <div className="p-1 rounded-full bg-[#C62828] text-white shrink-0 mt-0.5">
@@ -115,10 +115,10 @@ export default function WuxingGokinFilter() {
             <span className="text-xs font-bold text-[#C62828] dark:text-[#EF5350] uppercase tracking-wider block">
               【進入禁止】{active.disease} に対する禁忌
             </span>
-            <p className="font-serif font-bold text-sm sm:text-base text-[#232826] dark:text-[#FAF8F5]">
+            <p className="font-serif font-bold text-sm sm:text-base text-coal ">
               🚫 {active.bannedFlavor} を厳禁とする
             </p>
-            <span className="text-[10px] font-mono text-[#737C77] dark:text-[#8899A6]">
+            <span className="text-[10px] font-mono text-fog ">
               理由の力学：{active.mechanism}（{active.bannedElement}）
             </span>
           </div>
@@ -126,7 +126,7 @@ export default function WuxingGokinFilter() {
 
         {/* メカニズム詳細 */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
-          <div className="p-4 rounded-xl bg-white dark:bg-[#1A2530] border border-[#E5DEC9] dark:border-[#2A3B4A] space-y-1.5">
+          <div className="p-4 rounded-xl bg-white dark:bg-[#1A2530] border border-linen  space-y-1.5">
             <span className="font-bold text-[#C62828] dark:text-[#EF5350] flex items-center gap-1.5">
               <AlertOctagon className="w-4 h-4" />
               <span>なぜ悪化するのか？（病理機序）</span>
@@ -136,7 +136,7 @@ export default function WuxingGokinFilter() {
             </p>
           </div>
 
-          <div className="p-4 rounded-xl bg-white dark:bg-[#1A2530] border border-[#E5DEC9] dark:border-[#2A3B4A] space-y-1.5">
+          <div className="p-4 rounded-xl bg-white dark:bg-[#1A2530] border border-linen  space-y-1.5">
             <span className="font-bold text-[#2E7D32] dark:text-[#81C784] flex items-center gap-1.5">
               <CheckCircle2 className="w-4 h-4" />
               <span>代わりに何を摂るべきか？（推奨食養生）</span>
@@ -149,7 +149,7 @@ export default function WuxingGokinFilter() {
 
         {/* 生数と成数の解説ミニボックス */}
         <div className="p-3.5 rounded-xl bg-white dark:bg-[#1A2530] border border-[#E8E1D1] dark:border-[#2A3B4A] text-xs text-[#59615D] dark:text-[#96A6B2]">
-          <strong className="text-[#1E3D34] dark:text-[#74BA9E] block mb-1">
+          <strong className="text-pine  block mb-1">
             💡 【生数と成数の成熟度モデル】
           </strong>
           生数（1:水、2:火、3:木、4:金、5:土）はエネルギーの胎動期（不足なら補益）。

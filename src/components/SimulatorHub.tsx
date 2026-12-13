@@ -122,7 +122,7 @@ export default function SimulatorHub({ relatedArticles }: { relatedArticles: rea
 
       {/* 臨床学習・医師法に関する免責事項 */}
       <aside aria-labelledby="simulator-scope-heading" className="border-t border-[var(--border-washi)] pt-5 flex items-start gap-3 text-sm text-muted">
-        <AlertCircle className="w-4 h-4 text-[#B86924] dark:text-[#E6C387] shrink-0 mt-0.5" />
+        <AlertCircle className="w-4 h-4 text-ochre  shrink-0 mt-0.5" />
         <div className="space-y-1">
           <h2 id="simulator-scope-heading" className="font-semibold text-ink">演習を利用するときの注意</h2>
           <p className="leading-relaxed">

@@ -62,12 +62,12 @@ export default function SimulatorPage() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
       {/* パンくずリスト */}
-      <nav className="flex items-center gap-2 text-xs text-[#737C77] dark:text-[#8899A6]">
+      <nav className="flex items-center gap-2 text-xs text-fog ">
         <Link href="/" className="hover:text-[#1E3D34] dark:hover:text-[#74BA9E] transition-colors">
           ホーム
         </Link>
         <span>/</span>
-        <span className="text-[#232826] dark:text-[#FAF8F5] font-semibold">
+        <span className="text-coal  font-semibold">
           弁証演習
         </span>
       </nav>

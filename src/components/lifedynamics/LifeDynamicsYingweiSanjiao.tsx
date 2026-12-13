@@ -10,15 +10,15 @@ export default function LifeDynamicsYingweiSanjiao() {
   const [isNight, setIsNight] = useState<boolean>(false);
 
   return (
-    <figure className="my-8 bg-[#FFFFFF] dark:bg-[#17212A] rounded-3xl border border-[#E5DEC9] dark:border-[#2A3B4A] p-6 sm:p-8 shadow-sm transition-colors overflow-hidden">
+    <figure className="my-8 bg-snow  rounded-3xl border border-linen  p-6 sm:p-8 shadow-sm transition-colors overflow-hidden">
       {/* ヘッダー */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-[#F2ECE0] dark:border-[#22303D] pb-4 mb-6">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-linen-pale  pb-4 mb-6">
         <div>
-          <span className="text-[11px] font-bold text-[#1E3D34] dark:text-[#74BA9E] uppercase tracking-wider flex items-center gap-1.5">
-            <Sparkles className="w-3.5 h-3.5 text-[#B86924] dark:text-[#E6C387]" />
+          <span className="text-[11px] font-bold text-pine  uppercase tracking-wider flex items-center gap-1.5">
+            <Sparkles className="w-3.5 h-3.5 text-ochre " />
             <span>画像解説②：営衛二重循環＆三焦リレー模式図</span>
           </span>
-          <h4 className="font-serif font-bold text-lg sm:text-xl text-[#232826] dark:text-[#FAF8F5] mt-1">
+          <h4 className="font-serif font-bold text-lg sm:text-xl text-coal  mt-1">
             内を養う「営気」と外を守る「衛気」── 三焦空間を貫く生体ハイウェイ
           </h4>
         </div>
@@ -39,7 +39,7 @@ export default function LifeDynamicsYingweiSanjiao() {
           </button>
 
           {/* ビューモードタブ */}
-          <div className="flex items-center gap-1 bg-[#FAF8F5] dark:bg-[#121920] p-1 rounded-xl border border-[#E8E1D1] dark:border-[#2A3B4A] text-xs">
+          <div className="flex items-center gap-1 bg-paper  p-1 rounded-xl border border-[#E8E1D1] dark:border-[#2A3B4A] text-xs">
             <button
               onClick={() => setViewMode("both")}
               className={`px-2.5 py-1 rounded-lg font-bold transition-all ${
@@ -77,7 +77,7 @@ export default function LifeDynamicsYingweiSanjiao() {
       </div>
 
       {/* メインダイアグラム（人体模式図 ＆ 三焦3分割） */}
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 bg-[#FAF8F5] dark:bg-[#121920] rounded-2xl border border-[#E8E1D1] dark:border-[#22303D] p-5 sm:p-6 mb-6">
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 bg-paper  rounded-2xl border border-linen-soft  p-5 sm:p-6 mb-6">
         {/* 左側：人体三焦模式図SVG */}
         <div className="lg:col-span-6 flex flex-col items-center justify-center">
           <div className="relative w-full max-w-[340px] aspect-[1/1.2]">
@@ -226,7 +226,7 @@ export default function LifeDynamicsYingweiSanjiao() {
         {/* 右側：営気・衛気・三焦の機能対比カード */}
         <div className="lg:col-span-6 space-y-3.5">
           {/* 営気 vs 衛気 */}
-          <div className="bg-white dark:bg-[#17212A] p-4 rounded-xl border border-[#E5DEC9] dark:border-[#2A3B4A]">
+          <div className="bg-white dark:bg-[#17212A] p-4 rounded-xl border border-linen ">
             <div className="flex items-center justify-between mb-2">
               <span className="font-bold text-xs text-[#0288D1] dark:text-[#4FC3F7] flex items-center gap-1.5">
                 <Heart className="w-3.5 h-3.5" />
@@ -241,7 +241,7 @@ export default function LifeDynamicsYingweiSanjiao() {
             </p>
           </div>
 
-          <div className="bg-white dark:bg-[#17212A] p-4 rounded-xl border border-[#E5DEC9] dark:border-[#2A3B4A]">
+          <div className="bg-white dark:bg-[#17212A] p-4 rounded-xl border border-linen ">
             <div className="flex items-center justify-between mb-2">
               <span className="font-bold text-xs text-[#D32F2F] dark:text-[#EF5350] flex items-center gap-1.5">
                 <Shield className="w-3.5 h-3.5" />
@@ -257,8 +257,8 @@ export default function LifeDynamicsYingweiSanjiao() {
           </div>
 
           {/* 三焦空間リレー */}
-          <div className="bg-white dark:bg-[#17212A] p-4 rounded-xl border border-[#E5DEC9] dark:border-[#2A3B4A]">
-            <div className="font-bold text-xs text-[#1E3D34] dark:text-[#74BA9E] mb-2 flex items-center gap-1.5">
+          <div className="bg-white dark:bg-[#17212A] p-4 rounded-xl border border-linen ">
+            <div className="font-bold text-xs text-pine  mb-2 flex items-center gap-1.5">
               <Layers className="w-3.5 h-3.5" />
               三焦（さんしょう）の空間リレー機能
             </div>
@@ -268,7 +268,7 @@ export default function LifeDynamicsYingweiSanjiao() {
                   上焦
                 </span>
                 <span className="text-[#59615D] dark:text-[#96A6B2]">
-                  <strong className="text-[#232826] dark:text-[#FAF8F5]">「霧露の如し」</strong>（心・肺）：気の宣発と通降。衛気と水分を全身へ均一に散布するスプリンクラー。
+                  <strong className="text-coal ">「霧露の如し」</strong>（心・肺）：気の宣発と通降。衛気と水分を全身へ均一に散布するスプリンクラー。
                 </span>
               </div>
               <div className="flex items-start gap-2">
@@ -276,7 +276,7 @@ export default function LifeDynamicsYingweiSanjiao() {
                   中焦
                 </span>
                 <span className="text-[#59615D] dark:text-[#96A6B2]">
-                  <strong className="text-[#232826] dark:text-[#FAF8F5]">「沢の如し」</strong>（脾・胃）：消化発酵（腐熟）と精微抽出。営気と血を生み出す変換工場（後天の本）。
+                  <strong className="text-coal ">「沢の如し」</strong>（脾・胃）：消化発酵（腐熟）と精微抽出。営気と血を生み出す変換工場（後天の本）。
                 </span>
               </div>
               <div className="flex items-start gap-2">
@@ -284,7 +284,7 @@ export default function LifeDynamicsYingweiSanjiao() {
                   下焦
                 </span>
                 <span className="text-[#59615D] dark:text-[#96A6B2]">
-                  <strong className="text-[#232826] dark:text-[#FAF8F5]">「瀆（どぶ）の如し」</strong>（腎・膀胱・大小腸）：清濁分離。不要な水分と宿便を排出し、根源の精を貯蔵する。
+                  <strong className="text-coal ">「瀆（どぶ）の如し」</strong>（腎・膀胱・大小腸）：清濁分離。不要な水分と宿便を排出し、根源の精を貯蔵する。
                 </span>
               </div>
             </div>

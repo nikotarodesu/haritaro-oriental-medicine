@@ -7,21 +7,21 @@ export default function LifeDynamicsAncientModern() {
   const [selectedEra, setSelectedEra] = useState<"ancient" | "modern">("modern");
 
   return (
-    <figure className="my-8 bg-[#FFFFFF] dark:bg-[#17212A] rounded-3xl border border-[#E5DEC9] dark:border-[#2A3B4A] p-6 sm:p-8 shadow-sm transition-colors overflow-hidden">
+    <figure className="my-8 bg-snow  rounded-3xl border border-linen  p-6 sm:p-8 shadow-sm transition-colors overflow-hidden">
       {/* ヘッダー */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-[#F2ECE0] dark:border-[#22303D] pb-4 mb-6">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-linen-pale  pb-4 mb-6">
         <div>
-          <span className="text-[11px] font-bold text-[#1E3D34] dark:text-[#74BA9E] uppercase tracking-wider flex items-center gap-1.5">
-            <Sparkles className="w-3.5 h-3.5 text-[#B86924] dark:text-[#E6C387]" />
+          <span className="text-[11px] font-bold text-pine  uppercase tracking-wider flex items-center gap-1.5">
+            <Sparkles className="w-3.5 h-3.5 text-ochre " />
             <span>画像解説⑥：古代病理 vs 現代病理の構造比較</span>
           </span>
-          <h4 className="font-serif font-bold text-lg sm:text-xl text-[#232826] dark:text-[#FAF8F5] mt-1">
+          <h4 className="font-serif font-bold text-lg sm:text-xl text-coal  mt-1">
             外邪の直進侵入から「虚実挟雑・ミルフィーユ構造」へ ── 時代が生んだ病理の変容
           </h4>
         </div>
 
         {/* 時代切り替えタブ */}
-        <div className="flex items-center gap-1.5 bg-[#FAF8F5] dark:bg-[#121920] p-1.5 rounded-2xl border border-[#E8E1D1] dark:border-[#2A3B4A]">
+        <div className="flex items-center gap-1.5 bg-paper  p-1.5 rounded-2xl border border-[#E8E1D1] dark:border-[#2A3B4A]">
           <button
             onClick={() => setSelectedEra("ancient")}
             className={`px-3 py-1.5 rounded-xl font-bold text-xs transition-all flex items-center gap-1.5 ${
@@ -54,14 +54,14 @@ export default function LifeDynamicsAncientModern() {
           onClick={() => setSelectedEra("ancient")}
           className={`cursor-pointer rounded-2xl p-5 border-2 transition-all ${
             selectedEra === "ancient"
-              ? "bg-[#FAF8F5] dark:bg-[#121920] border-[#546E7A] shadow-sm"
-              : "bg-white dark:bg-[#17212A] border-[#E8E1D1] dark:border-[#22303D] opacity-75 hover:opacity-100"
+              ? "bg-paper  border-[#546E7A] shadow-sm"
+              : "bg-white dark:bg-[#17212A] border-linen-soft  opacity-75 hover:opacity-100"
           }`}
         >
           <div className="flex items-center justify-between mb-3 border-b border-[#EAE4D5] dark:border-[#22303D] pb-2">
             <div className="flex items-center gap-2">
               <span className="w-2.5 h-2.5 rounded-full bg-[#546E7A]" />
-              <h5 className="font-bold text-sm sm:text-base text-[#232826] dark:text-[#FAF8F5]">
+              <h5 className="font-bold text-sm sm:text-base text-coal ">
                 古代病理：外邪の「単線侵入」モデル
               </h5>
             </div>
@@ -75,8 +75,8 @@ export default function LifeDynamicsAncientModern() {
           </p>
 
           {/* 単線侵入フローSVG */}
-          <div className="p-3 bg-white dark:bg-[#17212A] rounded-xl border border-[#E5DEC9] dark:border-[#2A3B4A] mb-3">
-            <div className="text-[10px] font-bold text-[#8C9691] dark:text-[#64748B] mb-2">
+          <div className="p-3 bg-white dark:bg-[#17212A] rounded-xl border border-linen  mb-3">
+            <div className="text-[10px] font-bold text-ash  mb-2">
               三陽三陰の深度侵入ルート
             </div>
             <div className="flex items-center justify-between text-center text-xs">
@@ -109,18 +109,18 @@ export default function LifeDynamicsAncientModern() {
           onClick={() => setSelectedEra("modern")}
           className={`cursor-pointer rounded-2xl p-5 border-2 transition-all ${
             selectedEra === "modern"
-              ? "bg-[#FAF8F5] dark:bg-[#121920] border-[#1E3D34] dark:border-[#74BA9E] shadow-sm"
-              : "bg-white dark:bg-[#17212A] border-[#E8E1D1] dark:border-[#22303D] opacity-75 hover:opacity-100"
+              ? "bg-paper  border-[#1E3D34] dark:border-[#74BA9E] shadow-sm"
+              : "bg-white dark:bg-[#17212A] border-linen-soft  opacity-75 hover:opacity-100"
           }`}
         >
           <div className="flex items-center justify-between mb-3 border-b border-[#EAE4D5] dark:border-[#22303D] pb-2">
             <div className="flex items-center gap-2">
               <span className="w-2.5 h-2.5 rounded-full bg-[#1E3D34] dark:bg-[#74BA9E]" />
-              <h5 className="font-bold text-sm sm:text-base text-[#232826] dark:text-[#FAF8F5]">
+              <h5 className="font-bold text-sm sm:text-base text-coal ">
                 現代病理：虚実挟雑の「ミルフィーユ複合」モデル
               </h5>
             </div>
-            <span className="text-[10px] px-2 py-0.5 rounded bg-[#EBF3EF] dark:bg-[#1E3D34]/30 text-[#1E3D34] dark:text-[#74BA9E] font-bold">
+            <span className="text-[10px] px-2 py-0.5 rounded bg-[#EBF3EF] dark:bg-[#1E3D34]/30 text-pine  font-bold">
               内傷・自律神経失調
             </span>
           </div>
@@ -130,7 +130,7 @@ export default function LifeDynamicsAncientModern() {
           </p>
 
           {/* ミルフィーユ重層構造SVG */}
-          <div className="p-3 bg-white dark:bg-[#17212A] rounded-xl border border-[#E5DEC9] dark:border-[#2A3B4A] mb-3 space-y-1.5 text-xs">
+          <div className="p-3 bg-white dark:bg-[#17212A] rounded-xl border border-linen  mb-3 space-y-1.5 text-xs">
             <div className="p-1.5 rounded bg-[#FFEBEE] border border-[#FFCDD2] text-[#C62828] font-bold text-center">
               最表層【標実】：局所の激痛・偏頭痛・高血圧・肩こり（実邪）
             </div>
@@ -151,10 +151,10 @@ export default function LifeDynamicsAncientModern() {
       </div>
 
       {/* 臨床的アドバイスコールアウト */}
-      <div className="bg-[#FAF8F5] dark:bg-[#121920] rounded-2xl border border-[#E8E1D1] dark:border-[#22303D] p-4 text-xs leading-relaxed flex items-start gap-3">
+      <div className="bg-paper  rounded-2xl border border-linen-soft  p-4 text-xs leading-relaxed flex items-start gap-3">
         <AlertTriangle className="w-4 h-4 text-[#B86924] shrink-0 mt-0.5" />
         <p className="text-[#59615D] dark:text-[#CBD5E1]">
-          <strong className="text-[#232826] dark:text-[#FAF8F5]">現代臨床の鉄則：</strong>
+          <strong className="text-coal ">現代臨床の鉄則：</strong>
           現代人を古典の公式通りに「強い瀉法（解熱鎮痛剤の乱用や激しい整体）」だけで治療すると、最深部の本虚（腎精・脾気）が吹き飛んで寝たきり状態に陥ります。痛みを緩解させる（疏通）と同時に、胃腸とお腹を温めて充電する（扶正）という「二重の配穴」が不可欠です。
         </p>
       </div>

@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useMemo } from "react";
 import { ChevronRight } from "lucide-react";
 import { groupSymptomDirectory } from "./directoryEntries";
+import { URGENT_SYMPTOM_NOTES } from "@/data/tsubo/atlas/traditionalSymptomIndex";
 import styles from "./symptom-atlas.module.css";
 
 export type ConsolidatedSymptomEntry = {
@@ -21,10 +22,7 @@ export type ConsolidatedSymptomEntry = {
   };
 };
 
-// 専用ページにあった受診を急ぐ症状の注意は、統合後も節の中に残す。
-const URGENT_NOTES: Readonly<Partial<Record<string, string>>> = {
-  "chest-tightness": "急に息が苦しくなったり、胸の中央を締め付けるような痛みが2〜3分続いたりするときは、119番に連絡してください。",
-};
+// 専用ページにあった受診を急ぐ症状の注意は、統合後も節の中に残す。文面は URGENT_SYMPTOM_NOTES で一元管理。
 
 export default function ConsolidatedSymptoms({ symptoms }: { symptoms: readonly ConsolidatedSymptomEntry[] }) {
   const bySlug = useMemo(() => new Map(symptoms.map(symptom => [symptom.slug, symptom])), [symptoms]);
@@ -48,9 +46,9 @@ export default function ConsolidatedSymptoms({ symptoms }: { symptoms: readonly 
             return (
               <details key={symptom.slug} id={`symptom-${symptom.slug}`} className="atlas-disclosure">
                 <summary>{symptom.label}<small>1穴</small></summary>
-                {URGENT_NOTES[symptom.slug] && (
+                {URGENT_SYMPTOM_NOTES[symptom.slug] && (
                   <aside className="atlas-caution-priority" aria-label="受診を急ぐ症状">
-                    <p>{URGENT_NOTES[symptom.slug]}</p>
+                    <p>{URGENT_SYMPTOM_NOTES[symptom.slug]}</p>
                     <a className="atlas-source-link" href="https://kakarikata.mhlw.go.jp/kakaritsuke/urgency.html">厚生労働省「こんな時は迷わず119へ」</a>
                   </aside>
                 )}

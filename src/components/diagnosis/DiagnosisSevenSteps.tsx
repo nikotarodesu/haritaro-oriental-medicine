@@ -85,15 +85,15 @@ export default function DiagnosisSevenSteps() {
   const Icon = current.icon;
 
   return (
-    <figure className="my-8 bg-[#FFFFFF] dark:bg-[#17212A] rounded-3xl border border-[#E5DEC9] dark:border-[#2A3B4A] p-6 sm:p-8 shadow-sm transition-colors overflow-hidden">
+    <figure className="my-8 bg-snow  rounded-3xl border border-linen  p-6 sm:p-8 shadow-sm transition-colors overflow-hidden">
       {/* ヘッダー */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-[#F2ECE0] dark:border-[#22303D] pb-4 mb-6">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-linen-pale  pb-4 mb-6">
         <div>
-          <span className="text-[11px] font-bold text-[#1E3D34] dark:text-[#74BA9E] uppercase tracking-wider flex items-center gap-1.5">
-            <Sparkles className="w-3.5 h-3.5 text-[#B86924] dark:text-[#E6C387]" />
+          <span className="text-[11px] font-bold text-pine  uppercase tracking-wider flex items-center gap-1.5">
+            <Sparkles className="w-3.5 h-3.5 text-ochre " />
             <span>画像解説②：診断フロー7ステップ・タイムラインチャート（7-Step Clinical Diagnostic Protocol）</span>
           </span>
-          <h4 className="font-serif font-bold text-lg sm:text-xl text-[#232826] dark:text-[#FAF8F5] mt-1">
+          <h4 className="font-serif font-bold text-lg sm:text-xl text-coal  mt-1">
             ドアが開いた瞬間から治療方針の宣言まで ── 臨床のブレをゼロにする標準プロトコル
           </h4>
         </div>
@@ -113,16 +113,16 @@ export default function DiagnosisSevenSteps() {
               className={`p-2.5 rounded-xl border text-left transition-all flex flex-col justify-between ${
                 isSelected
                   ? "bg-[#1E3D34] text-white border-[#1E3D34] shadow-sm scale-105"
-                  : "bg-[#FAF8F5] dark:bg-[#121920] border-[#E8E1D1] dark:border-[#22303D] opacity-75 hover:opacity-100"
+                  : "bg-paper  border-linen-soft  opacity-75 hover:opacity-100"
               }`}
             >
               <div className="flex items-center justify-between mb-1">
-                <span className={`text-[10px] font-mono font-bold ${isSelected ? "text-[#A5D6A7]" : "text-[#8C9691] dark:text-[#64748B]"}`}>
+                <span className={`text-[10px] font-mono font-bold ${isSelected ? "text-[#A5D6A7]" : "text-ash "}`}>
                   STEP 0{s.step}
                 </span>
                 {isSelected && <span className="w-1.5 h-1.5 rounded-full bg-[#FFA000]" />}
               </div>
-              <div className={`text-xs font-bold ${isSelected ? "text-white" : "text-[#232826] dark:text-[#FAF8F5]"}`}>
+              <div className={`text-xs font-bold ${isSelected ? "text-white" : "text-coal "}`}>
                 {s.name}
               </div>
             </button>
@@ -131,30 +131,30 @@ export default function DiagnosisSevenSteps() {
       </div>
 
       {/* 選択されたステップの詳細カード */}
-      <div className="bg-[#FAF8F5] dark:bg-[#121920] rounded-2xl border border-[#E8E1D1] dark:border-[#22303D] p-5 sm:p-7 space-y-4">
+      <div className="bg-paper  rounded-2xl border border-linen-soft  p-5 sm:p-7 space-y-4">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-[#EAE4D5] dark:border-[#22303D] pb-3">
           <div className="flex items-center gap-3">
             <div className="w-9 h-9 rounded-xl bg-[#1E3D34] text-white flex items-center justify-center shrink-0">
               <Icon className="w-5 h-5" />
             </div>
             <div>
-              <span className="text-[10px] font-mono font-bold text-[#8C9691] dark:text-[#64748B]">
+              <span className="text-[10px] font-mono font-bold text-ash ">
                 STEP 0{current.step} / 07
               </span>
-              <h5 className="font-bold text-base sm:text-lg text-[#232826] dark:text-[#FAF8F5]">
+              <h5 className="font-bold text-base sm:text-lg text-coal ">
                 {current.name}
               </h5>
             </div>
           </div>
-          <span className="text-xs font-bold px-3 py-1 rounded-full bg-white dark:bg-[#17212A] border border-[#E5DEC9] dark:border-[#2A3B4A] text-[#1E3D34] dark:text-[#74BA9E]">
+          <span className="text-xs font-bold px-3 py-1 rounded-full bg-white dark:bg-[#17212A] border border-linen  text-pine ">
             判断の核心：{current.coreJudgment}
           </span>
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
           {/* 主なアクション */}
-          <div className="bg-white dark:bg-[#17212A] p-4 rounded-xl border border-[#E5DEC9] dark:border-[#2A3B4A]">
-            <span className="font-bold text-[#1E3D34] dark:text-[#74BA9E] block mb-1.5">
+          <div className="bg-white dark:bg-[#17212A] p-4 rounded-xl border border-linen ">
+            <span className="font-bold text-pine  block mb-1.5">
               実施する主なアクション：
             </span>
             <p className="text-[#3E4541] dark:text-[#CBD5E1] leading-relaxed">
@@ -163,8 +163,8 @@ export default function DiagnosisSevenSteps() {
           </div>
 
           {/* 臨床的詳細 */}
-          <div className="bg-white dark:bg-[#17212A] p-4 rounded-xl border border-[#E5DEC9] dark:border-[#2A3B4A]">
-            <span className="font-bold text-[#B86924] dark:text-[#E6C387] block mb-1.5">
+          <div className="bg-white dark:bg-[#17212A] p-4 rounded-xl border border-linen ">
+            <span className="font-bold text-ochre  block mb-1.5">
               プロフェッショナルの思考回路：
             </span>
             <p className="text-[#3E4541] dark:text-[#CBD5E1] leading-relaxed">

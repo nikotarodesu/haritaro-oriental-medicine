@@ -15,8 +15,8 @@ export default function PracticeGrandMasterMap({ onNextLecture }: Props) {
   if (!current) return null;
 
   return (
-    <figure className="my-8 rounded-3xl border border-[#E5DEC9] bg-white p-6 text-[#232826] shadow-sm dark:border-[#2A3B4A] dark:bg-[#17212A] dark:text-[#FAF8F5] sm:p-8">
-      <figcaption className="space-y-2 border-b border-[#E5DEC9] pb-4 dark:border-[#2A3B4A]">
+    <figure className="my-8 rounded-3xl border border-linen bg-white p-6 text-coal shadow-sm  dark:bg-[#17212A]  sm:p-8">
+      <figcaption className="space-y-2 border-b border-linen pb-4 ">
         <span className="flex items-center gap-2 text-sm font-semibold text-[#184F49] dark:text-[#9CCBBC]"><BookOpen className="h-4 w-4" aria-hidden="true" />体系学習の振り返り</span>
         <span className="block font-serif text-xl font-bold">全{CURRICULUM_CHAPTERS_META.length}章のつながりを確かめる</span>
       </figcaption>
@@ -26,7 +26,7 @@ export default function PracticeGrandMasterMap({ onNextLecture }: Props) {
         {CURRICULUM_CHAPTERS_META.map((chapter) => {
           const isSelected = chapter.seriesId === current.seriesId;
           return (
-            <button key={chapter.id} type="button" onClick={() => setSelectedSeries(chapter.seriesId)} aria-pressed={isSelected} aria-controls="curriculum-reflection-detail" className={`min-h-11 rounded-xl border p-3 text-left focus-visible:outline-2 focus-visible:outline-offset-4 ${isSelected ? "border-[#184F49] bg-[#184F49] text-white" : "border-[#E5DEC9] bg-[#FAF8F5] hover:bg-[#F2ECE0] dark:border-[#2A3B4A] dark:bg-[#121920] dark:hover:bg-[#22303D]"}`}>
+            <button key={chapter.id} type="button" onClick={() => setSelectedSeries(chapter.seriesId)} aria-pressed={isSelected} aria-controls="curriculum-reflection-detail" className={`min-h-11 rounded-xl border p-3 text-left focus-visible:outline-2 focus-visible:outline-offset-4 ${isSelected ? "border-[#184F49] bg-[#184F49] text-white" : "border-linen bg-paper hover:bg-[#F2ECE0]   dark:hover:bg-[#22303D]"}`}>
               <span className="block text-xs">第{chapter.chapterNumber}章・{chapter.plannedLessons}講</span>
               <span className="mt-1 block text-sm font-semibold">{chapter.shortTitle}</span>
             </button>
@@ -34,7 +34,7 @@ export default function PracticeGrandMasterMap({ onNextLecture }: Props) {
         })}
       </div>
 
-      <div id="curriculum-reflection-detail" className="mt-5 space-y-3 rounded-xl border border-[#E5DEC9] bg-[#FAF8F5] p-5 dark:border-[#2A3B4A] dark:bg-[#121920]" aria-live="polite" aria-atomic="true">
+      <div id="curriculum-reflection-detail" className="mt-5 space-y-3 rounded-xl border border-linen bg-paper p-5  " aria-live="polite" aria-atomic="true">
         <h4 className="text-lg font-bold">{current.title}</h4>
         <p className="font-semibold">{current.lead}</p>
         <p className="text-base leading-relaxed">{current.description}</p>

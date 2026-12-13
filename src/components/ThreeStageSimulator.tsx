@@ -589,7 +589,7 @@ export default function ThreeStageSimulator() {
         className="clinical-exercise-surface clinical-exercise-conditions scroll-mt-24 space-y-5 sm:space-y-6 transition-colors"
       >
         {/* 上部ヘッダー（タイトル重複排除・状態バッジ・症例選択） */}
-        <div className="border-b border-[#F2ECE0] dark:border-[#22303D] pb-4 sm:pb-5 space-y-2">
+        <div className="border-b border-linen-pale  pb-4 sm:pb-5 space-y-2">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <div className="flex items-center gap-2">
               <span className="w-2.5 h-2.5 rounded-full bg-[#1E3D34] dark:bg-[#74BA9E]" />
@@ -599,7 +599,7 @@ export default function ThreeStageSimulator() {
             </div>
 
             <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-panel-selected text-accent text-sm font-bold border border-frame">
-              <Sparkles className="w-3.5 h-3.5 text-[#B86924] dark:text-[#E6C387]" />
+              <Sparkles className="w-3.5 h-3.5 text-ochre " />
               <span>3つの分類から条件を選ぶ</span>
             </span>
           </div>
@@ -635,7 +635,7 @@ export default function ThreeStageSimulator() {
             <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
               {/* ① 深浅: 表 vs 裏 */}
               <div className="clinical-exercise-fieldgroup space-y-2">
-                <span className="text-sm sm:text-sm font-bold text-[#404743] dark:text-[#C5D2DB] block">
+                <span className="text-sm sm:text-sm font-bold text-moss  block">
                   ① 病位の分類（表裏）
                 </span>
                 <div className="grid grid-cols-2 gap-2">
@@ -646,12 +646,12 @@ export default function ThreeStageSimulator() {
                       className={`p-3 sm:p-3.5 rounded-xl border text-left transition-all cursor-pointer ${
                         depth === opt.value
                           ? "bg-panel-selected text-accent border-[#1E3D34] dark:border-[#2B6958] font-bold"
-                          : "bg-[#FFFFFF] dark:bg-[#17212A] text-[#333835] dark:text-[#C5D2DB] border-[#D5CCBC] dark:border-[#2D3E50] hover:bg-[#F2EDE4] dark:hover:bg-[#1E2B36]"
+                          : "bg-snow  text-[#333835] dark:text-[#C5D2DB] border-[#D5CCBC] dark:border-[#2D3E50] hover:bg-[#F2EDE4] dark:hover:bg-[#1E2B36]"
                       }`}
                     >
                       <div className="text-sm sm:text-base font-bold">{opt.label}</div>
                       <div className={`text-sm sm:text-sm mt-0.5 leading-normal ${
-                        depth === opt.value ? "text-white/85" : "text-[#737C77] dark:text-[#8899A6]"
+                        depth === opt.value ? "text-white/85" : "text-fog "
                       }`}>
                         {opt.sub}
                       </div>
@@ -662,7 +662,7 @@ export default function ThreeStageSimulator() {
 
               {/* ② 冷熱: 寒 vs 熱 */}
               <div className="clinical-exercise-fieldgroup space-y-2">
-                <span className="text-sm sm:text-sm font-bold text-[#404743] dark:text-[#C5D2DB] block">
+                <span className="text-sm sm:text-sm font-bold text-moss  block">
                   ② 病理の性質（寒熱）
                 </span>
                 <div className="grid grid-cols-2 gap-2">
@@ -673,12 +673,12 @@ export default function ThreeStageSimulator() {
                       className={`p-3 sm:p-3.5 rounded-xl border text-left transition-all cursor-pointer ${
                         temp === opt.value
                           ? "bg-panel-selected text-accent border-[#1E3D34] dark:border-[#2B6958] font-bold"
-                          : "bg-[#FFFFFF] dark:bg-[#17212A] text-[#333835] dark:text-[#C5D2DB] border-[#D5CCBC] dark:border-[#2D3E50] hover:bg-[#F2EDE4] dark:hover:bg-[#1E2B36]"
+                          : "bg-snow  text-[#333835] dark:text-[#C5D2DB] border-[#D5CCBC] dark:border-[#2D3E50] hover:bg-[#F2EDE4] dark:hover:bg-[#1E2B36]"
                       }`}
                     >
                       <div className="text-sm sm:text-base font-bold">{opt.label}</div>
                       <div className={`text-sm sm:text-sm mt-0.5 leading-normal ${
-                        temp === opt.value ? "text-white/85" : "text-[#737C77] dark:text-[#8899A6]"
+                        temp === opt.value ? "text-white/85" : "text-fog "
                       }`}>
                         {opt.sub}
                       </div>
@@ -689,7 +689,7 @@ export default function ThreeStageSimulator() {
 
               {/* ③ 虚実: 虚 vs 実 */}
               <div className="clinical-exercise-fieldgroup space-y-2">
-                <span className="text-sm sm:text-sm font-bold text-[#404743] dark:text-[#C5D2DB] block">
+                <span className="text-sm sm:text-sm font-bold text-moss  block">
                   ③ 邪正の盛衰（虚実）
                 </span>
                 <div className="grid grid-cols-2 gap-2">
@@ -700,12 +700,12 @@ export default function ThreeStageSimulator() {
                       className={`p-3 sm:p-3.5 rounded-xl border text-left transition-all cursor-pointer ${
                         state === opt.value
                           ? "bg-panel-selected text-accent border-[#1E3D34] dark:border-[#2B6958] font-bold"
-                          : "bg-[#FFFFFF] dark:bg-[#17212A] text-[#333835] dark:text-[#C5D2DB] border-[#D5CCBC] dark:border-[#2D3E50] hover:bg-[#F2EDE4] dark:hover:bg-[#1E2B36]"
+                          : "bg-snow  text-[#333835] dark:text-[#C5D2DB] border-[#D5CCBC] dark:border-[#2D3E50] hover:bg-[#F2EDE4] dark:hover:bg-[#1E2B36]"
                       }`}
                     >
                       <div className="text-sm sm:text-base font-bold">{opt.label}</div>
                       <div className={`text-sm sm:text-sm mt-0.5 leading-normal ${
-                        state === opt.value ? "text-white/85" : "text-[#737C77] dark:text-[#8899A6]"
+                        state === opt.value ? "text-white/85" : "text-fog "
                       }`}>
                         {opt.sub}
                       </div>
@@ -750,7 +750,7 @@ export default function ThreeStageSimulator() {
                 >
                   <div className="text-sm sm:text-base font-bold">{opt.label}</div>
                   <div className={`text-sm sm:text-sm mt-0.5 leading-normal truncate ${
-                    qixueshui === opt.value ? "text-white/85" : "text-[#737C77] dark:text-[#8899A6]"
+                    qixueshui === opt.value ? "text-white/85" : "text-fog "
                   }`}>
                     {opt.sub}
                   </div>
@@ -761,16 +761,16 @@ export default function ThreeStageSimulator() {
             {/* 兼証（挟雑病態の併存・任意選択） */}
             <div className="bg-page p-3 sm:p-4 rounded-xl sm:rounded-2xl border border-[#E8E1D1] dark:border-[#263542] space-y-2.5">
               <div className="flex flex-wrap items-center justify-between gap-1.5">
-                <span className="text-sm sm:text-sm font-bold text-[#404743] dark:text-[#C5D2DB] flex items-center gap-1.5">
-                  <span className="text-[#B86924] dark:text-[#E6C387]">＋</span>
+                <span className="text-sm sm:text-sm font-bold text-moss  flex items-center gap-1.5">
+                  <span className="text-ochre ">＋</span>
                   <span>主な候補と一緒に考える証（兼証）</span>
-                  <span className="text-sm font-normal text-[#737C77] dark:text-[#8899A6]">※任意（主病態と補助的な病態を区別）</span>
+                  <span className="text-sm font-normal text-fog ">※任意（主病態と補助的な病態を区別）</span>
                 </span>
                 {secondaryQixueshui !== "none" && (
                   <button
                     type="button"
                     onClick={() => setSecondaryQixueshui("none")}
-                    className="text-sm font-bold text-[#B86924] dark:text-[#E6C387] hover:underline cursor-pointer"
+                    className="text-sm font-bold text-ochre  hover:underline cursor-pointer"
                   >
                     兼証を解除
                   </button>
@@ -818,7 +818,7 @@ export default function ThreeStageSimulator() {
                   臓腑経絡弁証（局在・病位）
                 </h3>
               </div>
-              <span className="text-sm text-[#737C77] dark:text-[#8899A6]">
+              <span className="text-sm text-fog ">
                 不調がどの臓腑系統に波及しているか
               </span>
             </div>
@@ -836,7 +836,7 @@ export default function ThreeStageSimulator() {
                 >
                   <div className="text-sm sm:text-base font-bold">{opt.label}</div>
                   <div className={`text-sm sm:text-sm mt-0.5 leading-normal truncate ${
-                    zangfu === opt.value ? "text-white/85" : "text-[#737C77] dark:text-[#8899A6]"
+                    zangfu === opt.value ? "text-white/85" : "text-fog "
                   }`}>
                     {opt.sub}
                   </div>
@@ -846,7 +846,7 @@ export default function ThreeStageSimulator() {
           </div>
 
           {/* 所見の照合と複合病態の学習 */}
-            <div className="pt-2 border-t border-[#F2ECE0] dark:border-[#22303D]">
+            <div className="pt-2 border-t border-linen-pale ">
               <button
                 type="button"
                 onClick={() => setIsComplexAccordionOpen(!isComplexAccordionOpen)}
@@ -869,12 +869,12 @@ export default function ThreeStageSimulator() {
                         </span>
                       )}
                     </div>
-                    <p className="text-sm sm:text-sm text-[#737C77] dark:text-[#8899A6] mt-0.5">
+                    <p className="text-sm sm:text-sm text-fog  mt-0.5">
                       顔がほてるのに足が冷える例などを選べます。舌や脈などの所見も加えて、候補を見比べます。
                     </p>
                   </div>
                 </div>
-                <div className="text-[#737C77] dark:text-[#8899A6] ml-2 shrink-0">
+                <div className="text-fog  ml-2 shrink-0">
                   {isComplexAccordionOpen ? <ChevronUp className="w-5 h-5" /> : <ChevronDown className="w-5 h-5" />}
                 </div>
               </button>
@@ -886,13 +886,13 @@ export default function ThreeStageSimulator() {
                   <div className="space-y-2">
                     <div className="flex items-center justify-between">
                       <span className="text-sm sm:text-sm font-bold text-accent flex items-center gap-1.5">
-                        <Sparkles className="w-4 h-4 text-[#B86924] dark:text-[#E6C387]" />
+                        <Sparkles className="w-4 h-4 text-ochre " />
                         <span>所見が重なる例を選ぶ</span>
                       </span>
                       {complexState !== "none" && (
                         <button
                           onClick={() => handleUpdate({ complexState: "none" })}
-                          className="text-sm text-[#B86924] dark:text-[#E6C387] font-semibold hover:underline cursor-pointer"
+                          className="text-sm text-ochre  font-semibold hover:underline cursor-pointer"
                         >
                           標準（二択モード）に戻す ↺
                         </button>
@@ -913,13 +913,13 @@ export default function ThreeStageSimulator() {
                           <div className="flex items-center justify-between">
                             <span className="text-sm font-bold">{cOpt.label}</span>
                             <span className={`text-sm px-2 py-0.5 rounded ${
-                              complexState === cOpt.value ? "bg-white/20 text-white" : "bg-page text-[#737C77] dark:text-[#8899A6]"
+                              complexState === cOpt.value ? "bg-white/20 text-white" : "bg-page text-fog "
                             }`}>
                               {cOpt.category}
                             </span>
                           </div>
                           <p className={`text-sm mt-1 leading-relaxed ${
-                            complexState === cOpt.value ? "text-white/85" : "text-[#737C77] dark:text-[#8899A6]"
+                            complexState === cOpt.value ? "text-white/85" : "text-fog "
                           }`}>
                             {cOpt.summary}
                           </p>
@@ -932,10 +932,10 @@ export default function ThreeStageSimulator() {
                   <div className="space-y-3 pt-3 border-t border-[#E8E1D1] dark:border-[#263542]">
                     <div>
                       <span className="text-sm sm:text-sm font-bold text-accent flex items-center gap-1.5">
-                        <Stethoscope className="w-4 h-4 text-[#B86924] dark:text-[#E6C387]" />
+                        <Stethoscope className="w-4 h-4 text-ochre " />
                         <span>四診で確認したことを選ぶ</span>
                       </span>
-                      <p className="text-sm text-[#737C77] dark:text-[#8899A6] mt-0.5">
+                      <p className="text-sm text-fog  mt-0.5">
                         選んだ寒熱・虚実と合わせて、どの所見が候補に合うかを確かめます。
                       </p>
                     </div>
@@ -943,7 +943,7 @@ export default function ThreeStageSimulator() {
                     <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5">
                       {/* 按診 */}
                       <div className="bg-panel p-3 rounded-xl border border-frame space-y-1.5">
-                        <span className="text-sm font-bold text-[#404743] dark:text-[#C5D2DB] block">
+                        <span className="text-sm font-bold text-moss  block">
                           ① 押圧反応（按診）
                         </span>
                         <div className="space-y-1">
@@ -954,7 +954,7 @@ export default function ThreeStageSimulator() {
                               className={`w-full text-left px-2.5 py-1.5 rounded-lg text-sm transition-all cursor-pointer ${
                                 fourExams.palpation === p.value
                                   ? "bg-panel-selected text-accent font-bold"
-                                  : "hover:bg-[#FAF8F5] dark:hover:bg-[#121920] text-[#404743] dark:text-[#C5D2DB]"
+                                  : "hover:bg-[#FAF8F5] dark:hover:bg-[#121920] text-moss "
                               }`}
                             >
                               {p.label}
@@ -965,7 +965,7 @@ export default function ThreeStageSimulator() {
 
                       {/* 温冷 */}
                       <div className="bg-panel p-3 rounded-xl border border-frame space-y-1.5">
-                        <span className="text-sm font-bold text-[#404743] dark:text-[#C5D2DB] block">
+                        <span className="text-sm font-bold text-moss  block">
                           ② 温冷反応（問診）
                         </span>
                         <div className="space-y-1">
@@ -976,7 +976,7 @@ export default function ThreeStageSimulator() {
                               className={`w-full text-left px-2.5 py-1.5 rounded-lg text-sm transition-all cursor-pointer ${
                                 fourExams.tempReaction === t.value
                                   ? "bg-panel-selected text-accent font-bold"
-                                  : "hover:bg-[#FAF8F5] dark:hover:bg-[#121920] text-[#404743] dark:text-[#C5D2DB]"
+                                  : "hover:bg-[#FAF8F5] dark:hover:bg-[#121920] text-moss "
                               }`}
                             >
                               {t.label}
@@ -987,7 +987,7 @@ export default function ThreeStageSimulator() {
 
                       {/* 飲水 */}
                       <div className="bg-panel p-3 rounded-xl border border-frame space-y-1.5">
-                        <span className="text-sm font-bold text-[#404743] dark:text-[#C5D2DB] block">
+                        <span className="text-sm font-bold text-moss  block">
                           ③ 飲水傾向（問診）
                         </span>
                         <div className="space-y-1">
@@ -998,7 +998,7 @@ export default function ThreeStageSimulator() {
                               className={`w-full text-left px-2.5 py-1.5 rounded-lg text-sm transition-all cursor-pointer ${
                                 fourExams.drinking === d.value
                                   ? "bg-panel-selected text-accent font-bold"
-                                  : "hover:bg-[#FAF8F5] dark:hover:bg-[#121920] text-[#404743] dark:text-[#C5D2DB]"
+                                  : "hover:bg-[#FAF8F5] dark:hover:bg-[#121920] text-moss "
                               }`}
                             >
                               {d.label}
@@ -1009,7 +1009,7 @@ export default function ThreeStageSimulator() {
 
                       {/* 舌診 */}
                       <div className="bg-panel p-3 rounded-xl border border-frame space-y-1.5">
-                        <span className="text-sm font-bold text-[#404743] dark:text-[#C5D2DB] block">
+                        <span className="text-sm font-bold text-moss  block">
                           ④ 舌色・舌苔（望診）
                         </span>
                         <div className="space-y-1">
@@ -1020,7 +1020,7 @@ export default function ThreeStageSimulator() {
                               className={`w-full text-left px-2.5 py-1.5 rounded-lg text-sm transition-all cursor-pointer ${
                                 fourExams.tongue === tg.value
                                   ? "bg-panel-selected text-accent font-bold"
-                                  : "hover:bg-[#FAF8F5] dark:hover:bg-[#121920] text-[#404743] dark:text-[#C5D2DB]"
+                                  : "hover:bg-[#FAF8F5] dark:hover:bg-[#121920] text-moss "
                               }`}
                             >
                               {tg.label}
@@ -1087,9 +1087,9 @@ export default function ThreeStageSimulator() {
         {/* 条件変更時の差分通知バナー（変更時のみ1〜2行で簡潔表示） */}
         {changeNotice && (
           <div className="p-3 sm:p-4 rounded-xl bg-[#FCF4EB] dark:bg-[#261E16] border border-[#F2D7B3] dark:border-[#4D331F] flex items-start gap-2.5 text-sm sm:text-sm text-[#404743] dark:text-[#E6EFEA] animate-fadeIn">
-            <Sparkles className="w-4 h-4 text-[#B86924] dark:text-[#E6C387] shrink-0 mt-0.5" />
+            <Sparkles className="w-4 h-4 text-ochre  shrink-0 mt-0.5" />
             <div className="leading-relaxed">
-              <strong className="text-[#B86924] dark:text-[#E6C387] mr-1.5 font-bold">今回変わったこと:</strong>
+              <strong className="text-ochre  mr-1.5 font-bold">今回変わったこと:</strong>
               <span>{changeNotice}</span>
             </div>
           </div>
@@ -1098,17 +1098,17 @@ export default function ThreeStageSimulator() {
         {/* ------------------------------------------------------------ */}
         {/* 【概要エリア（ファーストビュー）】                              */}
         {/* ------------------------------------------------------------ */}
-        <div className="border-b border-[#F2ECE0] dark:border-[#22303D] pb-6 space-y-4">
+        <div className="border-b border-linen-pale  pb-6 space-y-4">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <div className="flex items-center gap-2">
-              <span className="text-sm font-bold text-[#B86924] dark:text-[#E6C387] uppercase tracking-wider">
+              <span className="text-sm font-bold text-ochre  uppercase tracking-wider">
                 選んだ条件から考える候補
               </span>
               <span className={`text-sm px-2.5 py-0.5 rounded-full font-bold ${
                 diagnosis.status === "conflict"
                   ? "bg-[#FDEDEC] dark:bg-[#2A1615] text-[#A83629] dark:text-[#E07971] border border-[#F5C6CB] dark:border-[#52211F]"
                   : diagnosis.status === "suspected"
-                  ? "bg-[#FCF4EB] dark:bg-[#2A2117] text-[#B86924] dark:text-[#E6C387] border border-[#F2D7B3] dark:border-[#4D331F]"
+                  ? "bg-[#FCF4EB] dark:bg-[#2A2117] text-ochre  border border-[#F2D7B3] dark:border-[#4D331F]"
                   : "bg-panel-selected text-accent border border-frame"
               }`}>
                 {diagnosis.statusBadge.label}
@@ -1122,7 +1122,7 @@ export default function ThreeStageSimulator() {
                 className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#FAF8F5] dark:bg-[#152028] border border-[#D5CCBC] dark:border-[#2D3E50] text-accent hover:border-[#1E3D34] text-sm font-bold transition-all"
                 title="3つの教材例で鑑別の視点を確認する"
               >
-                <Scale className="w-3.5 h-3.5 text-[#B86924] dark:text-[#E6C387]" />
+                <Scale className="w-3.5 h-3.5 text-ochre " />
                 <span>似た証の違いを3例で見る</span>
                 <ArrowRight className="w-3 h-3 text-[#59615D] dark:text-[#8899A6]" />
               </a>
@@ -1186,7 +1186,7 @@ export default function ThreeStageSimulator() {
             </p>
           </div>
 
-          <p className="text-sm sm:text-base text-[#404743] dark:text-[#C5D2DB] leading-relaxed">
+          <p className="text-sm sm:text-base text-moss  leading-relaxed">
             {diagnosis.summary}
           </p>
 
@@ -1210,14 +1210,14 @@ export default function ThreeStageSimulator() {
             </div>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-sm sm:text-sm">
               <div className="clinical-exercise-detail">
-                <span className="font-bold text-[#737C77] dark:text-[#8899A6] block text-sm">治則:</span>
+                <span className="font-bold text-fog  block text-sm">治則:</span>
                 <span className="font-bold text-ink text-sm sm:text-base mt-0.5 block">
                   {diagnosis.treatmentPrinciple.rule}
                 </span>
               </div>
               <div className="bg-panel p-3 rounded-lg border border-[#C5DED4] dark:border-[#2A3B4A]">
-                <span className="font-bold text-[#737C77] dark:text-[#8899A6] block text-sm">介入戦略:</span>
-                <span className="text-[#404743] dark:text-[#C5D2DB] text-sm sm:text-sm mt-0.5 block leading-relaxed">
+                <span className="font-bold text-fog  block text-sm">介入戦略:</span>
+                <span className="text-moss  text-sm sm:text-sm mt-0.5 block leading-relaxed">
                   {diagnosis.treatmentPrinciple.strategy}
                 </span>
               </div>
@@ -1241,7 +1241,7 @@ export default function ThreeStageSimulator() {
                       {primaryOpt.pairName}
                     </h5>
                   </div>
-                  <span className="text-sm text-[#737C77] dark:text-[#8899A6]">
+                  <span className="text-sm text-fog ">
                     教材で着目する所見 {primaryOpt.indicationConditions}
                   </span>
                 </div>
@@ -1263,11 +1263,11 @@ export default function ThreeStageSimulator() {
                       <span className="font-serif text-lg font-bold text-ink">
                         {primaryOpt.primaryAcupoint.name}
                       </span>
-                      <span className="text-sm text-[#737C77] dark:text-[#8899A6]">
+                      <span className="text-sm text-fog ">
                         {primaryOpt.primaryAcupoint.meridian}
                       </span>
                     </div>
-                    <p className="text-sm sm:text-sm text-[#404743] dark:text-[#C5D2DB] leading-relaxed">
+                    <p className="text-sm sm:text-sm text-moss  leading-relaxed">
                       {primaryOpt.primaryAcupoint.role}
                     </p>
                     {pTsubo && (
@@ -1281,7 +1281,7 @@ export default function ThreeStageSimulator() {
                         </button>
                         <Link
                           href={`/tsubo/${pTsubo.code.toLowerCase()}`}
-                          className="text-sm text-[#737C77] dark:text-[#8899A6] hover:text-[#1E3D34] dark:hover:text-[#74BA9E] hover:underline flex items-center gap-0.5"
+                          className="text-sm text-fog  hover:text-[#1E3D34] dark:hover:text-[#74BA9E] hover:underline flex items-center gap-0.5"
                         >
                           <span>経穴辞典 ➜</span>
                         </Link>
@@ -1305,25 +1305,25 @@ export default function ThreeStageSimulator() {
                       <span className="font-serif text-lg font-bold text-ink">
                         {primaryOpt.secondaryAcupoint.name}
                       </span>
-                      <span className="text-sm text-[#737C77] dark:text-[#8899A6]">
+                      <span className="text-sm text-fog ">
                         {primaryOpt.secondaryAcupoint.meridian}
                       </span>
                     </div>
-                    <p className="text-sm sm:text-sm text-[#404743] dark:text-[#C5D2DB] leading-relaxed">
+                    <p className="text-sm sm:text-sm text-moss  leading-relaxed">
                       {primaryOpt.secondaryAcupoint.role}
                     </p>
                     {sTsubo && (
                       <div className="flex items-center gap-3 pt-1">
                         <button
                           onClick={() => setModalTsubo(sTsubo)}
-                          className="text-sm text-[#B86924] dark:text-[#E6C387] hover:underline flex items-center gap-1 font-semibold cursor-pointer"
+                          className="text-sm text-ochre  hover:underline flex items-center gap-1 font-semibold cursor-pointer"
                         >
                           <BookOpen className="w-3.5 h-3.5" />
                           <span>位置の目安を見る</span>
                         </button>
                         <Link
                           href={`/tsubo/${sTsubo.code.toLowerCase()}`}
-                          className="text-sm text-[#737C77] dark:text-[#8899A6] hover:text-[#B86924] dark:hover:text-[#E6C387] hover:underline flex items-center gap-0.5"
+                          className="text-sm text-fog  hover:text-[#B86924] dark:hover:text-[#E6C387] hover:underline flex items-center gap-0.5"
                         >
                           <span>経穴辞典 ➜</span>
                         </Link>
@@ -1334,7 +1334,7 @@ export default function ThreeStageSimulator() {
 
                 <div className="p-3 rounded-xl bg-panel border border-frame text-sm sm:text-sm">
                   <strong className="text-accent mr-1.5 font-bold">🎯 この配穴で狙うこと:</strong>
-                  <span className="text-[#404743] dark:text-[#C5D2DB] leading-relaxed">{primaryOpt.intendedEffect}</span>
+                  <span className="text-moss  leading-relaxed">{primaryOpt.intendedEffect}</span>
                 </div>
 
                 {/* 兼証（随証病態）が選択されている場合の複合処方・比率表示 */}
@@ -1349,11 +1349,11 @@ export default function ThreeStageSimulator() {
                           <span className="px-2 py-0.5 rounded text-sm font-bold bg-[#B86924] text-white">
                             随証の配穴例
                           </span>
-                          <span className="text-sm font-bold text-[#B86924] dark:text-[#E6C387]">
+                          <span className="text-sm font-bold text-ochre ">
                             兼証：{secConfig.label} への補佐介入
                           </span>
                         </div>
-                        <span className="text-sm text-[#737C77] dark:text-[#8899A6]">
+                        <span className="text-sm text-fog ">
                           採用の優先順位は、所見・緊急性・体力から検討
                         </span>
                       </div>
@@ -1364,7 +1364,7 @@ export default function ThreeStageSimulator() {
                             <span className="font-serif font-bold text-sm sm:text-base text-ink">
                               {secConfig.pairName}（{secConfig.primary} ＋ {secConfig.secondary}）
                             </span>
-                            <span className="text-sm px-1.5 py-0.2 rounded bg-[#FCF4EB] dark:bg-[#2A2016] text-[#B86924] dark:text-[#E6C387] font-mono font-bold">
+                            <span className="text-sm px-1.5 py-0.2 rounded bg-[#FCF4EB] dark:bg-[#2A2016] text-ochre  font-mono font-bold">
                               {secConfig.role}
                             </span>
                           </div>
@@ -1372,7 +1372,7 @@ export default function ThreeStageSimulator() {
                             {secConfig.desc}
                           </p>
                         </div>
-                        <span className="text-sm font-bold text-[#B86924] dark:text-[#E6C387] bg-[#FCF4EB] dark:bg-[#221811] px-2.5 py-1 rounded-md shrink-0">
+                        <span className="text-sm font-bold text-ochre  bg-[#FCF4EB] dark:bg-[#221811] px-2.5 py-1 rounded-md shrink-0">
                           随証補佐
                         </span>
                       </div>
@@ -1411,11 +1411,11 @@ export default function ThreeStageSimulator() {
         {/* 【詳しい説明エリア（4つの独立折りたたみアコーディオン）】       */}
         {/* ------------------------------------------------------------ */}
         <div className="space-y-4">
-          <div className="flex items-center justify-between border-b border-[#F2ECE0] dark:border-[#22303D] pb-2">
+          <div className="flex items-center justify-between border-b border-linen-pale  pb-2">
             <h4 className="font-serif font-bold text-base sm:text-lg text-ink">
               候補の根拠と不足情報を読む
             </h4>
-            <span className="text-sm text-[#737C77] dark:text-[#8899A6]">
+            <span className="text-sm text-fog ">
               各項目をクリックして展開
             </span>
           </div>
@@ -1437,12 +1437,12 @@ export default function ThreeStageSimulator() {
                   <h5 className="font-serif font-bold text-sm sm:text-base text-ink">
                     ① なぜこの候補と考えたか
                   </h5>
-                  <p className="text-sm text-[#737C77] dark:text-[#8899A6]">
+                  <p className="text-sm text-fog ">
                     入力した所見と、選んだ条件に合わない点
                   </p>
                 </div>
               </div>
-              <div className="text-[#737C77] dark:text-[#8899A6]">
+              <div className="text-fog ">
                 {isReasonOpen ? <ChevronUp className="w-5 h-5" /> : <ChevronDown className="w-5 h-5" />}
               </div>
             </button>
@@ -1457,7 +1457,7 @@ export default function ThreeStageSimulator() {
                     </div>
                     {diagnosis.supportingFindings.length === 0 ? (
                       <p className="text-sm text-muted">四診の所見はまだ入力されていません。表示されている候補は、選んだ分類に基づきます。</p>
-                    ) : <ul className="space-y-2 text-sm sm:text-base text-[#404743] dark:text-[#C5D2DB]">
+                    ) : <ul className="space-y-2 text-sm sm:text-base text-moss ">
                       {diagnosis.supportingFindings.map((finding, i) => (
                         <li key={i} className="flex items-start gap-2 leading-relaxed">
                           <span>{finding}</span>
@@ -1476,7 +1476,7 @@ export default function ThreeStageSimulator() {
                       <AlertCircle className="w-4 h-4" />
                       <span>選んだ条件と合わない点</span>
                     </div>
-                    <ul className="space-y-2 text-sm sm:text-base text-[#404743] dark:text-[#C5D2DB]">
+                    <ul className="space-y-2 text-sm sm:text-base text-moss ">
                       {diagnosis.conflictingFindings.map((conflict, i) => (
                         <li key={i} className="flex items-start gap-2 leading-relaxed">
                           <span className="text-[#A83629] dark:text-[#E07971] font-bold shrink-0 mt-0.5">▲</span>
@@ -1500,19 +1500,19 @@ export default function ThreeStageSimulator() {
               className="w-full flex items-center justify-between p-4 bg-page hover:bg-[#F2EDE4] dark:hover:bg-[#1B2631] transition-colors text-left cursor-pointer"
             >
               <div className="flex items-center gap-2.5">
-                <span className="p-1.5 rounded-lg bg-[#FCF4EB] dark:bg-[#2A2117] text-[#B86924] dark:text-[#E6C387]">
+                <span className="p-1.5 rounded-lg bg-[#FCF4EB] dark:bg-[#2A2117] text-ochre ">
                   <Stethoscope className="w-4 h-4" />
                 </span>
                 <div>
                   <h5 className="font-serif font-bold text-sm sm:text-base text-ink">
                     ② ほかの候補・追加で確認したい所見
                   </h5>
-                  <p className="text-sm text-[#737C77] dark:text-[#8899A6]">
+                  <p className="text-sm text-fog ">
                     候補の鑑別に必要な追加情報と、次に確認する問診事項
                   </p>
                 </div>
               </div>
-              <div className="text-[#737C77] dark:text-[#8899A6]">
+              <div className="text-fog ">
                 {isDifferentialOpen ? <ChevronUp className="w-5 h-5" /> : <ChevronDown className="w-5 h-5" />}
               </div>
             </button>
@@ -1522,12 +1522,12 @@ export default function ThreeStageSimulator() {
                 {/* 鑑別・考慮すべき候補 */}
                 {diagnosis.differentialCandidates.length > 0 && (
                   <div className="space-y-2">
-                    <span className="text-sm sm:text-sm font-bold text-[#737C77] dark:text-[#8899A6] block">
+                    <span className="text-sm sm:text-sm font-bold text-fog  block">
                       鑑別を要する他の病態候補：
                     </span>
                     <div className="flex flex-wrap gap-2">
                       {diagnosis.differentialCandidates.map((cand, i) => (
-                        <span key={i} className="px-3 py-1 rounded-lg bg-page border border-[#E8E1D1] dark:border-[#263542] text-[#404743] dark:text-[#C5D2DB] text-sm sm:text-sm font-medium">
+                        <span key={i} className="px-3 py-1 rounded-lg bg-page border border-[#E8E1D1] dark:border-[#263542] text-moss  text-sm sm:text-sm font-medium">
                           {cand}
                         </span>
                       ))}
@@ -1536,13 +1536,13 @@ export default function ThreeStageSimulator() {
                 )}
 
                 {/* 不足している情報 */}
-                <div className="space-y-2 pt-2 border-t border-[#F2ECE0] dark:border-[#22303D]">
-                  <span className="text-sm sm:text-sm font-bold text-[#737C77] dark:text-[#8899A6] block">
+                <div className="space-y-2 pt-2 border-t border-linen-pale ">
+                  <span className="text-sm sm:text-sm font-bold text-fog  block">
                     確定判断に不足している情報：
                   </span>
                   <div className="flex flex-wrap gap-2">
                     {diagnosis.missingInformation.map((info, i) => (
-                      <span key={i} className="text-sm sm:text-sm px-3 py-1 rounded-lg bg-page border border-frame text-[#404743] dark:text-[#C5D2DB]">
+                      <span key={i} className="text-sm sm:text-sm px-3 py-1 rounded-lg bg-page border border-frame text-moss ">
                         ？ {info}
                       </span>
                     ))}
@@ -1550,7 +1550,7 @@ export default function ThreeStageSimulator() {
                 </div>
 
                 {/* 次に確認する臨床質問 */}
-                <div className="space-y-3 pt-2 border-t border-[#F2ECE0] dark:border-[#22303D]">
+                <div className="space-y-3 pt-2 border-t border-linen-pale ">
                   <span className="text-sm sm:text-sm font-bold text-accent block">
                     患者に確認すべき問診・臨床所見：
                   </span>
@@ -1563,7 +1563,7 @@ export default function ThreeStageSimulator() {
                         <p className="text-sm font-bold text-ink leading-snug">
                           {item.question}
                         </p>
-                        <p className="text-sm text-[#737C77] dark:text-[#8899A6] leading-relaxed">
+                        <p className="text-sm text-fog  leading-relaxed">
                           💡 {item.reason}
                         </p>
                       </div>
@@ -1585,18 +1585,18 @@ export default function ThreeStageSimulator() {
             >
               <div className="flex items-center gap-2.5">
                 <span className="p-1.5 rounded-lg bg-panel-selected text-accent">
-                  <Sparkles className="w-4 h-4 text-[#B86924] dark:text-[#E6C387]" />
+                  <Sparkles className="w-4 h-4 text-ochre " />
                 </span>
                 <div>
                   <h5 className="font-serif font-bold text-sm sm:text-base text-ink">
                     ③ 配穴を詳しく見る
                   </h5>
-                  <p className="text-sm text-[#737C77] dark:text-[#8899A6]">
+                  <p className="text-sm text-fog ">
                     二つの組み合わせと、選んだ理由を比べる
                   </p>
                 </div>
               </div>
-              <div className="text-[#737C77] dark:text-[#8899A6]">
+              <div className="text-fog ">
                 {isAcupointOpen ? <ChevronUp className="w-5 h-5" /> : <ChevronDown className="w-5 h-5" />}
               </div>
             </button>
@@ -1623,7 +1623,7 @@ export default function ThreeStageSimulator() {
                             <span className={`px-2.5 py-0.5 rounded-full text-sm font-bold ${
                               opt.isPrimary
                                 ? "bg-panel-selected text-accent"
-                                : "bg-[#FAF8F5] dark:bg-[#17212A] text-[#B86924] dark:text-[#E6C387] border border-[#B86924]/30"
+                                : "bg-[#FAF8F5] dark:bg-[#17212A] text-ochre  border border-[#B86924]/30"
                             }`}>
                               {opt.isPrimary ? "主配穴" : "代替候補"}
                             </span>
@@ -1632,7 +1632,7 @@ export default function ThreeStageSimulator() {
                             </h5>
                           </div>
 
-                          <span className="text-sm text-[#737C77] dark:text-[#8899A6]">
+                          <span className="text-sm text-fog ">
                             教材で着目する所見 {opt.indicationConditions}
                           </span>
                         </div>
@@ -1655,11 +1655,11 @@ export default function ThreeStageSimulator() {
                               <span className="font-serif text-lg font-bold text-ink">
                                 {opt.primaryAcupoint.name}
                               </span>
-                              <span className="text-sm text-[#737C77] dark:text-[#8899A6]">
+                              <span className="text-sm text-fog ">
                                 {opt.primaryAcupoint.meridian}
                               </span>
                             </div>
-                            <p className="text-sm sm:text-sm text-[#404743] dark:text-[#C5D2DB] leading-relaxed">
+                            <p className="text-sm sm:text-sm text-moss  leading-relaxed">
                               {opt.primaryAcupoint.role}
                             </p>
                             {pTsubo && (
@@ -1673,7 +1673,7 @@ export default function ThreeStageSimulator() {
                                 </button>
                                 <Link
                                   href={`/tsubo/${pTsubo.code.toLowerCase()}`}
-                                  className="text-sm text-[#737C77] dark:text-[#8899A6] hover:text-[#1E3D34] dark:hover:text-[#74BA9E] hover:underline"
+                                  className="text-sm text-fog  hover:text-[#1E3D34] dark:hover:text-[#74BA9E] hover:underline"
                                 >
                                   経穴辞典 ➜
                                 </Link>
@@ -1697,25 +1697,25 @@ export default function ThreeStageSimulator() {
                               <span className="font-serif text-lg font-bold text-ink">
                                 {opt.secondaryAcupoint.name}
                               </span>
-                              <span className="text-sm text-[#737C77] dark:text-[#8899A6]">
+                              <span className="text-sm text-fog ">
                                 {opt.secondaryAcupoint.meridian}
                               </span>
                             </div>
-                            <p className="text-sm sm:text-sm text-[#404743] dark:text-[#C5D2DB] leading-relaxed">
+                            <p className="text-sm sm:text-sm text-moss  leading-relaxed">
                               {opt.secondaryAcupoint.role}
                             </p>
                             {sTsubo && (
                               <div className="flex items-center gap-3 pt-1">
                                 <button
                                   onClick={() => setModalTsubo(sTsubo)}
-                                  className="text-sm text-[#B86924] dark:text-[#E6C387] hover:underline flex items-center gap-1 font-semibold cursor-pointer"
+                                  className="text-sm text-ochre  hover:underline flex items-center gap-1 font-semibold cursor-pointer"
                                 >
                                   <BookOpen className="w-3.5 h-3.5" />
                                   <span>位置の目安を見る</span>
                                 </button>
                                 <Link
                                   href={`/tsubo/${sTsubo.code.toLowerCase()}`}
-                                  className="text-sm text-[#737C77] dark:text-[#8899A6] hover:text-[#B86924] dark:hover:text-[#E6C387] hover:underline"
+                                  className="text-sm text-fog  hover:text-[#B86924] dark:hover:text-[#E6C387] hover:underline"
                                 >
                                   経穴辞典 ➜
                                 </Link>
@@ -1730,25 +1730,25 @@ export default function ThreeStageSimulator() {
                             <span className="font-bold text-accent block text-sm">
                               🎯 この配穴で狙うこと:
                             </span>
-                            <p className="text-[#404743] dark:text-[#C5D2DB] leading-relaxed">
+                            <p className="text-moss  leading-relaxed">
                               {opt.intendedEffect}
                             </p>
                           </div>
 
                           <div className="clinical-exercise-detail space-y-1">
-                            <span className="font-bold text-[#B86924] dark:text-[#E6C387] block text-sm">
+                            <span className="font-bold text-ochre  block text-sm">
                               ⚖️ 別の候補との違い:
                             </span>
-                            <p className="text-[#404743] dark:text-[#C5D2DB] leading-relaxed">
+                            <p className="text-moss  leading-relaxed">
                               {opt.differentialReason}
                             </p>
                           </div>
 
                           <div className="clinical-exercise-detail space-y-1 sm:col-span-2">
-                            <span className="font-bold text-[#737C77] dark:text-[#8899A6] block text-sm">
+                            <span className="font-bold text-fog  block text-sm">
                               🔄 施術後の再評価で確認すること:
                             </span>
-                            <p className="text-[#404743] dark:text-[#C5D2DB] leading-relaxed">
+                            <p className="text-moss  leading-relaxed">
                               {opt.reassessmentPoint}
                             </p>
                           </div>
@@ -1803,12 +1803,12 @@ export default function ThreeStageSimulator() {
                   <h5 className="font-serif font-bold text-sm sm:text-base text-ink">
                     ④ 出典・研究の説明
                   </h5>
-                  <p className="text-sm text-[#737C77] dark:text-[#8899A6]">
+                  <p className="text-sm text-fog ">
                     古典伝統理論、現代医科学研究、WHO標準中医学用語リファレンス
                   </p>
                 </div>
               </div>
-              <div className="text-[#737C77] dark:text-[#8899A6]">
+              <div className="text-fog ">
                 {isEvidenceOpen ? <ChevronUp className="w-5 h-5" /> : <ChevronDown className="w-5 h-5" />}
               </div>
             </button>
@@ -1818,10 +1818,10 @@ export default function ThreeStageSimulator() {
                 {/* エビデンス多層区分 */}
                 {diagnosis.acupointOptions[0] && (
                   <div className="p-4 rounded-xl bg-page border border-divider space-y-2 text-sm sm:text-sm">
-                    <span className="font-bold text-[#737C77] dark:text-[#8899A6] block uppercase tracking-wider text-sm">
+                    <span className="font-bold text-fog  block uppercase tracking-wider text-sm">
                       根拠の多層区分:
                     </span>
-                    <div className="space-y-2 text-[#404743] dark:text-[#C5D2DB]">
+                    <div className="space-y-2 text-moss ">
                       <p className="leading-relaxed">
                         <strong className="text-accent">🏛️ 古典・伝統理論</strong>：{diagnosis.acupointOptions[0].evidenceLevel.classical}
                       </p>
@@ -1829,7 +1829,7 @@ export default function ThreeStageSimulator() {
                         <strong className="text-[#1E2D3D] dark:text-[#7BAAD8]">🔬 現代研究との区別・限界</strong>：{diagnosis.acupointOptions[0].evidenceLevel.modernResearch}
                       </p>
                       <p className="leading-relaxed">
-                        <strong className="text-[#B86924] dark:text-[#E6C387]">💡 著者の臨床的見解・注意事項</strong>：{diagnosis.acupointOptions[0].evidenceLevel.clinicalPerspective}
+                        <strong className="text-ochre ">💡 著者の臨床的見解・注意事項</strong>：{diagnosis.acupointOptions[0].evidenceLevel.clinicalPerspective}
                       </p>
                     </div>
                   </div>
@@ -1847,13 +1847,13 @@ export default function ThreeStageSimulator() {
                     {ACADEMIC_STANDARDS.description}
                   </p>
                   <p className="text-sm leading-relaxed"><a className="underline" href="https://www.who.int/publications/i/item/9290611057" target="_blank" rel="noopener noreferrer">WHO：経穴名称</a> ／ <a className="underline" href="https://www.nccih.nih.gov/health/acupuncture-effectiveness-and-safety" target="_blank" rel="noopener noreferrer">NCCIH：鍼の研究と限界</a></p>
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 pt-1 text-sm text-[#737C77] dark:text-[#8899A6]">
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 pt-1 text-sm text-fog ">
                     <div>
-                      <strong className="block text-[#404743] dark:text-[#C5D2DB]">国際標準用語基準:</strong>
+                      <strong className="block text-moss ">国際標準用語基準:</strong>
                       <span>{ACADEMIC_STANDARDS.whoReference}</span>
                     </div>
                     <div>
-                      <strong className="block text-[#404743] dark:text-[#C5D2DB]">日本標準教科書・古典:</strong>
+                      <strong className="block text-moss ">日本標準教科書・古典:</strong>
                       <span>{ACADEMIC_STANDARDS.textbookReference} / {ACADEMIC_STANDARDS.classics}</span>
                     </div>
                   </div>

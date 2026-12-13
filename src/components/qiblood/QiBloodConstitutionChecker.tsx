@@ -200,21 +200,21 @@ export default function QiBloodConstitutionChecker() {
   const hasAnswers = Object.values(checkedIds).some(Boolean);
 
   return (
-    <figure className="my-8 bg-[#FFFFFF] dark:bg-[#17212A] rounded-3xl border border-[#E5DEC9] dark:border-[#2A3B4A] p-6 sm:p-8 shadow-sm transition-colors overflow-hidden">
+    <figure className="my-8 bg-snow  rounded-3xl border border-linen  p-6 sm:p-8 shadow-sm transition-colors overflow-hidden">
       {/* ヘッダー */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-[#F2ECE0] dark:border-[#22303D] pb-4 mb-6">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-linen-pale  pb-4 mb-6">
         <div>
-          <span className="text-[11px] font-bold text-[#1E3D34] dark:text-[#74BA9E] uppercase tracking-wider flex items-center gap-1.5">
-            <Sparkles className="w-3.5 h-3.5 text-[#B86924] dark:text-[#E6C387]" />
+          <span className="text-[11px] font-bold text-pine  uppercase tracking-wider flex items-center gap-1.5">
+            <Sparkles className="w-3.5 h-3.5 text-ochre " />
             <span>画像解説④：気血水・陰陽の7つの伝統分類を学ぶ</span>
           </span>
-          <h4 className="font-serif font-bold text-lg sm:text-xl text-[#232826] dark:text-[#FAF8F5] mt-1">
+          <h4 className="font-serif font-bold text-lg sm:text-xl text-coal  mt-1">
             選んだ所見から、伝統分類の説明を読み比べる
           </h4>
         </div>
 
         {/* モード切り替えタブ */}
-        <div className="flex items-center gap-1.5 bg-[#FAF8F5] dark:bg-[#121920] p-1.5 rounded-2xl border border-[#E8E1D1] dark:border-[#2A3B4A]">
+        <div className="flex items-center gap-1.5 bg-paper  p-1.5 rounded-2xl border border-[#E8E1D1] dark:border-[#2A3B4A]">
           <button
             onClick={() => setViewMode("checker")}
             className={`px-3 py-1.5 rounded-xl font-bold text-xs transition-all flex items-center gap-1.5 ${
@@ -243,10 +243,10 @@ export default function QiBloodConstitutionChecker() {
       {viewMode === "checker" ? (
         <div>
           {/* チェッカー説明 & スコアバー */}
-          <div className="bg-[#FAF8F5] dark:bg-[#121920] rounded-2xl border border-[#E8E1D1] dark:border-[#22303D] p-5 mb-6">
+          <div className="bg-paper  rounded-2xl border border-linen-soft  p-5 mb-6">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
               <div>
-                <p className="text-xs font-bold text-[#1E3D34] dark:text-[#74BA9E]">
+                <p className="text-xs font-bold text-pine ">
                   説明を読み比べたい所見を選んでください（複数選択可）
                 </p>
                 <p className="text-[11px] text-[#59615D] dark:text-[#96A6B2] mt-0.5">
@@ -275,7 +275,7 @@ export default function QiBloodConstitutionChecker() {
                     className={`cursor-pointer p-2.5 rounded-xl border text-center transition-all ${
                       isTop
                         ? "bg-white dark:bg-[#17212A] shadow-sm border-2 ring-2 ring-offset-1"
-                        : "bg-white/60 dark:bg-[#17212A]/60 border-[#E8E1D1] dark:border-[#22303D]"
+                        : "bg-white/60 dark:bg-[#17212A]/60 border-linen-soft "
                     }`}
                     style={{
                       borderColor: isTop ? c.color : undefined,
@@ -284,7 +284,7 @@ export default function QiBloodConstitutionChecker() {
                     <div className="text-[10px] font-bold text-[#737C77] dark:text-[#94A3B8]">
                       {c.kana}
                     </div>
-                    <div className="font-bold text-sm text-[#232826] dark:text-[#FAF8F5]">
+                    <div className="font-bold text-sm text-coal ">
                       {c.name}
                     </div>
                     <div className="mt-1 flex items-center justify-center gap-0.5">
@@ -309,7 +309,7 @@ export default function QiBloodConstitutionChecker() {
             {CONSTITUTIONS.map((c) => (
               <div
                 key={c.id}
-                className="bg-[#FAF8F5] dark:bg-[#121920] rounded-2xl border border-[#E8E1D1] dark:border-[#22303D] p-4 flex flex-col justify-between"
+                className="bg-paper  rounded-2xl border border-linen-soft  p-4 flex flex-col justify-between"
               >
                 <div>
                   <div className="flex items-center justify-between mb-2.5">
@@ -335,7 +335,7 @@ export default function QiBloodConstitutionChecker() {
                           key={q.id}
                           className={`flex items-start gap-2.5 p-2.5 rounded-xl cursor-pointer transition-all border text-xs leading-relaxed ${
                             isChecked
-                              ? "bg-white dark:bg-[#17212A] border-[#FFA000] dark:border-[#FFA000] shadow-xs font-medium text-[#232826] dark:text-[#FAF8F5]"
+                              ? "bg-white dark:bg-[#17212A] border-[#FFA000] dark:border-[#FFA000] shadow-xs font-medium text-coal "
                               : "bg-white/40 dark:bg-[#17212A]/40 border-transparent text-[#59615D] dark:text-[#96A6B2] hover:bg-white dark:hover:bg-[#17212A]"
                           }`}
                         >
@@ -353,7 +353,7 @@ export default function QiBloodConstitutionChecker() {
                 </div>
 
                 <div className="mt-3 pt-2 border-t border-[#EAE4D5] dark:border-[#22303D] flex items-center justify-between text-[11px]">
-                  <span className="text-[#8C9691] dark:text-[#64748B]">
+                  <span className="text-ash ">
                     説明に使われる所見の例：{c.symptoms[0]}・{c.symptoms[1]}
                   </span>
                   <button
@@ -361,7 +361,7 @@ export default function QiBloodConstitutionChecker() {
                       setSelectedCardId(c.id);
                       setViewMode("cards");
                     }}
-                    className="text-[#1E3D34] dark:text-[#74BA9E] font-bold hover:underline flex items-center gap-0.5"
+                    className="text-pine  font-bold hover:underline flex items-center gap-0.5"
                   >
                     詳細へ <ChevronRight className="w-3 h-3" />
                   </button>
@@ -377,9 +377,9 @@ export default function QiBloodConstitutionChecker() {
                 <span className="px-2.5 py-0.5 rounded-full bg-[#1E3D34] text-white text-xs font-bold">
                   選択数の集計
                 </span>
-                <h5 className="font-bold text-base sm:text-lg text-[#232826] dark:text-[#FAF8F5]">
+                <h5 className="font-bold text-base sm:text-lg text-coal ">
                   選択数が最多だった説明項目：
-                  <span className="text-[#1E3D34] dark:text-[#74BA9E] ml-1">
+                  <span className="text-pine  ml-1">
                     {topConstitutions.map((t) => t.constitution.name).join(" ＆ ")}
                   </span>
                 </h5>
@@ -390,10 +390,10 @@ export default function QiBloodConstitutionChecker() {
                 {topConstitutions.map(({ constitution: topC }) => (
                   <div
                     key={topC.id}
-                    className="p-4 rounded-xl bg-[#FAF8F5] dark:bg-[#121920] border border-[#E8E1D1] dark:border-[#22303D]"
+                    className="p-4 rounded-xl bg-paper  border border-linen-soft "
                   >
                     <div className="flex items-center justify-between mb-2">
-                      <span className="font-bold text-sm text-[#232826] dark:text-[#FAF8F5]">
+                      <span className="font-bold text-sm text-coal ">
                         【{topC.name}（{topC.kana}）】{topC.statusTitle}
                       </span>
                       <span
@@ -408,7 +408,7 @@ export default function QiBloodConstitutionChecker() {
                     </p>
                     <div className="space-y-1.5 text-xs">
                       <div>
-                        <span className="font-bold text-[#1E3D34] dark:text-[#74BA9E]">
+                        <span className="font-bold text-pine ">
                           食事を振り返る例：
                         </span>
                         <span className="text-[#3E4541] dark:text-[#D1D5DB] ml-1">
@@ -416,7 +416,7 @@ export default function QiBloodConstitutionChecker() {
                         </span>
                       </div>
                       <div>
-                        <span className="font-bold text-[#B86924] dark:text-[#E6C387]">
+                        <span className="font-bold text-ochre ">
                           生活を振り返る例：
                         </span>
                         <span className="text-[#3E4541] dark:text-[#D1D5DB] ml-1">
@@ -429,7 +429,7 @@ export default function QiBloodConstitutionChecker() {
               </div>
             </div>
           ) : (
-            <div className="p-4 rounded-2xl bg-[#FAF8F5] dark:bg-[#121920] border border-dashed border-[#D2C8B5] dark:border-[#2A3B4A] text-center text-xs text-[#737C77] dark:text-[#94A3B8]">
+            <div className="p-4 rounded-2xl bg-paper  border border-dashed border-[#D2C8B5] dark:border-[#2A3B4A] text-center text-xs text-[#737C77] dark:text-[#94A3B8]">
               項目を選ぶと、選択数が最多だった分類の説明を表示します。分類は併存することもあり、最多の項目が原因や診断を表すわけではありません。
             </div>
           )}
@@ -447,8 +447,8 @@ export default function QiBloodConstitutionChecker() {
                   onClick={() => setSelectedCardId(c.id)}
                   className={`px-3.5 py-1.5 rounded-xl text-xs font-bold transition-all border ${
                     isSelected
-                      ? "bg-white dark:bg-[#121920] shadow-xs scale-105"
-                      : "bg-[#FAF8F5] dark:bg-[#17212A] opacity-75 hover:opacity-100 border-[#E8E1D1] dark:border-[#22303D]"
+                      ? "bg-white  shadow-xs scale-105"
+                      : "bg-paper dark:bg-[#17212A] opacity-75 hover:opacity-100 border-linen-soft "
                   }`}
                   style={{
                     borderColor: isSelected ? c.color : undefined,
@@ -465,7 +465,7 @@ export default function QiBloodConstitutionChecker() {
           {(() => {
             const c = CONSTITUTIONS.find((item) => item.id === selectedCardId)!;
             return (
-              <div className="bg-[#FAF8F5] dark:bg-[#121920] rounded-2xl border border-[#E8E1D1] dark:border-[#22303D] p-6">
+              <div className="bg-paper  rounded-2xl border border-linen-soft  p-6">
                 <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-[#EAE4D5] dark:border-[#22303D] pb-4 mb-4">
                   <div className="flex items-center gap-3">
                     <span
@@ -476,7 +476,7 @@ export default function QiBloodConstitutionChecker() {
                     </span>
                     <div>
                       <div className="flex items-center gap-2">
-                        <h4 className="font-serif font-bold text-xl text-[#232826] dark:text-[#FAF8F5]">
+                        <h4 className="font-serif font-bold text-xl text-coal ">
                           {c.name}（{c.kana}）
                         </h4>
                         <span className={`text-[11px] font-bold px-2 py-0.5 rounded-md border ${c.tagColor}`}>
@@ -488,13 +488,13 @@ export default function QiBloodConstitutionChecker() {
                       </p>
                     </div>
                   </div>
-                  <span className="text-xs font-bold px-3 py-1 rounded-full bg-white dark:bg-[#17212A] border border-[#E5DEC9] dark:border-[#2A3B4A] text-[#737C77] dark:text-[#94A3B8]">
+                  <span className="text-xs font-bold px-3 py-1 rounded-full bg-white dark:bg-[#17212A] border border-linen  text-[#737C77] dark:text-[#94A3B8]">
                     学習の観点：{c.learningCue}
                   </span>
                 </div>
 
                 <div className="mb-6">
-                  <h5 className="text-xs font-bold text-[#1E3D34] dark:text-[#74BA9E] uppercase tracking-wider mb-1">
+                  <h5 className="text-xs font-bold text-pine  uppercase tracking-wider mb-1">
                     伝統的な説明の範囲
                   </h5>
                   <p className="text-sm text-[#232826] dark:text-[#D1D5DB] leading-relaxed">
@@ -504,7 +504,7 @@ export default function QiBloodConstitutionChecker() {
 
                 <div className="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs">
                   {/* 自覚症状 */}
-                  <div className="bg-white dark:bg-[#17212A] p-4 rounded-xl border border-[#E5DEC9] dark:border-[#2A3B4A]">
+                  <div className="bg-white dark:bg-[#17212A] p-4 rounded-xl border border-linen ">
                     <div className="font-bold text-[#D32F2F] dark:text-[#EF5350] mb-2 flex items-center gap-1.5">
                       <Activity className="w-4 h-4" />
                       <span>説明に使われる所見の例</span>
@@ -520,8 +520,8 @@ export default function QiBloodConstitutionChecker() {
                   </div>
 
                   {/* 分類別の効果を意図しない、通常の食事の例 */}
-                  <div className="bg-white dark:bg-[#17212A] p-4 rounded-xl border border-[#E5DEC9] dark:border-[#2A3B4A]">
-                    <div className="font-bold text-[#1E3D34] dark:text-[#74BA9E] mb-2 flex items-center gap-1.5">
+                  <div className="bg-white dark:bg-[#17212A] p-4 rounded-xl border border-linen ">
+                    <div className="font-bold text-pine  mb-2 flex items-center gap-1.5">
                       <Sparkles className="w-4 h-4" />
                       <span>食事を振り返る例</span>
                     </div>
@@ -530,7 +530,7 @@ export default function QiBloodConstitutionChecker() {
                       {c.foods.map((food, i) => (
                         <span
                           key={i}
-                          className="px-2 py-0.5 rounded-md bg-[#FAF8F5] dark:bg-[#121920] border border-[#E8E1D1] dark:border-[#22303D] font-medium text-[#232826] dark:text-[#FAF8F5]"
+                          className="px-2 py-0.5 rounded-md bg-paper  border border-linen-soft  font-medium text-coal "
                         >
                           {food}
                         </span>
@@ -539,8 +539,8 @@ export default function QiBloodConstitutionChecker() {
                   </div>
 
                   {/* 生活アクション＆注意点 */}
-                  <div className="bg-white dark:bg-[#17212A] p-4 rounded-xl border border-[#E5DEC9] dark:border-[#2A3B4A]">
-                    <div className="font-bold text-[#B86924] dark:text-[#E6C387] mb-2 flex items-center gap-1.5">
+                  <div className="bg-white dark:bg-[#17212A] p-4 rounded-xl border border-linen ">
+                    <div className="font-bold text-ochre  mb-2 flex items-center gap-1.5">
                       <HelpCircle className="w-4 h-4" />
                       <span>生活を振り返る例・解釈の限界</span>
                     </div>
@@ -551,7 +551,7 @@ export default function QiBloodConstitutionChecker() {
                         </li>
                       ))}
                     </ul>
-                    <div className="mt-2.5 pt-2 border-t border-[#F2ECE0] dark:border-[#22303D] text-[11px] text-[#C62828] dark:text-[#EF9A9A] font-medium">
+                    <div className="mt-2.5 pt-2 border-t border-linen-pale  text-[11px] text-[#C62828] dark:text-[#EF9A9A] font-medium">
                       ⚠️ {c.caution}
                     </div>
                   </div>

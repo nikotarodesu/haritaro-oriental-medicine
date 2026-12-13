@@ -84,6 +84,22 @@ export default function LibraryClient() {
 
   const filteredArchives = useMemo(() => PUBLIC_ARCHIVE_CASES.filter(ac => matchesSearchText(searchQuery, [ac.title, ac.category, ac.location, ac.symptoms, ac.treatmentAndCourse, ...ac.usedAcupoints, ...ac.tags])), [searchQuery]);
 
+  // 段階表示（B-12）: 分類ごとに最初の10件だけ出し、「もっと見る」で広げる。アンカー指定時は全件出す。
+  const LIBRARY_PAGE_SIZE = 10;
+  const [visibleCounts, setVisibleCounts] = useState({ papers: LIBRARY_PAGE_SIZE, classics: LIBRARY_PAGE_SIZE, cases: LIBRARY_PAGE_SIZE, archives: LIBRARY_PAGE_SIZE });
+  useEffect(() => {
+    setVisibleCounts({ papers: LIBRARY_PAGE_SIZE, classics: LIBRARY_PAGE_SIZE, cases: LIBRARY_PAGE_SIZE, archives: LIBRARY_PAGE_SIZE });
+  }, [activeTab, searchQuery]);
+  const visiblePapers = linkedItem ? filteredPapers : filteredPapers.slice(0, visibleCounts.papers);
+  const visibleClassics = linkedItem ? filteredClassics : filteredClassics.slice(0, visibleCounts.classics);
+  const visibleCases = linkedItem ? filteredCases : filteredCases.slice(0, visibleCounts.cases);
+  const visibleArchives = linkedItem ? filteredArchives : filteredArchives.slice(0, visibleCounts.archives);
+  const showMoreButton = (key: "papers" | "classics" | "cases" | "archives", total: number, shown: number) => total > shown ? (
+    <button type="button" onClick={() => setVisibleCounts(counts => ({ ...counts, [key]: counts[key] + LIBRARY_PAGE_SIZE }))} className="page-secondary-action">
+      もっと見る（残り{total - shown}件）
+    </button>
+  ) : null;
+
   const totalResults = filteredPapers.length + filteredClassics.length + filteredCases.length + filteredArchives.length;
   const visibleResultCount = {
     all: totalResults,
@@ -102,7 +118,7 @@ export default function LibraryClient() {
       <section id="library-search-panel" tabIndex={-1} aria-label="資料を探す" className="library-discovery scroll-mt-28 rounded-xl border border-frame bg-panel p-4 sm:p-6">
           <div className="library-search">
             <div className="library-search-label">
-              <label htmlFor="library-search" className="text-sm font-bold text-[#1E3D34] dark:text-[#74BA9E]">資料を検索</label>
+              <label htmlFor="library-search" className="text-sm font-bold text-pine ">資料を検索</label>
               <p id="library-search-hint" className="text-sm text-[#59615D] dark:text-[#A0B0BC]">症状・ツボ・古典名、論文の著者・掲載誌・年で検索</p>
             </div>
             <div className="relative">
@@ -114,7 +130,7 @@ export default function LibraryClient() {
                 value={searchQuery}
                 onChange={e => setSearchQuery(e.target.value)}
                 placeholder="キーワードを入力"
-                className="w-full min-h-11 pl-10 pr-14 py-3 rounded-lg text-base bg-[#FFFFFF] dark:bg-[#121920] border border-[#E5DEC9] dark:border-[#2A3B4A] text-[#232826] dark:text-[#FAF8F5] placeholder:text-muted focus:outline-none focus:border-[#1E3D34] focus:ring-2 focus:ring-[#1E3D34]/20"
+                className="w-full min-h-11 pl-10 pr-14 py-3 rounded-lg text-base bg-[#FFFFFF] dark:bg-[#121920] border border-linen  text-coal  placeholder:text-muted focus:outline-none focus:border-[#1E3D34] focus:ring-2 focus:ring-[#1E3D34]/20"
               />
               {searchQuery.length > 0 && <button type="button" aria-label="検索をクリア" onClick={() => setSearchQuery('')} className="absolute right-1 top-1/2 inline-flex min-h-11 min-w-11 -translate-y-1/2 items-center justify-center rounded-md text-[#59615D] dark:text-[#A0B0BC] hover:bg-[#E8EFEA] dark:hover:bg-[#182823]"><X className="h-5 w-5" aria-hidden="true" /></button>}
             </div>
@@ -141,7 +157,7 @@ export default function LibraryClient() {
         </div>
 
         <div className="library-result-summary">
-          <h2 aria-live="polite" aria-atomic="true" className="font-serif text-base font-bold text-[#232826] dark:text-[#FAF8F5]">検索結果：{visibleResultCount}件</h2>
+          <h2 aria-live="polite" aria-atomic="true" className="font-serif text-base font-bold text-coal ">検索結果：{visibleResultCount}件</h2>
           <details className="reference-disclosure library-source-disclosure">
             <summary>引用元と確認した箇所</summary>
             <div className="reference-disclosure-body">
@@ -163,7 +179,7 @@ export default function LibraryClient() {
           <p className="text-base text-[#59615D] dark:text-[#A0B0BC]">{searchQuery.trim() ? 'キーワードを変えるか、検索をクリアして資料を探してください。' : 'この分類に掲載中の資料はありません。ほかの分類もご覧ください。'}</p>
           <div className="flex flex-wrap gap-3">
             {searchQuery.length > 0 && <button type="button" onClick={() => setSearchQuery('')} className="inline-flex min-h-11 items-center rounded-lg bg-[#1E3D34] px-4 py-2 text-sm font-bold text-white dark:bg-[#2B6958]">検索をクリア</button>}
-            {activeTab !== 'all' && <button type="button" onClick={() => { setActiveTab('all'); setSearchQuery(''); }} className="inline-flex min-h-11 items-center rounded-lg border border-[#E5DEC9] dark:border-[#2A3B4A] px-4 py-2 text-sm font-bold text-[#1E3D34] dark:text-[#74BA9E]">すべての資料を見る</button>}
+            {activeTab !== 'all' && <button type="button" onClick={() => { setActiveTab('all'); setSearchQuery(''); }} className="inline-flex min-h-11 items-center rounded-lg border border-linen  px-4 py-2 text-sm font-bold text-pine ">すべての資料を見る</button>}
           </div>
         </section>}
 
@@ -175,20 +191,20 @@ export default function LibraryClient() {
           {/* セクション 1: 現代RCT論文 */}
           {(activeTab === "all" || activeTab === "papers") && filteredPapers.length > 0 && (
             <div className="space-y-4">
-              <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#E5DEC9] dark:border-[#2A3B4A] pb-2">
+              <div className="flex flex-wrap items-center justify-between gap-3 border-b border-linen  pb-2">
                 <div className="flex items-center gap-2">
-                  <GraduationCap className="w-5 h-5 text-[#1E3D34] dark:text-[#74BA9E]" />
-                  <h2 className="font-serif text-lg sm:text-xl font-bold text-[#232826] dark:text-[#FAF8F5]">
+                  <GraduationCap className="w-5 h-5 text-pine " />
+                  <h2 className="font-serif text-lg sm:text-xl font-bold text-coal ">
                     研究論文
                   </h2>
                 </div>
-                <span className="text-sm text-[#737C77] dark:text-[#8899A6]">
+                <span className="text-sm text-fog ">
                   {filteredPapers.length} 件
                 </span>
               </div>
 
               <div className="grid grid-cols-1 items-start gap-3 lg:grid-cols-2">
-                {filteredPapers.map(paper => {
+                {visiblePapers.map(paper => {
                   const design = PAPER_STUDY_DESIGNS[paper.id];
                   const authorLine = paper.authors.length > 2 ? `${paper.authors[0]} ほか` : paper.authors.join("、");
                   const summary = paper.primaryOutcomes.match(/^[^。]+。/u)?.[0] ?? paper.primaryOutcomes;
@@ -286,7 +302,7 @@ export default function LibraryClient() {
                             href={paper.sourceUrl || (paper.pmid ? `https://pubmed.ncbi.nlm.nih.gov/${paper.pmid}/` : `https://doi.org/${paper.doi}`)}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="min-h-11 text-sm text-[#1E3D34] dark:text-[#74BA9E] font-bold hover:underline inline-flex items-center gap-1"
+                            className="min-h-11 text-sm text-pine  font-bold hover:underline inline-flex items-center gap-1"
                           >
                             <span>{paper.sourceUrl ? '原著を開く' : '論文の掲載情報を開く'}</span>
                             <ExternalLink aria-hidden="true" className="w-3 h-3" />
@@ -297,27 +313,28 @@ export default function LibraryClient() {
                   );
                 })}
               </div>
+              {showMoreButton("papers", filteredPapers.length, visiblePapers.length)}
             </div>
           )}
 
           {/* セクション 2: 古典原典条文 */}
           {(activeTab === "all" || activeTab === "classics") && filteredClassics.length > 0 && (
             <div className="space-y-4">
-              <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#E5DEC9] dark:border-[#2A3B4A] pb-2">
+              <div className="flex flex-wrap items-center justify-between gap-3 border-b border-linen  pb-2">
                 <div className="flex items-center gap-2">
-                  <BookOpen className="w-5 h-5 text-[#B86924] dark:text-[#E6C387]" />
-                  <h2 className="font-serif text-lg sm:text-xl font-bold text-[#232826] dark:text-[#FAF8F5]">
+                  <BookOpen className="w-5 h-5 text-ochre " />
+                  <h2 className="font-serif text-lg sm:text-xl font-bold text-coal ">
                     古典条文・伝統的な解釈
                   </h2>
                 </div>
-                <span className="text-sm text-[#737C77] dark:text-[#8899A6]">
+                <span className="text-sm text-fog ">
                   {filteredClassics.length} 件
                 </span>
               </div>
 
               <p className="text-base leading-relaxed text-[#59615D] dark:text-[#A0B0BC]">古典の考え方を学ぶ資料です。{CLASSICAL_TEXTS.filter(classic => classic.verifiedQuotation).length}件に、引用の確認に使った資料を掲載しています。伝統的な配穴意図と、現代の疾患に対する治療効果は分けて読みます。</p>
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                {filteredClassics.map(classic => {
+                {visibleClassics.map(classic => {
                   const quotation = classic.verifiedQuotation;
                   const imageChecked = quotation?.verificationScope === 'facsimile';
                   return (
@@ -331,7 +348,7 @@ export default function LibraryClient() {
                           <span className="max-w-full break-words text-sm font-bold text-[#59615D] dark:text-[#A0B0BC]">
                             『{classic.book}』{classic.chapter}
                           </span>
-                          <h3 tabIndex={-1} className="min-w-0 max-w-full break-words font-serif text-lg font-bold text-[#232826] dark:text-[#FAF8F5]">
+                          <h3 tabIndex={-1} className="min-w-0 max-w-full break-words font-serif text-lg font-bold text-coal ">
                             {classic.theme}
                           </h3>
                           {linkedItem === `classic-${classic.id}` && searchAgain}
@@ -342,23 +359,23 @@ export default function LibraryClient() {
                         <div className="space-y-4">
                           {!imageChecked && (
                             <div>
-                              <span className="text-sm font-bold text-[#737C77] dark:text-[#8899A6] block mb-0.5">掲載条文：</span>
-                              <p className="font-serif text-base text-[#232826] dark:text-[#FAF8F5] leading-relaxed break-words">
+                              <span className="text-sm font-bold text-fog  block mb-0.5">掲載条文：</span>
+                              <p className="font-serif text-base text-coal  leading-relaxed break-words">
                                 {classic.originalPublicationStatus === 'withheld_pending_verification' ? '原文を読みたいときは、下の参照先から確認できます。' : classic.original}
                               </p>
                             </div>
                           )}
                           {classic.reading && (
                             <details className="border-t border-[#EFE8D8]/70 dark:border-[#25323E] pt-2">
-                              <summary className="min-h-11 py-2 text-sm font-bold text-[#1E3D34] dark:text-[#74BA9E] cursor-pointer">訓読・書き下し：</summary>
-                              <p className="font-serif text-base text-[#404743] dark:text-[#C5D2DB] leading-relaxed">
+                              <summary className="min-h-11 py-2 text-sm font-bold text-pine  cursor-pointer">訓読・書き下し：</summary>
+                              <p className="font-serif text-base text-moss  leading-relaxed">
                                 {classic.reading}
                               </p>
                             </details>
                           )}
                           {quotation && (
                             <section className="border-t border-[#EFE8D8]/70 dark:border-[#25323E] pt-3 space-y-2" aria-label="引用と出典">
-                              <h4 className="text-sm font-bold text-[#1E3D34] dark:text-[#74BA9E]">{imageChecked ? '刊本画像で確認した引用' : '電子本文からの引用'}</h4>
+                              <h4 className="text-sm font-bold text-pine ">{imageChecked ? '刊本画像で確認した引用' : '電子本文からの引用'}</h4>
                               <blockquote className="font-serif text-base leading-relaxed break-words">{quotation.text}</blockquote>
                               <details className="text-sm leading-relaxed">
                                 <summary className="min-h-11 py-2 font-bold cursor-pointer">資料・版・頁の詳細</summary>
@@ -376,7 +393,7 @@ export default function LibraryClient() {
                             </section>
                           )}
                           <div className="border-t border-[#EFE8D8]/70 dark:border-[#25323E] pt-2">
-                            <span className="text-sm font-bold text-[#1E3D34] dark:text-[#74BA9E] block mb-0.5">学習用の現代語解説：</span>
+                            <span className="text-sm font-bold text-pine  block mb-0.5">学習用の現代語解説：</span>
                             <p className="text-base text-[#59615D] dark:text-[#A0B0BC] leading-relaxed">
                               {classic.translation}
                             </p>
@@ -389,20 +406,20 @@ export default function LibraryClient() {
 
                         <div className="text-base text-[#59615D] dark:text-[#A0B0BC] border-l-2 border-[#C5DED4] dark:border-[#2A5243] pl-4 space-y-3">
                           <div>
-                            <span className="text-sm font-bold text-[#1E3D34] dark:text-[#74BA9E] block mb-0.5">
+                            <span className="text-sm font-bold text-pine  block mb-0.5">
                               伝統的な配穴意図・現代医療への適用限界:
                             </span>
                             <span className="leading-relaxed">{classic.clinicalApplication}</span>
                           </div>
                           {classic.relatedPoints && classic.relatedPoints.length > 0 && (
                             <div className="flex flex-wrap items-center gap-2 pt-2">
-                              <span className="text-sm font-bold text-[#737C77] dark:text-[#8899A6]">連動経穴:</span>
+                              <span className="text-sm font-bold text-fog ">連動経穴:</span>
                               <div className="flex flex-wrap gap-1">
                                 {classic.relatedPoints.map(pt => (
                                   <Link
                                     key={pt}
                                     href={`/tsubo/${pt.toLowerCase()}`}
-                                    className="inline-flex min-h-11 min-w-11 items-center justify-center px-3 py-2 rounded-lg text-sm font-mono font-bold bg-[#E8EFEA] dark:bg-[#182823] text-[#1E3D34] dark:text-[#74BA9E] hover:underline"
+                                    className="inline-flex min-h-11 min-w-11 items-center justify-center px-3 py-2 rounded-lg text-sm font-mono font-bold bg-[#E8EFEA] dark:bg-[#182823] text-pine  hover:underline"
                                   >
                                     {pt}
                                   </Link>
@@ -427,16 +444,17 @@ export default function LibraryClient() {
                   );
                 })}
               </div>
+              {showMoreButton("classics", filteredClassics.length, visibleClassics.length)}
             </div>
           )}
 
           {/* セクション 3: 弁証思考症例演習 (20例) */}
           {(activeTab === "all" || activeTab === "cases") && filteredCases.length > 0 && (
             <div className="space-y-4">
-              <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#E5DEC9] dark:border-[#2A3B4A] pb-2">
+              <div className="flex flex-wrap items-center justify-between gap-3 border-b border-linen  pb-2">
                 <div className="flex items-center gap-2">
                   <FileText className="w-5 h-5 text-blue-600" />
-                  <h2 className="font-serif text-lg sm:text-xl font-bold text-[#232826] dark:text-[#FAF8F5]">
+                  <h2 className="font-serif text-lg sm:text-xl font-bold text-coal ">
                     東洋医学 弁証思考症例（全20症例）
                   </h2>
                 </div>
@@ -450,7 +468,7 @@ export default function LibraryClient() {
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-                {filteredCases.map(c => (
+                {visibleCases.map(c => (
                   <Link
                     key={c.id}
                     href={`/cases/${c.id}`}
@@ -463,7 +481,7 @@ export default function LibraryClient() {
                         </span>
                       </div>
 
-                      <h3 className="font-serif text-base font-bold text-[#232826] dark:text-[#FAF8F5] group-hover:text-[#B86924] transition-colors leading-snug">
+                      <h3 className="font-serif text-base font-bold text-coal  group-hover:text-[#B86924] transition-colors leading-snug">
                         {c.title}
                       </h3>
 
@@ -472,33 +490,34 @@ export default function LibraryClient() {
                       </p>
                     </div>
 
-                    <div className="pt-2 border-t border-[#E5DEC9]/40 flex flex-wrap items-center justify-between gap-2 text-sm font-bold text-[#B86924] dark:text-[#E6C387]">
+                    <div className="pt-2 border-t border-[#E5DEC9]/40 flex flex-wrap items-center justify-between gap-2 text-sm font-bold text-ochre ">
                       <span>症例を読む</span>
                       <ArrowRight className="w-3.5 h-3.5 transform group-hover:translate-x-0.5 transition-transform" />
                     </div>
                   </Link>
                 ))}
               </div>
+              {showMoreButton("cases", filteredCases.length, visibleCases.length)}
             </div>
           )}
 
           {/* セクション 4: 運動器・自律神経実例アーカイブ (32例) */}
           {(activeTab === "all" || activeTab === "archives") && filteredArchives.length > 0 && (
             <div className="space-y-4">
-              <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#E5DEC9] dark:border-[#2A3B4A] pb-2">
+              <div className="flex flex-wrap items-center justify-between gap-3 border-b border-linen  pb-2">
                 <div className="flex items-center gap-2">
                   <Activity className="w-5 h-5 text-emerald-600 dark:text-emerald-400" />
-                  <h2 className="font-serif text-lg sm:text-xl font-bold text-[#232826] dark:text-[#FAF8F5]">
+                  <h2 className="font-serif text-lg sm:text-xl font-bold text-coal ">
                     症例アーカイブ（出典確認待ち）
                   </h2>
                 </div>
-                <span className="text-sm text-[#737C77] dark:text-[#8899A6]">
+                <span className="text-sm text-fog ">
                   {filteredArchives.length} 件
                 </span>
               </div>
 
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                {filteredArchives.map(ac => {
+                {visibleArchives.map(ac => {
                   return (
                     <div
                       key={ac.id}
@@ -516,31 +535,31 @@ export default function LibraryClient() {
                           </span>
                         </div>
 
-                        <h3 tabIndex={-1} className="font-serif text-base font-bold text-[#232826] dark:text-[#FAF8F5] leading-snug">
+                        <h3 tabIndex={-1} className="font-serif text-base font-bold text-coal  leading-snug">
                           {ac.title}
                         </h3>
                         {linkedItem === `archive-${ac.id}` && searchAgain}
 
                         <div className="space-y-3 text-base text-[#59615D] dark:text-[#A0B0BC]">
                           <p className="break-words">
-                            <span className="font-bold text-[#232826] dark:text-[#FAF8F5]">症状: </span>
+                            <span className="font-bold text-coal ">症状: </span>
                             {ac.symptoms}
                           </p>
                           <p className="break-words">
-                            <span className="font-bold text-[#232826] dark:text-[#FAF8F5]">施術経過: </span>
+                            <span className="font-bold text-coal ">施術経過: </span>
                             {ac.treatmentAndCourse}
                           </p>
                         </div>
 
                         {ac.usedAcupoints.length > 0 && (
                           <div className="flex flex-wrap items-center gap-1.5 pt-1">
-                            <span className="text-sm font-bold text-[#1E3D34] dark:text-[#74BA9E]">
+                            <span className="text-sm font-bold text-pine ">
                               使用ツボ:
                             </span>
                             {ac.usedAcupoints.map(pt => (
                               <span
                                 key={pt}
-                                className="text-sm px-1.5 py-0.2 rounded bg-[#FAF8F5] dark:bg-[#121920] border border-[#E5DEC9] dark:border-[#2A3B4A] text-[#232826] dark:text-[#FAF8F5]"
+                                className="text-sm px-1.5 py-0.2 rounded bg-paper  border border-linen  text-coal "
                               >
                                 {pt}
                               </span>
@@ -563,6 +582,7 @@ export default function LibraryClient() {
                   );
                 })}
               </div>
+              {showMoreButton("archives", filteredArchives.length, visibleArchives.length)}
             </div>
           )}
 

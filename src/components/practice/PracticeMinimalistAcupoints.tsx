@@ -16,15 +16,15 @@ export default function PracticeMinimalistAcupoints() {
   const [activeTab, setActiveTab] = useState<"minimal" | "overload">("minimal");
 
   return (
-    <figure className="my-8 bg-[#FFFFFF] dark:bg-[#17212A] rounded-3xl border border-[#E5DEC9] dark:border-[#2A3B4A] p-6 sm:p-8 shadow-sm transition-colors overflow-hidden">
+    <figure className="my-8 bg-snow  rounded-3xl border border-linen  p-6 sm:p-8 shadow-sm transition-colors overflow-hidden">
       {/* ヘッダー */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-[#F2ECE0] dark:border-[#22303D] pb-4 mb-6">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-linen-pale  pb-4 mb-6">
         <div>
-          <span className="text-[11px] font-bold text-[#1E3D34] dark:text-[#74BA9E] uppercase tracking-wider flex items-center gap-1.5">
-            <Sparkles className="w-3.5 h-3.5 text-[#B86924] dark:text-[#E6C387]" />
+          <span className="text-[11px] font-bold text-pine  uppercase tracking-wider flex items-center gap-1.5">
+            <Sparkles className="w-3.5 h-3.5 text-ochre " />
             <span>画像解説④：配穴設計のミニマリズム</span>
           </span>
-          <h4 className="font-serif font-bold text-lg sm:text-xl text-[#232826] dark:text-[#FAF8F5] mt-1">
+          <h4 className="font-serif font-bold text-lg sm:text-xl text-coal  mt-1">
             「相殺効果」を排除し、最小構成で最大の生体出力を引き出す
           </h4>
         </div>
@@ -33,11 +33,11 @@ export default function PracticeMinimalistAcupoints() {
             onClick={() => setActiveTab("minimal")}
             className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-all flex items-center gap-1.5 ${
               activeTab === "minimal"
-                ? "bg-white dark:bg-[#22303D] text-[#1E3D34] dark:text-[#74BA9E] shadow-xs"
+                ? "bg-white dark:bg-[#22303D] text-pine  shadow-xs"
                 : "text-[#59615D] dark:text-[#96A6B2]"
             }`}
           >
-            <CheckCircle2 className="w-3.5 h-3.5 text-[#1E3D34] dark:text-[#74BA9E]" />
+            <CheckCircle2 className="w-3.5 h-3.5 text-pine " />
             <span>【推奨】少数精鋭穴（2〜4本）</span>
           </button>
           <button
@@ -60,17 +60,17 @@ export default function PracticeMinimalistAcupoints() {
       </p>
 
       {/* 対比コンテンツパネル */}
-      <div className="bg-[#FAF8F5] dark:bg-[#121920] rounded-2xl border border-[#E8E1D1] dark:border-[#22303D] p-5 sm:p-7 mb-6">
+      <div className="bg-paper  rounded-2xl border border-linen-soft  p-5 sm:p-7 mb-6">
         {activeTab === "minimal" ? (
           <div className="space-y-4">
-            <div className="flex items-center justify-between pb-2 border-b border-[#E5DEC9] dark:border-[#2A3B4A]">
+            <div className="flex items-center justify-between pb-2 border-b border-linen ">
               <div className="flex items-center gap-2">
                 <span className="w-2.5 h-2.5 rounded-full bg-[#1E3D34] dark:bg-[#74BA9E]" />
-                <h5 className="font-bold text-sm sm:text-base text-[#1E3D34] dark:text-[#74BA9E]">
+                <h5 className="font-bold text-sm sm:text-base text-pine ">
                   最小構成アーキテクチャ：主穴（本治） ＋ 客穴（標治）の2〜4本
                 </h5>
               </div>
-              <span className="text-[10px] font-mono font-bold text-[#1E3D34] dark:text-[#74BA9E] bg-[#EBF3EF] dark:bg-[#182823] px-2.5 py-1 rounded">
+              <span className="text-[10px] font-mono font-bold text-pine  bg-[#EBF3EF] dark:bg-[#182823] px-2.5 py-1 rounded">
                 NOISE-FREE
               </span>
             </div>
@@ -81,16 +81,16 @@ export default function PracticeMinimalistAcupoints() {
             </p>
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-3 pt-2 text-xs">
-              <div className="p-3.5 bg-white dark:bg-[#17212A] rounded-xl border border-[#E5DEC9] dark:border-[#2A3B4A]">
-                <strong className="text-[#1E3D34] dark:text-[#74BA9E] block mb-1">
+              <div className="p-3.5 bg-white dark:bg-[#17212A] rounded-xl border border-linen ">
+                <strong className="text-pine  block mb-1">
                   メリット①：明瞭な生体フィードバック
                 </strong>
                 <span className="text-[#59615D] dark:text-[#CBD5E1]">
                   どのツボが効いたかが100%把握でき、次回の再現性が担保される。
                 </span>
               </div>
-              <div className="p-3.5 bg-white dark:bg-[#17212A] rounded-xl border border-[#E5DEC9] dark:border-[#2A3B4A]">
-                <strong className="text-[#1E3D34] dark:text-[#74BA9E] block mb-1">
+              <div className="p-3.5 bg-white dark:bg-[#17212A] rounded-xl border border-linen ">
+                <strong className="text-pine  block mb-1">
                   メリット②：正気の消耗ゼロ（安全）
                 </strong>
                 <span className="text-[#59615D] dark:text-[#CBD5E1]">
@@ -101,7 +101,7 @@ export default function PracticeMinimalistAcupoints() {
           </div>
         ) : (
           <div className="space-y-4">
-            <div className="flex items-center justify-between pb-2 border-b border-[#E5DEC9] dark:border-[#2A3B4A]">
+            <div className="flex items-center justify-between pb-2 border-b border-linen ">
               <div className="flex items-center gap-2">
                 <span className="w-2.5 h-2.5 rounded-full bg-[#D32F2F] dark:bg-[#EF5350]" />
                 <h5 className="font-bold text-sm sm:text-base text-[#D32F2F] dark:text-[#EF5350]">
@@ -132,11 +132,11 @@ export default function PracticeMinimalistAcupoints() {
 
       {/* 配穴設計の3原則カード */}
       <div className="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs">
-        <div className="p-4 rounded-xl bg-white dark:bg-[#17212A] border border-[#E5DEC9] dark:border-[#2A3B4A]">
-          <span className="text-[10px] font-mono font-bold text-[#8C9691] dark:text-[#64748B] block mb-1">
+        <div className="p-4 rounded-xl bg-white dark:bg-[#17212A] border border-linen ">
+          <span className="text-[10px] font-mono font-bold text-ash  block mb-1">
             PRINCIPLE 01
           </span>
-          <strong className="text-[#232826] dark:text-[#FAF8F5] block mb-1">
+          <strong className="text-coal  block mb-1">
             治則は一つに絞る
           </strong>
           <p className="text-[#59615D] dark:text-[#CBD5E1] leading-relaxed">
@@ -144,11 +144,11 @@ export default function PracticeMinimalistAcupoints() {
           </p>
         </div>
 
-        <div className="p-4 rounded-xl bg-white dark:bg-[#17212A] border border-[#E5DEC9] dark:border-[#2A3B4A]">
-          <span className="text-[10px] font-mono font-bold text-[#8C9691] dark:text-[#64748B] block mb-1">
+        <div className="p-4 rounded-xl bg-white dark:bg-[#17212A] border border-linen ">
+          <span className="text-[10px] font-mono font-bold text-ash  block mb-1">
             PRINCIPLE 02
           </span>
-          <strong className="text-[#232826] dark:text-[#FAF8F5] block mb-1">
+          <strong className="text-coal  block mb-1">
             変化量を限定する
           </strong>
           <p className="text-[#59615D] dark:text-[#CBD5E1] leading-relaxed">
@@ -156,11 +156,11 @@ export default function PracticeMinimalistAcupoints() {
           </p>
         </div>
 
-        <div className="p-4 rounded-xl bg-white dark:bg-[#17212A] border border-[#E5DEC9] dark:border-[#2A3B4A]">
-          <span className="text-[10px] font-mono font-bold text-[#8C9691] dark:text-[#64748B] block mb-1">
+        <div className="p-4 rounded-xl bg-white dark:bg-[#17212A] border border-linen ">
+          <span className="text-[10px] font-mono font-bold text-ash  block mb-1">
             PRINCIPLE 03
           </span>
-          <strong className="text-[#232826] dark:text-[#FAF8F5] block mb-1">
+          <strong className="text-coal  block mb-1">
             配穴の最小構成
           </strong>
           <p className="text-[#59615D] dark:text-[#CBD5E1] leading-relaxed">

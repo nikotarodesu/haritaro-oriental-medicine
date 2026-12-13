@@ -34,15 +34,15 @@ export default function PathomechanismMicroLuomai() {
   ];
 
   return (
-    <figure className="my-8 bg-[#FFFFFF] dark:bg-[#17212A] rounded-3xl border border-[#E5DEC9] dark:border-[#2A3B4A] p-6 sm:p-8 shadow-sm transition-colors overflow-hidden">
+    <figure className="my-8 bg-snow  rounded-3xl border border-linen  p-6 sm:p-8 shadow-sm transition-colors overflow-hidden">
       {/* ヘッダー */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-[#F2ECE0] dark:border-[#22303D] pb-4 mb-6">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-linen-pale  pb-4 mb-6">
         <div>
-          <span className="text-[11px] font-bold text-[#1E3D34] dark:text-[#74BA9E] uppercase tracking-wider flex items-center gap-1.5">
-            <Sparkles className="w-3.5 h-3.5 text-[#B86924] dark:text-[#E6C387]" />
+          <span className="text-[11px] font-bold text-pine  uppercase tracking-wider flex items-center gap-1.5">
+            <Sparkles className="w-3.5 h-3.5 text-ochre " />
             <span>画像解説⑤：毛細血管・間質レベルの「絡脈鬱血」ミクロ図解</span>
           </span>
-          <h4 className="font-serif font-bold text-lg sm:text-xl text-[#232826] dark:text-[#FAF8F5] mt-1">
+          <h4 className="font-serif font-bold text-lg sm:text-xl text-coal  mt-1">
             太い経脈から毛細血管（絡脈）へ ── 微小循環の渋滞と瘀血の3大サイン
           </h4>
         </div>
@@ -52,7 +52,7 @@ export default function PathomechanismMicroLuomai() {
       </div>
 
       {/* メイングリッド */}
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center bg-[#FAF8F5] dark:bg-[#121920] rounded-2xl border border-[#E8E1D1] dark:border-[#22303D] p-5 sm:p-7 mb-6">
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center bg-paper  rounded-2xl border border-linen-soft  p-5 sm:p-7 mb-6">
         {/* 左側：絡脈ミクロ拡大SVG */}
         <div className="lg:col-span-5 flex flex-col items-center justify-center">
           <div className="relative w-full max-w-[280px] aspect-square">
@@ -112,7 +112,7 @@ export default function PathomechanismMicroLuomai() {
                 className={`cursor-pointer rounded-2xl p-4 border-2 transition-all ${
                   isSelected
                     ? "bg-white dark:bg-[#17212A] border-[#880E4F] shadow-sm scale-[1.01]"
-                    : "bg-white/60 dark:bg-[#17212A]/60 border-[#E8E1D1] dark:border-[#22303D] opacity-75 hover:opacity-100"
+                    : "bg-white/60 dark:bg-[#17212A]/60 border-linen-soft  opacity-75 hover:opacity-100"
                 }`}
               >
                 <div className="flex items-center justify-between mb-1.5">
@@ -120,7 +120,7 @@ export default function PathomechanismMicroLuomai() {
                     <div className="w-6 h-6 rounded-lg bg-[#880E4F] text-white flex items-center justify-center">
                       <Icon className="w-3.5 h-3.5" />
                     </div>
-                    <span className="font-bold text-xs sm:text-sm text-[#232826] dark:text-[#FAF8F5]">
+                    <span className="font-bold text-xs sm:text-sm text-coal ">
                       {s.title}
                     </span>
                   </div>
@@ -134,7 +134,7 @@ export default function PathomechanismMicroLuomai() {
                 </p>
 
                 {isSelected && (
-                  <div className="p-2.5 rounded-xl bg-[#FAF8F5] dark:bg-[#121920] border border-[#E8E1D1] dark:border-[#22303D] text-[11px] text-[#4A148C] dark:text-[#CE93D8] leading-relaxed">
+                  <div className="p-2.5 rounded-xl bg-paper  border border-linen-soft  text-[11px] text-[#4A148C] dark:text-[#CE93D8] leading-relaxed">
                     <strong>生化学・生理学メカニズム：</strong>{s.mechanism}
                   </div>
                 )}

@@ -462,15 +462,15 @@ export default function FoodFiveProhibitionsAlert({
   return (
     <div className="space-y-8">
       {/* 1. お悩みクイック選択カード */}
-      <div className="bg-white dark:bg-[#17212A] rounded-2xl border border-[#E5DEC9] dark:border-[#2A3B4A] p-4 sm:p-6 shadow-sm space-y-4">
+      <div className="bg-white dark:bg-[#17212A] rounded-2xl border border-linen  p-4 sm:p-6 shadow-sm space-y-4">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
           <div className="flex items-center gap-2">
-            <HeartPulse className="w-4 h-4 text-[#B86924] dark:text-[#E6C387]" />
-            <h3 className="text-sm sm:text-base font-bold text-[#232826] dark:text-[#FAF8F5]">
+            <HeartPulse className="w-4 h-4 text-ochre " />
+            <h3 className="text-sm sm:text-base font-bold text-coal ">
               STEP 1: 今のあなたの体調・気になる不調を選択
             </h3>
           </div>
-          <span className="text-xs text-[#737C77] dark:text-[#8899A6]">
+          <span className="text-xs text-fog ">
             当てはまるものを1つタップしてください
           </span>
         </div>
@@ -484,8 +484,8 @@ export default function FoodFiveProhibitionsAlert({
                 onClick={() => setSelectedOrgan(item.organKey)}
                 className={`p-3.5 rounded-xl border text-left transition-all flex flex-col justify-between ${
                   isSelected
-                    ? "bg-[#FAF8F5] dark:bg-[#1E2B37] border-[#1E3D34] dark:border-[#74BA9E] shadow-sm ring-1 ring-[#1E3D34] dark:ring-[#74BA9E]"
-                    : "bg-white dark:bg-[#121920] border-[#E5DEC9] dark:border-[#2A3B4A] hover:border-[#C5DED4] dark:hover:border-[#385060]"
+                    ? "bg-paper dark:bg-[#1E2B37] border-[#1E3D34] dark:border-[#74BA9E] shadow-sm ring-1 ring-[#1E3D34] dark:ring-[#74BA9E]"
+                    : "bg-white  border-linen  hover:border-[#C5DED4] dark:hover:border-[#385060]"
                 }`}
               >
                 <div>
@@ -498,11 +498,11 @@ export default function FoodFiveProhibitionsAlert({
                   >
                     {item.badge}
                   </span>
-                  <p className="text-xs font-bold text-[#232826] dark:text-[#FAF8F5] leading-snug">
+                  <p className="text-xs font-bold text-coal  leading-snug">
                     {item.label}
                   </p>
                 </div>
-                <p className="text-[10px] text-[#737C77] dark:text-[#8899A6] mt-2 pt-2 border-t border-[#E5DEC9]/50 dark:border-[#2A3B4A]/50 line-clamp-1">
+                <p className="text-[10px] text-fog  mt-2 pt-2 border-t border-[#E5DEC9]/50 dark:border-[#2A3B4A]/50 line-clamp-1">
                   {item.shortDesc}
                 </p>
               </button>
@@ -512,7 +512,7 @@ export default function FoodFiveProhibitionsAlert({
 
         {/* 五臓の直接タブ */}
         <div className="pt-2 flex items-center gap-1.5 overflow-x-auto text-xs">
-          <span className="text-[#737C77] dark:text-[#8899A6] shrink-0">五臓で直接選ぶ：</span>
+          <span className="text-fog  shrink-0">五臓で直接選ぶ：</span>
           {(Object.keys(PROHIBITION_DATA) as OrganKey[]).map((key) => {
             const organ = PROHIBITION_DATA[key];
             const isSelected = selectedOrgan === key;
@@ -523,7 +523,7 @@ export default function FoodFiveProhibitionsAlert({
                 className={`px-3 py-1 rounded-lg font-bold transition-all ${
                   isSelected
                     ? "bg-[#1E3D34] text-white shadow-sm"
-                    : "bg-[#FAF8F5] dark:bg-[#121920] text-[#59615D] dark:text-[#A0B0BC] hover:bg-[#EBF3EF]"
+                    : "bg-paper  text-[#59615D] dark:text-[#A0B0BC] hover:bg-[#EBF3EF]"
                 }`}
               >
                 {organ.organName}（{organ.element}）
@@ -536,9 +536,9 @@ export default function FoodFiveProhibitionsAlert({
       {/* 2. 動的五行相剋サークル ＆ 相剋ブレーキ警報 */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
         {/* 左側：SVG五行相剋アニメーション (5 cols) */}
-        <div className="lg:col-span-5 bg-white dark:bg-[#17212A] rounded-2xl border border-[#E5DEC9] dark:border-[#2A3B4A] p-4 sm:p-6 shadow-sm space-y-4">
+        <div className="lg:col-span-5 bg-white dark:bg-[#17212A] rounded-2xl border border-linen  p-4 sm:p-6 shadow-sm space-y-4">
           <div className="flex items-center justify-between">
-            <span className="text-xs font-bold text-[#1E3D34] dark:text-[#74BA9E] flex items-center gap-1.5">
+            <span className="text-xs font-bold text-pine  flex items-center gap-1.5">
               <Sparkles className="w-3.5 h-3.5 text-[#B86924]" />
               <span>五行相剋ダイナミクス</span>
             </span>
@@ -706,7 +706,7 @@ export default function FoodFiveProhibitionsAlert({
             </svg>
           </div>
 
-          <div className="text-[11px] text-center text-[#737C77] dark:text-[#8899A6] border-t border-[#E5DEC9] dark:border-[#2A3B4A] pt-3">
+          <div className="text-[11px] text-center text-fog  border-t border-linen  pt-3">
             💡 <strong>五行相剋（そうこく）とは：</strong> ある要素が別の要素を過剰に抑制・攻撃する力関係。
             弱っている臓腑（{data.organName.split("（")[0]}）に対し、相剋する味覚（{data.brakeTasteKanji}味）を摂るとダメージが倍化します。
           </div>
@@ -726,8 +726,8 @@ export default function FoodFiveProhibitionsAlert({
 
             <div className="flex flex-col sm:flex-row sm:items-baseline justify-between gap-2 border-b border-[#FCA5A5]/60 dark:border-[#7F1D1D]/60 pb-3">
               <div>
-                <span className="text-xs text-[#737C77] dark:text-[#8899A6]">弱っている臓腑：</span>
-                <h3 className="text-2xl sm:text-3xl font-serif font-bold text-[#232826] dark:text-[#FAF8F5]">
+                <span className="text-xs text-fog ">弱っている臓腑：</span>
+                <h3 className="text-2xl sm:text-3xl font-serif font-bold text-coal ">
                   {data.organName}（{data.element}行）
                 </h3>
               </div>
@@ -761,7 +761,7 @@ export default function FoodFiveProhibitionsAlert({
                 {data.avoidFoods.map((food, idx) => (
                   <div
                     key={idx}
-                    className="p-2 rounded-lg bg-[#FAF8F5] dark:bg-[#121920] border border-[#E5DEC9] dark:border-[#2A3B4A] flex items-start gap-2 text-xs text-[#59615D] dark:text-[#A0B0BC]"
+                    className="p-2 rounded-lg bg-paper  border border-linen  flex items-start gap-2 text-xs text-[#59615D] dark:text-[#A0B0BC]"
                   >
                     <span className="text-[#DC2626] font-bold">✕</span>
                     <span>{food}</span>
@@ -774,15 +774,15 @@ export default function FoodFiveProhibitionsAlert({
       </div>
 
       {/* 3. レスキュー食材 ＆ 実践薬膳タブパネル */}
-      <div className="bg-white dark:bg-[#17212A] rounded-2xl border border-[#E5DEC9] dark:border-[#2A3B4A] p-5 sm:p-8 shadow-sm space-y-6">
+      <div className="bg-white dark:bg-[#17212A] rounded-2xl border border-linen  p-5 sm:p-8 shadow-sm space-y-6">
         {/* タブバー */}
-        <div className="flex border-b border-[#E5DEC9] dark:border-[#2A3B4A] gap-3 sm:gap-6 overflow-x-auto">
+        <div className="flex border-b border-linen  gap-3 sm:gap-6 overflow-x-auto">
           <button
             onClick={() => setActiveTab("brake")}
             className={`pb-3 text-xs sm:text-sm font-bold transition-all border-b-2 whitespace-nowrap ${
               activeTab === "brake"
-                ? "border-[#1E3D34] dark:border-[#74BA9E] text-[#1E3D34] dark:text-[#74BA9E]"
-                : "border-transparent text-[#737C77] dark:text-[#8899A6] hover:text-[#232826] dark:hover:text-[#FAF8F5]"
+                ? "border-[#1E3D34] dark:border-[#74BA9E] text-pine "
+                : "border-transparent text-fog  hover:text-[#232826] dark:hover:text-[#FAF8F5]"
             }`}
           >
             ① 相剋ブレーキのメカニズム
@@ -791,8 +791,8 @@ export default function FoodFiveProhibitionsAlert({
             onClick={() => setActiveTab("rescue")}
             className={`pb-3 text-xs sm:text-sm font-bold transition-all border-b-2 whitespace-nowrap ${
               activeTab === "rescue"
-                ? "border-[#1E3D34] dark:border-[#74BA9E] text-[#1E3D34] dark:text-[#74BA9E]"
-                : "border-transparent text-[#737C77] dark:text-[#8899A6] hover:text-[#232826] dark:hover:text-[#FAF8F5]"
+                ? "border-[#1E3D34] dark:border-[#74BA9E] text-pine "
+                : "border-transparent text-fog  hover:text-[#232826] dark:hover:text-[#FAF8F5]"
             }`}
           >
             ② 補うべき「レスキュー食材リスト」
@@ -801,8 +801,8 @@ export default function FoodFiveProhibitionsAlert({
             onClick={() => setActiveTab("convenience")}
             className={`pb-3 text-xs sm:text-sm font-bold transition-all border-b-2 whitespace-nowrap ${
               activeTab === "convenience"
-                ? "border-[#1E3D34] dark:border-[#74BA9E] text-[#1E3D34] dark:text-[#74BA9E]"
-                : "border-transparent text-[#737C77] dark:text-[#8899A6] hover:text-[#232826] dark:hover:text-[#FAF8F5]"
+                ? "border-[#1E3D34] dark:border-[#74BA9E] text-pine "
+                : "border-transparent text-fog  hover:text-[#232826] dark:hover:text-[#FAF8F5]"
             }`}
           >
             ③ コンビニ・外食での手軽な選び方
@@ -812,11 +812,11 @@ export default function FoodFiveProhibitionsAlert({
         {/* タブ1: メカニズム */}
         {activeTab === "brake" && (
           <div className="space-y-4 animate-fadeIn">
-            <div className="p-4 rounded-xl bg-[#FAF8F5] dark:bg-[#121920] border border-[#E5DEC9] dark:border-[#2A3B4A] space-y-2">
-              <span className="text-xs font-bold text-[#1E3D34] dark:text-[#74BA9E] block">
+            <div className="p-4 rounded-xl bg-paper  border border-linen  space-y-2">
+              <span className="text-xs font-bold text-pine  block">
                 【相剋の公式：{data.classicFormula}】
               </span>
-              <h4 className="text-base sm:text-lg font-bold text-[#232826] dark:text-[#FAF8F5]">
+              <h4 className="text-base sm:text-lg font-bold text-coal ">
                 なぜ{data.organName.split("（")[0]}が弱っている時に「{data.brakeTaste}」を摂ってはいけないのか？
               </h4>
               <p className="text-xs sm:text-sm text-[#59615D] dark:text-[#A0B0BC] leading-relaxed">
@@ -859,14 +859,14 @@ export default function FoodFiveProhibitionsAlert({
           <div className="space-y-5 animate-fadeIn">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
               <div>
-                <h4 className="text-base font-bold text-[#232826] dark:text-[#FAF8F5]">
+                <h4 className="text-base font-bold text-coal ">
                   {data.organName.split("（")[0]}を助けるレスキュー食材一覧
                 </h4>
                 <p className="text-xs text-[#59615D] dark:text-[#A0B0BC]">
                   スーパーで手に入る身近な食材から、弱った{data.organName.split("（")[0]}を労る食材を集めました。
                 </p>
               </div>
-              <span className="text-xs px-2.5 py-1 rounded bg-[#EBF3EF] dark:bg-[#182823] text-[#1E3D34] dark:text-[#74BA9E] font-bold shrink-0">
+              <span className="text-xs px-2.5 py-1 rounded bg-[#EBF3EF] dark:bg-[#182823] text-pine  font-bold shrink-0">
                 推奨：{data.rescueTaste}
               </span>
             </div>
@@ -875,16 +875,16 @@ export default function FoodFiveProhibitionsAlert({
               {data.rescueCategories.map((cat, idx) => (
                 <div
                   key={idx}
-                  className="p-4 rounded-xl bg-[#FAF8F5] dark:bg-[#121920] border border-[#E5DEC9] dark:border-[#2A3B4A] space-y-2.5"
+                  className="p-4 rounded-xl bg-paper  border border-linen  space-y-2.5"
                 >
-                  <span className="text-xs font-bold text-[#1E3D34] dark:text-[#74BA9E] block border-b border-[#E5DEC9] dark:border-[#2A3B4A] pb-1.5">
+                  <span className="text-xs font-bold text-pine  block border-b border-linen  pb-1.5">
                     {cat.category}
                   </span>
                   <div className="flex flex-wrap gap-1.5">
                     {cat.items.map((item, itemIdx) => (
                       <span
                         key={itemIdx}
-                        className="text-xs px-2 py-0.5 rounded bg-white dark:bg-[#17212A] border border-[#E5DEC9] dark:border-[#2A3B4A] text-[#232826] dark:text-[#FAF8F5] font-medium"
+                        className="text-xs px-2 py-0.5 rounded bg-white dark:bg-[#17212A] border border-linen  text-coal  font-medium"
                       >
                         {item}
                       </span>
@@ -894,10 +894,10 @@ export default function FoodFiveProhibitionsAlert({
               ))}
             </div>
 
-            <div className="p-3.5 rounded-xl bg-[#FAF8F5] dark:bg-[#121920] border border-[#E5DEC9] dark:border-[#2A3B4A] flex items-start gap-2.5 text-xs text-[#59615D] dark:text-[#A0B0BC]">
+            <div className="p-3.5 rounded-xl bg-paper  border border-linen  flex items-start gap-2.5 text-xs text-[#59615D] dark:text-[#A0B0BC]">
               <Lightbulb className="w-4 h-4 text-[#B86924] shrink-0 mt-0.5" />
               <div>
-                <strong className="text-[#232826] dark:text-[#FAF8F5]">調理のポイント：</strong>{" "}
+                <strong className="text-coal ">調理のポイント：</strong>{" "}
                 {data.cookingTip}
               </div>
             </div>
@@ -908,7 +908,7 @@ export default function FoodFiveProhibitionsAlert({
         {activeTab === "convenience" && (
           <div className="space-y-4 animate-fadeIn">
             <div>
-              <h4 className="text-base font-bold text-[#232826] dark:text-[#FAF8F5]">
+              <h4 className="text-base font-bold text-coal ">
                 忙しい日の味方！コンビニや外食で迷ったらこれ
               </h4>
               <p className="text-xs text-[#59615D] dark:text-[#A0B0BC]">
@@ -920,16 +920,16 @@ export default function FoodFiveProhibitionsAlert({
               {data.convenienceRescue.map((menu, idx) => (
                 <div
                   key={idx}
-                  className="p-3.5 rounded-xl bg-[#FAF8F5] dark:bg-[#121920] border border-[#E5DEC9] dark:border-[#2A3B4A] flex items-center gap-3"
+                  className="p-3.5 rounded-xl bg-paper  border border-linen  flex items-center gap-3"
                 >
-                  <div className="w-8 h-8 rounded-lg bg-[#EBF3EF] dark:bg-[#182823] text-[#1E3D34] dark:text-[#74BA9E] flex items-center justify-center font-bold text-xs shrink-0">
+                  <div className="w-8 h-8 rounded-lg bg-[#EBF3EF] dark:bg-[#182823] text-pine  flex items-center justify-center font-bold text-xs shrink-0">
                     {idx + 1}
                   </div>
                   <div>
-                    <span className="text-xs sm:text-sm font-bold text-[#232826] dark:text-[#FAF8F5] block">
+                    <span className="text-xs sm:text-sm font-bold text-coal  block">
                       {menu}
                     </span>
-                    <span className="text-[10px] text-[#737C77] dark:text-[#8899A6]">
+                    <span className="text-[10px] text-fog ">
                       相剋ブレーキを避け、{data.organName.split("（")[0]}を補う推奨メニュー
                     </span>
                   </div>
@@ -941,11 +941,11 @@ export default function FoodFiveProhibitionsAlert({
       </div>
 
       {/* 4. 今日食べた味覚チェッカー（セルフシミュレーション） */}
-      <div className="bg-[#FAF8F5] dark:bg-[#121920] rounded-2xl border border-[#E5DEC9] dark:border-[#2A3B4A] p-4 sm:p-6 space-y-3">
+      <div className="bg-paper  rounded-2xl border border-linen  p-4 sm:p-6 space-y-3">
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-2">
             <Utensils className="w-4 h-4 text-[#B86924]" />
-            <h4 className="text-sm font-bold text-[#232826] dark:text-[#FAF8F5]">
+            <h4 className="text-sm font-bold text-coal ">
               今日食べた・食べたい味覚の「逆算ブレーキ判定」
             </h4>
           </div>
@@ -960,7 +960,7 @@ export default function FoodFiveProhibitionsAlert({
           )}
         </div>
 
-        <p className="text-xs text-[#737C77] dark:text-[#8899A6]">
+        <p className="text-xs text-fog ">
           「今日、この味をたくさん食べた（食べたい）」という味覚をタップすると、負担がかかりやすい臓腑を逆算判定します。
         </p>
 
@@ -983,7 +983,7 @@ export default function FoodFiveProhibitionsAlert({
                 className={`px-3 py-2 rounded-xl text-xs font-bold transition-all border flex items-center gap-1.5 ${
                   isSelected
                     ? "bg-[#DC2626] text-white border-[#DC2626] shadow-sm"
-                    : "bg-white dark:bg-[#17212A] border-[#E5DEC9] dark:border-[#2A3B4A] text-[#232826] dark:text-[#FAF8F5] hover:border-[#DC2626]"
+                    : "bg-white dark:bg-[#17212A] border-linen  text-coal  hover:border-[#DC2626]"
                 }`}
               >
                 <span>{t.key}：{t.name}</span>
@@ -994,7 +994,7 @@ export default function FoodFiveProhibitionsAlert({
         </div>
 
         {todayTaste && (
-          <div className="mt-3 p-3 rounded-xl bg-white dark:bg-[#17212A] border border-[#DC2626] text-xs text-[#232826] dark:text-[#FAF8F5] flex items-center justify-between">
+          <div className="mt-3 p-3 rounded-xl bg-white dark:bg-[#17212A] border border-[#DC2626] text-xs text-coal  flex items-center justify-between">
             <div>
               <span className="font-bold text-[#DC2626]">⚠️ 判定結果：</span>
               <span>

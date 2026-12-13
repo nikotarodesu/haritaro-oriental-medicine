@@ -7,12 +7,6 @@
   align-items: center;
 }
 
-.reader-navigation :is(.page-primary-action, .page-secondary-action) {
-  min-height: 44px;
-  padding: .55rem .85rem;
-  border-radius: var(--radius-tag);
-}
-
 .reader-back svg,
 .reader-contents svg,
 .lecture-check > summary > svg {

@@ -452,7 +452,7 @@ export default function EastWestIntegrativeSwitch({
   const currentCase = INTEGRATIVE_CASES.find(c => c.id === initialCaseId) ?? INTEGRATIVE_CASES[1];
 
   return (
-    <div className={`bg-white dark:bg-[#17212A] rounded-2xl sm:rounded-3xl border border-[#E5DEC9] dark:border-[#2A3B4A] shadow-sm overflow-hidden transition-all duration-300 ${className}`}>
+    <div className={`bg-white dark:bg-[#17212A] rounded-2xl sm:rounded-3xl border border-linen  shadow-sm overflow-hidden transition-all duration-300 ${className}`}>
       {/* 統合ヘッダー帯 */}
       <div className="bg-gradient-to-r from-[#1E2D3D] via-[#1E3D34] to-[#B86924] p-3.5 sm:p-7 text-white">
         <div className="text-lg sm:text-2xl font-serif font-bold tracking-tight">
@@ -461,14 +461,14 @@ export default function EastWestIntegrativeSwitch({
       </div>
 
       {/* モード切り替えスイッチ（トグル） */}
-      <div className="p-3 sm:p-6 bg-[#FAF8F5] dark:bg-[#121920] border-b border-[#E8E1D1] dark:border-[#22303D]">
+      <div className="p-3 sm:p-6 bg-paper  border-b border-linen-soft ">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 sm:gap-3">
           <div className="text-xs font-bold text-[#59615D] dark:text-[#96A6B2] flex items-center gap-1.5">
-            <Workflow className="w-4 h-4 text-[#1E3D34] dark:text-[#74BA9E]" />
+            <Workflow className="w-4 h-4 text-pine " />
             <span>医学視点切り替えスイッチ：</span>
           </div>
 
-          <div className="grid grid-cols-3 gap-1 sm:gap-1.5 bg-white dark:bg-[#1A2530] p-1 sm:p-1.5 rounded-xl sm:rounded-2xl border border-[#E5DEC9] dark:border-[#2A3B4A] shadow-inner max-w-lg w-full sm:w-auto">
+          <div className="grid grid-cols-3 gap-1 sm:gap-1.5 bg-white dark:bg-[#1A2530] p-1 sm:p-1.5 rounded-xl sm:rounded-2xl border border-linen  shadow-inner max-w-lg w-full sm:w-auto">
             {/* 西洋医学 */}
             <button
               onClick={() => setViewMode("western")}
@@ -488,7 +488,7 @@ export default function EastWestIntegrativeSwitch({
               className={`flex items-center justify-center gap-1 sm:gap-1.5 py-1.5 sm:py-2 px-2 sm:px-3 rounded-lg sm:rounded-xl text-[11px] sm:text-xs font-bold transition-all ${
                 viewMode === "oriental"
                   ? "bg-[#1E3D34] text-white shadow-md"
-                  : "text-[#1E3D34] dark:text-[#74BA9E] hover:bg-[#EBF3EF] dark:hover:bg-[#182823]"
+                  : "text-pine  hover:bg-[#EBF3EF] dark:hover:bg-[#182823]"
               }`}
             >
               <Sparkles className="w-3.5 h-3.5 shrink-0" />
@@ -501,7 +501,7 @@ export default function EastWestIntegrativeSwitch({
               className={`flex items-center justify-center gap-1 sm:gap-1.5 py-1.5 sm:py-2 px-2 sm:px-3 rounded-lg sm:rounded-xl text-[11px] sm:text-xs font-bold transition-all ${
                 viewMode === "matrix"
                   ? "bg-[#B86924] text-white shadow-md"
-                  : "text-[#B86924] dark:text-[#E6C387] hover:bg-[#FCF4EB] dark:hover:bg-[#2A2117]"
+                  : "text-ochre  hover:bg-[#FCF4EB] dark:hover:bg-[#2A2117]"
               }`}
             >
               <Layers className="w-3.5 h-3.5 shrink-0" />
@@ -517,7 +517,7 @@ export default function EastWestIntegrativeSwitch({
         {viewMode === "western" && (
           <div className="space-y-4 sm:space-y-6 animate-fadeIn">
             {/* 病態機序 */}
-            <div className="bg-[#FAF8F5] dark:bg-[#121920] p-3 sm:p-5 rounded-2xl border border-[#E8E1D1] dark:border-[#22303D] space-y-1.5 sm:space-y-2">
+            <div className="bg-paper  p-3 sm:p-5 rounded-2xl border border-linen-soft  space-y-1.5 sm:space-y-2">
               <span className="text-xs font-bold text-[#C45A4A] dark:text-[#F87171] flex items-center gap-1.5">
                 <HeartPulse className="w-3.5 h-3.5" />
                 医学的な病態と、確認する症状
@@ -530,12 +530,12 @@ export default function EastWestIntegrativeSwitch({
             {/* 診断武器と標準薬物 */}
             <div className="grid grid-cols-1 md:grid-cols-2 gap-3.5 sm:gap-5">
               {/* 診断機器 */}
-              <div className="bg-white dark:bg-[#1A2530] p-3 sm:p-5 rounded-2xl border border-[#E5DEC9] dark:border-[#2A3B4A] space-y-2.5 sm:space-y-3">
+              <div className="bg-white dark:bg-[#1A2530] p-3 sm:p-5 rounded-2xl border border-linen  space-y-2.5 sm:space-y-3">
                 <span className="text-xs font-bold text-[#1E2D3D] dark:text-[#7BAAD8] flex items-center gap-1.5">
                   <Stethoscope className="w-3.5 h-3.5" />
                   診察と、必要に応じて行う検査
                 </span>
-                <ul className="space-y-2 text-xs text-[#404743] dark:text-[#C5D2DB]">
+                <ul className="space-y-2 text-xs text-moss ">
                   {currentCase.western.diagnosticTools.map((tool, idx) => (
                     <li key={idx} className="flex items-start gap-2">
                       <Check className="w-3.5 h-3.5 text-[#1E2D3D] dark:text-[#7BAAD8] shrink-0 mt-0.5" />
@@ -546,15 +546,15 @@ export default function EastWestIntegrativeSwitch({
               </div>
 
               {/* 薬物 */}
-              <div className="bg-white dark:bg-[#1A2530] p-3 sm:p-5 rounded-2xl border border-[#E5DEC9] dark:border-[#2A3B4A] space-y-2.5 sm:space-y-3">
-                <span className="text-xs font-bold text-[#B86924] dark:text-[#E6C387] flex items-center gap-1.5">
+              <div className="bg-white dark:bg-[#1A2530] p-3 sm:p-5 rounded-2xl border border-linen  space-y-2.5 sm:space-y-3">
+                <span className="text-xs font-bold text-ochre  flex items-center gap-1.5">
                   <Pill className="w-3.5 h-3.5" />
                   医学的な治療の選択肢
                 </span>
-                <ul className="space-y-2 text-xs text-[#404743] dark:text-[#C5D2DB]">
+                <ul className="space-y-2 text-xs text-moss ">
                   {currentCase.western.medications.map((med, idx) => (
                     <li key={idx} className="flex items-start gap-2">
-                      <Check className="w-3.5 h-3.5 text-[#B86924] dark:text-[#E6C387] shrink-0 mt-0.5" />
+                      <Check className="w-3.5 h-3.5 text-ochre  shrink-0 mt-0.5" />
                       <span className="leading-relaxed">{med}</span>
                     </li>
                   ))}
@@ -582,8 +582,8 @@ export default function EastWestIntegrativeSwitch({
             </div>
 
             {/* 西洋医学の限界・死角 */}
-            <div className="p-3 sm:p-4 rounded-xl bg-[#FAF8F5] dark:bg-[#121920] border border-[#E8E1D1] dark:border-[#22303D] text-xs text-[#59615D] dark:text-[#96A6B2] space-y-1">
-              <span className="font-bold text-[#232826] dark:text-[#FAF8F5] block">
+            <div className="p-3 sm:p-4 rounded-xl bg-paper  border border-linen-soft  text-xs text-[#59615D] dark:text-[#96A6B2] space-y-1">
+              <span className="font-bold text-coal  block">
                 治療の反応を評価するときの注意：
               </span>
               <p className="leading-relaxed">
@@ -597,8 +597,8 @@ export default function EastWestIntegrativeSwitch({
         {viewMode === "oriental" && (
           <div className="space-y-4 sm:space-y-6 animate-fadeIn">
             {/* 病態機序 */}
-            <div className="bg-[#FAF8F5] dark:bg-[#121920] p-3 sm:p-5 rounded-2xl border border-[#E8E1D1] dark:border-[#22303D] space-y-1.5 sm:space-y-2">
-              <span className="text-xs font-bold text-[#1E3D34] dark:text-[#74BA9E] flex items-center gap-1.5">
+            <div className="bg-paper  p-3 sm:p-5 rounded-2xl border border-linen-soft  space-y-1.5 sm:space-y-2">
+              <span className="text-xs font-bold text-pine  flex items-center gap-1.5">
                 <Sparkles className="w-3.5 h-3.5" />
                 症状を整理する伝統的な用語
               </span>
@@ -609,26 +609,26 @@ export default function EastWestIntegrativeSwitch({
 
             {/* 弁証と証・方剤の鑑別 */}
             <div className="space-y-2.5 sm:space-y-3">
-              <span className="text-xs font-bold text-[#1E3D34] dark:text-[#74BA9E] uppercase tracking-wider block">
+              <span className="text-xs font-bold text-pine  uppercase tracking-wider block">
                 伝統的な分類候補と方剤の学習例
               </span>
               <div className="grid grid-cols-1 md:grid-cols-3 gap-3 sm:gap-4">
                 {currentCase.oriental.patterns.map((pat, idx) => (
                   <div
                     key={idx}
-                    className="p-3 sm:p-4 rounded-xl sm:rounded-2xl bg-white dark:bg-[#1A2530] border border-[#E5DEC9] dark:border-[#2A3B4A] shadow-sm space-y-2"
+                    className="p-3 sm:p-4 rounded-xl sm:rounded-2xl bg-white dark:bg-[#1A2530] border border-linen  shadow-sm space-y-2"
                   >
-                    <div className="font-serif font-bold text-sm text-[#1E3D34] dark:text-[#74BA9E] border-b border-[#F2ECE0] dark:border-[#22303D] pb-1.5">
+                    <div className="font-serif font-bold text-sm text-pine  border-b border-linen-pale  pb-1.5">
                       {pat.name}
                     </div>
                     <p className="text-xs text-[#59615D] dark:text-[#96A6B2] leading-relaxed">
                       {pat.features}
                     </p>
                     <div className="pt-2">
-                      <span className="text-[10px] font-bold text-[#B86924] dark:text-[#E6C387] block mb-0.5">
+                      <span className="text-[10px] font-bold text-ochre  block mb-0.5">
                         伝統的な方剤例：
                       </span>
-                      <p className="text-xs font-medium text-[#232826] dark:text-[#FAF8F5]">
+                      <p className="text-xs font-medium text-coal ">
                         {pat.formula}
                       </p>
                     </div>
@@ -642,11 +642,11 @@ export default function EastWestIntegrativeSwitch({
             {/* 経穴の学習例 */}
             <div className="space-y-2.5 sm:space-y-3">
               <div className="flex items-center justify-between">
-                <span className="text-xs font-bold text-[#1E3D34] dark:text-[#74BA9E] uppercase tracking-wider block">
+                <span className="text-xs font-bold text-pine  uppercase tracking-wider block">
                   この学習例で比較する経穴と、伝統的な選定理由
                 </span>
                 <span className="text-[11px] text-[#8A948F] dark:text-[#6A7C8B] flex items-center gap-1">
-                  <BookOpen className="w-3 h-3 text-[#1E3D34] dark:text-[#74BA9E]" />
+                  <BookOpen className="w-3 h-3 text-pine " />
                   タップで詳細を表示
                 </span>
               </div>
@@ -656,26 +656,26 @@ export default function EastWestIntegrativeSwitch({
                     key={tsubo.name}
                     type="button"
                     onClick={() => setSelectedTsuboDetail(tsubo)}
-                    className="p-3 sm:p-4 rounded-xl bg-white dark:bg-[#1A2530] border border-[#E5DEC9] dark:border-[#2A3B4A] hover:border-[#1E3D34] dark:hover:border-[#74BA9E] hover:shadow-md transition-all duration-200 text-left group cursor-pointer space-y-1.5 flex flex-col justify-between"
+                    className="p-3 sm:p-4 rounded-xl bg-white dark:bg-[#1A2530] border border-linen  hover:border-[#1E3D34] dark:hover:border-[#74BA9E] hover:shadow-md transition-all duration-200 text-left group cursor-pointer space-y-1.5 flex flex-col justify-between"
                   >
                     <div className="w-full space-y-1.5">
                       <div className="flex items-center justify-between">
-                        <span className="font-serif font-bold text-sm sm:text-base text-[#232826] dark:text-[#FAF8F5] group-hover:text-[#1E3D34] dark:group-hover:text-[#74BA9E] transition-colors">
+                        <span className="font-serif font-bold text-sm sm:text-base text-coal  group-hover:text-[#1E3D34] dark:group-hover:text-[#74BA9E] transition-colors">
                           {tsubo.name}
                         </span>
-                        <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-[#EBF3EF] dark:bg-[#182823] text-[#1E3D34] dark:text-[#74BA9E] font-semibold">
+                        <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-[#EBF3EF] dark:bg-[#182823] text-pine  font-semibold">
                           {tsubo.code ?? "図鑑対象外"}
                         </span>
                       </div>
                       <span className="text-[10px] text-[#8A948F] dark:text-[#6A7C8B] block">
                         {tsubo.meridian}
                       </span>
-                      <p className="text-xs text-[#404743] dark:text-[#C5D2DB] leading-relaxed pt-1">
+                      <p className="text-xs text-moss  leading-relaxed pt-1">
                         {tsubo.pointRole}
                       </p>
                     </div>
 
-                    <div className="pt-2 flex items-center justify-end text-[11px] font-medium text-[#1E3D34] dark:text-[#74BA9E] opacity-75 group-hover:opacity-100 group-hover:underline transition-opacity">
+                    <div className="pt-2 flex items-center justify-end text-[11px] font-medium text-pine  opacity-75 group-hover:opacity-100 group-hover:underline transition-opacity">
                       <span>詳細を見る →</span>
                     </div>
                   </button>
@@ -684,8 +684,8 @@ export default function EastWestIntegrativeSwitch({
             </div>
 
             {/* 養生指導 */}
-            <div className="p-3 sm:p-4 rounded-xl bg-[#FAF8F5] dark:bg-[#121920] border border-[#E8E1D1] dark:border-[#22303D] text-xs text-[#59615D] dark:text-[#96A6B2] space-y-1">
-              <span className="font-bold text-[#232826] dark:text-[#FAF8F5] block">
+            <div className="p-3 sm:p-4 rounded-xl bg-paper  border border-linen-soft  text-xs text-[#59615D] dark:text-[#96A6B2] space-y-1">
+              <span className="font-bold text-coal  block">
                 生活養生・食養生の急所：
               </span>
               <p className="leading-relaxed">
@@ -699,15 +699,15 @@ export default function EastWestIntegrativeSwitch({
         {viewMode === "matrix" && (
           <div className="space-y-4 sm:space-y-6 animate-fadeIn">
             {/* バナー標語 */}
-            <div className="p-3 sm:p-4 rounded-xl sm:rounded-2xl bg-gradient-to-r from-[#FCF4EB] to-[#EBF3EF] dark:from-[#221814] dark:to-[#15231E] border border-[#E8E1D1] dark:border-[#22303D] flex items-start gap-2.5 sm:gap-3">
+            <div className="p-3 sm:p-4 rounded-xl sm:rounded-2xl bg-gradient-to-r from-[#FCF4EB] to-[#EBF3EF] dark:from-[#221814] dark:to-[#15231E] border border-linen-soft  flex items-start gap-2.5 sm:gap-3">
               <div className="w-8 sm:w-9 h-8 sm:h-9 rounded-xl bg-[#B86924] text-white flex items-center justify-center shrink-0 mt-0.5">
                 <Layers className="w-4 sm:w-5 h-4 sm:h-5" />
               </div>
               <div className="space-y-1">
-                <span className="text-[10px] sm:text-[11px] font-bold text-[#B86924] dark:text-[#E6C387] uppercase tracking-wider">
+                <span className="text-[10px] sm:text-[11px] font-bold text-ochre  uppercase tracking-wider">
                   統合医療の真髄：対立ではなく「歯車が噛み合う役割分担」
                 </span>
-                <h4 className="font-serif font-bold text-sm sm:text-base text-[#232826] dark:text-[#FAF8F5]">
+                <h4 className="font-serif font-bold text-sm sm:text-base text-coal ">
                   {currentCase.matrix.coreConcept}
                 </h4>
                 <p className="text-xs text-[#59615D] dark:text-[#A0B0BC] leading-relaxed">
@@ -718,7 +718,7 @@ export default function EastWestIntegrativeSwitch({
 
             {/* 4段階の統合治療ステップ */}
             <div className="space-y-2.5 sm:space-y-3">
-              <span className="text-xs font-bold text-[#232826] dark:text-[#FAF8F5] uppercase tracking-wider block">
+              <span className="text-xs font-bold text-coal  uppercase tracking-wider block">
                 医療上の評価と、併用を検討するときの確認事項
               </span>
               <div className="grid grid-cols-1 gap-2.5 sm:gap-3">
@@ -728,29 +728,29 @@ export default function EastWestIntegrativeSwitch({
                   const badgeColor = isWestern 
                     ? "bg-[#FCF4EB] text-[#C45A4A] border-[#F3E1CB]"
                     : isOriental 
-                    ? "bg-[#EBF3EF] text-[#1E3D34] dark:text-[#74BA9E] border-[#D1E3D9]"
+                    ? "bg-[#EBF3EF] text-pine  border-[#D1E3D9]"
                     : "bg-[#FCF4EB] text-[#B86924] border-[#F3E1CB]";
 
                   return (
                     <div
                       key={idx}
-                      className="p-3 sm:p-5 rounded-xl sm:rounded-2xl bg-white dark:bg-[#1A2530] border border-[#E5DEC9] dark:border-[#2A3B4A] shadow-sm flex flex-col md:flex-row md:items-center justify-between gap-3 sm:gap-4"
+                      className="p-3 sm:p-5 rounded-xl sm:rounded-2xl bg-white dark:bg-[#1A2530] border border-linen  shadow-sm flex flex-col md:flex-row md:items-center justify-between gap-3 sm:gap-4"
                     >
                       <div className="flex items-center gap-2.5 sm:gap-3 shrink-0">
-                        <span className="w-7 sm:w-8 h-7 sm:h-8 rounded-full bg-[#FAF8F5] dark:bg-[#121920] border border-[#E8E1D1] dark:border-[#22303D] flex items-center justify-center font-mono font-bold text-xs text-[#232826] dark:text-[#FAF8F5]">
+                        <span className="w-7 sm:w-8 h-7 sm:h-8 rounded-full bg-paper  border border-linen-soft  flex items-center justify-center font-mono font-bold text-xs text-coal ">
                           {idx + 1}
                         </span>
                         <div>
                           <span className={`text-[10px] font-bold px-2 py-0.5 rounded-full border ${badgeColor}`}>
                             {st.role}
                           </span>
-                          <h5 className="font-serif font-bold text-xs sm:text-sm text-[#232826] dark:text-[#FAF8F5] mt-1">
+                          <h5 className="font-serif font-bold text-xs sm:text-sm text-coal  mt-1">
                             {st.action}
                           </h5>
                         </div>
                       </div>
 
-                      <div className="text-xs text-[#59615D] dark:text-[#A0B0BC] leading-relaxed md:max-w-md border-t md:border-t-0 md:border-l border-[#F2ECE0] dark:border-[#22303D] pt-2.5 md:pt-0 md:pl-4">
+                      <div className="text-xs text-[#59615D] dark:text-[#A0B0BC] leading-relaxed md:max-w-md border-t md:border-t-0 md:border-l border-linen-pale  pt-2.5 md:pt-0 md:pl-4">
                         {st.detail}
                       </div>
                     </div>
@@ -760,9 +760,9 @@ export default function EastWestIntegrativeSwitch({
             </div>
 
             {/* 相乗効果総括 */}
-            <div className="p-3.5 sm:p-5 rounded-xl sm:rounded-2xl bg-[#FAF8F5] dark:bg-[#121920] border border-[#E8E1D1] dark:border-[#22303D] flex items-center gap-2.5 sm:gap-3">
-              <Check className="w-4 sm:w-5 h-4 sm:h-5 text-[#1E3D34] dark:text-[#74BA9E] shrink-0" />
-              <p className="text-xs sm:text-sm font-semibold text-[#1E3D34] dark:text-[#74BA9E] leading-relaxed">
+            <div className="p-3.5 sm:p-5 rounded-xl sm:rounded-2xl bg-paper  border border-linen-soft  flex items-center gap-2.5 sm:gap-3">
+              <Check className="w-4 sm:w-5 h-4 sm:h-5 text-pine  shrink-0" />
+              <p className="text-xs sm:text-sm font-semibold text-pine  leading-relaxed">
                 研究から分かること：{currentCase.matrix.synergyEffect}
               </p>
             </div>
@@ -770,26 +770,26 @@ export default function EastWestIntegrativeSwitch({
         )}
       </div>
 
-      <section className="px-3.5 py-4 sm:px-8 border-t border-[#E8E1D1] dark:border-[#22303D] space-y-2" aria-label="出典と根拠の範囲">
-        <h4 className="text-xs font-bold text-[#232826] dark:text-[#FAF8F5]">出典と、確認した根拠の範囲</h4>
+      <section className="px-3.5 py-4 sm:px-8 border-t border-linen-soft  space-y-2" aria-label="出典と根拠の範囲">
+        <h4 className="text-xs font-bold text-coal ">出典と、確認した根拠の範囲</h4>
         <ul className="space-y-2 text-xs text-[#59615D] dark:text-[#96A6B2]">
           {currentCase.evidenceSources.map(source => (
             <li key={source.url}>
-              <a href={source.url} target="_blank" rel="noopener noreferrer" className="underline text-[#1E3D34] dark:text-[#74BA9E]">{source.title}</a>
+              <a href={source.url} target="_blank" rel="noopener noreferrer" className="underline text-pine ">{source.title}</a>
               <p className="mt-1 leading-relaxed">{source.scope}</p>
             </li>
           ))}
-          <li><a href="https://kakarikata.mhlw.go.jp/kakaritsuke/urgency.html" target="_blank" rel="noopener noreferrer" className="underline text-[#1E3D34] dark:text-[#74BA9E]">厚生労働省：こんな時は迷わず119へ</a></li>
+          <li><a href="https://kakarikata.mhlw.go.jp/kakaritsuke/urgency.html" target="_blank" rel="noopener noreferrer" className="underline text-pine ">厚生労働省：こんな時は迷わず119へ</a></li>
         </ul>
       </section>
 
       {/* フッターナビゲート */}
-      <div className="bg-[#FAF8F5] dark:bg-[#121920] px-3.5 py-3 sm:px-6 sm:py-4 border-t border-[#E8E1D1] dark:border-[#22303D] flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs text-[#59615D] dark:text-[#96A6B2]">
+      <div className="bg-paper  px-3.5 py-3 sm:px-6 sm:py-4 border-t border-linen-soft  flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs text-[#59615D] dark:text-[#96A6B2]">
         <div className="flex items-center gap-1.5">
-          <HelpCircle className="w-4 h-4 text-[#B86924] dark:text-[#E6C387]" />
+          <HelpCircle className="w-4 h-4 text-ochre " />
           <span>伝統理論の学習と、疾患・介入ごとの医学的な根拠を区別する</span>
         </div>
-        <div className="flex items-center gap-1 text-[#1E3D34] dark:text-[#74BA9E] font-medium">
+        <div className="flex items-center gap-1 text-pine  font-medium">
           <span>症状・生活機能・安全性を継続して評価する</span>
         </div>
       </div>
@@ -801,7 +801,7 @@ export default function EastWestIntegrativeSwitch({
           onClick={() => setSelectedTsuboDetail(null)}
         >
           <div
-            className="bg-white dark:bg-[#17212A] rounded-2xl sm:rounded-3xl border border-[#E5DEC9] dark:border-[#2A3B4A] max-w-lg w-full p-4 sm:p-7 shadow-2xl space-y-4 sm:space-y-5 transform transition-all duration-300 animate-in fade-in zoom-in-95 relative max-h-[90vh] overflow-y-auto"
+            className="bg-white dark:bg-[#17212A] rounded-2xl sm:rounded-3xl border border-linen  max-w-lg w-full p-4 sm:p-7 shadow-2xl space-y-4 sm:space-y-5 transform transition-all duration-300 animate-in fade-in zoom-in-95 relative max-h-[90vh] overflow-y-auto"
             role="dialog"
             aria-labelledby="perspective-acupoint-title"
             onClick={(e) => e.stopPropagation()}
@@ -809,7 +809,7 @@ export default function EastWestIntegrativeSwitch({
             {/* クローズボタン */}
             <button
               onClick={() => setSelectedTsuboDetail(null)}
-              className="absolute top-5 right-5 w-8 h-8 rounded-full bg-[#FAF8F5] dark:bg-[#121920] border border-[#E8E1D1] dark:border-[#22303D] text-[#59615D] dark:text-[#96A6B2] hover:text-[#1E3D34] dark:hover:text-[#FAF8F5] flex items-center justify-center transition-colors"
+              className="absolute top-5 right-5 w-8 h-8 rounded-full bg-paper  border border-linen-soft  text-[#59615D] dark:text-[#96A6B2] hover:text-[#1E3D34] dark:hover:text-[#FAF8F5] flex items-center justify-center transition-colors"
               aria-label="閉じる"
             >
               <X className="w-4 h-4" />
@@ -820,25 +820,25 @@ export default function EastWestIntegrativeSwitch({
                 {atlasPoint ? <span className="font-mono font-bold">{atlasPoint.code}</span> : null}
                 <span>{atlasPoint ? selectedTsuboDetail.meridian : "奇穴（全361穴の範囲外）"}</span>
               </div>
-              <h4 id="perspective-acupoint-title" className="font-serif text-2xl sm:text-3xl font-bold text-[#232826] dark:text-[#FAF8F5]">
+              <h4 id="perspective-acupoint-title" className="font-serif text-2xl sm:text-3xl font-bold text-coal ">
                 {atlasPoint?.name ?? selectedTsuboDetail.name}
               </h4>
             </div>
 
             {atlasPoint && (
-              <div className="bg-[#FAF8F5] dark:bg-[#121920] p-4 rounded-xl border border-[#EDE7DB] dark:border-[#22303D] space-y-1">
-                <span className="text-xs font-bold text-[#1E3D34] dark:text-[#74BA9E] flex items-center gap-1.5">
+              <div className="bg-paper  p-4 rounded-xl border border-[#EDE7DB] dark:border-[#22303D] space-y-1">
+                <span className="text-xs font-bold text-pine  flex items-center gap-1.5">
                   <Compass className="w-3.5 h-3.5" />
                   位置の目安
                 </span>
-                <p className="text-xs sm:text-sm text-[#404743] dark:text-[#C5D2DB] leading-relaxed">
+                <p className="text-xs sm:text-sm text-moss  leading-relaxed">
                   {atlasPoint.locationSimple}
                 </p>
               </div>
             )}
 
             <div className="bg-[#EBF3EF] dark:bg-[#162A24] p-4 sm:p-5 rounded-2xl border border-[#C5DED4] dark:border-[#2A5243] space-y-1.5">
-              <span className="text-xs font-bold text-[#1E3D34] dark:text-[#74BA9E]">
+              <span className="text-xs font-bold text-pine ">
                 この教材で取り上げる理由
               </span>
               <p className="text-xs sm:text-sm text-[#232826] dark:text-[#E6EFEA] leading-relaxed">
@@ -848,7 +848,7 @@ export default function EastWestIntegrativeSwitch({
 
             <div className="pt-2 flex flex-wrap items-center justify-end gap-3 border-t border-[#EDE7DB] dark:border-[#22303D]">
               {atlasHref && (
-                <div className="mr-auto flex flex-wrap gap-3 text-xs font-semibold text-[#1E3D34] dark:text-[#74BA9E]">
+                <div className="mr-auto flex flex-wrap gap-3 text-xs font-semibold text-pine ">
                   <Link href={atlasHref + "#acupoint-location"} className="underline">
                     図鑑で図と位置を見る
                   </Link>

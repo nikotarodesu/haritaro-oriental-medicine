@@ -162,10 +162,9 @@ export default async function ExtraPointPage({ params }: Props) {
             <p>{nameSource.note}</p>
           </li>
         </ul>
-        <p className={styles.revision}>更新 <time dateTime={EXTRA_POINTS_REVISED_AT}>{EXTRA_POINTS_REVISED_AT}</time></p>
       </section>
 
-      <AuthorSupervisorCard />
+      <AuthorSupervisorCard revisedAt={EXTRA_POINTS_REVISED_AT} />
       <Link href={EXTRA_POINTS_PATH} className="atlas-text-action">奇穴の一覧へ<ArrowRight size={16} aria-hidden="true" /></Link>
     </article>
   );

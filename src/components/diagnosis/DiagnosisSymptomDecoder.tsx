@@ -75,15 +75,15 @@ export default function DiagnosisSymptomDecoder() {
   const current = DECODE_CARDS[selectedCard];
 
   return (
-    <figure className="my-8 bg-[#FFFFFF] dark:bg-[#17212A] rounded-3xl border border-[#E5DEC9] dark:border-[#2A3B4A] p-6 sm:p-8 shadow-sm transition-colors overflow-hidden">
+    <figure className="my-8 bg-snow  rounded-3xl border border-linen  p-6 sm:p-8 shadow-sm transition-colors overflow-hidden">
       {/* ヘッダー */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-[#F2ECE0] dark:border-[#22303D] pb-4 mb-6">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-linen-pale  pb-4 mb-6">
         <div>
-          <span className="text-[11px] font-bold text-[#1E3D34] dark:text-[#74BA9E] uppercase tracking-wider flex items-center gap-1.5">
-            <Sparkles className="w-3.5 h-3.5 text-[#B86924] dark:text-[#E6C387]" />
+          <span className="text-[11px] font-bold text-pine  uppercase tracking-wider flex items-center gap-1.5">
+            <Sparkles className="w-3.5 h-3.5 text-ochre " />
             <span>画像解説③：主訴の「質感デコード」辞書カード</span>
           </span>
-          <h4 className="font-serif font-bold text-lg sm:text-xl text-[#232826] dark:text-[#FAF8F5] mt-1">
+          <h4 className="font-serif font-bold text-lg sm:text-xl text-coal  mt-1">
             患者の主観的な言葉から「東洋医学の病理実体」を解読する
           </h4>
         </div>
@@ -102,8 +102,8 @@ export default function DiagnosisSymptomDecoder() {
               onClick={() => setSelectedCard(idx)}
               className={`p-3 rounded-2xl text-left border transition-all ${
                 isSelected
-                  ? "bg-white dark:bg-[#121920] shadow-sm border-2 ring-1 scale-[1.02]"
-                  : "bg-[#FAF8F5] dark:bg-[#121920] border-[#E8E1D1] dark:border-[#22303D] opacity-75 hover:opacity-100"
+                  ? "bg-white  shadow-sm border-2 ring-1 scale-[1.02]"
+                  : "bg-paper  border-linen-soft  opacity-75 hover:opacity-100"
               }`}
               style={{
                 borderColor: isSelected ? card.color : undefined,
@@ -112,7 +112,7 @@ export default function DiagnosisSymptomDecoder() {
               <div className="text-[10px] font-bold mb-0.5" style={{ color: card.color }}>
                 {card.category}のサイン
               </div>
-              <div className="font-bold text-xs text-[#232826] dark:text-[#FAF8F5] line-clamp-1">
+              <div className="font-bold text-xs text-coal  line-clamp-1">
                 {card.phrase}
               </div>
             </button>
@@ -121,11 +121,11 @@ export default function DiagnosisSymptomDecoder() {
       </div>
 
       {/* 選択されたフレーズのデコード詳細 */}
-      <div className="bg-[#FAF8F5] dark:bg-[#121920] rounded-2xl border border-[#E8E1D1] dark:border-[#22303D] p-5 sm:p-7 space-y-4 mb-6">
+      <div className="bg-paper  rounded-2xl border border-linen-soft  p-5 sm:p-7 space-y-4 mb-6">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-[#EAE4D5] dark:border-[#22303D] pb-3">
           <div className="flex items-center gap-2">
             <MessageCircle className="w-5 h-5" style={{ color: current.color }} />
-            <h5 className="font-bold text-base text-[#232826] dark:text-[#FAF8F5]">
+            <h5 className="font-bold text-base text-coal ">
               患者の訴え：{current.phrase}
             </h5>
           </div>
@@ -138,8 +138,8 @@ export default function DiagnosisSymptomDecoder() {
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
-          <div className="bg-white dark:bg-[#17212A] p-4 rounded-xl border border-[#E5DEC9] dark:border-[#2A3B4A]">
-            <span className="font-bold text-[#1E3D34] dark:text-[#74BA9E] block mb-1">
+          <div className="bg-white dark:bg-[#17212A] p-4 rounded-xl border border-linen ">
+            <span className="font-bold text-pine  block mb-1">
               東洋医学の病理的意味：
             </span>
             <p className="text-[#3E4541] dark:text-[#CBD5E1] leading-relaxed">
@@ -147,8 +147,8 @@ export default function DiagnosisSymptomDecoder() {
             </p>
           </div>
 
-          <div className="bg-white dark:bg-[#17212A] p-4 rounded-xl border border-[#E5DEC9] dark:border-[#2A3B4A]">
-            <span className="font-bold text-[#B86924] dark:text-[#E6C387] block mb-1">
+          <div className="bg-white dark:bg-[#17212A] p-4 rounded-xl border border-linen ">
+            <span className="font-bold text-ochre  block mb-1">
               現代医学・病態生理への翻訳：
             </span>
             <p className="text-[#3E4541] dark:text-[#CBD5E1] leading-relaxed">
@@ -158,23 +158,23 @@ export default function DiagnosisSymptomDecoder() {
         </div>
 
         {/* フォローアップ質問 */}
-        <div className="p-3.5 rounded-xl bg-white dark:bg-[#17212A] border border-[#E5DEC9] dark:border-[#2A3B4A] text-xs">
+        <div className="p-3.5 rounded-xl bg-white dark:bg-[#17212A] border border-linen  text-xs">
           <span className="font-bold text-[#D32F2F] dark:text-[#EF5350] block mb-1">
             🔍 仮説を確定させるフォローアップ質問（切り分けの問い）：
           </span>
-          <p className="font-medium text-[#232826] dark:text-[#FAF8F5]">
+          <p className="font-medium text-coal ">
             {current.followUpQuestion}
           </p>
         </div>
       </div>
 
       {/* 八綱を見抜くクリティカル・クエスチョン対比表 */}
-      <div className="bg-white dark:bg-[#17212A] rounded-2xl border border-[#E5DEC9] dark:border-[#2A3B4A] p-5">
-        <h5 className="font-bold text-xs text-[#1E3D34] dark:text-[#74BA9E] uppercase tracking-wider mb-3">
+      <div className="bg-white dark:bg-[#17212A] rounded-2xl border border-linen  p-5">
+        <h5 className="font-bold text-xs text-pine  uppercase tracking-wider mb-3">
           八綱を見抜く2大クリティカル・クエスチョン
         </h5>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs">
-          <div className="p-3.5 rounded-xl bg-[#FAF8F5] dark:bg-[#121920] border border-[#E8E1D1] dark:border-[#22303D]">
+          <div className="p-3.5 rounded-xl bg-paper  border border-linen-soft ">
             <strong className="text-[#0288D1] block mb-1">① 飲水傾向（寒熱の判別）</strong>
             <p className="text-[#59615D] dark:text-[#CBD5E1] leading-relaxed">
               ・<strong>冷たい水</strong>をがぶ飲みしたい ➜ <strong>【実熱】</strong><br />
@@ -182,7 +182,7 @@ export default function DiagnosisSymptomDecoder() {
               ・身体は冷えているのに「冷水を一口だけ含みたい」 ➜ <strong>【陰虚の虚熱】</strong>
             </p>
           </div>
-          <div className="p-3.5 rounded-xl bg-[#FAF8F5] dark:bg-[#121920] border border-[#E8E1D1] dark:border-[#22303D]">
+          <div className="p-3.5 rounded-xl bg-paper  border border-linen-soft ">
             <strong className="text-[#D32F2F] block mb-1">② 按圧・動作反応（虚実の判別）</strong>
             <p className="text-[#59615D] dark:text-[#CBD5E1] leading-relaxed">
               ・痛む場所を<strong>押すと気持ちいい（喜按）</strong>・休むと楽 ➜ <strong>【虚証（エネルギー不足）】</strong><br />

@@ -7,9 +7,9 @@ import { notFound } from "next/navigation";
 import { ArrowLeft, ArrowRight } from "lucide-react";
 import { getToolItem, getToolItemsByCategory, TOOL_ITEMS } from "@/data/toolsReviewData";
 import ContentEndAd from "@/components/ads/ContentEndAd";
+import AuthorSupervisorCard from "@/components/common/AuthorSupervisorCard";
 import PageBreadcrumb from "@/components/design/PageBreadcrumb";
 import PageIntro from "@/components/design/PageIntro";
-import { SERIES } from "@/config/series";
 
 interface Props {
   params: Promise<{ id: string }>;
@@ -78,7 +78,6 @@ export default async function ToolDetailPage({ params }: Props) {
     <div className="page-layout page-layout--reading">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }} />
       <PageBreadcrumb items={[
-        { href: SERIES.practice.href, name: SERIES.practice.shortName },
         { href: "/tools", name: "鍼灸用品レビュー" },
         { href: path, name: item.name },
       ]} />
@@ -137,6 +136,7 @@ export default async function ToolDetailPage({ params }: Props) {
           </Link>
         )}
       </nav>
+      <AuthorSupervisorCard revisedAt={PAGE_REVISIONS[path] ?? PUBLIC_COPY_REVISED_AT} className="mt-10" />
       <ContentEndAd key={item.id} />
     </div>
   );

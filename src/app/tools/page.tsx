@@ -6,7 +6,6 @@ import { ArrowRight } from "lucide-react";
 import { getToolItemsByCategory, TOOL_CATEGORIES, TOOL_ITEMS } from "@/data/toolsReviewData";
 import { collectionPageJsonLd, SITE_AUTHOR } from "@/config/seo";
 import { PAGE_REVISIONS, PUBLIC_COPY_REVISED_AT } from "@/config/contentUpdates";
-import { SERIES } from "@/config/series";
 
 const title = "鍼灸用品レビュー";
 const description = "臨床で実際に買って使った鍼灸用品の記録です。製品の情報に加えて、使ってみて良かった点と気になった点、今も使っているかどうかを書いています。";
@@ -18,7 +17,7 @@ export default function ToolsIndexPage() {
         "/tools", title, description, "道具の一覧", TOOL_ITEMS.map((item) => ({ href: `/tools/${item.id}`, name: item.name })),
         { author: SITE_AUTHOR, dateModified: PAGE_REVISIONS["/tools"] ?? PUBLIC_COPY_REVISED_AT },
       ) }} />
-      <PageBreadcrumb items={[{ href: SERIES.practice.href, name: SERIES.practice.shortName }, { href: "/tools", name: title }]} />
+      <PageBreadcrumb items={[{ href: "/tools", name: title }]} />
 
       <PageIntro eyebrow="鍼灸学生・鍼灸師向け" title={title} description={description} art="practice" />
 

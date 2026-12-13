@@ -88,7 +88,7 @@ export default function CrossSectionViewer({
   return (
     <section 
       aria-label={regional ? `${pointName}周辺の断面図` : `${pointName}の断面図`}
-      className="anatomy-viewer bg-[#FFFFFF] dark:bg-[#15202B] rounded-2xl sm:rounded-3xl border border-[#E5DEC9] dark:border-[#2A3B4A] p-2.5 sm:p-5 shadow-sm space-y-5 transition-colors"
+      className="anatomy-viewer bg-[#FFFFFF] dark:bg-[#15202B] rounded-2xl sm:rounded-3xl border border-linen  p-2.5 sm:p-5 shadow-sm space-y-5 transition-colors"
     >
       <div className="flex flex-wrap items-center justify-between gap-2">
         <div>
@@ -98,7 +98,7 @@ export default function CrossSectionViewer({
         {!regional && <button
           type="button"
           onClick={() => setIsReferenceLedgerOpen(!isReferenceLedgerOpen)}
-          className="inline-flex items-center gap-1.5 text-xs font-medium text-[#1E3D34] dark:text-[#74BA9E] hover:text-[#B86924] dark:hover:text-[#E6C387] self-start sm:self-auto py-1.5 px-3 rounded-xl bg-[#FAF8F5] dark:bg-[#1A2632] border border-[#E5DEC9] dark:border-[#2A3B4A] transition-colors shrink-0 shadow-xs"
+          className="inline-flex items-center gap-1.5 text-xs font-medium text-pine  hover:text-[#B86924] dark:hover:text-[#E6C387] self-start sm:self-auto py-1.5 px-3 rounded-xl bg-[#FAF8F5] dark:bg-[#1A2632] border border-linen  transition-colors shrink-0 shadow-xs"
           aria-expanded={isReferenceLedgerOpen}
         >
           <BookOpen className="w-3.5 h-3.5" />
@@ -109,10 +109,10 @@ export default function CrossSectionViewer({
       {/* 資料台帳アコーディオン展開部 */}
       {!regional && isReferenceLedgerOpen && (
         <div className="p-4 sm:p-5 rounded-2xl bg-[#FAF8F5] dark:bg-[#10171F] border border-[#D6C8AF] dark:border-[#2A3B4A] space-y-4 animate-in fade-in duration-200">
-          <div className="flex items-center justify-between border-b border-[#E8E1D1] dark:border-[#22303D] pb-3">
+          <div className="flex items-center justify-between border-b border-linen-soft  pb-3">
             <div className="flex items-center gap-2">
-              <BookOpen className="w-4 h-4 text-[#1E3D34] dark:text-[#74BA9E]" />
-              <h4 className="font-bold text-sm text-[#1E3D34] dark:text-[#74BA9E]">
+              <BookOpen className="w-4 h-4 text-pine " />
+              <h4 className="font-bold text-sm text-pine ">
                 この図の出典
               </h4>
             </div>
@@ -131,7 +131,7 @@ export default function CrossSectionViewer({
               (model.referencesLedger || model.referenceLedger)!.map((item: ReferenceLedgerItem, idx: number) => (
                 <div key={idx} className="p-3 bg-white dark:bg-[#16222C] rounded-xl border border-[#E8DEC9] dark:border-[#263542] text-xs space-y-1.5">
                   <div className="flex flex-wrap items-center justify-between gap-1">
-                    <span className="font-bold text-[#232826] dark:text-[#FAF8F5]">
+                    <span className="font-bold text-coal ">
                       {item.title}
                     </span>
                     {item.url ? (
@@ -139,7 +139,7 @@ export default function CrossSectionViewer({
                         href={item.url}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-flex items-center gap-1 text-[#1E3D34] underline underline-offset-2 dark:text-[#74BA9E]"
+                        className="inline-flex items-center gap-1 text-pine underline underline-offset-2 "
                       >
                         原典を読む
                         <ExternalLink aria-hidden="true" className="h-3 w-3" />
@@ -149,7 +149,7 @@ export default function CrossSectionViewer({
                         href={item.doi.startsWith("http") ? item.doi : `https://doi.org/${item.doi}`}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-flex items-center gap-1 text-[#B86924] dark:text-[#E6C387] hover:underline font-mono text-[11px]"
+                        className="inline-flex items-center gap-1 text-ochre  hover:underline font-mono text-[11px]"
                       >
                         <span>DOI: {item.doi.replace("https://doi.org/", "")}</span>
                         <ExternalLink className="w-3 h-3" />
@@ -160,8 +160,8 @@ export default function CrossSectionViewer({
                     {[item.authors || item.author, item.publisherOrJournal || item.journal, item.year && `${item.year}年`].filter(Boolean).join("、")}
                   </div>
                   {item.confirmedItems && item.confirmedItems.length > 0 && (
-                    <div className="pt-1 text-sm text-[#404743] dark:text-[#C5D2DB]">
-                      <span className="font-semibold text-[#1E3D34] dark:text-[#74BA9E]">図に関連する記載：</span>
+                    <div className="pt-1 text-sm text-moss ">
+                      <span className="font-semibold text-pine ">図に関連する記載：</span>
                       {item.confirmedItems.join("、")}
                     </div>
                   )}
@@ -183,7 +183,7 @@ export default function CrossSectionViewer({
       )}
 
       {/* 2. メイン図エリア：SVG断面図（主役） */}
-      <figure className="anatomy-figure w-full rounded-2xl border border-[#E8E1D1] bg-[#FAF8F5] p-2 sm:rounded-3xl sm:p-4 dark:border-[#22303D] dark:bg-[#10171F]">
+      <figure className="anatomy-figure w-full rounded-2xl border border-linen-soft bg-[#FAF8F5] p-2 sm:rounded-3xl sm:p-4  dark:bg-[#10171F]">
         <div className={pairedSurface ? "atlas-anatomy-views" : undefined}>
           {pairedSurface && (
             <div data-anatomy-surface-view="" className="atlas-anatomy-surface">
@@ -299,7 +299,7 @@ export default function CrossSectionViewer({
             <p className="anatomy-axis anatomy-axis--vertical">↓ {model.axes.vertical[1]}</p>
           </div>
         </div>
-        <figcaption className="mt-2 flex items-start gap-2 border-t border-[#E8E1D1] pt-2.5 text-sm leading-relaxed text-[#59615D] dark:border-[#22303D] dark:text-[#A0B0BC]">
+        <figcaption className="mt-2 flex items-start gap-2 border-t border-linen-soft pt-2.5 text-sm leading-relaxed text-[#59615D]  dark:text-[#A0B0BC]">
           <HelpCircle aria-hidden="true" className="mt-1 h-3.5 w-3.5 shrink-0 text-[#B86924]" />
           <div className="min-w-0 space-y-1">
             {!regional && <p>{individualModel ? "このツボの断面を模式的に示しています。" : "この部位に共通する組織の並びです。"}組織の位置は模式的に示したもので、実際の位置には個人差があります。刺鍼の安全な範囲や経路は判断できません。</p>}
@@ -324,11 +324,11 @@ export default function CrossSectionViewer({
           <div className="flex items-start justify-between gap-3">
             <div className="space-y-0.5">
               {activeStructure.englishName && (
-                <span className="text-[10px] font-mono text-[#737C77] dark:text-[#8899A6] block">
+                <span className="text-[10px] font-mono text-fog  block">
                   {activeStructure.englishName}
                 </span>
               )}
-              <h4 className="font-serif text-base sm:text-lg font-bold text-[#232826] dark:text-[#FAF8F5]">
+              <h4 className="font-serif text-base sm:text-lg font-bold text-coal ">
                 {activeStructure.name}
               </h4>
             </div>
@@ -351,7 +351,7 @@ export default function CrossSectionViewer({
                 ? "bg-[#F87171]/20 text-[#DC2626] border border-[#F87171]/40"
                 : activeStructure.dangerLevel === "caution"
                 ? "bg-[#FCD34D]/20 text-[#D97706] border border-[#FCD34D]/40"
-                : "bg-[#1E3D34]/15 text-[#1E3D34] dark:text-[#74BA9E]"
+                : "bg-[#1E3D34]/15 text-pine "
             }`}>
               {activeStructure.dangerLevel === "hazard" ? "深刺警戒" : activeStructure.dangerLevel === "caution" ? "接触注意" : "通過層/境界目印"}
             </span>

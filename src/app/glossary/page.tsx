@@ -40,7 +40,7 @@ export default function GlossaryPage() {
       inDefinedTermSet: `${SITE_ORIGIN}/glossary#termset`,
     })),
   };
-  return <div className="glossary-page page-layout space-y-6 text-[#232826] dark:text-[#FAF8F5]">
+  return <div className="glossary-page page-layout space-y-6 text-coal ">
     <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, '\\u003c') }} />
     <PageIntro title="東洋医学の用語集" description={`陰陽・気虚・四診など${terms.length}語を掲載しています。「気虚」や「ききょ」のように、漢字や読み方で探せます。`} art="reading" compact />
     <GlossaryIndex terms={terms} />

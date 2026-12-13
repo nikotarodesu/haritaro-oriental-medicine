@@ -9,15 +9,15 @@ export default function YinYangShishinChart() {
   const [activeTab, setActiveTab] = useState<ShishinTab>("all");
 
   return (
-    <figure className="my-6 sm:my-8 bg-[#FFFFFF] dark:bg-[#17212A] rounded-2xl sm:rounded-3xl border border-[#E5DEC9] dark:border-[#2A3B4A] p-3 sm:p-6 md:p-8 shadow-sm transition-colors">
+    <figure className="my-6 sm:my-8 bg-snow  rounded-2xl sm:rounded-3xl border border-linen  p-3 sm:p-6 md:p-8 shadow-sm transition-colors">
       {/* ヘッダー */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-[#F2ECE0] dark:border-[#22303D] pb-3 mb-4 sm:mb-6">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-linen-pale  pb-3 mb-4 sm:mb-6">
         <div>
-          <span className="text-[11px] font-bold text-[#1E3D34] dark:text-[#74BA9E] uppercase tracking-wider flex items-center gap-1.5">
-            <Sparkles className="w-3.5 h-3.5 text-[#B86924] dark:text-[#E6C387]" />
+          <span className="text-[11px] font-bold text-pine  uppercase tracking-wider flex items-center gap-1.5">
+            <Sparkles className="w-3.5 h-3.5 text-ochre " />
             <span>画像解説⑤：四診で観察する所見を比較する図</span>
           </span>
-          <h4 className="font-serif font-bold text-base sm:text-xl text-[#232826] dark:text-[#FAF8F5] mt-1">
+          <h4 className="font-serif font-bold text-base sm:text-xl text-coal  mt-1">
             四診の所見を陰陽の観点から整理する
           </h4>
         </div>
@@ -31,7 +31,7 @@ export default function YinYangShishinChart() {
       </p>
 
       {/* 診察ベッドと左右引き出し線レイアウト */}
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 sm:gap-6 items-center bg-[#FAF8F5] dark:bg-[#121920] rounded-xl sm:rounded-2xl border border-[#E8E1D1] dark:border-[#22303D] p-3 sm:p-7">
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 sm:gap-6 items-center bg-paper  rounded-xl sm:rounded-2xl border border-linen-soft  p-3 sm:p-7">
         {/* 左側：陽側に整理する所見の例 */}
         <div className="lg:col-span-4 space-y-3 order-2 lg:order-1">
           <div className="p-3.5 rounded-2xl bg-[#FCF4EB] dark:bg-[#2A1713] border-2 border-[#C45A4A]/60 shadow-sm space-y-2">
@@ -87,7 +87,7 @@ export default function YinYangShishinChart() {
         <div className="lg:col-span-4 flex flex-col items-center justify-center order-1 lg:order-2">
           <div className="relative w-full max-w-[260px] bg-white dark:bg-[#17212A] rounded-2xl border border-[#E8E1D1] dark:border-[#2A3B4A] p-4 shadow-sm">
             <div className="text-center mb-2">
-              <span className="text-[10px] font-bold text-[#1E3D34] dark:text-[#74BA9E] uppercase tracking-wider">
+              <span className="text-[10px] font-bold text-pine  uppercase tracking-wider">
                 四診で観察する部位の模式図
               </span>
             </div>
@@ -120,16 +120,16 @@ export default function YinYangShishinChart() {
               <line x1="135" y1="140" x2="180" y2="150" stroke="#1E3A5F" strokeWidth="1.5" strokeDasharray="2 2" />
             </svg>
 
-            <div className="mt-2 text-center text-[10px] text-[#737C77] dark:text-[#8899A6]">
+            <div className="mt-2 text-center text-[10px] text-fog ">
               手首（脈診）・腹壁（腹診）・舌（舌診）
             </div>
 
             {/* 四診切り替えボタン（体のSVGの直下に配置） */}
             <div className="mt-3 pt-3 border-t border-[#E8E1D1] dark:border-[#2A3B4A]">
-              <div className="text-[10px] font-bold text-center text-[#1E3D34] dark:text-[#74BA9E] mb-2 flex items-center justify-center gap-1">
+              <div className="text-[10px] font-bold text-center text-pine  mb-2 flex items-center justify-center gap-1">
                 <span>観察方法を選択して左右の例を比較</span>
               </div>
-              <div role="group" aria-label="四診の観察方法" className="grid grid-cols-3 gap-1 bg-[#FAF8F5] dark:bg-[#121920] p-1 rounded-xl border border-[#E8E1D1] dark:border-[#2A3B4A] text-[11px]">
+              <div role="group" aria-label="四診の観察方法" className="grid grid-cols-3 gap-1 bg-paper  p-1 rounded-xl border border-[#E8E1D1] dark:border-[#2A3B4A] text-[11px]">
                 <button
                   type="button"
                   aria-pressed={activeTab === "all"}
@@ -251,7 +251,7 @@ export default function YinYangShishinChart() {
         急な強い呼吸困難、止まらないけいれん、意識の異常などは、四診の分類を続けず救急対応を優先してください。
         <a href="https://www.fdma.go.jp/publication/portal/items/portal002_japanese.pdf" target="_blank" rel="noopener noreferrer" className="ml-1 underline underline-offset-2">消防庁：救急車利用マニュアル（2025年10月、印刷頁4・5）</a>
         で119番へ連絡する目安を確認しています。この資料は、図中の伝統的な所見分類を検証するものではありません。
-        <a href="/safety" className="ml-1 inline-flex min-h-11 items-center font-semibold text-[#1E3D34] underline underline-offset-2 dark:text-[#74BA9E] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#B86924]">受診の目安</a>
+        <a href="/safety" className="ml-1 inline-flex min-h-11 items-center font-semibold text-pine underline underline-offset-2  focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#B86924]">受診の目安</a>
       </div>
     </figure>
   );

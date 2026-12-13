@@ -6,7 +6,7 @@ import PageBreadcrumb from "@/components/design/PageBreadcrumb";
 import AuthorSupervisorCard from "@/components/common/AuthorSupervisorCard";
 import { collectionPageJsonLd, pageSocialMetadata, seriesPageTitle, SITE_AUTHOR } from "@/config/seo";
 import { ATLAS_READABILITY_REVISED_AT, PAGE_REVISIONS } from "@/config/contentUpdates";
-import { getTraditionalSymptom, TRADITIONAL_SYMPTOMS, TRADITIONAL_SYMPTOM_PAGES, TSUBO_SYMPTOM_INDEX_PATH, TSUBO_SYMPTOM_INDEX_TITLE } from "@/data/tsubo/atlas/traditionalSymptomIndex";
+import { getTraditionalSymptom, TRADITIONAL_SYMPTOMS, TRADITIONAL_SYMPTOM_PAGES, TSUBO_SYMPTOM_INDEX_PATH, TSUBO_SYMPTOM_INDEX_TITLE, URGENT_SYMPTOM_NOTES } from "@/data/tsubo/atlas/traditionalSymptomIndex";
 import { getSymptomCategory } from "../directoryEntries";
 import SymptomIndexNotice from "../SymptomIndexNotice";
 import { getSymptomGuide, symptomGuidePath } from "@/utils/symptomGuides";
@@ -70,15 +70,10 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   };
 }
 
-const urgentSymptoms: Readonly<Partial<Record<string, string>>> = {
-  "胸のつかえ": "急に息が苦しくなったり、胸の中央を締め付けるような痛みが2〜3分続いたりするときは、119番に連絡してください。",
-  "嘔吐": "血を吐いたときは、119番に連絡してください。",
-};
-
 export default async function TsuboSymptomPage({ params }: Props) {
   const { slug, label, href, points } = await symptomFromParams(params);
   const { heading, description } = pageCopy(label);
-  const urgent = urgentSymptoms[label];
+  const urgent = URGENT_SYMPTOM_NOTES[slug];
   const guideSlug = guideBySymptom[slug];
   const guide = guideSlug ? getSymptomGuide(guideSlug) : undefined;
   const category = getSymptomCategory(slug);

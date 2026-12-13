@@ -92,15 +92,15 @@ export default function WuxingEmotionsMatrix() {
   const active = emotions.find((e) => e.id === selectedEmotion) || emotions[0];
 
   return (
-    <figure className="my-8 bg-[#FFFFFF] dark:bg-[#17212A] rounded-3xl border border-[#E5DEC9] dark:border-[#2A3B4A] p-6 sm:p-8 shadow-sm transition-colors">
+    <figure className="my-8 bg-snow  rounded-3xl border border-linen  p-6 sm:p-8 shadow-sm transition-colors">
       {/* ヘッダー */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-[#F2ECE0] dark:border-[#22303D] pb-4 mb-6">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-linen-pale  pb-4 mb-6">
         <div>
-          <span className="text-[11px] font-bold text-[#1E3D34] dark:text-[#74BA9E] uppercase tracking-wider flex items-center gap-1.5">
-            <Sparkles className="w-3.5 h-3.5 text-[#B86924] dark:text-[#E6C387]" />
+          <span className="text-[11px] font-bold text-pine  uppercase tracking-wider flex items-center gap-1.5">
+            <Sparkles className="w-3.5 h-3.5 text-ochre " />
             <span>画像解説④：感情の昇降出入・情志相勝マトリクス</span>
           </span>
-          <h4 className="font-serif font-bold text-lg sm:text-xl text-[#232826] dark:text-[#FAF8F5] mt-1">
+          <h4 className="font-serif font-bold text-lg sm:text-xl text-coal  mt-1">
             感情は気の「運動ベクトル」 ── 相剋で心を調律する情志相勝法
           </h4>
         </div>
@@ -120,7 +120,7 @@ export default function WuxingEmotionsMatrix() {
               className={`p-3 rounded-2xl text-center transition-all flex flex-col items-center justify-center border ${
                 isSelected
                   ? "bg-white dark:bg-[#1C2834] shadow-md ring-2 ring-offset-1"
-                  : "bg-[#FAF8F5] dark:bg-[#121920] border-[#E8E1D1] dark:border-[#22303D] hover:bg-white"
+                  : "bg-paper  border-linen-soft  hover:bg-white"
               }`}
               style={{
                 borderColor: isSelected ? e.color : undefined
@@ -132,10 +132,10 @@ export default function WuxingEmotionsMatrix() {
               >
                 {e.kanji}
               </div>
-              <span className="font-serif font-bold text-xs text-[#232826] dark:text-[#FAF8F5]">
+              <span className="font-serif font-bold text-xs text-coal ">
                 {e.name.split("｜")[0]}
               </span>
-              <span className="text-[10px] text-[#737C77] dark:text-[#8899A6] hidden sm:block">
+              <span className="text-[10px] text-fog  hidden sm:block">
                 {e.zang.split("（")[0]}
               </span>
             </button>
@@ -144,10 +144,10 @@ export default function WuxingEmotionsMatrix() {
       </div>
 
       {/* 選択された感情の運動ベクトルと相剋リセット法 */}
-      <div className="bg-[#FAF8F5] dark:bg-[#121920] rounded-2xl border border-[#E8E1D1] dark:border-[#22303D] p-5 sm:p-7 space-y-4">
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-[#E8E1D1] dark:border-[#22303D] pb-3">
+      <div className="bg-paper  rounded-2xl border border-linen-soft  p-5 sm:p-7 space-y-4">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-linen-soft  pb-3">
           <div className="flex items-center gap-3">
-            <div className="p-2 rounded-xl bg-white dark:bg-[#1A2530] border border-[#E5DEC9] dark:border-[#2A3B4A] shadow-xs">
+            <div className="p-2 rounded-xl bg-white dark:bg-[#1A2530] border border-linen  shadow-xs">
               {active.icon}
             </div>
             <div>
@@ -155,7 +155,7 @@ export default function WuxingEmotionsMatrix() {
                 <span className={`text-xs font-bold px-2.5 py-0.5 rounded-full ${active.badgeColor}`}>
                   {active.element}行
                 </span>
-                <h5 className="font-serif font-bold text-base sm:text-lg text-[#232826] dark:text-[#FAF8F5]">
+                <h5 className="font-serif font-bold text-base sm:text-lg text-coal ">
                   {active.name}
                 </h5>
               </div>
@@ -164,15 +164,15 @@ export default function WuxingEmotionsMatrix() {
               </p>
             </div>
           </div>
-          <div className="px-3 py-1 rounded-xl bg-white dark:bg-[#1A2530] border border-[#E8E1D1] dark:border-[#2A3B4A] text-xs font-mono text-[#1E3D34] dark:text-[#74BA9E] self-start sm:self-auto">
+          <div className="px-3 py-1 rounded-xl bg-white dark:bg-[#1A2530] border border-[#E8E1D1] dark:border-[#2A3B4A] text-xs font-mono text-pine  self-start sm:self-auto">
             気のベクトル：{active.vector}
           </div>
         </div>
 
         {/* 生理と病理の対比 */}
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
-          <div className="p-3.5 rounded-xl bg-white dark:bg-[#1A2530] border border-[#E5DEC9] dark:border-[#2A3B4A] space-y-1">
-            <span className="font-bold text-[#1E3D34] dark:text-[#74BA9E] block mb-1">
+          <div className="p-3.5 rounded-xl bg-white dark:bg-[#1A2530] border border-linen  space-y-1">
+            <span className="font-bold text-pine  block mb-1">
               【適度な場合：生命力】
             </span>
             <p className="text-[#59615D] dark:text-[#A0B0BC] leading-relaxed">
@@ -180,7 +180,7 @@ export default function WuxingEmotionsMatrix() {
             </p>
           </div>
 
-          <div className="p-3.5 rounded-xl bg-white dark:bg-[#1A2530] border border-[#E5DEC9] dark:border-[#2A3B4A] space-y-1">
+          <div className="p-3.5 rounded-xl bg-white dark:bg-[#1A2530] border border-linen  space-y-1">
             <span className="font-bold text-[#C62828] dark:text-[#EF5350] block mb-1">
               【過剰・暴走した場合：病理】
             </span>
@@ -192,11 +192,11 @@ export default function WuxingEmotionsMatrix() {
 
         {/* 相剋リセット法（情志相勝） */}
         <div className="p-4 rounded-xl bg-white dark:bg-[#1A2530] border-2 border-[#1E3D34]/30 dark:border-[#74BA9E]/40 shadow-xs space-y-2">
-          <div className="flex items-center gap-2 text-xs font-bold text-[#1E3D34] dark:text-[#74BA9E]">
+          <div className="flex items-center gap-2 text-xs font-bold text-pine ">
             <HeartHandshake className="w-4 h-4 text-[#B86924]" />
             <span>古代の心理認知療法：情志相勝（じょうしそうしょう）によるリセット</span>
           </div>
-          <p className="font-serif font-bold text-sm text-[#B86924] dark:text-[#E6C387]">
+          <p className="font-serif font-bold text-sm text-ochre ">
             {active.cure}
           </p>
           <p className="text-xs text-[#59615D] dark:text-[#A0B0BC] leading-relaxed">

@@ -15,15 +15,15 @@ export default function PracticeReactionMatrix() {
   const [selectedCase, setSelectedCase] = useState<"meigen" | "worsened">("meigen");
 
   return (
-    <figure className="my-8 bg-[#FFFFFF] dark:bg-[#17212A] rounded-3xl border border-[#E5DEC9] dark:border-[#2A3B4A] p-6 sm:p-8 shadow-sm transition-colors overflow-hidden">
+    <figure className="my-8 bg-snow  rounded-3xl border border-linen  p-6 sm:p-8 shadow-sm transition-colors overflow-hidden">
       {/* ヘッダー */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-[#F2ECE0] dark:border-[#22303D] pb-4 mb-6">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-linen-pale  pb-4 mb-6">
         <div>
-          <span className="text-[11px] font-bold text-[#1E3D34] dark:text-[#74BA9E] uppercase tracking-wider flex items-center gap-1.5">
-            <Sparkles className="w-3.5 h-3.5 text-[#B86924] dark:text-[#E6C387]" />
+          <span className="text-[11px] font-bold text-pine  uppercase tracking-wider flex items-center gap-1.5">
+            <Sparkles className="w-3.5 h-3.5 text-ochre " />
             <span>画像解説⑥：瞑眩（好転反応）vs 悪化（誤治）の峻別マトリクス</span>
           </span>
-          <h4 className="font-serif font-bold text-lg sm:text-xl text-[#232826] dark:text-[#FAF8F5] mt-1">
+          <h4 className="font-serif font-bold text-lg sm:text-xl text-coal  mt-1">
             術後のだるさ・変化は「治癒の摩擦」か「生体の悲鳴」か？
           </h4>
         </div>
@@ -45,16 +45,16 @@ export default function PracticeReactionMatrix() {
           className={`p-4 rounded-xl text-left border transition-all ${
             selectedCase === "meigen"
               ? "bg-[#E8F5E9] dark:bg-[#132A1C] border-[#2E7D32] dark:border-[#74BA9E] shadow-sm ring-2 ring-[#2E7D32]/20"
-              : "bg-[#FAF8F5] dark:bg-[#121920] border-[#E8E1D1] dark:border-[#22303D] opacity-75 hover:opacity-100"
+              : "bg-paper  border-linen-soft  opacity-75 hover:opacity-100"
           }`}
         >
           <div className="flex items-center justify-between mb-1">
-            <span className="text-xs font-bold text-[#1E3D34] dark:text-[#74BA9E] bg-[#EBF3EF] dark:bg-[#182823] px-2 py-0.5 rounded">
+            <span className="text-xs font-bold text-pine  bg-[#EBF3EF] dark:bg-[#182823] px-2 py-0.5 rounded">
               好転反応
             </span>
-            <CheckCircle2 className="w-4 h-4 text-[#1E3D34] dark:text-[#74BA9E]" />
+            <CheckCircle2 className="w-4 h-4 text-pine " />
           </div>
-          <div className="font-bold text-sm text-[#232826] dark:text-[#FAF8F5]">
+          <div className="font-bold text-sm text-coal ">
             瞑眩（めいげん・調整反応）
           </div>
           <p className="text-[11px] text-[#59615D] dark:text-[#CBD5E1] mt-1">
@@ -67,7 +67,7 @@ export default function PracticeReactionMatrix() {
           className={`p-4 rounded-xl text-left border transition-all ${
             selectedCase === "worsened"
               ? "bg-[#FFEBEE] dark:bg-[#2D1618] border-[#D32F2F] dark:border-[#EF5350] shadow-sm ring-2 ring-[#D32F2F]/20"
-              : "bg-[#FAF8F5] dark:bg-[#121920] border-[#E8E1D1] dark:border-[#22303D] opacity-75 hover:opacity-100"
+              : "bg-paper  border-linen-soft  opacity-75 hover:opacity-100"
           }`}
         >
           <div className="flex items-center justify-between mb-1">
@@ -76,7 +76,7 @@ export default function PracticeReactionMatrix() {
             </span>
             <AlertTriangle className="w-4 h-4 text-[#D32F2F] dark:text-[#EF5350]" />
           </div>
-          <div className="font-bold text-sm text-[#232826] dark:text-[#FAF8F5]">
+          <div className="font-bold text-sm text-coal ">
             悪化（伐身・ばつしん）
           </div>
           <p className="text-[11px] text-[#59615D] dark:text-[#CBD5E1] mt-1">
@@ -86,32 +86,32 @@ export default function PracticeReactionMatrix() {
       </div>
 
       {/* 詳細比較テーブルカード */}
-      <div className="bg-[#FAF8F5] dark:bg-[#121920] rounded-2xl border border-[#E8E1D1] dark:border-[#22303D] p-5 sm:p-6 space-y-4">
+      <div className="bg-paper  rounded-2xl border border-linen-soft  p-5 sm:p-6 space-y-4">
         {selectedCase === "meigen" ? (
           <div className="space-y-3 text-xs">
-            <div className="flex items-center gap-2 text-sm font-bold text-[#1E3D34] dark:text-[#74BA9E]">
+            <div className="flex items-center gap-2 text-sm font-bold text-pine ">
               <CheckCircle2 className="w-4 h-4" />
               <span>【瞑眩の特徴】48時間以内に自然消失し、その後劇的に軽快する</span>
             </div>
             <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
-              <div className="bg-white dark:bg-[#17212A] p-3.5 rounded-xl border border-[#E5DEC9] dark:border-[#2A3B4A]">
-                <strong className="text-[11px] text-[#1E3D34] dark:text-[#74BA9E] block mb-1">
+              <div className="bg-white dark:bg-[#17212A] p-3.5 rounded-xl border border-linen ">
+                <strong className="text-[11px] text-pine  block mb-1">
                   ① 自律神経・睡眠
                 </strong>
                 <p className="text-[#59615D] dark:text-[#CBD5E1]">
                   だるさはあるが「泥のように深く眠れた」。起床後に目が冴え、気分は明るい。
                 </p>
               </div>
-              <div className="bg-white dark:bg-[#17212A] p-3.5 rounded-xl border border-[#E5DEC9] dark:border-[#2A3B4A]">
-                <strong className="text-[11px] text-[#1E3D34] dark:text-[#74BA9E] block mb-1">
+              <div className="bg-white dark:bg-[#17212A] p-3.5 rounded-xl border border-linen ">
+                <strong className="text-[11px] text-pine  block mb-1">
                   ② 脈状・腹壁の変化
                 </strong>
                 <p className="text-[#59615D] dark:text-[#CBD5E1]">
                   脈は落ち着いて胃気（柔らかさ）があり、お腹の硬結・圧痛は減少している。
                 </p>
               </div>
-              <div className="bg-white dark:bg-[#17212A] p-3.5 rounded-xl border border-[#E5DEC9] dark:border-[#2A3B4A]">
-                <strong className="text-[11px] text-[#1E3D34] dark:text-[#74BA9E] block mb-1">
+              <div className="bg-white dark:bg-[#17212A] p-3.5 rounded-xl border border-linen ">
+                <strong className="text-[11px] text-pine  block mb-1">
                   ③ 臨床対処アクション
                 </strong>
                 <p className="text-[#59615D] dark:text-[#CBD5E1]">
@@ -127,7 +127,7 @@ export default function PracticeReactionMatrix() {
               <span>【悪化（誤治）の特徴】48時間を超えても症状が増悪・持続する</span>
             </div>
             <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
-              <div className="bg-white dark:bg-[#17212A] p-3.5 rounded-xl border border-[#E5DEC9] dark:border-[#2A3B4A]">
+              <div className="bg-white dark:bg-[#17212A] p-3.5 rounded-xl border border-linen ">
                 <strong className="text-[11px] text-[#D32F2F] dark:text-[#EF5350] block mb-1">
                   ① 自律神経・睡眠
                 </strong>
@@ -135,7 +135,7 @@ export default function PracticeReactionMatrix() {
                   目が冴えて眠れない、悪夢、動悸、吐き気、イライラ、防御性の強い筋緊張。
                 </p>
               </div>
-              <div className="bg-white dark:bg-[#17212A] p-3.5 rounded-xl border border-[#E5DEC9] dark:border-[#2A3B4A]">
+              <div className="bg-white dark:bg-[#17212A] p-3.5 rounded-xl border border-linen ">
                 <strong className="text-[11px] text-[#D32F2F] dark:text-[#EF5350] block mb-1">
                   ② 脈状・腹壁の変化
                 </strong>
@@ -143,7 +143,7 @@ export default function PracticeReactionMatrix() {
                   脈が弦急に張るか極度に沈衰。お腹が板のように突っ張る（交感神経過緊張）。
                 </p>
               </div>
-              <div className="bg-white dark:bg-[#17212A] p-3.5 rounded-xl border border-[#E5DEC9] dark:border-[#2A3B4A]">
+              <div className="bg-white dark:bg-[#17212A] p-3.5 rounded-xl border border-linen ">
                 <strong className="text-[11px] text-[#D32F2F] dark:text-[#EF5350] block mb-1">
                   ③ 臨床対処アクション
                 </strong>

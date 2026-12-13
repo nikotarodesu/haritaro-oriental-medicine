@@ -36,7 +36,7 @@ export default function CitationTextRenderer({
     }
     if (token.type === "link") {
       const label = <InlineTextRenderer text={token.label} />;
-      const className = "font-semibold text-[#1E3D34] dark:text-[#74BA9E] underline underline-offset-2 break-words focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#B86924]";
+      const className = "font-semibold text-pine  underline underline-offset-2 break-words focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#B86924]";
       return token.external ? (
         <a key={"link-" + index} href={token.href} target="_blank" rel="noopener noreferrer" className={className}>{label}</a>
       ) : (
@@ -73,7 +73,7 @@ export default function CitationTextRenderer({
     if (token.type === "text" && token.value === "**") {
       if (markerIndex++ >= pairedMarkers) return;
       if (boldParts) {
-        parts.push(<strong key={"bold-" + index} className="font-bold text-[#1E3D34] dark:text-[#74BA9E]">{boldParts}</strong>);
+        parts.push(<strong key={"bold-" + index} className="font-bold text-pine ">{boldParts}</strong>);
         boldParts = null;
       } else {
         boldParts = [];

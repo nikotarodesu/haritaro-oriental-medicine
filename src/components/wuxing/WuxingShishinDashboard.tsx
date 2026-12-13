@@ -74,15 +74,15 @@ export default function WuxingShishinDashboard() {
   const current = partsData[selectedPart];
 
   return (
-    <figure className="my-8 bg-[#FFFFFF] dark:bg-[#17212A] rounded-3xl border border-[#E5DEC9] dark:border-[#2A3B4A] p-6 sm:p-8 shadow-sm transition-colors">
+    <figure className="my-8 bg-snow  rounded-3xl border border-linen  p-6 sm:p-8 shadow-sm transition-colors">
       {/* ヘッダー */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-[#F2ECE0] dark:border-[#22303D] pb-4 mb-6">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-linen-pale  pb-4 mb-6">
         <div>
-          <span className="text-[11px] font-bold text-[#1E3D34] dark:text-[#74BA9E] uppercase tracking-wider flex items-center gap-1.5">
-            <Sparkles className="w-3.5 h-3.5 text-[#B86924] dark:text-[#E6C387]" />
+          <span className="text-[11px] font-bold text-pine  uppercase tracking-wider flex items-center gap-1.5">
+            <Sparkles className="w-3.5 h-3.5 text-ochre " />
             <span>画像解説⑥：四診統合ダッシュボード</span>
           </span>
-          <h4 className="font-serif font-bold text-lg sm:text-xl text-[#232826] dark:text-[#FAF8F5] mt-1">
+          <h4 className="font-serif font-bold text-lg sm:text-xl text-coal  mt-1">
             顔面五臓配当マップと五色・五音・五病・五動の逆算判定
           </h4>
         </div>
@@ -92,10 +92,10 @@ export default function WuxingShishinDashboard() {
       </div>
 
       {/* ダッシュボードレイアウト */}
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center bg-[#FAF8F5] dark:bg-[#121920] rounded-2xl border border-[#E8E1D1] dark:border-[#22303D] p-6 sm:p-8">
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center bg-paper  rounded-2xl border border-linen-soft  p-6 sm:p-8">
         {/* 左側：顔面配当イラストSVG */}
         <div className="lg:col-span-5 flex flex-col items-center justify-center">
-          <div className="relative w-full max-w-[280px] aspect-[4/5] bg-white dark:bg-[#1A2530] rounded-2xl border border-[#E5DEC9] dark:border-[#2A3B4A] p-4 shadow-sm">
+          <div className="relative w-full max-w-[280px] aspect-[4/5] bg-white dark:bg-[#1A2530] rounded-2xl border border-linen  p-4 shadow-sm">
             <svg viewBox="0 0 200 240" className="w-full h-full">
               {/* 顔の輪郭 */}
               <path
@@ -186,7 +186,7 @@ export default function WuxingShishinDashboard() {
                 <text x="100" y="196" textAnchor="middle" fill="#FFF" fontSize="10" fontWeight="bold">腎（顎）</text>
               </g>
             </svg>
-            <p className="mt-1 text-[10px] text-[#737C77] dark:text-[#8899A6] text-center font-mono">
+            <p className="mt-1 text-[10px] text-fog  text-center font-mono">
               ※ 患者から見た左右（向かって右＝左頬）
             </p>
           </div>
@@ -199,7 +199,7 @@ export default function WuxingShishinDashboard() {
               <span className={`text-xs font-bold px-3 py-1 rounded-full ${current.colorBg}`}>
                 {current.element}行：{current.zang}
               </span>
-              <span className="font-serif font-bold text-sm text-[#232826] dark:text-[#FAF8F5]">
+              <span className="font-serif font-bold text-sm text-coal ">
                 顔面配当：{current.area}
               </span>
             </div>
@@ -210,7 +210,7 @@ export default function WuxingShishinDashboard() {
 
           {/* 臨床示唆ボックス */}
           <div className="p-3.5 rounded-xl bg-white dark:bg-[#1A2530] border-l-4 shadow-xs" style={{ borderLeftColor: current.colorCode }}>
-            <span className="text-[11px] font-bold text-[#232826] dark:text-[#FAF8F5] block mb-1">
+            <span className="text-[11px] font-bold text-coal  block mb-1">
               【望診の臨床的サイン】
             </span>
             <p className="text-xs text-[#59615D] dark:text-[#A0B0BC] leading-relaxed">
@@ -221,31 +221,31 @@ export default function WuxingShishinDashboard() {
           {/* 四診項目ダッシュボード */}
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5 text-xs">
             {/* 五音・五声 */}
-            <div className="p-3 rounded-xl bg-white dark:bg-[#1A2530] border border-[#E5DEC9] dark:border-[#2A3B4A] space-y-1">
-              <span className="text-[10px] font-bold text-[#1E3D34] dark:text-[#74BA9E] uppercase block">
+            <div className="p-3 rounded-xl bg-white dark:bg-[#1A2530] border border-linen  space-y-1">
+              <span className="text-[10px] font-bold text-pine  uppercase block">
                 聞診：五音・五声
               </span>
-              <p className="text-[11px] font-semibold text-[#232826] dark:text-[#FAF8F5]">
+              <p className="text-[11px] font-semibold text-coal ">
                 {current.on}
               </p>
             </div>
 
             {/* 五病 */}
-            <div className="p-3 rounded-xl bg-white dark:bg-[#1A2530] border border-[#E5DEC9] dark:border-[#2A3B4A] space-y-1">
-              <span className="text-[10px] font-bold text-[#B86924] dark:text-[#E6C387] uppercase block">
+            <div className="p-3 rounded-xl bg-white dark:bg-[#1A2530] border border-linen  space-y-1">
+              <span className="text-[10px] font-bold text-ochre  uppercase block">
                 症状：五病（気逆）
               </span>
-              <p className="text-[11px] font-semibold text-[#232826] dark:text-[#FAF8F5]">
+              <p className="text-[11px] font-semibold text-coal ">
                 {current.byo}
               </p>
             </div>
 
             {/* 五動 */}
-            <div className="p-3 rounded-xl bg-white dark:bg-[#1A2530] border border-[#E5DEC9] dark:border-[#2A3B4A] space-y-1">
+            <div className="p-3 rounded-xl bg-white dark:bg-[#1A2530] border border-linen  space-y-1">
               <span className="text-[10px] font-bold text-[#C62828] dark:text-[#EF5350] uppercase block">
                 身体動作：五動
               </span>
-              <p className="text-[11px] font-semibold text-[#232826] dark:text-[#FAF8F5]">
+              <p className="text-[11px] font-semibold text-coal ">
                 {current.do}
               </p>
             </div>

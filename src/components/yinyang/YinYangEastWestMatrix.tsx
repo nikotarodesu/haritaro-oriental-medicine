@@ -5,15 +5,15 @@ import { Sparkles, Cog, Check, Shield, HeartPulse } from "lucide-react";
 
 export default function YinYangEastWestMatrix() {
   return (
-    <figure className="my-6 sm:my-8 bg-[#FFFFFF] dark:bg-[#17212A] rounded-2xl sm:rounded-3xl border border-[#E5DEC9] dark:border-[#2A3B4A] p-3 sm:p-6 md:p-8 shadow-sm transition-colors">
+    <figure className="my-6 sm:my-8 bg-snow  rounded-2xl sm:rounded-3xl border border-linen  p-3 sm:p-6 md:p-8 shadow-sm transition-colors">
       {/* ヘッダー */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-[#F2ECE0] dark:border-[#22303D] pb-3 mb-4 sm:mb-6">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-linen-pale  pb-3 mb-4 sm:mb-6">
         <div>
-          <span className="text-[11px] font-bold text-[#1E3D34] dark:text-[#74BA9E] uppercase tracking-wider flex items-center gap-1.5">
-            <Sparkles className="w-3.5 h-3.5 text-[#B86924] dark:text-[#E6C387]" />
+          <span className="text-[11px] font-bold text-pine  uppercase tracking-wider flex items-center gap-1.5">
+            <Sparkles className="w-3.5 h-3.5 text-ochre " />
             <span>画像解説⑧：医療と補完的ケアを併用する条件</span>
           </span>
-          <h4 className="font-serif font-bold text-base sm:text-xl text-[#232826] dark:text-[#FAF8F5] mt-1">
+          <h4 className="font-serif font-bold text-base sm:text-xl text-coal  mt-1">
             必要な診察や検査と補完的ケアの併用を考える
           </h4>
         </div>
@@ -23,7 +23,7 @@ export default function YinYangEastWestMatrix() {
       </div>
 
       {/* 噛み合うギア（歯車）ビジュアル */}
-      <div className="bg-[#FAF8F5] dark:bg-[#121920] rounded-xl sm:rounded-2xl border border-[#E8E1D1] dark:border-[#22303D] p-3 sm:p-6 mb-4 sm:mb-6">
+      <div className="bg-paper  rounded-xl sm:rounded-2xl border border-linen-soft  p-3 sm:p-6 mb-4 sm:mb-6">
         <div className="grid grid-cols-1 md:grid-cols-12 gap-5 sm:gap-6 items-center">
           {/* 西洋医学ギア（陽） */}
           <div className="md:col-span-5 p-3.5 sm:p-5 rounded-xl sm:rounded-2xl bg-white dark:bg-[#1A2530] border-2 border-[#C45A4A]/50 shadow-sm space-y-3">
@@ -60,7 +60,7 @@ export default function YinYangEastWestMatrix() {
               <Cog className="w-10 h-10 text-[#C45A4A] animate-spin" style={{ animationDuration: "12s" }} />
               <Cog className="w-8 h-8 text-[#1E3A5F] dark:text-[#60A5FA] -ml-2.5 -mt-3 animate-spin" style={{ animationDuration: "9s", animationDirection: "reverse" }} />
             </div>
-            <span className="text-[10px] font-bold text-[#1E3D34] dark:text-[#74BA9E] mt-2 text-center">
+            <span className="text-[10px] font-bold text-pine  mt-2 text-center">
               情報共有して検討
             </span>
           </div>
@@ -97,9 +97,9 @@ export default function YinYangEastWestMatrix() {
       </div>
 
       {/* 急性期 vs 慢性期 役割分担マトリクス表 */}
-      <div className="overflow-x-auto rounded-2xl border border-[#E5DEC9] dark:border-[#2A3B4A]">
+      <div className="overflow-x-auto rounded-2xl border border-linen ">
         <table className="w-full text-xs text-left">
-          <thead className="bg-[#EBF3EF] dark:bg-[#182823] text-[#1E3D34] dark:text-[#74BA9E] font-bold border-b border-[#E5DEC9] dark:border-[#2A3B4A]">
+          <thead className="bg-[#EBF3EF] dark:bg-[#182823] text-pine  font-bold border-b border-linen ">
             <tr>
               <th className="p-3.5 font-serif w-28">病期・状況</th>
               <th className="p-3.5 font-serif text-[#C45A4A] dark:text-[#F87171]">現代医学による評価・治療</th>
@@ -109,7 +109,7 @@ export default function YinYangEastWestMatrix() {
           </thead>
           <tbody className="divide-y divide-[#E5DEC9]/60 dark:divide-[#2A3B4A]/60 bg-white dark:bg-[#17212A]">
             <tr className="hover:bg-[#FAF8F5] dark:hover:bg-[#1C2834]">
-              <td className="p-3.5 font-bold text-[#232826] dark:text-[#FAF8F5]">
+              <td className="p-3.5 font-bold text-coal ">
                 <span className="px-2 py-0.5 rounded bg-[#FCF4EB] text-[#C45A4A] font-mono text-[10px] block w-fit mb-1">受診を優先</span>
                 急性期・救急<br />（骨折・心筋梗塞・高熱感染症など）
               </td>
@@ -127,7 +127,7 @@ export default function YinYangEastWestMatrix() {
             </tr>
 
             <tr className="hover:bg-[#FAF8F5] dark:hover:bg-[#1C2834]">
-              <td className="p-3.5 font-bold text-[#232826] dark:text-[#FAF8F5]">
+              <td className="p-3.5 font-bold text-coal ">
                 <span className="px-2 py-0.5 rounded bg-[#EBF1F6] text-[#1E3A5F] dark:text-[#60A5FA] font-mono text-[10px] block w-fit mb-1">継続的な評価</span>
                 慢性期・不定愁訴<br />（自律神経失調・慢性疲労・冷え・PMS）
               </td>

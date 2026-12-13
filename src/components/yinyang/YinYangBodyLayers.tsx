@@ -9,21 +9,21 @@ export default function YinYangBodyLayers() {
   const [activeTab, setActiveTab] = useState<LayerTab>("anatomy");
 
   return (
-    <figure className="my-6 sm:my-8 bg-[#FFFFFF] dark:bg-[#17212A] rounded-2xl sm:rounded-3xl border border-[#E5DEC9] dark:border-[#2A3B4A] p-3 sm:p-6 md:p-8 shadow-sm transition-colors">
+    <figure className="my-6 sm:my-8 bg-snow  rounded-2xl sm:rounded-3xl border border-linen  p-3 sm:p-6 md:p-8 shadow-sm transition-colors">
       {/* ヘッダー */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-[#F2ECE0] dark:border-[#22303D] pb-3 mb-4 sm:mb-6">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-linen-pale  pb-3 mb-4 sm:mb-6">
         <div>
-          <span className="text-[11px] font-bold text-[#1E3D34] dark:text-[#74BA9E] uppercase tracking-wider flex items-center gap-1.5">
-            <Sparkles className="w-3.5 h-3.5 text-[#B86924] dark:text-[#E6C387]" />
+          <span className="text-[11px] font-bold text-pine  uppercase tracking-wider flex items-center gap-1.5">
+            <Sparkles className="w-3.5 h-3.5 text-ochre " />
             <span>画像解説③：身体の陰陽を比較する模式図</span>
           </span>
-          <h4 className="font-serif font-bold text-base sm:text-xl text-[#232826] dark:text-[#FAF8F5] mt-1">
+          <h4 className="font-serif font-bold text-base sm:text-xl text-coal  mt-1">
             比較の基準を変えて学ぶ「身体の陰陽」
           </h4>
         </div>
 
         {/* タブ切り替えボタン */}
-        <div role="group" aria-label="陰陽を比較する観点" className="grid grid-cols-3 sm:flex items-center gap-1 bg-[#FAF8F5] dark:bg-[#121920] p-1 rounded-xl border border-[#E8E1D1] dark:border-[#2A3B4A] w-full sm:w-auto">
+        <div role="group" aria-label="陰陽を比較する観点" className="grid grid-cols-3 sm:flex items-center gap-1 bg-paper  p-1 rounded-xl border border-[#E8E1D1] dark:border-[#2A3B4A] w-full sm:w-auto">
           <button
             type="button"
             aria-pressed={activeTab === "anatomy"}
@@ -71,10 +71,10 @@ export default function YinYangBodyLayers() {
       </p>
 
       {/* メイン表示エリア */}
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 sm:gap-8 items-center bg-[#FAF8F5] dark:bg-[#121920] rounded-xl sm:rounded-2xl border border-[#E8E1D1] dark:border-[#22303D] p-3 sm:p-6 md:p-8">
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 sm:gap-8 items-center bg-paper  rounded-xl sm:rounded-2xl border border-linen-soft  p-3 sm:p-6 md:p-8">
         {/* 左側：人体シルエットSVGと陰陽オーバーレイ */}
         <div className="lg:col-span-5 flex flex-col items-center justify-center">
-          <div className="relative w-full max-w-[210px] h-72 sm:w-64 sm:h-96 flex items-center justify-center bg-white dark:bg-[#1A2530] rounded-2xl border border-[#E5DEC9] dark:border-[#2A3B4A] shadow-inner p-3 sm:p-4">
+          <div className="relative w-full max-w-[210px] h-72 sm:w-64 sm:h-96 flex items-center justify-center bg-white dark:bg-[#1A2530] rounded-2xl border border-linen  shadow-inner p-3 sm:p-4">
             <svg viewBox="0 0 200 320" role="img" aria-label="身体の上下、蔵象、現代医学との比較を示す陰陽の模式図" className="w-full h-full">
               <defs>
                 <linearGradient id="bodyYangGrad" x1="0" y1="0" x2="0" y2="1">
@@ -188,7 +188,7 @@ export default function YinYangBodyLayers() {
         <div className="lg:col-span-7 space-y-4">
           {activeTab === "anatomy" && (
             <div className="space-y-3">
-              <div className="flex items-center gap-2 text-xs font-bold text-[#1E3D34] dark:text-[#74BA9E]">
+              <div className="flex items-center gap-2 text-xs font-bold text-pine ">
                 <Layers className="w-4 h-4 text-[#B86924]" />
                 <span>① 身体の配置を相対的に比べる</span>
               </div>
@@ -197,7 +197,7 @@ export default function YinYangBodyLayers() {
               </p>
 
               <div className="space-y-2 pt-1 text-xs">
-                <div className="p-2.5 sm:p-3 rounded-xl bg-[#FFFFFF] dark:bg-[#1A2530] border border-[#E5DEC9] dark:border-[#2A3B4A] flex flex-col sm:flex-row sm:items-center justify-between gap-1.5 sm:gap-2">
+                <div className="p-2.5 sm:p-3 rounded-xl bg-[#FFFFFF] dark:bg-[#1A2530] border border-linen  flex flex-col sm:flex-row sm:items-center justify-between gap-1.5 sm:gap-2">
                   <div>
                     <span className="font-bold text-[#C45A4A] dark:text-[#F87171] block">【上部】頭・頸・胸（陽）</span>
                     <span className="text-[#59615D] dark:text-[#96A6B2] text-[11px]">下部と比較して、上に位置する側を陽とする例</span>
@@ -208,7 +208,7 @@ export default function YinYangBodyLayers() {
                   </div>
                 </div>
 
-                <div className="p-2.5 sm:p-3 rounded-xl bg-[#FFFFFF] dark:bg-[#1A2530] border border-[#E5DEC9] dark:border-[#2A3B4A] flex flex-col sm:flex-row sm:items-center justify-between gap-1.5 sm:gap-2">
+                <div className="p-2.5 sm:p-3 rounded-xl bg-[#FFFFFF] dark:bg-[#1A2530] border border-linen  flex flex-col sm:flex-row sm:items-center justify-between gap-1.5 sm:gap-2">
                   <div>
                     <span className="font-bold text-[#C45A4A] dark:text-[#F87171] block">【表層】皮膚・筋膜・筋肉（陽）</span>
                     <span className="text-[#59615D] dark:text-[#96A6B2] text-[11px]">深部との比較では、外側にある層を陽とする例</span>
@@ -219,7 +219,7 @@ export default function YinYangBodyLayers() {
                   </div>
                 </div>
 
-                <div className="p-2.5 sm:p-3 rounded-xl bg-[#FFFFFF] dark:bg-[#1A2530] border border-[#E5DEC9] dark:border-[#2A3B4A] flex flex-col sm:flex-row sm:items-center justify-between gap-1.5 sm:gap-2">
+                <div className="p-2.5 sm:p-3 rounded-xl bg-[#FFFFFF] dark:bg-[#1A2530] border border-linen  flex flex-col sm:flex-row sm:items-center justify-between gap-1.5 sm:gap-2">
                   <div>
                     <span className="font-bold text-[#C45A4A] dark:text-[#F87171] block">【背部】背中・腰背筋群（陽）</span>
                     <span className="text-[#59615D] dark:text-[#96A6B2] text-[11px]">背と腹を対にして、背側を陽とする伝統的な分類</span>
@@ -235,7 +235,7 @@ export default function YinYangBodyLayers() {
 
           {activeTab === "zangfu" && (
             <div className="space-y-3">
-              <div className="flex items-center gap-2 text-xs font-bold text-[#1E3D34] dark:text-[#74BA9E]">
+              <div className="flex items-center gap-2 text-xs font-bold text-pine ">
                 <Heart className="w-4 h-4 text-[#B86924]" />
                 <span>② 蔵象（五臓と六腑の伝統的な役割）</span>
               </div>
@@ -249,7 +249,7 @@ export default function YinYangBodyLayers() {
                     <span className="font-serif font-bold text-sm text-[#1E3A5F] dark:text-[#60A5FA]">五臓（陰）</span>
                     <span className="text-[10px] px-1.5 py-0.5 rounded bg-white dark:bg-[#0E1A26] text-[#1E3A5F] dark:text-[#60A5FA] font-mono">肝・心・脾・肺・腎</span>
                   </div>
-                  <strong className="block text-[11px] text-[#232826] dark:text-[#FAF8F5]">
+                  <strong className="block text-[11px] text-coal ">
                     「精気を蔵して漏らさず、満ちて実すべからず」
                   </strong>
                   <p className="text-[11px] text-[#59615D] dark:text-[#9FB7CE] leading-relaxed">
@@ -262,7 +262,7 @@ export default function YinYangBodyLayers() {
                     <span className="font-serif font-bold text-sm text-[#C45A4A] dark:text-[#F87171]">六腑（陽）</span>
                     <span className="text-[10px] px-1.5 py-0.5 rounded bg-white dark:bg-[#1D110D] text-[#C45A4A] dark:text-[#F87171] font-mono">胆・小腸・胃・大腸・膀胱・三焦</span>
                   </div>
-                  <strong className="block text-[11px] text-[#232826] dark:text-[#FAF8F5]">
+                  <strong className="block text-[11px] text-coal ">
                     「水穀を伝化して蔵さず、実して満つべからず」
                   </strong>
                   <p className="text-[11px] text-[#59615D] dark:text-[#D1A39D] leading-relaxed">
@@ -275,7 +275,7 @@ export default function YinYangBodyLayers() {
 
           {activeTab === "physiology" && (
             <div className="space-y-3">
-              <div className="flex items-center gap-2 text-xs font-bold text-[#1E3D34] dark:text-[#74BA9E]">
+              <div className="flex items-center gap-2 text-xs font-bold text-pine ">
                 <Zap className="w-4 h-4 text-[#B86924]" />
                 <span>③ 現代医学との比較と限界</span>
               </div>
@@ -284,8 +284,8 @@ export default function YinYangBodyLayers() {
               </p>
 
               <div className="space-y-2 pt-1 text-xs">
-                <div className="p-3 rounded-xl bg-[#FFFFFF] dark:bg-[#1A2530] border border-[#E5DEC9] dark:border-[#2A3B4A]">
-                  <span className="font-bold text-[#1E3D34] dark:text-[#74BA9E] block mb-1">
+                <div className="p-3 rounded-xl bg-[#FFFFFF] dark:bg-[#1A2530] border border-linen ">
+                  <span className="font-bold text-pine  block mb-1">
                     自律神経との比較
                   </span>
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-[11px]">
@@ -298,8 +298,8 @@ export default function YinYangBodyLayers() {
                   </div>
                 </div>
 
-                <div className="p-3 rounded-xl bg-[#FFFFFF] dark:bg-[#1A2530] border border-[#E5DEC9] dark:border-[#2A3B4A]">
-                  <span className="font-bold text-[#1E3D34] dark:text-[#74BA9E] block mb-1">
+                <div className="p-3 rounded-xl bg-[#FFFFFF] dark:bg-[#1A2530] border border-linen ">
+                  <span className="font-bold text-pine  block mb-1">
                     代謝との比較
                   </span>
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-[11px]">
@@ -312,8 +312,8 @@ export default function YinYangBodyLayers() {
                   </div>
                 </div>
 
-                <div className="p-3 rounded-xl bg-[#FFFFFF] dark:bg-[#1A2530] border border-[#E5DEC9] dark:border-[#2A3B4A]">
-                  <span className="font-bold text-[#1E3D34] dark:text-[#74BA9E] block mb-1">
+                <div className="p-3 rounded-xl bg-[#FFFFFF] dark:bg-[#1A2530] border border-linen ">
+                  <span className="font-bold text-pine  block mb-1">
                     血管・リンパとの比較
                   </span>
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-[11px]">

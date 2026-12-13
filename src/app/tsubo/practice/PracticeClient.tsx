@@ -484,7 +484,7 @@ function PracticePageContent() {
   // ==================== レンダリング：アクティブセッション中 ====================
 
   if (!sessionRestored) {
-    return <p role="status" className="min-h-screen p-8 text-center text-sm text-[#737C77] dark:text-[#8899A6]">途中の学習を確認中...</p>;
+    return <p role="status" className="min-h-screen p-8 text-center text-sm text-fog ">途中の学習を確認中...</p>;
   }
 
   if (activeSession) {
@@ -504,37 +504,37 @@ function PracticePageContent() {
 
       return (
         <div className="page-layout min-h-screen max-w-3xl mx-auto space-y-6">
-          <div className="bg-white dark:bg-[#17212A] rounded-3xl border-2 border-[#E5DEC9] dark:border-[#2A3B4A] p-6 sm:p-10 shadow-lg text-center space-y-6">
-            <div className="w-16 h-16 rounded-3xl bg-[#EBF3EF] dark:bg-[#182823] text-[#1E3D34] dark:text-[#74BA9E] flex items-center justify-center mx-auto shadow-inner">
+          <div className="bg-white dark:bg-[#17212A] rounded-3xl border-2 border-linen  p-6 sm:p-10 shadow-lg text-center space-y-6">
+            <div className="w-16 h-16 rounded-3xl bg-[#EBF3EF] dark:bg-[#182823] text-pine  flex items-center justify-center mx-auto shadow-inner">
               <Award className="w-8 h-8" />
             </div>
 
             <div className="space-y-2">
-              <h2 className="font-serif text-2xl sm:text-3xl font-bold text-[#232826] dark:text-[#FAF8F5]">
+              <h2 className="font-serif text-2xl sm:text-3xl font-bold text-coal ">
                 レッスン完了！
               </h2>
-              <p className="text-xs sm:text-sm text-[#737C77] dark:text-[#8899A6]">
+              <p className="text-xs sm:text-sm text-fog ">
                 {getPracticeSessionTitle(activeSession)}
               </p>
             </div>
 
             {/* スコアカード */}
-            <div className="grid grid-cols-3 gap-3 max-w-md mx-auto p-4 rounded-2xl bg-[#FAF8F5] dark:bg-[#10171F] border border-[#E8E1D1] dark:border-[#22303D]">
+            <div className="grid grid-cols-3 gap-3 max-w-md mx-auto p-4 rounded-2xl bg-[#FAF8F5] dark:bg-[#10171F] border border-linen-soft ">
               <div>
-                <span className="text-[11px] text-[#737C77] dark:text-[#8899A6] block">正解数</span>
-                <strong className="text-xl sm:text-2xl font-mono text-[#1E3D34] dark:text-[#74BA9E] font-bold">
+                <span className="text-[11px] text-fog  block">正解数</span>
+                <strong className="text-xl sm:text-2xl font-mono text-pine  font-bold">
                   {correctAnswers} <span className="text-xs font-normal">/ {totalQ}</span>
                 </strong>
               </div>
               <div>
-                <span className="text-[11px] text-[#737C77] dark:text-[#8899A6] block">正答率</span>
-                <strong className="text-xl sm:text-2xl font-mono text-[#B86924] dark:text-[#E6C387] font-bold">
+                <span className="text-[11px] text-fog  block">正答率</span>
+                <strong className="text-xl sm:text-2xl font-mono text-ochre  font-bold">
                   {scorePercent}%
                 </strong>
               </div>
               <div>
-                <span className="text-[11px] text-[#737C77] dark:text-[#8899A6] block">次の復習予定</span>
-                <strong className="text-xs sm:text-sm font-sans text-[#232826] dark:text-[#FAF8F5] font-bold block pt-1">
+                <span className="text-[11px] text-fog  block">次の復習予定</span>
+                <strong className="text-xs sm:text-sm font-sans text-coal  font-bold block pt-1">
                   {continuation.nextDate ? practiceDateLabel(continuation.nextDate) : '復習ホームで確認'}
                 </strong>
               </div>
@@ -542,7 +542,7 @@ function PracticePageContent() {
 
             {/* 間違えた問題の復習リスト */}
             {missedQuestions.length > 0 ? (
-              <div className="text-left space-y-3 pt-4 border-t border-[#F2ECE0] dark:border-[#22303D]">
+              <div className="text-left space-y-3 pt-4 border-t border-linen-pale ">
                 <span className="font-bold text-xs text-[#DC2626] flex items-center gap-1.5">
                   <AlertTriangle className="w-4 h-4" />
                   <span>要復習・間違えた問題（{missedQuestions.length}問）</span>
@@ -560,7 +560,7 @@ function PracticePageContent() {
                         <Link
                           href={`/tsubo/${mq.acupointCode.toLowerCase()}`}
                           target="_blank"
-                          className="text-[11px] text-[#1E3D34] dark:text-[#74BA9E] underline font-bold"
+                          className="text-[11px] text-pine  underline font-bold"
                         >
                           詳細解説 ➜
                         </Link>
@@ -601,19 +601,19 @@ function PracticePageContent() {
       return (
         <div className="min-h-screen py-6 sm:py-12 px-3 sm:px-6 lg:px-8 max-w-4xl mx-auto space-y-6">
           {/* セッションヘッダー */}
-          <div className="bg-white dark:bg-[#17212A] p-4 sm:p-5 rounded-2xl border border-[#E5DEC9] dark:border-[#2A3B4A] shadow-xs flex flex-wrap items-center justify-between gap-3 sticky top-[calc(var(--site-header-height)+12px)] z-20 backdrop-blur-md bg-white/90">
+          <div className="bg-white dark:bg-[#17212A] p-4 sm:p-5 rounded-2xl border border-linen  shadow-xs flex flex-wrap items-center justify-between gap-3 sticky top-[calc(var(--site-header-height)+12px)] z-20 backdrop-blur-md bg-white/90">
             <div className="min-w-0">
               <span className="text-[10px] text-[#B86924] font-bold block uppercase tracking-wider">
                 まとめ表示モード
               </span>
-              <h2 className="font-serif text-sm sm:text-base font-bold text-[#232826] dark:text-[#FAF8F5]">
+              <h2 className="font-serif text-sm sm:text-base font-bold text-coal ">
                 {getPracticeSessionTitle(activeSession)}
               </h2>
             </div>
 
             <div className="flex min-w-0 flex-wrap items-center gap-3">
               <span className="text-xs text-[#737C77] font-mono">
-                回答済: <strong className="text-[#1E3D34] dark:text-[#74BA9E] text-sm">{answeredCount}</strong> / {totalQ}
+                回答済: <strong className="text-pine  text-sm">{answeredCount}</strong> / {totalQ}
               </span>
               <button
                 type="button"
@@ -645,15 +645,15 @@ function PracticePageContent() {
                   key={q.id}
                   id={`q-item-${idx}`}
                   className={`bg-white dark:bg-[#17212A] rounded-2xl sm:rounded-3xl border-2 p-5 sm:p-6 shadow-xs transition-all ${
-                    selectedAns ? "border-[#1E3D34]/40" : "border-[#E5DEC9] dark:border-[#2A3B4A]"
+                    selectedAns ? "border-[#1E3D34]/40" : "border-linen "
                   }`}
                 >
-                  <div className="flex items-center justify-between text-xs text-[#737C77] mb-2 border-b border-[#F2ECE0] dark:border-[#22303D] pb-2">
+                  <div className="flex items-center justify-between text-xs text-[#737C77] mb-2 border-b border-linen-pale  pb-2">
                     <div className="flex items-center gap-2">
-                      <span className="font-bold text-[#1E3D34] dark:text-[#74BA9E]">
+                      <span className="font-bold text-pine ">
                         第 {idx + 1} 問 / {totalQ}
                       </span>
-                      <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-[#EBF3EF] dark:bg-[#1E3D34] text-[#1E3D34] dark:text-[#74BA9E]">
+                      <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-[#EBF3EF] dark:bg-[#1E3D34] text-pine ">
                         {practiceSkillLabels[q.skill] ?? "ツボの確認"}
                       </span>
                     </div>
@@ -662,7 +662,7 @@ function PracticePageContent() {
 
                   {/* 問題文 */}
                   <div className="py-2 space-y-2">
-                    <p className="text-xs sm:text-sm text-[#232826] dark:text-[#FAF8F5] font-medium leading-relaxed whitespace-pre-line">
+                    <p className="text-xs sm:text-sm text-coal  font-medium leading-relaxed whitespace-pre-line">
                       {q.prompt}
                     </p>
                   </div>
@@ -702,7 +702,7 @@ function PracticePageContent() {
           </div>
 
           {/* 下部一括採点バー */}
-          <div className="p-4 rounded-2xl bg-[#FAF8F5] dark:bg-[#121920] border border-[#E8E1D1] dark:border-[#22303D] flex items-center justify-between">
+          <div className="p-4 rounded-2xl bg-paper  border border-linen-soft  flex items-center justify-between">
             <span className="text-xs text-[#59615D] dark:text-[#A0B0BC]">
               全 {totalQ} 問中 {answeredCount} 問回答済み
             </span>
@@ -731,7 +731,7 @@ function PracticePageContent() {
           {/* 上部進捗ヘッダー */}
           <div className="flex items-center justify-between text-xs text-[#737C77]">
             <div className="flex items-center gap-2">
-              <span className="font-bold text-[#1E3D34] dark:text-[#74BA9E]">
+              <span className="font-bold text-pine ">
                 第 {activeSession.currentIndex + 1} 問 / {totalQ}
               </span>
               <span className="text-[11px]">（回答済: {answeredCount}問）</span>
@@ -747,17 +747,17 @@ function PracticePageContent() {
           </div>
 
           {/* 1問カード */}
-          <div className="bg-white dark:bg-[#17212A] rounded-3xl border-2 border-[#E5DEC9] dark:border-[#2A3B4A] p-6 sm:p-8 shadow-sm space-y-5">
+          <div className="bg-white dark:bg-[#17212A] rounded-3xl border-2 border-linen  p-6 sm:p-8 shadow-sm space-y-5">
             <div className="space-y-2">
               <div className="flex items-center gap-2">
-                <span className="text-xs font-bold text-[#B86924] dark:text-[#E6C387]">
+                <span className="text-xs font-bold text-ochre ">
                   {currentQ.meridianName}
                 </span>
-                <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-[#EBF3EF] dark:bg-[#1E3D34] text-[#1E3D34] dark:text-[#74BA9E]">
+                <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-[#EBF3EF] dark:bg-[#1E3D34] text-pine ">
                   {practiceSkillLabels[currentQ.skill] ?? "ツボの確認"}
                 </span>
               </div>
-              <p className="text-sm sm:text-base text-[#232826] dark:text-[#FAF8F5] font-medium leading-relaxed whitespace-pre-line">
+              <p className="text-sm sm:text-base text-coal  font-medium leading-relaxed whitespace-pre-line">
                 {currentQ.prompt}
               </p>
             </div>
@@ -810,14 +810,14 @@ function PracticePageContent() {
             {isCurrentAnswered && (
               <div className={`p-4 rounded-2xl border text-xs space-y-2 animate-in fade-in duration-150 ${
                 isCorrect
-                  ? "bg-[#EBF3EF] dark:bg-[#162A24] border-[#C5DED4] text-[#1E3D34] dark:text-[#74BA9E]"
+                  ? "bg-[#EBF3EF] dark:bg-[#162A24] border-[#C5DED4] text-pine "
                   : "bg-[#FDEDEC] dark:bg-[#2A1715] border-[#FADBD8] text-[#A83629] dark:text-[#C47A72]"
               }`}>
                 <div className="font-bold flex items-center gap-1.5">
                   {isCorrect ? <CheckCircle2 className="w-4 h-4" /> : <XCircle className="w-4 h-4" />}
                   <span>{isCorrect ? "正解！" : "不正解"}</span>
                 </div>
-                <p className="text-xs text-[#232826] dark:text-[#FAF8F5] leading-relaxed whitespace-pre-line">
+                <p className="text-xs text-coal  leading-relaxed whitespace-pre-line">
                   {currentQ.explanation}
                 </p>
                 <div className="pt-1 flex flex-wrap items-center justify-between gap-x-3">
@@ -893,7 +893,7 @@ function PracticePageContent() {
       <div className="max-w-4xl mx-auto space-y-6 sm:space-y-8">
         
         {/* パンくず */}
-        <nav className="flex items-center gap-2 text-xs text-[#737C77] dark:text-[#8899A6]">
+        <nav className="flex items-center gap-2 text-xs text-fog ">
           <Link href="/" className="hover:text-[#1E3D34] dark:hover:text-[#74BA9E] transition-colors">
             ホーム
           </Link>
@@ -902,7 +902,7 @@ function PracticePageContent() {
             ツボ図鑑
           </Link>
           <span>/</span>
-          <span className="text-[#232826] dark:text-[#FAF8F5] font-bold">経穴学習・復習ホーム</span>
+          <span className="text-coal  font-bold">経穴学習・復習ホーム</span>
         </nav>
 
         <PageIntro compact headingLevel="h2" title="ツボの復習" art="study" description="経脈や部位を選んで、ツボの位置と分類を小テストで確かめられます。" />
@@ -915,7 +915,7 @@ function PracticePageContent() {
         )}
 
         {invalidCourseRequest && (
-          <p role="status" className="rounded-2xl border border-[#E5DEC9] bg-[#F6F4EE] p-4 text-sm text-[#59615D] dark:border-[#2A3B4A] dark:bg-[#17212A] dark:text-[#C5D2DB]">
+          <p role="status" className="rounded-2xl border border-linen bg-[#F6F4EE] p-4 text-sm text-[#59615D]  dark:bg-[#17212A] dark:text-[#C5D2DB]">
             指定された学習コースが見つかりません。下の経脈別コースから選んでください。
           </p>
         )}
@@ -923,7 +923,7 @@ function PracticePageContent() {
         {requestedCourse && (
           <section aria-labelledby="requested-practice-heading" className="rounded-3xl border border-[#184F49]/30 bg-[#F6F4EE] p-5 space-y-4 dark:border-[#74BA9E]/40 dark:bg-[#162720]">
             <div className="space-y-2">
-              <h2 id="requested-practice-heading" className="font-serif text-xl font-bold text-[#232826] dark:text-[#FAF8F5]">{requestedCourse.title}</h2>
+              <h2 id="requested-practice-heading" className="font-serif text-xl font-bold text-coal ">{requestedCourse.title}</h2>
               <p className="text-sm leading-relaxed text-[#59615D] dark:text-[#C5D2DB]">
                 {resumeSession ? '途中の学習を再開するか、指定したコースを新しく始めるか選べます。途中の回答と現在位置は、この端末に残ります。' : 'このコースで新しい問題に取り組めます。'}
               </p>
@@ -931,7 +931,7 @@ function PracticePageContent() {
             <div className="grid min-w-0 gap-3 sm:grid-cols-2">
               {resumeSession && (
                 <div className="min-w-0 rounded-2xl border border-[#D8CFC0] bg-white p-4 space-y-3 dark:border-[#2A3B4A] dark:bg-[#17212A]">
-                  <p className="text-sm font-bold text-[#232826] dark:text-[#FAF8F5]">{getPracticeSessionTitle(resumeSession)}</p>
+                  <p className="text-sm font-bold text-coal ">{getPracticeSessionTitle(resumeSession)}</p>
                   <p className="text-xs text-[#737C77] dark:text-[#A0B0BC]">{Object.keys(resumeSession.answers).length} / {resumeSession.questions.length} 問回答済み</p>
                   <button type="button" onClick={() => handleResumeSession(resumeSession)} className="min-h-11 min-w-0 w-full rounded-xl bg-[#184F49] px-4 py-3 text-sm font-bold text-white hover:bg-[#123D38] transition-colors">途中の学習を再開</button>
                 </div>
@@ -945,12 +945,12 @@ function PracticePageContent() {
 
         {resumableSessions.some(session => session.sessionId !== resumeSession?.sessionId) && (
           <section aria-labelledby="paused-practice-heading" className="space-y-3">
-            <h2 id="paused-practice-heading" className="font-serif text-lg font-bold text-[#232826] dark:text-[#FAF8F5]">中断した学習から続ける</h2>
+            <h2 id="paused-practice-heading" className="font-serif text-lg font-bold text-coal ">中断した学習から続ける</h2>
             <p className="text-xs leading-relaxed text-[#737C77] dark:text-[#A0B0BC]">回答と現在位置をこの端末に保存しています。</p>
             <div className="grid min-w-0 gap-3 sm:grid-cols-2">
               {resumableSessions.filter(session => session.sessionId !== resumeSession?.sessionId).map(session => (
-                <div key={session.sessionId} className="min-w-0 rounded-2xl border border-[#E5DEC9] bg-white p-4 space-y-3 dark:border-[#2A3B4A] dark:bg-[#17212A]">
-                  <h3 className="text-sm font-bold text-[#232826] dark:text-[#FAF8F5]">{getPracticeSessionTitle(session)}</h3>
+                <div key={session.sessionId} className="min-w-0 rounded-2xl border border-linen bg-white p-4 space-y-3  dark:bg-[#17212A]">
+                  <h3 className="text-sm font-bold text-coal ">{getPracticeSessionTitle(session)}</h3>
                   <p className="text-xs text-[#737C77] dark:text-[#A0B0BC]">{Object.keys(session.answers).length} / {session.questions.length} 問回答済み</p>
                   <button type="button" onClick={() => handleResumeSession(session)} className="min-h-11 min-w-0 w-full rounded-xl bg-[#184F49] px-4 py-3 text-sm font-bold text-white hover:bg-[#123D38] transition-colors">この学習を再開</button>
                 </div>
@@ -1010,7 +1010,7 @@ function PracticePageContent() {
             <div className="grid grid-cols-2 sm:grid-cols-3 gap-2">
               {PRACTICE_SKILLS.map((sk) => {
                 const isSelected = selectedSkill === sk.id;
-                return <button key={sk.id} type="button" aria-pressed={isSelected} onClick={() => setSelectedSkill(sk.id as StudySkillType | "mixed")} className={`min-h-11 p-3 rounded-xl border text-left flex flex-col ${isSelected ? "bg-[#1E3D34] text-white border-[#1E3D34]" : "bg-[#FAF8F5] dark:bg-[#10171F] border-[#E5DEC9] dark:border-[#2A3B4A] text-[#232826] dark:text-[#FAF8F5]"}`}>
+                return <button key={sk.id} type="button" aria-pressed={isSelected} onClick={() => setSelectedSkill(sk.id as StudySkillType | "mixed")} className={`min-h-11 p-3 rounded-xl border text-left flex flex-col ${isSelected ? "bg-[#1E3D34] text-white border-[#1E3D34]" : "bg-[#FAF8F5] dark:bg-[#10171F] border-linen  text-coal "}`}>
                   <span className="text-sm font-semibold">{sk.label}</span>
                   <span className={`text-xs mt-1 leading-relaxed ${isSelected ? "text-white/80" : "text-[#737C77] dark:text-[#A0B0BC]"}`}>{sk.desc}</span>
                 </button>;
@@ -1023,10 +1023,10 @@ function PracticePageContent() {
         <div className="space-y-4">
           <div className="flex items-center justify-between">
             <div>
-              <h3 className="font-serif text-lg font-bold text-[#232826] dark:text-[#FAF8F5]">
+              <h3 className="font-serif text-lg font-bold text-coal ">
                 十四経脈別の出題範囲
               </h3>
-              <p className="text-xs text-[#737C77] dark:text-[#8899A6]">
+              <p className="text-xs text-fog ">
                 「まとめて解く」では、最後にまとめて採点します。「1問ずつ」では、答えた直後に解説を読めます。
               </p>
             </div>
@@ -1036,14 +1036,14 @@ function PracticePageContent() {
             {COURSE_UNITS.map((unit) => (
               <div
                 key={unit.id}
-                className="p-4 sm:p-5 rounded-2xl bg-white dark:bg-[#17212A] border border-[#E5DEC9] dark:border-[#2A3B4A] hover:border-[#1E3D34] dark:hover:border-[#74BA9E] transition-all flex flex-col justify-between space-y-3"
+                className="p-4 sm:p-5 rounded-2xl bg-white dark:bg-[#17212A] border border-linen  hover:border-[#1E3D34] dark:hover:border-[#74BA9E] transition-all flex flex-col justify-between space-y-3"
               >
                 <div>
                   <div className="flex items-center justify-between text-xs text-[#737C77] mb-1">
-                    <span className="font-bold text-[#1E3D34] dark:text-[#74BA9E]">{unit.courseTitle}</span>
+                    <span className="font-bold text-pine ">{unit.courseTitle}</span>
                     <span className="font-mono">{unit.targetPointCodes.length} 穴</span>
                   </div>
-                  <h4 className="font-serif text-base font-bold text-[#232826] dark:text-[#FAF8F5]">
+                  <h4 className="font-serif text-base font-bold text-coal ">
                     {unit.unitTitle}
                   </h4>
                   <p className="text-xs text-[#59615D] dark:text-[#A0B0BC] mt-1 leading-relaxed">
@@ -1051,7 +1051,7 @@ function PracticePageContent() {
                   </p>
                 </div>
 
-                <div className="flex items-center gap-2 pt-2 border-t border-[#F2ECE0] dark:border-[#22303D]">
+                <div className="flex items-center gap-2 pt-2 border-t border-linen-pale ">
                   <button
                     type="button"
                     onClick={() => startUnitSession(unit, "batch")}
@@ -1073,15 +1073,15 @@ function PracticePageContent() {
         </div>
 
         {/* 補助コース：要穴別・保存穴 */}
-        <div className="space-y-4 pt-4 border-t border-[#F2ECE0] dark:border-[#22303D]">
-          <h3 className="font-serif text-base font-bold text-[#232826] dark:text-[#FAF8F5]">
+        <div className="space-y-4 pt-4 border-t border-linen-pale ">
+          <h3 className="font-serif text-base font-bold text-coal ">
             テーマ別の小テスト
           </h3>
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
             <button
               type="button"
               onClick={() => startCourseSession("five_shu")}
-              className="p-4 rounded-2xl bg-white dark:bg-[#17212A] border border-[#E5DEC9] dark:border-[#2A3B4A] hover:border-[#B86924] text-left transition-all space-y-1"
+              className="p-4 rounded-2xl bg-white dark:bg-[#17212A] border border-linen  hover:border-[#B86924] text-left transition-all space-y-1"
             >
               <strong className="text-sm font-bold text-[#B86924] block">五輸穴と五行</strong>
               <p className="text-xs text-[#737C77]">井・滎・兪・経・合と、木・火・土・金・水の対応</p>
@@ -1090,18 +1090,18 @@ function PracticePageContent() {
             <button
               type="button"
               onClick={() => startCourseSession("puncture")}
-              className="p-4 rounded-2xl bg-white dark:bg-[#17212A] border border-[#E5DEC9] dark:border-[#2A3B4A] hover:border-[#1E3D34] text-left transition-all space-y-1"
+              className="p-4 rounded-2xl bg-white dark:bg-[#17212A] border border-linen  hover:border-[#1E3D34] text-left transition-all space-y-1"
             >
-              <strong className="text-sm font-bold text-[#1E3D34] dark:text-[#74BA9E] block">施術前の安全確認</strong>
+              <strong className="text-sm font-bold text-pine  block">施術前の安全確認</strong>
               <p className="text-xs text-[#737C77]">ツボの周囲の組織と、施術を控える条件</p>
             </button>
 
             <button
               type="button"
               onClick={() => startCourseSession("golden_pairs")}
-              className="p-4 rounded-2xl bg-white dark:bg-[#17212A] border border-[#E5DEC9] dark:border-[#2A3B4A] hover:border-[#1E3D34] text-left transition-all space-y-1"
+              className="p-4 rounded-2xl bg-white dark:bg-[#17212A] border border-linen  hover:border-[#1E3D34] text-left transition-all space-y-1"
             >
-              <strong className="text-sm font-bold text-[#1E3D34] dark:text-[#74BA9E] block">伝統的なツボの組み合わせ</strong>
+              <strong className="text-sm font-bold text-pine  block">伝統的なツボの組み合わせ</strong>
               <p className="text-xs text-[#737C77]">四関穴などの配穴に使うツボ</p>
             </button>
           </div>
@@ -1112,15 +1112,15 @@ function PracticePageContent() {
       {/* 設定＆データ管理モーダル */}
       {isSettingsOpen && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/50 backdrop-blur-xs">
-          <div className="bg-white dark:bg-[#17212A] rounded-3xl border border-[#E5DEC9] dark:border-[#2A3B4A] p-6 max-w-md w-full shadow-2xl space-y-5">
-            <div className="flex items-center justify-between border-b border-[#F2ECE0] dark:border-[#22303D] pb-3">
-              <h3 className="font-serif text-base font-bold text-[#232826] dark:text-[#FAF8F5]">
+          <div className="bg-white dark:bg-[#17212A] rounded-3xl border border-linen  p-6 max-w-md w-full shadow-2xl space-y-5">
+            <div className="flex items-center justify-between border-b border-linen-pale  pb-3">
+              <h3 className="font-serif text-base font-bold text-coal ">
                 学習設定・データ管理
               </h3>
               <button
                 type="button"
                 onClick={() => setIsSettingsOpen(false)}
-                className="p-1 text-[#737C77] hover:text-[#232826] dark:text-[#8899A6] dark:hover:text-white transition-colors"
+                className="p-1 text-fog hover:text-[#232826]  dark:hover:text-white transition-colors"
               >
                 <X className="w-5 h-5" />
               </button>
@@ -1128,7 +1128,7 @@ function PracticePageContent() {
 
             {/* 目標設定 */}
             <div className="space-y-2">
-              <span className="text-xs font-bold text-[#232826] dark:text-[#FAF8F5] block">
+              <span className="text-xs font-bold text-coal  block">
                 1日の目標回答数
               </span>
               <div className="grid grid-cols-3 gap-2">
@@ -1155,8 +1155,8 @@ function PracticePageContent() {
             </div>
 
             {/* データエクスポート・インポート */}
-            <div className="space-y-2 pt-2 border-t border-[#F2ECE0] dark:border-[#22303D]">
-              <span className="text-xs font-bold text-[#232826] dark:text-[#FAF8F5] block">
+            <div className="space-y-2 pt-2 border-t border-linen-pale ">
+              <span className="text-xs font-bold text-coal  block">
                 学習記録のバックアップ
               </span>
               <div className="grid grid-cols-2 gap-2 text-xs">
@@ -1172,14 +1172,14 @@ function PracticePageContent() {
                     a.click();
                     URL.revokeObjectURL(url);
                   }}
-                  className="p-2.5 rounded-xl border border-[#D8CFC0] dark:border-[#2A3B4A] bg-[#FAF8F5] dark:bg-[#10171F] text-[#232826] dark:text-[#FAF8F5] hover:bg-white dark:hover:bg-[#182823] font-medium flex items-center justify-center gap-1.5 transition-all"
+                  className="p-2.5 rounded-xl border border-[#D8CFC0] dark:border-[#2A3B4A] bg-[#FAF8F5] dark:bg-[#10171F] text-coal  hover:bg-white dark:hover:bg-[#182823] font-medium flex items-center justify-center gap-1.5 transition-all"
                 >
-                  <Download className="w-4 h-4 text-[#737C77] dark:text-[#8899A6]" />
+                  <Download className="w-4 h-4 text-fog " />
                   <span>記録を保存</span>
                 </button>
 
-                <label className="p-2.5 rounded-xl border border-[#D8CFC0] dark:border-[#2A3B4A] bg-[#FAF8F5] dark:bg-[#10171F] text-[#232826] dark:text-[#FAF8F5] hover:bg-white dark:hover:bg-[#182823] font-medium flex items-center justify-center gap-1.5 cursor-pointer transition-all">
-                  <Upload className="w-4 h-4 text-[#737C77] dark:text-[#8899A6]" />
+                <label className="p-2.5 rounded-xl border border-[#D8CFC0] dark:border-[#2A3B4A] bg-[#FAF8F5] dark:bg-[#10171F] text-coal  hover:bg-white dark:hover:bg-[#182823] font-medium flex items-center justify-center gap-1.5 cursor-pointer transition-all">
+                  <Upload className="w-4 h-4 text-fog " />
                   <span>記録を復元</span>
                   <input
                     type="file"
@@ -1202,14 +1202,14 @@ function PracticePageContent() {
               </div>
 
               {importStatus && (
-                <div className={`p-2.5 rounded-xl text-[11px] ${importStatus.success ? "bg-[#EBF3EF] dark:bg-[#162A24] text-[#1E3D34] dark:text-[#74BA9E] border border-[#C5DED4] dark:border-[#2A5243]" : "bg-[#FDEDEC] dark:bg-[#2A1715] text-[#DC2626] border border-[#FADBD8] dark:border-[#3D2220]"}`}>
+                <div className={`p-2.5 rounded-xl text-[11px] ${importStatus.success ? "bg-[#EBF3EF] dark:bg-[#162A24] text-pine  border border-[#C5DED4] dark:border-[#2A5243]" : "bg-[#FDEDEC] dark:bg-[#2A1715] text-[#DC2626] border border-[#FADBD8] dark:border-[#3D2220]"}`}>
                   {importStatus.message}
                 </div>
               )}
             </div>
 
             {/* 初期化 */}
-            <div className="pt-2 border-t border-[#F2ECE0] dark:border-[#22303D]">
+            <div className="pt-2 border-t border-linen-pale ">
               <button
                 type="button"
                 onClick={() => {

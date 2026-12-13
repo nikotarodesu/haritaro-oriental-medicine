@@ -159,15 +159,15 @@ export default function TreatmentQiBloodManual() {
     : MATERIAL_OPERATIONS.filter((o) => o.material === activeFilter);
 
   return (
-    <figure className="my-8 bg-[#FFFFFF] dark:bg-[#17212A] rounded-3xl border border-[#E5DEC9] dark:border-[#2A3B4A] p-6 sm:p-8 shadow-sm transition-colors overflow-hidden">
+    <figure className="my-8 bg-snow  rounded-3xl border border-linen  p-6 sm:p-8 shadow-sm transition-colors overflow-hidden">
       {/* ヘッダー */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-[#F2ECE0] dark:border-[#22303D] pb-4 mb-6">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-linen-pale  pb-4 mb-6">
         <div>
-          <span className="text-[11px] font-bold text-[#1E3D34] dark:text-[#74BA9E] uppercase tracking-wider flex items-center gap-1.5">
-            <Sparkles className="w-3.5 h-3.5 text-[#B86924] dark:text-[#E6C387]" />
+          <span className="text-[11px] font-bold text-pine  uppercase tracking-wider flex items-center gap-1.5">
+            <Sparkles className="w-3.5 h-3.5 text-ochre " />
             <span>画像解説⑤：気血水の手技・入力マニュアル</span>
           </span>
-          <h4 className="font-serif font-bold text-lg sm:text-xl text-[#232826] dark:text-[#FAF8F5] mt-1">
+          <h4 className="font-serif font-bold text-lg sm:text-xl text-coal  mt-1">
             素材（気・血・水）の運動異常に応じた鍼灸物理コントロール
           </h4>
         </div>
@@ -190,7 +190,7 @@ export default function TreatmentQiBloodManual() {
             className={`px-3.5 py-1.5 rounded-xl text-xs font-bold transition-all ${
               activeFilter === filter
                 ? "bg-[#1E3D34] text-white shadow-xs"
-                : "bg-[#FAF8F5] dark:bg-[#121920] text-[#59615D] dark:text-[#96A6B2] border border-[#E8E1D1] dark:border-[#22303D]"
+                : "bg-paper  text-[#59615D] dark:text-[#96A6B2] border border-linen-soft "
             }`}
           >
             {filter}
@@ -208,7 +208,7 @@ export default function TreatmentQiBloodManual() {
               className={`rounded-2xl border transition-all overflow-hidden ${
                 isExpanded
                   ? "bg-white dark:bg-[#17212A] border-[#1E3D34] dark:border-[#74BA9E] shadow-sm"
-                  : "bg-[#FAF8F5] dark:bg-[#121920] border-[#E8E1D1] dark:border-[#22303D] opacity-90 hover:opacity-100"
+                  : "bg-paper  border-linen-soft  opacity-90 hover:opacity-100"
               }`}
             >
               <button
@@ -219,16 +219,16 @@ export default function TreatmentQiBloodManual() {
                   <span className={`text-[10px] font-bold px-2 py-0.5 rounded ${op.color.bg} ${op.color.text}`}>
                     {op.material}
                   </span>
-                  <span className="font-bold text-xs sm:text-sm text-[#232826] dark:text-[#FAF8F5]">
+                  <span className="font-bold text-xs sm:text-sm text-coal ">
                     {op.state}
                   </span>
-                  <span className="text-xs font-bold text-[#1E3D34] dark:text-[#74BA9E]">
+                  <span className="text-xs font-bold text-pine ">
                     ➜ {op.actionName}
                   </span>
                 </div>
                 <div className="flex items-center gap-2 shrink-0">
                   {isExpanded ? (
-                    <ChevronUp className="w-4 h-4 text-[#1E3D34] dark:text-[#74BA9E]" />
+                    <ChevronUp className="w-4 h-4 text-pine " />
                   ) : (
                     <ChevronDown className="w-4 h-4 opacity-50" />
                   )}
@@ -237,19 +237,19 @@ export default function TreatmentQiBloodManual() {
 
               {/* 開いた際の手技プロトコル */}
               {isExpanded && (
-                <div className="px-5 pb-5 pt-2 border-t border-[#F2ECE0] dark:border-[#22303D] space-y-4 text-xs">
-                  <div className="p-3 rounded-xl bg-[#FAF8F5] dark:bg-[#121920] border border-[#E8E1D1] dark:border-[#22303D]">
-                    <strong className="text-[10px] font-mono font-bold text-[#8C9691] dark:text-[#64748B] block mb-1">
+                <div className="px-5 pb-5 pt-2 border-t border-linen-pale  space-y-4 text-xs">
+                  <div className="p-3 rounded-xl bg-paper  border border-linen-soft ">
+                    <strong className="text-[10px] font-mono font-bold text-ash  block mb-1">
                       THERAPEUTIC GOAL（介入の狙い）
                     </strong>
-                    <p className="text-[#232826] dark:text-[#FAF8F5] font-medium leading-relaxed">
+                    <p className="text-coal  font-medium leading-relaxed">
                       {op.goal}
                     </p>
                   </div>
 
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
-                    <div className="p-3.5 rounded-xl bg-white dark:bg-[#1A2632] border border-[#E5DEC9] dark:border-[#2A3B4A] space-y-1">
-                      <strong className="text-[11px] font-bold text-[#1E3D34] dark:text-[#74BA9E] block">
+                    <div className="p-3.5 rounded-xl bg-white dark:bg-[#1A2632] border border-linen  space-y-1">
+                      <strong className="text-[11px] font-bold text-pine  block">
                         【刺鍼手技パラメータ】
                       </strong>
                       <p className="text-[#59615D] dark:text-[#CBD5E1] leading-relaxed">
@@ -257,8 +257,8 @@ export default function TreatmentQiBloodManual() {
                       </p>
                     </div>
 
-                    <div className="p-3.5 rounded-xl bg-white dark:bg-[#1A2632] border border-[#E5DEC9] dark:border-[#2A3B4A] space-y-1">
-                      <strong className="text-[11px] font-bold text-[#B86924] dark:text-[#E6C387] block">
+                    <div className="p-3.5 rounded-xl bg-white dark:bg-[#1A2632] border border-linen  space-y-1">
+                      <strong className="text-[11px] font-bold text-ochre  block">
                         【施灸・熱量コントロール】
                       </strong>
                       <p className="text-[#59615D] dark:text-[#CBD5E1] leading-relaxed">
@@ -267,12 +267,12 @@ export default function TreatmentQiBloodManual() {
                     </div>
                   </div>
 
-                  <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pt-2 border-t border-[#F2ECE0] dark:border-[#22303D]">
+                  <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pt-2 border-t border-linen-pale ">
                     <div>
-                      <span className="text-[10px] font-mono font-bold text-[#8C9691] dark:text-[#64748B] block">
+                      <span className="text-[10px] font-mono font-bold text-ash  block">
                         代表経穴配穴
                       </span>
-                      <span className="font-bold text-[#1E3D34] dark:text-[#74BA9E]">
+                      <span className="font-bold text-pine ">
                         {op.acupoints}
                       </span>
                     </div>

@@ -90,21 +90,21 @@ export default function LifeDynamicsMindBodyTower() {
   ];
 
   return (
-    <figure className="my-8 bg-[#FFFFFF] dark:bg-[#17212A] rounded-3xl border border-[#E5DEC9] dark:border-[#2A3B4A] p-6 sm:p-8 shadow-sm transition-colors overflow-hidden">
+    <figure className="my-8 bg-snow  rounded-3xl border border-linen  p-6 sm:p-8 shadow-sm transition-colors overflow-hidden">
       {/* ヘッダー */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-[#F2ECE0] dark:border-[#22303D] pb-4 mb-6">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-linen-pale  pb-4 mb-6">
         <div>
-          <span className="text-[11px] font-bold text-[#1E3D34] dark:text-[#74BA9E] uppercase tracking-wider flex items-center gap-1.5">
-            <Sparkles className="w-3.5 h-3.5 text-[#B86924] dark:text-[#E6C387]" />
+          <span className="text-[11px] font-bold text-pine  uppercase tracking-wider flex items-center gap-1.5">
+            <Sparkles className="w-3.5 h-3.5 text-ochre " />
             <span>画像解説⑦：生命の多層発生と五神・知性アーキテクチャ図</span>
           </span>
-          <h4 className="font-serif font-bold text-lg sm:text-xl text-[#232826] dark:text-[#FAF8F5] mt-1">
+          <h4 className="font-serif font-bold text-lg sm:text-xl text-coal  mt-1">
             精から皮膚までの多層発生 ＆ 五臓に宿る「心の知性」マップ
           </h4>
         </div>
 
         {/* タブ切り替え */}
-        <div className="flex items-center gap-1 bg-[#FAF8F5] dark:bg-[#121920] p-1 rounded-xl border border-[#E8E1D1] dark:border-[#2A3B4A] text-xs">
+        <div className="flex items-center gap-1 bg-paper  p-1 rounded-xl border border-[#E8E1D1] dark:border-[#2A3B4A] text-xs">
           <button
             onClick={() => setActiveTab("tower")}
             className={`px-3 py-1.5 rounded-lg font-bold transition-all ${
@@ -126,8 +126,8 @@ export default function LifeDynamicsMindBodyTower() {
 
       {activeTab === "tower" ? (
         /* 身体発生の多層タワー */
-        <div className="bg-[#FAF8F5] dark:bg-[#121920] rounded-2xl border border-[#E8E1D1] dark:border-[#22303D] p-5 sm:p-6">
-          <div className="text-xs font-bold text-[#1E3D34] dark:text-[#74BA9E] mb-4">
+        <div className="bg-paper  rounded-2xl border border-linen-soft  p-5 sm:p-6">
+          <div className="text-xs font-bold text-pine  mb-4">
             生命の発生プロセス：深部の「精（プログラム）」から外周の「外壁」へと展開する階層性
           </div>
 
@@ -135,7 +135,7 @@ export default function LifeDynamicsMindBodyTower() {
             {towerLevels.map((lvl) => (
               <div
                 key={lvl.level}
-                className="bg-white dark:bg-[#17212A] rounded-xl p-3.5 border border-[#E5DEC9] dark:border-[#2A3B4A] flex flex-col sm:flex-row sm:items-center justify-between gap-2"
+                className="bg-white dark:bg-[#17212A] rounded-xl p-3.5 border border-linen  flex flex-col sm:flex-row sm:items-center justify-between gap-2"
               >
                 <div className="flex items-center gap-3">
                   <span
@@ -145,7 +145,7 @@ export default function LifeDynamicsMindBodyTower() {
                     0{lvl.level}
                   </span>
                   <div>
-                    <h5 className="font-bold text-xs sm:text-sm text-[#232826] dark:text-[#FAF8F5]">
+                    <h5 className="font-bold text-xs sm:text-sm text-coal ">
                       {lvl.name}
                     </h5>
                     <p className="text-[11px] text-[#59615D] dark:text-[#96A6B2] mt-0.5">
@@ -153,21 +153,21 @@ export default function LifeDynamicsMindBodyTower() {
                     </p>
                   </div>
                 </div>
-                <span className="self-start sm:self-auto text-[10px] px-2 py-0.5 rounded font-bold bg-[#FAF8F5] dark:bg-[#121920] border border-[#E8E1D1] dark:border-[#2A3B4A] text-[#737C77] dark:text-[#94A3B8] shrink-0">
+                <span className="self-start sm:self-auto text-[10px] px-2 py-0.5 rounded font-bold bg-paper  border border-[#E8E1D1] dark:border-[#2A3B4A] text-[#737C77] dark:text-[#94A3B8] shrink-0">
                   {lvl.tag}
                 </span>
               </div>
             ))}
           </div>
 
-          <div className="mt-4 p-3 rounded-xl bg-white dark:bg-[#17212A] border border-[#E5DEC9] dark:border-[#2A3B4A] text-xs text-[#59615D] dark:text-[#CBD5E1] leading-relaxed">
+          <div className="mt-4 p-3 rounded-xl bg-white dark:bg-[#17212A] border border-linen  text-xs text-[#59615D] dark:text-[#CBD5E1] leading-relaxed">
             <strong>発生の真髄：</strong>
             東洋医学において、肉体はバラバラの部品の寄せ集めではなく、「精（生体エネルギーの種）」という核から同心円状に外側へ花開いた有機的統一体です。最外層の皮膚トラブルも、根本は最深部の精や経脈と分かちがたく結ばれています。
           </div>
         </div>
       ) : (
         /* 五神（心の知性）マップ */
-        <div className="bg-[#FAF8F5] dark:bg-[#121920] rounded-2xl border border-[#E8E1D1] dark:border-[#2A3B4A] p-5 sm:p-6">
+        <div className="bg-paper  rounded-2xl border border-[#E8E1D1] dark:border-[#2A3B4A] p-5 sm:p-6">
           <div className="text-xs font-bold text-[#7B1FA2] dark:text-[#CE93D8] mb-4">
             「心身一如」の正体：精神・認知・感情は五臓の生理機能と不可分に同期している
           </div>
@@ -176,11 +176,11 @@ export default function LifeDynamicsMindBodyTower() {
             {spirits.map((sp, idx) => (
               <div
                 key={idx}
-                className="bg-white dark:bg-[#17212A] rounded-xl p-4 border border-[#E5DEC9] dark:border-[#2A3B4A] flex flex-col justify-between"
+                className="bg-white dark:bg-[#17212A] rounded-xl p-4 border border-linen  flex flex-col justify-between"
               >
                 <div>
                   <div className="flex items-center justify-between mb-2">
-                    <span className="font-bold text-sm text-[#232826] dark:text-[#FAF8F5]">
+                    <span className="font-bold text-sm text-coal ">
                       {sp.organ} ➜ 【{sp.spirit}】
                     </span>
                     <span
@@ -188,7 +188,7 @@ export default function LifeDynamicsMindBodyTower() {
                       style={{ backgroundColor: sp.color }}
                     />
                   </div>
-                  <div className="text-[11px] font-bold text-[#1E3D34] dark:text-[#74BA9E] mb-1.5">
+                  <div className="text-[11px] font-bold text-pine  mb-1.5">
                     {sp.role}
                   </div>
                   <p className="text-xs text-[#59615D] dark:text-[#96A6B2] leading-relaxed">
@@ -199,7 +199,7 @@ export default function LifeDynamicsMindBodyTower() {
             ))}
           </div>
 
-          <div className="mt-4 p-3 rounded-xl bg-white dark:bg-[#17212A] border border-[#E5DEC9] dark:border-[#2A3B4A] text-xs text-[#59615D] dark:text-[#CBD5E1] leading-relaxed">
+          <div className="mt-4 p-3 rounded-xl bg-white dark:bg-[#17212A] border border-linen  text-xs text-[#59615D] dark:text-[#CBD5E1] leading-relaxed">
             <strong>五神の協調システム：</strong>
             「意志が続かない（腎志の弱り）」「優柔不断で決められない（肝胆の不調）」「くよくよ悩んでしまう（脾意の停滞）」。東洋医学では、これらを「心の弱さ」と断じるのではなく、五臓の気血不足・鬱滞という<strong>肉体の生理的乱れ</strong>として捉え、ツボや漢方で治療します。
           </div>

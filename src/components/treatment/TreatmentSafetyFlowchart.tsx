@@ -37,7 +37,7 @@ const DECISION_BRANCHES: DecisionBranch[] = [
     themeColor: {
       bg: "bg-[#E8F5E9] dark:bg-[#132A1C]",
       border: "border-[#2E7D32] dark:border-[#74BA9E]",
-      text: "text-[#1E3D34] dark:text-[#74BA9E]",
+      text: "text-pine ",
       badge: "bg-[#2E7D32] text-white",
     },
     hypothesisState: "【仮説完全一致】弁証・治則・配穴・ドーゼがすべて正確。",
@@ -92,15 +92,15 @@ export default function TreatmentSafetyFlowchart() {
     DECISION_BRANCHES.find((b) => b.id === selectedBranchId) || DECISION_BRANCHES[0];
 
   return (
-    <figure className="my-8 bg-[#FFFFFF] dark:bg-[#17212A] rounded-3xl border border-[#E5DEC9] dark:border-[#2A3B4A] p-6 sm:p-8 shadow-sm transition-colors overflow-hidden">
+    <figure className="my-8 bg-snow  rounded-3xl border border-linen  p-6 sm:p-8 shadow-sm transition-colors overflow-hidden">
       {/* ヘッダー */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-[#F2ECE0] dark:border-[#22303D] pb-4 mb-6">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-linen-pale  pb-4 mb-6">
         <div>
-          <span className="text-[11px] font-bold text-[#1E3D34] dark:text-[#74BA9E] uppercase tracking-wider flex items-center gap-1.5">
-            <Sparkles className="w-3.5 h-3.5 text-[#B86924] dark:text-[#E6C387]" />
+          <span className="text-[11px] font-bold text-pine  uppercase tracking-wider flex items-center gap-1.5">
+            <Sparkles className="w-3.5 h-3.5 text-ochre " />
             <span>画像解説⑧：3分岐フィードバック ＆ 医療安全フローチャート</span>
           </span>
-          <h4 className="font-serif font-bold text-lg sm:text-xl text-[#232826] dark:text-[#FAF8F5] mt-1">
+          <h4 className="font-serif font-bold text-lg sm:text-xl text-coal  mt-1">
             施術直後の生体応答から次の一手を下す意思決定アルゴリズム
           </h4>
         </div>
@@ -125,14 +125,14 @@ export default function TreatmentSafetyFlowchart() {
               className={`p-4 rounded-xl text-left border transition-all relative overflow-hidden flex items-center justify-between ${
                 isSelected
                   ? `${b.themeColor.bg} ${b.themeColor.border} border-2 shadow-sm scale-[1.02]`
-                  : "bg-[#FAF8F5] dark:bg-[#121920] border-[#E8E1D1] dark:border-[#22303D] opacity-80 hover:opacity-100"
+                  : "bg-paper  border-linen-soft  opacity-80 hover:opacity-100"
               }`}
             >
               <div>
                 <span className={`text-[10px] font-bold px-2 py-0.5 rounded ${b.themeColor.badge}`}>
                   BRANCH
                 </span>
-                <div className="text-xs sm:text-sm font-bold text-[#232826] dark:text-[#FAF8F5] mt-1">
+                <div className="text-xs sm:text-sm font-bold text-coal  mt-1">
                   {b.label}
                 </div>
               </div>
@@ -143,19 +143,19 @@ export default function TreatmentSafetyFlowchart() {
       </div>
 
       {/* 選択分岐の詳細意思決定パネル */}
-      <div className="bg-[#FAF8F5] dark:bg-[#121920] rounded-2xl border border-[#E8E1D1] dark:border-[#22303D] p-5 sm:p-7 space-y-4 mb-6">
-        <div className="pb-3 border-b border-[#E5DEC9] dark:border-[#2A3B4A]">
-          <span className="text-[10px] font-mono font-bold text-[#8C9691] dark:text-[#64748B]">
+      <div className="bg-paper  rounded-2xl border border-linen-soft  p-5 sm:p-7 space-y-4 mb-6">
+        <div className="pb-3 border-b border-linen ">
+          <span className="text-[10px] font-mono font-bold text-ash ">
             DIAGNOSTIC STATUS
           </span>
-          <h5 className="font-bold text-sm sm:text-base text-[#232826] dark:text-[#FAF8F5] mt-0.5">
+          <h5 className="font-bold text-sm sm:text-base text-coal  mt-0.5">
             {activeBranch.hypothesisState}
           </h5>
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
-          <div className="bg-white dark:bg-[#17212A] p-4 rounded-xl border border-[#E5DEC9] dark:border-[#2A3B4A] space-y-1.5">
-            <strong className="text-[11px] font-bold text-[#1E3D34] dark:text-[#74BA9E] block">
+          <div className="bg-white dark:bg-[#17212A] p-4 rounded-xl border border-linen  space-y-1.5">
+            <strong className="text-[11px] font-bold text-pine  block">
               【現場での即時アクション】
             </strong>
             <p className="text-[#59615D] dark:text-[#CBD5E1] leading-relaxed">
@@ -163,8 +163,8 @@ export default function TreatmentSafetyFlowchart() {
             </p>
           </div>
 
-          <div className="bg-white dark:bg-[#17212A] p-4 rounded-xl border border-[#E5DEC9] dark:border-[#2A3B4A] space-y-1.5">
-            <strong className="text-[11px] font-bold text-[#B86924] dark:text-[#E6C387] block">
+          <div className="bg-white dark:bg-[#17212A] p-4 rounded-xl border border-linen  space-y-1.5">
+            <strong className="text-[11px] font-bold text-ochre  block">
               【次の一手・戦略方針】
             </strong>
             <p className="text-[#59615D] dark:text-[#CBD5E1] leading-relaxed">
@@ -173,11 +173,11 @@ export default function TreatmentSafetyFlowchart() {
           </div>
         </div>
 
-        <div className="p-3.5 rounded-xl bg-white dark:bg-[#17212A] border border-[#E5DEC9] dark:border-[#2A3B4A] text-xs">
-          <span className="text-[10px] font-mono font-bold text-[#8C9691] dark:text-[#64748B] block mb-1">
+        <div className="p-3.5 rounded-xl bg-white dark:bg-[#17212A] border border-linen  text-xs">
+          <span className="text-[10px] font-mono font-bold text-ash  block mb-1">
             PATIENT COMMUNICATION（患者への説明）
           </span>
-          <p className="text-[#232826] dark:text-[#FAF8F5] italic leading-relaxed">
+          <p className="text-coal  italic leading-relaxed">
             {activeBranch.patientExplanation}
           </p>
         </div>

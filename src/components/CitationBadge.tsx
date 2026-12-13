@@ -65,7 +65,7 @@ export default function CitationBadge({
           style={{ lineHeight: "1.4" }}
         >
           <span className="flex items-center justify-between gap-2 mb-1">
-            <span className="inline-flex items-center gap-1 text-[10px] font-bold text-[#1E3D34] dark:text-[#74BA9E] uppercase tracking-wider">
+            <span className="inline-flex items-center gap-1 text-[10px] font-bold text-pine  uppercase tracking-wider">
               <BookOpen className="w-3 h-3" />
               <span>文献 [{displayNumber}]</span>
             </span>
@@ -76,7 +76,7 @@ export default function CitationBadge({
             )}
           </span>
 
-          <span className="text-xs font-bold text-[#232826] dark:text-[#FAF8F5] line-clamp-2 block mb-1">
+          <span className="text-xs font-bold text-coal  line-clamp-2 block mb-1">
             {reference.title}
           </span>
 
@@ -89,7 +89,7 @@ export default function CitationBadge({
               href={reference.url}
               target="_blank"
               rel="noopener noreferrer"
-              className="mt-2 pt-1.5 border-t border-[#E8E1D1] dark:border-[#2A3B4A] inline-flex items-center gap-1 text-[10px] font-bold text-[#1E3D34] dark:text-[#74BA9E] hover:underline"
+              className="mt-2 pt-1.5 border-t border-[#E8E1D1] dark:border-[#2A3B4A] inline-flex items-center gap-1 text-[10px] font-bold text-pine  hover:underline"
               onClick={(e) => e.stopPropagation()}
             >
               <span>{reference.pmid ? "PubMedで確認" : reference.doi ? "DOI論文を見る" : "出典リンク"}</span>

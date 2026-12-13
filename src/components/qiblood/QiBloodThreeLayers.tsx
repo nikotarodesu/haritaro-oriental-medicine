@@ -6,19 +6,19 @@ import QiBloodLearningScope from './QiBloodLearningScope';
 
 export default function QiBloodThreeLayers() {
   return (
-    <figure className="my-8 bg-[#FFFFFF] dark:bg-[#17212A] rounded-3xl border border-[#E5DEC9] dark:border-[#2A3B4A] p-6 sm:p-8 shadow-sm transition-colors overflow-hidden relative">
+    <figure className="my-8 bg-snow  rounded-3xl border border-linen  p-6 sm:p-8 shadow-sm transition-colors overflow-hidden relative">
       {/* 背景装飾 */}
       <div className="absolute -top-20 -right-20 w-72 h-72 rounded-full bg-[#FFF8E1] dark:bg-[#FFA000]/10 blur-3xl pointer-events-none" />
       <div className="absolute -bottom-20 -left-20 w-72 h-72 rounded-full bg-[#E1F5FE] dark:bg-[#0288D1]/15 blur-3xl pointer-events-none" />
 
       {/* ヘッダー */}
-      <div className="relative z-10 flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-[#F2ECE0] dark:border-[#22303D] pb-4 mb-6">
+      <div className="relative z-10 flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-linen-pale  pb-4 mb-6">
         <div>
-          <span className="text-[11px] font-bold text-[#1E3D34] dark:text-[#74BA9E] uppercase tracking-wider flex items-center gap-1.5">
-            <Sparkles className="w-3.5 h-3.5 text-[#B86924] dark:text-[#E6C387]" />
+          <span className="text-[11px] font-bold text-pine  uppercase tracking-wider flex items-center gap-1.5">
+            <Sparkles className="w-3.5 h-3.5 text-ochre " />
             <span>画像解説①：東洋医学の三層レイヤー構造図</span>
           </span>
-          <h4 className="font-serif font-bold text-lg sm:text-xl text-[#232826] dark:text-[#FAF8F5] mt-1">
+          <h4 className="font-serif font-bold text-lg sm:text-xl text-coal  mt-1">
             陰陽 ➜ 五行 ➜ 気血水を整理する三層の学習モデル
           </h4>
         </div>
@@ -28,7 +28,7 @@ export default function QiBloodThreeLayers() {
       </div>
 
       {/* 3層レイヤースタックビジュアル */}
-      <div className="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-6 items-center bg-[#FAF8F5] dark:bg-[#121920] rounded-2xl border border-[#E8E1D1] dark:border-[#22303D] p-5 sm:p-7">
+      <div className="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-6 items-center bg-paper  rounded-2xl border border-linen-soft  p-5 sm:p-7">
         {/* 左側：3層立体モデルSVG */}
         <div className="lg:col-span-5 flex flex-col items-center justify-center">
           <div className="relative w-full max-w-[280px] aspect-[4/5] flex items-center justify-center">
@@ -115,8 +115,8 @@ export default function QiBloodThreeLayers() {
           {/* 最下層：陰陽 */}
           <div className="p-3.5 rounded-xl bg-white dark:bg-[#1A2530] border-l-4 border-[#1E3D34] shadow-xs space-y-1">
             <div className="flex items-center justify-between">
-              <span className="font-serif font-bold text-xs sm:text-sm text-[#1E3D34] dark:text-[#74BA9E] flex items-center gap-1.5">
-                <Compass className="w-4 h-4 text-[#1E3D34] dark:text-[#74BA9E]" />
+              <span className="font-serif font-bold text-xs sm:text-sm text-pine  flex items-center gap-1.5">
+                <Compass className="w-4 h-4 text-pine " />
                 <span>最下層：陰陽論（比較の基準）</span>
               </span>
               <span className="text-[10px] px-2 py-0.5 rounded-full bg-[#EBF3EF] dark:bg-[#182823] text-[#1E3D34] font-bold">

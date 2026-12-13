@@ -11,21 +11,21 @@ export default function LifeDynamicsBreakdownBridge({ onNextLecture }: Props) {
   const [activeState, setActiveState] = useState<"healthy" | "broken">("healthy");
 
   return (
-    <figure className="my-8 bg-[#FFFFFF] dark:bg-[#17212A] rounded-3xl border border-[#E5DEC9] dark:border-[#2A3B4A] p-6 sm:p-8 shadow-sm transition-colors overflow-hidden">
+    <figure className="my-8 bg-snow  rounded-3xl border border-linen  p-6 sm:p-8 shadow-sm transition-colors overflow-hidden">
       {/* ヘッダー */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-[#F2ECE0] dark:border-[#22303D] pb-4 mb-6">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-linen-pale  pb-4 mb-6">
         <div>
-          <span className="text-[11px] font-bold text-[#1E3D34] dark:text-[#74BA9E] uppercase tracking-wider flex items-center gap-1.5">
-            <Sparkles className="w-3.5 h-3.5 text-[#B86924] dark:text-[#E6C387]" />
+          <span className="text-[11px] font-bold text-pine  uppercase tracking-wider flex items-center gap-1.5">
+            <Sparkles className="w-3.5 h-3.5 text-ochre " />
             <span>画像解説⑧：機能健全から病態破綻へのトランスフォーム図</span>
           </span>
-          <h4 className="font-serif font-bold text-lg sm:text-xl text-[#232826] dark:text-[#FAF8F5] mt-1">
+          <h4 className="font-serif font-bold text-lg sm:text-xl text-coal  mt-1">
             気機の調和（生命）から昇降出入の狂い（病理）へ ── 病機論へのゲートウェイ
           </h4>
         </div>
 
         {/* 状態トグル */}
-        <div className="flex items-center gap-1.5 bg-[#FAF8F5] dark:bg-[#121920] p-1.5 rounded-2xl border border-[#E8E1D1] dark:border-[#2A3B4A]">
+        <div className="flex items-center gap-1.5 bg-paper  p-1.5 rounded-2xl border border-[#E8E1D1] dark:border-[#2A3B4A]">
           <button
             onClick={() => setActiveState("healthy")}
             className={`px-3 py-1.5 rounded-xl font-bold text-xs transition-all flex items-center gap-1.5 ${
@@ -52,7 +52,7 @@ export default function LifeDynamicsBreakdownBridge({ onNextLecture }: Props) {
       </div>
 
       {/* 状態比較ボックス */}
-      <div className="bg-[#FAF8F5] dark:bg-[#121920] rounded-2xl border border-[#E8E1D1] dark:border-[#22303D] p-5 sm:p-7 mb-6">
+      <div className="bg-paper  rounded-2xl border border-linen-soft  p-5 sm:p-7 mb-6">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
           {/* 左側：状態模式図SVG */}
           <div className="lg:col-span-5 flex flex-col items-center justify-center">
@@ -124,8 +124,8 @@ export default function LifeDynamicsBreakdownBridge({ onNextLecture }: Props) {
 
           {/* 右側：解説 */}
           <div className="lg:col-span-7 space-y-3.5">
-            <div className="bg-white dark:bg-[#17212A] p-4 rounded-xl border border-[#E5DEC9] dark:border-[#2A3B4A]">
-              <h5 className="font-bold text-sm sm:text-base text-[#232826] dark:text-[#FAF8F5] mb-2">
+            <div className="bg-white dark:bg-[#17212A] p-4 rounded-xl border border-linen ">
+              <h5 className="font-bold text-sm sm:text-base text-coal  mb-2">
                 {activeState === "healthy"
                   ? "生命とは「昇降出入（しょうこうしゅつにゅう）」の動態そのもの"
                   : "病気とは「気機（昇降出入）の目詰まり」から始まる"}
@@ -138,13 +138,13 @@ export default function LifeDynamicsBreakdownBridge({ onNextLecture }: Props) {
             </div>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
-              <div className="p-3 rounded-lg bg-white dark:bg-[#17212A] border border-[#E5DEC9] dark:border-[#2A3B4A]">
-                <strong className="text-[#1E3D34] dark:text-[#74BA9E] block mb-1">
+              <div className="p-3 rounded-lg bg-white dark:bg-[#17212A] border border-linen ">
+                <strong className="text-pine  block mb-1">
                   機能論（本講義）：
                 </strong>
                 身体がどう作動しているか。営気・衛気の二重循環、三焦の空間リレー、四季への同調。
               </div>
-              <div className="p-3 rounded-lg bg-white dark:bg-[#17212A] border border-[#E5DEC9] dark:border-[#2A3B4A]">
+              <div className="p-3 rounded-lg bg-white dark:bg-[#17212A] border border-linen ">
                 <strong className="text-[#D32F2F] dark:text-[#EF5350] block mb-1">
                   病機論（次章の展開）：
                 </strong>

@@ -16,7 +16,7 @@ export default function GogyoColorPaletteGuide({
   onClose
 }: Props) {
   return (
-    <div className={`bg-white dark:bg-[#17212A] rounded-3xl border border-[#E5DEC9] dark:border-[#2A3B4A] shadow-sm overflow-hidden ${className}`}>
+    <div className={`bg-white dark:bg-[#17212A] rounded-3xl border border-linen  shadow-sm overflow-hidden ${className}`}>
       {/* ヘッダー */}
       <div className="bg-gradient-to-r from-[#1E3D34] via-[#1E2D3D] to-[#B86924] p-5 sm:p-7 text-white flex items-center justify-between">
         <div>
@@ -67,7 +67,7 @@ export default function GogyoColorPaletteGuide({
                 </div>
 
                 <div>
-                  <h4 className="font-serif font-bold text-base text-[#232826] dark:text-[#FAF8F5]">
+                  <h4 className="font-serif font-bold text-base text-coal ">
                     {item.element}（{item.colorName}）
                   </h4>
                   <span className="text-xs font-semibold block text-[#59615D] dark:text-[#96A6B2]">
@@ -75,7 +75,7 @@ export default function GogyoColorPaletteGuide({
                   </span>
                 </div>
 
-                <div className="pt-2 border-t border-black/10 text-xs space-y-1 text-[#404743] dark:text-[#C5D2DB]">
+                <div className="pt-2 border-t border-black/10 text-xs space-y-1 text-moss ">
                   <div className="flex justify-between">
                     <span className="text-[11px] opacity-75">季節:</span>
                     <span className="font-medium">{item.season}</span>
@@ -99,8 +99,8 @@ export default function GogyoColorPaletteGuide({
         </div>
 
         {/* 思想解説 */}
-        <div className="p-4 rounded-2xl bg-[#FAF8F5] dark:bg-[#121920] border border-[#E8E1D1] dark:border-[#22303D] flex items-start gap-3 text-xs text-[#59615D] dark:text-[#96A6B2] leading-relaxed">
-          <Sparkles className="w-4 h-4 text-[#B86924] dark:text-[#E6C387] shrink-0 mt-0.5" />
+        <div className="p-4 rounded-2xl bg-paper  border border-linen-soft  flex items-start gap-3 text-xs text-[#59615D] dark:text-[#96A6B2] leading-relaxed">
+          <Sparkles className="w-4 h-4 text-ochre  shrink-0 mt-0.5" />
           <p>
             当ポータルでは、古典『素問』金匱真言論および現代のカラーユニバーサルデザイン（CUD）基準に基づき、
             緑（翠）・赤（朱）・黄（琥珀）・白（白銀/薄墨）・黒（藍）の明度・彩度・コントラスト比を精密に調整。

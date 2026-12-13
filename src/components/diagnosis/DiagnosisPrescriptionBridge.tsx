@@ -66,15 +66,15 @@ export default function DiagnosisPrescriptionBridge({ onNextLecture }: Props) {
     PRESCRIPTION_CASES.find((c) => c.id === selectedCase) || PRESCRIPTION_CASES[0];
 
   return (
-    <figure className="my-8 bg-[#FFFFFF] dark:bg-[#17212A] rounded-3xl border border-[#E5DEC9] dark:border-[#2A3B4A] p-6 sm:p-8 shadow-sm transition-colors overflow-hidden">
+    <figure className="my-8 bg-snow  rounded-3xl border border-linen  p-6 sm:p-8 shadow-sm transition-colors overflow-hidden">
       {/* ヘッダー */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-[#F2ECE0] dark:border-[#22303D] pb-4 mb-6">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-linen-pale  pb-4 mb-6">
         <div>
-          <span className="text-[11px] font-bold text-[#1E3D34] dark:text-[#74BA9E] uppercase tracking-wider flex items-center gap-1.5">
-            <Sparkles className="w-3.5 h-3.5 text-[#B86924] dark:text-[#E6C387]" />
+          <span className="text-[11px] font-bold text-pine  uppercase tracking-wider flex items-center gap-1.5">
+            <Sparkles className="w-3.5 h-3.5 text-ochre " />
             <span>画像解説⑧：証から介入指令（治則）へのトランスフォーム図</span>
           </span>
-          <h4 className="font-serif font-bold text-lg sm:text-xl text-[#232826] dark:text-[#FAF8F5] mt-1">
+          <h4 className="font-serif font-bold text-lg sm:text-xl text-coal  mt-1">
             確定証は「分類のラベル」ではなく「治療の実行コード」である
           </h4>
         </div>
@@ -89,7 +89,7 @@ export default function DiagnosisPrescriptionBridge({ onNextLecture }: Props) {
       </p>
 
       {/* インタラクティブ・トランスフォーマーUI */}
-      <div className="bg-[#FAF8F5] dark:bg-[#121920] rounded-2xl border border-[#E8E1D1] dark:border-[#22303D] p-5 sm:p-7 mb-6">
+      <div className="bg-paper  rounded-2xl border border-linen-soft  p-5 sm:p-7 mb-6">
         {/* 証セレクター */}
         <div className="flex flex-wrap gap-2 mb-6">
           {PRESCRIPTION_CASES.map((c) => (
@@ -99,7 +99,7 @@ export default function DiagnosisPrescriptionBridge({ onNextLecture }: Props) {
               className={`px-3.5 py-2 rounded-xl text-xs font-bold transition-all ${
                 selectedCase === c.id
                   ? "bg-[#1E3D34] text-white shadow-xs"
-                  : "bg-white dark:bg-[#17212A] text-[#59615D] dark:text-[#96A6B2] border border-[#E5DEC9] dark:border-[#2A3B4A] hover:border-[#1E3D34]"
+                  : "bg-white dark:bg-[#17212A] text-[#59615D] dark:text-[#96A6B2] border border-linen  hover:border-[#1E3D34]"
               }`}
             >
               {c.syndrome}
@@ -110,20 +110,20 @@ export default function DiagnosisPrescriptionBridge({ onNextLecture }: Props) {
         {/* トランスフォーム・パイプライン */}
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-4 relative">
           {/* STEP 1: 確定証 */}
-          <div className="bg-white dark:bg-[#17212A] p-4 sm:p-5 rounded-xl border border-[#E5DEC9] dark:border-[#2A3B4A] flex flex-col justify-between">
+          <div className="bg-white dark:bg-[#17212A] p-4 sm:p-5 rounded-xl border border-linen  flex flex-col justify-between">
             <div>
-              <div className="flex items-center justify-between text-[10px] font-mono font-bold text-[#8C9691] dark:text-[#64748B] mb-2">
+              <div className="flex items-center justify-between text-[10px] font-mono font-bold text-ash  mb-2">
                 <span>PHASE 1: INPUT</span>
-                <span className="text-[#1E3D34] dark:text-[#74BA9E]">確定証</span>
+                <span className="text-pine ">確定証</span>
               </div>
-              <h5 className="font-bold text-sm sm:text-base text-[#232826] dark:text-[#FAF8F5] mb-2">
+              <h5 className="font-bold text-sm sm:text-base text-coal  mb-2">
                 {currentCase.syndrome}
               </h5>
               <p className="text-[11px] text-[#59615D] dark:text-[#CBD5E1] leading-relaxed">
                 四診情報と八綱・臓腑弁証が収束し、病態の主因と波及先が一文に凝縮された状態。
               </p>
             </div>
-            <div className="mt-4 pt-3 border-t border-[#F2ECE0] dark:border-[#22303D] text-[10px] font-mono text-[#8C9691] dark:text-[#64748B]">
+            <div className="mt-4 pt-3 border-t border-linen-pale  text-[10px] font-mono text-ash ">
               STATUS: VERIFIED
             </div>
           </div>
@@ -131,48 +131,48 @@ export default function DiagnosisPrescriptionBridge({ onNextLecture }: Props) {
           {/* STEP 2: 治則 */}
           <div className="bg-white dark:bg-[#17212A] p-4 sm:p-5 rounded-xl border-2 border-[#1E3D34] dark:border-[#74BA9E] flex flex-col justify-between shadow-xs">
             <div>
-              <div className="flex items-center justify-between text-[10px] font-mono font-bold text-[#1E3D34] dark:text-[#74BA9E] mb-2">
+              <div className="flex items-center justify-between text-[10px] font-mono font-bold text-pine  mb-2">
                 <span>PHASE 2: PROTOCOL</span>
                 <span>治療方針（治則）</span>
               </div>
-              <h5 className="font-bold text-sm sm:text-base text-[#B86924] dark:text-[#E6C387] mb-2">
+              <h5 className="font-bold text-sm sm:text-base text-ochre  mb-2">
                 {currentCase.principle}
               </h5>
               <p className="text-[11px] text-[#59615D] dark:text-[#CBD5E1] leading-relaxed">
                 {currentCase.interventionStrategy}
               </p>
             </div>
-            <div className="mt-4 pt-3 border-t border-[#F2ECE0] dark:border-[#22303D] text-[10px] font-mono text-[#1E3D34] dark:text-[#74BA9E] font-bold">
+            <div className="mt-4 pt-3 border-t border-linen-pale  text-[10px] font-mono text-pine  font-bold">
               LOGIC: COMPLETED
             </div>
           </div>
 
           {/* STEP 3: 配穴コード */}
-          <div className="bg-white dark:bg-[#17212A] p-4 sm:p-5 rounded-xl border border-[#E5DEC9] dark:border-[#2A3B4A] flex flex-col justify-between">
+          <div className="bg-white dark:bg-[#17212A] p-4 sm:p-5 rounded-xl border border-linen  flex flex-col justify-between">
             <div>
-              <div className="flex items-center justify-between text-[10px] font-mono font-bold text-[#8C9691] dark:text-[#64748B] mb-2">
+              <div className="flex items-center justify-between text-[10px] font-mono font-bold text-ash  mb-2">
                 <span>PHASE 3: OUTPUT</span>
                 <span className="text-[#0288D1] dark:text-[#38BDF8]">経穴介入コード</span>
               </div>
               <div className="space-y-2 text-xs">
-                <div className="p-2 rounded bg-[#FAF8F5] dark:bg-[#121920] border border-[#E8E1D1] dark:border-[#22303D]">
-                  <strong className="text-[#1E3D34] dark:text-[#74BA9E] block">
+                <div className="p-2 rounded bg-paper  border border-linen-soft ">
+                  <strong className="text-pine  block">
                     主穴：{currentCase.points.primary.name}
                   </strong>
                   <span className="text-[10px] text-[#59615D] dark:text-[#96A6B2]">
                     手技：{currentCase.points.primary.method}
                   </span>
                 </div>
-                <div className="p-2 rounded bg-[#FAF8F5] dark:bg-[#121920] border border-[#E8E1D1] dark:border-[#22303D]">
-                  <strong className="text-[#B86924] dark:text-[#E6C387] block">
+                <div className="p-2 rounded bg-paper  border border-linen-soft ">
+                  <strong className="text-ochre  block">
                     配穴：{currentCase.points.secondary.name}
                   </strong>
                   <span className="text-[10px] text-[#59615D] dark:text-[#96A6B2]">
                     手技：{currentCase.points.secondary.method}
                   </span>
                 </div>
-                <div className="p-2 rounded bg-[#FAF8F5] dark:bg-[#121920] border border-[#E8E1D1] dark:border-[#22303D]">
-                  <strong className="text-[#232826] dark:text-[#FAF8F5] block">
+                <div className="p-2 rounded bg-paper  border border-linen-soft ">
+                  <strong className="text-coal  block">
                     佐使：{currentCase.points.assistant.name}
                   </strong>
                   <span className="text-[10px] text-[#59615D] dark:text-[#96A6B2]">
@@ -181,7 +181,7 @@ export default function DiagnosisPrescriptionBridge({ onNextLecture }: Props) {
                 </div>
               </div>
             </div>
-            <div className="mt-4 pt-3 border-t border-[#F2ECE0] dark:border-[#22303D] text-[10px] font-mono text-[#0288D1] dark:text-[#38BDF8]">
+            <div className="mt-4 pt-3 border-t border-linen-pale  text-[10px] font-mono text-[#0288D1] dark:text-[#38BDF8]">
               READY TO STIMULATE
             </div>
           </div>

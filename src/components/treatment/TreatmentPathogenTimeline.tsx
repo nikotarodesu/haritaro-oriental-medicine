@@ -144,15 +144,15 @@ export default function TreatmentPathogenTimeline() {
     PATHOGEN_STRATEGIES.find((p) => p.id === selectedPathogenId) || PATHOGEN_STRATEGIES[0];
 
   return (
-    <figure className="my-8 bg-[#FFFFFF] dark:bg-[#17212A] rounded-3xl border border-[#E5DEC9] dark:border-[#2A3B4A] p-6 sm:p-8 shadow-sm transition-colors overflow-hidden">
+    <figure className="my-8 bg-snow  rounded-3xl border border-linen  p-6 sm:p-8 shadow-sm transition-colors overflow-hidden">
       {/* ヘッダー */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-[#F2ECE0] dark:border-[#22303D] pb-4 mb-6">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-linen-pale  pb-4 mb-6">
         <div>
-          <span className="text-[11px] font-bold text-[#1E3D34] dark:text-[#74BA9E] uppercase tracking-wider flex items-center gap-1.5">
-            <Sparkles className="w-3.5 h-3.5 text-[#B86924] dark:text-[#E6C387]" />
+          <span className="text-[11px] font-bold text-pine  uppercase tracking-wider flex items-center gap-1.5">
+            <Sparkles className="w-3.5 h-3.5 text-ochre " />
             <span>画像解説⑦：4大病因別の攻略タイムライン</span>
           </span>
-          <h4 className="font-serif font-bold text-lg sm:text-xl text-[#232826] dark:text-[#FAF8F5] mt-1">
+          <h4 className="font-serif font-bold text-lg sm:text-xl text-coal  mt-1">
             入力（病因）の性質を逆算し、時間軸に沿って病態を解体する
           </h4>
         </div>
@@ -177,7 +177,7 @@ export default function TreatmentPathogenTimeline() {
               className={`p-3.5 rounded-xl text-left border transition-all ${
                 isSelected
                   ? "bg-[#1E3D34] text-white border-[#1E3D34] shadow-sm ring-2 ring-[#1E3D34]/20"
-                  : "bg-[#FAF8F5] dark:bg-[#121920] text-[#59615D] dark:text-[#96A6B2] border-[#E8E1D1] dark:border-[#22303D] hover:border-[#1E3D34]/50"
+                  : "bg-paper  text-[#59615D] dark:text-[#96A6B2] border-linen-soft  hover:border-[#1E3D34]/50"
               }`}
             >
               <div className="text-xs sm:text-sm font-bold line-clamp-1">{item.title}</div>
@@ -187,9 +187,9 @@ export default function TreatmentPathogenTimeline() {
       </div>
 
       {/* 選択した病因のタイムライン展開 */}
-      <div className="bg-[#FAF8F5] dark:bg-[#121920] rounded-2xl border border-[#E8E1D1] dark:border-[#22303D] p-5 sm:p-7 space-y-5">
-        <div className="pb-3 border-b border-[#E5DEC9] dark:border-[#2A3B4A]">
-          <h5 className="font-bold text-base text-[#232826] dark:text-[#FAF8F5]">
+      <div className="bg-paper  rounded-2xl border border-linen-soft  p-5 sm:p-7 space-y-5">
+        <div className="pb-3 border-b border-linen ">
+          <h5 className="font-bold text-base text-coal ">
             {activePathogen.title}
           </h5>
           <p className="text-xs text-[#59615D] dark:text-[#CBD5E1] mt-1 leading-relaxed">
@@ -202,20 +202,20 @@ export default function TreatmentPathogenTimeline() {
           {activePathogen.timeline.map((step, idx) => (
             <div
               key={idx}
-              className="bg-white dark:bg-[#17212A] p-4 rounded-xl border border-[#E5DEC9] dark:border-[#2A3B4A] flex flex-col justify-between"
+              className="bg-white dark:bg-[#17212A] p-4 rounded-xl border border-linen  flex flex-col justify-between"
             >
               <div className="space-y-2">
-                <span className="text-xs font-bold px-2 py-0.5 rounded bg-[#EBF3EF] dark:bg-[#182823] text-[#1E3D34] dark:text-[#74BA9E] inline-block">
+                <span className="text-xs font-bold px-2 py-0.5 rounded bg-[#EBF3EF] dark:bg-[#182823] text-pine  inline-block">
                   {step.phase}
                 </span>
-                <p className="text-xs font-medium text-[#232826] dark:text-[#FAF8F5] leading-relaxed">
+                <p className="text-xs font-medium text-coal  leading-relaxed">
                   {step.action}
                 </p>
-                <div className="pt-1.5 border-t border-[#F2ECE0] dark:border-[#22303D]">
-                  <span className="text-[10px] font-mono text-[#8C9691] dark:text-[#64748B] block">
+                <div className="pt-1.5 border-t border-linen-pale ">
+                  <span className="text-[10px] font-mono text-ash  block">
                     主要経穴コード：
                   </span>
-                  <span className="text-xs font-bold text-[#B86924] dark:text-[#E6C387]">
+                  <span className="text-xs font-bold text-ochre ">
                     {step.points}
                   </span>
                 </div>
@@ -235,11 +235,11 @@ export default function TreatmentPathogenTimeline() {
         </div>
 
         {/* 鉄則バナー */}
-        <div className="p-3.5 rounded-xl bg-white dark:bg-[#17212A] border border-[#E5DEC9] dark:border-[#2A3B4A] flex items-center gap-2.5 text-xs">
-          <CheckCircle2 className="w-4 h-4 text-[#1E3D34] dark:text-[#74BA9E] shrink-0" />
+        <div className="p-3.5 rounded-xl bg-white dark:bg-[#17212A] border border-linen  flex items-center gap-2.5 text-xs">
+          <CheckCircle2 className="w-4 h-4 text-pine  shrink-0" />
           <div>
-            <strong className="text-[#1E3D34] dark:text-[#74BA9E]">病因攻略のゴールデンルール：</strong>{" "}
-            <span className="text-[#232826] dark:text-[#FAF8F5] font-bold">{activePathogen.goldenRule}</span>
+            <strong className="text-pine ">病因攻略のゴールデンルール：</strong>{" "}
+            <span className="text-coal  font-bold">{activePathogen.goldenRule}</span>
           </div>
         </div>
       </div>

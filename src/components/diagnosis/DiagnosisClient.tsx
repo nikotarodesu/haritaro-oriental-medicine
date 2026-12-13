@@ -270,7 +270,7 @@ export default function DiagnosisClient({ initialTab: activeTab = "self", relate
 
   const handleShareCopy = () => {
     if (!selfResult) return;
-    const shareText = `${selfCheckShareLabel(selfResult)}\nhttps://www.haritaro.jp/diagnosis\n#ハリタロー #東洋医学 #体質チェック`;
+    const shareText = `${selfCheckShareLabel(selfResult)}\nhttps://www.haritaro.jp/diagnosis\n#はり太郎 #東洋医学 #体質チェック`;
     if (navigator.clipboard) {
       navigator.clipboard.writeText(shareText);
       setCopiedShare(true);
@@ -453,15 +453,15 @@ ${DIAGNOSIS_QUESTIONS.map(question => `${question.text}：${statusLabels[questio
       {activeTab === "self" && (
         <div className="space-y-8 sm:space-y-12 animate-fadeIn max-w-4xl mx-auto">
           {/* 免責事項バナー */}
-          <div className="p-3.5 sm:p-4 rounded-2xl bg-[#FAF8F5] dark:bg-[#152028] border border-[#E5DEC9] dark:border-[#2A3B4A] flex items-start gap-2.5 text-xs text-[#59615D] dark:text-[#96A6B2] shadow-2xs">
-            <AlertCircle className="w-4 h-4 text-[#B86924] dark:text-[#E6C387] shrink-0 mt-0.5" />
+          <div className="p-3.5 sm:p-4 rounded-2xl bg-[#FAF8F5] dark:bg-[#152028] border border-linen  flex items-start gap-2.5 text-xs text-[#59615D] dark:text-[#96A6B2] shadow-2xs">
+            <AlertCircle className="w-4 h-4 text-ochre  shrink-0 mt-0.5" />
             <p className="leading-relaxed">
               急に体調が悪くなったときは、チェックを中断して医療機関を受診してください。急な息苦しさや意識の異常などがあるときは、すぐに119番へ連絡してください。
             </p>
           </div>
 
           {/* 6つの分類のことば（初出の用語をその場で引けるように） */}
-          <div className="rounded-2xl border border-[#E5DEC9] bg-[#FFFFFF] p-4 dark:border-[#2A3B4A] dark:bg-[#17212A] sm:p-5">
+          <div className="rounded-2xl border border-linen bg-snow p-4   sm:p-5">
             <h2 className="text-sm font-bold">6つの分類</h2>
             <dl className="mt-2.5 grid gap-x-6 gap-y-2 sm:grid-cols-2 lg:grid-cols-3">
               {SELF_CHECK_GLOSSES.map(({ type, gloss }) => {
@@ -483,11 +483,11 @@ ${DIAGNOSIS_QUESTIONS.map(question => `${question.text}：${statusLabels[questio
           <DiagnosisTallyAnimation />
 
           {/* 設問一覧 */}
-          <div className="bg-[#FFFFFF] dark:bg-[#17212A] p-3.5 sm:p-9 rounded-2xl sm:rounded-3xl border border-[#E5DEC9] dark:border-[#2A3B4A] shadow-sm space-y-4 sm:space-y-6 transition-colors">
-            <div className="flex items-center justify-between border-b border-[#F2ECE0] dark:border-[#22303D] pb-3 text-xs text-[#59615D] dark:text-[#96A6B2]">
+          <div className="bg-snow  p-3.5 sm:p-9 rounded-2xl sm:rounded-3xl border border-linen  shadow-sm space-y-4 sm:space-y-6 transition-colors">
+            <div className="flex items-center justify-between border-b border-linen-pale  pb-3 text-xs text-[#59615D] dark:text-[#96A6B2]">
               <span>直近1〜2週間に当てはまった項目を選んでください。1行につき1項目として数えます。</span>
               <span role="status">
-                選択中: <strong className="text-[#1E3D34] dark:text-[#74BA9E]">{selectedAnswers.length}</strong> 項目
+                選択中: <strong className="text-pine ">{selectedAnswers.length}</strong> 項目
               </span>
             </div>
 
@@ -503,7 +503,7 @@ ${DIAGNOSIS_QUESTIONS.map(question => `${question.text}：${statusLabels[questio
                     className={`w-full text-left p-3 sm:p-4 rounded-xl border transition-all flex items-start gap-2.5 sm:gap-3.5 cursor-pointer ${
                       isChecked
                         ? "bg-[#EBF3EF] dark:bg-[#182823] border-[#1E3D34] dark:border-[#4E8C76] text-[#1E3D34] dark:text-[#FAF8F5] shadow-sm"
-                        : "bg-[#FAF8F5] dark:bg-[#121920] border-[#E8E1D1] dark:border-[#22303D] text-[#404743] dark:text-[#C5D2DB] hover:bg-[#F2EDE4] dark:hover:bg-[#1B2631]"
+                        : "bg-paper  border-linen-soft  text-moss  hover:bg-[#F2EDE4] dark:hover:bg-[#1B2631]"
                     }`}
                   >
                     <div
@@ -569,13 +569,13 @@ ${DIAGNOSIS_QUESTIONS.map(question => `${question.text}：${statusLabels[questio
           {/* 診断結果表示 */}
           {selfResult && (
             <div ref={resultRef} role="region" aria-labelledby="self-check-result-heading" tabIndex={-1} className="space-y-6 animate-fadeIn">
-              <div className="bg-[#FAF8F5] dark:bg-[#152028] p-5 sm:p-8 rounded-2xl sm:rounded-3xl border border-[#E5DEC9] dark:border-[#2A3B4A] shadow-md space-y-6">
+              <div className="bg-[#FAF8F5] dark:bg-[#152028] p-5 sm:p-8 rounded-2xl sm:rounded-3xl border border-linen  shadow-md space-y-6">
                 {/* 臨床補助の注記（P0要件） */}
-                <div className="text-center space-y-2 border-b border-[#F2ECE0] dark:border-[#22303D] pb-5">
-                  <span className="text-xs font-bold text-[#B86924] dark:text-[#E6C387] tracking-wider uppercase">
+                <div className="text-center space-y-2 border-b border-linen-pale  pb-5">
+                  <span className="text-xs font-bold text-ochre  tracking-wider uppercase">
                     {selfResult.type === "neutral" ? "質問票の回答" : `選んだ項目が${selfMatches?.count}つ関連する分類`}
                   </span>
-                  <h2 id="self-check-result-heading" className="text-2xl sm:text-3xl font-serif font-bold text-[#232826] dark:text-[#FAF8F5]">
+                  <h2 id="self-check-result-heading" className="text-2xl sm:text-3xl font-serif font-bold text-coal ">
                     {selfResult.name}
                     {selfResult.reading && <span className="text-base font-sans font-normal text-[#59615D] dark:text-[#8899A6] ml-2">
                       （{selfResult.reading}）
@@ -591,7 +591,7 @@ ${DIAGNOSIS_QUESTIONS.map(question => `${question.text}：${statusLabels[questio
 
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                   <div className="p-4 rounded-xl bg-white dark:bg-[#1A2632] border border-[#E8E1D1] dark:border-[#2A3B4A] space-y-2">
-                    <span className="text-xs font-bold text-[#1E3D34] dark:text-[#74BA9E] flex items-center gap-1.5">
+                    <span className="text-xs font-bold text-pine  flex items-center gap-1.5">
                       <HeartPulse className="w-4 h-4" />
                       {selfResult.type === "neutral" ? "回答の確認" : "この分類で挙がる所見の例"}
                     </span>
@@ -603,14 +603,14 @@ ${DIAGNOSIS_QUESTIONS.map(question => `${question.text}：${statusLabels[questio
                   </div>
 
                   <div className="p-4 rounded-xl bg-white dark:bg-[#1A2632] border border-[#E8E1D1] dark:border-[#2A3B4A] space-y-2">
-                    <span className="text-xs font-bold text-[#1E3D34] dark:text-[#74BA9E] flex items-center gap-1.5">
+                    <span className="text-xs font-bold text-pine  flex items-center gap-1.5">
                       <Utensils className="w-4 h-4" />
                       日常の食材の例と、記録すること
                     </span>
                     <p className="text-xs text-[#59615D] dark:text-[#A0B0BC] leading-relaxed">
                       {selfResult.advice.food.join("、")}
                     </p>
-                    <span className="text-[11px] text-[#737C77] dark:text-[#8899A6] block pt-1">
+                    <span className="text-[11px] text-fog  block pt-1">
                       {selfResult.advice.lifestyle}
                     </span>
                   </div>
@@ -620,7 +620,7 @@ ${DIAGNOSIS_QUESTIONS.map(question => `${question.text}：${statusLabels[questio
 
                 {selfResult.type !== "neutral" && (
                   <div className="p-4 rounded-xl bg-white dark:bg-[#1A2632] border border-[#E8E1D1] dark:border-[#2A3B4A] space-y-2">
-                    <span className="text-xs font-bold text-[#1E3D34] dark:text-[#74BA9E] block">次の一歩</span>
+                    <span className="text-xs font-bold text-pine  block">次の一歩</span>
                     <p className="text-xs text-[#59615D] dark:text-[#A0B0BC] leading-relaxed">
                       このチェックは分類を学ぶためのもので、症状に合うツボを決めるものではありません。具体的な症状が気になるときは、症状別ガイドで受診の目安・日常の工夫・関連するツボを確認できます。
                     </p>
@@ -679,7 +679,7 @@ ${DIAGNOSIS_QUESTIONS.map(question => `${question.text}：${statusLabels[questio
                       </div>
                       <div>
                         <div className="flex items-center gap-2">
-                          <span className="text-xs font-bold text-[#B86924] dark:text-[#E6C387] block">
+                          <span className="text-xs font-bold text-ochre  block">
                             条件を変えて候補を見比べる
                           </span>
                         </div>
@@ -703,8 +703,8 @@ ${DIAGNOSIS_QUESTIONS.map(question => `${question.text}：${statusLabels[questio
                 {/* SNSシェア・結果共有 */}
                 <div className="p-4 rounded-xl bg-white dark:bg-[#1A2632] border border-[#E8E1D1] dark:border-[#2A3B4A] shadow-xs space-y-3">
                   <div className="flex items-center justify-between">
-                    <span className="text-xs font-bold text-[#1E3D34] dark:text-[#74BA9E] flex items-center gap-1.5">
-                      <Share2 className="w-4 h-4 text-[#B86924] dark:text-[#E6C387]" />
+                    <span className="text-xs font-bold text-pine  flex items-center gap-1.5">
+                      <Share2 className="w-4 h-4 text-ochre " />
                       チェック結果の保存・共有
                     </span>
                   </div>
@@ -712,7 +712,7 @@ ${DIAGNOSIS_QUESTIONS.map(question => `${question.text}：${statusLabels[questio
                     {/* X (旧Twitter) シェア */}
                     <a
                       href={`https://twitter.com/intent/tweet?text=${encodeURIComponent(
-                        `${selfCheckShareLabel(selfResult)}\nhttps://www.haritaro.jp/diagnosis\n#ハリタロー #東洋医学 #体質チェック`
+                        `${selfCheckShareLabel(selfResult)}\nhttps://www.haritaro.jp/diagnosis\n#はり太郎 #東洋医学 #体質チェック`
                       )}`}
                       target="_blank"
                       rel="noopener noreferrer"
@@ -747,7 +747,7 @@ ${DIAGNOSIS_QUESTIONS.map(question => `${question.text}：${statusLabels[questio
                     <button
                       type="button"
                       onClick={handleShareCopy}
-                      className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-[#FAF8F5] dark:bg-[#121920] border border-[#D5CCBC] dark:border-[#2D3E50] text-[#333D38] dark:text-[#E2ECF2] hover:bg-[#F2EDE4] dark:hover:bg-[#1A2530] text-xs font-semibold transition-all shadow-2xs cursor-pointer"
+                      className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-paper  border border-[#D5CCBC] dark:border-[#2D3E50] text-[#333D38] dark:text-[#E2ECF2] hover:bg-[#F2EDE4] dark:hover:bg-[#1A2530] text-xs font-semibold transition-all shadow-2xs cursor-pointer"
                     >
                       {copiedShare ? (
                         <>
@@ -786,14 +786,14 @@ ${DIAGNOSIS_QUESTIONS.map(question => `${question.text}：${statusLabels[questio
       {activeTab === "clinical" && (
         <div className="space-y-6 sm:space-y-8 animate-fadeIn max-w-6xl mx-auto">
           {/* ヘッダー・導入 */}
-          <div className="bg-white dark:bg-[#17212A] rounded-2xl border border-[#E5DEC9] dark:border-[#2A3B4A] p-4 sm:p-7 shadow-sm space-y-4">
+          <div className="bg-white dark:bg-[#17212A] rounded-2xl border border-linen  p-4 sm:p-7 shadow-sm space-y-4">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-[#E5DEC9]/60 dark:border-[#2A3B4A]/60 pb-4">
               <div>
                 <div className="flex items-center gap-2">
-                  <span className="p-1.5 rounded-lg bg-[#EBF3EF] dark:bg-[#182823] text-[#1E3D34] dark:text-[#74BA9E]">
+                  <span className="p-1.5 rounded-lg bg-[#EBF3EF] dark:bg-[#182823] text-pine ">
                     <UserCheck className="w-5 h-5" />
                   </span>
-                  <h2 className="text-lg font-serif font-bold text-[#232826] dark:text-[#FAF8F5]">
+                  <h2 className="text-lg font-serif font-bold text-coal ">
                     聞き取りの記録
                   </h2>
                 </div>
@@ -818,7 +818,7 @@ ${DIAGNOSIS_QUESTIONS.map(question => `${question.text}：${statusLabels[questio
             {/* 患者識別情報入力欄（任意・カルテ番号等） */}
             <div className="grid grid-cols-1 sm:grid-cols-12 gap-3 items-center pt-1">
               <div className="sm:col-span-4">
-                <label htmlFor="clinical-patient-identifier" className="block text-xs font-bold text-[#232826] dark:text-[#FAF8F5] mb-1">
+                <label htmlFor="clinical-patient-identifier" className="block text-xs font-bold text-coal  mb-1">
                   演習の匿名ID（任意）
                 </label>
                 <input
@@ -828,16 +828,16 @@ ${DIAGNOSIS_QUESTIONS.map(question => `${question.text}：${statusLabels[questio
                   maxLength={80}
                   onChange={(e) => { if (!interviewReady) return; setPatientIdentifier(e.target.value); retainInterview({ patientIdentifier: e.target.value }); }}
                   placeholder="例：PT-042"
-                  className="w-full min-h-12 px-3 py-2 rounded-xl text-base bg-[#FAF8F5] dark:bg-[#121920] border border-[#E5DEC9] dark:border-[#2A3B4A] focus:outline-none focus:ring-1 focus:ring-[#1E3D34] dark:focus:ring-[#74BA9E] text-[#232826] dark:text-[#FAF8F5]"
+                  className="w-full min-h-12 px-3 py-2 rounded-xl text-base bg-paper  border border-linen  focus:outline-none focus:ring-1 focus:ring-[#1E3D34] dark:focus:ring-[#74BA9E] text-coal "
                 />
               </div>
 
               <div className="sm:col-span-8 flex flex-col justify-end">
                 <div className="flex items-center justify-between text-xs mb-1">
-                  <span className="font-bold text-[#1E3D34] dark:text-[#74BA9E]">
+                  <span className="font-bold text-pine ">
                     回答を記録: {confirmedCount} / {DIAGNOSIS_QUESTIONS.length} 項目
                   </span>
-                  <span className="text-[11px] text-[#737C77] dark:text-[#8899A6]">
+                  <span className="text-[11px] text-fog ">
                     該当: {applicableQuestions.length}件
                   </span>
                 </div>
@@ -850,7 +850,7 @@ ${DIAGNOSIS_QUESTIONS.map(question => `${question.text}：${statusLabels[questio
                     }}
                   />
                 </div>
-                <span className="text-[10px] text-[#737C77] dark:text-[#8899A6] mt-1">
+                <span className="text-[10px] text-fog  mt-1">
                   ※プライバシー保護のため、氏名や生年月日等の個人情報は入力しないでください。
                 </span>
               </div>
@@ -882,20 +882,20 @@ ${DIAGNOSIS_QUESTIONS.map(question => `${question.text}：${statusLabels[questio
           {clinicalResult && (
             <div ref={resultRef} role="region" aria-labelledby="clinical-check-result-heading" tabIndex={-1} className="space-y-6 pt-4 animate-fadeIn">
               <div className="bg-[#FAF8F5] dark:bg-[#152028] p-5 sm:p-8 rounded-2xl sm:rounded-3xl border-2 border-[#1E3D34] dark:border-[#74BA9E] shadow-md space-y-6">
-                <div className="text-center space-y-2 border-b border-[#F2ECE0] dark:border-[#22303D] pb-5">
-                  <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#EBF3EF] dark:bg-[#182823] text-[#1E3D34] dark:text-[#74BA9E] text-xs font-bold mb-1">
+                <div className="text-center space-y-2 border-b border-linen-pale  pb-5">
+                  <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#EBF3EF] dark:bg-[#182823] text-pine  text-xs font-bold mb-1">
                     <CheckCircle2 className="w-3.5 h-3.5" />
                     <span>
                       問診集計完了 {patientIdentifier ? `[ ${patientIdentifier} ]` : ""}
                     </span>
                   </div>
-                  <h2 id="clinical-check-result-heading" className="text-2xl sm:text-3xl font-serif font-bold text-[#232826] dark:text-[#FAF8F5]">
+                  <h2 id="clinical-check-result-heading" className="text-2xl sm:text-3xl font-serif font-bold text-coal ">
                     {clinicalResult.name}
                     {clinicalResult.reading && <span className="text-base font-sans font-normal text-[#59615D] dark:text-[#8899A6] ml-2">
                       （{clinicalResult.reading}）
                     </span>}
                   </h2>
-                  <p className="text-xs text-[#737C77] dark:text-[#8899A6] max-w-xl mx-auto pt-1 leading-relaxed">
+                  <p className="text-xs text-fog  max-w-xl mx-auto pt-1 leading-relaxed">
                     ※回答から状態の傾向を整理する補助ツールです。回答だけで診断や施術方針は確定しません。
                   </p>
                   <p className="text-sm text-[#59615D] dark:text-[#A0B0BC] max-w-lg mx-auto pt-2">
@@ -906,12 +906,12 @@ ${DIAGNOSIS_QUESTIONS.map(question => `${question.text}：${statusLabels[questio
                 {/* 該当した自覚症状と臨床メモ */}
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                   <div className="p-4 rounded-xl bg-white dark:bg-[#1A2632] border border-[#E8E1D1] dark:border-[#2A3B4A] space-y-2">
-                    <span className="text-xs font-bold text-[#1E3D34] dark:text-[#74BA9E] flex items-center gap-1.5">
+                    <span className="text-xs font-bold text-pine  flex items-center gap-1.5">
                       <Check className="w-4 h-4" />
                       「当てはまる」と回答された項目（{applicableQuestions.length}件）
                     </span>
                     {applicableQuestions.length === 0 ? (
-                      <p className="text-xs text-[#737C77] dark:text-[#8899A6]">
+                      <p className="text-xs text-fog ">
                         明らかな該当症状の選択はありませんでした。
                       </p>
                     ) : (
@@ -920,7 +920,7 @@ ${DIAGNOSIS_QUESTIONS.map(question => `${question.text}：${statusLabels[questio
                           <li key={q.id}>
                             <span>{q.text}</span>
                             {questionNotes[q.id] && (
-                              <span className="block text-[11px] text-[#B86924] dark:text-[#E6C387] font-semibold mt-0.5">
+                              <span className="block text-[11px] text-ochre  font-semibold mt-0.5">
                                 ↳ メモ: {questionNotes[q.id]}
                               </span>
                             )}
@@ -931,17 +931,17 @@ ${DIAGNOSIS_QUESTIONS.map(question => `${question.text}：${statusLabels[questio
                   </div>
 
                   <div className="p-4 rounded-xl bg-white dark:bg-[#1A2632] border border-[#E8E1D1] dark:border-[#2A3B4A] space-y-2">
-                    <span className="text-xs font-bold text-[#1E3D34] dark:text-[#74BA9E] flex items-center gap-1.5">
+                    <span className="text-xs font-bold text-pine  flex items-center gap-1.5">
                       <Utensils className="w-4 h-4" />
                       おすすめの食材・養生方針
                     </span>
                     <p className="text-xs text-[#59615D] dark:text-[#A0B0BC] leading-relaxed">
                       {clinicalResult.advice.food.join("、")}
                     </p>
-                    <span className="text-[11px] text-[#737C77] dark:text-[#8899A6] block pt-1">
+                    <span className="text-[11px] text-fog  block pt-1">
                       生活養生: {clinicalResult.advice.lifestyle}
                     </span>
-                    <span className="text-[11px] text-[#1E3D34] dark:text-[#74BA9E] font-bold block pt-1">
+                    <span className="text-[11px] text-pine  font-bold block pt-1">
                       参考経穴: {clinicalResult.advice.tsubo.join("、")}
                     </span>
                   </div>
@@ -957,7 +957,7 @@ ${DIAGNOSIS_QUESTIONS.map(question => `${question.text}：${statusLabels[questio
                       </div>
                       <div>
                         <div className="flex items-center gap-2">
-                          <span className="text-xs font-bold text-[#1E3D34] dark:text-[#74BA9E] block">
+                          <span className="text-xs font-bold text-pine  block">
                             患者さんに説明する（対面説明クリーンビュー）
                           </span>
                           <span className="px-1.5 py-0.5 rounded text-[10px] font-bold bg-[#1E3D34] text-white">
@@ -991,7 +991,7 @@ ${DIAGNOSIS_QUESTIONS.map(question => `${question.text}：${statusLabels[questio
                         <FileText className="w-4 h-4" />
                       </div>
                       <div>
-                        <span className="text-xs font-bold text-[#1E3D34] dark:text-[#74BA9E] block">
+                        <span className="text-xs font-bold text-pine  block">
                           問診メモを作業中の下書きへ反映する
                         </span>
                         <span className="text-[11px] text-[#59615D] dark:text-[#A0B0BC] block mt-0.5">
@@ -1012,14 +1012,14 @@ ${DIAGNOSIS_QUESTIONS.map(question => `${question.text}：${statusLabels[questio
 
                   {/* シミュレーター連携 */}
                   {clinicalResult.type !== "neutral" && (
-                    <div className="p-3.5 rounded-xl bg-white dark:bg-[#17212A] border border-[#E5DEC9] dark:border-[#2A3B4A] flex flex-col sm:flex-row items-center justify-between gap-2.5">
+                    <div className="p-3.5 rounded-xl bg-white dark:bg-[#17212A] border border-linen  flex flex-col sm:flex-row items-center justify-between gap-2.5">
                       <span className="text-xs text-[#59615D] dark:text-[#A0B0BC]">
                         この傾向に基づき、シミュレーターで八綱・臓腑の連動配穴を検証できます。
                       </span>
                       <button
                         type="button"
                         onClick={() => handleGoToSimulator(clinicalResult)}
-                        className="px-3.5 py-1.5 rounded-lg bg-[#FAF8F5] dark:bg-[#1F2C38] border border-[#E5DEC9] dark:border-[#2D3E50] text-[#1E3D34] dark:text-[#74BA9E] text-xs font-bold hover:bg-[#EFE9DD] dark:hover:bg-[#283949] transition-all shrink-0 flex items-center gap-1 cursor-pointer"
+                        className="px-3.5 py-1.5 rounded-lg bg-[#FAF8F5] dark:bg-[#1F2C38] border border-[#E5DEC9] dark:border-[#2D3E50] text-pine  text-xs font-bold hover:bg-[#EFE9DD] dark:hover:bg-[#283949] transition-all shrink-0 flex items-center gap-1 cursor-pointer"
                       >
                         <Layers className="w-3.5 h-3.5" />
                         <span>シミュレーターで検証</span>
@@ -1182,14 +1182,14 @@ ${DIAGNOSIS_QUESTIONS.map(question => `${question.text}：${statusLabels[questio
       {/* ============================================================== */}
       {/* 5. 東洋医学診断学（脈診・腹診・舌診）学術講義録セクション */}
       {/* ============================================================== */}
-      <section className="border-t border-[#E8E1D1] dark:border-[#22303D] pt-12 space-y-6">
+      <section className="border-t border-linen-soft  pt-12 space-y-6">
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
           <div>
             <div className="mb-1 flex items-center gap-2 text-sm font-bold text-accent">
               <Sparkles className="w-4 h-4" />
               <span>四診の学習と研究</span>
             </div>
-            <h2 className="text-xl sm:text-2xl font-serif font-bold text-[#232826] dark:text-[#FAF8F5]">
+            <h2 className="text-xl sm:text-2xl font-serif font-bold text-coal ">
               四診の伝統的な説明と、研究で確認できる範囲を学ぶ
             </h2>
             <p className="mt-2 max-w-2xl text-base leading-relaxed text-muted">
@@ -1210,13 +1210,13 @@ ${DIAGNOSIS_QUESTIONS.map(question => `${question.text}：${statusLabels[questio
             <Link
               key={article.id}
               href={`/articles/${article.id}`}
-              className="bg-[#FFFFFF] dark:bg-[#17212A] p-5 rounded-2xl border border-[#E5DEC9] dark:border-[#2A3B4A] hover:border-[#1E3D34] dark:hover:border-[#4E8C76] hover:shadow-md transition-all group flex flex-col justify-between"
+              className="bg-snow  p-5 rounded-2xl border border-linen  hover:border-[#1E3D34] dark:hover:border-[#4E8C76] hover:shadow-md transition-all group flex flex-col justify-between"
             >
               <div className="space-y-2">
                 <div className="flex items-center justify-end text-sm text-muted">
                   <span>{article.readTime}</span>
                 </div>
-                <h3 className="font-sans text-base font-bold text-[#232826] dark:text-[#FAF8F5] group-hover:text-[#1E3D34] dark:group-hover:text-[#74BA9E] transition-colors leading-relaxed tracking-normal">
+                <h3 className="font-sans text-base font-bold text-coal  group-hover:text-[#1E3D34] dark:group-hover:text-[#74BA9E] transition-colors leading-relaxed tracking-normal">
                   {article.title}
                 </h3>
                 <p className="text-base leading-relaxed text-muted">

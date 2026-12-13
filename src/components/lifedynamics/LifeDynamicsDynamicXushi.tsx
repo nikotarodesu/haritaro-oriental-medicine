@@ -19,9 +19,9 @@ export default function LifeDynamicsDynamicXushi() {
   const panelId = useId();
 
   return (
-    <figure className="my-8 overflow-hidden rounded-3xl border border-[#E5DEC9] bg-white p-6 shadow-sm dark:border-[#2A3B4A] dark:bg-[#17212A] sm:p-8">
-      <p className="text-xs font-bold text-[#1E3D34] dark:text-[#74BA9E]">複合病機の学習図</p>
-      <h4 className="mt-1 font-serif text-lg font-bold text-[#232826] dark:text-[#FAF8F5]">上下・本と標・三焦の三つの見方で所見を比べる</h4>
+    <figure className="my-8 overflow-hidden rounded-3xl border border-linen bg-white p-6 shadow-sm  dark:bg-[#17212A] sm:p-8">
+      <p className="text-xs font-bold text-pine ">複合病機の学習図</p>
+      <h4 className="mt-1 font-serif text-lg font-bold text-coal ">上下・本と標・三焦の三つの見方で所見を比べる</h4>
       <div className="mt-5 flex flex-wrap gap-2" role="group" aria-label="比較の観点">
         {MODES.map((item) => (
           <button key={item.id} type="button" aria-pressed={mode === item.id} aria-controls={panelId} onClick={() => setMode(item.id)} className={`rounded-lg px-4 py-2 text-sm font-bold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#B86924] ${mode === item.id ? "bg-[#1E3D34] text-white" : "bg-[#F2ECE0] text-[#59615D] dark:bg-[#22303D] dark:text-[#CBD5E1]"}`}>
@@ -29,7 +29,7 @@ export default function LifeDynamicsDynamicXushi() {
           </button>
         ))}
       </div>
-      <div id={panelId} aria-live="polite" className="mt-5 rounded-2xl bg-[#FAF8F5] p-5 dark:bg-[#121920]">
+      <div id={panelId} aria-live="polite" className="mt-5 rounded-2xl bg-paper p-5 ">
         {mode === "up-down" && (
           <div className="grid items-center gap-5 sm:grid-cols-2">
             <svg viewBox="0 0 260 270" className="mx-auto w-full max-w-[260px]" role="img" aria-label="上部の訴えと下部の訴えを別々に記録し、寒熱と虚実をそれぞれ比較する模式図">
@@ -42,7 +42,7 @@ export default function LifeDynamicsDynamicXushi() {
               <text x="130" y="230" textAnchor="middle" fill="white" fontSize="11">冷感などを記録</text>
             </svg>
             <section className="text-sm leading-relaxed text-[#59615D] dark:text-[#CBD5E1]">
-              <h5 className="font-bold text-[#232826] dark:text-[#FAF8F5]">上下の特徴が異なる場合</h5>
+              <h5 className="font-bold text-coal ">上下の特徴が異なる場合</h5>
               <p className="mt-2">上熱下寒と上実下虚は同じ分類ではありません。熱感・冷感という訴えと測定値を分け、寒熱と虚実の根拠をそれぞれ挙げます。</p>
               <p className="mt-3">この色分けは温度やエネルギーの密度を測った結果ではありません。気機を、熱が物理的に上下へ移動する仕組みとして断定しないようにします。</p>
             </section>
@@ -60,7 +60,7 @@ export default function LifeDynamicsDynamicXushi() {
               <text x="130" y="202" textAnchor="middle" fill="white" fontSize="10">不足などを示す候補</text>
             </svg>
             <section className="text-sm leading-relaxed text-[#59615D] dark:text-[#CBD5E1]">
-              <h5 className="font-bold text-[#232826] dark:text-[#FAF8F5]">本虚標実という整理</h5>
+              <h5 className="font-bold text-coal ">本虚標実という整理</h5>
               <p className="mt-2">不足を示す側面と、停滞などを示す側面が併存するという伝統上の説明です。根や枝は関係を覚える比喩であり、特定の物質の不足や体内の老廃物を描いてはいません。</p>
               <p className="mt-3">慢性的な訴えがすべてこの型になるとは限りません。薬の害や施術の順序をこの図から決めず、各所見の根拠と別の説明を比べます。</p>
             </section>
@@ -69,8 +69,8 @@ export default function LifeDynamicsDynamicXushi() {
         {mode === "sanjiao-signs" && (
           <div className="grid gap-4 sm:grid-cols-3">
             {SANJIAO.map((item) => (
-              <section key={item.name} className="rounded-xl border border-[#E5DEC9] bg-white p-4 dark:border-[#2A3B4A] dark:bg-[#17212A]">
-                <h5 className="font-bold text-[#1E3D34] dark:text-[#74BA9E]">{item.name}</h5>
+              <section key={item.name} className="rounded-xl border border-linen bg-white p-4  dark:bg-[#17212A]">
+                <h5 className="font-bold text-pine ">{item.name}</h5>
                 <p className="mt-2 text-sm leading-relaxed text-[#59615D] dark:text-[#CBD5E1]">{item.description}</p>
               </section>
             ))}
@@ -78,8 +78,8 @@ export default function LifeDynamicsDynamicXushi() {
           </div>
         )}
       </div>
-      <section className="mt-5 rounded-xl border border-[#E5DEC9] p-4 dark:border-[#2A3B4A]">
-        <h5 className="text-sm font-bold text-[#232826] dark:text-[#FAF8F5]">小さな演習：何が事実で、何が解釈か</h5>
+      <section className="mt-5 rounded-xl border border-linen p-4 ">
+        <h5 className="text-sm font-bold text-coal ">小さな演習：何が事実で、何が解釈か</h5>
         <p className="mt-2 text-xs leading-relaxed text-[#59615D] dark:text-[#CBD5E1]">架空例で、痛みのため活動が減り、本人が眠りにくさも訴えたとします。事実は記録した変化です。本虚標実などは比較する解釈候補で、痛み・活動・睡眠の因果関係や病名はまだ不明です。</p>
       </section>
       <figcaption className="mt-4 text-xs leading-relaxed text-[#59615D] dark:text-[#96A6B2]">観点を変えて学ぶ模式図です。伝統分類から検査結果、診断、治療効果を保証しません。急変や強い症状では、この分類を完成させることより必要な医学的評価を優先します。</figcaption>

@@ -93,21 +93,21 @@ export default function WuxingFiveExhaustionsRadar() {
   ];
 
   return (
-    <figure className="my-8 bg-[#FFFFFF] dark:bg-[#17212A] rounded-3xl border border-[#E5DEC9] dark:border-[#2A3B4A] p-6 sm:p-8 shadow-sm transition-colors">
+    <figure className="my-8 bg-snow  rounded-3xl border border-linen  p-6 sm:p-8 shadow-sm transition-colors">
       {/* ヘッダー */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-[#F2ECE0] dark:border-[#22303D] pb-4 mb-6">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-linen-pale  pb-4 mb-6">
         <div>
-          <span className="text-[11px] font-bold text-[#1E3D34] dark:text-[#74BA9E] uppercase tracking-wider flex items-center gap-1.5">
-            <Sparkles className="w-3.5 h-3.5 text-[#B86924] dark:text-[#E6C387]" />
+          <span className="text-[11px] font-bold text-pine  uppercase tracking-wider flex items-center gap-1.5">
+            <Sparkles className="w-3.5 h-3.5 text-ochre " />
             <span>画像解説⑤：現代人の五労＆五悪レーダーチャート</span>
           </span>
-          <h4 className="font-serif font-bold text-lg sm:text-xl text-[#232826] dark:text-[#FAF8F5] mt-1">
+          <h4 className="font-serif font-bold text-lg sm:text-xl text-coal  mt-1">
             日々の姿勢と環境が臓器を壊す ──「五労」と「五悪」の病理学
           </h4>
         </div>
 
         {/* タブ切り替え */}
-        <div className="flex items-center gap-1 bg-[#FAF8F5] dark:bg-[#121920] p-1 rounded-xl border border-[#E8E1D1] dark:border-[#2A3B4A] text-xs">
+        <div className="flex items-center gap-1 bg-paper  p-1 rounded-xl border border-[#E8E1D1] dark:border-[#2A3B4A] text-xs">
           <button
             onClick={() => setActiveTab("gorous")}
             className={`px-3 py-1.5 rounded-lg font-bold transition-all flex items-center gap-1.5 ${
@@ -132,7 +132,7 @@ export default function WuxingFiveExhaustionsRadar() {
       {/* メイン表示エリア */}
       {activeTab === "gorous" ? (
         <div className="space-y-4">
-          <div className="p-3.5 rounded-xl bg-[#FAF8F5] dark:bg-[#121920] border-l-4 border-[#C62828] text-xs text-[#59615D] dark:text-[#A0B0BC] leading-relaxed">
+          <div className="p-3.5 rounded-xl bg-paper  border-l-4 border-[#C62828] text-xs text-[#59615D] dark:text-[#A0B0BC] leading-relaxed">
             <strong className="text-[#C62828] dark:text-[#EF5350] block mb-0.5">
               【現代人は『久視（PC・スマホ）』と『久坐（座り仕事）』の複合病】
             </strong>
@@ -143,14 +143,14 @@ export default function WuxingFiveExhaustionsRadar() {
             {gorousList.map((g, idx) => (
               <div
                 key={idx}
-                className="p-4 rounded-xl bg-white dark:bg-[#1A2530] border border-[#E5DEC9] dark:border-[#2A3B4A] shadow-xs space-y-2"
+                className="p-4 rounded-xl bg-white dark:bg-[#1A2530] border border-linen  shadow-xs space-y-2"
                 style={{ borderTopWidth: "3px", borderTopColor: g.color }}
               >
                 <div className="flex items-center justify-between">
-                  <span className="font-serif font-bold text-xs sm:text-sm text-[#232826] dark:text-[#FAF8F5]">
+                  <span className="font-serif font-bold text-xs sm:text-sm text-coal ">
                     {g.habit}
                   </span>
-                  <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-[#FAF8F5] dark:bg-[#121920] border border-[#E8E1D1] dark:border-[#2A3B4A] text-[#737C77] dark:text-[#96A6B2]">
+                  <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-paper  border border-[#E8E1D1] dark:border-[#2A3B4A] text-[#737C77] dark:text-[#96A6B2]">
                     {g.injury}
                   </span>
                 </div>
@@ -163,8 +163,8 @@ export default function WuxingFiveExhaustionsRadar() {
         </div>
       ) : (
         <div className="space-y-4">
-          <div className="p-3.5 rounded-xl bg-[#FAF8F5] dark:bg-[#121920] border-l-4 border-[#1E3D34] dark:border-[#74BA9E] text-xs text-[#59615D] dark:text-[#A0B0BC] leading-relaxed">
-            <strong className="text-[#1E3D34] dark:text-[#74BA9E] block mb-0.5">
+          <div className="p-3.5 rounded-xl bg-paper  border-l-4 border-[#1E3D34] dark:border-[#74BA9E] text-xs text-[#59615D] dark:text-[#A0B0BC] leading-relaxed">
+            <strong className="text-pine  block mb-0.5">
               【五悪：気候・環境の邪気がもたらす運動異常】
             </strong>
             五行のバランスが崩れた環境ストレス（外邪）は、人体の各臓器へ侵入して特有の運動異常を引き起こします。
@@ -174,15 +174,15 @@ export default function WuxingFiveExhaustionsRadar() {
             {goakuList.map((ga, idx) => (
               <div
                 key={idx}
-                className="p-4 rounded-xl bg-white dark:bg-[#1A2530] border border-[#E5DEC9] dark:border-[#2A3B4A] shadow-xs flex flex-col sm:flex-row sm:items-center justify-between gap-3"
+                className="p-4 rounded-xl bg-white dark:bg-[#1A2530] border border-linen  shadow-xs flex flex-col sm:flex-row sm:items-center justify-between gap-3"
                 style={{ borderLeftWidth: "4px", borderLeftColor: ga.color }}
               >
                 <div className="space-y-1 sm:max-w-[70%]">
                   <div className="flex items-center gap-2">
-                    <span className="font-serif font-bold text-xs sm:text-sm text-[#232826] dark:text-[#FAF8F5]">
+                    <span className="font-serif font-bold text-xs sm:text-sm text-coal ">
                       {ga.evil}
                     </span>
-                    <span className="text-[10px] font-mono px-1.5 py-0.5 rounded bg-[#FAF8F5] dark:bg-[#121920] text-[#737C77] dark:text-[#8899A6]">
+                    <span className="text-[10px] font-mono px-1.5 py-0.5 rounded bg-paper  text-fog ">
                       {ga.nature}
                     </span>
                   </div>
@@ -190,11 +190,11 @@ export default function WuxingFiveExhaustionsRadar() {
                     <strong>症状：</strong>{ga.symptoms}
                   </p>
                 </div>
-                <div className="p-2 rounded-lg bg-[#FAF8F5] dark:bg-[#121920] border border-[#E8E1D1] dark:border-[#2A3B4A] text-right shrink-0">
-                  <span className="text-[10px] font-bold text-[#1E3D34] dark:text-[#74BA9E] block">
+                <div className="p-2 rounded-lg bg-paper  border border-[#E8E1D1] dark:border-[#2A3B4A] text-right shrink-0">
+                  <span className="text-[10px] font-bold text-pine  block">
                     治療原則
                   </span>
-                  <span className="text-[11px] font-bold text-[#B86924] dark:text-[#E6C387]">
+                  <span className="text-[11px] font-bold text-ochre ">
                     {ga.therapy}
                   </span>
                 </div>

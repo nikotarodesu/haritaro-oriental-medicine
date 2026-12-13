@@ -25,7 +25,7 @@ export default function YinYangSixPrinciples() {
       reading: "いんようごこん",
       en: "Interdependence",
       icon: (
-        <svg viewBox="0 0 48 48" className="w-8 h-8 text-[#B86924] dark:text-[#E6C387]" fill="none" stroke="currentColor" strokeWidth="2">
+        <svg viewBox="0 0 48 48" className="w-8 h-8 text-ochre " fill="none" stroke="currentColor" strokeWidth="2">
           {/* 互いの尾を噛み合う2匹の魚のモチーフ */}
           <path d="M12 24 C12 16 20 12 28 12 C36 12 40 18 36 24 C32 30 20 28 18 20" stroke="#C45A4A" strokeWidth="2.5" strokeLinecap="round" />
           <path d="M36 24 C36 32 28 36 20 36 C12 36 8 30 12 24 C16 18 28 20 30 28" stroke="#1E3A5F" strokeWidth="2.5" strokeLinecap="round" />
@@ -44,7 +44,7 @@ export default function YinYangSixPrinciples() {
       reading: "いんようせいやく",
       en: "Mutual Restriction",
       icon: (
-        <svg viewBox="0 0 48 48" className="w-8 h-8 text-[#B86924] dark:text-[#E6C387]" fill="none" stroke="currentColor" strokeWidth="2">
+        <svg viewBox="0 0 48 48" className="w-8 h-8 text-ochre " fill="none" stroke="currentColor" strokeWidth="2">
           {/* シーソーの拮抗モチーフ */}
           <line x1="8" y1="24" x2="40" y2="24" stroke="currentColor" strokeWidth="2.5" />
           <polygon points="24,24 20,36 28,36" fill="currentColor" opacity="0.3" stroke="currentColor" />
@@ -63,7 +63,7 @@ export default function YinYangSixPrinciples() {
       reading: "いんようしょうちょう",
       en: "Waxing & Waning",
       icon: (
-        <svg viewBox="0 0 48 48" className="w-8 h-8 text-[#B86924] dark:text-[#E6C387]" fill="none" stroke="currentColor" strokeWidth="2">
+        <svg viewBox="0 0 48 48" className="w-8 h-8 text-ochre " fill="none" stroke="currentColor" strokeWidth="2">
           {/* サインカーブの波形 */}
           <path d="M 6 24 Q 15 10 24 24 T 42 24" stroke="#C45A4A" strokeWidth="2.5" fill="none" />
           <line x1="6" y1="24" x2="42" y2="24" stroke="currentColor" strokeDasharray="2 2" opacity="0.4" />
@@ -82,7 +82,7 @@ export default function YinYangSixPrinciples() {
       reading: "いんようてんか",
       en: "Transformation",
       icon: (
-        <svg viewBox="0 0 48 48" className="w-8 h-8 text-[#B86924] dark:text-[#E6C387]" fill="none" stroke="currentColor" strokeWidth="2">
+        <svg viewBox="0 0 48 48" className="w-8 h-8 text-ochre " fill="none" stroke="currentColor" strokeWidth="2">
           {/* Uターン反転矢印 */}
           <path d="M 12 32 L 12 18 A 12 12 0 0 1 36 18 L 36 28" stroke="#1E3A5F" strokeWidth="2.5" fill="none" strokeLinecap="round" />
           <polyline points="30,24 36,30 42,24" stroke="#C45A4A" strokeWidth="2.5" fill="none" strokeLinecap="round" />
@@ -99,7 +99,7 @@ export default function YinYangSixPrinciples() {
       reading: "いんようかぶん",
       en: "Infinite Divisibility",
       icon: (
-        <svg viewBox="0 0 48 48" className="w-8 h-8 text-[#B86924] dark:text-[#E6C387]" fill="none" stroke="currentColor" strokeWidth="2">
+        <svg viewBox="0 0 48 48" className="w-8 h-8 text-ochre " fill="none" stroke="currentColor" strokeWidth="2">
           {/* フラクタル・枝分かれ */}
           <line x1="24" y1="8" x2="24" y2="22" stroke="currentColor" strokeWidth="2" />
           <line x1="24" y1="22" x2="14" y2="34" stroke="#C45A4A" strokeWidth="2" />
@@ -119,7 +119,7 @@ export default function YinYangSixPrinciples() {
       reading: "いんようたいりつ",
       en: "Polar Opposition",
       icon: (
-        <svg viewBox="0 0 48 48" className="w-8 h-8 text-[#B86924] dark:text-[#E6C387]" fill="none" stroke="currentColor" strokeWidth="2">
+        <svg viewBox="0 0 48 48" className="w-8 h-8 text-ochre " fill="none" stroke="currentColor" strokeWidth="2">
           {/* 屈筋と伸筋の相互作用・相反矢印 */}
           <line x1="12" y1="16" x2="36" y2="16" stroke="#C45A4A" strokeWidth="2.5" markerEnd="url(#arrow)" strokeLinecap="round" />
           <line x1="36" y1="32" x2="12" y2="32" stroke="#1E3A5F" strokeWidth="2.5" markerEnd="url(#arrow)" strokeLinecap="round" />
@@ -136,15 +136,15 @@ export default function YinYangSixPrinciples() {
   const active = principles.find((p) => p.id === selectedId) || principles[0];
 
   return (
-    <figure className="my-6 sm:my-8 bg-[#FFFFFF] dark:bg-[#17212A] rounded-2xl sm:rounded-3xl border border-[#E5DEC9] dark:border-[#2A3B4A] p-3 sm:p-6 md:p-8 shadow-sm transition-colors">
+    <figure className="my-6 sm:my-8 bg-snow  rounded-2xl sm:rounded-3xl border border-linen  p-3 sm:p-6 md:p-8 shadow-sm transition-colors">
       {/* ヘッダー */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-[#F2ECE0] dark:border-[#22303D] pb-3 mb-4 sm:mb-6">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-linen-pale  pb-3 mb-4 sm:mb-6">
         <div>
-          <span className="text-[11px] font-bold text-[#1E3D34] dark:text-[#74BA9E] uppercase tracking-wider flex items-center gap-1.5">
-            <Sparkles className="w-3.5 h-3.5 text-[#B86924] dark:text-[#E6C387]" />
+          <span className="text-[11px] font-bold text-pine  uppercase tracking-wider flex items-center gap-1.5">
+            <Sparkles className="w-3.5 h-3.5 text-ochre " />
             <span>画像解説②：陰陽の六つの原理を比べる図</span>
           </span>
-          <h4 className="font-serif font-bold text-base sm:text-xl text-[#232826] dark:text-[#FAF8F5] mt-1">
+          <h4 className="font-serif font-bold text-base sm:text-xl text-coal  mt-1">
             陰陽の関係を学ぶ「6つの原理」
           </h4>
         </div>
@@ -165,23 +165,23 @@ export default function YinYangSixPrinciples() {
               onClick={() => setSelectedId(p.id)}
               className={`p-2.5 sm:p-3.5 rounded-xl sm:rounded-2xl text-left transition-all flex flex-col justify-between border ${
                 isSelected
-                  ? "bg-[#FAF8F5] dark:bg-[#1C2834] border-[#1E3D34] dark:border-[#74BA9E] shadow-md ring-2 ring-[#1E3D34]/10 dark:ring-[#74BA9E]/20 -translate-y-0.5"
-                  : "bg-[#FFFFFF] dark:bg-[#121920] border-[#E8E1D1] dark:border-[#22303D] hover:border-[#B86924]/60 hover:bg-[#FAF8F5]/60"
+                  ? "bg-paper dark:bg-[#1C2834] border-[#1E3D34] dark:border-[#74BA9E] shadow-md ring-2 ring-[#1E3D34]/10 dark:ring-[#74BA9E]/20 -translate-y-0.5"
+                  : "bg-[#FFFFFF]  border-linen-soft  hover:border-[#B86924]/60 hover:bg-[#FAF8F5]/60"
               }`}
             >
               <div className="flex items-center justify-between mb-1.5 sm:mb-2">
                 <div className="p-1 sm:p-1.5 rounded-lg sm:rounded-xl bg-[#FAF8F5] dark:bg-[#1A2530] border border-[#E8E1D1] dark:border-[#2A3B4A]">
                   {p.icon}
                 </div>
-                <span className="text-[9px] sm:text-[10px] font-bold px-1.5 py-0.5 rounded bg-[#EBF3EF] dark:bg-[#182823] text-[#1E3D34] dark:text-[#74BA9E]">
+                <span className="text-[9px] sm:text-[10px] font-bold px-1.5 py-0.5 rounded bg-[#EBF3EF] dark:bg-[#182823] text-pine ">
                   第{principles.indexOf(p) + 1}原理
                 </span>
               </div>
               <div>
-                <h5 className="font-serif font-bold text-xs sm:text-sm text-[#232826] dark:text-[#FAF8F5]">
+                <h5 className="font-serif font-bold text-xs sm:text-sm text-coal ">
                   {p.name}
                 </h5>
-                <p className="text-[9px] sm:text-[10px] text-[#737C77] dark:text-[#8899A6]">
+                <p className="text-[9px] sm:text-[10px] text-fog ">
                   {p.reading}
                 </p>
               </div>
@@ -191,18 +191,18 @@ export default function YinYangSixPrinciples() {
       </div>
 
       {/* 選択された原理のクローズアップ解説エリア */}
-      <div className="bg-[#FAF8F5] dark:bg-[#121920] rounded-xl sm:rounded-2xl border border-[#E8E1D1] dark:border-[#22303D] p-3.5 sm:p-6 transition-all">
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-[#E8E1D1] dark:border-[#22303D] pb-3 mb-4">
+      <div className="bg-paper  rounded-xl sm:rounded-2xl border border-linen-soft  p-3.5 sm:p-6 transition-all">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-linen-soft  pb-3 mb-4">
           <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-xl bg-[#FFFFFF] dark:bg-[#1A2530] border border-[#E5DEC9] dark:border-[#2A3B4A] flex items-center justify-center shadow-sm">
+            <div className="w-10 h-10 rounded-xl bg-[#FFFFFF] dark:bg-[#1A2530] border border-linen  flex items-center justify-center shadow-sm">
               {active.icon}
             </div>
             <div>
               <div className="flex items-center gap-2">
-                <h5 className="font-serif font-bold text-base sm:text-lg text-[#1E3D34] dark:text-[#74BA9E]">
+                <h5 className="font-serif font-bold text-base sm:text-lg text-pine ">
                   {active.name}（{active.reading}）
                 </h5>
-                <span className="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-[#FCF4EB] dark:bg-[#2A1D15] text-[#B86924] dark:text-[#E6C387] border border-[#F3E1CB] dark:border-[#4D3320]">
+                <span className="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-[#FCF4EB] dark:bg-[#2A1D15] text-ochre  border border-[#F3E1CB] dark:border-[#4D3320]">
                   {active.tag}
                 </span>
               </div>
@@ -214,8 +214,8 @@ export default function YinYangSixPrinciples() {
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs sm:text-sm">
-          <div className="p-4 rounded-xl bg-[#FFFFFF] dark:bg-[#17212A] border border-[#E5DEC9] dark:border-[#2A3B4A] space-y-1.5">
-            <span className="text-[11px] font-bold text-[#1E3D34] dark:text-[#74BA9E] uppercase tracking-wider block">
+          <div className="p-4 rounded-xl bg-snow  border border-linen  space-y-1.5">
+            <span className="text-[11px] font-bold text-pine  uppercase tracking-wider block">
               【基本的な意味】
             </span>
             <p className="text-[#333835] dark:text-[#C5D2DB] leading-relaxed">
@@ -224,7 +224,7 @@ export default function YinYangSixPrinciples() {
           </div>
 
           <div className="p-4 rounded-xl bg-[#FCF4EB]/70 dark:bg-[#1F1712] border border-[#F3E1CB] dark:border-[#3D281C] space-y-1.5">
-            <span className="text-[11px] font-bold text-[#B86924] dark:text-[#E6C387] uppercase tracking-wider block">
+            <span className="text-[11px] font-bold text-ochre  uppercase tracking-wider block">
               【伝統分類・学習上の例】
             </span>
             <p className="text-[#404743] dark:text-[#D1C6BA] leading-relaxed">

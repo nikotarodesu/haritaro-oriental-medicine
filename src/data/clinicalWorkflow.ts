@@ -159,6 +159,8 @@ export const CLINICAL_COMPLAINTS: ClinicalComplaint[] = [
     },
     patternIds: ['stasis', 'damp', 'spleen-yang'], lectureId: 'lecture-diagnosis-2', sourceKeys: ['back', 'terminology'],
     patternExamples: {
+      stasis: '腰の痛む場所が毎回同じか、けがや腰をひねったあとから始まったかを聞きます。脚へ広がる痛みやしびれがあるときは、その範囲も分けて記録します。',
+      damp: '腰が重だるく感じる時間帯と、休んだあとや体を温めたあとの変化を聞きます。脚のむくみや舌苔の厚さがあれば、合わせて確かめます。',
       'spleen-yang': '腰痛に加えて、おなかの冷え、食欲や便の変化があるかを聞きます。腰の痛みと胃腸の訴えが同じ時期に出たかも分けて記録します。',
     },
   },
@@ -178,7 +180,9 @@ export const CLINICAL_COMPLAINTS: ClinicalComplaint[] = [
     patternIds: ['liver-qi', 'liver-heat', 'stasis', 'yin'], lectureId: 'lecture-diagnosis-2', sourceKeys: ['headache', 'terminology'],
     patternExamples: {
       'liver-qi': '頭が締め付けられる感じが、緊張の前後でどう変わるかを聞きます。口の苦さや目の赤みを伴うときは、肝鬱化火の説明も読み比べます。',
+      'liver-heat': '頭痛に加えて、口の苦さ、目の赤み、顔のほてりが同じ日に出たかを聞きます。熱の訴えがはっきりしないときは、肝気鬱結の説明と読み比べます。',
       stasis: 'こめかみや後頭部など、毎回同じところが痛むか、刺すような痛みかを確かめます。頭を打ったあとに始まった頭痛では、証を考える前に受診の状況を確認します。',
+      yin: '頭痛が出る日に、口の乾きや夜のほてり、寝汗があったかを聞きます。眠りの記録とも照らし合わせ、乾きの訴えだけで候補を決めません。',
     },
   },
   {
@@ -216,6 +220,12 @@ export const CLINICAL_COMPLAINTS: ClinicalComplaint[] = [
       caption: '前回から体重や体調に変化があったときは、その経過も一緒に聞きます。',
     },
     patternIds: ['spleen-qi', 'spleen-yang', 'damp', 'liver-qi'], lectureId: 'lecture-diagnosis-8', sourceKeys: ['terminology'],
+    patternExamples: {
+      'spleen-qi': '食後に胃が重くなる、眠くなるといった変化と、便の硬さや回数を聞きます。食欲の低下がいつからかも分けて記録します。',
+      'spleen-yang': 'おなかが冷える時間帯と、温めると胃の重さや便の様子が変わるかを聞きます。冷えの訴えだけでは候補を決めません。',
+      damp: '食後に胃が重く感じる時間帯と、舌苔の厚さやねばつきを確かめます。便の変化が出る時期とも照らし合わせます。',
+      'liver-qi': '緊張した日とそうでない日で、胃の張りや痛みがどう変わるかを聞きます。げっぷやため息が増える日と重なるかも別に記録します。',
+    },
   },
   {
     slug: 'fatigue', title: '疲労・倦怠感',
@@ -232,6 +242,12 @@ export const CLINICAL_COMPLAINTS: ClinicalComplaint[] = [
       caption: '睡眠や食欲の変化、受診の結果、施術後に困ったことも次回の記録に添えます。',
     },
     patternIds: ['spleen-qi', 'spleen-yang', 'damp', 'yin'], lectureId: 'lecture-diagnosis-8', sourceKeys: ['fatigue', 'terminology'],
+    patternExamples: {
+      'spleen-qi': '食後に疲れが強くなるか、便が軟らかい日と重なるかを聞きます。動いたときの息切れは別に分けて記録します。',
+      'spleen-yang': '疲れに加えて、おなかや手足の冷えがあるか、温めると楽になるかを聞きます。便の変化が出た時期とも照らし合わせます。',
+      damp: '体が重だるく感じる時間帯と、休んだあとの変化を聞きます。舌苔の厚さや、食後の不快感があるかも確かめます。',
+      yin: '疲れと一緒に、口の乾き、夜のほてりや寝汗があるかを聞きます。眠りの記録と照らし合わせ、乾きの訴えだけで候補を決めません。',
+    },
   },
 ];
 

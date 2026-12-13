@@ -68,7 +68,7 @@ export const TOOL_ITEMS: readonly ToolItem[] = [
     id: "me-onkyu-kit",
     name: "目温灸キット（目温灸セット）",
     category: "機器",
-    maker: "",
+    maker: "トワテック",
     summary: "目元を温める温灸器。試したい人は多かったが、手間が大きく今は使っていない。",
     meta: ["使用期間：3年"],
     sections: [
@@ -556,7 +556,7 @@ export const TOOL_ITEMS: readonly ToolItem[] = [
     image: "/images/tools/face-mat-daiza.jpg",
     name: "フェイスマット台座",
     category: "院内設備・消耗品",
-    maker: "",
+    maker: "メディカルブック",
     summary: "顔穴のないベッドでもうつ伏せで施術できるようにした必需品。",
     sections: [
       {

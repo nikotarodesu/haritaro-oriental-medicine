@@ -100,9 +100,9 @@ export default function KikeiQuizSection({ vessel, standalone = false }: Props) 
   };
 
   return (
-    <div id="kikei-quiz" className="scroll-mt-28 kikei-quiz bg-white dark:bg-[#17212A] rounded-2xl border border-[#E5DEC9] dark:border-[#2A3B4A] p-5 sm:p-6 shadow-sm space-y-4">
+    <div id="kikei-quiz" className="scroll-mt-28 kikei-quiz bg-white dark:bg-[#17212A] rounded-2xl border border-linen  p-5 sm:p-6 shadow-sm space-y-4">
       {/* ヘッダー */}
-      <div className="flex items-center justify-between border-b border-[#E5DEC9] dark:border-[#2A3B4A] pb-3">
+      <div className="flex items-center justify-between border-b border-linen  pb-3">
         <div className="flex items-center gap-2">
           <Sparkles className="w-4 h-4 text-[#B86924]" />
           <Title className={"font-serif font-bold " + (standalone ? "text-2xl sm:text-3xl" : "text-base sm:text-lg")}>
@@ -114,8 +114,8 @@ export default function KikeiQuizSection({ vessel, standalone = false }: Props) 
       {!isFinished ? (
         <div className="space-y-4 pt-1">
           {/* 進捗と現在スコア */}
-          <div className="flex items-center justify-between text-xs text-[#737C77] dark:text-[#8899A6]">
-            <span className="font-bold text-[#1E3D34] dark:text-[#74BA9E]">
+          <div className="flex items-center justify-between text-xs text-fog ">
+            <span className="font-bold text-pine ">
               第{currentIdx + 1}問 ／ 全{questions.length}問
             </span>
             <span className="font-medium">
@@ -124,8 +124,8 @@ export default function KikeiQuizSection({ vessel, standalone = false }: Props) 
           </div>
 
           {/* 問題文 */}
-          <div className="p-3.5 rounded-xl bg-[#FAF8F5] dark:bg-[#121920] border border-[#E5DEC9]/80 dark:border-[#2A3B4A]/80">
-            <p key={quizSeed + "-" + currentIdx} tabIndex={-1} ref={currentIdx > 0 || quizSeed > 0 ? focusHeading : undefined} className="scroll-mt-28 quiz-result font-bold text-sm sm:text-base text-[#232826] dark:text-[#FAF8F5] leading-relaxed">
+          <div className="p-3.5 rounded-xl bg-paper  border border-[#E5DEC9]/80 dark:border-[#2A3B4A]/80">
+            <p key={quizSeed + "-" + currentIdx} tabIndex={-1} ref={currentIdx > 0 || quizSeed > 0 ? focusHeading : undefined} className="scroll-mt-28 quiz-result font-bold text-sm sm:text-base text-coal  leading-relaxed">
               {currentQ.question}
             </p>
           </div>
@@ -134,7 +134,7 @@ export default function KikeiQuizSection({ vessel, standalone = false }: Props) 
           <div className="space-y-2.5 pt-1">
             {currentQ.options.map((opt, idx) => {
               const isChosen = selectedOpt === idx;
-              let btnStyle = "bg-white dark:bg-[#141C24] border-[#E5DEC9] dark:border-[#2A3B4A] hover:border-[#1E3D34] dark:hover:border-[#74BA9E] text-[#232826] dark:text-[#FAF8F5]";
+              let btnStyle = "bg-white dark:bg-[#141C24] border-linen  hover:border-[#1E3D34] dark:hover:border-[#74BA9E] text-coal ";
 
               if (showAnswer) {
                 if (opt.isCorrect) {
@@ -234,13 +234,13 @@ export default function KikeiQuizSection({ vessel, standalone = false }: Props) 
             className={`w-14 h-14 rounded-2xl flex items-center justify-center mx-auto shadow-xs ${
               score === questions.length
                 ? "bg-emerald-100 text-emerald-700 dark:bg-emerald-950/60 dark:text-emerald-300"
-                : "bg-[#FCF4EB] text-[#B86924] dark:bg-[#2A1E14] dark:text-[#E6C387]"
+                : "bg-[#FCF4EB] text-ochre dark:bg-[#2A1E14] "
             }`}
           >
             <Award className="w-7 h-7" />
           </div>
           <div className="space-y-1.5">
-            <FeedbackHeading tabIndex={-1} ref={focusHeading} className="scroll-mt-28 font-serif text-lg sm:text-xl font-bold text-[#232826] dark:text-[#FAF8F5]">
+            <FeedbackHeading tabIndex={-1} ref={focusHeading} className="scroll-mt-28 font-serif text-lg sm:text-xl font-bold text-coal ">
               {questions.length}問中{score}問正解
             </FeedbackHeading>
           </div>

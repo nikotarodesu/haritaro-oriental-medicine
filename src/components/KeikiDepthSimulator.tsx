@@ -815,15 +815,15 @@ export default function KeikiDepthSimulator() {
   return (
     <div className="space-y-8">
       {/* 1. 経絡切り替えセレクター */}
-      <div className="bg-white dark:bg-[#17212A] rounded-2xl border border-[#E5DEC9] dark:border-[#2A3B4A] p-4 sm:p-6 shadow-sm">
+      <div className="bg-white dark:bg-[#17212A] rounded-2xl border border-linen  p-4 sm:p-6 shadow-sm">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
           <div className="flex items-center gap-2">
-            <Compass className="w-4 h-4 text-[#1E3D34] dark:text-[#74BA9E]" />
-            <h3 className="text-sm sm:text-base font-bold text-[#232826] dark:text-[#FAF8F5]">
+            <Compass className="w-4 h-4 text-pine " />
+            <h3 className="text-sm sm:text-base font-bold text-coal ">
               観察する経絡を選択（手足・陰陽）
             </h3>
           </div>
-          <span className="text-xs text-[#737C77] dark:text-[#8899A6]">
+          <span className="text-xs text-fog ">
             全6代表経脈 完備（手足の出流注入モデル）
           </span>
         </div>
@@ -837,8 +837,8 @@ export default function KeikiDepthSimulator() {
                 onClick={() => setSelectedMeridianId(m.id)}
                 className={`flex flex-col items-start p-3 rounded-xl border text-left transition-all relative ${
                   isSelected
-                    ? "bg-[#FAF8F5] dark:bg-[#1E2B37] border-[#1E3D34] dark:border-[#74BA9E] shadow-sm ring-1 ring-[#1E3D34] dark:ring-[#74BA9E]"
-                    : "bg-white dark:bg-[#121920] border-[#E5DEC9] dark:border-[#2A3B4A] hover:border-[#C5DED4] dark:hover:border-[#385060]"
+                    ? "bg-paper dark:bg-[#1E2B37] border-[#1E3D34] dark:border-[#74BA9E] shadow-sm ring-1 ring-[#1E3D34] dark:ring-[#74BA9E]"
+                    : "bg-white  border-linen  hover:border-[#C5DED4] dark:hover:border-[#385060]"
                 }`}
               >
                 <div className="flex items-center justify-between w-full mb-1">
@@ -855,10 +855,10 @@ export default function KeikiDepthSimulator() {
                     <div className="w-2 h-2 rounded-full bg-[#1E3D34] dark:bg-[#74BA9E]" />
                   )}
                 </div>
-                <span className="text-xs sm:text-sm font-bold text-[#232826] dark:text-[#FAF8F5] line-clamp-1">
+                <span className="text-xs sm:text-sm font-bold text-coal  line-clamp-1">
                   {m.shortName}
                 </span>
-                <span className="text-[10px] text-[#737C77] dark:text-[#8899A6] line-clamp-1 mt-0.5">
+                <span className="text-[10px] text-fog  line-clamp-1 mt-0.5">
                   {m.organ}
                 </span>
               </button>
@@ -867,7 +867,7 @@ export default function KeikiDepthSimulator() {
         </div>
 
         {meridian.yuanPointNotice && (
-          <div className="mt-3 p-2.5 rounded-lg bg-[#FAF8F5] dark:bg-[#121920] border border-[#E5DEC9] dark:border-[#2A3B4A] flex items-center gap-2 text-xs text-[#59615D] dark:text-[#A0B0BC]">
+          <div className="mt-3 p-2.5 rounded-lg bg-paper  border border-linen  flex items-center gap-2 text-xs text-[#59615D] dark:text-[#A0B0BC]">
             <Info className="w-4 h-4 text-[#B86924] shrink-0" />
             <span>{meridian.yuanPointNotice}</span>
           </div>
@@ -875,22 +875,22 @@ export default function KeikiDepthSimulator() {
       </div>
 
       {/* 2. 動的ビジュアル・水流アニメーション & スライダーキャンバス */}
-      <div className="bg-white dark:bg-[#17212A] rounded-2xl border border-[#E5DEC9] dark:border-[#2A3B4A] p-4 sm:p-8 shadow-sm space-y-6">
+      <div className="bg-white dark:bg-[#17212A] rounded-2xl border border-linen  p-4 sm:p-8 shadow-sm space-y-6">
         {/* ビジュアルヘッダー */}
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-[#E5DEC9] dark:border-[#2A3B4A] pb-4">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-linen  pb-4">
           <div>
-            <div className="inline-flex items-center gap-2 px-2.5 py-1 rounded-full bg-[#EBF3EF] dark:bg-[#182823] text-[#1E3D34] dark:text-[#74BA9E] text-xs font-bold mb-1">
+            <div className="inline-flex items-center gap-2 px-2.5 py-1 rounded-full bg-[#EBF3EF] dark:bg-[#182823] text-pine  text-xs font-bold mb-1">
               <Waves className="w-3.5 h-3.5" />
               <span>『難経』六十八難 経気水流モデル</span>
             </div>
-            <h3 className="text-xl sm:text-2xl font-serif font-bold text-[#232826] dark:text-[#FAF8F5]">
+            <h3 className="text-xl sm:text-2xl font-serif font-bold text-coal ">
               {meridian.name}（{meridian.limb}の{meridian.yinYang}経）
             </h3>
           </div>
 
-          <div className="flex items-center gap-2 bg-[#FAF8F5] dark:bg-[#121920] px-4 py-2 rounded-xl border border-[#E5DEC9] dark:border-[#2A3B4A]">
-            <span className="text-xs text-[#737C77] dark:text-[#8899A6]">現在の深度：</span>
-            <span className="text-base font-bold text-[#1E3D34] dark:text-[#74BA9E]">
+          <div className="flex items-center gap-2 bg-paper  px-4 py-2 rounded-xl border border-linen ">
+            <span className="text-xs text-fog ">現在の深度：</span>
+            <span className="text-base font-bold text-pine ">
               {getShuBadge(currentLevel).name}（{currentPoint.flowKanji}）
             </span>
             <span className="text-xs px-2 py-0.5 rounded bg-[#E6C387] text-[#1E3D34] font-bold">
@@ -900,7 +900,7 @@ export default function KeikiDepthSimulator() {
         </div>
 
         {/* 動的SVGビジュアル（水流と手足の経絡パス） */}
-        <div className="relative rounded-2xl bg-gradient-to-b from-[#FAF8F5] to-[#F2EDE4] dark:from-[#10161C] dark:to-[#17212A] border border-[#E5DEC9] dark:border-[#2A3B4A] p-4 sm:p-6 overflow-hidden">
+        <div className="relative rounded-2xl bg-gradient-to-b from-[#FAF8F5] to-[#F2EDE4] dark:from-[#10161C] dark:to-[#17212A] border border-linen  p-4 sm:p-6 overflow-hidden">
           {/* 背景のグリッドと波紋装飾 */}
           <div className="absolute inset-0 opacity-10 pointer-events-none bg-[radial-gradient(#1E3D34_1px,transparent_1px)] dark:bg-[radial-gradient(#74BA9E_1px,transparent_1px)] [background-size:16px_16px]" />
 
@@ -1090,11 +1090,11 @@ export default function KeikiDepthSimulator() {
           </div>
 
           {/* 指先 ➜ 肘膝の方向ガイド */}
-          <div className="flex items-center justify-between text-xs font-semibold text-[#737C77] dark:text-[#8899A6] pt-2 px-2 border-t border-[#E5DEC9]/60 dark:border-[#2A3B4A]/60">
+          <div className="flex items-center justify-between text-xs font-semibold text-fog  pt-2 px-2 border-t border-[#E5DEC9]/60 dark:border-[#2A3B4A]/60">
             <span className="flex items-center gap-1">
               <span>👈 指先・足趾の先端（末梢）</span>
             </span>
-            <span className="text-[11px] text-[#B86924] dark:text-[#E6C387]">
+            <span className="text-[11px] text-ochre ">
               経気深度：浅層（1mm） ➜ ➜ ➜ 深部大動脈・神経幹（20mm）
             </span>
             <span className="flex items-center gap-1">
@@ -1108,12 +1108,12 @@ export default function KeikiDepthSimulator() {
           <div className="flex items-center justify-between">
             <label
               htmlFor="depth-slider"
-              className="text-xs sm:text-sm font-bold text-[#232826] dark:text-[#FAF8F5] flex items-center gap-2"
+              className="text-xs sm:text-sm font-bold text-coal  flex items-center gap-2"
             >
-              <Activity className="w-4 h-4 text-[#1E3D34] dark:text-[#74BA9E]" />
+              <Activity className="w-4 h-4 text-pine " />
               <span>経気深度スライダーを動かして深さを体感：</span>
             </label>
-            <span className="text-xs font-bold text-[#B86924] dark:text-[#E6C387]">
+            <span className="text-xs font-bold text-ochre ">
               STEP {currentLevel} / 5
             </span>
           </div>
@@ -1139,12 +1139,12 @@ export default function KeikiDepthSimulator() {
                     onClick={() => setCurrentLevel(p.level)}
                     className={`flex flex-col items-center transition-all ${
                       isSelected
-                        ? "text-[#1E3D34] dark:text-[#74BA9E] scale-110 font-black"
+                        ? "text-pine  scale-110 font-black"
                         : "hover:text-[#232826] dark:hover:text-[#FAF8F5]"
                     }`}
                   >
                     <span className="text-xs sm:text-sm">{p.type}穴</span>
-                    <span className="text-[10px] text-[#737C77] dark:text-[#8899A6]">
+                    <span className="text-[10px] text-fog ">
                       {p.name}
                     </span>
                   </button>
@@ -1156,13 +1156,13 @@ export default function KeikiDepthSimulator() {
       </div>
 
       {/* 3. 病態からの「ワンタップ逆引き」ボタン群 */}
-      <div className="bg-[#FAF8F5] dark:bg-[#121920] rounded-2xl border border-[#E5DEC9] dark:border-[#2A3B4A] p-4 sm:p-6 space-y-3">
+      <div className="bg-paper  rounded-2xl border border-linen  p-4 sm:p-6 space-y-3">
         <div className="flex items-center gap-2">
           <Zap className="w-4 h-4 text-[#B86924]" />
-          <h4 className="text-sm font-bold text-[#232826] dark:text-[#FAF8F5]">
+          <h4 className="text-sm font-bold text-coal ">
             臨床病態からのワンタップ逆引き（難経六十八難の法則）
           </h4>
-          <span className="text-[10px] text-[#737C77] dark:text-[#8899A6] hidden sm:inline">
+          <span className="text-[10px] text-fog  hidden sm:inline">
             ― 症状をクリックすると適切な深度・ツボへ自動連動します ―
           </span>
         </div>
@@ -1178,7 +1178,7 @@ export default function KeikiDepthSimulator() {
                 className={`p-3 rounded-xl border text-left transition-all flex flex-col justify-between ${
                   isCurrent
                     ? "bg-white dark:bg-[#17212A] border-[#1E3D34] dark:border-[#74BA9E] shadow-sm ring-1 ring-[#1E3D34] dark:ring-[#74BA9E]"
-                    : "bg-white/70 dark:bg-[#17212A]/60 border-[#E5DEC9] dark:border-[#2A3B4A] hover:bg-white dark:hover:bg-[#17212A]"
+                    : "bg-white/70 dark:bg-[#17212A]/60 border-linen  hover:bg-white dark:hover:bg-[#17212A]"
                 }`}
               >
                 <div>
@@ -1189,16 +1189,16 @@ export default function KeikiDepthSimulator() {
                     >
                       <IconComponent className="w-3.5 h-3.5" />
                     </div>
-                    <span className="text-[10px] font-bold text-[#737C77] dark:text-[#8899A6]">
+                    <span className="text-[10px] font-bold text-fog ">
                       深度 {preset.shuLevel}
                     </span>
                   </div>
-                  <p className="text-xs font-bold text-[#232826] dark:text-[#FAF8F5] leading-snug">
+                  <p className="text-xs font-bold text-coal  leading-snug">
                     {preset.title}
                   </p>
                 </div>
                 <div className="mt-2 pt-2 border-t border-[#E5DEC9]/50 dark:border-[#2A3B4A]/50 flex items-center justify-between">
-                  <span className="text-[10px] text-[#B86924] dark:text-[#E6C387] font-semibold">
+                  <span className="text-[10px] text-ochre  font-semibold">
                     {preset.sub}
                   </span>
                   <ChevronRight className="w-3 h-3 text-[#737C77]" />
@@ -1210,9 +1210,9 @@ export default function KeikiDepthSimulator() {
       </div>
 
       {/* 4. リアルタイム臨床適応パネル（選択中のツボの徹底深掘り） */}
-      <div className="bg-white dark:bg-[#17212A] rounded-2xl border border-[#E5DEC9] dark:border-[#2A3B4A] p-6 sm:p-8 shadow-sm space-y-6">
+      <div className="bg-white dark:bg-[#17212A] rounded-2xl border border-linen  p-6 sm:p-8 shadow-sm space-y-6">
         {/* ツボ基本情報バナー */}
-        <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-[#E5DEC9] dark:border-[#2A3B4A] pb-6">
+        <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-linen  pb-6">
           <div>
             <div className="flex items-center gap-2 mb-1.5 flex-wrap">
               <span
@@ -1221,7 +1221,7 @@ export default function KeikiDepthSimulator() {
               >
                 {currentPoint.type}穴（{currentPoint.element}行）
               </span>
-              <span className="text-xs font-bold px-2 py-0.5 rounded bg-[#FAF8F5] dark:bg-[#121920] text-[#59615D] dark:text-[#A0B0BC] border border-[#E5DEC9] dark:border-[#2A3B4A]">
+              <span className="text-xs font-bold px-2 py-0.5 rounded bg-paper  text-[#59615D] dark:text-[#A0B0BC] border border-linen ">
                 深度レベル {currentPoint.level}（{currentPoint.flowMetaphor}）
               </span>
               {currentPoint.isYuan && (
@@ -1232,13 +1232,13 @@ export default function KeikiDepthSimulator() {
             </div>
 
             <div className="flex items-baseline gap-3">
-              <h3 className="text-3xl sm:text-4xl font-serif font-bold text-[#232826] dark:text-[#FAF8F5]">
+              <h3 className="text-3xl sm:text-4xl font-serif font-bold text-coal ">
                 {currentPoint.name}
               </h3>
-              <span className="text-sm sm:text-base text-[#737C77] dark:text-[#8899A6]">
+              <span className="text-sm sm:text-base text-fog ">
                 （{currentPoint.reading}）
               </span>
-              <span className="text-xs text-[#1E3D34] dark:text-[#74BA9E] font-semibold">
+              <span className="text-xs text-pine  font-semibold">
                 {meridian.name}
               </span>
             </div>
@@ -1248,12 +1248,12 @@ export default function KeikiDepthSimulator() {
           </div>
 
           {/* 深度メーターカード */}
-          <div className="p-4 rounded-xl bg-[#FAF8F5] dark:bg-[#121920] border border-[#E5DEC9] dark:border-[#2A3B4A] min-w-[240px]">
-            <span className="text-[11px] font-bold text-[#737C77] dark:text-[#8899A6] block mb-1">
+          <div className="p-4 rounded-xl bg-paper  border border-linen  min-w-[240px]">
+            <span className="text-[11px] font-bold text-fog  block mb-1">
               刺鍼の推奨深度 ＆ 手技
             </span>
             <div className="flex items-baseline gap-2 mb-2">
-              <span className="text-xl font-bold text-[#1E3D34] dark:text-[#74BA9E]">
+              <span className="text-xl font-bold text-pine ">
                 {currentPoint.depthLevelMm}
               </span>
             </div>
@@ -1264,20 +1264,20 @@ export default function KeikiDepthSimulator() {
                 style={{ width: `${currentPoint.depthRatio}%` }}
               />
             </div>
-            <span className="text-[10px] text-[#737C77] dark:text-[#8899A6] block mt-1.5">
+            <span className="text-[10px] text-fog  block mt-1.5">
               {currentPoint.depthDescription}
             </span>
           </div>
         </div>
 
         {/* タブナビゲーション */}
-        <div className="flex border-b border-[#E5DEC9] dark:border-[#2A3B4A] gap-2 sm:gap-4 overflow-x-auto">
+        <div className="flex border-b border-linen  gap-2 sm:gap-4 overflow-x-auto">
           <button
             onClick={() => setActiveTab("classic")}
             className={`pb-3 text-xs sm:text-sm font-bold transition-all border-b-2 whitespace-nowrap ${
               activeTab === "classic"
-                ? "border-[#1E3D34] dark:border-[#74BA9E] text-[#1E3D34] dark:text-[#74BA9E]"
-                : "border-transparent text-[#737C77] dark:text-[#8899A6] hover:text-[#232826] dark:hover:text-[#FAF8F5]"
+                ? "border-[#1E3D34] dark:border-[#74BA9E] text-pine "
+                : "border-transparent text-fog  hover:text-[#232826] dark:hover:text-[#FAF8F5]"
             }`}
           >
             ① 『難経』六十八難の主治
@@ -1286,8 +1286,8 @@ export default function KeikiDepthSimulator() {
             onClick={() => setActiveTab("neuro")}
             className={`pb-3 text-xs sm:text-sm font-bold transition-all border-b-2 whitespace-nowrap ${
               activeTab === "neuro"
-                ? "border-[#1E3D34] dark:border-[#74BA9E] text-[#1E3D34] dark:text-[#74BA9E]"
-                : "border-transparent text-[#737C77] dark:text-[#8899A6] hover:text-[#232826] dark:hover:text-[#FAF8F5]"
+                ? "border-[#1E3D34] dark:border-[#74BA9E] text-pine "
+                : "border-transparent text-fog  hover:text-[#232826] dark:hover:text-[#FAF8F5]"
             }`}
           >
             ② 現代神経科学的メカニズム
@@ -1296,8 +1296,8 @@ export default function KeikiDepthSimulator() {
             onClick={() => setActiveTab("depth")}
             className={`pb-3 text-xs sm:text-sm font-bold transition-all border-b-2 whitespace-nowrap ${
               activeTab === "depth"
-                ? "border-[#1E3D34] dark:border-[#74BA9E] text-[#1E3D34] dark:text-[#74BA9E]"
-                : "border-transparent text-[#737C77] dark:text-[#8899A6] hover:text-[#232826] dark:hover:text-[#FAF8F5]"
+                ? "border-[#1E3D34] dark:border-[#74BA9E] text-pine "
+                : "border-transparent text-fog  hover:text-[#232826] dark:hover:text-[#FAF8F5]"
             }`}
           >
             ③ 臨床実践の極意（要穴の活かし方）
@@ -1308,12 +1308,12 @@ export default function KeikiDepthSimulator() {
         <div className="pt-2 animate-fadeIn">
           {activeTab === "classic" && (
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-              <div className="p-5 rounded-2xl bg-[#FAF8F5] dark:bg-[#121920] border border-[#E5DEC9] dark:border-[#2A3B4A] space-y-3">
-                <div className="inline-flex items-center gap-2 text-xs font-bold text-[#B86924] dark:text-[#E6C387]">
+              <div className="p-5 rounded-2xl bg-paper  border border-linen  space-y-3">
+                <div className="inline-flex items-center gap-2 text-xs font-bold text-ochre ">
                   <Sparkles className="w-3.5 h-3.5" />
                   <span>古典原文の法則</span>
                 </div>
-                <h4 className="text-xl font-serif font-bold text-[#232826] dark:text-[#FAF8F5]">
+                <h4 className="text-xl font-serif font-bold text-coal ">
                   {currentPoint.nankeiClassic}
                 </h4>
                 <p className="text-xs sm:text-sm text-[#59615D] dark:text-[#A0B0BC] leading-relaxed">
@@ -1321,12 +1321,12 @@ export default function KeikiDepthSimulator() {
                 </p>
               </div>
 
-              <div className="p-5 rounded-2xl bg-[#FAF8F5] dark:bg-[#121920] border border-[#E5DEC9] dark:border-[#2A3B4A] space-y-3">
-                <div className="inline-flex items-center gap-2 text-xs font-bold text-[#1E3D34] dark:text-[#74BA9E]">
+              <div className="p-5 rounded-2xl bg-paper  border border-linen  space-y-3">
+                <div className="inline-flex items-center gap-2 text-xs font-bold text-pine ">
                   <CheckCircle2 className="w-3.5 h-3.5" />
                   <span>水流ダイナミクスの意味</span>
                 </div>
-                <h4 className="text-base font-bold text-[#232826] dark:text-[#FAF8F5]">
+                <h4 className="text-base font-bold text-coal ">
                   {currentPoint.flowMetaphor}
                 </h4>
                 <p className="text-xs sm:text-sm text-[#59615D] dark:text-[#A0B0BC] leading-relaxed">
@@ -1338,18 +1338,18 @@ export default function KeikiDepthSimulator() {
           )}
 
           {activeTab === "neuro" && (
-            <div className="p-5 rounded-2xl bg-[#FAF8F5] dark:bg-[#121920] border border-[#E5DEC9] dark:border-[#2A3B4A] space-y-3">
+            <div className="p-5 rounded-2xl bg-paper  border border-linen  space-y-3">
               <div className="inline-flex items-center gap-2 text-xs font-bold text-[#2563EB]">
                 <Activity className="w-3.5 h-3.5" />
                 <span>受容器密度と反射弓の生理学</span>
               </div>
-              <h4 className="text-base sm:text-lg font-bold text-[#232826] dark:text-[#FAF8F5]">
+              <h4 className="text-base sm:text-lg font-bold text-coal ">
                 現代医学から見た「{currentPoint.type}穴」の作用機序
               </h4>
               <p className="text-xs sm:text-sm text-[#59615D] dark:text-[#A0B0BC] leading-relaxed">
                 {currentPoint.neuroPhysiology}
               </p>
-              <div className="mt-3 pt-3 border-t border-[#E5DEC9] dark:border-[#2A3B4A] text-xs text-[#737C77] dark:text-[#8899A6]">
+              <div className="mt-3 pt-3 border-t border-linen  text-xs text-fog ">
                 💡 <strong>生理学的対応関係：</strong>
                 {currentPoint.level === 1 && " 指先・足先の皮膚受容器（Aβ・Aδ線維）の高密度刺激による交感神経・中枢覚醒の駆動。"}
                 {currentPoint.level === 2 && " 皮下組織における微小血管拡張抑制と局所軸索反射による速効性の抗炎症。"}
@@ -1361,18 +1361,18 @@ export default function KeikiDepthSimulator() {
           )}
 
           {activeTab === "depth" && (
-            <div className="p-5 rounded-2xl bg-[#FAF8F5] dark:bg-[#121920] border border-[#E5DEC9] dark:border-[#2A3B4A] space-y-3">
+            <div className="p-5 rounded-2xl bg-paper  border border-linen  space-y-3">
               <div className="inline-flex items-center gap-2 text-xs font-bold text-[#B86924]">
                 <Stethoscope className="w-3.5 h-3.5" />
                 <span>臨床実践のワンポイントアドバイス</span>
               </div>
-              <h4 className="text-base sm:text-lg font-bold text-[#232826] dark:text-[#FAF8F5]">
+              <h4 className="text-base sm:text-lg font-bold text-coal ">
                 {currentPoint.name}（{currentPoint.type}穴）を臨床で最も効かせる勘所
               </h4>
               <p className="text-xs sm:text-sm text-[#59615D] dark:text-[#A0B0BC] leading-relaxed">
                 {currentPoint.clinicalAdvice}
               </p>
-              <div className="p-3 rounded-xl bg-white dark:bg-[#17212A] border border-[#E5DEC9] dark:border-[#2A3B4A] text-xs text-[#59615D] dark:text-[#A0B0BC]">
+              <div className="p-3 rounded-xl bg-white dark:bg-[#17212A] border border-linen  text-xs text-[#59615D] dark:text-[#A0B0BC]">
                 <strong>深浅の原則：</strong> 病が表にあれば浅く刺し（井穴・滎穴）、病が深部内臓にあれば深く刺入する（経穴・合穴）。
                 深度を誤ると「浅刺すべき熱証に深刺して気を散らす」「深刺すべき内臓病に浅刺して刺激が届かない」という臨床ミスにつながるため、この五輸穴水流モデルが極めて重要となります。
               </div>

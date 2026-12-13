@@ -252,8 +252,12 @@
 .platform-hero-tools .platform-search button {
   align-self: stretch;
   border-radius: 0;
-  background: var(--cover-ink);
-  color: var(--cover-paper);
+  background: var(--action-bg);
+  color: var(--action-text);
+}
+
+.platform-hero-tools .platform-search button:hover {
+  background: var(--action-hover);
 }
 
 .platform-general-guide {

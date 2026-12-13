@@ -157,15 +157,15 @@ export default function QiBloodClinicalFlow({ onNextLecture }: Props) {
   const currentCase = FLOW_CASES.find((c) => c.id === selectedCaseId)!;
 
   return (
-    <figure className="my-8 bg-[#FFFFFF] dark:bg-[#17212A] rounded-3xl border border-[#E5DEC9] dark:border-[#2A3B4A] p-6 sm:p-8 shadow-sm transition-colors overflow-hidden">
+    <figure className="my-8 bg-snow  rounded-3xl border border-linen  p-6 sm:p-8 shadow-sm transition-colors overflow-hidden">
       {/* ヘッダー */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-[#F2ECE0] dark:border-[#22303D] pb-4 mb-6">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-linen-pale  pb-4 mb-6">
         <div>
-          <span className="text-[11px] font-bold text-[#1E3D34] dark:text-[#74BA9E] uppercase tracking-wider flex items-center gap-1.5">
-            <Sparkles className="w-3.5 h-3.5 text-[#B86924] dark:text-[#E6C387]" />
+          <span className="text-[11px] font-bold text-pine  uppercase tracking-wider flex items-center gap-1.5">
+            <Sparkles className="w-3.5 h-3.5 text-ochre " />
             <span>画像解説⑤：気血水・臓腑・治則の用語を比較する学習フロー</span>
           </span>
-          <h4 className="font-serif font-bold text-lg sm:text-xl text-[#232826] dark:text-[#FAF8F5] mt-1">
+          <h4 className="font-serif font-bold text-lg sm:text-xl text-coal  mt-1">
             所見と解釈を分け、候補と不足情報を整理する
           </h4>
         </div>
@@ -184,8 +184,8 @@ export default function QiBloodClinicalFlow({ onNextLecture }: Props) {
               onClick={() => setSelectedCaseId(fc.id)}
               className={`p-3 rounded-2xl text-left border transition-all ${
                 isSelected
-                  ? "bg-white dark:bg-[#121920] shadow-sm border-2 ring-1 ring-offset-1"
-                  : "bg-[#FAF8F5] dark:bg-[#121920] border-[#E8E1D1] dark:border-[#22303D] opacity-80 hover:opacity-100"
+                  ? "bg-white  shadow-sm border-2 ring-1 ring-offset-1"
+                  : "bg-paper  border-linen-soft  opacity-80 hover:opacity-100"
               }`}
               style={{
                 borderColor: isSelected ? fc.attributeColor : undefined,
@@ -200,7 +200,7 @@ export default function QiBloodClinicalFlow({ onNextLecture }: Props) {
                   {fc.category}を比べる例
                 </span>
               </div>
-              <div className="font-bold text-xs text-[#232826] dark:text-[#FAF8F5] line-clamp-1">
+              <div className="font-bold text-xs text-coal  line-clamp-1">
                 {fc.symptomTitle}
               </div>
             </button>
@@ -209,21 +209,21 @@ export default function QiBloodClinicalFlow({ onNextLecture }: Props) {
       </div>
 
       {/* 臨床推論の多段階フロー（4ステップ展開） */}
-      <div className="bg-[#FAF8F5] dark:bg-[#121920] rounded-2xl border border-[#E8E1D1] dark:border-[#22303D] p-5 sm:p-6 mb-6">
+      <div className="bg-paper  rounded-2xl border border-linen-soft  p-5 sm:p-6 mb-6">
         <div className="flex items-center gap-2 mb-5">
-          <Stethoscope className="w-4 h-4 text-[#1E3D34] dark:text-[#74BA9E]" />
-          <h5 className="font-bold text-sm sm:text-base text-[#232826] dark:text-[#FAF8F5]">
+          <Stethoscope className="w-4 h-4 text-pine " />
+          <h5 className="font-bold text-sm sm:text-base text-coal ">
             学習の4ステップ：{currentCase.symptomTitle}
           </h5>
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-4 gap-3 relative">
           {/* STEP 1: 伝統分類の候補 */}
-          <div className="bg-white dark:bg-[#17212A] rounded-xl p-4 border border-[#E5DEC9] dark:border-[#2A3B4A] relative">
-            <div className="text-[10px] font-mono font-bold text-[#8C9691] dark:text-[#64748B] mb-1">
+          <div className="bg-white dark:bg-[#17212A] rounded-xl p-4 border border-linen  relative">
+            <div className="text-[10px] font-mono font-bold text-ash  mb-1">
               STEP 01
             </div>
-            <div className="text-xs font-bold text-[#1E3D34] dark:text-[#74BA9E] mb-2">
+            <div className="text-xs font-bold text-pine  mb-2">
               {currentCase.step1.label}
             </div>
             <div
@@ -238,14 +238,14 @@ export default function QiBloodClinicalFlow({ onNextLecture }: Props) {
           </div>
 
           {/* STEP 2: 候補の比較と不足情報 */}
-          <div className="bg-white dark:bg-[#17212A] rounded-xl p-4 border border-[#E5DEC9] dark:border-[#2A3B4A] relative">
-            <div className="text-[10px] font-mono font-bold text-[#8C9691] dark:text-[#64748B] mb-1">
+          <div className="bg-white dark:bg-[#17212A] rounded-xl p-4 border border-linen  relative">
+            <div className="text-[10px] font-mono font-bold text-ash  mb-1">
               STEP 02
             </div>
-            <div className="text-xs font-bold text-[#1E3D34] dark:text-[#74BA9E] mb-2">
+            <div className="text-xs font-bold text-pine  mb-2">
               {currentCase.step2.label}
             </div>
-            <div className="text-base font-bold text-[#232826] dark:text-[#FAF8F5] mb-1">
+            <div className="text-base font-bold text-coal  mb-1">
               【{currentCase.step2.targetOrgan}】
             </div>
             <div className="text-[11px] text-[#59615D] dark:text-[#96A6B2]">
@@ -254,30 +254,30 @@ export default function QiBloodClinicalFlow({ onNextLecture }: Props) {
           </div>
 
           {/* STEP 3: 治則・治法 */}
-          <div className="bg-white dark:bg-[#17212A] rounded-xl p-4 border border-[#E5DEC9] dark:border-[#2A3B4A] relative">
-            <div className="text-[10px] font-mono font-bold text-[#8C9691] dark:text-[#64748B] mb-1">
+          <div className="bg-white dark:bg-[#17212A] rounded-xl p-4 border border-linen  relative">
+            <div className="text-[10px] font-mono font-bold text-ash  mb-1">
               STEP 03
             </div>
-            <div className="text-xs font-bold text-[#1E3D34] dark:text-[#74BA9E] mb-2">
+            <div className="text-xs font-bold text-pine  mb-2">
               {currentCase.step3.label}
             </div>
-            <div className="text-base font-bold text-[#1E3D34] dark:text-[#74BA9E] mb-1">
+            <div className="text-base font-bold text-pine  mb-1">
               {currentCase.step3.principle}
             </div>
-            <div className="text-[11px] font-medium text-[#B86924] dark:text-[#E6C387]">
+            <div className="text-[11px] font-medium text-ochre ">
               分類：{currentCase.step3.method}
             </div>
           </div>
 
           {/* STEP 4: 用語の学習例 */}
-          <div className="bg-white dark:bg-[#17212A] rounded-xl p-4 border border-[#E5DEC9] dark:border-[#2A3B4A]">
-            <div className="text-[10px] font-mono font-bold text-[#8C9691] dark:text-[#64748B] mb-1">
+          <div className="bg-white dark:bg-[#17212A] rounded-xl p-4 border border-linen ">
+            <div className="text-[10px] font-mono font-bold text-ash  mb-1">
               STEP 04
             </div>
-            <div className="text-xs font-bold text-[#1E3D34] dark:text-[#74BA9E] mb-2">
+            <div className="text-xs font-bold text-pine  mb-2">
               {currentCase.step4.label}
             </div>
-            <div className="text-xs font-bold text-[#232826] dark:text-[#FAF8F5] mb-1">
+            <div className="text-xs font-bold text-coal  mb-1">
               方剤名の例：{currentCase.step4.herbalFormula}
             </div>
             <div className="text-[11px] text-[#59615D] dark:text-[#96A6B2]">
@@ -287,8 +287,8 @@ export default function QiBloodClinicalFlow({ onNextLecture }: Props) {
         </div>
 
         {/* 学習モデルの解釈範囲 */}
-        <div className="mt-4 p-3.5 rounded-xl bg-white dark:bg-[#17212A] border border-[#E5DEC9] dark:border-[#2A3B4A] flex items-start gap-2.5">
-          <CheckCircle2 className="w-4 h-4 text-[#1E3D34] dark:text-[#74BA9E] shrink-0 mt-0.5" />
+        <div className="mt-4 p-3.5 rounded-xl bg-white dark:bg-[#17212A] border border-linen  flex items-start gap-2.5">
+          <CheckCircle2 className="w-4 h-4 text-pine  shrink-0 mt-0.5" />
           <p className="text-xs text-[#3E4541] dark:text-[#CBD5E1] leading-relaxed">
             <span className="font-bold">解釈の限界：</span>
             {currentCase.step4.rationale}

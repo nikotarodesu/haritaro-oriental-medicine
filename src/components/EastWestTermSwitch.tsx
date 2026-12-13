@@ -212,12 +212,12 @@ export default function EastWestTermSwitch({
       {/* 上部ヘッダー：用語名 ＋ 東西切り替えスイッチ */}
       <div className="bg-[#FAF8F5] dark:bg-[#1A2632] px-4 sm:px-5 py-3 border-b border-[#EFE9DD] dark:border-[#243342] flex flex-wrap items-center justify-between gap-3">
         <div className="flex items-center gap-2.5">
-          <div className="w-6 h-6 rounded-lg bg-[#EBF3EF] dark:bg-[#1E332B] flex items-center justify-center text-[#1E3D34] dark:text-[#74BA9E]">
+          <div className="w-6 h-6 rounded-lg bg-[#EBF3EF] dark:bg-[#1E332B] flex items-center justify-center text-pine ">
             <ArrowRightLeft className="w-3.5 h-3.5" />
           </div>
           <div>
             <div className="flex items-center gap-2">
-              <span className="font-serif font-bold text-sm sm:text-base text-[#232826] dark:text-[#FAF8F5]">
+              <span className="font-serif font-bold text-sm sm:text-base text-coal ">
                 {displayTerm}
               </span>
               {displayReading && (
@@ -226,7 +226,7 @@ export default function EastWestTermSwitch({
                 </span>
               )}
             </div>
-            <span className="text-[10px] text-[#B86924] dark:text-[#E6C387] font-medium block">
+            <span className="text-[10px] text-ochre  font-medium block">
               {displayCategory}
             </span>
           </div>
@@ -269,8 +269,8 @@ export default function EastWestTermSwitch({
         {activeMode === "oriental" ? (
           /* 東洋医学の視点 */
           <div className="space-y-3.5 animate-fadeIn">
-            <div className="flex items-center justify-between gap-2 border-b border-[#F2ECE0] dark:border-[#22303D] pb-2">
-              <span className="inline-flex items-center gap-1.5 text-xs font-bold text-[#1E3D34] dark:text-[#74BA9E]">
+            <div className="flex items-center justify-between gap-2 border-b border-linen-pale  pb-2">
+              <span className="inline-flex items-center gap-1.5 text-xs font-bold text-pine ">
                 <span className="w-2 h-2 rounded-full bg-[#1E3D34] dark:bg-[#74BA9E]" />
                 {oriental.badge}
               </span>
@@ -306,10 +306,10 @@ export default function EastWestTermSwitch({
             {/* 方剤・配穴 */}
             {oriental.treatment && (
               <div className="p-2.5 rounded-xl bg-[#FAF8F5] dark:bg-[#1A2632] border border-[#EFE9DD] dark:border-[#243342] text-xs flex items-start gap-2">
-                <span className="font-bold text-[#B86924] dark:text-[#E6C387] shrink-0">
+                <span className="font-bold text-ochre  shrink-0">
                   【主方・要穴】
                 </span>
-                <span className="text-[#404743] dark:text-[#C5D2DB] leading-snug">
+                <span className="text-moss  leading-snug">
                   {oriental.treatment}
                 </span>
               </div>
@@ -318,7 +318,7 @@ export default function EastWestTermSwitch({
         ) : (
           /* 西洋医学の視点 */
           <div className="space-y-3.5 animate-fadeIn">
-            <div className="flex items-center justify-between gap-2 border-b border-[#F2ECE0] dark:border-[#22303D] pb-2">
+            <div className="flex items-center justify-between gap-2 border-b border-linen-pale  pb-2">
               <span className="inline-flex items-center gap-1.5 text-xs font-bold text-[#1E2D3D] dark:text-[#7BAAD8]">
                 <span className="w-2 h-2 rounded-full bg-[#1E2D3D] dark:bg-[#7BAAD8]" />
                 {western.badge}
@@ -358,7 +358,7 @@ export default function EastWestTermSwitch({
                 <span className="font-bold text-[#1E2D3D] dark:text-[#7BAAD8] shrink-0">
                   【検査・標準治療】
                 </span>
-                <span className="text-[#404743] dark:text-[#C5D2DB] leading-snug">
+                <span className="text-moss  leading-snug">
                   {western.treatment}
                 </span>
               </div>
@@ -368,10 +368,10 @@ export default function EastWestTermSwitch({
 
         {/* 相補の視点（東西をつなぐ気づきフッター） */}
         {synergy && (
-          <div className="pt-2 border-t border-[#F2ECE0] dark:border-[#22303D] flex items-start gap-2 text-xs text-[#59615D] dark:text-[#96A6B2] leading-relaxed">
-            <Sparkles className="w-3.5 h-3.5 text-[#B86924] dark:text-[#E6C387] shrink-0 mt-0.5" />
+          <div className="pt-2 border-t border-linen-pale  flex items-start gap-2 text-xs text-[#59615D] dark:text-[#96A6B2] leading-relaxed">
+            <Sparkles className="w-3.5 h-3.5 text-ochre  shrink-0 mt-0.5" />
             <div>
-              <span className="font-bold text-[#232826] dark:text-[#FAF8F5] mr-1">
+              <span className="font-bold text-coal  mr-1">
                 相補の知恵：
               </span>
               <span>{synergy}</span>

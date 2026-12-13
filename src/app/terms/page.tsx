@@ -18,7 +18,7 @@ export default function TermsPage() {
     <div className="page-layout page-layout--reading">
       <div className="max-w-4xl mx-auto space-y-8 sm:space-y-10">
         {/* パンくず・戻るリンク */}
-        <nav aria-label="パンくず" className="flex flex-wrap items-center gap-2 text-sm text-[#737C77] dark:text-[#8899A6]">
+        <nav aria-label="パンくず" className="flex flex-wrap items-center gap-2 text-sm text-fog ">
           <Link
             href="/"
             className="hover:text-[#1E3D34] dark:hover:text-[#74BA9E] transition-colors flex items-center gap-1"
@@ -27,7 +27,7 @@ export default function TermsPage() {
             <span>ホーム</span>
           </Link>
           <span>/</span>
-          <span className="text-[#232826] dark:text-[#FAF8F5] font-semibold">
+          <span className="text-coal  font-semibold">
             利用規約
           </span>
         </nav>
@@ -42,11 +42,11 @@ export default function TermsPage() {
         </nav>
 
         {/* 本文カード */}
-        <div className="bg-[#FFFFFF]/95 dark:bg-[#17212A]/95 backdrop-blur-sm rounded-2xl sm:rounded-3xl border border-[#E5DEC9] dark:border-[#2A3B4A] p-4 sm:p-10 shadow-sm space-y-8 text-[#333835] dark:text-[#C5D2DB] text-sm sm:text-base leading-relaxed transition-colors">
+        <div className="bg-[#FFFFFF]/95 dark:bg-[#17212A]/95 backdrop-blur-sm rounded-2xl sm:rounded-3xl border border-linen  p-4 sm:p-10 shadow-sm space-y-8 text-[#333835] dark:text-[#C5D2DB] text-sm sm:text-base leading-relaxed transition-colors">
           
           {/* 第1条（適用） */}
           <section id="policy-section-1" className="scroll-mt-28 space-y-3">
-            <h2 className="text-base sm:text-lg font-serif font-bold text-[#1E3D34] dark:text-[#74BA9E] border-b border-[#F2ECE0] dark:border-[#22303D] pb-2">
+            <h2 className="text-base sm:text-lg font-serif font-bold text-pine  border-b border-linen-pale  pb-2">
               第1条（適用）
             </h2>
             <ol className="list-decimal list-inside pl-2 space-y-1.5">
@@ -56,7 +56,7 @@ export default function TermsPage() {
 
           {/* 第2条（定義） */}
           <section id="policy-section-2" className="scroll-mt-28 space-y-3">
-            <h2 className="text-base sm:text-lg font-serif font-bold text-[#1E3D34] dark:text-[#74BA9E] border-b border-[#F2ECE0] dark:border-[#22303D] pb-2">
+            <h2 className="text-base sm:text-lg font-serif font-bold text-pine  border-b border-linen-pale  pb-2">
               第2条（定義）
             </h2>
             <p>「本サービス」とは、当サイトで提供するツボ図鑑、症状ガイド、東洋医学の記事、体質チェック、症例・配穴などの臨床演習およびその他のウェブコンテンツを指します。</p>
@@ -64,7 +64,7 @@ export default function TermsPage() {
 
           {/* 第3条（利用方法と料金） */}
           <section id="policy-section-3" className="scroll-mt-28 space-y-3">
-            <h2 className="text-base sm:text-lg font-serif font-bold text-[#1E3D34] dark:text-[#74BA9E] border-b border-[#F2ECE0] dark:border-[#22303D] pb-2">
+            <h2 className="text-base sm:text-lg font-serif font-bold text-pine  border-b border-linen-pale  pb-2">
               第3条（利用方法と料金）
             </h2>
             <ol className="list-decimal list-inside pl-2 space-y-1.5">
@@ -75,7 +75,7 @@ export default function TermsPage() {
 
           {/* 第4条（広告と個人情報） */}
           <section id="policy-section-4" className="scroll-mt-28 space-y-3">
-            <h2 className="text-base sm:text-lg font-serif font-bold text-[#1E3D34] dark:text-[#74BA9E] border-b border-[#F2ECE0] dark:border-[#22303D] pb-2">
+            <h2 className="text-base sm:text-lg font-serif font-bold text-pine  border-b border-linen-pale  pb-2">
               第4条（広告と個人情報）
             </h2>
             <p>本サービスの一部には広告を掲載する場合があります。広告配信や個人情報の取り扱いは<Link href="/privacy" className="underline underline-offset-4">プライバシーポリシー</Link>をご覧ください。</p>
@@ -83,7 +83,7 @@ export default function TermsPage() {
 
           {/* 第5条（終了した会員サービス） */}
           <section id="policy-section-5" className="scroll-mt-28 space-y-3">
-            <h2 className="text-base sm:text-lg font-serif font-bold text-[#1E3D34] dark:text-[#74BA9E] border-b border-[#F2ECE0] dark:border-[#22303D] pb-2">
+            <h2 className="text-base sm:text-lg font-serif font-bold text-pine  border-b border-linen-pale  pb-2">
               第5条（終了した会員サービス）
             </h2>
             <p>旧プレミアムプランとマイノートの提供は終了しました。旧サービスのご利用や過去のお支払いに関するご質問は<Link href="/contact" className="underline underline-offset-4">お問い合わせ</Link>からご連絡ください。</p>
@@ -91,7 +91,7 @@ export default function TermsPage() {
 
           {/* 第6条（知的財産権および著作権） */}
           <section id="policy-section-6" className="scroll-mt-28 space-y-3">
-            <h2 className="text-base sm:text-lg font-serif font-bold text-[#1E3D34] dark:text-[#74BA9E] border-b border-[#F2ECE0] dark:border-[#22303D] pb-2">
+            <h2 className="text-base sm:text-lg font-serif font-bold text-pine  border-b border-linen-pale  pb-2">
               第6条（知的財産権および著作権）
             </h2>
             <ol className="list-decimal list-inside pl-2 space-y-1.5">
@@ -102,7 +102,7 @@ export default function TermsPage() {
 
           {/* 第7条（禁止事項） */}
           <section id="policy-section-7" className="scroll-mt-28 space-y-3">
-            <h2 className="text-base sm:text-lg font-serif font-bold text-[#1E3D34] dark:text-[#74BA9E] border-b border-[#F2ECE0] dark:border-[#22303D] pb-2">
+            <h2 className="text-base sm:text-lg font-serif font-bold text-pine  border-b border-linen-pale  pb-2">
               第7条（禁止事項）
             </h2>
             <p>ユーザーは、本サービスの利用にあたり、以下の行為を行ってはなりません。</p>
@@ -118,15 +118,15 @@ export default function TermsPage() {
 
           {/* 第8条（医療情報の範囲） */}
           <section id="policy-section-8" className="scroll-mt-28 space-y-3">
-            <h2 className="text-base sm:text-lg font-serif font-bold text-[#1E3D34] dark:text-[#74BA9E] border-b border-[#F2ECE0] dark:border-[#22303D] pb-2 flex items-center gap-2">
-              <ShieldAlert className="w-4 h-4 text-[#B86924] dark:text-[#E6C387]" />
+            <h2 className="text-base sm:text-lg font-serif font-bold text-pine  border-b border-linen-pale  pb-2 flex items-center gap-2">
+              <ShieldAlert className="w-4 h-4 text-ochre " />
               <span>第8条（医療情報の範囲）</span>
             </h2>
-            <div className="p-4 rounded-xl bg-[#FAF8F5] dark:bg-[#121920] border border-[#EBE4D5] dark:border-[#22303D] space-y-2">
-              <p className="font-semibold text-[#232826] dark:text-[#FAF8F5]">
+            <div className="p-4 rounded-xl bg-paper  border border-[#EBE4D5] dark:border-[#22303D] space-y-2">
+              <p className="font-semibold text-coal ">
                 健康に関する情報のご利用にあたって
               </p>
-              <ol className="list-decimal list-inside space-y-1.5 text-[#404743] dark:text-[#C5D2DB]">
+              <ol className="list-decimal list-inside space-y-1.5 text-moss ">
                 <li>気血水 体質チェック、弁証の練習、模擬症例および各種記事・解説は、東洋医学・鍼灸の理解や学習、日常のセルフケアに役立つ参考情報です。</li>
                 <li>当サイトのコンテンツは、医師法第17条に規定される「医行為」（個別の疾患に対する確定診断、治療、投薬・処方等の医療行為）を提供するものではなく、医師や鍼灸師等の専門医療従事者による診断・治療に代わるものではありません。</li>
                 <li>急激な体調の悪化、激しい疼痛、重篤な疾患の兆候がある場合は、自己判断による処置を行わず、直ちに医師等の専門医療機関を受診してください。</li>
@@ -137,7 +137,7 @@ export default function TermsPage() {
 
           {/* 第9条（端末に保存する設定） */}
           <section id="policy-section-9" className="scroll-mt-28 space-y-3">
-            <h2 className="text-base sm:text-lg font-serif font-bold text-[#1E3D34] dark:text-[#74BA9E] border-b border-[#F2ECE0] dark:border-[#22303D] pb-2">
+            <h2 className="text-base sm:text-lg font-serif font-bold text-pine  border-b border-linen-pale  pb-2">
               第9条（端末に保存する設定）
             </h2>
             <p>表示設定や演習の進捗などを利用中のブラウザに保存することがあります。ブラウザや端末を変更した場合、またはサイトデータを削除した場合は、その設定や進捗を引き継げないことがあります。</p>
@@ -145,7 +145,7 @@ export default function TermsPage() {
 
           {/* 第10条（本サービスの変更・中断・終了） */}
           <section id="policy-section-10" className="scroll-mt-28 space-y-3">
-            <h2 className="text-base sm:text-lg font-serif font-bold text-[#1E3D34] dark:text-[#74BA9E] border-b border-[#F2ECE0] dark:border-[#22303D] pb-2">
+            <h2 className="text-base sm:text-lg font-serif font-bold text-pine  border-b border-linen-pale  pb-2">
               第10条（本サービスの変更・中断・終了）
             </h2>
             <ol className="list-decimal list-inside pl-2 space-y-1.5">
@@ -156,7 +156,7 @@ export default function TermsPage() {
 
           {/* 第11条（責任の範囲） */}
           <section id="policy-section-11" className="scroll-mt-28 space-y-3">
-            <h2 className="text-base sm:text-lg font-serif font-bold text-[#1E3D34] dark:text-[#74BA9E] border-b border-[#F2ECE0] dark:border-[#22303D] pb-2">
+            <h2 className="text-base sm:text-lg font-serif font-bold text-pine  border-b border-linen-pale  pb-2">
               第11条（責任の範囲）
             </h2>
             <p>
@@ -166,7 +166,7 @@ export default function TermsPage() {
 
           {/* 第12条（利用規約の変更） */}
           <section id="policy-section-12" className="scroll-mt-28 space-y-3">
-            <h2 className="text-base sm:text-lg font-serif font-bold text-[#1E3D34] dark:text-[#74BA9E] border-b border-[#F2ECE0] dark:border-[#22303D] pb-2">
+            <h2 className="text-base sm:text-lg font-serif font-bold text-pine  border-b border-linen-pale  pb-2">
               第12条（利用規約の変更）
             </h2>
             <p>
@@ -176,7 +176,7 @@ export default function TermsPage() {
 
           {/* 第13条（準拠法および管轄裁判所） */}
           <section id="policy-section-13" className="scroll-mt-28 space-y-3">
-            <h2 className="text-base sm:text-lg font-serif font-bold text-[#1E3D34] dark:text-[#74BA9E] border-b border-[#F2ECE0] dark:border-[#22303D] pb-2">
+            <h2 className="text-base sm:text-lg font-serif font-bold text-pine  border-b border-linen-pale  pb-2">
               第13条（準拠法および管轄裁判所）
             </h2>
             <ol className="list-decimal list-inside pl-2 space-y-1.5">
@@ -186,15 +186,15 @@ export default function TermsPage() {
           </section>
 
           {/* フッター情報 */}
-          <section className="pt-4 border-t border-[#F2ECE0] dark:border-[#22303D] flex flex-col sm:flex-row items-center justify-between gap-4">
-            <p className="text-sm text-[#737C77] dark:text-[#8899A6]">
+          <section className="pt-4 border-t border-linen-pale  flex flex-col sm:flex-row items-center justify-between gap-4">
+            <p className="text-sm text-fog ">
               制定日：2024年4月1日<br />
               最終改定日：2026年11月18日
             </p>
             <div className="flex items-center gap-3">
               <Link
                 href="/tokushoho"
-                className="text-sm text-[#1E3D34] dark:text-[#74BA9E] hover:underline font-medium"
+                className="text-sm text-pine  hover:underline font-medium"
               >
                 旧プレミアムプランの販売条件
               </Link>

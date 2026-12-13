@@ -5,6 +5,7 @@ import { ArrowLeft, ArrowRight, BedDouble, Footprints, HeartHandshake, Utensils 
 import PageIntro from "@/components/design/PageIntro";
 import PageBreadcrumb from "@/components/design/PageBreadcrumb";
 import ContentEndAd from "@/components/ads/ContentEndAd";
+import AuthorSupervisorCard from "@/components/common/AuthorSupervisorCard";
 import { pageSocialMetadata, seriesPageTitle, SITE_AUTHOR, SITE_ORIGIN } from "@/config/seo";
 import { PAGE_REVISIONS } from "@/config/contentUpdates";
 import { DIAGNOSIS_RESULTS } from "@/data/diagnosisData";
@@ -154,6 +155,7 @@ export default async function YoseiGuidePage({ params }: { params: Promise<{ slu
         </ul>
       </section>
 
+      <AuthorSupervisorCard revisedAt={PAGE_REVISIONS[path] ?? "2026-12-09"} />
       <ContentEndAd />
     </article>
   );

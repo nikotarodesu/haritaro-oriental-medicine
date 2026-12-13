@@ -1,6 +1,6 @@
 export default function KikeiEvidenceNote() {
   return (
-    <section aria-labelledby="kikei-evidence-title" className="rounded-2xl border border-[#E5DEC9] bg-white p-5 sm:p-6 dark:border-[#2A3B4A] dark:bg-[#17212A] space-y-3">
+    <section aria-labelledby="kikei-evidence-title" className="rounded-2xl border border-linen bg-white p-5 sm:p-6  dark:bg-[#17212A] space-y-3">
       <h2 id="kikei-evidence-title" className="font-serif text-lg font-bold">慢性の痛みと術後の吐き気を調べた研究</h2>
       <p className="text-sm leading-relaxed text-[#59615D] dark:text-[#A0B0BC]">
         鍼治療の臨床研究には、慢性の筋骨格痛、変形性関節症、慢性頭痛、肩の痛みを対象にした39試験・20,827人の2018年統合解析があります。痛み・機能の改善は偽鍼と鍼を行わない対照の両方を上回り、群間差は偽鍼に対して約0.2標準偏差、鍼を行わない対照に対して約0.5標準偏差でした。比較対象によって差が変わり、個人の改善率や特定の2穴の効果を表す数値ではありません。

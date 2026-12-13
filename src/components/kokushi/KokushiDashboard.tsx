@@ -292,7 +292,7 @@ export default function KokushiDashboard() {
           <div className="space-y-1">
             <div className="flex items-center gap-1.5">
               <span className="text-[10px] font-bold px-1.5 py-0.5 rounded bg-[#1E3D34] text-white">現在地</span>
-              <h3 className="font-bold text-xs sm:text-sm text-[#1E3D34] dark:text-[#74BA9E]">国試演習・間隔反復</h3>
+              <h3 className="font-bold text-xs sm:text-sm text-pine ">国試演習・間隔反復</h3>
             </div>
             <p className="text-[11px] text-[#4A534F] dark:text-[#A8B8C4]">
               オリジナル4択10問、講義の理解度チェック、復習予定に沿った苦手問題の再確認。
@@ -302,19 +302,19 @@ export default function KokushiDashboard() {
 
         <Link
           href="/tsubo/practice"
-          className="p-4 rounded-2xl bg-white dark:bg-[#17212A] border border-[#E5DEC9] dark:border-[#2A3B4A] hover:border-[#1E3D34] dark:hover:border-[#74BA9E] flex items-start gap-3 transition-all group shadow-xs hover:shadow-md"
+          className="p-4 rounded-2xl bg-white dark:bg-[#17212A] border border-linen  hover:border-[#1E3D34] dark:hover:border-[#74BA9E] flex items-start gap-3 transition-all group shadow-xs hover:shadow-md"
         >
-          <span className="p-2 rounded-xl bg-[#FAF0E6] text-[#B86924] dark:bg-[#2A2016] dark:text-[#E6C387] shrink-0 group-hover:scale-105 transition-transform">
+          <span className="p-2 rounded-xl bg-[#FAF0E6] text-ochre dark:bg-[#2A2016]  shrink-0 group-hover:scale-105 transition-transform">
             <Compass className="w-5 h-5" />
           </span>
           <div className="space-y-1">
             <div className="flex items-center justify-between">
-              <h3 className="font-bold text-xs sm:text-sm text-[#232826] dark:text-[#FAF8F5] group-hover:text-[#1E3D34] dark:group-hover:text-[#74BA9E] transition-colors">
+              <h3 className="font-bold text-xs sm:text-sm text-coal  group-hover:text-[#1E3D34] dark:group-hover:text-[#74BA9E] transition-colors">
                 十四経脈・361穴 ドリル
               </h3>
               <ArrowRight className="w-3.5 h-3.5 text-[#737C77] group-hover:translate-x-0.5 transition-transform" />
             </div>
-            <p className="text-[11px] text-[#737C77] dark:text-[#8899A6]">
+            <p className="text-[11px] text-fog ">
               十四経脈別の小単位テスト。取穴部位や骨度法・要穴の暗記を徹底反復。
             </p>
           </div>
@@ -322,19 +322,19 @@ export default function KokushiDashboard() {
 
         <Link
           href="/practice/haiketsu"
-          className="p-4 rounded-2xl bg-white dark:bg-[#17212A] border border-[#E5DEC9] dark:border-[#2A3B4A] hover:border-[#2C5282] dark:hover:border-[#90CDF4] flex items-start gap-3 transition-all group shadow-xs hover:shadow-md"
+          className="p-4 rounded-2xl bg-white dark:bg-[#17212A] border border-linen  hover:border-[#2C5282] dark:hover:border-[#90CDF4] flex items-start gap-3 transition-all group shadow-xs hover:shadow-md"
         >
           <span className="p-2 rounded-xl bg-[#EEF2F6] text-[#2C5282] dark:bg-[#1E2C3B] dark:text-[#90CDF4] shrink-0 group-hover:scale-105 transition-transform">
             <SlidersHorizontal className="w-5 h-5" />
           </span>
           <div className="space-y-1">
             <div className="flex items-center justify-between">
-              <h3 className="font-bold text-xs sm:text-sm text-[#232826] dark:text-[#FAF8F5] group-hover:text-[#2C5282] dark:group-hover:text-[#90CDF4] transition-colors">
+              <h3 className="font-bold text-xs sm:text-sm text-coal  group-hover:text-[#2C5282] dark:group-hover:text-[#90CDF4] transition-colors">
                 臨床配穴シミュレーター
               </h3>
               <ArrowRight className="w-3.5 h-3.5 text-[#737C77] group-hover:translate-x-0.5 transition-transform" />
             </div>
-            <p className="text-[11px] text-[#737C77] dark:text-[#8899A6]">
+            <p className="text-[11px] text-fog ">
               ツボの組合せを整理し、刺激量や安全確認の論点を学ぶ配穴設計ツール。
             </p>
           </div>
@@ -344,15 +344,15 @@ export default function KokushiDashboard() {
       {/* ============================================================ */}
       {/* 2. 本日の忘却曲線デイリー復習（毎日3問）                      */}
       {/* ============================================================ */}
-      <section className="bg-white dark:bg-[#17212A] rounded-3xl border-2 border-[#E5DEC9] dark:border-[#2A3B4A] p-5 sm:p-8 shadow-sm space-y-6 print:hidden">
-        <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#F2ECE0] dark:border-[#22303D] pb-4">
+      <section className="bg-white dark:bg-[#17212A] rounded-3xl border-2 border-linen  p-5 sm:p-8 shadow-sm space-y-6 print:hidden">
+        <div className="flex flex-wrap items-center justify-between gap-3 border-b border-linen-pale  pb-4">
           <div className="flex items-center gap-2.5">
-            <span className="p-2 rounded-xl bg-[#EBF3EF] dark:bg-[#182823] text-[#1E3D34] dark:text-[#74BA9E]">
-              <Zap className="w-5 h-5 text-[#B86924] dark:text-[#E6C387]" />
+            <span className="p-2 rounded-xl bg-[#EBF3EF] dark:bg-[#182823] text-pine ">
+              <Zap className="w-5 h-5 text-ochre " />
             </span>
             <div>
               <div className="flex flex-wrap items-center gap-2">
-                <h2 className="font-serif text-lg sm:text-xl font-bold text-[#232826] dark:text-[#FAF8F5]">
+                <h2 className="font-serif text-lg sm:text-xl font-bold text-coal ">
                   {isWeakPointsOnly
                     ? `弱点克服・間違えた問題特訓（${displayedDailyQuestions.length}問）`
                     : "本日の間隔反復・理解度チェック"}
@@ -377,13 +377,13 @@ export default function KokushiDashboard() {
                 className={`px-3 py-1.5 rounded-xl text-xs font-bold border transition-all cursor-pointer ${
                   isWeakPointsOnly
                     ? "bg-[#B86924] text-white border-[#B86924]"
-                    : "bg-[#FAF8F5] dark:bg-[#121920] text-[#B86924] dark:text-[#E6C387] border-[#B86924]/40 hover:bg-[#FCF4EB]"
+                    : "bg-paper  text-ochre  border-[#B86924]/40 hover:bg-[#FCF4EB]"
                 }`}
               >
                 {isWeakPointsOnly ? "デイリー3問に戻る" : `🔥 間違えた問題のみ解く（${incorrectQuestions.length}問）`}
               </button>
             )}
-            <span className="font-mono text-xs text-[#737C77] dark:text-[#8899A6]">
+            <span className="font-mono text-xs text-fog ">
               {todayStr}
             </span>
           </div>
@@ -400,7 +400,7 @@ export default function KokushiDashboard() {
             return (
               <div
                 key={item.question.id}
-                className="review-question p-5 sm:p-6 rounded-2xl border border-[#E8E1D1] dark:border-[#263542] bg-[#FAF8F5] dark:bg-[#121920] space-y-4 transition-all"
+                className="review-question p-5 sm:p-6 rounded-2xl border border-[#E8E1D1] dark:border-[#263542] bg-paper  space-y-4 transition-all"
               >
                 {/* 問題ヘッダー */}
                 <div className="flex flex-wrap items-center justify-between gap-2">
@@ -411,17 +411,17 @@ export default function KokushiDashboard() {
                     <span className="text-xs font-bold text-[#1E3D34] dark:text-[#83BEA8]">
                       {item.group.chapterTitle}
                     </span>
-                    <span className="text-xs text-[#737C77] dark:text-[#8899A6]">
+                    <span className="text-xs text-fog ">
                       ｜{item.group.lectureTitle}
                     </span>
                   </div>
-                  <span className="text-[10px] font-bold px-2 py-0.5 rounded bg-white dark:bg-[#1A2530] text-[#B86924] dark:text-[#E6C387] border border-[#E5DEC9] dark:border-[#2A3B4A]">
+                  <span className="text-[10px] font-bold px-2 py-0.5 rounded bg-white dark:bg-[#1A2530] text-ochre  border border-linen ">
                     {item.reason}
                   </span>
                 </div>
 
                 {/* 問題文 */}
-                <p className="text-sm sm:text-base font-bold text-[#232826] dark:text-[#FAF8F5] leading-relaxed">
+                <p className="text-sm sm:text-base font-bold text-coal  leading-relaxed">
                   {item.question.question}
                 </p>
 
@@ -429,7 +429,7 @@ export default function KokushiDashboard() {
                 <div className="space-y-2 pt-1">
                   {shuffledIndices(item.question.options.length, `${todayStr}-${item.question.id}`).map((optIdx, displayIdx) => {
                     const opt = item.question.options[optIdx];
-                    let optStyle = "bg-white dark:bg-[#17212A] border-[#E5DEC9] dark:border-[#263542] hover:border-[#1E3D34] text-[#232826] dark:text-[#FAF8F5]";
+                    let optStyle = "bg-white dark:bg-[#17212A] border-[#E5DEC9] dark:border-[#263542] hover:border-[#1E3D34] text-coal ";
                     
                     if (isSub) {
                       if (optIdx === item.question.correctIndex) {
@@ -440,7 +440,7 @@ export default function KokushiDashboard() {
                         optStyle = "border-gray-200 dark:border-gray-700 text-slate-700 dark:text-slate-300";
                       }
                     } else if (userChoice === optIdx) {
-                      optStyle = "bg-[#EBF3EF] dark:bg-[#1A2E26] border-[#1E3D34] dark:border-[#74BA9E] text-[#1E3D34] dark:text-[#74BA9E] font-bold shadow-xs";
+                      optStyle = "bg-[#EBF3EF] dark:bg-[#1A2E26] border-[#1E3D34] dark:border-[#74BA9E] text-pine  font-bold shadow-xs";
                     }
 
                     return (
@@ -518,8 +518,8 @@ export default function KokushiDashboard() {
                       if (extracted.length === 0) return null;
                       return (
                         <div className="pt-2 border-t border-dashed border-emerald-200/60 dark:border-emerald-800/60 flex flex-wrap items-center gap-1.5 pl-7">
-                          <span className="text-[11px] font-bold text-[#1E3D34] dark:text-[#74BA9E] flex items-center gap-1">
-                            <Sparkles className="w-3 h-3 text-[#B86924] dark:text-[#E6C387]" />
+                          <span className="text-[11px] font-bold text-pine  flex items-center gap-1">
+                            <Sparkles className="w-3 h-3 text-ochre " />
                             登場経穴を即時確認：
                           </span>
                           {extracted.map((name) => (
@@ -527,7 +527,7 @@ export default function KokushiDashboard() {
                               key={name}
                               type="button"
                               onClick={() => setSelectedAcupointForModal(name)}
-                              className="px-2 py-0.5 rounded-md text-xs font-bold bg-white dark:bg-[#1A2530] text-[#1E3D34] dark:text-[#74BA9E] border border-[#C5DED4] dark:border-[#2A5243] hover:bg-[#1E3D34] hover:text-white dark:hover:bg-[#74BA9E] dark:hover:text-[#0D1512] transition-colors cursor-pointer shadow-2xs"
+                              className="px-2 py-0.5 rounded-md text-xs font-bold bg-white dark:bg-[#1A2530] text-pine  border border-[#C5DED4] dark:border-[#2A5243] hover:bg-[#1E3D34] hover:text-white dark:hover:bg-[#74BA9E] dark:hover:text-[#0D1512] transition-colors cursor-pointer shadow-2xs"
                             >
                               {name}
                             </button>
@@ -550,11 +550,11 @@ export default function KokushiDashboard() {
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-2">
             <span className="w-2.5 h-2.5 rounded-full bg-[#B86924] dark:text-[#E6C387]" />
-            <h2 className="font-serif text-lg sm:text-xl font-bold text-[#232826] dark:text-[#FAF8F5]">
+            <h2 className="font-serif text-lg sm:text-xl font-bold text-coal ">
               出題形式別 3大集中特訓モード
             </h2>
           </div>
-          <span className="text-xs text-[#737C77] dark:text-[#8899A6]">
+          <span className="text-xs text-fog ">
             目的に応じて選べる直結演習
           </span>
         </div>
@@ -563,59 +563,59 @@ export default function KokushiDashboard() {
           {/* モードA: 状況設定問題 */}
           <Link
             href="/cases"
-            className="p-5 sm:p-6 rounded-3xl bg-white dark:bg-[#17212A] border-2 border-[#E5DEC9] dark:border-[#2A3B4A] hover:border-[#1E3D34] dark:hover:border-[#74BA9E] hover:shadow-md transition-all group flex flex-col justify-between space-y-4"
+            className="p-5 sm:p-6 rounded-3xl bg-white dark:bg-[#17212A] border-2 border-linen  hover:border-[#1E3D34] dark:hover:border-[#74BA9E] hover:shadow-md transition-all group flex flex-col justify-between space-y-4"
           >
             <div className="space-y-2">
               <div className="flex items-center justify-between">
-                <span className="p-2.5 rounded-2xl bg-[#EBF3EF] dark:bg-[#182823] text-[#1E3D34] dark:text-[#74BA9E]">
+                <span className="p-2.5 rounded-2xl bg-[#EBF3EF] dark:bg-[#182823] text-pine ">
                   <FileText className="w-5 h-5" />
                 </span>
-                <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-[#EBF3EF] text-[#1E3D34] dark:bg-[#182823] dark:text-[#74BA9E]">
+                <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-[#EBF3EF] text-pine dark:bg-[#182823] ">
                   配点大・全20症例
                 </span>
               </div>
-              <h3 className="font-serif font-bold text-base sm:text-lg text-[#232826] dark:text-[#FAF8F5] group-hover:text-[#1E3D34] dark:group-hover:text-[#74BA9E] transition-colors">
+              <h3 className="font-serif font-bold text-base sm:text-lg text-coal  group-hover:text-[#1E3D34] dark:group-hover:text-[#74BA9E] transition-colors">
                 状況設定問題・症例突破
               </h3>
               <p className="text-xs text-[#59615D] dark:text-[#A0B0BC] leading-relaxed">
                 四診データから主病態（八綱・臓腑）を導き、適正な治法と主穴・配穴を決定する長文連問トレーニング。
               </p>
             </div>
-            <div className="pt-3 border-t border-[#F2ECE0] dark:border-[#22303D] flex items-center justify-between text-xs font-bold text-[#1E3D34] dark:text-[#74BA9E]">
+            <div className="pt-3 border-t border-linen-pale  flex items-center justify-between text-xs font-bold text-pine ">
               <span>症例演習一覧へ進む</span>
               <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
             </div>
           </Link>
 
           {/* モードB: 要穴・骨度法マスター */}
-          <div className="p-5 sm:p-6 rounded-3xl bg-white dark:bg-[#17212A] border-2 border-[#E5DEC9] dark:border-[#2A3B4A] hover:border-[#B86924] dark:hover:border-[#E6C387] hover:shadow-md transition-all group flex flex-col justify-between space-y-4">
+          <div className="p-5 sm:p-6 rounded-3xl bg-white dark:bg-[#17212A] border-2 border-linen  hover:border-[#B86924] dark:hover:border-[#E6C387] hover:shadow-md transition-all group flex flex-col justify-between space-y-4">
             <div className="space-y-2">
               <div className="flex items-center justify-between">
-                <span className="p-2.5 rounded-2xl bg-[#FCF4EB] dark:bg-[#2A2016] text-[#B86924] dark:text-[#E6C387]">
+                <span className="p-2.5 rounded-2xl bg-[#FCF4EB] dark:bg-[#2A2016] text-ochre ">
                   <Compass className="w-5 h-5" />
                 </span>
-                <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-[#FCF4EB] text-[#B86924] dark:bg-[#2A2016] dark:text-[#E6C387]">
+                <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-[#FCF4EB] text-ochre dark:bg-[#2A2016] ">
                   暗記必須・361穴
                 </span>
               </div>
-              <h3 className="font-serif font-bold text-base sm:text-lg text-[#232826] dark:text-[#FAF8F5] group-hover:text-[#B86924] dark:group-hover:text-[#E6C387] transition-colors">
+              <h3 className="font-serif font-bold text-base sm:text-lg text-coal  group-hover:text-[#B86924] dark:group-hover:text-[#E6C387] transition-colors">
                 要穴・取穴・骨度法マスター
               </h3>
               <p className="text-xs text-[#59615D] dark:text-[#A0B0BC] leading-relaxed">
                 五兪穴（井滎兪経合）、原絡郄、兪募穴、四総穴と、経穴の位置・骨度法を反復練習。
               </p>
             </div>
-            <div className="pt-3 border-t border-[#F2ECE0] dark:border-[#22303D] flex flex-col gap-2">
+            <div className="pt-3 border-t border-linen-pale  flex flex-col gap-2">
               <Link
                 href="/tsubo"
-                className="flex items-center justify-between text-xs font-bold text-[#B86924] dark:text-[#E6C387] hover:underline"
+                className="flex items-center justify-between text-xs font-bold text-ochre  hover:underline"
               >
                 <span>経穴辞典・骨度法へ進む</span>
                 <ArrowRight className="w-4 h-4" />
               </Link>
               <Link
                 href="/tsubo/practice"
-                className="flex items-center justify-between text-[11px] font-bold text-[#1E3D34] dark:text-[#74BA9E] bg-[#EBF3EF] dark:bg-[#182823] px-2.5 py-1.5 rounded-lg hover:opacity-90 transition-opacity"
+                className="flex items-center justify-between text-[11px] font-bold text-pine  bg-[#EBF3EF] dark:bg-[#182823] px-2.5 py-1.5 rounded-lg hover:opacity-90 transition-opacity"
               >
                 <span>⚡ 経穴フラッシュ一問一答演習</span>
                 <Zap className="w-3.5 h-3.5" />
@@ -626,7 +626,7 @@ export default function KokushiDashboard() {
           {/* モードC: 禁忌・安全管理 */}
           <Link
             href="/practice/haiketsu"
-            className="p-5 sm:p-6 rounded-3xl bg-white dark:bg-[#17212A] border-2 border-[#E5DEC9] dark:border-[#2A3B4A] hover:border-rose-600 dark:hover:border-rose-400 hover:shadow-md transition-all group flex flex-col justify-between space-y-4"
+            className="p-5 sm:p-6 rounded-3xl bg-white dark:bg-[#17212A] border-2 border-linen  hover:border-rose-600 dark:hover:border-rose-400 hover:shadow-md transition-all group flex flex-col justify-between space-y-4"
           >
             <div className="space-y-2">
               <div className="flex items-center justify-between">
@@ -637,14 +637,14 @@ export default function KokushiDashboard() {
                   失点厳禁・安全
                 </span>
               </div>
-              <h3 className="font-serif font-bold text-base sm:text-lg text-[#232826] dark:text-[#FAF8F5] group-hover:text-rose-600 dark:group-hover:text-rose-400 transition-colors">
+              <h3 className="font-serif font-bold text-base sm:text-lg text-coal  group-hover:text-rose-600 dark:group-hover:text-rose-400 transition-colors">
                 禁忌・過誤防止セーフティ
               </h3>
               <p className="text-xs text-[#59615D] dark:text-[#A0B0BC] leading-relaxed">
                 妊娠中の施術、胸背部・頸部の解剖、刺激量など、安全性を判断するための確認事項を学習。
               </p>
             </div>
-            <div className="pt-3 border-t border-[#F2ECE0] dark:border-[#22303D] flex items-center justify-between text-xs font-bold text-rose-600 dark:text-rose-400">
+            <div className="pt-3 border-t border-linen-pale  flex items-center justify-between text-xs font-bold text-rose-600 dark:text-rose-400">
               <span>配穴・禁忌チェックへ進む</span>
               <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
             </div>
@@ -655,15 +655,15 @@ export default function KokushiDashboard() {
       {/* ============================================================ */}
       {/* 4. 本試験過去問アーカイブ特訓（第30回〜第33回 実問4択）         */}
       {/* ============================================================ */}
-      <section id="exam-practice" className="scroll-mt-24 bg-white dark:bg-[#17212A] rounded-3xl border border-[#E5DEC9] dark:border-[#2A3B4A] p-5 sm:p-8 shadow-sm space-y-6">
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-[#F2ECE0] dark:border-[#22303D] pb-4">
+      <section id="exam-practice" className="scroll-mt-24 bg-white dark:bg-[#17212A] rounded-3xl border border-linen  p-5 sm:p-8 shadow-sm space-y-6">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-linen-pale  pb-4">
           <div className="flex items-center gap-2">
-            <span className="p-2 rounded-xl bg-[#FCF4EB] dark:bg-[#2A2016] text-[#B86924] dark:text-[#E6C387]">
+            <span className="p-2 rounded-xl bg-[#FCF4EB] dark:bg-[#2A2016] text-ochre ">
               <Target className="w-5 h-5" />
             </span>
             <div>
               <div className="flex items-center gap-2">
-                <h2 className="font-serif text-lg sm:text-xl font-bold text-[#232826] dark:text-[#FAF8F5]">
+                <h2 className="font-serif text-lg sm:text-xl font-bold text-coal ">
                   国試対策演習（オリジナル4択・全10問）
                 </h2>
                 <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-[#1E3D34] text-white">
@@ -681,7 +681,7 @@ export default function KokushiDashboard() {
             <button
               type="button"
               onClick={() => window.print()}
-              className="px-3 py-1.5 rounded-xl border border-[#E5DEC9] dark:border-[#2A3B4A] bg-[#FAF8F5] dark:bg-[#121920] hover:bg-[#EBF3EF] text-xs font-bold text-[#1E3D34] dark:text-[#74BA9E] flex items-center gap-1.5 transition-all cursor-pointer shadow-2xs shrink-0"
+              className="px-3 py-1.5 rounded-xl border border-linen  bg-paper  hover:bg-[#EBF3EF] text-xs font-bold text-pine  flex items-center gap-1.5 transition-all cursor-pointer shadow-2xs shrink-0"
               title="A4暗記チェックシートとして印刷"
             >
               <Printer className="w-3.5 h-3.5" />
@@ -720,7 +720,7 @@ export default function KokushiDashboard() {
               <div
                 key={item.id}
                 id={`kokushi-exam-${item.id}`}
-                className="p-5 rounded-2xl bg-[#FAF8F5] dark:bg-[#121920] border border-[#E8E1D1] dark:border-[#22303D] space-y-4 scroll-mt-24 transition-all print:break-inside-avoid print:bg-white print:border-slate-300 print:p-4 print:space-y-2.5"
+                className="p-5 rounded-2xl bg-paper  border border-linen-soft  space-y-4 scroll-mt-24 transition-all print:break-inside-avoid print:bg-white print:border-slate-300 print:p-4 print:space-y-2.5"
               >
                 {/* メタ情報バッジ */}
                 <div className="flex flex-wrap items-center justify-between gap-2">
@@ -734,20 +734,20 @@ export default function KokushiDashboard() {
                         精選予想
                       </span>
                     )}
-                    <span className="text-xs font-bold px-2 py-0.5 rounded-md bg-white dark:bg-[#1E2B37] text-[#1E3D34] dark:text-[#74BA9E] border border-[#E8E1D1] dark:border-[#2D3E50] print:border-slate-300 print:text-black">
+                    <span className="text-xs font-bold px-2 py-0.5 rounded-md bg-white dark:bg-[#1E2B37] text-pine  border border-[#E8E1D1] dark:border-[#2D3E50] print:border-slate-300 print:text-black">
                       {item.subject}
                     </span>
                     <span className="text-xs text-[#59615D] dark:text-[#8899A6] print:text-slate-600">
                       {item.questionNumber}
                     </span>
                   </div>
-                  <span className="text-[11px] font-semibold text-[#B86924] dark:text-[#E6C387] print:text-slate-600">
+                  <span className="text-[11px] font-semibold text-ochre  print:text-slate-600">
                     領域: {item.category}
                   </span>
                 </div>
 
                 {/* 問題本文 */}
-                <p className="font-serif font-bold text-sm sm:text-base text-[#232826] dark:text-[#FAF8F5] leading-relaxed print:text-black">
+                <p className="font-serif font-bold text-sm sm:text-base text-coal  leading-relaxed print:text-black">
                   {item.question}
                 </p>
 
@@ -829,7 +829,7 @@ export default function KokushiDashboard() {
 
                     {item.keyPoints && item.keyPoints.length > 0 && (
                       <div className="pl-7 pt-1">
-                        <span className="font-bold text-[11px] text-[#B86924] dark:text-[#E6C387] block mb-1">
+                        <span className="font-bold text-[11px] text-ochre  block mb-1">
                           📌 暗記のキーポイント:
                         </span>
                         <ul className="list-disc list-inside space-y-0.5 text-xs text-[#59615D] dark:text-[#A0B0BC]">
@@ -862,8 +862,8 @@ export default function KokushiDashboard() {
                       if (extracted.length === 0) return null;
                       return (
                         <div className="pt-2 border-t border-dashed border-emerald-200/60 dark:border-emerald-800/60 flex flex-wrap items-center gap-1.5 pl-7">
-                          <span className="text-[11px] font-bold text-[#1E3D34] dark:text-[#74BA9E] flex items-center gap-1">
-                            <Sparkles className="w-3 h-3 text-[#B86924] dark:text-[#E6C387]" />
+                          <span className="text-[11px] font-bold text-pine  flex items-center gap-1">
+                            <Sparkles className="w-3 h-3 text-ochre " />
                             登場経穴を即時確認：
                           </span>
                           {extracted.map((name) => (
@@ -871,7 +871,7 @@ export default function KokushiDashboard() {
                               key={name}
                               type="button"
                               onClick={() => setSelectedAcupointForModal(name)}
-                              className="px-2 py-0.5 rounded-md text-xs font-bold bg-white dark:bg-[#1A2530] text-[#1E3D34] dark:text-[#74BA9E] border border-[#C5DED4] dark:border-[#2A5243] hover:bg-[#1E3D34] hover:text-white dark:hover:bg-[#74BA9E] dark:hover:text-[#0D1512] transition-colors cursor-pointer shadow-2xs"
+                              className="px-2 py-0.5 rounded-md text-xs font-bold bg-white dark:bg-[#1A2530] text-pine  border border-[#C5DED4] dark:border-[#2A5243] hover:bg-[#1E3D34] hover:text-white dark:hover:bg-[#74BA9E] dark:hover:text-[#0D1512] transition-colors cursor-pointer shadow-2xs"
                             >
                               {name}
                             </button>
@@ -906,14 +906,14 @@ export default function KokushiDashboard() {
       {/* ============================================================ */}
       {/* 5. 分野別・弱点克服カリキュラム                                */}
       {/* ============================================================ */}
-      <section className="bg-white dark:bg-[#17212A] rounded-3xl border border-[#E5DEC9] dark:border-[#2A3B4A] p-5 sm:p-8 shadow-sm space-y-6 print:hidden">
-        <div className="flex items-center justify-between border-b border-[#F2ECE0] dark:border-[#22303D] pb-4">
+      <section className="bg-white dark:bg-[#17212A] rounded-3xl border border-linen  p-5 sm:p-8 shadow-sm space-y-6 print:hidden">
+        <div className="flex items-center justify-between border-b border-linen-pale  pb-4">
           <div className="flex items-center gap-2">
-            <span className="p-2 rounded-xl bg-[#EBF3EF] dark:bg-[#182823] text-[#1E3D34] dark:text-[#74BA9E]">
+            <span className="p-2 rounded-xl bg-[#EBF3EF] dark:bg-[#182823] text-pine ">
               <Layers className="w-5 h-5" />
             </span>
             <div>
-              <h2 className="font-serif text-lg sm:text-xl font-bold text-[#232826] dark:text-[#FAF8F5]">
+              <h2 className="font-serif text-lg sm:text-xl font-bold text-coal ">
                 単元別・弱点克服カリキュラム
               </h2>
               <p className="text-xs text-[#59615D] dark:text-[#A0B0BC]">
@@ -923,7 +923,7 @@ export default function KokushiDashboard() {
           </div>
           <Link
             href="/learn"
-            className="text-xs font-bold text-[#1E3D34] dark:text-[#74BA9E] hover:underline flex items-center gap-1"
+            className="text-xs font-bold text-pine  hover:underline flex items-center gap-1"
           >
             <span>全カリキュラム ➜</span>
           </Link>
@@ -934,18 +934,18 @@ export default function KokushiDashboard() {
             <Link
               key={cat.id}
               href={`/curriculum/${cat.targetLectureId}`}
-              className="p-4 rounded-2xl border border-[#E8E1D1] dark:border-[#22303D] bg-[#FAF8F5] dark:bg-[#121920] hover:border-[#1E3D34] dark:hover:border-[#74BA9E] transition-all group flex flex-col justify-between space-y-3"
+              className="p-4 rounded-2xl border border-linen-soft  bg-paper  hover:border-[#1E3D34] dark:hover:border-[#74BA9E] transition-all group flex flex-col justify-between space-y-3"
             >
               <div className="space-y-1.5">
                 <div className="flex items-center justify-between">
                   <span className={`text-[10px] font-bold px-2 py-0.5 rounded-full ${cat.badgeColor}`}>
                     {cat.importance}
                   </span>
-                  <span className="text-[11px] text-[#737C77] dark:text-[#8899A6]">
+                  <span className="text-[11px] text-fog ">
                     {cat.subtitle}
                   </span>
                 </div>
-                <h3 className="font-serif font-bold text-sm sm:text-base text-[#232826] dark:text-[#FAF8F5] group-hover:text-[#1E3D34] dark:group-hover:text-[#74BA9E] transition-colors">
+                <h3 className="font-serif font-bold text-sm sm:text-base text-coal  group-hover:text-[#1E3D34] dark:group-hover:text-[#74BA9E] transition-colors">
                   {cat.title}
                 </h3>
                 <p className="text-xs text-[#59615D] dark:text-[#A0B0BC] leading-relaxed">
@@ -953,7 +953,7 @@ export default function KokushiDashboard() {
                 </p>
               </div>
 
-              <div className="pt-2 border-t border-[#EAE3D4] dark:border-[#22303D] flex items-center justify-between text-xs text-[#1E3D34] dark:text-[#74BA9E] font-medium">
+              <div className="pt-2 border-t border-[#EAE3D4] dark:border-[#22303D] flex items-center justify-between text-xs text-pine  font-medium">
                 <span>この分野の講義テキストを復習する</span>
                 <ChevronRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" />
               </div>
@@ -995,17 +995,17 @@ export default function KokushiDashboard() {
                     <span className="text-[10px] font-bold px-2 py-0.5 rounded bg-rose-100 dark:bg-rose-950 text-rose-700 dark:text-rose-300">
                       {item.lectureTitle}
                     </span>
-                    <p className="text-xs sm:text-sm font-semibold text-[#232826] dark:text-[#FAF8F5] line-clamp-2 leading-relaxed">
+                    <p className="text-xs sm:text-sm font-semibold text-coal  line-clamp-2 leading-relaxed">
                       {item.questionText}
                     </p>
                   </div>
                   <div className="pt-2 border-t border-rose-50 dark:border-rose-950/50 flex items-center justify-between text-xs">
-                    <span className="text-[11px] text-[#737C77] dark:text-[#8899A6]">
+                    <span className="text-[11px] text-fog ">
                       正解: {item.options[item.correctAnswerIndex]}
                     </span>
                     <Link
                       href={item.practiceHref ? restoreLegacyExerciseHref(item.practiceHref) : `/curriculum/${item.lectureId}?focus=${encodeURIComponent(topic)}`}
-                      className="font-bold text-[#1E3D34] dark:text-[#74BA9E] hover:underline flex items-center gap-0.5"
+                      className="font-bold text-pine  hover:underline flex items-center gap-0.5"
                     >
                       <span>復習 ➜</span>
                     </Link>

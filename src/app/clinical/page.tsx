@@ -16,7 +16,7 @@ import PublicLectureIndex from '@/components/curriculum/PublicLectureIndex';
 const path = '/clinical';
 const url = SITE_ORIGIN + path;
 const revisedAt = PAGE_REVISIONS[path];
-const title = '鍼灸の症例演習・配穴演習・見立ての練習｜はり太郎の臨床演習';
+const title = '鍼灸の模擬症例・配穴演習・見立ての練習｜はり太郎の臨床演習';
 const description = '登録なしで利用できる鍼灸の臨床演習です。架空の症例で、本人が話したことと四診の所見を読み、見立てや配穴を考えます。五労チェッカーと気血水の体質チェックも使えます。';
 export const metadata: Metadata = {
   title: { absolute: title }, description,

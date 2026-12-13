@@ -132,21 +132,21 @@ export default function QiBloodDominoProcess() {
   const currentStep = currentSteps[activeStepIndex];
 
   return (
-    <figure className="my-8 bg-[#FFFFFF] dark:bg-[#17212A] rounded-3xl border border-[#E5DEC9] dark:border-[#2A3B4A] p-6 sm:p-8 shadow-sm transition-colors overflow-hidden">
+    <figure className="my-8 bg-snow  rounded-3xl border border-linen  p-6 sm:p-8 shadow-sm transition-colors overflow-hidden">
       {/* ヘッダー */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-[#F2ECE0] dark:border-[#22303D] pb-4 mb-6">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-linen-pale  pb-4 mb-6">
         <div>
-          <span className="text-[11px] font-bold text-[#1E3D34] dark:text-[#74BA9E] uppercase tracking-wider flex items-center gap-1.5">
-            <Sparkles className="w-3.5 h-3.5 text-[#B86924] dark:text-[#E6C387]" />
+          <span className="text-[11px] font-bold text-pine  uppercase tracking-wider flex items-center gap-1.5">
+            <Sparkles className="w-3.5 h-3.5 text-ochre " />
             <span>画像解説③：気血水の候補と関係を比較する学習図</span>
           </span>
-          <h4 className="font-serif font-bold text-lg sm:text-xl text-[#232826] dark:text-[#FAF8F5] mt-1">
+          <h4 className="font-serif font-bold text-lg sm:text-xl text-coal  mt-1">
             情志・疲労に関する所見から、複数の伝統分類を比較する
           </h4>
         </div>
 
         {/* ルート選択タブ */}
-        <div className="flex items-center gap-1.5 bg-[#FAF8F5] dark:bg-[#121920] p-1.5 rounded-2xl border border-[#E8E1D1] dark:border-[#2A3B4A]">
+        <div className="flex items-center gap-1.5 bg-paper  p-1.5 rounded-2xl border border-[#E8E1D1] dark:border-[#2A3B4A]">
           <button
             onClick={() => {
               setActiveRoute("stress");
@@ -179,9 +179,9 @@ export default function QiBloodDominoProcess() {
       </div>
 
       {/* サマリーバー */}
-      <div className="bg-[#FAF8F5] dark:bg-[#121920] border border-[#E8E1D1] dark:border-[#2A3B4A] rounded-2xl p-4 mb-6">
+      <div className="bg-paper  border border-[#E8E1D1] dark:border-[#2A3B4A] rounded-2xl p-4 mb-6">
         <div className="flex items-center justify-between text-xs mb-2">
-          <span className="font-bold text-[#232826] dark:text-[#FAF8F5] flex items-center gap-1.5">
+          <span className="font-bold text-coal  flex items-center gap-1.5">
             <span className="w-2 h-2 rounded-full bg-[#D32F2F] animate-pulse" />
             {activeRoute === "stress" ? "【情志・張りに関する比較例】" : "【疲労・不足に関する比較例】"}
             {activeRoute === "stress"
@@ -211,7 +211,7 @@ export default function QiBloodDominoProcess() {
               className={`cursor-pointer rounded-2xl p-4 transition-all relative border-2 text-left flex flex-col justify-between ${
                 isSelected
                   ? `bg-white dark:bg-[#17212A] ${s.accentBorder} shadow-md scale-[1.02]`
-                  : "bg-[#FAF8F5] dark:bg-[#121920] border-[#E8E1D1] dark:border-[#22303D] opacity-80 hover:opacity-100"
+                  : "bg-paper  border-linen-soft  opacity-80 hover:opacity-100"
               }`}
             >
               {/* ドミノ上部バッジ */}
@@ -219,7 +219,7 @@ export default function QiBloodDominoProcess() {
                 <span className={`text-[10px] font-bold px-2 py-0.5 rounded-md border ${s.bgClass}`}>
                   {s.badge}
                 </span>
-                <span className="text-xs font-mono font-bold text-[#8C9691] dark:text-[#64748B]">
+                <span className="text-xs font-mono font-bold text-ash ">
                   0{s.step}
                 </span>
               </div>
@@ -233,7 +233,7 @@ export default function QiBloodDominoProcess() {
                   >
                     <Icon className="w-4 h-4" />
                   </div>
-                  <h5 className="font-bold text-sm sm:text-base text-[#232826] dark:text-[#FAF8F5]">
+                  <h5 className="font-bold text-sm sm:text-base text-coal ">
                     {s.title}
                   </h5>
                 </div>
@@ -243,7 +243,7 @@ export default function QiBloodDominoProcess() {
               </div>
 
               {/* 下部タグ */}
-              <div className="mt-3 pt-2 border-t border-[#F2ECE0] dark:border-[#22303D] flex items-center justify-between">
+              <div className="mt-3 pt-2 border-t border-linen-pale  flex items-center justify-between">
                 <span className="text-[10px] font-bold text-[#737C77] dark:text-[#94A3B8]">
                   {s.tag}
                 </span>
@@ -254,7 +254,7 @@ export default function QiBloodDominoProcess() {
 
               {/* 次への矢印（デスクトップ時、最後のステップ以外） */}
               {idx < 3 && (
-                <div className="hidden md:flex absolute -right-3 top-1/2 -translate-y-1/2 z-20 w-6 h-6 rounded-full bg-white dark:bg-[#17212A] border border-[#E5DEC9] dark:border-[#2A3B4A] shadow-xs items-center justify-center text-[#59615D] dark:text-[#96A6B2]">
+                <div className="hidden md:flex absolute -right-3 top-1/2 -translate-y-1/2 z-20 w-6 h-6 rounded-full bg-white dark:bg-[#17212A] border border-linen  shadow-xs items-center justify-center text-[#59615D] dark:text-[#96A6B2]">
                   <ArrowRight className="w-3 h-3" />
                 </div>
               )}
@@ -264,7 +264,7 @@ export default function QiBloodDominoProcess() {
       </div>
 
       {/* 選択されたステップの詳細ブレイクダウン */}
-      <div className="bg-[#FAF8F5] dark:bg-[#121920] rounded-2xl border border-[#E8E1D1] dark:border-[#22303D] p-5 sm:p-6 transition-all">
+      <div className="bg-paper  rounded-2xl border border-linen-soft  p-5 sm:p-6 transition-all">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4 border-b border-[#EAE4D5] dark:border-[#2A3B4A] pb-3">
           <div className="flex items-center gap-2">
             <span
@@ -274,7 +274,7 @@ export default function QiBloodDominoProcess() {
             <span className="text-xs font-bold font-mono text-[#59615D] dark:text-[#96A6B2]">
               STEP {currentStep.step} / 4
             </span>
-            <span className="text-base font-bold text-[#232826] dark:text-[#FAF8F5]">
+            <span className="text-base font-bold text-coal ">
               {currentStep.title}：{currentStep.target}
             </span>
           </div>
@@ -289,7 +289,7 @@ export default function QiBloodDominoProcess() {
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
           {/* 臨床サイン */}
-          <div className="bg-white dark:bg-[#17212A] p-4 rounded-xl border border-[#E5DEC9] dark:border-[#2A3B4A]">
+          <div className="bg-white dark:bg-[#17212A] p-4 rounded-xl border border-linen ">
             <div className="flex items-center gap-1.5 font-bold text-[#D32F2F] dark:text-[#EF5350] mb-2">
               <AlertTriangle className="w-4 h-4" />
               <span>伝統的に関連づける所見の例</span>
@@ -300,8 +300,8 @@ export default function QiBloodDominoProcess() {
           </div>
 
           {/* 現代医学との符合 */}
-          <div className="bg-white dark:bg-[#17212A] p-4 rounded-xl border border-[#E5DEC9] dark:border-[#2A3B4A]">
-            <div className="flex items-center gap-1.5 font-bold text-[#1E3D34] dark:text-[#74BA9E] mb-2">
+          <div className="bg-white dark:bg-[#17212A] p-4 rounded-xl border border-linen ">
+            <div className="flex items-center gap-1.5 font-bold text-pine  mb-2">
               <Activity className="w-4 h-4" />
               <span>医学的評価との区別</span>
             </div>

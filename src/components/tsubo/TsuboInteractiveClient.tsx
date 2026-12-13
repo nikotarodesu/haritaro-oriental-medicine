@@ -641,7 +641,7 @@ export default function TsuboInteractiveClient({ bodyMapChoices, featuredPoints,
           </div>
         ) : (
           /* テーブル表示 */
-          <div className="overflow-x-auto rounded-2xl border border-[#E5DEC9] dark:border-[#2A3B4A] bg-white dark:bg-[#17212A]">
+          <div className="overflow-x-auto rounded-2xl border border-linen  bg-white dark:bg-[#17212A]">
             <table className="tsubo-point-table w-full text-left text-sm" aria-label="経穴と位置の一覧">
               {paginatedTsubos.some(point => /\d寸/.test(point.locationSimple)) && (
                 <caption className="px-3 py-2 text-left font-normal">
@@ -649,7 +649,7 @@ export default function TsuboInteractiveClient({ bodyMapChoices, featuredPoints,
                   <Link href="/tsubo/basics/bone-cun" className="atlas-source-link">寸の測り方</Link>
                 </caption>
               )}
-              <thead className="bg-[#FAF8F5] dark:bg-[#121920] border-b border-[#E5DEC9] dark:border-[#2A3B4A] text-[#737C77]">
+              <thead className="bg-paper  border-b border-linen  text-[#737C77]">
                 <tr>
                   <th scope="col" className="tsubo-table-wide p-3">コード</th>
                   <th scope="col" className="tsubo-table-identity p-3">経穴名</th>
@@ -661,7 +661,7 @@ export default function TsuboInteractiveClient({ bodyMapChoices, featuredPoints,
               <tbody className="divide-y divide-[#F2ECE0] dark:divide-[#22303D]">
                 {paginatedTsubos.map((point) => (
                   <tr key={point.id} className="hover:bg-[#FAF8F5] dark:hover:bg-[#15202B]">
-                    <td className="tsubo-table-wide p-3 font-mono font-bold text-[#1E3D34] dark:text-[#74BA9E]">
+                    <td className="tsubo-table-wide p-3 font-mono font-bold text-pine ">
                       {point.code}
                     </td>
                     <th scope="row" className="tsubo-table-identity p-3">

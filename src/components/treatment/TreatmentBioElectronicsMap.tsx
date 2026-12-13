@@ -118,15 +118,15 @@ export default function TreatmentBioElectronicsMap() {
     MERIDIAN_NETWORKS.find((m) => m.id === selectedMeridianId) || MERIDIAN_NETWORKS[0];
 
   return (
-    <figure className="my-8 bg-[#FFFFFF] dark:bg-[#17212A] rounded-3xl border border-[#E5DEC9] dark:border-[#2A3B4A] p-6 sm:p-8 shadow-sm transition-colors overflow-hidden">
+    <figure className="my-8 bg-snow  rounded-3xl border border-linen  p-6 sm:p-8 shadow-sm transition-colors overflow-hidden">
       {/* ヘッダー */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-[#F2ECE0] dark:border-[#22303D] pb-4 mb-6">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-linen-pale  pb-4 mb-6">
         <div>
-          <span className="text-[11px] font-bold text-[#1E3D34] dark:text-[#74BA9E] uppercase tracking-wider flex items-center gap-1.5">
-            <Sparkles className="w-3.5 h-3.5 text-[#B86924] dark:text-[#E6C387]" />
+          <span className="text-[11px] font-bold text-pine  uppercase tracking-wider flex items-center gap-1.5">
+            <Sparkles className="w-3.5 h-3.5 text-ochre " />
             <span>画像解説⑥：バイオ・エレクトロニクス統合図</span>
           </span>
-          <h4 className="font-serif font-bold text-lg sm:text-xl text-[#232826] dark:text-[#FAF8F5] mt-1">
+          <h4 className="font-serif font-bold text-lg sm:text-xl text-coal  mt-1">
             中枢センター（五臓） ＆ 通信インフラ網（経絡）のハイブリッド制御
           </h4>
         </div>
@@ -135,7 +135,7 @@ export default function TreatmentBioElectronicsMap() {
             onClick={() => setActiveTab("organs")}
             className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-all flex items-center gap-1.5 ${
               activeTab === "organs"
-                ? "bg-white dark:bg-[#22303D] text-[#1E3D34] dark:text-[#74BA9E] shadow-xs"
+                ? "bg-white dark:bg-[#22303D] text-pine  shadow-xs"
                 : "text-[#59615D] dark:text-[#96A6B2]"
             }`}
           >
@@ -146,7 +146,7 @@ export default function TreatmentBioElectronicsMap() {
             onClick={() => setActiveTab("meridians")}
             className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-all flex items-center gap-1.5 ${
               activeTab === "meridians"
-                ? "bg-white dark:bg-[#22303D] text-[#1E3D34] dark:text-[#74BA9E] shadow-xs"
+                ? "bg-white dark:bg-[#22303D] text-pine  shadow-xs"
                 : "text-[#59615D] dark:text-[#96A6B2]"
             }`}
           >
@@ -171,7 +171,7 @@ export default function TreatmentBioElectronicsMap() {
                 className={`p-3 rounded-xl text-left border transition-all ${
                   selectedOrganId === org.id
                     ? "bg-[#1E3D34] text-white border-[#1E3D34] shadow-sm"
-                    : "bg-[#FAF8F5] dark:bg-[#121920] text-[#59615D] dark:text-[#96A6B2] border-[#E8E1D1] dark:border-[#22303D] hover:border-[#1E3D34]/50"
+                    : "bg-paper  text-[#59615D] dark:text-[#96A6B2] border-linen-soft  hover:border-[#1E3D34]/50"
                 }`}
               >
                 <div className="text-[10px] font-bold opacity-80">{org.element}</div>
@@ -180,31 +180,31 @@ export default function TreatmentBioElectronicsMap() {
             ))}
           </div>
 
-          <div className="bg-[#FAF8F5] dark:bg-[#121920] rounded-2xl border border-[#E8E1D1] dark:border-[#22303D] p-5 sm:p-6 space-y-4">
-            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-3 border-b border-[#E5DEC9] dark:border-[#2A3B4A]">
+          <div className="bg-paper  rounded-2xl border border-linen-soft  p-5 sm:p-6 space-y-4">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-3 border-b border-linen ">
               <div>
-                <span className="text-[10px] font-mono text-[#8C9691] dark:text-[#64748B]">
+                <span className="text-[10px] font-mono text-ash ">
                   CENTRAL CONTROLLER UNIT
                 </span>
-                <h5 className="font-bold text-base text-[#232826] dark:text-[#FAF8F5]">
+                <h5 className="font-bold text-base text-coal ">
                   {currentOrgan.name}
                 </h5>
               </div>
-              <span className="text-xs font-bold text-[#1E3D34] dark:text-[#74BA9E] bg-[#EBF3EF] dark:bg-[#182823] px-2.5 py-1 rounded-lg">
+              <span className="text-xs font-bold text-pine  bg-[#EBF3EF] dark:bg-[#182823] px-2.5 py-1 rounded-lg">
                 五行属性：{currentOrgan.element}
               </span>
             </div>
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
-              <div className="bg-white dark:bg-[#17212A] p-4 rounded-xl border border-[#E5DEC9] dark:border-[#2A3B4A] space-y-2">
-                <span className="text-[10px] font-mono font-bold text-[#1E3D34] dark:text-[#74BA9E] block">
+              <div className="bg-white dark:bg-[#17212A] p-4 rounded-xl border border-linen  space-y-2">
+                <span className="text-[10px] font-mono font-bold text-pine  block">
                   生体システムの役割 ＆ 代表経穴
                 </span>
-                <p className="text-[#232826] dark:text-[#FAF8F5] font-medium leading-relaxed">
+                <p className="text-coal  font-medium leading-relaxed">
                   {currentOrgan.role}
                 </p>
-                <div className="pt-2 border-t border-[#F2ECE0] dark:border-[#22303D]">
-                  <strong className="text-[11px] text-[#B86924] dark:text-[#E6C387] block">
+                <div className="pt-2 border-t border-linen-pale ">
+                  <strong className="text-[11px] text-ochre  block">
                     主要介入コード（原穴・募穴・背部兪穴）：
                   </strong>
                   <span className="text-[#59615D] dark:text-[#CBD5E1] font-bold">
@@ -213,15 +213,15 @@ export default function TreatmentBioElectronicsMap() {
                 </div>
               </div>
 
-              <div className="bg-white dark:bg-[#17212A] p-4 rounded-xl border border-[#E5DEC9] dark:border-[#2A3B4A] space-y-2">
+              <div className="bg-white dark:bg-[#17212A] p-4 rounded-xl border border-linen  space-y-2">
                 <span className="text-[10px] font-mono font-bold text-[#0288D1] dark:text-[#38BDF8] block">
                   五行ネットワーク制御（相生・相克戦略）
                 </span>
                 <p className="text-[#59615D] dark:text-[#CBD5E1] leading-relaxed">
                   {currentOrgan.wuxingControl}
                 </p>
-                <div className="pt-2 border-t border-[#F2ECE0] dark:border-[#22303D]">
-                  <strong className="text-[10px] text-[#8C9691] dark:text-[#64748B] block">
+                <div className="pt-2 border-t border-linen-pale ">
+                  <strong className="text-[10px] text-ash  block">
                     現代医科学・生理学メカニズム：
                   </strong>
                   <span className="text-[#59615D] dark:text-[#CBD5E1]">
@@ -245,7 +245,7 @@ export default function TreatmentBioElectronicsMap() {
                 className={`p-3.5 rounded-xl text-left border transition-all ${
                   selectedMeridianId === net.id
                     ? "bg-[#1E3D34] text-white border-[#1E3D34] shadow-sm"
-                    : "bg-[#FAF8F5] dark:bg-[#121920] text-[#59615D] dark:text-[#96A6B2] border-[#E8E1D1] dark:border-[#22303D] hover:border-[#1E3D34]/50"
+                    : "bg-paper  text-[#59615D] dark:text-[#96A6B2] border-linen-soft  hover:border-[#1E3D34]/50"
                 }`}
               >
                 <div className="text-[10px] font-mono opacity-80">{net.type}</div>
@@ -254,40 +254,40 @@ export default function TreatmentBioElectronicsMap() {
             ))}
           </div>
 
-          <div className="bg-[#FAF8F5] dark:bg-[#121920] rounded-2xl border border-[#E8E1D1] dark:border-[#22303D] p-5 sm:p-6 space-y-4">
-            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-3 border-b border-[#E5DEC9] dark:border-[#2A3B4A]">
+          <div className="bg-paper  rounded-2xl border border-linen-soft  p-5 sm:p-6 space-y-4">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-3 border-b border-linen ">
               <div>
-                <span className="text-[10px] font-mono text-[#8C9691] dark:text-[#64748B]">
+                <span className="text-[10px] font-mono text-ash ">
                   COMMUNICATION ARCHITECTURE
                 </span>
-                <h5 className="font-bold text-base text-[#232826] dark:text-[#FAF8F5]">
+                <h5 className="font-bold text-base text-coal ">
                   {currentMeridian.name}
                 </h5>
               </div>
-              <span className="text-xs font-bold text-[#B86924] dark:text-[#E6C387]">
+              <span className="text-xs font-bold text-ochre ">
                 {currentMeridian.type}
               </span>
             </div>
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
-              <div className="bg-white dark:bg-[#17212A] p-4 rounded-xl border border-[#E5DEC9] dark:border-[#2A3B4A] space-y-2">
-                <strong className="text-[10px] font-mono font-bold text-[#1E3D34] dark:text-[#74BA9E] block">
+              <div className="bg-white dark:bg-[#17212A] p-4 rounded-xl border border-linen  space-y-2">
+                <strong className="text-[10px] font-mono font-bold text-pine  block">
                   臨床戦略
                 </strong>
                 <p className="text-[#59615D] dark:text-[#CBD5E1] leading-relaxed">
                   {currentMeridian.clinicalStrategy}
                 </p>
-                <div className="pt-2 border-t border-[#F2ECE0] dark:border-[#22303D]">
-                  <span className="text-[10px] font-bold text-[#1E3D34] dark:text-[#74BA9E] block">
+                <div className="pt-2 border-t border-linen-pale ">
+                  <span className="text-[10px] font-bold text-pine  block">
                     代表的配穴コンビネーション：
                   </span>
-                  <span className="font-bold text-[#232826] dark:text-[#FAF8F5]">
+                  <span className="font-bold text-coal ">
                     {currentMeridian.samplePoints}
                   </span>
                 </div>
               </div>
 
-              <div className="bg-white dark:bg-[#17212A] p-4 rounded-xl border border-[#E5DEC9] dark:border-[#2A3B4A] space-y-2">
+              <div className="bg-white dark:bg-[#17212A] p-4 rounded-xl border border-linen  space-y-2">
                 <strong className="text-[10px] font-mono font-bold text-[#0288D1] dark:text-[#38BDF8] block">
                   バイオ・エレクトロニクス伝達機構（現代神経・筋膜科学）
                 </strong>

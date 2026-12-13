@@ -69,19 +69,6 @@
   line-height: 1.85;
 }
 
-.reader-navigation {
-  display: flex;
-  flex-wrap: wrap;
-  gap: .5rem;
-  align-items: center;
-}
-
-.reader-navigation :is(.page-primary-action, .page-secondary-action) {
-  min-height: 44px;
-  padding: .55rem .85rem;
-  border-radius: var(--radius-tag);
-}
-
 .reader-back {
   display: inline-flex;
   width: fit-content;
@@ -101,12 +88,6 @@
   width: 1rem;
   height: 1rem;
   flex: none;
-}
-
-.reader-contents {
-  border: 1px solid var(--border-washi);
-  border-radius: var(--radius-control);
-  background: var(--bg-washi);
 }
 
 :is(.reader-contents, .lecture-check) > summary {
@@ -545,14 +526,6 @@
   font-size: .9375rem;
   font-weight: 400;
   line-height: 1.7;
-}
-
-.reader-section-title {
-  color: var(--text-sumi);
-  font-family: var(--font-serif);
-  font-size: clamp(1.2rem, 2.75vw, 1.55rem);
-  font-weight: 600;
-  line-height: 1.55;
 }
 
 .reader-content > [data-reading-body] > :is(p, ul, ol, blockquote) {

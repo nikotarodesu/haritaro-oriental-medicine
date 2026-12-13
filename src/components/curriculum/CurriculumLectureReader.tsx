@@ -237,7 +237,7 @@ export default function CurriculumLectureReader({ lecture, lectureNavigation, re
       <div className="flex flex-wrap items-center justify-between gap-3">
         <Link
           href="/learn"
-          className="min-h-[44px] inline-flex items-center gap-1.5 text-sm font-semibold text-[#1E3D34] dark:text-[#74BA9E] hover:underline bg-[#EBF3EF] dark:bg-[#182823] px-3.5 py-2 rounded-xl transition-colors cursor-pointer"
+          className="min-h-[44px] inline-flex items-center gap-1.5 text-sm font-semibold text-pine  hover:underline bg-[#EBF3EF] dark:bg-[#182823] px-3.5 py-2 rounded-xl transition-colors cursor-pointer"
         >
           <ArrowLeft className="w-4 h-4" />
           <span>カリキュラム一覧へ戻る</span>
@@ -247,18 +247,18 @@ export default function CurriculumLectureReader({ lecture, lectureNavigation, re
       </div>
 
       {/* 講義テキスト本体 */}
-      <article className="lecture-article bg-white dark:bg-[#17212A] rounded-2xl sm:rounded-3xl border border-[#E5DEC9] dark:border-[#2A3B4A] px-3.5 py-6 sm:p-10 shadow-xs space-y-6 transition-colors" onClickCapture={event => {
+      <article className="lecture-article bg-white dark:bg-[#17212A] rounded-2xl sm:rounded-3xl border border-linen  px-3.5 py-6 sm:p-10 shadow-xs space-y-6 transition-colors" onClickCapture={event => {
         const href = (event.target as HTMLElement).closest?.('a[href^="#"]')?.getAttribute('href');
         const target = href ? lectureFragmentTarget(href) : null;
         if (target && articleTopRef.current?.contains(target)) revealLectureSection(target);
       }}>
         {/* 講義ヘッダー */}
-        <div className="lecture-header border-b border-[#F2ECE0] dark:border-[#22303D] pb-5 space-y-3">
+        <div className="lecture-header border-b border-linen-pale  pb-5 space-y-3">
           <div className="curriculum-lecture-heading">
             <ChapterEmblem seriesId={lecture.seriesId} className="curriculum-lecture-emblem" />
             <div className="curriculum-lecture-heading-copy">
               {lecture.seriesTitle && lecture.lessonNumber && <p className="lecture-kicker">{lecture.seriesTitle} · レッスン{lecture.lessonNumber}</p>}
-              <h1 className="lecture-title text-2xl sm:text-3xl font-serif font-bold text-[#232826] dark:text-[#FAF8F5] leading-tight">
+              <h1 className="lecture-title text-2xl sm:text-3xl font-serif font-bold text-coal  leading-tight">
                 {(displayLectureTitle.match(/[^・、]+[・、]?/g) || [displayLectureTitle]).map((phrase, index) => <span key={index} className="lecture-title-phrase">{phrase}</span>)}
               </h1>
             </div>
@@ -291,11 +291,11 @@ export default function CurriculumLectureReader({ lecture, lectureNavigation, re
           {chapterAssessment && <a href="#chapter-assessment" className="page-secondary-action"><GraduationCap aria-hidden="true" className="h-4 w-4" />章末演習</a>}
         </nav>
 
-        <details className="group rounded-xl border border-[#E5DEC9] px-4 py-2 dark:border-[#2A3B4A]">
+        <details className="group rounded-xl border border-linen px-4 py-2 ">
           <summary className="flex min-h-11 cursor-pointer items-center gap-2 text-base font-bold text-[#1E3D34] dark:text-[#83BEA8]"><span aria-hidden="true" className="group-open:hidden">＋</span><span aria-hidden="true" className="hidden group-open:inline">−</span>概要・目次</summary>
           <div className="space-y-5 pb-3 pt-2">
             {lecture.subtitle && <p className="text-base font-semibold leading-relaxed text-[#59615D] dark:text-[#A0B0BC]">{lecture.subtitle}</p>}
-            <p className="text-base leading-[1.75] text-[#404743] dark:text-[#C5D2DB]">{lecture.summary}</p>
+            <p className="text-base leading-[1.75] text-moss ">{lecture.summary}</p>
             <p className="text-sm leading-relaxed text-[#59615D] dark:text-[#A0B0BC]">編集：<Link href="/about" className="underline underline-offset-4">はり太郎</Link> · 更新：<time dateTime={PAGE_REVISIONS[`/curriculum/${lecture.id}`]}>{PAGE_REVISIONS[`/curriculum/${lecture.id}`]}</time></p>
         {readingQuestions.length > 0 && (
           <section aria-labelledby="lecture-reading-questions-title" className="space-y-3 rounded-2xl border border-[#D6E3DA] bg-[#F6F9F4] p-4 sm:p-5 dark:border-[#304A3E] dark:bg-[#172A22]">
@@ -328,18 +328,18 @@ export default function CurriculumLectureReader({ lecture, lectureNavigation, re
           </section>
         )}
 
-        <section className="space-y-3 border-t border-[#E5DEC9] pt-4 dark:border-[#2A3B4A]">
+        <section className="space-y-3 border-t border-linen pt-4 ">
           <h2 className="text-base font-bold text-[#1E3D34] dark:text-[#83BEA8]">学習の目標と要点</h2>
-          <p className="text-base leading-relaxed text-[#404743] dark:text-[#C5D2DB]">{lecture.whatYouWillLearn.topics}</p>
-          <p className="text-base leading-relaxed text-[#232826] dark:text-[#FAF8F5]"><strong className="font-semibold">目標：</strong>{lecture.whatYouWillLearn.canDo}</p>
+          <p className="text-base leading-relaxed text-moss ">{lecture.whatYouWillLearn.topics}</p>
+          <p className="text-base leading-relaxed text-coal "><strong className="font-semibold">目標：</strong>{lecture.whatYouWillLearn.canDo}</p>
 
           {/* 重要ポイント */}
           {lecture.keyPoints && lecture.keyPoints.length > 0 && (
             <div className="pt-2 border-t border-[#EBE4D5] dark:border-[#22303D] space-y-1">
-              <ul className="space-y-1 text-base text-[#404743] dark:text-[#C5D2DB]">
+              <ul className="space-y-1 text-base text-moss ">
                 {lecture.keyPoints.map((point, idx) => (
                   <li key={idx} className="flex items-start gap-2">
-                    <span className="text-[#1E3D34] dark:text-[#74BA9E] font-bold shrink-0 mt-0.5">✓</span>
+                    <span className="text-pine  font-bold shrink-0 mt-0.5">✓</span>
                     <span><InlineTextRenderer text={point} /></span>
                   </li>
                 ))}
@@ -386,7 +386,7 @@ export default function CurriculumLectureReader({ lecture, lectureNavigation, re
         )}
 
         {/* 講義受講修了フッター */}
-        <div className="curriculum-lecture-completion border-t border-[#F2ECE0] dark:border-[#22303D] pt-6">
+        <div className="curriculum-lecture-completion border-t border-linen-pale  pt-6">
           <div className="curriculum-lecture-primary-actions">
             <button
               type="button"
@@ -450,9 +450,9 @@ export default function CurriculumLectureReader({ lecture, lectureNavigation, re
           <div className="space-y-4">
       {/* シリーズ進捗インジケーター */}
       {activeSeriesLessons.length > 1 && (
-        <div className="bg-white dark:bg-[#17212A] rounded-2xl border border-[#E5DEC9] dark:border-[#2A3B4A] p-3 sm:p-4 shadow-2xs space-y-2">
-          <div className="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-[#F2ECE0] dark:border-[#22303D] text-sm">
-            <div className="flex items-center gap-1.5 font-bold text-[#1E3D34] dark:text-[#74BA9E]">
+        <div className="bg-white dark:bg-[#17212A] rounded-2xl border border-linen  p-3 sm:p-4 shadow-2xs space-y-2">
+          <div className="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-linen-pale  text-sm">
+            <div className="flex items-center gap-1.5 font-bold text-pine ">
               <Layers className="w-4 h-4" />
               <span>{lecture.seriesTitle || "講義"} シリーズ進捗</span>
             </div>
@@ -474,7 +474,7 @@ export default function CurriculumLectureReader({ lecture, lectureNavigation, re
                       ? "bg-[#1E3D34] text-white shadow-xs"
                       : isLecCompleted
                       ? "bg-emerald-50 dark:bg-emerald-950/50 text-emerald-800 dark:text-emerald-300 border border-emerald-300 dark:border-emerald-800"
-                      : "bg-[#FAF8F5] dark:bg-[#121920] text-[#59615D] dark:text-[#A0B0BC] hover:bg-[#EBF3EF] border border-[#EDE7DC] dark:border-[#22303D]"
+                      : "bg-paper  text-[#59615D] dark:text-[#A0B0BC] hover:bg-[#EBF3EF] border border-[#EDE7DC] dark:border-[#22303D]"
                   }`}
                   title={lec.title}
                 >
@@ -491,7 +491,7 @@ export default function CurriculumLectureReader({ lecture, lectureNavigation, re
         </section>
 
         {articleReadingLinks.length > 0 && (
-          <nav aria-label="この講義に関連する記事" className="border-t border-[#E5DEC9] dark:border-[#2A3B4A] pt-5">
+          <nav aria-label="この講義に関連する記事" className="border-t border-linen  pt-5">
             <p className="text-base font-semibold text-[#1E3D34] dark:text-[#83BEA8]">関連する記事</p>
             <div className="mt-2 divide-y divide-[#E5DEC9] dark:divide-[#2A3B4A]">
               {articleReadingLinks.map((reading) => (
@@ -518,8 +518,8 @@ export default function CurriculumLectureReader({ lecture, lectureNavigation, re
         {lecture.nationalExamPoints && lecture.nationalExamPoints.length > 0 && (
           <div className="bg-[#FAF8F5] dark:bg-[#152029] rounded-2xl border-2 border-emerald-600/30 dark:border-emerald-500/30 p-4 sm:p-6 shadow-2xs space-y-3">
             <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#E8DEC9] dark:border-[#223342] pb-2.5">
-              <div className="flex items-center gap-2 text-sm font-bold text-[#1E3D34] dark:text-[#74BA9E]">
-                <GraduationCap className="w-4 h-4 text-[#1E3D34] dark:text-[#74BA9E]" />
+              <div className="flex items-center gap-2 text-sm font-bold text-pine ">
+                <GraduationCap className="w-4 h-4 text-pine " />
                 <span>講義の確認ポイント</span>
               </div>
             </div>
@@ -540,8 +540,8 @@ export default function CurriculumLectureReader({ lecture, lectureNavigation, re
         {lecture.integrativeMedicine && (
           <div className="bg-[#FFFFFF] dark:bg-[#121920] rounded-2xl border border-[#D5E4DB] dark:border-[#243F36] p-4 sm:p-6 shadow-2xs space-y-3">
             <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#F0EBE0] dark:border-[#20302B] pb-2.5">
-              <div className="flex items-center gap-2 text-sm font-bold text-[#1E3D34] dark:text-[#74BA9E]">
-                <Activity className="w-4 h-4 text-[#B86924] dark:text-[#E6C387]" />
+              <div className="flex items-center gap-2 text-sm font-bold text-pine ">
+                <Activity className="w-4 h-4 text-ochre " />
                 <span>現代医学との比較・説明の範囲</span>
               </div>
               <span className="text-sm text-[#59615D] dark:text-[#AFBDC8]">
@@ -549,10 +549,10 @@ export default function CurriculumLectureReader({ lecture, lectureNavigation, re
               </span>
             </div>
             <div className="space-y-1.5">
-              <span className="text-sm font-bold text-[#B86924] dark:text-[#E6C387] block">
+              <span className="text-sm font-bold text-ochre  block">
                 【比較する観点】：{lecture.integrativeMedicine.focus}
               </span>
-              <p className="text-base text-[#404743] dark:text-[#C5D2DB] leading-relaxed">
+              <p className="text-base text-moss  leading-relaxed">
                 {lecture.integrativeMedicine.explanation}
               </p>
             </div>
@@ -571,18 +571,18 @@ export default function CurriculumLectureReader({ lecture, lectureNavigation, re
           <div className="pt-3">
         {!isClinicalStage ? (
           <section aria-label="基礎を振り返る" className="rounded-2xl border border-[#C5DED4] bg-[#FAF8F5] p-4 sm:p-5 dark:border-[#2A5243] dark:bg-[#17212A]">
-            <h2 className="text-lg font-bold text-[#1E3D34] dark:text-[#74BA9E]">学んだ用語を、短い例でもう一度確かめる</h2>
+            <h2 className="text-lg font-bold text-pine ">学んだ用語を、短い例でもう一度確かめる</h2>
             <p className="mt-2 text-base leading-relaxed text-[#59615D] dark:text-[#A0B0BC]">用語の意味を自分の言葉で説明し、事実と解釈を分けてみましょう。詳しい病態や治療方針は、後の章で学びます。</p>
             <div className="mt-3 flex flex-wrap gap-3">
-              <Link href="/learn" className="inline-flex min-h-11 items-center font-semibold text-[#1E3D34] underline underline-offset-4 dark:text-[#74BA9E]">学習ガイドを見る</Link>
-              <Link href="/glossary" className="inline-flex min-h-11 items-center font-semibold text-[#1E3D34] underline underline-offset-4 dark:text-[#74BA9E]">用語辞典で振り返る</Link>
-              {lecture.seriesId && COURSE_MINI_CASES[lecture.seriesId] && <Link href={`/learn#course-mini-case-${lecture.seriesId}`} className="inline-flex min-h-11 items-center font-semibold text-[#1E3D34] underline underline-offset-4 dark:text-[#74BA9E]">短い例で考える</Link>}
+              <Link href="/learn" className="inline-flex min-h-11 items-center font-semibold text-pine underline underline-offset-4 ">学習ガイドを見る</Link>
+              <Link href="/glossary" className="inline-flex min-h-11 items-center font-semibold text-pine underline underline-offset-4 ">用語辞典で振り返る</Link>
+              {lecture.seriesId && COURSE_MINI_CASES[lecture.seriesId] && <Link href={`/learn#course-mini-case-${lecture.seriesId}`} className="inline-flex min-h-11 items-center font-semibold text-pine underline underline-offset-4 ">短い例で考える</Link>}
             </div>
           </section>
         ) : <div className="bg-gradient-to-r from-[#FAF8F5] to-[#EBF3EF] dark:from-[#17212A] dark:to-[#13221C] rounded-2xl border border-[#C5DED4] dark:border-[#2A5243] p-4 sm:p-5 shadow-2xs space-y-3">
           <div className="flex flex-wrap items-center justify-between gap-2">
-            <span className="text-sm font-bold text-[#1E3D34] dark:text-[#74BA9E] uppercase tracking-wider flex items-center gap-1.5">
-              <Sparkles className="w-3.5 h-3.5 text-[#B86924] dark:text-[#E6C387]" />
+            <span className="text-sm font-bold text-pine  uppercase tracking-wider flex items-center gap-1.5">
+              <Sparkles className="w-3.5 h-3.5 text-ochre " />
               架空例で、情報整理と判断の根拠を練習する
             </span>
             <span className="text-sm text-[#59615D] dark:text-[#AFBDC8]">
@@ -597,7 +597,7 @@ export default function CurriculumLectureReader({ lecture, lectureNavigation, re
           <div className="flex flex-wrap gap-2.5 pt-1">
             <Link
               href="/diagnosis"
-              className="min-h-11 px-3.5 py-2 rounded-xl bg-white dark:bg-[#121920] border border-[#C5DED4] dark:border-[#2A5243] hover:border-[#1E3D34] text-sm font-bold text-[#1E3D34] dark:text-[#74BA9E] transition-all inline-flex items-center gap-1.5 shadow-2xs"
+              className="min-h-11 px-3.5 py-2 rounded-xl bg-white dark:bg-[#121920] border border-[#C5DED4] dark:border-[#2A5243] hover:border-[#1E3D34] text-sm font-bold text-pine  transition-all inline-flex items-center gap-1.5 shadow-2xs"
             >
               <span>気血水体質チェックで点検</span>
               <ArrowRight className="w-3.5 h-3.5" />
@@ -605,7 +605,7 @@ export default function CurriculumLectureReader({ lecture, lectureNavigation, re
 
             <Link
               href="/simulator#case-training"
-              className="min-h-11 px-3.5 py-2 rounded-xl bg-white dark:bg-[#121920] border border-[#F2D7B3] dark:border-[#4D331F] hover:border-[#B86924] text-sm font-bold text-[#B86924] dark:text-[#E6C387] transition-all inline-flex items-center gap-1.5 shadow-2xs"
+              className="min-h-11 px-3.5 py-2 rounded-xl bg-white dark:bg-[#121920] border border-[#F2D7B3] dark:border-[#4D331F] hover:border-[#B86924] text-sm font-bold text-ochre  transition-all inline-flex items-center gap-1.5 shadow-2xs"
             >
               <Layers className="w-3.5 h-3.5" />
               <span>6段階の症例演習で振り返る</span>

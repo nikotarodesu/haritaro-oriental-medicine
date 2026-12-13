@@ -179,3 +179,9 @@ export const CONSOLIDATED_SYMPTOMS = TRADITIONAL_SYMPTOMS.filter(symptom => symp
 export function getTraditionalSymptom(slug: string) {
   return TRADITIONAL_SYMPTOM_PAGES.find(symptom => symptom.slug === slug);
 }
+
+// 受診を急ぐ症状の注意文。専用ページと統合索引の両方から参照する（文面はここだけで管理する）。
+export const URGENT_SYMPTOM_NOTES: Readonly<Partial<Record<string, string>>> = {
+  "chest-tightness": "急に息が苦しくなったり、胸の中央を締め付けるような痛みが2〜3分続いたりするときは、119番に連絡してください。",
+  "vomiting": "血を吐いたときは、119番に連絡してください。",
+};

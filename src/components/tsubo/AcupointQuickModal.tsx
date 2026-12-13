@@ -85,14 +85,14 @@ export default function AcupointQuickModal({
       />
 
       {/* モーダル本体 */}
-      <div className="relative w-full max-w-lg bg-[#FAF8F5] dark:bg-[#15202B] rounded-2xl sm:rounded-3xl border border-[#E5DEC9] dark:border-[#2A3B4A] shadow-2xl overflow-hidden z-10 flex flex-col max-h-[85vh]">
+      <div className="relative w-full max-w-lg bg-[#FAF8F5] dark:bg-[#15202B] rounded-2xl sm:rounded-3xl border border-linen  shadow-2xl overflow-hidden z-10 flex flex-col max-h-[85vh]">
         {/* モーダルヘッダー */}
-        <div className="px-5 py-4 bg-white dark:bg-[#1A2633] border-b border-[#E8E1D1] dark:border-[#22303D] flex items-center justify-between">
+        <div className="px-5 py-4 bg-white dark:bg-[#1A2633] border-b border-linen-soft  flex items-center justify-between">
           <div className="flex items-center gap-2">
-            <span className="px-2 py-0.5 rounded-md font-mono text-xs font-bold bg-[#EBF3EF] text-[#1E3D34] dark:bg-[#1E3D34] dark:text-[#74BA9E]">
+            <span className="px-2 py-0.5 rounded-md font-mono text-xs font-bold bg-[#EBF3EF] text-pine dark:bg-[#1E3D34] ">
               {point.code}
             </span>
-            <span className="text-xs text-[#737C77] dark:text-[#8899A6]">
+            <span className="text-xs text-fog ">
               {point.meridian}
             </span>
           </div>
@@ -101,7 +101,7 @@ export default function AcupointQuickModal({
             <button
               onClick={onClose}
               aria-label="閉じる"
-              className="p-1.5 rounded-lg text-[#737C77] hover:text-[#232826] dark:text-[#8899A6] dark:hover:text-[#FAF8F5] hover:bg-[#EAE3D4]/50 dark:hover:bg-[#22303D] transition-colors"
+              className="p-1.5 rounded-lg text-fog hover:text-[#232826]  dark:hover:text-[#FAF8F5] hover:bg-[#EAE3D4]/50 dark:hover:bg-[#22303D] transition-colors"
             >
               <X className="w-5 h-5" />
             </button>
@@ -113,10 +113,10 @@ export default function AcupointQuickModal({
           {/* 名前・よみ・要穴バッジ */}
           <div className="space-y-2">
             <div className="flex items-baseline gap-2 flex-wrap">
-              <h3 className="font-serif text-2xl font-bold text-[#232826] dark:text-[#FAF8F5]">
+              <h3 className="font-serif text-2xl font-bold text-coal ">
                 {point.name}
               </h3>
-              <span className="text-sm text-[#737C77] dark:text-[#8899A6]">
+              <span className="text-sm text-fog ">
                 （{point.kana}）
               </span>
             </div>
@@ -127,7 +127,7 @@ export default function AcupointQuickModal({
                 {point.categories.map((cat, idx) => (
                   <span
                     key={idx}
-                    className="px-2 py-0.5 rounded-md text-[11px] font-bold bg-[#FAF0E6] text-[#B86924] dark:bg-[#2A2016] dark:text-[#E6C387] border border-[#F0D5BA] dark:border-[#4A3828]"
+                    className="px-2 py-0.5 rounded-md text-[11px] font-bold bg-[#FAF0E6] text-ochre dark:bg-[#2A2016]  border border-[#F0D5BA] dark:border-[#4A3828]"
                   >
                     {cat}
                   </span>
@@ -138,7 +138,7 @@ export default function AcupointQuickModal({
 
           {/* 取穴部位 */}
           <div className="p-3.5 rounded-xl bg-white dark:bg-[#1A2633] border border-[#E8E1D1] dark:border-[#263747] space-y-1.5">
-            <div className="flex items-center gap-1.5 text-xs font-bold text-[#1E3D34] dark:text-[#74BA9E]">
+            <div className="flex items-center gap-1.5 text-xs font-bold text-pine ">
               <MapPin className="w-3.5 h-3.5" />
               <span>位置の目安</span>
             </div>
@@ -167,14 +167,14 @@ export default function AcupointQuickModal({
           {/* 主治・効能 */}
           {point.indications && point.indications.length > 0 && (
             <div className="space-y-1.5">
-              <span className="text-xs font-semibold text-[#737C77] dark:text-[#8899A6] block">
+              <span className="text-xs font-semibold text-fog  block">
                 伝統的な主治：
               </span>
               <div className="flex flex-wrap gap-1.5">
                 {point.indications.slice(0, 6).map((ind, i) => (
                   <span
                     key={i}
-                    className="px-2 py-0.5 rounded-md bg-[#FAF8F5] dark:bg-[#121920] border border-[#E8E1D1] dark:border-[#263542] text-[11px] text-[#232826] dark:text-[#E6EFEA]"
+                    className="px-2 py-0.5 rounded-md bg-paper  border border-[#E8E1D1] dark:border-[#263542] text-[11px] text-[#232826] dark:text-[#E6EFEA]"
                   >
                     {ind}
                   </span>
@@ -190,11 +190,11 @@ export default function AcupointQuickModal({
         </div>
 
         {/* モーダルフッター：詳細ページへの直通リンク */}
-        <div className="p-4 bg-white dark:bg-[#1A2633] border-t border-[#E8E1D1] dark:border-[#22303D] flex items-center justify-between gap-3">
+        <div className="p-4 bg-white dark:bg-[#1A2633] border-t border-linen-soft  flex items-center justify-between gap-3">
           <Link
             href={`/simulator?fromTsubo=${point.code}&tsuboName=${encodeURIComponent(point.name)}`}
             onClick={onClose}
-            className="text-xs font-bold text-[#B86924] dark:text-[#E6C387] hover:underline flex items-center gap-1"
+            className="text-xs font-bold text-ochre  hover:underline flex items-center gap-1"
           >
             <Compass className="w-3.5 h-3.5" />
             <span>弁証推論で開く</span>

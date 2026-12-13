@@ -75,19 +75,19 @@ export default function WuxingDifferentiationModel() {
   ];
 
   return (
-    <figure className="my-8 bg-[#FFFFFF] dark:bg-[#17212A] rounded-3xl border border-[#E5DEC9] dark:border-[#2A3B4A] p-6 sm:p-8 shadow-sm transition-colors overflow-hidden relative">
+    <figure className="my-8 bg-snow  rounded-3xl border border-linen  p-6 sm:p-8 shadow-sm transition-colors overflow-hidden relative">
       {/* 背景光 */}
       <div className="absolute -top-24 -right-24 w-80 h-80 rounded-full bg-[#EBF5EE] dark:bg-[#2E7D32]/10 blur-3xl pointer-events-none" />
       <div className="absolute -bottom-24 -left-24 w-80 h-80 rounded-full bg-[#E8EAF6] dark:bg-[#1A237E]/20 blur-3xl pointer-events-none" />
 
       {/* ヘッダー */}
-      <div className="relative z-10 flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-[#F2ECE0] dark:border-[#22303D] pb-4 mb-6">
+      <div className="relative z-10 flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-linen-pale  pb-4 mb-6">
         <div>
-          <span className="text-[11px] font-bold text-[#1E3D34] dark:text-[#74BA9E] uppercase tracking-wider flex items-center gap-1.5">
-            <Sparkles className="w-3.5 h-3.5 text-[#B86924] dark:text-[#E6C387]" />
+          <span className="text-[11px] font-bold text-pine  uppercase tracking-wider flex items-center gap-1.5">
+            <Sparkles className="w-3.5 h-3.5 text-ochre " />
             <span>画像解説①：陰陽から五行への展開概念図</span>
           </span>
-          <h4 className="font-serif font-bold text-lg sm:text-xl text-[#232826] dark:text-[#FAF8F5] mt-1">
+          <h4 className="font-serif font-bold text-lg sm:text-xl text-coal  mt-1">
             陰陽の二極から「5つの運動フェーズ」への分化
           </h4>
         </div>
@@ -97,7 +97,7 @@ export default function WuxingDifferentiationModel() {
       </div>
 
       {/* メイングラフィック：分化モーフィング */}
-      <div className="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center bg-[#FAF8F5] dark:bg-[#121920] rounded-2xl border border-[#E8E1D1] dark:border-[#22303D] p-6 sm:p-8">
+      <div className="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center bg-paper  rounded-2xl border border-linen-soft  p-6 sm:p-8">
         {/* 左側：SVG概念図 */}
         <div className="lg:col-span-6 flex flex-col items-center justify-center">
           <div className="relative w-full max-w-[340px] aspect-square flex items-center justify-center">
@@ -178,7 +178,7 @@ export default function WuxingDifferentiationModel() {
 
         {/* 右側：5行の運動ベクトル一覧カード */}
         <div className="lg:col-span-6 space-y-2.5">
-          <div className="p-3 rounded-xl bg-white dark:bg-[#1A2530] border border-[#E5DEC9] dark:border-[#2A3B4A] mb-3">
+          <div className="p-3 rounded-xl bg-white dark:bg-[#1A2530] border border-linen  mb-3">
             <p className="text-xs text-[#59615D] dark:text-[#A0B0BC] leading-relaxed">
               古代中国の五行（ごぎょう）の「行」は、**歩く・めぐる・運動する**という意味です。金属や木材という静的な物質ではなく、<strong>宇宙と人体のエネルギーが経巡る「5つの相（フェーズ）」</strong>を表しています。
             </p>
@@ -194,15 +194,15 @@ export default function WuxingDifferentiationModel() {
                   className={`p-3 rounded-xl border transition-all cursor-pointer ${
                     activeElement === p.id
                       ? `ring-2 ring-offset-1 bg-white dark:bg-[#1C2834] shadow-sm ${p.activeBorder}`
-                      : "bg-white/80 dark:bg-[#17212A] hover:bg-white border-[#E8E1D1] dark:border-[#22303D]"
+                      : "bg-white/80 dark:bg-[#17212A] hover:bg-white border-linen-soft "
                   }`}
                 >
                   <div className="flex items-center justify-between gap-2">
                     <div className="flex items-center gap-2">
-                      <span className="p-1 rounded-lg bg-[#FAF8F5] dark:bg-[#121920]">
+                      <span className="p-1 rounded-lg bg-paper ">
                         {p.icon}
                       </span>
-                      <h5 className="font-serif font-bold text-xs sm:text-sm text-[#232826] dark:text-[#FAF8F5]">
+                      <h5 className="font-serif font-bold text-xs sm:text-sm text-coal ">
                         {p.name}
                       </h5>
                       <span className={`text-[10px] px-2 py-0.5 rounded-full font-semibold ${p.bgLight} ${p.darkBg}`}>

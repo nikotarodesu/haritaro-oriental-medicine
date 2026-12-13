@@ -320,7 +320,7 @@ function ReviewWorkspace({ owner, compact, readingQuestions, practiceQuestions }
       {resumeUnavailable && <p id="learning-review-unavailable" tabIndex={-1} role="status" className="scroll-mt-28 text-sm">中断した復習を再開できませんでした。{quizHistory.length > 0 && '最近の回答は「最近の回答・復習履歴」で確認できます。'}</p>}
       {!storageAvailable && session && <p role="status" className="text-sm">このブラウザでは復習の途中状態を一時保存できません。ページを移動すると、このセットの途中状態を引き継げない場合があります。</p>}
       {review.status === 'complete' && <p id="learning-review-complete" tabIndex={-1} className="scroll-mt-28 text-sm font-bold">今回の復習が完了しました。</p>}
-      {q && session && <div id="learning-review-practice" role="region" tabIndex={-1} aria-label="現在の復習問題" className="review-question scroll-mt-28 rounded-xl bg-white dark:bg-[#17212A] p-4 space-y-3 text-base text-[#232826] dark:text-[#FAF8F5]">
+      {q && session && <div id="learning-review-practice" role="region" tabIndex={-1} aria-label="現在の復習問題" className="review-question scroll-mt-28 rounded-xl bg-white dark:bg-[#17212A] p-4 space-y-3 text-base text-coal ">
         {session.returnTo && <div className="rounded-lg border border-[#C5DED4] p-3 text-sm space-y-2"><p>類題を確認中です。この画面から元の復習（{session.returnTo.index + 1} / {session.returnTo.questions.length}問目）に戻ると、回答と出題順を引き継げます。</p><button type="button" className="min-h-11 underline underline-offset-4" onClick={returnToOriginal}>元の復習に戻る</button></div>}
         <p className="text-xs">{index + 1} / {queue.length} ｜ {q.chapterTitle}</p>
         <h3 className="font-bold whitespace-pre-line">{q.question}</h3>

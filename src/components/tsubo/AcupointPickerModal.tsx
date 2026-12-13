@@ -45,16 +45,16 @@ export default function AcupointPickerModal({
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-black/50 backdrop-blur-xs animate-in fade-in duration-150">
       <div 
-        className="relative w-full max-w-xl bg-white dark:bg-[#17212A] rounded-3xl border border-[#E5DEC9] dark:border-[#2A3B4A] shadow-2xl flex flex-col max-h-[85vh] overflow-hidden"
+        className="relative w-full max-w-xl bg-white dark:bg-[#17212A] rounded-3xl border border-linen  shadow-2xl flex flex-col max-h-[85vh] overflow-hidden"
         onClick={(e) => e.stopPropagation()}
       >
         {/* モーダルヘッダー */}
-        <div className="p-4 sm:p-5 border-b border-[#F2ECE0] dark:border-[#22303D] flex items-center justify-between">
+        <div className="p-4 sm:p-5 border-b border-linen-pale  flex items-center justify-between">
           <div>
-            <h3 className="font-serif text-lg font-bold text-[#232826] dark:text-[#FAF8F5]">
+            <h3 className="font-serif text-lg font-bold text-coal ">
               {title}
             </h3>
-            <p className="text-xs text-[#737C77] dark:text-[#8899A6]">
+            <p className="text-xs text-fog ">
               名称・ふりがな・コード（LI4など）から検索できます
             </p>
           </div>
@@ -68,7 +68,7 @@ export default function AcupointPickerModal({
         </div>
 
         {/* 検索バー ＆ 経脈フィルター */}
-        <div className="p-4 bg-[#FAF8F5] dark:bg-[#121920] border-b border-[#E8E1D1] dark:border-[#22303D] space-y-3">
+        <div className="p-4 bg-paper  border-b border-linen-soft  space-y-3">
           <div className="relative">
             <Search className="w-4 h-4 text-[#737C77] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
             <input
@@ -76,7 +76,7 @@ export default function AcupointPickerModal({
               value={query}
               onChange={(e) => setQuery(e.target.value)}
               placeholder="経穴名、よみ、コード（合谷、ごうこく、LI4など）..."
-              className="w-full pl-9 pr-8 py-2.5 rounded-xl border border-[#D8CFC0] dark:border-[#2A3B4A] bg-white dark:bg-[#17212A] text-xs font-medium text-[#232826] dark:text-[#FAF8F5] focus:outline-hidden focus:ring-2 focus:ring-[#1E3D34]"
+              className="w-full pl-9 pr-8 py-2.5 rounded-xl border border-[#D8CFC0] dark:border-[#2A3B4A] bg-white dark:bg-[#17212A] text-xs font-medium text-coal  focus:outline-hidden focus:ring-2 focus:ring-[#1E3D34]"
               autoFocus
             />
             {query && (
@@ -128,7 +128,7 @@ export default function AcupointPickerModal({
               <button
                 type="button"
                 onClick={() => { setQuery(""); setSelectedMeridian("すべて"); }}
-                className="text-[#1E3D34] dark:text-[#74BA9E] underline font-bold"
+                className="text-pine  underline font-bold"
               >
                 条件をクリア
               </button>
@@ -151,20 +151,20 @@ export default function AcupointPickerModal({
                     isSelected
                       ? "bg-[#EBF3EF] dark:bg-[#162A24]"
                       : isDisabled
-                      ? "opacity-40 cursor-not-allowed bg-[#FAF8F5] dark:bg-[#121920]"
-                      : "hover:bg-[#FAF8F5] dark:hover:bg-[#121920]"
+                      ? "opacity-40 cursor-not-allowed bg-paper "
+                      : "hover:bg-paper dark:hover:bg-[#121920]"
                   }`}
                 >
                   <div className="flex items-center gap-3 min-w-0">
-                    <span className="font-mono text-xs font-bold px-2 py-0.5 rounded bg-[#FAF8F5] dark:bg-[#10171F] border border-[#E0D8C8] dark:border-[#263542] text-[#1E3D34] dark:text-[#74BA9E] shrink-0">
+                    <span className="font-mono text-xs font-bold px-2 py-0.5 rounded bg-[#FAF8F5] dark:bg-[#10171F] border border-[#E0D8C8] dark:border-[#263542] text-pine  shrink-0">
                       {pt.code}
                     </span>
                     <div className="min-w-0">
                       <div className="flex items-baseline gap-2">
-                        <span className="font-serif text-sm font-bold text-[#232826] dark:text-[#FAF8F5]">
+                        <span className="font-serif text-sm font-bold text-coal ">
                           {pt.name}
                         </span>
-                        <span className="text-[11px] text-[#737C77] dark:text-[#8899A6]">
+                        <span className="text-[11px] text-fog ">
                           {pt.kana}
                         </span>
                       </div>
@@ -179,7 +179,7 @@ export default function AcupointPickerModal({
                       <span className="text-[10px] text-[#A83629] font-medium">選択中</span>
                     )}
                     {isSelected && (
-                      <Check className="w-4 h-4 text-[#1E3D34] dark:text-[#74BA9E]" />
+                      <Check className="w-4 h-4 text-pine " />
                     )}
                   </div>
                 </button>
@@ -189,7 +189,7 @@ export default function AcupointPickerModal({
         </div>
 
         {/* フッター */}
-        <div className="p-3 bg-[#FAF8F5] dark:bg-[#121920] border-t border-[#E8E1D1] dark:border-[#22303D] flex items-center justify-between text-xs text-[#737C77]">
+        <div className="p-3 bg-paper  border-t border-linen-soft  flex items-center justify-between text-xs text-[#737C77]">
           <span>該当 {filteredPoints.length} 穴</span>
           <button
             type="button"

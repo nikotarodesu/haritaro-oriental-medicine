@@ -46,7 +46,7 @@ export default function HomeWelcomeGuide() {
             <Sparkles className="w-3 h-3 text-[#E6C387] dark:text-[#0D1512]" />
             はじめての方へ
           </span>
-          <p className="text-xs sm:text-sm text-[#404743] dark:text-[#C5D2DB] truncate">
+          <p className="text-xs sm:text-sm text-moss  truncate">
             概論から基礎理論、臨床の基礎へ。学ぶ順番を学習ガイドで確認できます。
           </p>
         </div>
@@ -54,7 +54,7 @@ export default function HomeWelcomeGuide() {
         <div className="flex items-center gap-3 shrink-0 self-end sm:self-auto text-xs">
           <Link
             href="/learn"
-            className="font-bold text-[#1E3D34] dark:text-[#74BA9E] hover:underline inline-flex items-center gap-1"
+            className="font-bold text-pine  hover:underline inline-flex items-center gap-1"
           >
             <span>学習ガイドへ</span>
             <ArrowRight className="w-3.5 h-3.5" />
@@ -62,7 +62,7 @@ export default function HomeWelcomeGuide() {
           <button
             onClick={handleDismiss}
             aria-label="案内を閉じる"
-            className="p-1 rounded-lg text-[#737C77] hover:text-[#232826] dark:text-[#8899A6] dark:hover:text-[#FAF8F5] hover:bg-[#EAE3D4]/60 dark:hover:bg-[#1E2B36] transition-colors"
+            className="p-1 rounded-lg text-fog hover:text-[#232826]  dark:hover:text-[#FAF8F5] hover:bg-[#EAE3D4]/60 dark:hover:bg-[#1E2B36] transition-colors"
             title="次回から非表示"
           >
             <X className="w-4 h-4" />
