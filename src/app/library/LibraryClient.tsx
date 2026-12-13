@@ -113,7 +113,10 @@ export default function LibraryClient() {
   return (
     <div className="page-layout text-base leading-relaxed">
       <PageIntro title="文献・古典・症例教材" description="研究の方法や結果、古典の引用箇所、学習用の症例を探せます。" art="reading" compact>
-        <Link href={ACUPUNCTURE_RESEARCH.href} className="ui-text-link mt-2 inline-flex min-h-11 items-center"><FlaskConical aria-hidden="true" />{ACUPUNCTURE_RESEARCH.title}</Link>
+        <span className="flex flex-wrap gap-x-6 gap-y-1">
+          <Link href={ACUPUNCTURE_RESEARCH.href} className="ui-text-link mt-2 inline-flex min-h-11 items-center"><FlaskConical aria-hidden="true" />{ACUPUNCTURE_RESEARCH.title}</Link>
+          <Link href="/research" className="ui-text-link mt-2 inline-flex min-h-11 items-center"><FlaskConical aria-hidden="true" />研究アーカイブ（新しい研究の紹介）</Link>
+        </span>
       </PageIntro>
       <section id="library-search-panel" tabIndex={-1} aria-label="資料を探す" className="library-discovery scroll-mt-28 rounded-xl border border-frame bg-panel p-4 sm:p-6">
           <div className="library-search">

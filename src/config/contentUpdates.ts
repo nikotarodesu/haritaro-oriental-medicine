@@ -420,6 +420,11 @@ export const PAGE_REVISIONS: Record<string, string> = {
   '/updates': '2026-12-11',
   '/clinical': '2026-12-11',
   '/learn/lectures/meridians-and-points': '2026-12-11',
+  // 2026-12-13: 研究アーカイブ（/research）を新設し、第1号（慢性咳嗽の深さ比較試験）を掲載。
+  // /learn と /library には研究アーカイブへの入口リンクを追加した。
+  '/research': '2026-12-13',
+  '/research/chronic-cough-acupuncture-depth': '2026-12-13',
+  ...Object.fromEntries(['/learn', '/library'].map(route => [route, '2026-12-13'])),
 };
 export const SITE_UPDATES: readonly {
   date: string;

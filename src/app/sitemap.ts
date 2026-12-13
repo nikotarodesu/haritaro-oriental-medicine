@@ -20,6 +20,7 @@ import { ACUPOINT_PAIRS_PATH } from "@/data/tsubo/atlas/featuredPairs";
 import { ATLAS_COMPARISON_GUIDES, ATLAS_COMPARISON_GUIDES_REVISED_AT } from "@/data/tsubo/atlas/nearbyComparisonGuides";
 import { TRADITIONAL_SYMPTOM_PAGES, TSUBO_SYMPTOM_INDEX_PATH } from "@/data/tsubo/atlas/traditionalSymptomIndex";
 import { TOOL_ITEMS } from "@/data/toolsReviewData";
+import { RESEARCH_ARTICLES } from "@/data/researchData";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const baseUrl = SITE_ORIGIN;
@@ -121,6 +122,10 @@ export default function sitemap(): MetadataRoute.Sitemap {
       lastModified: new Date(PAGE_REVISIONS["/tools"]),
     },
     {
+      url: `${baseUrl}/research`,
+      lastModified: new Date(PAGE_REVISIONS["/research"]),
+    },
+    {
       url: `${baseUrl}/kikei`,
       lastModified: new Date("2026-09-20"),
     },
@@ -184,6 +189,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
     lastModified: new Date(PAGE_REVISIONS[`/tools/${item.id}`]),
   }));
 
+  // 研究アーカイブ（研究紹介）
+  const researchPages: MetadataRoute.Sitemap = RESEARCH_ARTICLES.map((article) => ({
+    url: `${baseUrl}/research/${article.slug}`,
+    lastModified: new Date(PAGE_REVISIONS[`/research/${article.slug}`] ?? article.updatedAt ?? article.publishedAt),
+  }));
+
   // 奇経八脈詳細ページ（全8経脈）
   const kikeiPages: MetadataRoute.Sitemap = KIKEI_VESSELS.map((v) => ({
     url: `${baseUrl}/kikei/${v.slug}`,
@@ -208,6 +219,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...articlePages,
     ...casePages,
     ...toolPages,
+    ...researchPages,
     ...kikeiPages,
     ...acupointPages,
   ].map(page => {

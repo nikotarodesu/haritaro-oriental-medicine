@@ -1,0 +1,61 @@
+/* 研究アーカイブのアニメーション（試験の流れ／刺す深さの比較）
+   流儀は読み物のアニメーションと同じ: ベースは細いグレー、色は灯る・動く部分だけ。
+   順に蓄積 → 完成状態を保持 → 一斉に色なしへ戻る、単一タイムラインのキーフレーム。 */
+
+.rf-anim { display: grid; gap: .3rem; padding: .4rem .25rem 0; --rf-accent: #7F3520; }
+.dark .rf-anim { --rf-accent: #C46A58; }
+.rf-diagram { display: block; width: 100%; max-width: 26rem; margin-inline: auto; }
+.rf-box { fill: var(--bg-card); stroke: var(--text-secondary); stroke-width: 1.2; }
+.rf-bar { fill: var(--bg-muted); stroke: var(--text-secondary); stroke-width: 1; }
+.rf-bar-label { fill: var(--text-secondary); font-size: 9.5px; text-anchor: middle; }
+.rf-lbl { fill: var(--text-sumi); font-size: 11.5px; font-weight: 700; text-anchor: middle; }
+.rf-lbl-l { fill: var(--text-sumi); font-size: 11.5px; font-weight: 700; }
+.rf-sub { fill: var(--text-secondary); font-size: 9px; text-anchor: middle; }
+.rf-sub-l { fill: var(--text-secondary); font-size: 9px; }
+.rf-done { fill: var(--text-sumi); font-size: 11px; font-weight: 700; }
+.rf-num { fill: var(--text-secondary); font-size: 10px; font-weight: 700; text-anchor: middle; }
+.rf-ln { stroke: var(--text-secondary); stroke-width: 1.4; }
+.rf-dot { fill: var(--bg-card); stroke: var(--text-secondary); stroke-width: 1.4; }
+.rf-s1 { animation: rfStroke1 12s linear infinite; }
+.rf-s2 { animation: rfStroke2 12s linear infinite; }
+.rf-s3 { animation: rfStroke3 12s linear infinite; }
+.rf-s4 { animation: rfStroke4 12s linear infinite; }
+.rf-t1 { animation: rfFill1 12s linear infinite; }
+.rf-t2 { animation: rfFill2 12s linear infinite; }
+.rf-t3 { animation: rfFill3 12s linear infinite; }
+.rf-t4 { animation: rfFill4 12s linear infinite; }
+@keyframes rfStroke1 { 0%, 4% { stroke: var(--text-secondary); } 10%, 86% { stroke: var(--rf-accent); } 93%, 100% { stroke: var(--text-secondary); } }
+@keyframes rfStroke2 { 0%, 20% { stroke: var(--text-secondary); } 26%, 86% { stroke: var(--rf-accent); } 93%, 100% { stroke: var(--text-secondary); } }
+@keyframes rfStroke3 { 0%, 38% { stroke: var(--text-secondary); } 46%, 86% { stroke: var(--rf-accent); } 93%, 100% { stroke: var(--text-secondary); } }
+@keyframes rfStroke4 { 0%, 58% { stroke: var(--text-secondary); } 66%, 86% { stroke: var(--rf-accent); } 93%, 100% { stroke: var(--text-secondary); } }
+@keyframes rfFill1 { 0%, 4% { fill: var(--text-secondary); } 10%, 86% { fill: var(--rf-accent); } 93%, 100% { fill: var(--text-secondary); } }
+@keyframes rfFill2 { 0%, 20% { fill: var(--text-secondary); } 26%, 86% { fill: var(--rf-accent); } 93%, 100% { fill: var(--text-secondary); } }
+@keyframes rfFill3 { 0%, 38% { fill: var(--text-secondary); } 46%, 86% { fill: var(--rf-accent); } 93%, 100% { fill: var(--text-secondary); } }
+@keyframes rfFill4 { 0%, 58% { fill: var(--text-secondary); } 66%, 86% { fill: var(--rf-accent); } 93%, 100% { fill: var(--text-secondary); } }
+@media (prefers-reduced-motion: reduce) {
+  .rf-s1, .rf-s2, .rf-s3, .rf-s4, .rf-t1, .rf-t2, .rf-t3, .rf-t4 { animation: none; }
+}
+
+.rd-anim { margin: 0; padding: .4rem .25rem 0; --rf-accent: #7F3520; }
+.dark .rd-anim { --rf-accent: #C46A58; }
+.rd-diagram { display: block; width: 100%; max-width: 26rem; margin-inline: auto; }
+.rd-skin { fill: rgba(160, 130, 90, 0.20); }
+.rd-tissue { fill: rgba(120, 120, 120, 0.10); }
+.rd-band { fill: rgba(127, 53, 32, 0.10); }
+.dark .rd-band { fill: rgba(196, 106, 88, 0.16); }
+.rd-surf { stroke: var(--text-secondary); stroke-width: 1.4; }
+.rd-tick { stroke: var(--text-secondary); stroke-width: 1; }
+.rd-mm { fill: var(--text-secondary); font-size: 8.5px; text-anchor: end; }
+.rd-lbl { fill: var(--text-sumi); font-size: 11px; font-weight: 700; text-anchor: middle; }
+.rd-sub { fill: var(--text-secondary); font-size: 9px; text-anchor: middle; }
+.rd-sub-l { fill: var(--text-secondary); font-size: 9px; }
+.rd-ndl { stroke: var(--rf-accent); stroke-width: 2.6; stroke-linecap: round; }
+.rd-nL { animation: rdIn 9s linear infinite; }
+.rd-nLm { animation: rdManip 9s linear infinite; }
+.rd-nR { animation: rdIn 9s linear infinite; }
+.rd-note { margin: .35rem auto 0; max-width: 26rem; padding: 0 .35rem; color: var(--text-secondary); font-size: .8rem; line-height: 1.6; }
+@keyframes rdIn { 0% { transform: translateY(-56px); } 22%, 78% { transform: translateY(0); } 92%, 100% { transform: translateY(-56px); } }
+@keyframes rdManip { 0%, 30% { transform: translateY(0); } 40% { transform: translateY(-7px); } 50% { transform: translateY(0); } 60% { transform: translateY(-7px); } 70%, 100% { transform: translateY(0); } }
+@media (prefers-reduced-motion: reduce) {
+  .rd-nL, .rd-nLm, .rd-nR { animation: none; }
+}

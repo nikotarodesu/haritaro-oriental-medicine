@@ -27,6 +27,7 @@ import { NEARBY_COMPARISON_LINKS } from "@/data/tsubo/atlas/nearbyComparisonLink
 import { ATLAS_LEARNING_PAIRS, atlasLearningPairHref } from "@/data/tsubo/atlas/learningPairs";
 import { ACUPOINT_PAIRS_PATH } from "@/data/tsubo/atlas/featuredPairs";
 import { TOOL_ITEMS } from "@/data/toolsReviewData";
+import { RESEARCH_ARTICLES } from "@/data/researchData";
 import { atlasLocationWithoutUnitNote } from "@/data/tsubo/friendlyLocations";
 import { getPointLocationLabels } from "@/data/tsubo/pointLocationLabels";
 
@@ -43,7 +44,9 @@ const progressiveCaseDescriptions: Readonly<Record<string, string>> = {
 const STATIC_TOOLS: SearchResultItem[] = [
   { id: "tool-learning-essentials", type: "tool", title: "東洋医学の要点", subtitle: "陰陽・気血津液・経絡などの基本を一問ずつ確認する", badge: "学習ガイド", url: "/learn/essentials", tags: ["東洋医学", "要点", "まとめ", "基礎", "陰陽", "気血津液", "経絡"] },
   { id: 'clinical-home', type: 'tool', title: '臨床演習', subtitle: '体質チェック、模擬症例、主訴別の確認ガイドを選ぶ', badge: '臨床', url: '/clinical', tags: ['主訴','問診','臨床','鍼灸師'] },
-  { id: 'tools-home', type: 'tool', title: '鍼灸用品レビュー', subtitle: '臨床で実際に買って使った鍼灸の道具24点の記録', badge: '鍼灸用品', url: '/tools', tags: ['道具','鍼','灸','用品','レビュー','鍼灸師'] },
+  { id: 'tools-home', type: 'tool', title: '鍼灸用品レビュー', subtitle: '臨床で実際に買って使った鍼灸の道具20点の記録', badge: '鍼灸用品', url: '/tools', tags: ['道具','鍼','灸','用品','レビュー','鍼灸師'] },
+  { id: 'research-home', type: 'paper', title: '研究アーカイブ', subtitle: '鍼灸に関する新しい研究を、結果と限界をセットで紹介する記録', badge: '研究', url: '/research', tags: ['研究','論文','エビデンス','ランダム化比較試験','新しい研究'] },
+  ...RESEARCH_ARTICLES.map(article => ({ id: `research-${article.slug}`, type: 'paper' as const, title: article.title, subtitle: article.summary, badge: '研究アーカイブ', url: `/research/${article.slug}`, tags: [article.title, article.design, article.journal, ...article.symptomTags, '研究', '論文', ...article.points.map(point => point.name)] })),
   ...TOOL_ITEMS.map(item => ({ id: `tool-${item.id}`, type: 'tool' as const, title: item.name, subtitle: item.summary, badge: '鍼灸用品', url: `/tools/${item.id}`, tags: [item.name, item.category, item.maker, '道具', '使用感'].filter(Boolean) })),
   ...CLINICAL_COMPLAINTS.map(item => ({ id: `clinical-${item.slug}`, type: 'tool' as const, searchRole: 'professional-guide' as const, title: `${item.title}の問診・再評価`, subtitle: item.summary, badge: '臨床演習ガイド', url: `/clinical/symptoms/${item.slug}`, tags: [item.title,'主訴','問診','四診','再評価','鍼灸師の確認ガイド'] })),
   { id: 'clinical-records', type: 'tool' as const, searchRole: 'professional-guide' as const, title: '鍼灸のカルテ（施術録）の書き方', subtitle: '書く項目の型とSOAPの記入例・見本、処方の記法、保存期間をまとめた鍼灸師向けガイド', badge: '臨床演習ガイド', url: '/clinical/records', tags: ['カルテ','施術録','書き方','SOAP','記入例','記録','処方','配穴','保存期間','鍼灸師の確認ガイド'] },

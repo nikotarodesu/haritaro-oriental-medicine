@@ -1,0 +1,191 @@
+import { pageSocialMetadata, SITE_AUTHOR, SITE_ORIGIN } from "@/config/seo";
+import { PAGE_REVISIONS } from "@/config/contentUpdates";
+import Link from "next/link";
+import { Metadata } from "next";
+import { notFound } from "next/navigation";
+import { ArrowLeft, ArrowRight } from "lucide-react";
+import { getResearchArticle, getResearchArticlesNewestFirst, RESEARCH_ARTICLES } from "@/data/researchData";
+import ContentEndAd from "@/components/ads/ContentEndAd";
+import AuthorSupervisorCard from "@/components/common/AuthorSupervisorCard";
+import NeedleDepthAnimation from "@/components/research/NeedleDepthAnimation";
+import ResearchFlowAnimation from "@/components/research/ResearchFlowAnimation";
+import PageBreadcrumb from "@/components/design/PageBreadcrumb";
+import PageIntro from "@/components/design/PageIntro";
+
+interface Props {
+  params: Promise<{ slug: string }>;
+}
+
+export async function generateStaticParams() {
+  return RESEARCH_ARTICLES.map((article) => ({ slug: article.slug }));
+}
+
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const { slug } = await params;
+  const article = getResearchArticle(slug);
+
+  if (!article) {
+    return {
+      title: "記事が見つかりません",
+      description: "指定された研究紹介は存在しないか、移動した可能性があります。",
+    };
+  }
+
+  const title = `${article.title}｜研究アーカイブ`;
+  const path = `/research/${article.slug}`;
+
+  return {
+    title,
+    description: article.summary,
+    alternates: { canonical: path },
+    ...pageSocialMetadata(title, article.summary, path),
+  };
+}
+
+export default async function ResearchDetailPage({ params }: Props) {
+  const { slug } = await params;
+  const article = getResearchArticle(slug);
+
+  if (!article) {
+    notFound();
+  }
+
+  const path = `/research/${article.slug}`;
+  const url = SITE_ORIGIN + path;
+  const revisedAt = PAGE_REVISIONS[path] ?? article.updatedAt ?? article.publishedAt;
+  const ordered = getResearchArticlesNewestFirst();
+  const index = ordered.findIndex((candidate) => candidate.slug === article.slug);
+  const newerArticle = ordered[index - 1];
+  const olderArticle = ordered[index + 1];
+
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "@id": url,
+    url,
+    headline: article.title,
+    description: article.summary,
+    inLanguage: "ja",
+    author: SITE_AUTHOR,
+    datePublished: article.publishedAt,
+    dateModified: revisedAt,
+    isPartOf: { "@type": "CollectionPage", "@id": SITE_ORIGIN + "/research" },
+    citation: `https://pubmed.ncbi.nlm.nih.gov/${article.pmid}/`,
+  };
+
+  const sections = [
+    { id: "about", heading: "どんな研究か", paragraphs: article.about },
+    { id: "results", heading: "結果", paragraphs: article.results },
+    { id: "limitations", heading: "この研究の限界", paragraphs: article.limitations },
+    { id: "comment", heading: "ひとこと", paragraphs: article.comment },
+  ] as const;
+
+  return (
+    <div className="page-layout page-layout--reading">
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }} />
+      <PageBreadcrumb items={[
+        { href: "/research", name: "研究アーカイブ" },
+        { href: path, name: article.title },
+      ]} />
+
+      <PageIntro eyebrow={`研究アーカイブ・${article.symptomTags.join("・")}`} title={article.title} description={article.summary} art="reading" />
+
+      <dl className="mt-4 space-y-1 text-sm text-muted">
+        <div className="flex gap-2">
+          <dt className="font-semibold">研究の種類</dt>
+          <dd>{article.design}（{article.population}）</dd>
+        </div>
+        <div className="flex gap-2">
+          <dt className="font-semibold">掲載</dt>
+          <dd>{article.journal} {article.year}年</dd>
+        </div>
+        <div className="flex gap-2">
+          <dt className="font-semibold">掲載日</dt>
+          <dd><time dateTime={article.publishedAt}>{article.publishedAt}</time></dd>
+        </div>
+      </dl>
+
+      <div className="mt-8 space-y-8">
+        {sections.map((section) => (
+          <section key={section.id} aria-labelledby={`${article.slug}-${section.id}`}>
+            <h2 id={`${article.slug}-${section.id}`} className="page-section-heading">{section.heading}</h2>
+            {section.paragraphs.map((paragraph) => (
+              <p key={paragraph.slice(0, 24)} className="mt-2 leading-relaxed">{paragraph}</p>
+            ))}
+            {section.id === "about" && article.flow && (
+              <div className="mt-4">
+                <ResearchFlowAnimation flow={article.flow} />
+              </div>
+            )}
+            {section.id === "about" && article.depthFigure && (
+              <div className="mt-4">
+                <NeedleDepthAnimation figure={article.depthFigure} />
+              </div>
+            )}
+            {section.id === "about" && (
+              <>
+                <h3 className="mt-4 font-semibold text-ink">使ったツボ</h3>
+                <ul className="mt-2 flex flex-wrap gap-2">
+                  {article.points.map((point) => (
+                    <li key={point.code}>
+                      <Link
+                        href={`/tsubo/${point.code}`}
+                        className="inline-flex min-h-11 items-center rounded-full border border-frame px-4 text-sm font-semibold text-ink focus-visible:outline-2 focus-visible:outline-offset-2"
+                      >
+                        {point.name}（{point.codeLabel}）{point.note ? `・${point.note}` : ""}
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              </>
+            )}
+          </section>
+        ))}
+
+        <section aria-labelledby={`${article.slug}-source`}>
+          <h2 id={`${article.slug}-source`} className="page-section-heading">出典</h2>
+          <p className="mt-2 leading-relaxed">
+            {article.authors}. “{article.paperTitle}” {article.journal}, {article.year}.
+          </p>
+          <ul className="mt-2 space-y-1 text-sm">
+            <li>
+              PubMed:{" "}
+              <a href={`https://pubmed.ncbi.nlm.nih.gov/${article.pmid}/`} target="_blank" rel="noopener noreferrer" className="underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-2">
+                PMID: {article.pmid}
+              </a>
+            </li>
+            <li>
+              DOI:{" "}
+              <a href={`https://doi.org/${article.doi}`} target="_blank" rel="noopener noreferrer" className="underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-2">
+                {article.doi}
+              </a>
+            </li>
+          </ul>
+        </section>
+      </div>
+
+      <nav aria-label="ほかの研究紹介" className="reader-navigation mt-10">
+        {olderArticle ? (
+          <Link href={`/research/${olderArticle.slug}`} className="page-secondary-action">
+            <ArrowLeft size={16} aria-hidden="true" />古い記事：{olderArticle.title}
+          </Link>
+        ) : (
+          <Link href="/research" className="page-secondary-action">
+            <ArrowLeft size={16} aria-hidden="true" />研究アーカイブの一覧へ
+          </Link>
+        )}
+        {newerArticle ? (
+          <Link href={`/research/${newerArticle.slug}`} className="page-secondary-action">
+            新しい記事：{newerArticle.title}<ArrowRight size={16} aria-hidden="true" />
+          </Link>
+        ) : (
+          <Link href="/research" className="page-secondary-action">
+            研究アーカイブの一覧へ<ArrowRight size={16} aria-hidden="true" />
+          </Link>
+        )}
+      </nav>
+      <AuthorSupervisorCard revisedAt={revisedAt} className="mt-10" />
+      <ContentEndAd key={article.slug} />
+    </div>
+  );
+}
