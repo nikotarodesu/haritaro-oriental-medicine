@@ -178,7 +178,7 @@ export default function ClinicalLandingPage() {
               <span className={styles.exerciseIcon}><Wrench aria-hidden="true" /></span>
               <div className={styles.cardCopy}>
                 <h3>実際に買って使った道具の記録</h3>
-                <p>鍼・灸・機器など24点について、良かった点と気になった点、今も使っているかどうかを書いています。</p>
+                <p>鍼・灸・機器など20点について、良かった点と気になった点、今も使っているかどうかを書いています。</p>
               </div>
               <ArrowRight className={styles.cardArrow} aria-hidden="true" />
             </Link>

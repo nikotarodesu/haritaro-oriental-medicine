@@ -25,6 +25,8 @@ export interface ToolItem {
   sections: readonly ToolSection[];
   /** 実物の写真（public 配下のパス）。未設定の間は表示しない。 */
   image?: string;
+  /** true の間は非公開（レビュー未完成のため）。データは残し、戻すときはこの行を消す。 */
+  hidden?: boolean;
 }
 
 export const TOOL_CATEGORIES: readonly ToolCategory[] = [
@@ -35,7 +37,8 @@ export const TOOL_CATEGORIES: readonly ToolCategory[] = [
   "院内設備・消耗品",
 ];
 
-export const TOOL_ITEMS: readonly ToolItem[] = [
+/** 全アイテムのデータ（非表示分を含む）。公開側は下の TOOL_ITEMS を参照する。 */
+export const ALL_TOOL_ITEMS: readonly ToolItem[] = [
   // ── 機器 ─────────────────────────────
   {
     id: "ohm-pulser-lfp4000a",
@@ -313,6 +316,7 @@ export const TOOL_ITEMS: readonly ToolItem[] = [
   },
   {
     id: "sporu-ban",
+    hidden: true,
     image: "/images/tools/sporu-ban.jpg",
     name: "スポールバン",
     category: "円皮鍼・粒系",
@@ -381,6 +385,7 @@ export const TOOL_ITEMS: readonly ToolItem[] = [
   },
   {
     id: "choan-neo-dx",
+    hidden: true,
     image: "/images/tools/choan-neo-dx.jpg",
     name: "長安NEO DX レギュラー",
     category: "灸・温灸",
@@ -443,6 +448,7 @@ export const TOOL_ITEMS: readonly ToolItem[] = [
   },
   {
     id: "seirin-rack-kyu",
+    hidden: true,
     image: "/images/tools/seirin-rack-kyu.jpg",
     name: "セイリン ラック灸",
     category: "灸・温灸",
@@ -531,6 +537,7 @@ export const TOOL_ITEMS: readonly ToolItem[] = [
   // ── 院内設備・消耗品 ─────────────────────────────
   {
     id: "care-bust-pillows",
+    hidden: true,
     image: "/images/tools/care-bust-pillows.jpg",
     name: "ケアーバスト／カラー額マクラ／フットスリープ",
     category: "院内設備・消耗品",
@@ -592,6 +599,9 @@ export const TOOL_ITEMS: readonly ToolItem[] = [
     ],
   },
 ];
+
+/** 公開中の一覧。非表示（hidden: true）は含まない。一覧・詳細・前後ナビ・sitemap・検索はすべてこちらを参照する。 */
+export const TOOL_ITEMS: readonly ToolItem[] = ALL_TOOL_ITEMS.filter((item) => !item.hidden);
 
 export function getToolItem(id: string): ToolItem | undefined {
   return TOOL_ITEMS.find((item) => item.id === id);
