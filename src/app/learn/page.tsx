@@ -1,7 +1,9 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowRight, Droplets, Network, Scale } from "lucide-react";
+import { ArrowRight, ChevronDown, Droplets, Network, Scale } from "lucide-react";
 import PublicLectureIndex from "@/components/curriculum/PublicLectureIndex";
+import PublicReadingStart from "@/components/curriculum/PublicReadingStart";
+import HashTargetDetails from "@/components/common/HashTargetDetails";
 import CourseMiniCase from "@/components/learning/CourseMiniCase";
 import { COURSE_MINI_CASES } from "@/data/courseMiniCases";
 import PageIntro from "@/components/design/PageIntro";
@@ -39,26 +41,30 @@ export default function LearnGuidePage() {
         readingUnits.map(({ href, title }) => ({ href, name: title })),
       ) }} />
       <div className="learning-guide-intro">
-        <PageIntro title={heading} description={introduction} art="study" />
+        <PageIntro title={heading} description={introduction} art="study" compact />
+        <PublicReadingStart firstHref={readingUnits[0].href} className="reading-start" />
         <p>
           <Link href={ACUPUNCTURE_GUIDE.href} className="ui-text-link">初めての方は「{ACUPUNCTURE_GUIDE.label}」から<ArrowRight aria-hidden="true" /></Link>
         </p>
       </div>
 
       <section id="learn-courses-heading" aria-labelledby="reading-topics" className={styles.contents}>
-        <h2 id="reading-topics" className="reader-section-title"><span id="learning-path-title" className={styles.contentsAnchor} aria-hidden="true" />講義の目次（読む）</h2>
-        <PublicLectureIndex series="reading" linkSingleLectures expandAll />
+        <h2 id="reading-topics" className="reader-section-title"><span id="learning-path-title" className={styles.contentsAnchor} aria-hidden="true" />講義の目次</h2>
+        <PublicLectureIndex series="reading" />
       </section>
 
       <section aria-labelledby="exercise-topics" className={styles.contents}>
-        <h2 id="exercise-topics" className="reader-section-title">演習の目次（解く）</h2>
-        <PublicLectureIndex expandAll separateChapterAnchors excludeHrefs={readingUnits.map(unit => unit.href)} />
+        <h2 id="exercise-topics" className="reader-section-title">演習の目次</h2>
+        <PublicLectureIndex separateChapterAnchors excludeHrefs={readingUnits.map(unit => unit.href)} />
       </section>
 
-      <section aria-labelledby="mini-case-topics" className="space-y-4">
-        <h2 id="mini-case-topics" className="reader-section-title">ミニケース（短い症例で考える）</h2>
+      <section aria-labelledby="mini-case-topics" className={styles.contents}>
+        <h2 id="mini-case-topics" className="reader-section-title">ミニケース</h2>
         {Object.keys(COURSE_MINI_CASES).map(seriesId => (
-          <CourseMiniCase key={seriesId} seriesId={seriesId} headingLevel={3} />
+          <HashTargetDetails key={seriesId} className="reader-contents"
+            summary={<><span>{COURSE_MINI_CASES[seriesId].title}</span><ChevronDown aria-hidden="true" /></>}>
+            <CourseMiniCase seriesId={seriesId} headingLevel={3} />
+          </HashTargetDetails>
         ))}
       </section>
 

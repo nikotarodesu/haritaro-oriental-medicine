@@ -143,12 +143,10 @@
 }
 
 .symptoms-guide .atlas-guide-heading {
-  padding: clamp(1rem, 3vw, 1.625rem);
-  border: 1px solid var(--atlas-line);
-  border-block-start: 3px solid var(--atlas-accent);
-  border-radius: var(--radius-card);
-  background: var(--atlas-paper);
+  padding-block-end: .35rem;
 }
+
+.symptoms-guide .atlas-guide-heading > div { width: 100%; }
 
 .symptoms-guide .atlas-safety {
   gap: .5rem;
@@ -439,12 +437,9 @@
 
 .symptoms-first-point {
   display: grid;
-  gap: .625rem;
-  padding: clamp(.875rem, 2.5vw, 1.25rem);
-  border: 1px solid var(--atlas-line);
-  border-radius: var(--radius-control);
-  background: var(--atlas-paper);
-  margin-block: 1rem 0;
+  gap: .25rem;
+  border-block-end: 1px solid var(--atlas-line);
+  padding-block-end: .55rem;
 }
 
 .symptoms-first-point p {
@@ -455,8 +450,10 @@
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: .75rem 1.25rem;
+  gap: 0 1rem;
 }
+
+.symptoms-first-point-actions a { display: inline-flex; align-items: center; min-height: 2.75rem; }
 
 .symptoms-first-point-link {
   font-weight: 700;

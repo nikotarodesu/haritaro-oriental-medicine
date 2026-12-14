@@ -39,11 +39,11 @@ export default function AcupointArticleHeader({ point }: {
           )}
         </div>
         {portraitCode && (
-          <div className={styles.plate}>
+          <a href="#acupoint-diagram" aria-label={`${point.name}の詳しい位置図へ`} className={styles.plate}>
             <PointPenPortrait code={portraitCode} className={styles.drawing} cover
-              sizes="(max-width: 447px) 40vw, (max-width: 768px) 31vw, 240px"
+              sizes="(max-width: 520px) 46vw, (max-width: 768px) 40vw, 268px"
               alt={`${portraitGuide[portraitCode].view}のペン画。朱の丸が${point.name}です。`} />
-          </div>
+          </a>
         )}
       </div>
     </header>

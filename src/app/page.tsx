@@ -3,101 +3,132 @@ import { ArrowRight } from "lucide-react";
 import HomeEntryNavigation from "@/components/home/HomeEntryNavigation";
 import PlatformSearchForm from "@/components/search/PlatformSearchForm";
 import PointPenPortrait from "@/components/tsubo/PointPenPortrait";
+import PublicLectureIndex from "@/components/curriculum/PublicLectureIndex";
+import PublicReadingStart from "@/components/curriculum/PublicReadingStart";
+import { COURSE_MINI_CASES } from "@/data/courseMiniCases";
+import { readingUnits } from "@/data/publicLectures/readingUnits";
 import { ACUPUNCTURE_GUIDE } from "@/config/acupunctureLearning";
 import { collectionPageJsonLd, HOME_HEADING } from "@/config/seo";
 import { PLATFORM_DESCRIPTION, SERIES } from "@/config/series";
-import { POINT_LOCATION_LABELS } from "@/data/tsubo/pointLocationLabels";
 
-const SERIES_ENTRIES = Object.values(SERIES);
-const SERIES_ACTIONS = {
-  "/tsubo": { label: "ツボを調べる", description: "位置と目印を図で見る", analytics: "home_atlas" },
-  "/learn": { label: "講義を読む", description: "陰陽や経絡を図で学ぶ", analytics: "home_reading" },
-  "/clinical": { label: "症例で練習する", description: "訴えと所見から見立てる", analytics: "home_clinical" },
-} satisfies Record<(typeof SERIES_ENTRIES)[number]["href"], {
-  label: string; description: string; analytics: string;
-}>;
 const POINTS = [
-  { code: "st36", label: "足三里", reading: "あしさんり" },
-  { code: "pc6", label: "内関", reading: "ないかん" },
-  { code: "lr3", label: "太衝", reading: "たいしょう" },
+  { code: "li4", label: "合谷", reading: "ごうこく", view: "手の甲" },
+  { code: "pc6", label: "内関", reading: "ないかん", view: "前腕" },
+  { code: "st36", label: "足三里", reading: "あしさんり", view: "ひざからすね" },
+  { code: "lr3", label: "太衝", reading: "たいしょう", view: "足の甲" },
 ] as const;
 
-export default function HomePage() {
+function Portraits() {
   return (
-    <HomeEntryNavigation>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: collectionPageJsonLd("/", HOME_HEADING, PLATFORM_DESCRIPTION, "目的から探す", SERIES_ENTRIES) }} />
-      <section className="platform-container platform-hero-grid" aria-labelledby="platform-title">
-        <h1 id="platform-title" className="platform-title"><span>東洋医学を、</span><span>図から学ぶ。</span></h1>
-        <Link href="/tsubo/li4#acupoint-diagram" className="platform-feature" aria-labelledby="platform-feature-name">
-          <span className="platform-feature-art">
-            <PointPenPortrait code="li4" className="platform-hand-art" cover
-              sizes="(max-width: 360px) 96px, (width < 44rem) clamp(102px, 29vw, 130px), (max-height: 52rem) min(23vw, 208px), min(23vw, 283px)"
-              alt="右手の甲。人差し指につながる骨の中央から少し親指側にある合谷を朱の点で示しています。" />
+    <div className="cover-portraits">
+      <fieldset className="cover-picker">
+        <legend className="sr-only">図で見るツボを選ぶ</legend>
+        {POINTS.map(({ code, label }) => (
+          <label key={code}>
+            <input type="radio" className="sr-only" name="cover-point" value={code} defaultChecked={code === "li4"} />
+            <span>{label}</span>
+          </label>
+        ))}
+      </fieldset>
+      {POINTS.map(({ code, label, reading, view }) => (
+        <Link key={code} href={`/tsubo/${code}#acupoint-diagram`} prefetch={false}
+          className="cover-portrait" data-point={code} aria-label={`${label}（${reading}）の位置を図鑑で見る`}>
+          <span className="cover-art">
+            <PointPenPortrait code={code} cover={code === "li4"} sizes="(max-width: 740px) 48vw, 300px"
+              alt={`${view}のペン画。朱の丸が${label}の位置です。`} />
           </span>
-          <span className="platform-feature-label">
-            <span className="platform-feature-code">LI4</span>
-            <strong id="platform-feature-name" className="platform-feature-name">合谷</strong>
-            <span className="platform-feature-reading">ごうこく</span>
+          <span className="cover-caption">
+            <i>{code.toUpperCase()}</i>
+            <strong>{label}</strong>
+            <small>{reading}</small>
+            <span>図鑑へ<ArrowRight size={16} aria-hidden="true" /></span>
           </span>
         </Link>
-        <div className="platform-hero-tools">
-          <p className="platform-catchcopy">ツボのぜんぶが、ここにある。</p>
-          <PlatformSearchForm placeholder="合谷、肩こり、陰陽" />
-          <nav className="platform-symptom-chips" aria-label="気になる症状から探す">
-            <span className="platform-symptom-label">気になる症状から探す</span>
-            {[
-              { href: "/symptoms/headache-stiff-neck", label: "頭痛・首肩こり" },
-              { href: "/symptoms/lower-back-pain-sciatica", label: "腰痛" },
-              { href: "/symptoms/stress-insomnia", label: "不眠・ストレス" },
-            ].map(({ href, label }) => (
-              <Link key={href} href={href} className="platform-symptom-chip">{label}</Link>
-            ))}
-          </nav>
-        </div>
-      </section>
+      ))}
+    </div>
+  );
+}
 
+const resources = [
+  { href: ACUPUNCTURE_GUIDE.href, label: ACUPUNCTURE_GUIDE.label, description: "鍼とお灸の基本を知る" },
+  { href: "/research", label: "研究アーカイブ", description: "研究の結果と限界を読む" },
+  { href: "/library", label: "文献ライブラリ", description: "古典や論文の出典をたどる" },
+];
+
+export default function HomePage() {
+  const example = COURSE_MINI_CASES.intro;
+  return (
+    <HomeEntryNavigation>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: collectionPageJsonLd("/", HOME_HEADING, PLATFORM_DESCRIPTION, "目的から探す", Object.values(SERIES)) }} />
+      <h1 className="sr-only">{HOME_HEADING}</h1>
+      <div className="platform-container cover">
+        <fieldset className="cover-modes">
+          <legend className="sr-only">目的から探す</legend>
+          {["調べる", "学ぶ", "練習する"].map((label, i) => (
+            <label key={label}>
+              <input className="sr-only" type="radio" name="cover-mode" value={label} defaultChecked={i === 0} />
+              <span>{label}</span>
+            </label>
+          ))}
+        </fieldset>
+        <section className="cover-action cover-find" aria-labelledby="find-title">
+          <h2 id="find-title">ツボの位置を、<br />図で確かめる。</h2>
+          <PlatformSearchForm placeholder="合谷、肩こり、陰陽など" />
+          <Link className="cover-row" href="/tsubo" data-analytics-action="home_atlas">人体図から探す<ArrowRight aria-hidden="true" /></Link>
+          <Link className="cover-row" href="/symptoms">症状から受診の目安を見る<ArrowRight aria-hidden="true" /></Link>
+          <nav className="cover-examples" aria-label="気になる症状から探す">
+            <Link href="/symptoms/headache-stiff-neck">頭痛・首肩こり</Link>
+            <Link href="/symptoms/lower-back-pain-sciatica">腰痛</Link>
+            <Link href="/symptoms/stress-insomnia">不眠・ストレス</Link>
+          </nav>
+        </section>
+        <section className="cover-action cover-study" aria-labelledby="study-title">
+          <h2 id="study-title">東洋医学を、<br />基礎から学ぶ。</h2>
+          <PublicReadingStart firstHref={readingUnits[0].href} className="reading-start" />
+          <Link className="cover-row" href="/learn" data-analytics-action="home_reading">講義・演習・ミニケースの一覧<ArrowRight aria-hidden="true" /></Link>
+          <Link className="cover-row" href="/learn/essentials">図で要点を振り返る<ArrowRight aria-hidden="true" /></Link>
+        </section>
+        <section className="cover-action cover-practice" aria-labelledby="practice-title">
+          <h2 id="practice-title">症例をもとに、<br />見立てを練習。</h2>
+          <Link href="/clinical" className="reading-start" data-analytics-action="home_clinical"><strong>臨床演習を始める</strong><ArrowRight aria-hidden="true" /></Link>
+          <Link className="cover-row" href="/cases#case-catalog">模擬症例を選ぶ<ArrowRight aria-hidden="true" /></Link>
+          <Link className="cover-row" href="/tsubo/practice">ツボの位置を復習する<ArrowRight aria-hidden="true" /></Link>
+        </section>
+        <Portraits />
+        <section className="cover-case" aria-labelledby="case-title">
+          <p>ミニケース</p>
+          <h2 id="case-title">{example.title}</h2>
+          <p>{example.presentation}</p>
+          <p><strong>{example.question}</strong></p>
+          <details>
+            <summary>解答例を読む</summary>
+            <p>{example.answer}</p>
+          </details>
+          <Link className="cover-row" href="/learn#mini-case-topics">ほかのミニケースを選ぶ<ArrowRight aria-hidden="true" /></Link>
+        </section>
+        <section className="cover-chapters" aria-labelledby="cover-contents">
+          <h2 id="cover-contents">講義の目次 <small>全{readingUnits.length}講</small></h2>
+          <PublicLectureIndex series="reading" />
+        </section>
+      </div>
       <nav className="platform-series" aria-labelledby="platform-series-title">
         <div className="platform-container">
-          <h2 id="platform-series-title">目的から探す</h2>
+          <h2 id="platform-series-title">もう少し詳しく読む</h2>
           <ul className="platform-series-grid">
-            {SERIES_ENTRIES.map(({ href }) => {
-              const { label, description, analytics } = SERIES_ACTIONS[href];
-              return (
-                <li key={href} className="platform-series-card">
-                  <Link href={href} className="platform-series-action" data-analytics-action={analytics} aria-labelledby={analytics + "-title"} aria-describedby={analytics + "-description"}>
-                    <div className="platform-series-copy">
-                      <h3 id={analytics + "-title"} className="platform-series-label">{label}</h3>
-                      <p id={analytics + "-description"} className="platform-series-description">{description}</p>
-                    </div>
-                    <ArrowRight aria-hidden="true" />
-                  </Link>
-                </li>
-              );
-            })}
+            {resources.map(({ href, label, description }) => (
+              <li key={href} className="platform-series-card">
+                <Link href={href} className="platform-series-action">
+                  <div className="platform-series-copy">
+                    <h3 className="platform-series-label">{label}</h3>
+                    <p className="platform-series-description">{description}</p>
+                  </div>
+                  <ArrowRight size={20} aria-hidden="true" />
+                </Link>
+              </li>
+            ))}
           </ul>
         </div>
       </nav>
-
-      <section className="platform-container platform-index" aria-labelledby="platform-index-title">
-        <div className="platform-index-heading">
-          <h2 id="platform-index-title">身近なツボを図で見る</h2>
-          <Link href={ACUPUNCTURE_GUIDE.href} className="ui-text-link">{ACUPUNCTURE_GUIDE.label}</Link>
-        </div>
-        <ul>
-          {POINTS.map(point => (
-            <li key={point.code}>
-              <Link href={`/tsubo/${point.code}`}>
-                <PointPenPortrait code={point.code} className="platform-point-art" sizes="(min-width: 704px) 96px, 72px" />
-                <span className="platform-point-copy">
-                  <span className="platform-point-title"><strong>{point.label}</strong><span>{point.reading}</span></span>
-                  <span className="platform-point-meta">{POINT_LOCATION_LABELS[point.code][0]}<small>{point.code.toUpperCase()}</small></span>
-                </span>
-                <ArrowRight aria-hidden="true" />
-              </Link>
-            </li>
-          ))}
-        </ul>
-      </section>
     </HomeEntryNavigation>
   );
 }

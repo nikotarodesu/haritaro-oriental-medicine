@@ -25,6 +25,7 @@ function load(name) {
     if (id.endsWith('.module.css')) return { __esModule: true, default: new Proxy({}, { get: (_, name) => String(name) }) };
     if (id === 'next/link') return { __esModule: true, default: props => React.createElement('a', { href: props.href, className: props.className }, props.children) };
     if (id === '@/components/design/PageIntro') return { __esModule: true, default: ({ title, children }) => React.createElement('header', null, title, children) };
+    if (id === '@/contexts/CurriculumProgressContext') return { useCurriculumProgress: () => progress };
     if (id === '@/utils/analytics') return { trackEvent() {} };
     if (id.startsWith('@/')) return load('src/' + id.slice(2));
     if (id.startsWith('.')) return load(path.resolve(path.dirname(file), id));
@@ -32,37 +33,37 @@ function load(name) {
   } }, { filename: file });
   return exports;
 }
+const progress = { isMounted: false };
 const home = renderToStaticMarkup(React.createElement(load('src/app/page').default));
 assert.match(home, /role="search"/);
 assert.match(home, /action="\/search"/);
 assert.match(home, /<input(?=[^>]*type="search")(?=[^>]*name="q")[^>]*>/);
 const destinationPairs = [['/tsubo','はり太郎のツボ図鑑'], ['/learn','はり太郎の東洋医学'], ['/clinical','はり太郎の臨床演習']];
-const homeActions = home.match(/<ul class="platform-series-grid">([\s\S]*?)<\/ul>/)[1];
-for (const [[href, name], action] of destinationPairs.map((pair, index) => [pair, ['ツボを調べる', '講義を読む', '症例で練習する'][index]])) {
-  const card = homeActions.split('</li>').find(item => item.includes(`href="${href}"`));
-  assert(card?.includes(action) && card.includes('<svg'), `${name} is reachable through its illustrated homepage action`);
-}
+for (const [href, name] of destinationPairs) assert(home.includes(`href="${href}"`), name);
+for (const label of ['調べる', '学ぶ', '練習する']) assert(home.includes(`value="${label}"`));
+for (const href of ['/learn/acupuncture', '/research', '/library', '/cases#case-catalog', '/tsubo/practice']) assert(home.includes(`href="${href}"`));
+assert.equal((home.match(/name="cover-point"/g) ?? []).length, 4);
+assert.equal((home.match(/<details\b/g) ?? []).length, 5);
+assert(home.includes('href="/learn#mini-case-topics"') && home.includes('解答例を読む'));
+assert(!/<details[^>]*\bopen\b/.test(home));
 assert.match(home, /aria-label="気になる症状から探す"[^>]*>.*?href="\/symptoms\/headache-stiff-neck"/);
 assert.doesNotMatch(home, />\s*知\s*</);
-assert.match(home, /<h1[^>]*><span>東洋医学を、<\/span><span>図から学ぶ。<\/span><\/h1>/);
+assert.match(home, /<h1[^>]*>東洋医学を学ぶ<\/h1>/);
 assert(home.includes('href="/learn/acupuncture"'), 'The acupuncture guide remains available from home');
 assert(home.indexOf('role="search"') < home.indexOf('href="/symptoms/headache-stiff-neck"'));
 assert(home.indexOf('href="/symptoms/headache-stiff-neck"') < home.indexOf('class="platform-series-grid"'), 'The general guide follows search and precedes the learning paths');
 const figure = home.match(/<a[^>]+href="\/tsubo\/li4#acupoint-diagram"[^>]*>[\s\S]*?<\/a>/)?.[0];
 assert(figure?.includes('hegu-ink.webp') && figure.includes('platform-hand-point'), 'The cover links the marked hand illustration to the position diagram');
 for (const [code, name, reading] of [['st36', '足三里', 'あしさんり'], ['pc6', '内関', 'ないかん'], ['lr3', '太衝', 'たいしょう']]) {
-  const card = home.match(new RegExp('<a[^>]+href="/tsubo/' + code + '"[^>]*>[\\s\\S]*?</a>'))?.[0];
-  assert(card?.includes(code + '-ink.webp') && card.includes('<strong>' + name + '</strong>') && card.includes(reading));
-  assert(card.indexOf(reading) < card.indexOf(code.toUpperCase()), 'The pronunciation leads the secondary code on the card');
+  const card = home.split('href="/tsubo/' + code + '#acupoint-diagram"')[1]?.split('</a>')[0];
+  assert(card?.includes(code + '-ink.webp') && card.includes('<strong>' + name + '</strong>') && card.includes(reading) && card.includes(code.toUpperCase()));
 }
-assert(home.indexOf(figure) < home.indexOf('role="search"'), 'The featured hand opens the homepage before search and the learning paths');
 const collection = JSON.parse(home.match(/<script type="application\/ld\+json">(.*?)<\/script>/)[1]);
 assert.equal(collection.name, '東洋医学を学ぶ');
 for (const service of ['361のツボ', '講義', '模擬症例']) assert(collection.description.includes(service));
 assert.equal(collection.description, load('src/config/series').PLATFORM_DESCRIPTION, 'The collection keeps the existing site description');
 assert.equal(collection.isPartOf['@id'], 'https://www.haritaro.jp/#website');
 assert.deepEqual(collection.mainEntity.itemListElement.map(item => [new URL(item.url).pathname, item.name]), destinationPairs);
-assert(home.indexOf('id="platform-series-title"') < home.indexOf('id="platform-index-title"'));
 assert(!home.includes('学習履歴を確認中') && !home.includes('href="/pricing"') && !home.includes('href="/notes"'));
 
 const reading = renderToStaticMarkup(React.createElement(load('src/app/learn/page').default));
@@ -116,15 +117,17 @@ const chapterContents = new Map(Array.from(contents.matchAll(/<section id="chapt
 for (const chapter of readingChapters) {
   const row = chapterContents.get(chapter.id);
   assert(row.includes(chapter.label), chapter.id + ' retains its category name');
-  if (chapter.entries.length === 1) {
-    const [lecture] = chapter.entries;
-    assert(row.startsWith('<a ') && row.endsWith('</a>') && !row.includes('<details'), chapter.id + ' is a direct link');
-    assert(row.includes(`href="${lecture.href}"`) && row.includes(lecture.title) && row.includes(lecture.description), chapter.id + ' displays the lecture and its description');
-  } else {
-    assert.match(row, /<h3[^>]*>.*<ul/, chapter.id + ' shows the chapter and all links immediately');
+  for (const lecture of chapter.entries) {
+    assert(row.includes(`href="${lecture.href}"`) && row.includes(lecture.title) && row.includes(`約${lecture.minutes}分`));
   }
 }
-assert(!contents.includes('<details'), 'Every reading chapter is visible without expanding a control');
+assert.equal((contents.match(/<details\b/g) ?? []).length, 4);
+assert(!/<details[^>]*\bopen\b/.test(reading), 'All chapters, exercises and mini-cases start closed');
+assert(reading.includes('第1講を読む'));
+progress.isMounted = true;
+progress.lastVisitedLectureId = readingUnits[2].parts[1].lectureId;
+const resumed = renderToStaticMarkup(React.createElement(load('src/app/learn/page').default));
+assert(resumed.includes('続きから読む') && resumed.includes(`href="${readingPartHref(progress.lastVisitedLectureId)}"`));
 assert(!reading.includes('学習履歴を確認中') && !reading.includes('href="/notes"'));
 const essentials = renderToStaticMarkup(React.createElement(load('src/app/learn/essentials/page').default));
 const essentialTopics = [...essentials.matchAll(/<article[^>]*class="essentials-topic"[^>]*>/g)];

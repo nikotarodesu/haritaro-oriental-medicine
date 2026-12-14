@@ -84,7 +84,7 @@
 .tsubo-map-choice { min-width: 0; padding: .35rem .2rem; border: 1px solid var(--atlas-line); border-radius: .4rem; background: var(--atlas-paper); color: var(--atlas-ink); font-size: .875rem; line-height: 1.35; }
 .tsubo-map-choice[aria-pressed="true"] { background: var(--atlas-soft); border-color: var(--atlas-accent); color: var(--atlas-accent); font-weight: 700; }
 .tsubo-map-choice small { display: block; color: var(--atlas-muted); font-size: .75rem; font-weight: 400; }
-.tsubo-map-examples { grid-area: examples; align-self: start; min-width: 0; }
+.tsubo-map-examples { scroll-margin-block: 5rem; grid-area: examples; align-self: start; min-width: 0; }
 .tsubo-map-examples h3 { margin-block: .25rem .4rem; color: var(--atlas-ink); font-size: .95rem; font-weight: 650; }
 .tsubo-map-example-list { border-block: 1px solid var(--atlas-line); }
 .tsubo-map-example, .tsubo-map-all { display: flex; align-items: center; gap: .65rem; min-height: 2.75rem; color: var(--atlas-accent); }
@@ -100,9 +100,9 @@
 .tsubo-map-all { width: fit-content; font-size: .875rem; font-weight: 650; text-decoration: underline; text-underline-offset: .2em; }
 .tsubo-map-example:hover strong { text-decoration: underline; text-underline-offset: .2em; }
 
-@container (min-width: 19rem) {
+@container (min-width: 16rem) {
   .tsubo-map-picker {
-    grid-template-columns: minmax(0, 1fr) minmax(5.3rem, .46fr);
+    grid-template-columns: minmax(0, 1fr) minmax(5.75rem, .52fr);
     grid-template-areas: "plate regions" "examples examples";
   }
   .tsubo-map-regions { grid-template-columns: minmax(0, 1fr); }

@@ -41,9 +41,9 @@ export default function HeguAtlasPreview({ point }: { point: AcupointDetail }) {
       <section className="point-quick-summary" aria-label="まずここだけ">
         <h2 className="point-quick-summary-title">まずここだけ</h2>
         <dl className="point-quick-summary-list">
-          <div>
-            <dt>場所</dt>
-            <dd>{point.locationSimple}</dd>
+          <div className="point-warning">
+            <dt>注意</dt>
+            <dd>{heguAtlasReading.caution}</dd>
           </div>
           {heguPress && (
             <div>
@@ -51,10 +51,6 @@ export default function HeguAtlasPreview({ point }: { point: AcupointDetail }) {
               <dd>{heguPress}</dd>
             </div>
           )}
-          <div>
-            <dt>注意</dt>
-            <dd>{heguAtlasReading.caution}</dd>
-          </div>
         </dl>
         <p className="point-quick-summary-note">図は片側で示しています。反対側も同じ位置です。</p>
       </section>

@@ -1,41 +1,61 @@
 import Link from "next/link";
 import { ArrowRight, ChevronDown } from "lucide-react";
+import HashTargetDetails from "@/components/common/HashTargetDetails";
 import type { PublicLectureSeries } from "@/data/publicLectures";
-import { getLectureIndexGroups } from "@/data/publicLectures/readingUnits";
+import { getLectureIndexGroups, readingUnits } from "@/data/publicLectures/readingUnits";
 
-type LectureEntry = ReturnType<typeof getLectureIndexGroups>[number]["entries"][number];
+const stages = [
+  { title: "基礎を知る", chapters: ["intro", "yin-yang", "five-elements"] },
+  { title: "体の働きを学ぶ", chapters: ["qi-blood-water", "zangfu", "vital-function", "meridians"] },
+  { title: "不調の経過を考える", chapters: ["pathology"] },
+  { title: "問診と施術方針", chapters: ["diagnosis", "treatment"] },
+];
 
-function renderLectureLink(entry: LectureEntry, chapterLabel?: string) {
-  const meta = entry as { minutes?: number; partCount?: number; number?: number };
+function ReadingChapters() {
+  const groups = getLectureIndexGroups("reading");
   return (
-    <Link
-      href={entry.href}
-      prefetch={false}
-      className={`lecture-index-link flex min-h-11 items-center justify-between gap-3 py-2.5 text-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent ${chapterLabel ? "reader-contents px-3" : "border-t border-divider"}`}
-    >
-      <span className="min-w-0">
-        {meta.number != null
-          ? <span className="mb-0.5 block text-sm text-muted">第{meta.number}講{chapterLabel ? ` — ${chapterLabel}` : ""}</span>
-          : chapterLabel && <span className="mb-0.5 block text-sm text-muted">{chapterLabel}</span>}
-        <strong className="block font-semibold underline underline-offset-4">{entry.title}</strong>
-        {meta.minutes != null && (
-          <span className="mt-0.5 block text-[.8125rem] font-medium text-muted">約{meta.minutes}分{meta.partCount ? `・全${meta.partCount}節` : ""}</span>
-        )}
-        <span className="lecture-index-description mt-1 block text-sm leading-[1.75] text-muted">{entry.description}</span>
-      </span>
-      <ArrowRight aria-hidden="true" className="h-4 w-4 shrink-0" />
-    </Link>
+    <div className="reading-chapters">
+      {stages.map(({ title, chapters }) => {
+        const sections = groups.filter(group => chapters.includes(group.id));
+        const units = readingUnits.filter(unit => chapters.includes(unit.chapter));
+        if (!units.length) return null;
+        const start = readingUnits.indexOf(units[0]) + 1;
+        return (
+          <HashTargetDetails key={title} className="reader-contents" summary={<>
+            <span>{title}</span>
+            <small>第{start}〜{start + units.length - 1}講</small>
+            <ChevronDown aria-hidden="true" />
+          </>}>
+            {sections.map(group => (
+              <section key={group.id} id={`chapter-${group.id}`}>
+                <h3 className="sr-only">{group.label}</h3>
+                <ul>
+                  {units.filter(unit => unit.chapter === group.id).map(entry => (
+                    <li key={entry.slug}>
+                      <Link href={entry.href} prefetch={false} className="lecture-index-link">
+                        <small>第{readingUnits.indexOf(entry) + 1}講</small>
+                        <span>{entry.title}</span>
+                        <small>約{entry.minutes}分</small>
+                        <ArrowRight aria-hidden="true" />
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              </section>
+            ))}
+          </HashTargetDetails>
+        );
+      })}
+    </div>
   );
 }
 
-export default function PublicLectureIndex({ series, openFirstChapter = false, linkSingleLectures = false, expandAll = false, excludeHrefs = [], separateChapterAnchors = false }: {
+export default function PublicLectureIndex({ series, excludeHrefs = [], separateChapterAnchors = false }: {
   series?: PublicLectureSeries;
-  openFirstChapter?: boolean;
-  linkSingleLectures?: boolean;
-  expandAll?: boolean;
   excludeHrefs?: readonly string[];
   separateChapterAnchors?: boolean;
 }) {
+  if (series === "reading") return <ReadingChapters />;
   const excluded = new Set(excludeHrefs);
   const groups = getLectureIndexGroups(series).map(group => ({
     ...group,
@@ -46,23 +66,24 @@ export default function PublicLectureIndex({ series, openFirstChapter = false, l
 
   return (
     <div className="grid gap-2.5">
-      {groups.map((group, index) => (
+      {groups.map(group => (
         <section key={group.id} id={group.anchor}>
-          {linkSingleLectures && group.entries.length === 1 ? renderLectureLink(group.entries[0], group.label) : expandAll ? (
-            <div className="reader-contents">
-              <h3 className="reader-contents-heading"><span>{group.label}</span></h3>
-              <ul className="px-3 pb-2">
-                {group.entries.map(entry => <li key={entry.id}>{renderLectureLink(entry)}</li>)}
-              </ul>
-            </div>
-          ) : (
-            <details className="reader-contents" open={openFirstChapter && index === 0 ? true : undefined}>
-              <summary><span>{group.label}</span><ChevronDown aria-hidden="true" /></summary>
-              <ul className="px-3 pb-2">
-                {group.entries.map(entry => <li key={entry.id}>{renderLectureLink(entry)}</li>)}
-              </ul>
-            </details>
-          )}
+          <HashTargetDetails className="reader-contents" triggerScopeId={group.anchor}
+            summary={<><span>{group.label}</span><small>{group.entries.length}件</small><ChevronDown aria-hidden="true" /></>}>
+            <ul className="px-3 pb-2">
+              {group.entries.map(entry => (
+                <li key={entry.id}>
+                  <Link href={entry.href} prefetch={false} className="lecture-index-link justify-between gap-3">
+                    <span className="min-w-0">
+                      <strong className="block font-semibold underline underline-offset-4">{entry.title}</strong>
+                      <span className="lecture-index-description mt-1 block text-sm leading-[1.75] text-muted">{entry.description}</span>
+                    </span>
+                    <ArrowRight aria-hidden="true" />
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </HashTargetDetails>
         </section>
       ))}
     </div>

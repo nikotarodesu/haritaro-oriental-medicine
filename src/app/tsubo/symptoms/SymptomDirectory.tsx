@@ -11,9 +11,11 @@ function SymptomLinks({ entries, label }: { entries: readonly SymptomDirectoryEn
     <ul className={styles.index} aria-label={label} role="list">
       {entries.map(({ label, href, count }) => (
         <li key={href}>
-          <Link href={href} prefetch={false}>
+          {href.includes("#symptom-") ? <a href={href}>
             <span>{label}</span><small>{count}穴</small><ChevronRight size={16} aria-hidden="true" />
-          </Link>
+          </a> : <Link href={href} prefetch={false}>
+            <span>{label}</span><small>{count}穴</small><ChevronRight size={16} aria-hidden="true" />
+          </Link>}
         </li>
       ))}
     </ul>

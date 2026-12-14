@@ -29,6 +29,8 @@ import PageIntro from "@/components/design/PageIntro";
 import { ACUPUNCTURE_RESEARCH, AROMATASE_JOINT_PAIN_RESEARCH_HREF, NINE_NEEDLES_GUIDE } from "@/config/acupunctureLearning";
 import PaperStudyFlow from "./PaperStudyFlow";
 
+const LIBRARY_PAGE_SIZE = 10;
+const INITIAL_COUNTS = { papers: LIBRARY_PAGE_SIZE, classics: LIBRARY_PAGE_SIZE, cases: LIBRARY_PAGE_SIZE, archives: LIBRARY_PAGE_SIZE };
 const abstractCount = PAPERS_DATABASE.filter(paper => paper.verificationScope === 'abstract').length;
 const fullTextCount = PAPERS_DATABASE.filter(paper => paper.verificationScope === 'selected_full_text').length;
 const bibliographyOnlyCount = PAPERS_DATABASE.length - abstractCount - fullTextCount;
@@ -42,6 +44,7 @@ export default function LibraryClient() {
 
   const [activeTab, setActiveTab] = useState<"all" | "papers" | "classics" | "cases" | "archives">("all");
   const [searchQuery, setSearchQuery] = useState("");
+  const [visibleCounts, setVisibleCounts] = useState(INITIAL_COUNTS);
   const [linkedItem, setLinkedItem] = useState<string>();
 
   useEffect(() => {
@@ -52,13 +55,14 @@ export default function LibraryClient() {
       const found = itemAnchors.has(id);
       setLinkedItem(found ? id : undefined);
       if (!found) return;
+      setVisibleCounts(INITIAL_COUNTS);
       setActiveTab('all');
       setSearchQuery('');
       frame = requestAnimationFrame(() => {
         frame = requestAnimationFrame(() => {
           const entry = document.getElementById(id);
           const paperDetails = entry?.querySelector<HTMLDetailsElement>('details.library-paper-detail');
-          if (paperDetails) paperDetails.open = true;
+          if (paperDetails && !entry?.querySelector("details.library-results")) paperDetails.open = true;
           const disclosure = entry?.querySelector<HTMLDetailsElement>('details.library-results')
             ?? entry?.querySelector<HTMLDetailsElement>('details[data-library-source]');
           if (disclosure) disclosure.open = true;
@@ -85,11 +89,12 @@ export default function LibraryClient() {
   const filteredArchives = useMemo(() => PUBLIC_ARCHIVE_CASES.filter(ac => matchesSearchText(searchQuery, [ac.title, ac.category, ac.location, ac.symptoms, ac.treatmentAndCourse, ...ac.usedAcupoints, ...ac.tags])), [searchQuery]);
 
   // 段階表示（B-12）: 分類ごとに最初の10件だけ出し、「もっと見る」で広げる。アンカー指定時は全件出す。
-  const LIBRARY_PAGE_SIZE = 10;
-  const [visibleCounts, setVisibleCounts] = useState({ papers: LIBRARY_PAGE_SIZE, classics: LIBRARY_PAGE_SIZE, cases: LIBRARY_PAGE_SIZE, archives: LIBRARY_PAGE_SIZE });
-  useEffect(() => {
-    setVisibleCounts({ papers: LIBRARY_PAGE_SIZE, classics: LIBRARY_PAGE_SIZE, cases: LIBRARY_PAGE_SIZE, archives: LIBRARY_PAGE_SIZE });
-  }, [activeTab, searchQuery]);
+  function updateFilters(tab: typeof activeTab, query: string) {
+    setActiveTab(tab);
+    setSearchQuery(query);
+    setLinkedItem(undefined);
+    setVisibleCounts(INITIAL_COUNTS);
+  }
   const visiblePapers = linkedItem ? filteredPapers : filteredPapers.slice(0, visibleCounts.papers);
   const visibleClassics = linkedItem ? filteredClassics : filteredClassics.slice(0, visibleCounts.classics);
   const visibleCases = linkedItem ? filteredCases : filteredCases.slice(0, visibleCounts.cases);
@@ -131,11 +136,11 @@ export default function LibraryClient() {
                 type="search"
                 aria-describedby="library-search-hint"
                 value={searchQuery}
-                onChange={e => setSearchQuery(e.target.value)}
+                onChange={e => updateFilters(activeTab, e.target.value)}
                 placeholder="キーワードを入力"
                 className="w-full min-h-11 pl-10 pr-14 py-3 rounded-lg text-base bg-[#FFFFFF] dark:bg-[#121920] border border-linen  text-coal  placeholder:text-muted focus:outline-none focus:border-[#1E3D34] focus:ring-2 focus:ring-[#1E3D34]/20"
               />
-              {searchQuery.length > 0 && <button type="button" aria-label="検索をクリア" onClick={() => setSearchQuery('')} className="absolute right-1 top-1/2 inline-flex min-h-11 min-w-11 -translate-y-1/2 items-center justify-center rounded-md text-[#59615D] dark:text-[#A0B0BC] hover:bg-[#E8EFEA] dark:hover:bg-[#182823]"><X className="h-5 w-5" aria-hidden="true" /></button>}
+              {searchQuery.length > 0 && <button type="button" aria-label="検索をクリア" onClick={() => updateFilters(activeTab, '')} className="absolute right-1 top-1/2 inline-flex min-h-11 min-w-11 -translate-y-1/2 items-center justify-center rounded-md text-[#59615D] dark:text-[#A0B0BC] hover:bg-[#E8EFEA] dark:hover:bg-[#182823]"><X className="h-5 w-5" aria-hidden="true" /></button>}
             </div>
           </div>
         <div role="group" aria-label="資料の分類" className="library-category-filters text-sm">
@@ -150,7 +155,7 @@ export default function LibraryClient() {
               key={tab.id}
               type="button"
               aria-pressed={activeTab === tab.id}
-              onClick={() => setActiveTab(tab.id as typeof activeTab)}
+              onClick={() => updateFilters(tab.id as typeof activeTab, searchQuery)}
               className="library-category-button rounded-xl border font-semibold"
             >
               {tab.id === "papers" ? <GraduationCap aria-hidden="true" className="h-5 w-5" /> : tab.id === "classics" ? <BookOpen aria-hidden="true" className="h-5 w-5" /> : tab.id === "cases" || tab.id === "archives" ? <FileText aria-hidden="true" className="h-5 w-5" /> : <Search aria-hidden="true" className="h-5 w-5" />}<span>{tab.label}</span>
@@ -181,8 +186,8 @@ export default function LibraryClient() {
           <h2 id="library-empty-title" className="font-serif text-xl font-bold">該当する資料がありません</h2>
           <p className="text-base text-[#59615D] dark:text-[#A0B0BC]">{searchQuery.trim() ? 'キーワードを変えるか、検索をクリアして資料を探してください。' : 'この分類に掲載中の資料はありません。ほかの分類もご覧ください。'}</p>
           <div className="flex flex-wrap gap-3">
-            {searchQuery.length > 0 && <button type="button" onClick={() => setSearchQuery('')} className="inline-flex min-h-11 items-center rounded-lg bg-[#1E3D34] px-4 py-2 text-sm font-bold text-white dark:bg-[#2B6958]">検索をクリア</button>}
-            {activeTab !== 'all' && <button type="button" onClick={() => { setActiveTab('all'); setSearchQuery(''); }} className="inline-flex min-h-11 items-center rounded-lg border border-linen  px-4 py-2 text-sm font-bold text-pine ">すべての資料を見る</button>}
+            {searchQuery.length > 0 && <button type="button" onClick={() => updateFilters(activeTab, '')} className="inline-flex min-h-11 items-center rounded-lg bg-[#1E3D34] px-4 py-2 text-sm font-bold text-white dark:bg-[#2B6958]">検索をクリア</button>}
+            {activeTab !== 'all' && <button type="button" onClick={() => updateFilters('all', '')} className="inline-flex min-h-11 items-center rounded-lg border border-linen  px-4 py-2 text-sm font-bold text-pine ">すべての資料を見る</button>}
           </div>
         </section>}
 
@@ -240,14 +245,28 @@ export default function LibraryClient() {
                       <p className="mt-1 text-sm text-muted">{authorLine && `${authorLine} · `}{paper.year}年</p>
                       <p className="my-2 text-base leading-relaxed">{summary}</p>
                       {linkedItem === `paper-${paper.id}` && searchAgain}
+                      <span className="library-confirmation-scope">
+                        {paper.verificationScope === 'abstract' ? '抄録を参照' : paper.verificationScope === 'selected_full_text' ? '本文の一部を参照' : '書誌情報のみ'}
+                      </span>
                       <div className="library-paper-actions">
+                        {paper.claimsStatus === 'source-checked' && <details className="reference-disclosure library-results">
+                          <summary>結果と限界</summary>
+                          <div className="reference-disclosure-body">
+                            {paper.keyFindings.length > 0 && <div>
+                              <h4 className="font-bold">報告された結果</h4>
+                              <ul className="list-disc pl-5 space-y-2 leading-relaxed">
+                                {paper.keyFindings.map(finding => <li key={finding}>{finding}</li>)}
+                              </ul>
+                            </div>}
+                            <div className="library-study-limitations">
+                              <h4 className="font-bold">この研究で分かる範囲</h4>
+                              {paper.clinicalTakeaways.map(limitation => <p key={limitation}>{limitation}</p>)}
+                            </div>
+                          </div>
+                        </details>}
                         <details className="reference-disclosure library-paper-detail">
-                          <summary aria-labelledby={`paper-detail-${paper.id} paper-title-${paper.id}`}><span id={`paper-detail-${paper.id}`}>研究の内容と出典</span></summary>
+                          <summary aria-labelledby={`paper-detail-${paper.id} paper-title-${paper.id}`}><span id={`paper-detail-${paper.id}`}>研究方法と出典</span></summary>
                           <div className="space-y-3 pb-3">
-                            <span className="library-confirmation-scope">
-                              {paper.verificationScope === 'abstract' ? '抄録を参照' : paper.verificationScope === 'selected_full_text' ? '本文の一部を参照' : '書誌情報のみ'}
-                            </span>
-
                             {design ? (
                               <>
                                 <PaperStudyFlow paperId={paper.id} design={design} />
@@ -257,22 +276,6 @@ export default function LibraryClient() {
                                 </details>
                               </>
                             ) : outline}
-
-                            {paper.claimsStatus === 'source-checked' && <details className="reference-disclosure library-results">
-                              <summary>結果と限界</summary>
-                              <div className="reference-disclosure-body">
-                                {paper.keyFindings.length > 0 && <div>
-                                  <h4 className="font-bold">報告された結果</h4>
-                                  <ul className="list-disc pl-5 space-y-2 leading-relaxed">
-                                    {paper.keyFindings.map(finding => <li key={finding}>{finding}</li>)}
-                                  </ul>
-                                </div>}
-                                <div className="library-study-limitations">
-                                  <h4 className="font-bold">この研究で分かる範囲</h4>
-                                  {paper.clinicalTakeaways.map(limitation => <p key={limitation}>{limitation}</p>)}
-                                </div>
-                              </div>
-                            </details>}
 
                             <details className="reference-disclosure library-bibliography" data-library-source>
                               <summary>著者・掲載誌と、確認した箇所</summary>

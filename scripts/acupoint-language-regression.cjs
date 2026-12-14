@@ -21,7 +21,7 @@ const { getAcupointStudies, getClassicalCombinations } = load('src/data/tsubo/at
 const { ACUPOINT_PAIRS_PATH, featuredPairAnchor, getFeaturedPairs } = load('src/data/tsubo/atlas/featuredPairs');
 const { getAtlasSafetyNotices } = load('src/data/tsubo/atlas/safetyNotices');
 const { getTraditionalUseSource, TRADITIONAL_POINT_USES } = load('src/data/tsubo/atlas/traditionalUses');
-const { getTraditionalSymptom, traditionalSymptomPath, TRADITIONAL_SYMPTOMS, TSUBO_SYMPTOM_INDEX_PATH, TSUBO_SYMPTOM_INDEX_TITLE } = load('src/data/tsubo/atlas/traditionalSymptomIndex');
+const { getTraditionalSymptom, CONSOLIDATED_SYMPTOMS, traditionalSymptomPath, TRADITIONAL_SYMPTOMS, TSUBO_SYMPTOM_INDEX_PATH, TSUBO_SYMPTOM_INDEX_TITLE } = load('src/data/tsubo/atlas/traditionalSymptomIndex');
 const { findSymptomsInDirectory, groupSymptomDirectory } = load('src/app/tsubo/symptoms/directoryEntries');
 const { EXTRA_POINTS } = load('src/data/tsubo/extraPoints');
 const { getAcupointKeyPointTypes, KEY_POINT_TYPES_GUIDE } = load('src/data/tsubo/keyPointTypes');
@@ -30,9 +30,9 @@ const dimensions = text => Array.from(text.matchAll(/\d+(?:\.\d+)?寸/g), match 
 
 assert.equal(points.ALL_ACUPOINTS.length, 361);
 assert.deepEqual(Array.from(TRADITIONAL_POINT_USES.pc6.labels), ['吐き気', '嘔吐', '胸のつかえ'], 'Neiguan links to each of its three individually sourced symptoms');
-assert.deepEqual(Array.from(getTraditionalSymptom('nausea').points, point => point.code), ['PC6'], 'Curated nausea requires a record for nausea itself');
+assert.deepEqual(Array.from(CONSOLIDATED_SYMPTOMS.find(item => item.slug === 'nausea').points, point => point.code), ['PC6'], 'Curated nausea requires a record for nausea itself');
 assert.deepEqual(Array.from(getTraditionalSymptom('vomiting').points, point => point.code), ['KI20', 'KI25', 'KI27', 'PC3', 'PC6']);
-assert.deepEqual(Array.from(getTraditionalSymptom('chest-tightness').points, point => point.code), ['PC6'], 'Chest tightness does not expand to swelling or chest pain');
+assert.deepEqual(Array.from(CONSOLIDATED_SYMPTOMS.find(item => item.slug === 'chest-tightness').points, point => point.code), ['PC6'], 'Chest tightness does not expand to swelling or chest pain');
 assert.equal(getTraditionalSymptom('unknown-symptom'), undefined, 'Unknown symptoms have no route');
 assert.equal(new Set(TRADITIONAL_SYMPTOMS.map(({ slug }) => slug)).size, TRADITIONAL_SYMPTOMS.length, 'Each symptom has a distinct slug');
 const directoryEntries = TRADITIONAL_SYMPTOMS.map(({ slug, label, href, points }) => ({ slug, label, href, count: points.length }));
@@ -50,11 +50,12 @@ assert.deepEqual(searchSymptomSlugs('肘'), searchSymptomSlugs('ひじ'));
 for (const { label, slug, href, points: matches } of TRADITIONAL_SYMPTOMS) {
   assert(matches.length > 0 && new Set(matches.map(({ code }) => code)).size === matches.length, `${label}: only distinct, recorded points`);
   assert.match(slug, /^[a-z]+(?:-[a-z]+)*$/, `${label}: stable readable ASCII slug`);
-  assert.equal(href, `${TSUBO_SYMPTOM_INDEX_PATH}/${slug}`, `${label}: one canonical path`);
+  assert.equal(getTraditionalSymptom(slug)?.href, matches.length === 1 ? undefined : href);
+  assert.equal(href, TSUBO_SYMPTOM_INDEX_PATH + (matches.length === 1 ? '#symptom-' : '/') + slug, `${label}: one canonical path`);
 }
 for (const [code, use] of Object.entries(TRADITIONAL_POINT_USES)) {
   for (const label of use.labels) {
-    const symptom = getTraditionalSymptom(traditionalSymptomPath(label).split('/').at(-1));
+    const symptom = TRADITIONAL_SYMPTOMS.find(item => item.href === traditionalSymptomPath(label));
     const match = symptom.points.find(point => point.code.toLowerCase() === code);
     assert.equal(match.source.url, getTraditionalUseSource(use, label).url, `${code} ${label}: reverse lookup leads back to the point and its source`);
   }
@@ -270,7 +271,7 @@ assert.match(st25.findings, /1,075人.*8週間・28回/);
 assert.match(st25.findings, /群間差0\.90回.*0\.74〜1\.10/);
 assert.match(st25.mechanisms.join(' '), /腹結.*上巨虚/);
 assert.match(st25.limitations, /天枢単独.*過敏性腸症候群/);
-assert.match(points.getAcupointDetail('st25').clinicalNote, /掲載を保留/, 'Research section must not bypass the legacy clinical-note publication filter');
+assert.match(points.getAcupointDetail('st25').clinicalNote, /個人への治療効果・適応・施術方法は、この分類から判断できません/, 'Research section must not bypass the legacy clinical-note publication filter');
 const researchSource = fs.readFileSync('src/components/tsubo/AcupointResearch.tsx', 'utf8');
 assert.match(researchSource, /study\.sources\.map\(source => .*<a href=\{source\.url\}/, 'Research sources must be displayed as links');
 const kikei = load('src/data/kikeiData');
@@ -512,7 +513,14 @@ function checkBuiltPointPages(buildDir) {
       }
       for (const message of priorityCopy) {
         assert(caution.markup.slice(0, foldedContentAt).includes(message), `${route}: priority warning is readable without opening details`);
-        assert.equal(markup.split(message).length, 2, `${route}: each warning is shown once`);
+        assert.equal(caution.markup.split(message).length, 2, `${route}: each warning occurs once in precautions`);
+        const quick = markup.match(/<section class="point-quick-summary"[^>]*>([\s\S]*?)<\/section>/)?.[1];
+        const repeated = code === 'li4' ? message === priorityCopy[1] : message === (notices?.pointWarning ?? ATLAS_ARTICLES[code]?.cautions[0]);
+        if (repeated) {
+          assert(quick?.includes(message), `${route}: the point warning is also visible in the summary`);
+          assert(!quick.includes('自分で押すとき') || quick.indexOf(message) < quick.indexOf('自分で押すとき'), `${route}: warning comes first`);
+        }
+        assert.equal(markup.split(message).length, repeated ? 3 : 2, `${route}: no other duplicates`);
       }
     } else {
       assert(appendix.markup.includes(`href="${positionSource}"`), `${route}: extra-point position source inside its location disclosure`);
@@ -558,7 +566,7 @@ function checkBuiltPointPages(buildDir) {
       assert(byName.includes('/tsubo/gb11#acupoint-location') && byName.includes('/tsubo/compare?a=gb44&amp;b=gb11'), 'The similar-name comparison keeps both location and comparison links');
     }
   }
-  console.log(`Built acupoint HTML: ${routes.length} detail pages, ordered topics without front-loaded shortcuts, separate closed location and anatomy disclosures, preserved study links and anchors, and ${paired} non-empty pair chapters.`);
+  console.log(`Built acupoint HTML: ${routes.length} detail pages, ordered topics with direct navigation, separate closed location and anatomy disclosures, preserved study links and anchors, and ${paired} non-empty pair chapters.`);
 }
 
 function checkBuiltTraditionalSymptoms(buildDir) {
@@ -572,15 +580,19 @@ function checkBuiltTraditionalSymptoms(buildDir) {
   assert(shortcuts?.includes(`href="${TSUBO_SYMPTOM_INDEX_PATH}"`), 'Symptom lookup is visible beside the dictionary search');
   assert(shortcuts.includes(`<span>${TSUBO_SYMPTOM_INDEX_TITLE}</span>`), 'The primary atlas link identifies the traditional-source index');
   assert(index.includes(`<h1>${TSUBO_SYMPTOM_INDEX_TITLE}</h1>`), 'The destination heading matches the traditional-source link');
-  assert(index.includes('href="/symptoms">今の症状から受診の目安を調べる</a>'), 'Readers can reach the general symptom guide directly from the historical index');
+  assert(index.includes('href="/symptoms">今の症状で困っている方は、症状別ガイド（受診の目安）へ</a>'), 'Readers can reach the general symptom guide directly from the historical index');
   assert(atlas.includes('href="/symptoms">受診の目安を調べる</a>'), 'The medical guidance link describes its destination');
+  const sections = readContainers(index, 'details', 'id');
   for (const { label, href, points: matches } of TRADITIONAL_SYMPTOMS) {
-    const routeFile = path.join(app, href.slice(1) + '.html');
-    const html = fs.readFileSync(routeFile, 'utf8');
+    const [route, anchor] = href.split('#');
+    const page = anchor ? index : fs.readFileSync(path.join(app, route.slice(1) + '.html'), 'utf8');
+    const html = anchor ? sections.get(anchor)?.markup : page;
+    assert(html, label + ': published route or index section');
+    if (anchor) assert(!sitemap.includes(`<loc>${origin}${href}</loc>`), label + ': no fragment in sitemap');
     const links = html.match(/aria-label="該当するツボ"[^>]*>([\s\S]*?)<\/ul>/)?.[1];
     assert(index.includes(`href="${href}"`), `${label}: one direct link from the symptom index`);
-    assert(sitemap.includes(`<loc>${origin}${href}</loc>`), `${label}: reverse lookup destination is in the sitemap`);
-    assert(html.includes(`rel="canonical" href="${origin}${href}"`), `${label}: one canonical metadata URL`);
+    assert(sitemap.includes(`<loc>${origin}${route}</loc>`), `${label}: reverse lookup destination is in the sitemap`);
+    assert(page.includes(`rel="canonical" href="${origin}${route}"`), `${label}: one canonical metadata URL`);
     assert(links, `${label}: result links are available in generated HTML`);
     const resultHrefs = Array.from(links.matchAll(/href="(\/tsubo\/[^"]+)"/g), match => match[1]);
     assert.deepEqual(resultHrefs, Array.from(matches, point => point.href), `${label}: no false matches in rendered results`);
@@ -591,7 +603,7 @@ function checkBuiltTraditionalSymptoms(buildDir) {
       assert(row.includes(`href="${source.url.replaceAll('&', '&amp;')}"`), `${label}: ${name} retains the exact source URL`);
     });
   }
-  console.log(`Built symptom reverse lookup: ${TRADITIONAL_SYMPTOMS.length} linked, prerendered pages with exact results and canonical sitemap URLs.`);
+  console.log(`Built symptom reverse lookup: ${TRADITIONAL_SYMPTOMS.length} linked pages and sections with exact results and canonical sitemap URLs.`);
 }
 
 function checkBuiltAtlasIndexes(buildDir) {
@@ -664,7 +676,7 @@ function checkBuiltComparisonGuides(buildDir) {
       assert(content.includes(`href="${WHO_ATLAS_PDF}#page=${whoAtlasPages[code]}"`), `${code}: exact WHO source retained`);
     }
     const parameters = new URLSearchParams(comparison.points.map(({ code }, index) => [['a', 'b', 'c'][index], code]));
-    assert(content.includes(`href="/tsubo/compare?${parameters.toString().replaceAll('&', '&amp;')}"`), `${guide.id}: free comparison preserves the selected points`);
+    assert(content.includes(`href="/tsubo/compare?${parameters.toString().replaceAll('&', '&amp;')}&amp;section=facts#tsubo-compare-facts-title"`), `${guide.id}: free comparison preserves the selected points`);
     for (const related of ATLAS_COMPARISON_GUIDES) {
       if (guide.id !== related.id) assert(content.includes(`href="${related.href}"`), `${guide.id}: another comparison is reachable in the article`);
     }

@@ -13,7 +13,6 @@ type KeyPointChipType = {
 
 export default function AcupointKeyPointChips({ types }: { types: KeyPointChipType[] }) {
   const [openId, setOpenId] = useState<string | null>(null);
-  const openType = types.find(type => type.id === openId);
 
   return (
     <>
@@ -23,7 +22,7 @@ export default function AcupointKeyPointChips({ types }: { types: KeyPointChipTy
             <button
               type="button"
               aria-expanded={openId === type.id}
-              aria-controls="acupoint-classification-note"
+              aria-controls={`acupoint-classification-note-${type.id}`}
               onClick={() => setOpenId(current => (current === type.id ? null : type.id))}
               className="atlas-source-link inline-flex min-h-11 min-w-11 items-center justify-center text-sm whitespace-nowrap"
             >
@@ -32,19 +31,19 @@ export default function AcupointKeyPointChips({ types }: { types: KeyPointChipTy
           </li>
         ))}
       </ul>
-      {openType && (
-        <div id="acupoint-classification-note" className="mt-2 w-full basis-full rounded-xl border border-frame bg-panel p-3 text-sm leading-relaxed">
+      {types.map(type => (
+        <div key={type.id} id={`acupoint-classification-note-${type.id}`} hidden={openId !== type.id} className="mt-2 w-full basis-full rounded-xl border border-frame bg-panel p-3 text-sm leading-relaxed">
           <p>
-            <strong>{openType.label}{openType.reading && `（${openType.reading}）`}</strong>
-            {openType.description && <>　{openType.description}</>}
+            <strong>{type.label}{type.reading && `（${type.reading}）`}</strong>
+            {type.description && <>　{type.description}</>}
           </p>
           <p className="mt-1.5">
-            <Link href={`${KEY_POINT_TYPES_GUIDE}#${openType.id}`} prefetch={false} className="font-semibold underline underline-offset-4">
+            <Link href={`${KEY_POINT_TYPES_GUIDE}#${type.id}`} prefetch={false} className="font-semibold underline underline-offset-4">
               要穴の分類で詳しく見る
             </Link>
           </p>
         </div>
-      )}
+      ))}
     </>
   );
 }

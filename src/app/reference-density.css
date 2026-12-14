@@ -155,9 +155,11 @@
   justify-content: space-between;
   gap: 0 1rem;
   border-top: 1px solid var(--border-washi);
+  margin-top: .6rem;
 }
-
-.library-paper-detail[open] { width: 100%; }
+.library-paper-actions > details[open] { width: 100%; }
+.library-paper-actions > .library-results { border: 0; }
+.library-paper-actions > details > summary { min-height: 3rem; cursor: pointer; }
 
 .library-confirmation-scope {
   display: inline-flex;
@@ -341,8 +343,9 @@
 .library-study-limitations {
   display: grid;
   gap: 8px;
-  border-left: 2px solid var(--amber-warm);
-  padding-left: 14px;
+  border-left: 3px solid var(--amber-warm);
+  padding: .85rem;
+  background: var(--bg-card);
 }
 
 .library-study-limitations h4 {

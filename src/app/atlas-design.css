@@ -831,12 +831,9 @@
 .atlas-directory-intro p { margin-top: .375rem; }
 .atlas-directory-intro h1, .atlas-directory-intro .atlas-directory-tagline { text-wrap: pretty; }
 .atlas-directory .atlas-search-panel {
-  padding: clamp(.75rem, 2vw, 1.25rem);
-  border: 1px solid var(--atlas-line);
-  border-radius: 1rem;
-  background: var(--atlas-paper);
+  padding-block: .25rem;
 }
-.atlas-directory .atlas-search-panel .atlas-search-input { background: var(--bg-washi); }
+.atlas-directory .atlas-search-panel .atlas-search-input { background: var(--atlas-paper); }
 .atlas-directory .atlas-search-panel .tsubo-filter-toggles { align-items: center; }
 .atlas-directory .atlas-search-panel .tsubo-filter-toggle:not([aria-expanded="true"]):hover { background: var(--atlas-soft); }
 .atlas-compare-shortcut {
@@ -1118,39 +1115,40 @@
 
 /* Acupoint page contents nav: small anchor chips under the article header. */
 .point-toc {
-  display: flex;
-  flex-wrap: wrap;
-  gap: .4rem;
-  margin-block: .9rem 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  border-block: 1px solid var(--atlas-line);
 }
-
 .point-toc a {
-  display: inline-flex;
-  align-items: center;
-  min-height: 2.25rem;
-  padding-inline: .8rem;
-  border: 1px solid var(--atlas-line);
-  border-radius: 999px;
-  font-size: .8125rem;
-  line-height: 1;
-  color: var(--atlas-ink);
-  text-decoration: none;
+  display: grid;
+  place-items: center;
+  min-height: 2.85rem;
+  padding: .25rem;
+  color: var(--atlas-accent);
+  text-align: center;
+  line-height: 1.4;
+  font-size: .875rem;
+  font-weight: 600;
 }
-
-.point-toc a:hover {
-  border-color: currentColor;
-  text-decoration: underline;
-  text-underline-offset: 3px;
+.point-toc a:hover { background: var(--atlas-soft); text-decoration: underline; text-underline-offset: .2em; }
+.point-toc a:nth-child(n + 4) { border-top: 1px solid var(--atlas-line); }
+@media (min-width: 45rem) {
+  .point-toc { grid-template-columns: repeat(auto-fit, minmax(6rem, 1fr)); }
+  .point-toc a:nth-child(n + 4) { border: 0; }
 }
 
 .point-quick-summary {
-  margin-block: 1rem 0;
   padding: clamp(.875rem, 2.5vw, 1.25rem);
-  border: 1px solid var(--atlas-line);
-  border-radius: var(--radius-control);
+  border-inline-start: 3px solid var(--atlas-accent);
   background: var(--atlas-paper);
 }
-
+.point-quick-summary-list > .point-warning {
+  color: var(--warm-readable);
+}
+.point-quick-summary-list .point-warning dt { color: inherit; }
+@media (max-width: 35rem) {
+  .atlas-entry .point-quick-summary-list > div { grid-template-columns: 1fr; gap: .1rem; }
+}
 .point-quick-summary-title {
   font-size: 1.0625rem;
   font-weight: 700;

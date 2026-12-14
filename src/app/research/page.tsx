@@ -23,8 +23,8 @@ export default function ResearchIndexPage() {
 
       <PageIntro eyebrow="新しい研究の紹介" title={title} description={description} art="reading" />
 
-      <aside aria-label="このコーナーについて" className="rounded-xl border border-frame px-3 text-sm sm:px-4">
-        <p className="py-3 leading-relaxed">
+      <aside aria-label="このコーナーについて" className="border-l-2 border-[var(--tokiwa-green)] bg-panel px-4 text-sm sm:px-5">
+        <p className="py-3 leading-[1.85]">
           ここに並ぶのは、論文として発表された鍼灸の研究の紹介です。研究の記録であって、効果を約束するものではありません。
           結果が良かった研究だけを選ぶことはせず、思うような結果が出なかった研究も対象にします。
           各記事には、どんな研究か・結果・この研究の限界・ひとこと・出典を必ずセットで書いています。

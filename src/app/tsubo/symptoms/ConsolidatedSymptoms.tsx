@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useMemo } from "react";
+import { useEffect, useMemo } from "react";
 import { ChevronRight } from "lucide-react";
 import { groupSymptomDirectory } from "./directoryEntries";
 import { URGENT_SYMPTOM_NOTES } from "@/data/tsubo/atlas/traditionalSymptomIndex";
@@ -25,6 +25,21 @@ export type ConsolidatedSymptomEntry = {
 // 専用ページにあった受診を急ぐ症状の注意は、統合後も節の中に残す。文面は URGENT_SYMPTOM_NOTES で一元管理。
 
 export default function ConsolidatedSymptoms({ symptoms }: { symptoms: readonly ConsolidatedSymptomEntry[] }) {
+  useEffect(() => {
+    function openLinkedSymptom() {
+      const id = window.location.hash.slice(1);
+      if (!id.startsWith("symptom-")) return;
+      const section = document.getElementById(id);
+      if (section instanceof HTMLDetailsElement) {
+        section.open = true;
+        section.scrollIntoView({ block: "start" });
+      }
+    }
+    openLinkedSymptom();
+    window.addEventListener("hashchange", openLinkedSymptom);
+    return () => window.removeEventListener("hashchange", openLinkedSymptom);
+  }, []);
+
   const bySlug = useMemo(() => new Map(symptoms.map(symptom => [symptom.slug, symptom])), [symptoms]);
   const groups = useMemo(
     () => groupSymptomDirectory(symptoms.map(({ slug, label }) => ({ slug, label, href: `#symptom-${slug}`, count: 1 }))),
@@ -44,7 +59,7 @@ export default function ConsolidatedSymptoms({ symptoms }: { symptoms: readonly 
             const symptom = bySlug.get(entry.slug)!;
             const point = symptom.point;
             return (
-              <details key={symptom.slug} id={`symptom-${symptom.slug}`} className="atlas-disclosure">
+              <details key={symptom.slug} id={`symptom-${symptom.slug}`} className="atlas-disclosure atlas-target">
                 <summary>{symptom.label}<small>1穴</small></summary>
                 {URGENT_SYMPTOM_NOTES[symptom.slug] && (
                   <aside className="atlas-caution-priority" aria-label="受診を急ぐ症状">

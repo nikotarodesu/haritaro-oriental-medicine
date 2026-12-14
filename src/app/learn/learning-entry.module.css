@@ -12,63 +12,13 @@
   padding: 0;
   border: 0;
   background: transparent;
-}
-
-.options {
   display: grid;
-  gap: .65rem;
+  gap: .85rem;
 }
 
-@media (min-width: 40rem) {
-  .options {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-}
-
-.options .primaryOption {
-  border-color: color-mix(in srgb, var(--tokiwa-green) 38%, var(--border-washi));
-  background: var(--tokiwa-light);
-  color: var(--learn-ink);
-}
-
-.options .primaryOption:hover {
-  border-color: var(--tokiwa-green);
-  background: color-mix(in srgb, var(--tokiwa-light) 89%, var(--tokiwa-green));
-}
-
-.primaryOption :global(.learning-option-icon) {
-  background: var(--bg-card);
-  color: var(--learn-ink);
-}
-
-.options .secondaryOption {
-  grid-column: auto;
-  background: transparent;
-}
-
-.secondaryOption :global(.learning-option-icon),
-.articleIcon {
-  background: transparent;
-  color: var(--learn-ink);
-}
-
-.supplementaryOptions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0 1.25rem;
-  margin-block-start: .35rem;
-}
-
-.supplementaryOptions > a {
-  align-items: center;
-  min-height: 44px;
-  font-size: .9375rem;
-}
-
-.supplementaryOptions > a > svg {
-  width: 16px;
-  height: 16px;
-}
+.contents :global(.reader-contents) > summary { min-height: 3.5rem; }
+.contents :global(.reader-contents) > summary small { flex: none; color: var(--text-secondary); font-weight: 500; }
+.contents :global([id^="exercise-chapter-"]) { scroll-margin-top: 6rem; }
 
 .contents {
   display: grid;
@@ -86,38 +36,6 @@
   display: block;
 }
 
-.lectureOverview {
-  display: grid;
-  align-items: start;
-  gap: 1rem;
-}
-
-@media (max-width: 39.999rem) {
-  .lectureOverview :global(.lecture-index-description) {
-    display: -webkit-box;
-    -webkit-box-orient: vertical;
-    -webkit-line-clamp: 2;
-    overflow: hidden;
-  }
-}
-
-@media (min-width: 60rem) {
-  .lectureOverview {
-    grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
-    gap: clamp(1rem, 2.5vw, 2rem);
-  }
-}
-
-.diagramExample {
-  display: grid;
-  gap: .3rem;
-  justify-items: start;
-  width: min(100%, 42rem);
-  margin-inline: auto;
-}
-
-.diagramExample > figure { width: 100%; }
-
 .entry .articleCard {
   display: grid;
   grid-template-columns: auto minmax(0, 1fr) auto;
@@ -128,6 +46,7 @@
 }
 
 .articleIcon {
+  color: var(--learn-ink);
   display: grid;
   width: 2rem;
   height: 2rem;
@@ -146,3 +65,14 @@
   margin-block-start: 0;
 }
 
+@media (min-width: 58rem) {
+  .entry {
+    align-items: start;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: clamp(2rem, 5vw, 4.5rem);
+  }
+  .entry > :global([aria-labelledby="oriental-reading"]),
+  .resources { grid-column: 1 / -1; }
+  .entry :global(.learning-guide-intro .page-intro) { grid-template-columns: 1fr; margin-bottom: .25rem; }
+  .entry :global(.page-compact-art) { display: none; }
+}

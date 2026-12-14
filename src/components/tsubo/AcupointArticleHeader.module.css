@@ -6,7 +6,7 @@
 
 .spread {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 38%);
+  grid-template-columns: minmax(0, 1fr) minmax(0, 41%);
   grid-template-areas: "identity plate" "location plate";
   gap: .75rem clamp(1rem, 4vw, 3rem);
   align-items: start;
@@ -37,7 +37,7 @@
   content: "";
   position: absolute;
   z-index: -1;
-  width: min(100%, 15.5rem);
+  width: min(100%, 17rem);
   aspect-ratio: 1;
   border-radius: 50%;
   background: #eee7d5;
@@ -45,7 +45,7 @@
 
 :global(.dark) .plate::before { background: #645e4c; }
 
-.plate .drawing { width: min(100%, 15rem); }
+.plate .drawing { width: min(100%, 16.75rem); }
 
 .drawing:global(.point-pen-portrait) :global(.platform-hand-point) {
   width: clamp(.5rem, 5%, .8rem);
@@ -69,11 +69,12 @@
 
 @media (max-width: 32rem) {
   .spread {
-    grid-template-columns: minmax(0, 1fr) minmax(0, 40%);
+    grid-template-columns: minmax(0, 1fr) minmax(0, 46%);
     grid-template-areas: "identity identity" "location plate";
     gap: .5rem .75rem;
   }
   .spread .location { align-self: center; }
+  .landmarks { font-size: .875rem; gap: .2rem; }
 }
 
 @media print {

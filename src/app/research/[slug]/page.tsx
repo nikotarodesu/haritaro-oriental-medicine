@@ -83,14 +83,14 @@ export default async function ResearchDetailPage({ params }: Props) {
   return (
     <div className="page-layout page-layout--reading">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }} />
-      <PageBreadcrumb items={[
+      <PageBreadcrumb hideCurrent items={[
         { href: "/research", name: "研究アーカイブ" },
         { href: path, name: article.title },
       ]} />
 
       <PageIntro eyebrow={`研究アーカイブ・${article.symptomTags.join("・")}`} title={article.title} description={article.summary} art="reading" />
 
-      <dl className="mt-4 space-y-1 text-sm text-muted">
+      <dl className="mt-5 grid gap-2 border-y border-frame py-4 text-sm leading-relaxed text-muted [&_dt]:shrink-0 [&_dt]:w-20">
         <div className="flex gap-2">
           <dt className="font-semibold">研究の種類</dt>
           <dd>{article.design}（{article.population}）</dd>
@@ -105,12 +105,18 @@ export default async function ResearchDetailPage({ params }: Props) {
         </div>
       </dl>
 
-      <div className="mt-8 space-y-8">
+      <nav className="flex flex-wrap gap-x-5 border-b border-frame text-sm font-semibold" aria-label="研究記事の目次">
+        {[...sections, { id: "source", heading: "出典" }].map(({ id, heading }) => (
+          <a key={id} className="ui-text-link inline-flex min-h-11 items-center" href={`#${article.slug}-${id}`}>{heading}</a>
+        ))}
+      </nav>
+
+      <div className="mt-8 space-y-8 leading-loose [&_h2]:scroll-mt-28">
         {sections.map((section) => (
-          <section key={section.id} aria-labelledby={`${article.slug}-${section.id}`}>
+          <section key={section.id} className={section.id === "limitations" ? "border-l-4 border-[var(--amber-warm)] bg-panel p-4 sm:p-6" : section.id === "results" ? "border-l-4 border-[var(--tokiwa-green)] bg-panel p-4 sm:p-6" : undefined} aria-labelledby={`${article.slug}-${section.id}`}>
             <h2 id={`${article.slug}-${section.id}`} className="page-section-heading">{section.heading}</h2>
             {section.paragraphs.map((paragraph) => (
-              <p key={paragraph.slice(0, 24)} className="mt-2 leading-relaxed">{paragraph}</p>
+              <p key={paragraph.slice(0, 24)} className="mt-3 leading-[1.9] [overflow-wrap:anywhere]">{paragraph}</p>
             ))}
             {section.id === "about" && article.flow && (
               <div className="mt-4">
@@ -144,7 +150,7 @@ export default async function ResearchDetailPage({ params }: Props) {
 
         <section aria-labelledby={`${article.slug}-source`}>
           <h2 id={`${article.slug}-source`} className="page-section-heading">出典</h2>
-          <p className="mt-2 leading-relaxed">
+          <p className="mt-3 leading-[1.9] [overflow-wrap:anywhere]">
             {article.authors}. “{article.paperTitle}” {article.journal}, {article.year}.
           </p>
           <ul className="mt-2 space-y-1 text-sm">
@@ -178,11 +184,11 @@ export default async function ResearchDetailPage({ params }: Props) {
           <Link href={`/research/${newerArticle.slug}`} className="page-secondary-action">
             新しい記事：{newerArticle.title}<ArrowRight size={16} aria-hidden="true" />
           </Link>
-        ) : (
+        ) : olderArticle ? (
           <Link href="/research" className="page-secondary-action">
             研究アーカイブの一覧へ<ArrowRight size={16} aria-hidden="true" />
           </Link>
-        )}
+        ) : null}
       </nav>
       <AuthorSupervisorCard revisedAt={revisedAt} className="mt-10" />
       <ContentEndAd key={article.slug} />

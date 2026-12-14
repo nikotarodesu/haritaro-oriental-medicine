@@ -124,6 +124,8 @@ mocks.set('next/link', ({ href, children, ...props }) => {
   return React.createElement('a', { href, ...props }, children);
 });
 mocks.set('./learning-entry.module.css', {});
+mocks.set('@/contexts/CurriculumProgressContext', { useCurriculumProgress: () => ({ isMounted: false }) });
+mocks.set('@/utils/analytics', {});
 const Index = load('src/app/learn/page').default;
 const html = renderToStaticMarkup(React.createElement(Index));
 const readingIndex = html.split('id="reading-topics"')[1].split('id="exercise-topics"')[0];

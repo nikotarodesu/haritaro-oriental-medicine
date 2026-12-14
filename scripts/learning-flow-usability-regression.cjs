@@ -74,9 +74,9 @@ function readerHost() {
   const exerciseIndex = hub.find(node => node.props?.['aria-labelledby'] === 'exercise-topics');
   const miniCaseIndex = hub.find(node => node.props?.['aria-labelledby'] === 'mini-case-topics');
   assert(readingIndex?.type === 'section' && exerciseIndex?.type === 'section' && miniCaseIndex?.type === 'section');
-  assert(flatten(readingIndex).some(node => node.type === PublicIndex && node.props.series === 'reading' && node.props.linkSingleLectures));
+  assert(flatten(readingIndex).some(node => node.type === PublicIndex && node.props.series === 'reading' && !node.props.expandAll));
   const exerciseLinks = flatten(exerciseIndex).find(node => node.type === PublicIndex);
-  assert(exerciseLinks?.props.expandAll);
+  assert(exerciseLinks && !exerciseLinks.props.expandAll);
   assert.equal(JSON.stringify(exerciseLinks.props.excludeHrefs), JSON.stringify(readingUnits.map(unit => unit.href)), 'Reading lectures are not duplicated in the exercise index');
   const cases = flatten(miniCaseIndex).filter(node => node.type === MiniCase);
   assert.deepEqual(cases.map(node => node.props.seriesId), Object.keys(COURSE_MINI_CASES), 'Every short example keeps a stable hub entry');

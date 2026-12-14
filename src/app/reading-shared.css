@@ -95,3 +95,56 @@
   font-weight: 600;
   line-height: 1.55;
 }
+
+/* Shared course entry and four-part index on the cover and learning hub. */
+.reading-start {
+  display: flex;
+  align-items: center;
+  gap: .85rem;
+  padding: .8rem 1rem;
+  max-width: 36rem;
+  background: #23473c;
+  color: #fffdf6;
+  border-radius: .45rem;
+  line-height: 1.5;
+}
+.dark .reading-start { background: #cee7da; color: #142e26; }
+.reading-start:hover strong { text-decoration: underline; text-underline-offset: .22em; }
+.reading-start > svg { flex: none; }
+.reading-start > svg:last-child { margin-inline-start: auto; }
+.reading-start .learning-option-label { display: grid; color: inherit; }
+.reading-start .learning-option-label > span { font-size: .875rem; color: inherit; }
+.reading-chapters { border-top: 1px solid var(--border-washi); }
+.reading-chapters .reader-contents {
+  border: 0;
+  border-bottom: 1px solid var(--border-washi);
+  border-radius: 0;
+  background: transparent;
+}
+.reading-chapters .reader-contents > summary {
+  display: grid;
+  grid-template-columns: 1fr auto auto;
+  gap: .6rem;
+  padding: .85rem .25rem;
+  min-height: 3.6rem;
+  color: var(--text-sumi);
+}
+.reading-chapters small { font-size: .8125rem; color: var(--text-secondary); font-weight: 500; white-space: nowrap; }
+.reading-chapters .reader-contents > summary:hover,
+.reading-chapters .reader-contents[open] > summary { color: var(--accent-readable); background: var(--accent-soft); }
+.reading-chapters section { scroll-margin-top: calc(var(--site-header-height, 60px) + 1rem); }
+.reading-chapters .reader-contents li > a.lecture-index-link {
+  display: grid;
+  grid-template-columns: auto 1fr auto auto;
+  gap: clamp(.35rem, 1.6vw, .8rem);
+  padding: .8rem .25rem;
+  min-height: 3.25rem;
+}
+.reading-chapters .lecture-index-link:hover span { text-decoration: underline; text-underline-offset: .25em; }
+.reading-chapters .lecture-index-link small:first-child { min-width: 3.2em; }
+.reading-chapters :is(summary, a):focus-visible { outline: 2px solid var(--accent-readable); outline-offset: -2px; }
+@media (max-width: 23rem) {
+  .reading-chapters .reader-contents > summary { grid-template-columns: 1fr auto; gap: .1rem; }
+  .reading-chapters summary small { grid-row: 2; }
+  .reading-chapters summary svg { grid-area: 1 / 2 / 3; }
+}

@@ -39,7 +39,7 @@ export default function ResearchIndexClient({ articles, tags }: Props) {
           <li key={article.slug}>
             <Link
               href={`/research/${article.slug}`}
-              className="group flex h-full items-start justify-between gap-3 rounded-xl border border-frame px-4 py-3 focus-visible:outline-2 focus-visible:outline-offset-2"
+              className="group flex h-full items-start justify-between gap-3 rounded-lg border border-frame bg-panel px-4 py-5 hover:border-[var(--accent-readable)] sm:p-6 focus-visible:outline-2 focus-visible:outline-offset-2"
             >
               <span>
                 <span className="flex flex-wrap items-baseline gap-x-3 gap-y-1 text-xs text-muted">
@@ -47,8 +47,8 @@ export default function ResearchIndexClient({ articles, tags }: Props) {
                   <span>{article.design}</span>
                   <span>{article.symptomTags.join("・")}</span>
                 </span>
-                <span className="mt-1 block font-semibold text-ink">{article.title}</span>
-                <span className="mt-1 block text-sm leading-relaxed text-muted">{article.summary}</span>
+                <span className="mt-2 block font-serif text-xl font-semibold leading-relaxed text-ink group-hover:underline">{article.title}</span>
+                <span className="mt-2 block leading-[1.85] text-muted">{article.summary}</span>
               </span>
               <ArrowRight size={16} aria-hidden="true" className="mt-1 shrink-0 text-muted" />
             </Link>

@@ -2,6 +2,7 @@ import ContentEndAd from "@/components/ads/ContentEndAd";
 import AcupointAnatomy from "./AcupointAnatomy";
 import RegionalPointAnatomy from "./RegionalPointAnatomy";
 import { AcupointClassificationLinks, AcupointComparisonLink } from "./AcupointArticleLinks";
+import { atlasLocationWithoutUnitNote } from "@/data/tsubo/friendlyLocations";
 import AcupointArticleHeader from "./AcupointArticleHeader";
 import AcupointCautions from "./AcupointCautions";
 import AcupointLocationComparison from "./AcupointLocationComparison";
@@ -55,6 +56,9 @@ export default function AcupointAtlasArticle({ point, article, marker, meridianP
   const regionalSection = hasIndividualAnatomy ? undefined : getRegionalSection(point.codeLower);
   const locationNotes = article.expert.filter((paragraph) => paragraph !== whoLocationNotes[point.codeLower]);
   const { pointWarning, symptomWarning } = getAtlasSafetyNotices(article);
+  const summaryLocation = article.locationSummary ?? point.locationSimple;
+  const lead = atlasLocationWithoutUnitNote(point.locationSimple);
+  const additionalLocation = summaryLocation.startsWith(lead) ? summaryLocation.slice(lead.length).trim() : summaryLocation;
   const quickPress = article.selfCare[0] ?? ATLAS_SELF_CARE[point.codeLower]?.[0]?.instructions;
   const isMidline = point.meridianId === "governor-vessel" || point.meridianId === "conception-vessel";
   const hasPairs = hasPointPairs(point);
@@ -68,20 +72,22 @@ export default function AcupointAtlasArticle({ point, article, marker, meridianP
       <section className="point-quick-summary" aria-label="まずここだけ">
         <h2 className="point-quick-summary-title">まずここだけ</h2>
         <dl className="point-quick-summary-list">
-          <div>
-            <dt>場所</dt>
-            <dd>{article.locationSummary ?? point.locationSimple}</dd>
-          </div>
+          {additionalLocation && (
+            <div>
+              <dt>場所の補足</dt>
+              <dd>{additionalLocation}</dd>
+            </div>
+          )}
+          {(pointWarning || article.cautions[0]) && (
+            <div className="point-warning">
+              <dt>注意</dt>
+              <dd>{pointWarning ?? article.cautions[0]}</dd>
+            </div>
+          )}
           {quickPress && (
             <div>
               <dt>自分で押すとき</dt>
               <dd>{quickPress}</dd>
-            </div>
-          )}
-          {(pointWarning || article.cautions[0]) && (
-            <div>
-              <dt>注意</dt>
-              <dd>{pointWarning ?? article.cautions[0]}</dd>
             </div>
           )}
         </dl>

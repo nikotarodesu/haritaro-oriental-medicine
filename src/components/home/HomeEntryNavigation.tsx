@@ -7,23 +7,30 @@ export default function HomeEntryNavigation({ children }: { children: ReactNode 
 
   useEffect(() => {
     const state = window.history.state;
-    const saved = state?.homeKeyboardLink;
+    const saved = state?.homeEntry;
     if (!saved || !Number.isInteger(saved.index)) return;
     const link = home.current?.querySelectorAll<HTMLAnchorElement>("a[href]")[saved.index];
     const nextState = { ...state };
-    delete nextState.homeKeyboardLink;
+    delete nextState.homeEntry;
     window.history.replaceState(nextState, "");
-    if (link?.getAttribute("href") === saved.href && document.activeElement === document.body) {
-      link?.focus({ preventScroll: true });
-    }
+    if (!link || link.getAttribute("href") !== saved.href) return;
+    home.current?.querySelectorAll<HTMLInputElement>('input[type="radio"]').forEach(input => {
+      if (saved.mode === input.value || saved.point === input.value) input.checked = true;
+    });
+    const chapter = link.closest("details");
+    if (chapter) chapter.open = true;
+    if (saved.keyboard && document.activeElement === document.body) link.focus({ preventScroll: true });
   }, []);
 
   function rememberLink(event: MouseEvent<HTMLDivElement>) {
-    if (event.detail !== 0 || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
+    if (event.button !== 0 || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
     const link = event.target instanceof Element ? event.target.closest<HTMLAnchorElement>("a[href]") : null;
     if (link && link.origin === window.location.origin) {
       const index = Array.from(event.currentTarget.querySelectorAll("a[href]")).indexOf(link);
-      window.history.replaceState({ ...window.history.state, homeKeyboardLink: { index, href: link.getAttribute("href") } }, "");
+      const mode = event.currentTarget.querySelector<HTMLInputElement>('input[name="cover-mode"]:checked')?.value;
+      const point = event.currentTarget.querySelector<HTMLInputElement>('input[name="cover-point"]:checked')?.value;
+      const homeEntry = { index, href: link.getAttribute("href"), mode, point, keyboard: event.detail === 0 };
+      window.history.replaceState({ ...window.history.state, homeEntry }, "");
     }
   }
 

@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, type ReactNode } from "react";
+import { useRef, useState, type ReactNode } from "react";
 import Link from "next/link";
 import { ArrowRight, ChevronRight } from "lucide-react";
 import type { BodyPart } from "@/data/tsubo/types";
@@ -22,6 +22,7 @@ export default function BodyMapSvg({ choices, selectedBodyPart, showCounts, empt
   emptyResults?: ReactNode;
   onSelectBodyPart: (part: string) => void;
 }) {
+  const results = useRef<HTMLElement>(null);
   const [view, setView] = useState<View>("front");
   const [notice, setNotice] = useState("");
   const visibleView = selectedBodyPart === trunk.back ? "back" : selectedBodyPart === trunk.front ? "front" : view;
@@ -31,6 +32,12 @@ export default function BodyMapSvg({ choices, selectedBodyPart, showCounts, empt
     setView(name === trunk.back ? "back" : name === trunk.front ? "front" : visibleView);
     setNotice("");
     onSelectBodyPart(name);
+    requestAnimationFrame(() => {
+      const element = results.current;
+      if (element && element.getBoundingClientRect().bottom > window.innerHeight - 80) {
+        element.scrollIntoView({ block: "nearest" });
+      }
+    });
   }
 
   function changeView(next: View) {
@@ -86,9 +93,9 @@ export default function BodyMapSvg({ choices, selectedBodyPart, showCounts, empt
           ))}
         </div>
         {emptyResults ? (
-          <div className="tsubo-map-examples">{emptyResults}</div>
+          <section ref={results} className="tsubo-map-examples">{emptyResults}</section>
         ) : selected && (
-          <nav className="tsubo-map-examples" aria-label={`${selected.name}のツボ`}>
+          <nav ref={results} className="tsubo-map-examples" aria-label={`${selected.name}のツボ`}>
             <h3>{selected.name}の代表的なツボ</h3>
             <div className="tsubo-map-example-list">
               {selected.examples.map(point => (
