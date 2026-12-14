@@ -194,6 +194,7 @@
   place-items: center;
   isolation: isolate;
 }
+.cover-portraits:has([value="li4"]:checked) .cover-engraving > g { display: none; }
 .cover-engraving {
   grid-area: 1 / 1 / 3;
   width: 100%;
@@ -207,7 +208,7 @@
   }
   .cover-caption svg { transition: transform .2s; }
   .cover-portrait:is(:hover, :focus-visible) .cover-caption svg { transform: translateX(3px); }
-  .cover-art .platform-hand-point::after {
+  .cover-portrait:not([data-point="li4"]) .platform-hand-point::after {
     content: "";
     position: absolute;
     inset: -55%;
