@@ -424,6 +424,9 @@ export const PAGE_REVISIONS: Record<string, string> = {
   // /learn と /library には研究アーカイブへの入口リンクを追加した。
   '/research': '2026-12-13',
   '/research/chronic-cough-acupuncture-depth': '2026-12-13',
+  // 2026-12-14: 研究アーカイブ第2・3号（不眠の用量反応メタ回帰／急性胆嚢炎の陽陵泉パイロット試験）を掲載。
+  '/research/insomnia-acupuncture-dose-response': '2026-12-14',
+  '/research/acute-cholecystitis-gb34-pilot': '2026-12-14',
   ...Object.fromEntries(['/learn', '/library'].map(route => [route, '2026-12-13'])),
   ...Object.fromEntries(SYMPTOMS.map(({ id }) => ['/symptoms/' + id, '2026-12-14'])),
 };

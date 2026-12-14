@@ -8,6 +8,7 @@ import { ArrowLeft, ArrowRight } from "lucide-react";
 import { getResearchArticle, getResearchArticlesNewestFirst, RESEARCH_ARTICLES } from "@/data/researchData";
 import ContentEndAd from "@/components/ads/ContentEndAd";
 import AuthorSupervisorCard from "@/components/common/AuthorSupervisorCard";
+import DoseResponseFigure from "@/components/research/DoseResponseFigure";
 import NeedleDepthAnimation from "@/components/research/NeedleDepthAnimation";
 import ResearchFlowAnimation from "@/components/research/ResearchFlowAnimation";
 import PageBreadcrumb from "@/components/design/PageBreadcrumb";
@@ -129,7 +130,12 @@ export default async function ResearchDetailPage({ params }: Props) {
                 <DiagramPlayer><NeedleDepthAnimation figure={article.depthFigure} /></DiagramPlayer>
               </div>
             )}
-            {section.id === "about" && (
+            {section.id === "results" && article.doseFigure && (
+              <div className="mt-4">
+                <DoseResponseFigure figure={article.doseFigure} />
+              </div>
+            )}
+            {section.id === "about" && article.points.length > 0 && (
               <>
                 <h3 className="mt-4 font-semibold text-ink">使ったツボ</h3>
                 <ul className="mt-2 flex flex-wrap gap-2">
