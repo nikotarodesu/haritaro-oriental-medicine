@@ -1,5 +1,11 @@
 /* study-diagram.css から切り出した共有ルール（症状ガイド・奇経ページの study-diagram 図、診断ページの tally アニメーション、奇経の flow pulse）。読み物セグメントでは study-diagram.css 本体も併せて読み込まれる（同一宣言の複製で競合しない）。 */
 
+.study-diagram, .diagram-player {
+  --guide-green: #28594d;
+  --guide-rose: #934333;
+  --guide-ochre: #875024;
+}
+
 .study-diagram {
   container-type: inline-size;
   min-width: 0;
@@ -12,6 +18,12 @@
   font-size: .9375rem;
   line-height: 1.65;
   overflow-wrap: anywhere;
+}
+
+.dark .study-diagram, .dark .diagram-player {
+  --guide-green: #aed8ca;
+  --guide-rose: #f5b6a3;
+  --guide-ochre: #edc292;
 }
 
 .study-diagram > figcaption {
@@ -70,9 +82,12 @@
   margin-block-start: .25rem;
 }
 
+.kikei-flow-dot { animation: kikeiTravel 9s linear infinite; }
+@keyframes kikeiTravel { to { offset-distance: 100%; } }
 .kikei-flow-pulse { opacity: 0; animation: kikeiFlowPulse 9s linear infinite; }
 
-@media (prefers-reduced-motion: reduce) {
+@media (prefers-reduced-motion: reduce), print, (scripting: none) {
+.kikei-flow-dot { display: none; }
 .kikei-flow-pulse { animation: none; }
 }
 
@@ -96,8 +111,10 @@
 
 .tally-note { fill: var(--text-secondary); font-size: 10.5px; text-anchor: middle; }
 
-@media (prefers-reduced-motion: reduce) {
-.tally-chip, .tally-seg { animation: none; }
+@media (prefers-reduced-motion: reduce), print, (scripting: none) {
+  .tally-chip, .tally-seg { animation: none; }
+  .tally-seg { opacity: 1; }
+  .tally-tray-label { display: none; }
 }
 
 @keyframes kikeiFlowPulse { 0% { opacity: 0; } 6% { opacity: .9; } 22%, 100% { opacity: 0; } }
@@ -111,3 +128,33 @@
 @keyframes tallySegC { 0%, 44% { opacity: 0; } 45% { opacity: 1; } 78% { opacity: 1; } 80%, 100% { opacity: 0; } }
 
 @keyframes tallySegD { 0%, 60% { opacity: 0; } 61% { opacity: 1; } 78% { opacity: 1; } 80%, 100% { opacity: 0; } }
+
+.diagram-player { min-width: 0; }
+.diagram-controls {
+  display: grid;
+  grid-template-columns: 1fr 1fr .8fr;
+  margin: .85rem auto .35rem;
+  max-width: 22rem;
+  border-block: 1px solid var(--border-washi);
+  color: var(--accent-readable);
+}
+.diagram-controls button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: .25rem;
+  min-height: 44px;
+  padding: .35rem .125rem;
+  font: 600 .8125rem/1.4 var(--font-japanese-sans);
+  cursor: pointer;
+}
+.diagram-controls button + button { border-inline-start: 1px solid var(--border-washi); }
+.diagram-controls button:hover, .diagram-controls button:focus-visible { background: var(--bg-muted); }
+.diagram-controls button:focus-visible { outline: 2px solid currentColor; outline-offset: -2px; }
+.diagram-controls button[aria-pressed="true"] { background: var(--accent-readable); color: var(--bg-card); }
+.diagram-controls svg { width: 1rem; height: 1rem; flex: none; }
+.diagram-stage[data-visible="false"] *, .diagram-stage[data-paused="true"] * { animation-play-state: paused !important; }
+@media (prefers-reduced-motion: reduce), print, (scripting: none) {
+  .diagram-controls { display: none; }
+  .diagram-stage * { animation: none !important; }
+}

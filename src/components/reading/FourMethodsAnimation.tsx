@@ -27,14 +27,21 @@ export default function FourMethodsAnimation() {
         <rect
           key={method.name}
           x={method.x}
-          y="42"
+          y="10"
           width="68"
-          height="42"
+          height="70"
           rx="9"
           className="four-methods-card"
           style={{ animationName: method.cardAnim } as CSSProperties}
         />
       ))}
+      <g fill="none" stroke="var(--guide-green)" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+        <path d="M44 34q16-20 32 0-16 20-32 0Z" />
+        <circle cx="60" cy="34" r="5" />
+        <path d="M131 32c0-15 21-14 20-1-1 7-7 6-8 12-2 8-12 6-12 0m5-12c1-7 11-5 9 1-1 3-6 3-6 8" />
+        <path d="M210 22h20q5 0 5 5v10q0 5-5 5h-11l-8 6v-6q-6 0-6-5V27q0-5 5-5ZM212 29h16m-16 6h10" />
+        <path d="M291 35V24a3 3 0 0 1 6 0v7-10a3 3 0 0 1 6 0v10-8a3 3 0 0 1 6 0v10-5a3 3 0 0 1 6 0v8q0 6-6 12h-13l-11-12q-3-6 2-5Z" />
+      </g>
       {METHODS.map(method => (
         <text key={method.name} x={method.center} y="68" className="four-methods-name">{method.name}</text>
       ))}

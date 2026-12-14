@@ -277,16 +277,28 @@
 .meridian-flow-strip-caption { grid-area: 1 / 1; margin: 0; opacity: 0; }
 .meridian-flow-strip-caption-1 { animation: meridianStripCap1 8s linear infinite; }
 .meridian-flow-strip-caption-2 { animation: meridianStripCap2 8s linear infinite; }
-@keyframes meridianStripFlash { 0%, 10% { fill: var(--diagram-amber); } 16%, 100% { fill: var(--bg-card); } }
+@keyframes meridianStripFlash { 0%, 10% { fill: color-mix(in srgb, var(--diagram-amber) 30%, var(--bg-card)); } 16%, 100% { fill: var(--bg-card); } }
 @keyframes meridianStripMain { 0%, 44% { fill: var(--bg-card); } 50%, 92% { fill: var(--tokiwa-light); } 98%, 100% { fill: var(--bg-card); } }
 @keyframes meridianStripRing { 0%, 46% { transform: scale(.6); opacity: 0; } 56% { opacity: .8; } 78% { transform: scale(1.5); opacity: 0; } 84%, 100% { transform: scale(.6); opacity: 0; } }
-@keyframes meridianStripDot { 0%, 44% { opacity: 1; } 52%, 100% { opacity: 0; } }
+@keyframes meridianStripDot {
+  0% { transform: translateX(0); opacity: 1; }
+  45% { transform: translateX(var(--travel)); opacity: 1; }
+  50%, 100% { transform: translateX(var(--travel)); opacity: 0; }
+}
+.meridian-flow-strip-order { fill: var(--text-sumi); font-size: 13px; font-weight: 600; text-anchor: middle; }
+.meridian-flow-strip-diagram .meridian-flow-strip-code,
+.meridian-flow-strip-diagram .meridian-flow-strip-direction { font-size: 13px; }
+.meridian-flow-strip-diagram .meridian-flow-strip-name { font-size: 14px; }
+@media (prefers-reduced-motion: no-preference) {
+  .tsubo-map-figure [data-region] { transition: fill .18s, fill-opacity .18s; }
+  .atlas-comparison-marker circle { transition: fill .18s; }
+}
 @keyframes meridianStripCap1 { 0%, 42% { opacity: 1; } 47%, 100% { opacity: 0; } }
 @keyframes meridianStripCap2 { 0%, 42% { opacity: 0; } 47%, 94% { opacity: 1; } 99%, 100% { opacity: 0; } }
 @media (max-width: 40rem) {
   .meridian-flow-strip { padding: 20px 0; }
 }
-@media (prefers-reduced-motion: reduce) {
+@media (prefers-reduced-motion: reduce), print, (scripting: none) {
   .meridian-flow-strip-dot { display: none; }
   .meridian-flow-strip-point--before, .meridian-flow-strip-point--current, .meridian-flow-strip-ring, .meridian-flow-strip-caption { animation: none; }
   .meridian-flow-strip-point--current { fill: var(--tokiwa-light); }

@@ -1,3 +1,4 @@
+import DiagramPlayer from "@/components/design/DiagramPlayer";
 import { pageSocialMetadata, SITE_AUTHOR, SITE_ORIGIN } from "@/config/seo";
 import { PAGE_REVISIONS } from "@/config/contentUpdates";
 import Link from "next/link";
@@ -120,12 +121,12 @@ export default async function ResearchDetailPage({ params }: Props) {
             ))}
             {section.id === "about" && article.flow && (
               <div className="mt-4">
-                <ResearchFlowAnimation flow={article.flow} />
+                <DiagramPlayer><ResearchFlowAnimation flow={article.flow} /></DiagramPlayer>
               </div>
             )}
             {section.id === "about" && article.depthFigure && (
               <div className="mt-4">
-                <NeedleDepthAnimation figure={article.depthFigure} />
+                <DiagramPlayer><NeedleDepthAnimation figure={article.depthFigure} /></DiagramPlayer>
               </div>
             )}
             {section.id === "about" && (

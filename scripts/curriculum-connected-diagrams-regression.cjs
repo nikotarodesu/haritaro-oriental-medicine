@@ -21,7 +21,7 @@ const cases = [
   },
   {
     file: 'src/components/pathomechanism/PathomechanismPathogenInvasion.tsx',
-    diagram: 'pathomechanism-pathogen-invasion', lecture: 'lecture-pathomechanism-7',
+    diagram: 'pathomechanism-pathogen-invasion', hasPlayer: true, lecture: 'lecture-pathomechanism-7',
     buttons: 3, caption: '必ずこの順に進む悪化段階ではありません',
     forbidden: /葛根湯|麻黄湯|小柴胡湯|防壁.*突破|器質化|自律神経.*プログラム/,
     required: ['記録する事実', 'まだ分からないこと', '六つの分類', '表・半表半裏・裏への振り分け'],
@@ -99,9 +99,17 @@ for (const item of cases) {
   assert(defaultHtml.startsWith('<figure'), `${item.diagram}: actual figure HTML`);
   assert(defaultHtml.includes('<figcaption') && defaultHtml.includes(item.caption), `${item.diagram}: visible scope caption`);
   for (const text of item.required) assert(defaultHtml.includes(text), `${item.diagram}: ${text}`);
-  assert.equal((defaultHtml.match(/<button\b/g) ?? []).length, item.buttons);
-  assert.equal((defaultHtml.match(/aria-pressed="true"/g) ?? []).length, 1);
-  assert.equal((defaultHtml.match(/aria-pressed="false"/g) ?? []).length, item.buttons - 1);
+  const playback = defaultHtml.match(/<div class="diagram-controls"[^>]*>[\s\S]*?<\/div>/g) ?? [];
+  assert.equal(playback.length, item.hasPlayer ? 1 : 0);
+  if (item.hasPlayer) {
+    assert.equal(playback[0].match(/<button\b/g)?.length, 3);
+    for (const label of ['一時停止', '最初から', '0.5倍速']) assert(playback[0].includes(label));
+    assert.equal(playback[0].match(/aria-pressed="false"/g)?.length, 1);
+  }
+  const teachingPanel = item.hasPlayer ? defaultHtml.replace(playback[0], '') : defaultHtml;
+  assert.equal((teachingPanel.match(/<button\b/g) ?? []).length, item.buttons);
+  assert.equal((teachingPanel.match(/aria-pressed="true"/g) ?? []).length, 1);
+  assert.equal((teachingPanel.match(/aria-pressed="false"/g) ?? []).length, item.buttons - 1);
 
   // Exercise each component's real native button handlers and every conditional panel.
   // Only hook storage is replaced; component logic and rendered markup are unchanged.

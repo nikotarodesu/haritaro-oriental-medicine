@@ -1203,7 +1203,7 @@
 @keyframes cunTickC { 0%, 69% { opacity: 0; } 70%, 89% { opacity: 1; } 90%, 100% { opacity: 0; } }
 @keyframes cunTickD { 0%, 81% { opacity: 0; } 82%, 89% { opacity: 1; } 90%, 100% { opacity: 0; } }
 @keyframes cunMeasureBracket { 0%, 81% { opacity: 0; } 84%, 89% { opacity: 1; } 90%, 100% { opacity: 0; } }
-@media (prefers-reduced-motion: reduce) {
+@media (prefers-reduced-motion: reduce), print, (scripting: none) {
   .cun-measure-fingers, .cun-measure-tick, .cun-measure-count, .cun-measure-bracket { animation: none; }
   .cun-measure-tick, .cun-measure-count, .cun-measure-bracket { opacity: 1; }
   .cun-measure-fingers { transform: translateX(210px); }

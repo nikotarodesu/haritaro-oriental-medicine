@@ -1,3 +1,5 @@
+import type { CSSProperties } from "react";
+
 const MERIDIANS = [
   { short: "肺", name: "肺経", group: "手太陰", x: 180, y: 34 },
   { short: "大腸", name: "大腸経", group: "手陽明", x: 243, y: 51 },
@@ -26,22 +28,28 @@ export default function MeridianFlowAnimation() {
         <title id="meridian-flow-svg-title">十二経脈の流注</title>
         <desc id="meridian-flow-svg-desc">肺経から始めて、大腸経、胃経、脾経、心経、小腸経、膀胱経、腎経、心包経、三焦経、胆経、肝経の順に巡り、肺経に戻る環状のアニメーションです。</desc>
         <circle cx="180" cy="160" r="126" className="meridian-flow-ring" />
+        <circle cx="180" cy="160" r="94" className="meridian-flow-track" />
+        <g className="meridian-flow-pointer">
+          <path d="M139 75.45A94 94 0 0 1 180 66" fill="none" stroke="var(--guide-ochre)" strokeWidth="2" strokeLinecap="round" />
+          <circle cx="180" cy="66" r="5" className="meridian-flow-dot" />
+        </g>
         {MERIDIANS.map((meridian, index) => (
-          <g key={meridian.name}>
-            <circle cx={meridian.x} cy={meridian.y} r="17" className="meridian-flow-node" style={{ animationDelay: `${index}s` }} />
-            <text x={meridian.x} y={meridian.y + 3.5} className="meridian-flow-node-label" style={{ animationDelay: `${index}s` }}>{meridian.short}</text>
+          <g key={meridian.name} style={{ "--step": `${index}s` } as CSSProperties}>
+            <path d="M209 34l6 4-7 2" transform={`rotate(${30 * index} 180 160)`} className="meridian-flow-arrow" />
+            <circle cx={meridian.x} cy={meridian.y} r="21" className="meridian-flow-node" />
+            <text x={meridian.x} y={meridian.y + 5} className="meridian-flow-node-label">{meridian.short}</text>
+            <g className="meridian-flow-current">
+              <text x="180" y="156" className="meridian-flow-group">{meridian.group}</text>
+              <text x="180" y="188" className="meridian-flow-name">{meridian.name}</text>
+            </g>
           </g>
         ))}
-        <circle r="6" className="meridian-flow-dot">
-          <animateMotion dur="12s" repeatCount="indefinite" path="M180,34 a126,126 0 1,1 -0.01,0" />
-        </circle>
-        <text x="180" y="154" className="meridian-flow-center">気血の巡り</text>
-        <text x="180" y="174" className="meridian-flow-center">（流注）</text>
+        <text x="180" y="123" className="meridian-flow-center">十二経脈の流注</text>
       </svg>
       <div className="meridian-flow-captions" aria-hidden="true">
         {MERIDIANS.map((meridian, index) => (
           <p key={meridian.name} className="meridian-flow-caption" style={{ animationDelay: `${index}s` }}>
-            いまの流れ：<strong>{meridian.name}</strong>（{meridian.group}）{index === MERIDIANS.length - 1 ? " → 肺経へ戻る" : ""}
+            {index + 1}. <strong>{meridian.name}</strong>（{meridian.group}）{index === MERIDIANS.length - 1 ? " → 肺経へ戻る" : ""}
           </p>
         ))}
       </div>

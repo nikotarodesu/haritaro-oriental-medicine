@@ -29,6 +29,14 @@
   stroke: #006b5a !important; stroke-width: var(--landmark-highlight-width) !important;
   paint-order: stroke fill;
 }
+@media (prefers-reduced-motion: no-preference) {
+  .viewer svg [data-landmark-structure], .viewer svg :global(.atlas-landmark-leader) {
+    transition: stroke .2s, stroke-width .2s;
+  }
+  .viewer svg :global(.atlas-landmark-badge), .viewer svg :global(.atlas-landmark-number) {
+    transition: fill .2s;
+  }
+}
 @media print {
   .viewer, :global(.dark) .viewer { --selected-label: #16483e; --label-halo: white; }
   .controls { display: none; }

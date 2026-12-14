@@ -37,7 +37,12 @@ export default function MovementDirectionsAnimation() {
           </marker>
         </defs>
         <rect x="100" y="70" width="160" height="150" rx="16" className="mv-body" />
-        <text x="180" y="97" className="mv-body-label">体の内側</text>
+        <text x="180" y="153" className="mv-body-label">体の内側</text>
+        {LABELS.map(label => (
+          <circle key={label.text} cx={label.x} cy={label.y - 6} r="18"
+            stroke={label.tone === "green" ? "var(--guide-green)" : "var(--guide-ochre)"}
+            strokeOpacity=".65" strokeWidth="1.5" fill="var(--bg-card)" />
+        ))}
         {ARROWS.map(item => (
           <path key={item.d} d={item.d} className="mv-base" markerEnd="url(#mv-arrow-base)" />
         ))}

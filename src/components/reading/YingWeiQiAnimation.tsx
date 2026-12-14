@@ -28,25 +28,19 @@ export default function YingWeiQiAnimation() {
           <text x="180" y="66" className="yingwei-moon-label">夜</text>
         </g>
         <ellipse cx="180" cy="180" rx="150" ry="102" className="yingwei-body" />
-        <text x="314" y="120" className="yingwei-side-label">体表</text>
+        <text x="315" y="110" className="yingwei-side-label">体表</text>
         <ellipse cx="180" cy="180" rx="76" ry="54" className="yingwei-vessel" />
-        <text x="180" y="248" className="yingwei-vessel-label">脈</text>
+        <text x="180" y="257" className="yingwei-vessel-label">脈</text>
         <path d="M286 128 L232 152" className="yingwei-in" />
-        <circle r="6" className="yingwei-ying-dot">
-          <animateMotion dur="6s" repeatCount="indefinite" path="M104,180 a76,54 0 1,0 152,0 a76,54 0 1,0 -152,0" />
-        </circle>
-        <text x="92" y="148" className="yingwei-ying-label">営気</text>
+        <circle r="6" className="yingwei-ying-dot" />
+        <text x="180" y="185" className="yingwei-ying-label">営気</text>
         <g className="yingwei-day">
-          <circle r="6.5" className="yingwei-wei-dot">
-            <animateMotion dur="12s" repeatCount="indefinite" path="M42,180 a138,94 0 1,0 276,0 a138,94 0 1,0 -276,0" />
-          </circle>
+          <circle r="6.5" className="yingwei-wei-dot" />
         </g>
         <g className="yingwei-night-dot">
-          <circle r="6.5" className="yingwei-wei-dot">
-            <animateMotion dur="8s" repeatCount="indefinite" path="M132,180 a48,34 0 1,0 96,0 a48,34 0 1,0 -96,0" />
-          </circle>
+          <circle r="6.5" className="yingwei-wei-dot" />
         </g>
-        <text x="48" y="96" className="yingwei-wei-label">衛気</text>
+        <text x="40" y="101" className="yingwei-wei-label">衛気</text>
       </svg>
       <div className="yingwei-captions" aria-hidden="true">
         {CAPTIONS.map((caption, index) => (

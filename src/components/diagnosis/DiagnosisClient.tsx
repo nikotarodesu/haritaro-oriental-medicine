@@ -1,5 +1,6 @@
 "use client";
 
+import DiagramPlayer from "@/components/design/DiagramPlayer";
 import { useState, useRef, useEffect, type ReactNode } from "react";
 import Link from "next/link";
 import { PATTERN_AGREEMENT_HREF } from "@/config/acupunctureLearning";
@@ -480,7 +481,7 @@ ${DIAGNOSIS_QUESTIONS.map(question => `${question.text}：${statusLabels[questio
             </dl>
           </div>
 
-          <DiagnosisTallyAnimation />
+          <DiagramPlayer><DiagnosisTallyAnimation /></DiagramPlayer>
 
           {/* 設問一覧 */}
           <div className="bg-snow  p-3.5 sm:p-9 rounded-2xl sm:rounded-3xl border border-linen  shadow-sm space-y-4 sm:space-y-6 transition-colors">

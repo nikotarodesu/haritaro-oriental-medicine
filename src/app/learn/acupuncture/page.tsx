@@ -1,3 +1,4 @@
+import DiagramPlayer from "@/components/design/DiagramPlayer";
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
 import Link from "next/link";
@@ -157,7 +158,7 @@ export default function AcupunctureGuidePage() {
               <p>Jタイプの3番には、40 mmのほかにも鍼体が30・50・60 mmのものがあります。鍼灸師は施術する部位や目的に応じて、太さと長さを選びます。</p>
               <p>滅菌済みの単回使用品で、鍼と鍼管が1本ずつ組になって包装されています。</p>
               <figure>
-                <NeedleInsertionAnimation />
+                <DiagramPlayer><NeedleInsertionAnimation /></DiagramPlayer>
                 <figcaption>鍼管を使った刺入の流れです。皮膚の層と深さは模式図で、実際とは異なります。</figcaption>
               </figure>
               <div className="acupuncture-inline-links">
@@ -185,7 +186,7 @@ export default function AcupunctureGuidePage() {
               </dl>
               <p>煙が見えなくなったあとも熱は残ります。感じる熱さは人や部位で変わり、台座灸でもやけどや水ぶくれが起こることがあります。</p>
               <figure>
-                <PedestalMoxaAnimation />
+                <DiagramPlayer><PedestalMoxaAnimation /></DiagramPlayer>
                 <figcaption>台座灸の流れです。燃える速さと熱の伝わり方は模式図で、実際とは異なります。</figcaption>
               </figure>
               <p className="acupuncture-section-sources">

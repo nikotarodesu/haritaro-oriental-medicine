@@ -232,7 +232,7 @@
 @keyframes insertionStep2 { 0%, 24% { opacity: 0; } 29%, 44% { opacity: 1; } 49%, 100% { opacity: 0; } }
 @keyframes insertionStep3 { 0%, 44% { opacity: 0; } 49%, 59% { opacity: 1; } 64%, 100% { opacity: 0; } }
 @keyframes insertionStep4 { 0%, 59% { opacity: 0; } 64%, 93% { opacity: 1; } 98%, 100% { opacity: 0; } }
-@media (prefers-reduced-motion: reduce) {
+@media (prefers-reduced-motion: reduce), print, (scripting: none) {
   .insertion-assembly, .insertion-needle, .insertion-tube, .insertion-finger, .insertion-impact, .insertion-ring, .insertion-step { animation: none; }
   .insertion-needle { transform: translateY(31px); }
   .insertion-tube, .insertion-finger, .insertion-impact, .insertion-ring { display: none; }
@@ -315,7 +315,7 @@
 @keyframes moxaStep3 { 0%, 29% { opacity: 0; } 34%, 57% { opacity: 1; } 62%, 100% { opacity: 0; } }
 @keyframes moxaStep4 { 0%, 57% { opacity: 0; } 62%, 73% { opacity: 1; } 78%, 100% { opacity: 0; } }
 @keyframes moxaStep5 { 0%, 73% { opacity: 0; } 78%, 94% { opacity: 1; } 99%, 100% { opacity: 0; } }
-@media (prefers-reduced-motion: reduce) {
+@media (prefers-reduced-motion: reduce), print, (scripting: none) {
   .moxa-anim-assembly, .moxa-anim-roll, .moxa-anim-ember, .moxa-anim-glow, .moxa-anim-smoke, .moxa-anim-heat, .moxa-anim-warm, .moxa-anim-skinglow, .moxa-anim-step { animation: none; }
   .moxa-anim-smoke, .moxa-anim-glow, .moxa-anim-skinglow { display: none; }
   .moxa-anim-steps { min-height: 0; }

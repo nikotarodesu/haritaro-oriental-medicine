@@ -30,6 +30,16 @@ export default function TripleBurnerAnimation() {
         <desc id="tb-anim-svg-desc">取り込んだ水分が上焦で霧のように広がり、中焦を通って、下焦で分けられ、不要な分が外へ出るアニメーションです。</desc>
         <rect x="105" y="34" width="150" height="238" rx="26" className="tb-body" />
         <path d="M105 114 H255 M105 194 H255" className="tb-divider" />
+        <g className="tb-etch" fill="none" strokeLinecap="round" strokeLinejoin="round">
+          <path d="M137 73h33a7 7 0 1 0-7-7M192 81h26a5 5 0 1 0-5-5M147 87h24m16-30h27" />
+          <path d="M121 151q10-7 20 0t20 0t20 0t20 0t20 0t18 0m-110 9q9-6 17 0t17 0t17 0t17 0t17 0t17 0m-84 9q8-5 16 0t16 0t16 0t16 0" />
+          <path d="M128 210c0 31 38 14 38 49m-28-49c0 21 36 12 36 49m58-49c0 31-38 14-38 49m28-49c0 21-36 12-36 49" />
+        </g>
+        <g className="tb-hint">
+          <text x="87" y="80">霧</text>
+          <text x="87" y="160">浸す</text>
+          <text x="87" y="240">水の通り道</text>
+        </g>
         <text x="272" y="80" className="tb-zone-label">上焦</text>
         <text x="272" y="160" className="tb-zone-label">中焦</text>
         <text x="272" y="240" className="tb-zone-label">下焦</text>

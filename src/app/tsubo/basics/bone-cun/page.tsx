@@ -1,3 +1,4 @@
+import DiagramPlayer from "@/components/design/DiagramPlayer";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { BoneCunExampleFigure, FingerCunFigure } from "@/components/tsubo/CunGuideFigures";
@@ -154,7 +155,7 @@ export default function BoneCunPage() {
           </div>
         </dl>
         <figure className="cun-example">
-          <FingerCunMeasureAnimation />
+          <DiagramPlayer><FingerCunMeasureAnimation /></DiagramPlayer>
           <figcaption>四指寸（3寸）を進めていくと、前腕の12寸を4回で測り切ります。</figcaption>
         </figure>
         <p className="cun-example-note">0.1指寸は、1指寸を10等分したうちの一区切りです。<Link href="/tsubo/li1#acupoint-who-location" className="cun-guide-link">商陽（LI1）</Link>では、爪の角からの距離に使います。</p>
