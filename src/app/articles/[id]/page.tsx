@@ -1,4 +1,4 @@
-import { SITE_AUTHOR, SITE_NAME, SITE_ORIGIN } from "@/config/seo";
+import { SITE_AUTHOR, SITE_AUTHOR_PROFILE_PATH, SITE_NAME, SITE_ORIGIN } from "@/config/seo";
 import { Metadata } from "next";
 import { notFound } from "next/navigation";
 import Link from "next/link";
@@ -87,6 +87,7 @@ export default async function ArticleDetailPage({ params }: Props) {
   }
 
   const article = ARTICLES[articleIndex];
+  const isSiteAuthor = article.author.name === SITE_AUTHOR.name;
   const previousArticle = ARTICLES[articleIndex - 1];
   const nextArticle = ARTICLES[articleIndex + 1];
   const readingGuide = ARTICLE_READING_GUIDES[article.id];
@@ -130,7 +131,7 @@ export default async function ArticleDetailPage({ params }: Props) {
         "dateModified": article.updatedAt || article.publishedAt,
         "image": `https://www.haritaro.jp/articles/${article.id}/opengraph-image`,
         "inLanguage": "ja",
-        "author": article.author.name === SITE_AUTHOR.name ? SITE_AUTHOR : { "@type": "Person", name: article.author.name, jobTitle: article.author.role },
+        "author": isSiteAuthor ? SITE_AUTHOR : { "@type": "Person", name: article.author.name, jobTitle: article.author.role },
         "publisher": { "@id": SITE_ORIGIN + "/#organization" },
         "citation": resolvedReferences
           .filter(ref => ref.url && ref.bibliographyStatus === "matched" && ref.claimsStatus !== "do-not-use")
@@ -191,7 +192,10 @@ export default async function ArticleDetailPage({ params }: Props) {
             <p className="reader-lead"><InlineTextRenderer text={article.summary} /></p>
 
             <div className="article-byline">
-              <span className="font-semibold">{article.author.name}（{article.author.role}）</span>
+              <span className="font-semibold">
+                {isSiteAuthor ? <Link href={SITE_AUTHOR_PROFILE_PATH} className="ui-text-link">{article.author.name}</Link> : article.author.name}
+                （{article.author.role}）
+              </span>
               <span>{article.updatedAt ? "更新" : "公開"} <time dateTime={article.updatedAt || article.publishedAt}>{article.updatedAt || article.publishedAt}</time></span>
             </div>
             <details className="reference-disclosure article-information">

@@ -19,6 +19,7 @@ import { getSymptomStudies } from '@/data/tsubo/atlas/evidence';
 import { ARTICLES } from '@/data/articleData';
 import { CLINICAL_CASES } from '@/data/clinicalCasesData';
 import { getPublicLectureArticle } from '@/data/publicLectures';
+import { readingPartHref } from '@/data/publicLectures/readingUnitCatalog';
 import { pageSocialMetadata } from '@/config/seo';
 import { ACUPUNCTURE_GUIDE, MOXIBUSTION_KNEE_RESEARCH_HREF, SYMPTOM_RESEARCH_LINKS } from '@/config/acupunctureLearning';
 import { getResearchArticlesMatchingSymptom } from '@/data/researchData';
@@ -88,20 +89,20 @@ export default async function SymptomGuidePage({ params }: Props) {
         </div>
         <span className="atlas-guide-icon atlas-guide-icon--heading"><SymptomIcon id={guide.id} className="h-10 w-10" /></span>
       </header>
-      {acupoints.length > 0 && (
-        <section className="symptoms-first-point" aria-label="まず確認するツボ">
-          <p>ツボから知りたい人へ。教材に出てくるツボは{acupoints.length}つあります。迷ったら、まず<strong>{acupoints[0].name}</strong>の場所から確認してください。</p>
-          <div className="symptoms-first-point-actions">
-            <Link href={`/tsubo/${acupoints[0].codeLower}`} className="symptoms-first-point-link">{acupoints[0].name}の場所と押し方を見る</Link>
-            <a href="#acupoints" className="symptoms-first-point-sub">この症状のツボ一覧へ</a>
-          </div>
-        </section>
-      )}
       <section id="safety" className="atlas-safety atlas-target" aria-labelledby="safety-heading">
         <h2 id="safety-heading"><ShieldCheck size={18} aria-hidden="true" />受診の目安</h2>
         {safety && <p>{safety.message}</p>}
         {content.safetyNote && <p>{content.safetyNote}</p>}
       </section>
+      {acupoints.length > 0 && (
+        <section className="symptoms-first-point" aria-label="教材に出てくるツボへの案内">
+          <p>この教材に出てくる{acupoints.length}つのツボを、図鑑で確認できます。</p>
+          <div className="symptoms-first-point-actions">
+            <Link href={`/tsubo/${acupoints[0].codeLower}#acupoint-diagram`} className="symptoms-first-point-link">{acupoints[0].name}の位置図を見る</Link>
+            <a href="#acupoints" className="symptoms-first-point-sub">教材のツボ一覧へ</a>
+          </div>
+        </section>
+      )}
       <nav aria-labelledby="symptoms-contents-heading" className="symptoms-contents">
         <h2 id="symptoms-contents-heading">目次</h2>
         <ul className="atlas-section-nav">
@@ -189,7 +190,7 @@ export default async function SymptomGuidePage({ params }: Props) {
       <section id="learning" className={sectionClass}>
         <h2 className="atlas-section-title">関連記事・教材</h2>
         <ul className="symptoms-reading-list">
-          {lectureId && lecture && <li><Link href={`/curriculum/${lectureId}`} className={linkClass}>{lecture.title}</Link></li>}
+          {lectureId && lecture && <li><Link href={readingPartHref(lectureId)} className={linkClass}>{lecture.title}</Link></li>}
           {article && <li><Link href={`/articles/${article.id}`} className={linkClass}>{article.title}</Link></li>}
           {clinicalCase && <li><Link href={`/cases/${clinicalCase.id}`} className={linkClass}>{clinicalCase.title}（架空症例）</Link><p className="text-sm">症例の答えを自分の症状の診断や施術の指示に置き換えないでください。</p></li>}
           {resources?.clinicalSlug && <li><Link href={`/clinical/symptoms/${resources.clinicalSlug}`} className={linkClass}>{guide.title}の問診・再評価を学ぶ（鍼灸学生・鍼灸師向け）</Link></li>}
@@ -218,9 +219,8 @@ export default async function SymptomGuidePage({ params }: Props) {
       <details className="atlas-disclosure atlas-guide-scope">
         <summary>このガイドで確認できること</summary>
         <p>{SYMPTOM_GUIDANCE_SCOPE}</p>
-        <p><time dateTime={revision}>{revision}</time> 更新</p>
       </details>
-      <AuthorSupervisorCard />
+      <AuthorSupervisorCard revisedAt={revision} />
       <Link href={`/contact?source=${encodeURIComponent(symptomGuidePath(guide))}`} className={linkClass}>内容の誤りや出典について連絡する</Link>
       <ContentEndAd key={slug} />
     </article>

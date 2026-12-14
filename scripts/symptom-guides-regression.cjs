@@ -19,7 +19,7 @@ function load(candidate) {
   cache.set(file, exports);
   const js = ts.transpileModule(fs.readFileSync(file, 'utf8'), { compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2022, jsx: ts.JsxEmit.ReactJSX, esModuleInterop: true } }).outputText;
   const localRequire = id => {
-    if (id === 'next/link') return { __esModule: true, default: ({ href, children, prefetch, ...props }) => React.createElement('a', { href, ...props }, children) };
+    if (id === 'next/link') return { __esModule: true, default: ({ href, children, ...props }) => { delete props.prefetch; return React.createElement('a', { href, ...props }, children); } };
     if (id === 'next/navigation') return { notFound: () => { throw new Error('NEXT_HTTP_ERROR_FALLBACK;404'); } };
     if (id.startsWith('@/')) return load('src/' + id.slice(2));
     if (id.startsWith('.')) return load(path.resolve(path.dirname(file), id));
@@ -73,6 +73,8 @@ async function main() {
   const { ARTICLES } = load('src/data/articleData');
   const { CURRICULUM_DATA } = load('src/data/curriculumData');
   const { getPublicLectureArticle } = load('src/data/publicLectures');
+  const { readingPartHref } = load('src/data/publicLectures/readingUnitCatalog');
+  const { CLINICAL_COMPLAINTS } = load('src/data/clinicalWorkflow');
   const { CLINICAL_CASES } = load('src/data/clinicalCasesData');
   const { ACUPOINTS_MASTER } = load('src/data/tsubo/acupointsMaster');
   const { ATLAS_STUDIES, getAcupointStudies, getAtlasStudyPoint, getStudyPointRole, getSymptomStudies } = load('src/data/tsubo/atlas/evidence');
@@ -190,6 +192,7 @@ async function main() {
     assert(content.dailyLife.length > 0 && content.dailyLife.every(({ title, body }) => html.includes(title) && html.includes(body)), `${guide.id}: daily advice appears in initial HTML`);
     assert(content.observations.length >= 3 && content.observations.every(item => html.includes(item)), `${guide.id}: practical details for the visit appear in initial HTML`);
     assert(safety && html.includes(safety.message), `${guide.id}: safety message appears before any interaction`);
+    assert(html.indexOf('id="safety"') < html.indexOf('aria-label="教材に出てくるツボへの案内"'), `${guide.id}: visit guidance precedes the first atlas shortcut`);
     const guideOrder = [safety.message, '受診時に伝えることへ', 'id="recording"', 'id="daily-life"', 'id="traditional"', 'id="acupoints"'].map(marker => html.indexOf(marker));
     assert(guideOrder.every((position, index) => position >= 0 && (index === 0 || position > guideOrder[index - 1])), `${guide.id}: triage and recording precede daily advice and study examples`);
     assert(html.includes('id="guide-points-heading" class="atlas-section-title">教材に出てくるツボ') && html.includes('図鑑で位置と安全上の注意を確認できます。'), `${guide.id}: readers see the educational context and can find safety information before choosing a point`);
@@ -214,7 +217,7 @@ async function main() {
     for (const source of content.dailyLifeSources || []) assert(sources.some(candidate => candidate.url === source.url && candidate.scope.includes('日常の工夫') && candidate.section.includes(source.section)) && html.includes(source.url), `${guide.id}: the daily advice scope and section are cited`);
     for (const code of guide.recommendedTsuboIds) assert(ACUPOINTS_MASTER.some(point => point.codeLower === code) && html.includes(`href="/tsubo/${code}"`), `${guide.id}: live acupoint link ${code}`);
     assert(lectureIds.has(resources.lectureId), `${guide.id}: existing related lesson`);
-    assert(html.includes(`href="/curriculum/${resources.lectureId}"`), `${guide.id}: related lesson remains linked`);
+    assert(html.includes(`href="${readingPartHref(resources.lectureId)}"`), `${guide.id}: link to the current lesson and its relevant section`);
     const lecture = getPublicLectureArticle(resources.lectureId);
     assert(lecture && html.includes(renderToStaticMarkup(React.createElement(React.Fragment, null, lecture.title))), `${guide.id}: link title matches the revised article`);
     // 監修状況の開示は /editorial-policy に集約済み（2026-12-04 の文言整理）。
@@ -251,6 +254,15 @@ async function main() {
   await assert.rejects(route.generateMetadata({ params: invalidParams }), /404/, 'Unknown metadata returns a 404');
   assert.equal((indexHtml.match(/application\/ld\+json/g) || []).length, 1, 'Index does not inherit a duplicated guide schema');
   assert(!JSON.stringify(indexSchema).includes('possibleTreatment'), 'Index is a guide collection, not a treatment catalogue');
+  const clinicalRoute = load('src/app/clinical/symptoms/[slug]/page');
+  for (const { slug } of CLINICAL_COMPLAINTS) {
+    const html = renderToStaticMarkup(await clinicalRoute.default({ params: Promise.resolve({ slug }) }));
+    const schema = JSON.parse(html.match(/<script type="application\/ld\+json">([^<]+)<\/script>/)[1]);
+    const page = sitemap.find(entry => new URL(entry.url).pathname === `/clinical/symptoms/${slug}`);
+    assert.equal(page.lastModified.toISOString().slice(0, 10), schema.dateModified, slug + ': consistent guide revision date');
+    assert(html.includes(`<time dateTime="${schema.dateModified}">${schema.dateModified}</time>`), slug + ': visible revision date');
+    assert(html.includes('href="/about#about-operator"') && html.includes('href="/editorial-policy"'), slug + ': readers can verify the visible author and editorial scope');
+  }
   const uncheckedHtml = renderToStaticMarkup(React.createElement(ResearchReferences, { papers: [{ id: 'bibliography-only', title: 'Audited title', journal: 'Journal', year: 2026, claimsStatus: 'needs-review', abstract: 'WITHHELD CLAIM', targetCondition: 'WITHHELD POPULATION', clinicalTakeaways: ['WITHHELD LIMITATION'] }] }));
   assert(uncheckedHtml.includes('著者・論文名・掲載誌を確認した資料です。研究の詳細は原典で読めます。'), 'Bibliography-only entries keep claims pending');
   assert(!uncheckedHtml.includes('WITHHELD'), 'An unchecked interpretation is not published from raw data');

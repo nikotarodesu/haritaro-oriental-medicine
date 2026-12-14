@@ -55,6 +55,7 @@ export default async function Page({ params }: Props) {
     patternLectures.set(href, names);
   }
   const pagePath = `/clinical/symptoms/${slug}`;
+  const revisedAt = PAGE_REVISIONS[pagePath];
   const pageTitle = seriesPageTitle(`${item.title}の問診・再評価｜臨床演習ガイド`, "practice");
   const pageDescription = `鍼灸師・学習者向けの臨床演習ガイドです。${item.summary} 問診、配穴の理由、次回に確かめる項目をまとめています。`;
   const jsonLd = {
@@ -67,7 +68,7 @@ export default async function Page({ params }: Props) {
     inLanguage: 'ja',
     learningResourceType: '臨床演習ガイド',
     author: SITE_AUTHOR,
-    dateModified: PAGE_REVISIONS[pagePath] ?? '2026-10-04',
+    dateModified: revisedAt,
     isPartOf: { '@id': `${SITE_ORIGIN}/#website` },
   };
   return <article className="page-layout page-layout--reading space-y-7">
@@ -133,7 +134,7 @@ export default async function Page({ params }: Props) {
     {researchLink && <p><Link href={researchLink.href} className="ui-text-link">{researchLink.label}</Link></p>}
     {archiveArticles.map(article => <p key={article.slug}><Link href={`/research/${article.slug}`} className="ui-text-link">{article.title}（研究アーカイブ）</Link></p>)}
     {slug === 'back' && <p><Link href={PATTERN_AGREEMENT_HREF} className="ui-text-link">腰痛の所見から、二人の見立てを比べる</Link></p>}
-    <AuthorSupervisorCard revisedAt={PAGE_REVISIONS[pagePath] ?? '2026-10-04'} />
+    <AuthorSupervisorCard revisedAt={revisedAt} />
     <ContentEndAd key={slug} />
   </article>;
 }

@@ -1,4 +1,4 @@
-import { pageSocialMetadata, seriesPageTitle, SITE_AUTHOR, SITE_ORIGIN } from "@/config/seo";
+import { pageSocialMetadata, seriesPageTitle, SITE_AUTHOR, SITE_AUTHOR_PROFILE_PATH, SITE_ORIGIN } from "@/config/seo";
 import { AUTHOR_OPENED_AT } from "@/config/author";
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -9,18 +9,19 @@ import { getArticlePreviews } from "@/data/articleData";
 
 const pageTitle = seriesPageTitle("はり太郎の運営者・資格・編集方針", "reading");
 const pageDescription = "ツボ図鑑・東洋医学・臨床演習を運営する鍼灸師の資格と、出典や教材の確認状況をご案内します。";
+const heading = "はり太郎について";
 
 export const metadata: Metadata = {
   title: pageTitle,
   description: pageDescription,
-  alternates: { canonical: "/about" },
-  ...pageSocialMetadata(pageTitle, pageDescription, "/about"),
+  alternates: { canonical: SITE_AUTHOR_PROFILE_PATH },
+  ...pageSocialMetadata(pageTitle, pageDescription, SITE_AUTHOR_PROFILE_PATH),
 };
 
 const learningLinks = [
   { href: "/tsubo", label: "ツボの位置を図鑑で調べる" },
   { href: "/symptoms", label: "症状別に受診の目安を見る" },
-  { href: "/learn", label: "東洋医学の基本から学ぶ" },
+  { href: "/learn/lectures/getting-started", label: "東洋医学の基本から学ぶ" },
   { href: "/learn", label: "講義・演習の目次から選ぶ" },
   { href: "/clinical", label: "模擬症例で考え方を練習する" },
   { href: "/library", label: "古典の原文と研究の出典を読む" },
@@ -32,14 +33,16 @@ export default function AboutPage() {
     <article className="about-page page-layout page-layout--reading space-y-9 sm:space-y-12">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({
         "@context": "https://schema.org",
-        "@type": "AboutPage",
-        "@id": SITE_ORIGIN + "/about",
-        name: "はり太郎について",
-        url: SITE_ORIGIN + "/about",
+        "@type": "ProfilePage",
+        "@id": SITE_AUTHOR.url,
+        name: heading,
+        description: pageDescription,
+        url: SITE_AUTHOR.url,
         inLanguage: "ja",
-        mainEntity: { "@id": SITE_AUTHOR["@id"] },
-      }) }} />
-      <PageIntro title="はり太郎について" description="誰が、どんな資料をもとに教材を作っているかを紹介します。" compact />
+        isPartOf: { "@id": SITE_ORIGIN + "/#website" },
+        mainEntity: SITE_AUTHOR,
+      }).replace(/</g, "\\u003c") }} />
+      <PageIntro title={heading} description="誰が、どんな資料をもとに教材を作っているかを紹介します。" compact />
 
       <section aria-labelledby="about-operator" className="border-y border-divider py-5 sm:py-7">
         <h2 id="about-operator" className="page-section-heading scroll-mt-28">執筆・運営者</h2>

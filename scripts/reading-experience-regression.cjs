@@ -178,13 +178,20 @@ for (const unit of readingUnits) {
     assert.equal(legacyResponse(originalLectureHref(lectureId)).headers.get('x-middleware-next'), '1');
   }
 }
+const mergedLectureIds = new Set(readingUnits.flatMap(unit => unit.parts.map(({ lectureId }) => lectureId)));
+for (const lectureId of publicLectures.filter(id => !mergedLectureIds.has(id))) {
+  expectLegacyRedirect(`/curriculum?lecture=${lectureId}`, `/curriculum/${lectureId}`);
+}
+expectLegacyRedirect('/curriculum?lecture=lecture-practice-1&view=full&ignored=%2Fnotes', '/curriculum/lecture-practice-1?view=full');
+expectLegacyRedirect('/curriculum?lecture=lecture-meridians-3&view=unknown', '/curriculum/lecture-meridians-3');
+expectLegacyRedirect('/curriculum?lecture=lecture-pathomechanism-8', '/learn/lectures/pathomechanism-basics#part-lecture-pathomechanism-8');
 const legacyId = 'lecture-yinyang-1';
 const legacyPath = `/curriculum/${legacyId}`;
 const focused = '?focus=' + encodeURIComponent('陰陽');
 expectLegacyRedirect('/curriculum/lecture-1', `/learn/lectures/yin-yang-basics#part-${legacyId}`);
 expectLegacyRedirect(`/curriculum?lecture=lecture-1&${focused.slice(1)}`, legacyPath + focused);
 expectLegacyRedirect('/curriculum/lecture-1?review=lecture-yinyang-1-q1&reviewSession=review-123', `${legacyPath}?review=lecture-yinyang-1-q1&reviewSession=review-123`);
-for (const path of [legacyPath + focused, `${legacyPath}?course=yin-yang`, '/curriculum/lecture-treatment-9', '/curriculum?lecture=unknown', '/curriculum?lecture=lecture-1&lecture=lecture-2']) {
+for (const path of [legacyPath + focused, `${legacyPath}?course=yin-yang`, '/curriculum/lecture-treatment-9', '/curriculum?lecture=', '/curriculum?lecture=unknown', '/curriculum?lecture=lecture-99', '/curriculum?lecture=lecture-1&lecture=lecture-2']) {
   assert.equal(legacyResponse(path).headers.get('x-middleware-next'), '1', path);
 }
 for (const anchor of ['interactive-quiz-container', 'lecture-quiz', 'lecture-supplements']) {

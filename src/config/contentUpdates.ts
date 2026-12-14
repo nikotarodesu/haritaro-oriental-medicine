@@ -425,6 +425,7 @@ export const PAGE_REVISIONS: Record<string, string> = {
   '/research': '2026-12-13',
   '/research/chronic-cough-acupuncture-depth': '2026-12-13',
   ...Object.fromEntries(['/learn', '/library'].map(route => [route, '2026-12-13'])),
+  ...Object.fromEntries(SYMPTOMS.map(({ id }) => ['/symptoms/' + id, '2026-12-14'])),
 };
 export const SITE_UPDATES: readonly {
   date: string;

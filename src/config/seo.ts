@@ -3,11 +3,12 @@ import { SERIES } from "./series";
 
 export { SITE_NAME } from "./brand";
 export const SITE_ORIGIN = "https://www.haritaro.jp";
+export const SITE_AUTHOR_PROFILE_PATH = "/about";
 export const SITE_AUTHOR = {
   "@type": "Person",
-  "@id": SITE_ORIGIN + "/about#about-operator",
+  "@id": SITE_ORIGIN + SITE_AUTHOR_PROFILE_PATH + "#about-operator",
   name: SITE_NAME,
-  url: SITE_ORIGIN + "/about#about-operator",
+  url: SITE_ORIGIN + SITE_AUTHOR_PROFILE_PATH,
   jobTitle: "鍼灸師・鍼灸院院長",
   // /about 本文（2017年にはり師・きゅう師免許を取得）と一致させる。
   hasCredential: [

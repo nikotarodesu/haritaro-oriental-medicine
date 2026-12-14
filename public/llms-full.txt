@@ -4,23 +4,24 @@
 
 各ページに記載した出典・確認状況・適用範囲を参照してください。
 
-鍼灸師のはり太郎が教材を書く個人運営のサイトです。資格・経歴は運営者ページに、出典の確認と専門家監修の状況は編集方針に記載しています。
+鍼灸師のはり太郎が教材を書く個人運営のサイトです。執筆者が出典を確認しています。第三者の専門家による監修は完了していません。
+
+経穴の標準部位、伝統的な使われ方、現代の研究結果は別々に扱います。断面図は学習用の模式図です。模擬症例は架空の学習教材です。古典の引用や論文には確認した箇所、資料、確認日を示しています。
 
 ## 確認状況
 - [受診の目安と鍼灸の安全性](https://www.haritaro.jp/safety): 救急受診を優先する症状と、安全指針の出典をまとめています。刺入深度・角度・灸量・針路など、施術の具体的な指示は掲載していません。
+- [研究アーカイブ](https://www.haritaro.jp/research): [慢性咳嗽の鍼の深さ比較試験](https://www.haritaro.jp/research/chronic-cough-acupuncture-depth)
 - [鍼灸の研究を読む](https://www.haritaro.jp/learn/acupuncture/research): 腰痛・坐骨神経痛、術後の吐き気・内関、鍼灸の有害事象について、試験の対象、比較相手、評価項目と原典を確認できます。
 - [医学記述・出典の確認方針](https://www.haritaro.jp/editorial-policy): 書誌の確認、研究結果の解釈、第三者による監修の状況を分けて公開しています。
+- [第三者監修の状況](https://www.haritaro.jp/editorial-policy#review-record): 執筆者による出典確認と第三者監修の範囲を確認できます。
 - [研究資料・古典・症例教材](https://www.haritaro.jp/library): 書誌情報を確認した論文を掲載します。研究対象・結果・適用範囲は各項目で確認できます。古典の分類を現代医学の生理学的機序の証明として扱いません。
-- 古典の引用には、確認した電子本文や刊本画像を示しています。古典と論文の確認範囲や確認日は各項目に記載しています。確認の進め方は編集方針にまとめています。
-- 経穴の標準部位、伝統的な主治、解剖・安全性の解説は別の情報です。断面ビューアは教育用の模式図であり、個人の解剖や安全な刺鍼深度を示すものではありません。標準部位の掲載だけで施術の安全性や治療効果を保証しません。
-- 症例教材は、出典と経過を確認できた範囲で公開しています。架空症例演習は利用できます。
 
 ## はり太郎の東洋医学
-- [読み物・演習の全目次](https://www.haritaro.jp/curriculum): 東洋医学・ツボ図鑑・臨床演習のテーマ別索引です。各記事で出典と関連ページを確認できます。
-- [はり太郎の東洋医学](https://www.haritaro.jp/learn): 東洋医学をテーマ別の講義で順に学べます。体質セルフチェックと図解記事への入口があります。
+- [東洋医学の講義と演習の目次](https://www.haritaro.jp/learn): 16講の読み物、演習、ミニケースをテーマから選べます。
 - [鍼灸とは？ はり・お灸・ツボ押しの違い](https://www.haritaro.jp/learn/acupuncture): はりとお灸の道具、ツボ押しとの違い、経穴と配穴、研究の読み方を図で学べます。
 - [東洋医学の要点](https://www.haritaro.jp/learn/essentials): 陰陽、気・血・津液、経絡などの基本12項目を、身近な例と図で確認できます。各項目から関連する講義の節へ進めます。
-- [気血水 体質チェック](https://www.haritaro.jp/diagnosis): 12問の中から当てはまる項目を選ぶと、気虚や気滞など、選んだ項目が最も多い分類を表示します。結果から関連するツボや症状ガイドを読めます。
+- [気血水 体質チェック](https://www.haritaro.jp/diagnosis): 設問への回答から、気虚や気滞などの伝統的な分類を学ぶ教材です。病気の診断には使えません。
+- [気血水の結果別養生ガイド](https://www.haritaro.jp/diagnosis/guide): 各分類について、暮らし方、食事、運動、気持ちの面から学べます。
 - [五労チェッカー](https://www.haritaro.jp/diagnosis?tab=gorou): 久視・久臥・久坐・久立・久行を『素問』宣明五気篇の記述と照らし合わせ、休憩や動作の例を確認できます。
 - [講義の復習](https://www.haritaro.jp/learn/review#learning-review): 内容の版と回答履歴を照合し、復習予定を表示します。同日の繰り返しで復習間隔を延ばしません。国試向けの専用演習は終了しています。
 - [用語集](https://www.haritaro.jp/glossary): 「気虚」などの伝統用語を名前や読みで探せます。
@@ -30,7 +31,12 @@
 ## はり太郎のツボ図鑑
 - [はり太郎のツボ図鑑](https://www.haritaro.jp/tsubo): 合谷や足三里など全361経穴を、名前、読み、経穴コードで探せます。各ページに位置の図、WHOの該当ページ、注意事項を掲載しています。
 - [ツボ図鑑の読み方](https://www.haritaro.jp/tsubo/basics): 骨度法・要穴の分類・症状別索引など、図鑑の使い方をまとめた入口です。
-- 主な経穴: [合谷（LI4）の位置](https://www.haritaro.jp/tsubo/li4#acupoint-location)、[足三里（ST36）の位置](https://www.haritaro.jp/tsubo/st36#acupoint-location)、[内関（PC6）の位置](https://www.haritaro.jp/tsubo/pc6#acupoint-location)、[三陰交（SP6）の位置](https://www.haritaro.jp/tsubo/sp6#acupoint-location)、[中脘（CV12）の位置](https://www.haritaro.jp/tsubo/cv12#acupoint-location)、[百会（GV20）の位置](https://www.haritaro.jp/tsubo/gv20#acupoint-location)
+- [合谷（LI4）の位置](https://www.haritaro.jp/tsubo/li4#acupoint-location)
+- [足三里（ST36）の位置](https://www.haritaro.jp/tsubo/st36#acupoint-location)
+- [内関（PC6）の位置](https://www.haritaro.jp/tsubo/pc6#acupoint-location)
+- [三陰交（SP6）の位置](https://www.haritaro.jp/tsubo/sp6#acupoint-location)
+- [中脘（CV12）の位置](https://www.haritaro.jp/tsubo/cv12#acupoint-location)
+- [百会（GV20）の位置](https://www.haritaro.jp/tsubo/gv20#acupoint-location)
 - [症状別ガイド](https://www.haritaro.jp/symptoms): 頭痛や腰痛など12の症状について、受診の目安、症状が始まった時刻や生活で困った動作の記録例、関連するツボを読めます。
 - [骨度寸法ガイド](https://www.haritaro.jp/tsubo/basics/bone-cun)
 - [要穴の分類](https://www.haritaro.jp/tsubo/basics/key-point-types): 原穴・絡穴・五輸穴などの意味と、分類ごとの経穴一覧を確認できます。
@@ -45,9 +51,11 @@
 - [模擬症例20本](https://www.haritaro.jp/cases): 頭痛や不眠などの架空の相談を読み、受診の確認、本人が話した症状、舌や脈の所見を照らして回答します。選んだ後に、その所見から候補を考える理由を読めます。
 - [配穴の練習](https://www.haritaro.jp/practice/haiketsu): 経穴の組み合わせと選定理由を学習用に整理します。個人の治療効果や施術適応を自動判定しません。
 - [鑑別例を見比べる](https://www.haritaro.jp/simulator#comparison-examples): 弁証の練習内にある固定3組の比較教材。
+- [鍼灸のカルテ（施術録）の書き方](https://www.haritaro.jp/clinical/records): SOAPの項目と記録例を学べます。
 
 ## 案内
-- [運営者情報とサイトの使い方](https://www.haritaro.jp/about): 執筆・運営者の紹介と目的別の入口です。
+- [執筆者・運営者の資格と経歴](https://www.haritaro.jp/about#about-operator): はり太郎の資格、経歴、教材の編集方針への入口です。
+- [会員サービス終了のお知らせ](https://www.haritaro.jp/updates#membership-ended): ツボ図鑑、講義、臨床演習は登録なしで利用できます。
 - [note（はり太郎）](https://note.com/hari_taro): 運営者が書く読み物や教材づくりの記録です。
 - [お問い合わせ](https://www.haritaro.jp/contact)
 - [利用規約](https://www.haritaro.jp/terms)
@@ -145,6 +153,16 @@
 - [更年期のほてり・冷えのぼせ](https://www.haritaro.jp/symptoms/climacteric-hot-flash): ほてりが出た時刻と、何分続いたかを書きます。寝汗で目が覚めたときは、その時刻と翌日の眠気も記録します。
 - [アレルギー性鼻炎・花粉症・鼻づまり](https://www.haritaro.jp/symptoms/allergic-rhinitis-hayfever): 外出中と帰宅後で、鼻水や目のかゆみがどう変わるかを書きます。鼻づまりで夜に目が覚めた日も記録します。
 - [ひざの痛み・階段の上り下りで感じる違和感](https://www.haritaro.jp/symptoms/knee-joint-pain): 階段の上り・下りや歩き始めで痛むか、ひざの前・横・裏のどこが痛むかを書きます。腫れや熱っぽさが出た時期も添えます。
+
+### 気血水の結果別養生ガイド
+
+伝統的な分類を学ぶための教材です。
+- [気虚の養生](https://www.haritaro.jp/diagnosis/guide/kikyo)
+- [気滞の養生](https://www.haritaro.jp/diagnosis/guide/kitai)
+- [血虚の養生](https://www.haritaro.jp/diagnosis/guide/kekkyo)
+- [瘀血の養生](https://www.haritaro.jp/diagnosis/guide/oketsu)
+- [水滞・痰湿の養生](https://www.haritaro.jp/diagnosis/guide/suitai)
+- [陽虚の養生](https://www.haritaro.jp/diagnosis/guide/yokyo)
 
 ### 経脈別の経穴索引
 

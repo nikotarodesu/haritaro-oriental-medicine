@@ -7,23 +7,35 @@ const { generateFullGuide } = require('./generate-llms.cjs');
 const load = createDataLoader();
 const { ACUPOINTS_MASTER } = load('src/data/tsubo/acupointsMaster');
 const { SYMPTOMS } = load('src/data/symptomData');
+const { YOSEI_GUIDES } = load('src/data/yoseiGuides');
 const { getAcupointByCode, getAcupointDetail, getMeridianPoints, ALL_ACUPOINTS, TSUBOS, generateFaqLocationAnswer } = load('src/data/tsubo/index');
 const root = path.resolve(__dirname, '..');
 const full = generateFullGuide();
 const short = fs.readFileSync(path.join(root, 'public/llms.txt'), 'utf8').replace(/\r\n/g, '\n').trimEnd();
-assert(full.startsWith(short + '\n'), 'Full guide must share exactly the canonical scope and author disclosure');
+const [coreGuide, optionalGuide] = short.split('\n## Optional\n');
+assert(full.startsWith(coreGuide.trimEnd() + '\n'), 'Full guide must share exactly the canonical scope and author disclosure');
+assert.match(optionalGuide, /\]\(https:\/\/www\.haritaro\.jp\/llms-full\.txt\)/, 'Short guide links to the detailed index');
+assert(!full.includes('/llms-full.txt'), 'The detailed index does not link to itself');
+for (const section of short.split('\n## ').slice(1)) {
+  for (const link of section.split('\n').slice(1).filter(Boolean)) assert.match(link, /^- \[[^\]]+\]\(https:\/\/[^)]+\)/, 'Each short-guide section item starts with a file link');
+}
 assert(short.includes('https://www.haritaro.jp/learn/review#learning-review'), 'Canonical AI guidance keeps the lecture review destination');
-assert(!/https:\/\/www\.haritaro\.jp\/kokushi(?:[\s)#?]|$)/.test(full), 'AI guidance must not keep a public link to the retired exam landing page');
+assert.equal([...short.matchAll(/\]\(https:\/\/www\.haritaro\.jp\/learn\)/g)].length, 1, 'Link once to the canonical learning hub');
+assert.doesNotMatch(full, /https:\/\/www\.haritaro\.jp\/(?:curriculum|learn\/courses|kokushi|pricing|login|mynote|notes)(?:[\s)#?]|$)/, 'Use canonical public destinations instead of retired pages or the old curriculum index');
 assert(!/臑 sweat|東洋医学学術チーム|セルフ診断|斜刺浅刺指示|妊娠中刺激禁忌|undefined/.test(full), 'Stale unsupported claims or invalid generated content');
 assert.match(full, /個人運営/);
 // 監修状況の開示は維持するが、文言はサイト本文（編集方針）側の読者向け表現に統一する。
 assert.match(full, /第三者による監修の状況を分けて公開しています/);
+assert.match(full, /第三者の専門家による監修は完了していません/);
+assert(short.includes('https://www.haritaro.jp/editorial-policy#review-record'), 'The monitoring statement links directly to its public disclosure');
+assert(short.includes('https://www.haritaro.jp/updates#membership-ended'), 'The current access statement links to the service notice');
 assert.doesNotMatch(full, /専門家監修は未完了|掲載を保留しています|未照合の手技原資料/);
 assert.match(full, /疾患の除外や確定診断を行いません/);
 const indexedPoints = Array.from(full.matchAll(/https:\/\/www\.haritaro\.jp\/tsubo\/[a-z]+\d+\)/g));
 assert.equal(indexedPoints.length, 361, 'All 361 authoritative names/codes must appear exactly once');
 for (const point of ACUPOINTS_MASTER) assert(full.includes(`[${point.name}（${point.code}）](https://www.haritaro.jp/tsubo/${point.codeLower})`), point.code);
 for (const symptom of SYMPTOMS) assert(full.includes(`https://www.haritaro.jp/symptoms/${symptom.id}`), symptom.id);
+for (const { slug } of YOSEI_GUIDES) assert(full.includes(`](https://www.haritaro.jp/diagnosis/guide/${slug})`), slug);
 for (const point of ACUPOINTS_MASTER) {
   const answer = generateFaqLocationAnswer(getAcupointDetail(point.code));
   assert(!/ありますに位置|ですに位置|。。/.test(answer), point.code + ': generated Japanese must not join complete sentences as noun phrases');

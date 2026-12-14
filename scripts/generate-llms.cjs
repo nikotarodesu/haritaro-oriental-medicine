@@ -16,8 +16,11 @@ function generateFullGuide() {
   const { TRADITIONAL_SYMPTOMS } = load('src/data/tsubo/atlas/traditionalSymptomIndex');
   const { CLINICAL_COMPLAINTS } = load('src/data/clinicalWorkflow');
   const { CLINICAL_CASES } = load('src/data/clinicalCasesData');
+  const { DIAGNOSIS_RESULTS } = load('src/data/diagnosisData');
+  const { YOSEI_GUIDES } = load('src/data/yoseiGuides');
   const { KIKEI_VESSELS } = load('src/data/kikeiData');
-  const shortGuide = fs.readFileSync(path.join(root, 'public/llms.txt'), 'utf8').replace(/\r\n/g, '\n').trimEnd();
+  // The short guide's optional section links here. Keep the shared guidance without a self-link.
+  const shortGuide = fs.readFileSync(path.join(root, 'public/llms.txt'), 'utf8').replace(/\r\n/g, '\n').split('\n## Optional\n', 1)[0].trimEnd();
   const lines = [shortGuide, '', '## 公開ページの追加索引', '',
     '以下は上記の案内とサイトの公開データから生成した索引です。経穴名や症状との関連は治療効果・個人への適応を示すものではありません。確認範囲と出典はリンク先で確認してください。', '',
     '### テーマ別の読み物と演習'];
@@ -31,6 +34,10 @@ function generateFullGuide() {
   }
   lines.push('', '### 症状別の学習ガイド');
   for (const symptom of SYMPTOMS) lines.push(`- [${symptom.title}](https://www.haritaro.jp/symptoms/${symptom.id}): ${PUBLIC_SYMPTOM_CONTENT[symptom.id]?.summary ?? symptom.summary}`);
+  lines.push('', '### 気血水の結果別養生ガイド', '', '伝統的な分類を学ぶための教材です。');
+  for (const { slug, type } of YOSEI_GUIDES) {
+    lines.push(`- [${DIAGNOSIS_RESULTS[type].name}の養生](https://www.haritaro.jp/diagnosis/guide/${slug})`);
+  }
   lines.push('', '### 経脈別の経穴索引', '',
     '位置・伝統的な主治・注意事項を分けて学ぶための索引です。刺入深度・角度・灸量・針路の指示は含みません。');
   const meridians = new Map();
