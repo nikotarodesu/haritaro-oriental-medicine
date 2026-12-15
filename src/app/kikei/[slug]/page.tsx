@@ -1,3 +1,4 @@
+import { ArticleByline } from "@/components/common/AuthorSupervisorCard";
 import React from "react";
 import { notFound } from "next/navigation";
 import { Metadata } from "next";
@@ -68,6 +69,7 @@ export default async function KikeiDetailPage({ params }: Props) {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }} />
       <KikeiDetailClient vessel={vessel} />
       <div className="page-layout page-layout--reading">
+        <ArticleByline revisedAt={jsonLd.dateModified} className="mt-6 border-t border-divider pt-4" />
         <ContentEndAd key={slug} />
       </div>
     </>

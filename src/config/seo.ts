@@ -72,7 +72,7 @@ export function collectionPageJsonLd(
   description: string,
   listName: string,
   entries: readonly { href: string; name: string }[],
-  options?: { author?: unknown; dateModified?: string },
+  options?: { author?: unknown; dateModified?: string; citations?: readonly { name: string; url: string }[] },
 ) {
   const url = new URL(path, SITE_ORIGIN).href;
   return JSON.stringify({
@@ -85,10 +85,14 @@ export function collectionPageJsonLd(
     inLanguage: "ja",
     ...(options?.author ? { author: options.author } : {}),
     ...(options?.dateModified ? { dateModified: options.dateModified } : {}),
+    ...(options?.citations?.length ? {
+      citation: options.citations.map(({ name, url }) => ({ "@type": "CreativeWork", name, url })),
+    } : {}),
     isPartOf: { "@id": SITE_ORIGIN + "/#website" },
     mainEntity: {
       "@type": "ItemList",
       name: listName,
+      numberOfItems: entries.length,
       itemListElement: entries.map((entry, index) => ({
         "@type": "ListItem",
         position: index + 1,

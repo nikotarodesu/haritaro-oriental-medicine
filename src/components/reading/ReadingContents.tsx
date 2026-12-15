@@ -2,13 +2,14 @@ import { ChevronDown, List, Network } from "lucide-react";
 
 type ReadingLink = { id: string; label: string };
 
-export default function ReadingContents({ label, headings }: {
+export default function ReadingContents({ label, headings, id }: {
+  id?: string;
   label: string;
   headings: readonly (ReadingLink & { diagram?: ReadingLink })[];
 }) {
   if (headings.length === 0) return null;
   return (
-    <details className="reader-contents">
+    <details id={id} className="reader-contents">
       <summary><List aria-hidden="true" />目次<ChevronDown aria-hidden="true" /></summary>
       <nav aria-label={label}>
         <ol>

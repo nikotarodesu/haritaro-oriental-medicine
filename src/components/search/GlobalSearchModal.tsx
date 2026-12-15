@@ -20,9 +20,9 @@ import {
   Scroll,
   Trash2,
 } from "lucide-react";
-import { trackEvent } from "@/utils/analytics";
+import { trackSearchAction } from "@/utils/analytics";
 import { atlasClassificationHref } from "@/utils/atlasClassificationSearch";
-import { SEARCH_CATEGORIES, matchesSearchCategory, nextSearchResultIndex, prepareSearchItem, searchResultsHref, type SearchCategory } from "@/utils/search";
+import { SEARCH_CATEGORIES, SEARCH_QUERY_LIMIT, matchesSearchCategory, nextSearchResultIndex, prepareSearchItem, searchResultsHref, type SearchCategory } from "@/utils/search";
 import { SEARCH_PURPOSES, preparePurposeSearchQuery, rankPurposeSearchResults, type SearchPurpose } from "@/utils/searchPurpose";
 import { GLOBAL_SEARCH_HISTORY_KEY, type GlobalSearchHistory } from "@/utils/globalSearchHistory";
 import { useModalDialog } from "@/hooks/useModalDialog";
@@ -140,9 +140,17 @@ export default function GlobalSearchModal({
   const hasQuery = query.trim().length > 0;
   const selectedResult = selectedIndex >= 0 ? visibleResults[selectedIndex] : undefined;
   const activeCategoryLabel = SEARCH_CATEGORIES.find(category => category.id === activeCategory)?.label;
-  const updateQuery = (next: string) => {
-    setQuery(next); setSelectedIndex(-1); setResultLimit(25);
+  const resetResults = () => {
+    setSelectedIndex(-1);
+    setResultLimit(25);
+    shouldScrollSelection.current = false;
+    // With a short viewport or the mobile keyboard, the dialog itself scrolls.
+    if (dialogRef.current) dialogRef.current.scrollTop = 0;
     if (scrollRef.current) scrollRef.current.scrollTop = 0;
+  };
+  const updateQuery = (next: string) => {
+    setQuery(next);
+    resetResults();
   };
   const chooseQuery = (next: string, category: SearchCategory = "all") => {
     updateQuery(next);
@@ -151,8 +159,7 @@ export default function GlobalSearchModal({
   };
   const searchAllCategories = () => {
     setActiveCategory("all");
-    setSelectedIndex(-1);
-    setResultLimit(25);
+    resetResults();
     inputRef.current?.focus();
   };
   const clearQueryAndFocus = () => {
@@ -169,9 +176,23 @@ export default function GlobalSearchModal({
     }
   }, [selectedIndex, resultLimit]);
 
+  // Wait for typing to settle, but count a quick selection before its click.
+  const measuredResults = useRef<typeof filteredResults | null>(null);
+  const recordResults = useCallback(() => {
+    if (!isOpen || !hasQuery || measuredResults.current === filteredResults) return;
+    measuredResults.current = filteredResults;
+    trackSearchAction("global_search", filteredResults.length);
+  }, [isOpen, hasQuery, filteredResults]);
+  useEffect(() => {
+    if (!isOpen || !hasQuery) { measuredResults.current = null; return; }
+    const timer = window.setTimeout(recordResults, 650);
+    return () => window.clearTimeout(timer);
+  }, [isOpen, hasQuery, recordResults]);
+
   const recordResultClick = (item: SearchResultItem) => {
     saveRecentSearch(query || item.title);
-    trackEvent("search_result_click", { placement: "global_search", result_type: item.type });
+    recordResults();
+    trackSearchAction("global_search", item.type);
   };
   const rememberBeforeNavigation = (href: string) => {
     const target = new URL(href, window.location.origin);
@@ -260,7 +281,7 @@ export default function GlobalSearchModal({
             type="text"
             autoComplete="off"
             spellCheck={false}
-            maxLength={100}
+            maxLength={SEARCH_QUERY_LIMIT}
             value={query}
             onChange={(e) => {
               updateQuery(e.target.value);
@@ -293,9 +314,8 @@ export default function GlobalSearchModal({
               key={chip.id}
               type="button"
               onClick={() => {
-                setActiveCategory(chip.id); setResultLimit(25);
-                setSelectedIndex(-1);
-                if (scrollRef.current) scrollRef.current.scrollTop = 0;
+                setActiveCategory(chip.id);
+                resetResults();
               }}
               className={`min-h-11 shrink-0 rounded-lg px-2.5 py-1 font-semibold focus-visible:outline-2 focus-visible:outline-offset-2 ${activeCategory === chip.id ? ACTIVE_FILTER : INACTIVE_FILTER}`}
             >
@@ -310,8 +330,8 @@ export default function GlobalSearchModal({
           {hasQuery && <div className="space-y-2 border-b border-[var(--border-subtle)] px-3 pt-2 pb-3">
             <div role="group" aria-label="検索の目的に合わせて表示順を変える" className="flex flex-wrap gap-2">
               {SEARCH_PURPOSES.map(purpose => <button key={purpose.id} type="button" aria-pressed={searchPurpose === purpose.id} onClick={() => {
-                setSearchPurpose(purpose.id); setSelectedIndex(-1); setResultLimit(25);
-                if (scrollRef.current) scrollRef.current.scrollTop = 0;
+                setSearchPurpose(purpose.id);
+                resetResults();
               }} className={`min-h-11 rounded-lg px-3 py-2 text-sm font-semibold focus-visible:outline-2 focus-visible:outline-offset-2 ${searchPurpose === purpose.id ? ACTIVE_FILTER : INACTIVE_FILTER}`}>{purpose.label}</button>)}
             </div>
           </div>}
@@ -523,13 +543,18 @@ export default function GlobalSearchModal({
 
         {/* フッター操作ガイド */}
         <div className="flex shrink-0 flex-wrap items-center justify-between gap-2 border-t border-[var(--border-subtle)] bg-[var(--bg-washi)] px-4 py-2.5 text-sm text-[var(--text-secondary)]">
-          {hasQuery ? <Link
+          {/* A full load keeps tags from the current document away from the search URL. */}
+          {hasQuery ? <a
             href={fullResultsHref}
-            prefetch={false}
-            onClick={() => saveRecentSearch(query)}
-            onNavigate={() => { rememberBeforeNavigation(fullResultsHref); onClose(); }}
+            onClick={event => {
+              saveRecentSearch(query);
+              recordResults();
+              if (event.button === 0 && !event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey) {
+                rememberBeforeNavigation(fullResultsHref);
+              }
+            }}
             className="ui-text-link inline-flex min-h-11 items-center gap-1.5 font-semibold"
-          >本文も含めてサイト全体を検索 <ArrowRight size={16} aria-hidden="true" /></Link> : <span>空白で複数語を検索</span>}
+          >本文も含めてサイト全体を検索 <ArrowRight size={16} aria-hidden="true" /></a> : <span>空白で複数語を検索</span>}
           <div className="hidden items-center gap-3 sm:flex" aria-hidden="true">
             <span>↑↓ 選択</span>
             <span>↵ 決定</span>

@@ -39,7 +39,7 @@ export function AcupointAnatomyDetails({ children, kind }: { children: ReactNode
 
 export function AcupointContentsNav({ hasTraditional = true, hasPairs = false }: { hasTraditional?: boolean; hasPairs?: boolean }) {
   return (
-    <nav className="point-toc" aria-label="このページの内容">
+    <nav id="point-contents" tabIndex={-1} className="point-toc atlas-target" aria-label="このページの内容">
       <a href="#point-topic-location">位置図</a>
       <a href="#acupoint-cautions">注意事項</a>
       <a href="#acupoint-research">研究</a>

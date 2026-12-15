@@ -7,7 +7,7 @@ import { notFound } from "next/navigation";
 import { ArrowLeft, ArrowRight } from "lucide-react";
 import { getResearchArticle, getResearchArticlesNewestFirst, RESEARCH_ARTICLES } from "@/data/researchData";
 import ContentEndAd from "@/components/ads/ContentEndAd";
-import AuthorSupervisorCard from "@/components/common/AuthorSupervisorCard";
+import AuthorSupervisorCard, { ArticleByline } from "@/components/common/AuthorSupervisorCard";
 import DoseResponseFigure from "@/components/research/DoseResponseFigure";
 import NeedleDepthAnimation from "@/components/research/NeedleDepthAnimation";
 import ResearchFlowAnimation from "@/components/research/ResearchFlowAnimation";
@@ -36,11 +36,18 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const title = `${article.title}｜研究アーカイブ`;
   const path = `/research/${article.slug}`;
 
+  const social = pageSocialMetadata(title, article.summary, path, true);
   return {
     title,
     description: article.summary,
     alternates: { canonical: path },
-    ...pageSocialMetadata(title, article.summary, path),
+    ...social,
+    openGraph: {
+      ...social.openGraph,
+      type: "article",
+      publishedTime: article.publishedAt,
+      modifiedTime: PAGE_REVISIONS[path] ?? article.updatedAt ?? article.publishedAt,
+    },
   };
 }
 
@@ -66,20 +73,30 @@ export default async function ResearchDetailPage({ params }: Props) {
     "@id": url,
     url,
     headline: article.title,
+    image: `${url}/opengraph-image`,
+    mainEntityOfPage: url,
+    articleSection: "研究アーカイブ",
     description: article.summary,
     inLanguage: "ja",
     author: SITE_AUTHOR,
     datePublished: article.publishedAt,
     dateModified: revisedAt,
     isPartOf: { "@type": "CollectionPage", "@id": SITE_ORIGIN + "/research" },
-    citation: `https://pubmed.ncbi.nlm.nih.gov/${article.pmid}/`,
+    citation: {
+      "@type": "ScholarlyArticle",
+      name: article.paperTitle,
+      datePublished: article.paperPublishedAt,
+      url: `https://pubmed.ncbi.nlm.nih.gov/${article.pmid}/`,
+      sameAs: `https://doi.org/${article.doi}`,
+      isPartOf: { "@type": "Periodical", name: article.journal },
+    },
   };
 
   const sections = [
     { id: "about", heading: "どんな研究か", paragraphs: article.about },
     { id: "results", heading: "結果", paragraphs: article.results },
     { id: "limitations", heading: "この研究の限界", paragraphs: article.limitations },
-    { id: "comment", heading: "ひとこと", paragraphs: article.comment },
+    { id: "comment", heading: "読み方のポイント", paragraphs: article.comment },
   ] as const;
 
   return (
@@ -90,21 +107,32 @@ export default async function ResearchDetailPage({ params }: Props) {
         { href: path, name: article.title },
       ]} />
 
-      <PageIntro eyebrow={`研究アーカイブ・${article.symptomTags.join("・")}`} title={article.title} description={article.summary} art="reading" />
+      <PageIntro eyebrow={`研究アーカイブ・${article.symptomTags.join("・")}`} title={article.title} description={article.summary} art="reading" compact />
 
-      <dl className="mt-5 grid gap-2 border-y border-frame py-4 text-sm leading-relaxed text-muted [&_dt]:shrink-0 [&_dt]:w-20">
+      <ArticleByline className="mt-4" />
+      <dl className="mt-5 grid gap-2 border-y border-frame py-4 text-sm leading-relaxed text-muted [&_dt]:shrink-0 [&_dt]:w-24">
         <div className="flex gap-2">
           <dt className="font-semibold">研究の種類</dt>
-          <dd>{article.design}（{article.population}）</dd>
+          <dd>{article.design}</dd>
         </div>
         <div className="flex gap-2">
-          <dt className="font-semibold">掲載</dt>
-          <dd>{article.journal} {article.year}年</dd>
+          <dt className="font-semibold">研究の対象</dt>
+          <dd>{article.population}</dd>
         </div>
         <div className="flex gap-2">
-          <dt className="font-semibold">掲載日</dt>
+          <dt className="font-semibold">原著の掲載日</dt>
+          <dd><time dateTime={article.paperPublishedAt}>{article.paperPublishedAt}</time>（{article.journal}）</dd>
+        </div>
+        <div className="flex gap-2">
+          <dt className="font-semibold">記事の公開日</dt>
           <dd><time dateTime={article.publishedAt}>{article.publishedAt}</time></dd>
         </div>
+        {revisedAt !== article.publishedAt && (
+          <div className="flex gap-2">
+            <dt className="font-semibold">記事の更新日</dt>
+            <dd><time dateTime={revisedAt}>{revisedAt}</time></dd>
+          </div>
+        )}
       </dl>
 
       <nav className="flex flex-wrap gap-x-5 border-b border-frame text-sm font-semibold" aria-label="研究記事の目次">
@@ -157,20 +185,21 @@ export default async function ResearchDetailPage({ params }: Props) {
 
         <section aria-labelledby={`${article.slug}-source`}>
           <h2 id={`${article.slug}-source`} className="page-section-heading">出典</h2>
-          <p className="mt-3 leading-[1.9] [overflow-wrap:anywhere]">
-            {article.authors}. “{article.paperTitle}” {article.journal}, {article.year}.
+          <p className="mt-3 text-sm leading-relaxed text-muted">
+            <time dateTime={article.abstractCheckedAt}>{article.abstractCheckedAt}</time> にPubMedの原著抄録を確認しました。記事の解説は抄録の記載に基づきます。
           </p>
-          <ul className="mt-2 space-y-1 text-sm">
+          <p className="mt-3 leading-[1.9] [overflow-wrap:anywhere]">
+            {article.authors}. “{article.paperTitle}” {article.journal}, {article.paperPublishedAt.slice(0, 4)}.
+          </p>
+          <ul className="mt-2 space-y-1 text-sm [overflow-wrap:anywhere]">
             <li>
-              PubMed:{" "}
-              <a href={`https://pubmed.ncbi.nlm.nih.gov/${article.pmid}/`} target="_blank" rel="noopener noreferrer" className="underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-2">
-                PMID: {article.pmid}
+              <a href={`https://pubmed.ncbi.nlm.nih.gov/${article.pmid}/`} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-2">
+                PubMedで抄録を読む（PMID {article.pmid}）
               </a>
             </li>
             <li>
-              DOI:{" "}
-              <a href={`https://doi.org/${article.doi}`} target="_blank" rel="noopener noreferrer" className="underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-2">
-                {article.doi}
+              <a href={`https://doi.org/${article.doi}`} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-2">
+                出版社のページを開く（DOI {article.doi}）
               </a>
             </li>
           </ul>
@@ -180,7 +209,7 @@ export default async function ResearchDetailPage({ params }: Props) {
       <nav aria-label="ほかの研究紹介" className="reader-navigation mt-10">
         {olderArticle ? (
           <Link href={`/research/${olderArticle.slug}`} className="page-secondary-action">
-            <ArrowLeft size={16} aria-hidden="true" />古い記事：{olderArticle.title}
+            <ArrowLeft size={16} aria-hidden="true" />次の記事　{olderArticle.title}
           </Link>
         ) : (
           <Link href="/research" className="page-secondary-action">
@@ -189,7 +218,7 @@ export default async function ResearchDetailPage({ params }: Props) {
         )}
         {newerArticle ? (
           <Link href={`/research/${newerArticle.slug}`} className="page-secondary-action">
-            新しい記事：{newerArticle.title}<ArrowRight size={16} aria-hidden="true" />
+            前の記事　{newerArticle.title}<ArrowRight size={16} aria-hidden="true" />
           </Link>
         ) : olderArticle ? (
           <Link href="/research" className="page-secondary-action">
@@ -197,7 +226,7 @@ export default async function ResearchDetailPage({ params }: Props) {
           </Link>
         ) : null}
       </nav>
-      <AuthorSupervisorCard revisedAt={revisedAt} className="mt-10" />
+      <AuthorSupervisorCard className="mt-10" />
       <ContentEndAd key={article.slug} />
     </div>
   );

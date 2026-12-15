@@ -1,6 +1,7 @@
 import { CURRICULUM_CHAPTERS_META } from '@/data/curriculumOutline';
 import { readingUnits } from '@/data/publicLectures/readingUnitCatalog';
 import { KIKEI_VESSELS } from '@/data/kikeiData';
+import { RESEARCH_ARTICLES } from '@/data/researchData';
 import { SYMPTOMS } from '@/data/symptomData';
 import { SYMPTOM_RESEARCH_NOTES, SYMPTOM_RESEARCH_REVISED_AT } from '@/data/symptomResearchNotes';
 import { ACUPUNCTURE_GUIDE, ACUPUNCTURE_RESEARCH, MIGRAINE_RESEARCH_HREF, acupunctureResearchHref } from '@/config/acupunctureLearning';
@@ -417,17 +418,17 @@ export const PAGE_REVISIONS: Record<string, string> = {
     '/learn/lectures/pathomechanism-basics', '/learn/lectures/qi-blood-fluids',
     '/learn/lectures/how-patterns-change',
   ].map(route => [route, '2026-12-09'])),
-  '/updates': '2026-12-11',
+  '/updates': '2026-12-15',
   '/clinical': '2026-12-11',
   '/learn/lectures/meridians-and-points': '2026-12-11',
-  // 2026-12-13: 研究アーカイブ（/research）を新設し、第1号（慢性咳嗽の深さ比較試験）を掲載。
-  // /learn と /library には研究アーカイブへの入口リンクを追加した。
-  '/research': '2026-12-13',
-  '/research/chronic-cough-acupuncture-depth': '2026-12-13',
-  // 2026-12-14: 研究アーカイブ第2・3号（不眠の用量反応メタ回帰／急性胆嚢炎の陽陵泉パイロット試験）を掲載。
-  '/research/insomnia-acupuncture-dose-response': '2026-12-14',
-  '/research/acute-cholecystitis-gb34-pilot': '2026-12-14',
-  ...Object.fromEntries(['/learn', '/library'].map(route => [route, '2026-12-13'])),
+  // 研究一覧、個別の構造化データ、サイトマップで同じ記事の更新日を使う。
+  '/research': RESEARCH_ARTICLES.reduce((latest, article) => {
+    const date = article.updatedAt ?? article.publishedAt;
+    return date > latest ? date : latest;
+  }, '2026-12-15'),
+  ...Object.fromEntries(RESEARCH_ARTICLES.map(article => [`/research/${article.slug}`, article.updatedAt ?? article.publishedAt])),
+  ...Object.fromEntries(['/learn', '/library'].map(route => [route, '2026-12-15'])),
+  ...Object.fromEntries(TRADITIONAL_SYMPTOMS.filter(({ points }) => points.length > 1).map(({ href }) => [href, '2026-12-15'])),
   ...Object.fromEntries(SYMPTOMS.map(({ id }) => ['/symptoms/' + id, '2026-12-14'])),
 };
 export const SITE_UPDATES: readonly {
@@ -438,6 +439,28 @@ export const SITE_UPDATES: readonly {
   href?: string;
   links?: readonly { href: string; label: string }[];
 }[] = [
+  {
+    date: '2026-12-15', label: '研究記事の図と解説を原著の抄録に合わせて修正',
+    text: '不眠の研究では推定値と通院回数の違いを、急性胆嚢炎の研究では痛みが軽くなる速さと累積量の違いを説明しました。慢性のせきの比較図からは、抄録にない通常鍼群の深さの数値を削除しました。',
+    links: [
+      { href: '/research/insomnia-acupuncture-dose-response', label: '不眠' },
+      { href: '/research/acute-cholecystitis-gb34-pilot', label: '急性胆嚢炎' },
+      { href: '/research/chronic-cough-acupuncture-depth', label: '慢性のせき' },
+    ],
+  },
+  {
+    date: '2026-12-15', label: '検索と講義の再開、資料の探し方を改善',
+    text: '「合谷 ツボ」のように複数の言葉で検索できます。講義で読んでいた節と前回の演習を別々に記録します。文献・古典・症例教材には、各資料を直接開けるリンクを付けました。',
+    links: [
+      { href: '/search', label: 'サイト内検索' },
+      { href: '/learn', label: '講義と演習' },
+      { href: '/library', label: '文献・古典・症例教材' },
+    ],
+  },
+  {
+    date: '2026-12-14', label: '鍼灸の研究アーカイブに不眠と急性胆嚢炎の研究を追加', href: '/research',
+    text: '12月13日に公開した慢性のせきの比較試験に続き、原発性不眠の90試験をまとめた分析と、急性胆嚢炎で入院した30人の予備試験を紹介します。',
+  },
   { date: '2026-11-27', label: '症状ガイド・サイト内検索・演習の入口を整理', text: '症状別ガイドから症状の記録と受診案内を探しやすくしました。サイト内検索では結果の種類を選べます。模擬症例は設問から安全上の注意や経過を見返せます。', links: [{ href: '/symptoms', label: '症状別ガイド' }, { href: '/search', label: 'サイト内検索' }, { href: '/clinical', label: '臨床演習' }] },
   { date: '2026-11-26', label: '奇経八脈の図と、検索・復習の戻り先', text: '流注図のツボを図鑑と照合し、督脈の図で百会を八脈交会穴としていた表示を訂正しました。用語と文献は検索結果から該当箇所を直接開けます。復習で講義を読み返したあとも、同じ問題に戻れます。', links: [{ href: '/kikei/toku#kikei-pathway', label: '督脈の流注図' }, { href: '/glossary', label: '用語集' }, { href: '/learn/review', label: '復習' }] },
   { date: '2026-11-26', label: '講義・研究の本文検索と症状別ガイドの絞り込み', text: '講義や研究の本文にある言葉を検索し、一致した節を直接開けるようにしました。症状別ガイドでは「眠れない」などの普段の言い方でも探せます。模擬症例は、一覧で選んだ条件を保ったまま行き来できます。', links: [{ href: '/search', label: 'サイト内検索' }, { href: '/symptoms', label: '症状別ガイド' }, { href: '/cases', label: '模擬症例' }] },

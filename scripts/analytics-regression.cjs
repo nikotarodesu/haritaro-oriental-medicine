@@ -13,10 +13,11 @@ const storage = new Map();
 const windowStub = {
   location: { origin: 'https://www.haritaro.jp', pathname: lecturePath, search: '?query=private', hash: '#patient' },
   localStorage: { getItem: key => storage.get(key) || null, setItem: (key, value) => storage.set(key, value) },
-  sessionStorage: { getItem: key => storage.get(key) || null, setItem: (key, value) => storage.set(key, value) },
+  sessionStorage: { getItem: key => storage.get(key) || null, setItem: (key, value) => storage.set(key, value), removeItem: key => storage.delete(key) },
 };
 const { createDataLoader } = require('./data-loader.cjs');
-const load = createDataLoader({ window: windowStub, document: { referrer: 'https://www.haritaro.jp/notes?patient=private#private' }, URL, console, Date, setTimeout, clearTimeout });
+const navigatorStub = {};
+const load = createDataLoader({ window: windowStub, navigator: navigatorStub, document: { referrer: 'https://www.haritaro.jp/notes?patient=private#private' }, URL, console, Date, setTimeout, clearTimeout });
 const analytics = load('src/utils/analytics');
 const { publicAnalyticsPath, analyticsDocumentPath, analyticsReferrer, sanitizeAnalyticsParams, learningReturnGap, trackEvent, trackPublicNavigationAction, trackAtlasDisclosure, flushAnalyticsEvents, trackLearningPageView, trackWebVital, trackSubscriptionStep, trackSubscriptionPurchase } = analytics;
 
@@ -128,6 +129,69 @@ windowStub.location.pathname = '/tsubo';
 trackEvent('search_result_click', { placement: 'atlas_search_results', query: 'private' });
 assert.equal(events.length, beforeBadRead, 'Unexpected actions and search-result routes send no telemetry');
 assert(!JSON.stringify(events).includes('private'));
+
+const searchQueue = 'haritaro:analytics:search:v1';
+const disabledFlag = 'ga-disable-' + process.env.NEXT_PUBLIC_GA_ID;
+windowStub.location.pathname = '/search';
+windowStub[disabledFlag] = true;
+analytics.setAnalyticsDisabled(true);
+analytics.setAnalyticsDisabled(false);
+analytics.trackSearchAction('platform_search', 1);
+assert.equal(windowStub[disabledFlag], true, 'Navigation must respect an existing opt-out');
+assert(!storage.has(searchQueue));
+delete windowStub[disabledFlag];
+analytics.setAnalyticsDisabled(true);
+analytics.trackSearchAction('platform_search', 0);
+analytics.trackSearchAction('platform_search', 'submit');
+analytics.trackSearchAction('platform_search', 234);
+analytics.trackSearchAction('platform_search', 'acupoint');
+analytics.trackSearchAction('private', 1);
+analytics.trackSearchAction('platform_search', 'private');
+assert.deepEqual(JSON.parse(storage.get(searchQueue)), [
+  ['platform_search', 'zero'], ['platform_search', 'submit'], ['platform_search', 'over_ten'], ['platform_search', 'acupoint'],
+], 'Only fixed groups, without terms, URLs, selected IDs or exact counts');
+storage.set(searchQueue, JSON.stringify([...JSON.parse(storage.get(searchQueue)), ['private', 'tool'], ['platform_search', 'private']]));
+flushAnalyticsEvents();
+windowStub.location.pathname = '/notes';
+analytics.trackSearchAction('global_search', 1);
+flushAnalyticsEvents();
+assert.equal(events.length, beforeBadRead, 'No tag calls on search documents or private routes');
+windowStub.location.pathname = '/tsubo/li4';
+windowStub.location.search = '';
+analytics.setAnalyticsDisabled(false);
+flushAnalyticsEvents();
+flushAnalyticsEvents();
+assert(!storage.has(searchQueue));
+const searchEvents = events.slice(beforeBadRead);
+assert.deepEqual(searchEvents.map(event => event.name), ['search_results_view', 'search_zero_results', 'search_submit', 'search_results_view', 'search_result_click']);
+assert(searchEvents.every(event => event.params.page_location === windowStub.location.origin + '/search'
+  && event.params.page_referrer === '' && event.params.placement === 'platform_search'));
+assert(!JSON.stringify(searchEvents).includes('private'));
+analytics.trackSearchAction('global_search', 7);
+analytics.trackSearchAction('global_search', 'lecture');
+assert.deepEqual(events.slice(-2).map(event => event.name), ['search_results_view', 'search_result_click']);
+assert(events.slice(-2).every(event => event.params.placement === 'global_search'));
+for (const [flag, value] of [['doNotTrack', '1'], ['globalPrivacyControl', true]]) {
+  const before = events.length;
+  const tag = windowStub.gtag;
+  delete windowStub.gtag;
+  analytics.trackSearchAction('global_search', 0);
+  analytics.trackSearchAction('global_search', 'lecture');
+  windowStub.location.pathname = '/search';
+  windowStub.location.search = '?q=private';
+  analytics.trackSearchAction('platform_search', 11);
+  assert(storage.has(searchQueue));
+  navigatorStub[flag] = value;
+  windowStub.location.pathname = '/learn';
+  windowStub.location.search = '';
+  windowStub.gtag = tag;
+  flushAnalyticsEvents();
+  delete navigatorStub[flag];
+  flushAnalyticsEvents();
+  assert(!storage.has(searchQueue));
+  assert.equal(events.length, before, flag + ' clears both queues if enabled before a pending event would be sent');
+}
+windowStub.location.pathname = '/tsubo';
 
 const diagram = { kind: 'regional' };
 windowStub.location.search = '';

@@ -1,6 +1,7 @@
 import { acupunctureResearchHref } from "@/config/acupunctureLearning";
 import { ACUPUNCTURE_RESEARCH_ARTICLES } from "@/data/acupunctureResearch";
 import { ARTICLES } from "@/data/articleData";
+import { RESEARCH_ARTICLES } from "@/data/researchData";
 import { getPublicLectureArticle } from "@/data/publicLectures";
 import { readingUnits } from "@/data/publicLectures/readingUnitCatalog";
 import { readingUnitRevisions } from "@/data/publicLectures/revisions";
@@ -16,6 +17,14 @@ type Passage = { text: string; heading?: string; anchor?: string };
 const passages = new Map<string, Passage[]>();
 for (const article of ARTICLES) {
   passages.set(`/articles/${article.id}`, [{ text: article.contentMarkdown }]);
+}
+for (const article of RESEARCH_ARTICLES) {
+  passages.set(`/research/${article.slug}`, [
+    { heading: "どんな研究か", anchor: `${article.slug}-about`, text: article.about.join(" ") },
+    { heading: "結果", anchor: `${article.slug}-results`, text: article.results.join(" ") },
+    { heading: "この研究の限界", anchor: `${article.slug}-limitations`, text: article.limitations.join(" ") },
+    { heading: "ひとこと", anchor: `${article.slug}-comment`, text: article.comment.join(" ") },
+  ]);
 }
 for (const [id, guide] of Object.entries(PUBLIC_SYMPTOM_CONTENT)) {
   passages.set(`/symptoms/${id}`, [{ text: [

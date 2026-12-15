@@ -1,3 +1,4 @@
+import { ArticleByline } from "@/components/common/AuthorSupervisorCard";
 import { pageSocialMetadata, SITE_AUTHOR, SITE_ORIGIN } from "@/config/seo";
 import { PAGE_REVISIONS, PUBLIC_COPY_REVISED_AT } from "@/config/contentUpdates";
 import Link from "next/link";
@@ -142,6 +143,7 @@ export default async function CaseDetailPage({ params }: Props) {
         <Link href={symptomGuidePath(relatedGuide)} className="page-secondary-action">{relatedGuide.title}で受診の目安と相談時に伝えることを読む</Link>
         {relatedClinicalSlug && <Link href={`/clinical/symptoms/${relatedClinicalSlug}`} className="page-secondary-action">{relatedGuide.title}の問診・再評価を学ぶ（鍼灸学生・鍼灸師向け）</Link>}
       </nav>}
+      <ArticleByline revisedAt={resourceJsonLd.dateModified} className="mt-6 border-t border-divider pt-4" />
       <ContentEndAd key={id} />
     </div>
   );

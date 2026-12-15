@@ -14,6 +14,15 @@ const { prepareAcupointSearch, getAcupointMatchReason } = load('src/utils/acupoi
 const { meridianReadings } = load('src/data/tsubo/meridianReadings');
 const { belongsToAtlasClassification, getAtlasClassification } = load('src/utils/atlasClassificationSearch');
 const points = Array.from(data.getAllAcupoints());
+const { ATLAS_SEARCH_POINTS } = load('src/data/tsubo/directorySearch');
+assert.equal(ATLAS_SEARCH_POINTS.length, points.length);
+for (const [i, point] of points.entries()) {
+  const slim = ATLAS_SEARCH_POINTS[i];
+  assert.equal(slim.code, point.code);
+  // Normalize array prototypes from the independent data-loader VM contexts.
+  assert.deepEqual(structuredClone(prepareAcupointSearch(slim)), structuredClone(prepareAcupointSearch(point)), point.code + ' preserves all search fields');
+  assert(!('punctureMethod' in slim || 'crossSection' in slim));
+}
 const { resultThumbnail } = load('src/data/tsubo/atlas/resultThumbnail');
 const { ATLAS_POINT_MARKERS } = load('src/data/tsubo/atlas/markers');
 const { ATLAS_ARTICLES } = load('src/data/tsubo/atlas/articles');

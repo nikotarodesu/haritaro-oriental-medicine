@@ -507,7 +507,8 @@ const lessonParts = ['first', 'second', 'third'].map((id, index) => ({
 const lessonTargets = new Map(lessonParts.map(part => [part.dataset.lecturePart, { closest: () => part }]));
 lessonTargets.set('lecture-review', { closest: () => null });
 const visitedParts = [];
-progress.recordVisitedLecture = id => visitedParts.push(id);
+const exercises = [];
+progress.recordVisitedLecture = (id, kind) => (kind === 'exercise' ? exercises : visitedParts).push(id);
 let scheduledFrame;
 const positionCleanups = [];
 const LecturePosition = client('src/components/curriculum/PublicLecturePosition.tsx', {
@@ -545,6 +546,11 @@ visitPosition('#lecture-review', 3500);
 const previousVisitCount = visitedParts.length;
 LecturePosition({ lectureId: 'first', trackPart: true });
 assert.equal(visitedParts.length, previousVisitCount, 'Opening a review bookmark preserves older saved progress');
+for (const cleanup of positionCleanups.splice(0)) cleanup?.();
+
+LecturePosition({ lectureId: 'lecture-meridians-2', exercise: true });
+assert.deepEqual(exercises, ['lecture-meridians-2']);
+assert.equal(visitedParts.length, previousVisitCount, 'Opening a separate exercise preserves the exact lecture part');
 for (const cleanup of positionCleanups.splice(0)) cleanup?.();
 
 // Execute the actual lecture key handler, extracted with the TypeScript AST.

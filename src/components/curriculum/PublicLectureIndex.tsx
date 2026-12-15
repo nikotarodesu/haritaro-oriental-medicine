@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { ArrowRight, ChevronDown } from "lucide-react";
+import PreviousExercise from "./PreviousExercise";
 import HashTargetDetails from "@/components/common/HashTargetDetails";
 import type { PublicLectureSeries } from "@/data/publicLectures";
 import { getLectureIndexGroups, readingUnits } from "@/data/publicLectures/readingUnits";
@@ -66,6 +67,9 @@ export default function PublicLectureIndex({ series, excludeHrefs = [], separate
 
   return (
     <div className="grid gap-2.5">
+      {separateChapterAnchors && <PreviousExercise entries={groups.flatMap(group =>
+        group.entries.map(({ id, href, title }) => ({ id, href, title }))
+      )} />}
       {groups.map(group => (
         <section key={group.id} id={group.anchor}>
           <HashTargetDetails className="reader-contents" triggerScopeId={group.anchor}

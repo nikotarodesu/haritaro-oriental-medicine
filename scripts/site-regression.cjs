@@ -92,7 +92,10 @@ for (const lectureId of lectureIds) {
   else assertRevision(route, SITE_REVISED_AT);
 }
 for (const unit of readingUnits) assertRevision(unit.href, READING_LECTURES_REVISED_AT);
-for (const path of ['/learn', '/articles', '/learn/acupuncture/research']) assertRevision(path);
+for (const path of ['/learn', '/articles', '/learn/acupuncture/research', '/research']) assertRevision(path);
+for (const article of load('src/data/researchData').RESEARCH_ARTICLES) {
+  assertRevision('/research/' + article.slug, article.updatedAt ?? article.publishedAt);
+}
 assert(!sitemapDates.has('/curriculum'), 'The former syllabus index redirects to /learn');
 const { KEY_POINT_TYPES_GUIDE } = load('src/data/tsubo/keyPointTypes');
 const { EXTRA_POINTS, EXTRA_POINTS_PATH, EXTRA_POINTS_REVISED_AT } = load('src/data/tsubo/extraPoints');

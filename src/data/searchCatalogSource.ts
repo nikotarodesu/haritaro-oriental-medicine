@@ -28,6 +28,7 @@ import { ATLAS_LEARNING_PAIRS, atlasLearningPairHref } from "@/data/tsubo/atlas/
 import { ACUPOINT_PAIRS_PATH } from "@/data/tsubo/atlas/featuredPairs";
 import { TOOL_ITEMS } from "@/data/toolsReviewData";
 import { RESEARCH_ARTICLES } from "@/data/researchData";
+import { COURSE_MINI_CASES } from "@/data/courseMiniCases";
 import { atlasLocationWithoutUnitNote } from "@/data/tsubo/friendlyLocations";
 import { getPointLocationLabels } from "@/data/tsubo/pointLocationLabels";
 
@@ -41,12 +42,89 @@ const progressiveCaseDescriptions: Readonly<Record<string, string>> = {
   'mixed-temperature': 'ほてりと冷えが出る部位と時刻を比べる練習',
 };
 
+// Index only public metadata in the quick search. Long passages stay on the server.
+const researchTerms = ["PSQI", "CRP", "VAS", "CET", "LCQ", "留針時間", "用量反応", "睡眠の質", "ピッツバーグ睡眠質問票", "レスター咳嗽質問票", "せきの評価テスト", "曲線下面積", "炎症のマーカー"];
+const researchEntries = RESEARCH_ARTICLES.map((article): SearchResultItem => {
+  const text = [...article.about, ...article.results, ...article.limitations].join(" ");
+  return {
+    id: `research-${article.slug}`, type: "paper", title: article.title,
+    subtitle: article.summary, badge: "研究アーカイブ", url: `/research/${article.slug}`,
+    tags: [article.title, article.paperTitle, article.authors, article.design, article.journal,
+      article.paperPublishedAt, "PMID " + article.pmid, "DOI " + article.doi, ...article.symptomTags,
+      "研究", "論文", ...article.points.flatMap(point => [point.name, point.codeLabel]),
+      ...researchTerms.filter(term => text.includes(term))],
+  };
+});
+
 const STATIC_TOOLS: SearchResultItem[] = [
+  {
+    id: "reading-index", type: "tool", title: "東洋医学の講義の目次", badge: "東洋医学の講義",
+    subtitle: "章を開いて、読みたい講義を選べます。", url: "/learn#reading-topics",
+    exactTerms: ["講義", "講義目次", "講義の目次", "講義一覧", "東洋医学の講義", "目次"],
+    tags: ["講義目次", "講義一覧", "カリキュラム"],
+  },
+  {
+    id: "exercise-index", type: "tool", title: "演習の目次", badge: "演習",
+    subtitle: "図鑑や臨床演習に関連する教材を探せます。", url: "/learn#exercise-topics",
+    exactTerms: ["演習目次", "演習の目次", "演習一覧"], tags: ["演習目次", "演習一覧"],
+  },
+  {
+    id: "mini-case-index", type: "tool", title: "ミニケース", badge: "演習",
+    subtitle: "短い架空の事例を読み、分かることや次に確かめたいことを考えます。", url: "/learn#mini-case-topics",
+    exactTerms: ["ミニケース", "ミニケース一覧"], tags: Object.values(COURSE_MINI_CASES).map(item => item.title),
+  },
+  {
+    id: "tsubo-index", type: "tool", title: "ツボ図鑑", badge: "図鑑",
+    subtitle: "経脈や体の部位から361穴の位置を調べられます。", url: "/tsubo",
+    exactTerms: ["ツボ", "経穴", "ツボ図鑑", "経穴図鑑", "ツボ一覧", "経穴一覧", "ツボの一覧", "経穴の一覧"], tags: ["経穴", "経穴図鑑", "一覧"],
+  },
+  {
+    id: "tsubo-practice", type: "tool", title: "ツボの復習", badge: "演習",
+    subtitle: "経脈や部位を選んで、ツボの位置と分類を小テストで確かめます。", url: "/tsubo/practice",
+    exactTerms: ["ツボの復習", "経穴の復習", "ツボ復習", "経穴復習", "ツボクイズ", "経穴クイズ"],
+    tags: ["ツボの小テスト", "ツボの練習", "経穴の練習", "経穴", "クイズ"],
+  },
+  {
+    id: "glossary-index", type: "tool", title: "東洋医学の用語集", badge: "用語集",
+    subtitle: "専門用語の読み方や意味を調べられます。", url: "/glossary",
+    exactTerms: ["用語集", "用語辞典", "専門用語", "用語一覧"], tags: ["東洋医学用語集", "用語辞典"],
+  },
+  {
+    id: "contact", type: "tool", title: "お問い合わせ", badge: "サイト案内",
+    subtitle: "記事の訂正やサイトの使い方、取材などについて連絡できます。", url: "/contact",
+    exactTerms: ["お問い合わせ", "問い合わせ", "問合せ", "お問合せ", "連絡先", "訂正依頼"],
+    tags: ["問い合わせフォーム", "連絡先", "誤字", "修正依頼"],
+  },
+  {
+    id: "site-about", type: "tool", title: "はり太郎について", badge: "サイト案内",
+    subtitle: "運営者のプロフィールと資格を紹介します。", url: "/about",
+    exactTerms: ["運営者", "運営者情報", "プロフィール", "はり太郎について"], tags: ["著者", "執筆者"],
+  },
+  {
+    id: "editorial-policy", type: "tool", title: "医学記述・出典の確認方針", badge: "サイト案内",
+    subtitle: "論文や古典の確認範囲、第三者による監修の状況を掲載しています。", url: "/editorial-policy",
+    exactTerms: ["編集方針", "確認方針", "監修", "監修者", "出典の確認"], tags: ["編集方針", "監修者"],
+  },
+  {
+    id: "safety-guide", type: "tool", title: "受診の目安と鍼灸の安全性", badge: "一般向けガイド",
+    subtitle: "受診を急ぐときの目安と、鍼灸を受ける前後に確かめることを調べられます。", url: "/safety",
+    exactTerms: ["受診の目安", "鍼灸の安全性", "安全性", "救急受診"], tags: ["受診目安", "救急受診", "安全性"],
+  },
+  {
+    id: "updates", type: "tool", title: "更新情報", badge: "サイト案内",
+    subtitle: "新しく公開した教材や解説、図の修正履歴を確認できます。", url: "/updates",
+    exactTerms: ["更新情報", "更新履歴", "新着", "新着情報", "お知らせ"], tags: ["更新履歴", "新着情報", "お知らせ"],
+  },
+  {
+    id: "privacy", type: "tool", title: "プライバシーポリシー・免責事項", badge: "サイト案内",
+    subtitle: "取得する情報や広告・アクセス解析での外部送信について説明しています。", url: "/privacy",
+    exactTerms: ["プライバシーポリシー", "プライバシー", "個人情報", "免責事項"], tags: ["個人情報", "Cookie", "クッキー"],
+  },
   { id: "tool-learning-essentials", type: "tool", title: "東洋医学の要点", subtitle: "陰陽・気血津液・経絡などの基本を一問ずつ確認する", badge: "学習ガイド", url: "/learn/essentials", tags: ["東洋医学", "要点", "まとめ", "基礎", "陰陽", "気血津液", "経絡"] },
   { id: 'clinical-home', type: 'tool', title: '臨床演習', subtitle: '体質チェック、模擬症例、主訴別の確認ガイドを選ぶ', badge: '臨床', url: '/clinical', tags: ['主訴','問診','臨床','鍼灸師'] },
   { id: 'tools-home', type: 'tool', title: '鍼灸用品レビュー', subtitle: '臨床で実際に買って使った鍼灸の道具20点の記録', badge: '鍼灸用品', url: '/tools', tags: ['道具','鍼','灸','用品','レビュー','鍼灸師'] },
   { id: 'research-home', type: 'paper', title: '研究アーカイブ', subtitle: '鍼灸に関する新しい研究を、結果と限界をセットで紹介する記録', badge: '研究', url: '/research', tags: ['研究','論文','エビデンス','ランダム化比較試験','新しい研究'] },
-  ...RESEARCH_ARTICLES.map(article => ({ id: `research-${article.slug}`, type: 'paper' as const, title: article.title, subtitle: article.summary, badge: '研究アーカイブ', url: `/research/${article.slug}`, tags: [article.title, article.design, article.journal, ...article.symptomTags, '研究', '論文', ...article.points.map(point => point.name)] })),
+  ...researchEntries,
   ...TOOL_ITEMS.map(item => ({ id: `tool-${item.id}`, type: 'tool' as const, title: item.name, subtitle: item.summary, badge: '鍼灸用品', url: `/tools/${item.id}`, tags: [item.name, item.category, item.maker, '道具', '使用感'].filter(Boolean) })),
   ...CLINICAL_COMPLAINTS.map(item => ({ id: `clinical-${item.slug}`, type: 'tool' as const, searchRole: 'professional-guide' as const, title: `${item.title}の問診・再評価`, subtitle: item.summary, badge: '臨床演習ガイド', url: `/clinical/symptoms/${item.slug}`, tags: [item.title,'主訴','問診','四診','再評価','鍼灸師の確認ガイド'] })),
   { id: 'clinical-records', type: 'tool' as const, searchRole: 'professional-guide' as const, title: '鍼灸のカルテ（施術録）の書き方', subtitle: '書く項目の型とSOAPの記入例・見本、処方の記法、保存期間をまとめた鍼灸師向けガイド', badge: '臨床演習ガイド', url: '/clinical/records', tags: ['カルテ','施術録','書き方','SOAP','記入例','記録','処方','配穴','保存期間','鍼灸師の確認ガイド'] },
@@ -394,6 +472,9 @@ export function buildSearchCatalog(): SearchResultItem[] {
           p.targetCondition,
           p.studyDesign,
           p.journal,
+          ...(p.pmid ? ["PMID " + p.pmid] : []),
+          ...(p.pmcid ? [p.pmcid] : []),
+          ...(p.doi ? ["DOI " + p.doi] : []),
           ...p.authors,
           "論文", "研究", "文献", "エビデンス",
           ...p.tags,

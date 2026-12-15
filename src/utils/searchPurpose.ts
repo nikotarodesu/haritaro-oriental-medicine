@@ -31,10 +31,22 @@ const SPOKEN_TOPICS = new Map([
   ["肩がこる", "肩こり"], ["肩が凝る", "肩こり"], ["肩のこり", "肩こり"],
   ["眠れない", "不眠"], ["寝つけない", "不眠"], ["寝付けない", "不眠"],
 ]);
+// When a tool name is split by spaces, keep the atlas context (e.g. ツボ 復習).
+const POINT_TOOLS = new Map([
+  ["復習", "ツボの復習"], ["小テスト", "ツボの復習"], ["くいず", "ツボの復習"], ["練習", "ツボの復習"],
+  ["比較", "ツボを比べる"], ["比べる", "ツボを比べる"], ["組み合わせ", "ツボの組み合わせ"],
+  ["図鑑", "ツボ図鑑"], ["一覧", "ツボ図鑑"],
+]);
 const POINT_LOCATION_END = /\s*(?:の\s*)?(?:(?:(?:つぼ|経穴)\s*の\s*)?(?:場所|位置|部位|目印)(?:\s*(?:は\s*どこ(?:ですか)?|を\s*(?:知りたい|教えて(?:ください)?)))?|(?:は\s*)?どこ(?:にある)?(?:ですか)?)$/u;
 const POINT_COMPARISON_END = /\s*(?:の\s*)?(?:(?:場所|位置)\s*の\s*)?(?:違い|ちがい|比較|見分け方)\s*$/u;
 const POINT_SEPARATORS = /[\s・、,/]+/u;
 const MAX_COMPARISON_POINTS = 4;
+
+function publicationIdentifier(query: string) {
+  const pmid = /^(?:pmid\s*:?\s*|https?:\/\/pubmed\.ncbi\.nlm\.nih\.gov\/)(\d{1,9})\/?$/u.exec(query);
+  const doi = /^(?:doi\s*:?\s*|https?:\/\/(?:dx\.)?doi\.org\/)(10\.\d{4,9}\/\S+)$/u.exec(query);
+  return pmid?.[1] ?? doi?.[1];
+}
 
 function joinedPointCodes(term: string, pointCode: (name: string) => string | undefined, limit: number): string[] | null {
   const exact = pointCode(term);
@@ -87,7 +99,9 @@ function pointLookupResult<T extends PurposeSearchItem>(
 }
 
 export function preparePurposeSearchQuery(query: string, requestedPurpose: SearchPurpose = "auto") {
-  const originalQuery = prepareSearchQuery(query.replace(/[?？。!！]+\s*$/, ""));
+  const rawQuery = prepareSearchQuery(query.replace(/[?？。!！]+\s*$/, ""));
+  const identifier = publicationIdentifier(rawQuery.normalized);
+  const originalQuery = identifier ? prepareSearchQuery(identifier) : rawQuery;
   // Support a short definition question without treating "とは" as part of the term.
   const lookupQuery = originalQuery.normalized.endsWith("とは") && originalQuery.normalized.length > 2
     ? prepareSearchQuery(originalQuery.normalized.slice(0, -2)) : originalQuery;
@@ -101,7 +115,8 @@ export function preparePurposeSearchQuery(query: string, requestedPurpose: Searc
   // Match the topic of a question so results can point to a relevant guide.
   const bareTopic = getPointSearchTopic(topicQuery.normalized);
   const classification = getAtlasClassification(bareTopic);
-  const searchTopic = classification?.name ?? SPOKEN_TOPICS.get(bareTopic) ?? bareTopic;
+  const pointTool = topicQuery.tokens.some(token => token === "つぼ" || token === "経穴") ? POINT_TOOLS.get(bareTopic) : undefined;
+  const searchTopic = classification?.name ?? pointTool ?? SPOKEN_TOPICS.get(bareTopic) ?? bareTopic;
   return {
     purpose,
     classification,

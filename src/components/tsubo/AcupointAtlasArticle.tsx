@@ -146,6 +146,7 @@ export default function AcupointAtlasArticle({ point, article, marker, meridianP
         <AcupointResearch point={point} anchorId={hasTraditional ? "acupoint-study-overview" : undefined}
           context={researchNotes && { title: "出典に挙げた研究", paragraphs: researchNotes }} />
       </AcupointCareAndResearch>
+      <a href="#point-contents" className="atlas-text-action justify-self-start text-sm print:hidden">{point.name}の目次に戻る</a>
 
       <AcupointTopic topic="nearby">
         <AcupointLocationComparison point={point} related={nearbyCards}>
@@ -178,6 +179,7 @@ export default function AcupointAtlasArticle({ point, article, marker, meridianP
       <div className="atlas-secondary-sections">
         <AcupointReferences point={point} editorialLinks={article.symptomLinks} sources={article.sources} />
       </div>
+      <a href="#point-topic-location" className="atlas-text-action justify-self-start text-sm print:hidden">{point.name}の位置図に戻る</a>
       <ContentEndAd key={point.code} />
     </article>
   );

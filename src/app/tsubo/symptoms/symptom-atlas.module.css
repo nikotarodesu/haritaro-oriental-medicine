@@ -128,4 +128,18 @@
   overflow-wrap: anywhere;
 }
 
+.regionList { padding-block: 0 .65rem; }
+.regionList div { display: flex; align-items: baseline; flex-wrap: wrap; column-gap: 1rem; }
+.regionList strong { color: var(--atlas-muted); font-size: .875rem; }
+.regionList a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  color: var(--atlas-accent);
+  text-decoration: underline;
+  text-underline-offset: .22em;
+}
+.result { scroll-margin-block-start: calc(var(--site-header-height, 4rem) + 1rem); }
+.result:target { outline: 2px solid var(--atlas-accent); outline-offset: 2px; }
+
 .continue { display: flex; flex-wrap: wrap; gap: .25rem 1rem; }

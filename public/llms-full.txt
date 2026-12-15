@@ -10,11 +10,16 @@
 
 ## 確認状況
 - [受診の目安と鍼灸の安全性](https://www.haritaro.jp/safety): 救急受診を優先する症状と、安全指針の出典をまとめています。刺入深度・角度・灸量・針路など、施術の具体的な指示は掲載していません。
-- [研究アーカイブ](https://www.haritaro.jp/research): [慢性咳嗽の鍼の深さ比較試験](https://www.haritaro.jp/research/chronic-cough-acupuncture-depth)
 - [鍼灸の研究を読む](https://www.haritaro.jp/learn/acupuncture/research): 腰痛・坐骨神経痛、術後の吐き気・内関、鍼灸の有害事象について、試験の対象、比較相手、評価項目と原典を確認できます。
 - [医学記述・出典の確認方針](https://www.haritaro.jp/editorial-policy): 書誌の確認、研究結果の解釈、第三者による監修の状況を分けて公開しています。
 - [第三者監修の状況](https://www.haritaro.jp/editorial-policy#review-record): 執筆者による出典確認と第三者監修の範囲を確認できます。
 - [研究資料・古典・症例教材](https://www.haritaro.jp/library): 書誌情報を確認した論文を掲載します。研究対象・結果・適用範囲は各項目で確認できます。古典の分類を現代医学の生理学的機序の証明として扱いません。
+
+## 研究アーカイブの新着
+- [研究アーカイブ](https://www.haritaro.jp/research): 鍼灸の研究を症状別に探せます。論文の抄録から、何を比べたか、結果とその限界を解説します。
+- [不眠と鍼の回数・頻度・留針時間の関係｜90試験の分析](https://www.haritaro.jp/research/insomnia-acupuncture-dose-response): 原発性不眠の90試験を分析すると、鍼の回数や頻度、留針時間と睡眠の質の変化との関係は直線的ではありませんでした。個人に必要な通院回数や上限は、この分析からは分かりません。 [原著抄録](https://pubmed.ncbi.nlm.nih.gov/43162217/)（抄録確認 2026-12-15）
+- [急性胆嚢炎の入院治療に陽陵泉の鍼を加えた30人の予備試験](https://www.haritaro.jp/research/acute-cholecystitis-gb34-pilot): 軽症の急性胆嚢炎で入院した30人の予備試験では、通常治療に陽陵泉（GB34）の鍼を加えた群で痛みが早く軽減しました。入院中の痛みの累積量には統計的に有意な差を確認できませんでした。 [原著抄録](https://pubmed.ncbi.nlm.nih.gov/43159559/)（抄録確認 2026-12-15）
+- [慢性のせきへの鍼｜深さと手技の異なる2群を比べた試験](https://www.haritaro.jp/research/chronic-cough-acupuncture-depth): 慢性咳嗽の68人を対象とした試験では、両群でせきが軽減し、通常鍼群の成績が浅い鍼群を上回りました。手技も異なり、通常鍼群では盲検の維持が難しく、深さだけの影響は分かりません。 [原著抄録](https://pubmed.ncbi.nlm.nih.gov/43162204/)（抄録確認 2026-12-15）
 
 ## はり太郎の東洋医学
 - [東洋医学の講義と演習の目次](https://www.haritaro.jp/learn): 16講の読み物、演習、ミニケースをテーマから選べます。

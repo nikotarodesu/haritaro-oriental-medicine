@@ -4,9 +4,9 @@ import { useEffect, useEffectEvent } from "react";
 import { useCurriculumProgress } from "@/contexts/CurriculumProgressContext";
 import { manageLectureReadingNavigation } from "@/utils/lectureAnchors";
 
-export default function PublicLecturePosition({ lectureId, trackPart = false }: { lectureId: string; trackPart?: boolean }) {
+export default function PublicLecturePosition({ lectureId, trackPart = false, exercise = false }: { lectureId: string; trackPart?: boolean; exercise?: boolean }) {
   const { isMounted, recordVisitedLecture } = useCurriculumProgress();
-  const recordVisit = useEffectEvent((id: string) => recordVisitedLecture(id));
+  const recordVisit = useEffectEvent((id: string) => recordVisitedLecture(id, exercise ? "exercise" : "reading"));
   useEffect(() => {
     if (!isMounted) return;
     if (!trackPart) {

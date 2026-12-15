@@ -30,7 +30,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     title,
     description: guide.description,
     alternates: { canonical: guide.href },
-    ...pageSocialMetadata(title, guide.description, guide.href),
+    ...pageSocialMetadata(title, guide.description, guide.href, true),
   };
 }
 
@@ -65,6 +65,7 @@ export default async function ComparisonGuidePage({ params }: Props) {
         "@type": "Article",
         "@id": `${url}#article`,
         mainEntityOfPage: url,
+        image: `${url}/opengraph-image`,
         headline: guide.title,
         description: guide.description,
         inLanguage: "ja",

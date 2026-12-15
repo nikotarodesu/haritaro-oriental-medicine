@@ -3,13 +3,9 @@
 import { Suspense, useState, useMemo, useEffect, useRef, useCallback, type ReactNode } from "react";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
-import { 
-  getAllAcupoints, 
-  getPublishedAcupoints, 
-  AcupointMaster, 
-  MERIDIANS, 
-  compareAcupointsByMeridianOrder 
-} from "@/data/tsubo";
+import { ATLAS_SEARCH_POINTS, type AtlasSearchPoint } from "@/data/tsubo/directorySearch";
+import { compareAcupointsByMeridianOrder } from "@/data/tsubo/meridianOrder";
+import { MERIDIANS } from "@/data/tsubo/meridiansData";
 import { 
   Compass, 
   SlidersHorizontal,
@@ -67,7 +63,7 @@ const selectionLabels: Record<SelectionKey, string> = {
   selectedBodyPart: "部位", selectedMeridian: "経絡", selectedCategory: "要穴", onlyPublished: "主要経穴",
 };
 
-function conflictingSelections(point: AcupointMaster, filters: Selection) {
+function conflictingSelections(point: AtlasSearchPoint, filters: Selection) {
   const keys: SelectionKey[] = [];
   if (filters.selectedBodyPart !== "すべて" && point.bodyPart !== filters.selectedBodyPart) keys.push("selectedBodyPart");
   if (filters.selectedMeridian !== "すべて" && point.meridianShort !== filters.selectedMeridian) keys.push("selectedMeridian");
@@ -89,12 +85,12 @@ export default function TsuboInteractiveClient({ bodyMapChoices, featuredPoints,
   indexLinks?: ReactNode;
   symptomSearch?: ReactNode;
 }) {
-  const allPoints = useMemo(() => getAllAcupoints(), []);
-  const publishedCount = useMemo(() => getPublishedAcupoints().length, []);
+  const allPoints = ATLAS_SEARCH_POINTS;
+  const publishedCount = useMemo(() => allPoints.filter(point => point.status === "published").length, [allPoints]);
   const searchIndex = useMemo(() => new Map(allPoints.map(point => [point.code, prepareAcupointSearch(point)])), [allPoints]);
   const [filters, setFilters] = useState<Filters>(DEFAULT_FILTERS);
   const { searchQuery, selectedBodyPart, selectedMeridian, selectedCategory, onlyPublished, sortOption, viewMode } = filters;
-  const [selectedTsubo, setSelectedTsubo] = useState<AcupointMaster | null>(null);
+  const [selectedTsubo, setSelectedTsubo] = useState<AtlasSearchPoint | null>(null);
   const [showBodyMap, setShowBodyMap] = useState(true);
   const [showFilters, setShowFilters] = useState(false);
   const [allPointsOpen, setAllPointsOpen] = useState(false);
@@ -531,15 +527,15 @@ export default function TsuboInteractiveClient({ bodyMapChoices, featuredPoints,
             主要経穴（{publishedCount}穴）のみ表示</label>
         </details>
         {!showBodyMap && !showFilters && emptyResults}
-        <nav aria-label="症状・一覧・比較" className="dictionary-search-shortcuts">
-          {symptomSearch}
-          {totalItems > 0 && !(showBodyMap && hasRegion || showFilters && hasMeridian) &&
+        <nav aria-label="症状・一覧・比較" className="dictionary-search-shortcuts" data-searching={hasSearchQuery || undefined}>
+          {!hasSearchQuery && symptomSearch}
+          {!hasSearchQuery && totalItems > 0 && !(showBodyMap && hasRegion || showFilters && hasMeridian) &&
             <a href="#tsubo-list" className="atlas-search-index-link">{browsingWithoutFilters ? `全${allPoints.length}穴を見る` : resultsLinkText}</a>}
           {nearbyComparisons && <a href="#nearby-comparisons" className="dictionary-comparison-link"><span>近いツボを比べる</span><small>同じ部位の目印を図で見分ける</small></a>}
           <Link href="/tsubo/compare?empty=1" className="dictionary-comparison-link"><span>ツボを選んで比べる</span><small>名前や番号で2〜3穴を選ぶ</small></Link>
         </nav>
       </form>
-      {indexLinks}
+      {!hasSearchQuery && indexLinks}
 
       {browsingWithoutFilters && <>{featuredPoints}{nearbyComparisons}</>}
 
@@ -561,7 +557,7 @@ export default function TsuboInteractiveClient({ bodyMapChoices, featuredPoints,
                 {resultLabel ? `${resultLabel}　` : "全"}{exactCode && "完全一致 "}<strong>{totalItems}</strong>穴
                 {totalPages > 1 && <span className="tsubo-page-range">（{pageStart + 1}〜{pageStart + paginatedTsubos.length}穴目）</span>}
               </>}
-              {searchTopic !== normalizedQuery && !classification && <span className="block text-sm">「{searchTopic}」で検索</span>}
+              {searchTopic !== normalizedQuery && !classification && <span className="ms-2 inline-block text-sm">「{searchTopic}」で検索</span>}
             </p>
             {resultTerms.length === 1 && resultLabel === "首・肩" && <PosteriorNeckIndexLink />}
             {hasSelectionFilters && <div className="tsubo-reset-actions">
@@ -746,6 +742,10 @@ export default function TsuboInteractiveClient({ bodyMapChoices, featuredPoints,
       </section>
       </HashTargetDetails>}
 
+      {hasSearchQuery && <>
+        <nav aria-label="症状別の索引" className="dictionary-search-shortcuts">{symptomSearch}</nav>
+        {indexLinks}
+      </>}
       {!browsingWithoutFilters && nearbyComparisons}
     </div>
   );

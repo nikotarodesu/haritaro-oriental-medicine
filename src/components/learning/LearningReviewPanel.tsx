@@ -59,11 +59,12 @@ function focusPracticeReviewList() {
 
 function ReviewWorkspace({ owner, compact, readingQuestions, practiceQuestions }: ReviewPanelProps & { owner: string; compact: boolean }) {
   const requestedReview = useSearchParams().get('resumeReview');
-  const { quizResults, quizHistory, saveQuizResult, completedLectures, lastVisitedLectureId, revisedQuestionCount, isMounted } = useCurriculumProgress();
+  const { quizResults, quizHistory, saveQuizResult, completedLectures, lastVisitedLectureId, lastVisitedExerciseId, revisedQuestionCount, isMounted } = useCurriculumProgress();
   const { values, ready, status: syncStatus } = useLearningSync();
   const showSyncAttention = compact && syncStatus === 'memory';
   const hasCaseHistory = useMemo(() => ready && readCaseLearningRecords(values).length > 0, [ready, values]);
-  const hasClinicalStudy = Boolean(lastVisitedLectureId && clinicalLectureIds.has(lastVisitedLectureId))
+  const hasClinicalStudy = Boolean(lastVisitedExerciseId && clinicalLectureIds.has(lastVisitedExerciseId))
+    || Boolean(lastVisitedLectureId && clinicalLectureIds.has(lastVisitedLectureId))
     || Object.entries(completedLectures).some(([id, completed]) => completed && clinicalLectureIds.has(id))
     || Object.values(quizResults).some(result => (!result.kind || result.kind === 'lecture') && clinicalLectureIds.has(result.lectureId));
   const showCaseReview = hasCaseHistory || hasClinicalStudy;
@@ -110,7 +111,7 @@ function ReviewWorkspace({ owner, compact, readingQuestions, practiceQuestions }
   });
   const dueCount = due.length + overduePractice.length;
   const weakCount = weak.length + weakPractice.length;
-  const firstPractice = !lastVisitedLectureId && !session && !hasCaseHistory && !practice.length
+  const firstPractice = !lastVisitedLectureId && !lastVisitedExerciseId && !session && !hasCaseHistory && !practice.length
     && !quizHistory.length && !revisedQuestionCount && !Object.keys(quizResults).length && !Object.values(completedLectures).some(Boolean);
   const reviewHeading = session ? '進行中の復習' : firstPractice ? '確認問題' : dueCount ? '今日の復習' : weakCount ? '間違えた問題を見直す' : '次に解く問題';
   const dailyLabel = dueCount ? `今日の復習：${dueCount}問`

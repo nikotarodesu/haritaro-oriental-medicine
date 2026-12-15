@@ -16,7 +16,7 @@ const description = "WHO標準経穴部位の計測方法を、前腕・すね�
 export const metadata: Metadata = {
   title,
   description,
-  ...pageSocialMetadata(title, description, path),
+  ...pageSocialMetadata(title, description, path, true),
   alternates: { canonical: path },
 };
 
@@ -28,6 +28,7 @@ const structuredData = {
       headline: title,
       description,
       url: siteUrl + path,
+      image: siteUrl + path + "/opengraph-image",
       inLanguage: "ja",
       dateModified: PAGE_REVISIONS[path],
       author: SITE_AUTHOR,

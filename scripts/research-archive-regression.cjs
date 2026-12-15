@@ -1,0 +1,87 @@
+/* eslint-disable @typescript-eslint/no-require-imports -- Standalone archive and citation checks. */
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const { renderToStaticMarkup } = require('react-dom/server');
+const { createDataLoader } = require('./data-loader.cjs');
+const { generateFullGuide, generateShortGuide } = require('./generate-llms.cjs');
+const load = createDataLoader();
+const { PAGE_REVISIONS, SITE_UPDATES } = load('src/config/contentUpdates');
+const { SITE_ORIGIN } = load('src/config/seo');
+const { getResearchArticlesNewestFirst } = load('src/data/researchData');
+const articles = getResearchArticlesNewestFirst();
+const detail = load('src/app/research/[slug]/page');
+const index = renderToStaticMarkup(load('src/app/research/page').default());
+const updates = renderToStaticMarkup(load('src/app/updates/page').default());
+const short = generateShortGuide();
+const full = generateFullGuide();
+
+function structuredData(html, type) {
+  const entries = [...html.matchAll(/<script type="application\/ld\+json">(.+?)<\/script>/g)];
+  const entry = entries.map(match => JSON.parse(match[1])).find(node => node['@type'] === type);
+  assert(entry, type);
+  return entry;
+}
+
+async function run() {
+  const collection = structuredData(index, 'CollectionPage');
+  assert.equal(collection.dateModified, PAGE_REVISIONS['/research']);
+  assert(index.includes('aria-live="polite"'));
+  assert.equal(new Set(articles.map(article => article.slug)).size, articles.length);
+  assert.deepEqual([...(await detail.generateStaticParams())].map(item => item.slug).sort(), [...articles].map(article => article.slug).sort());
+  for (const route of ['opengraph-image', 'twitter-image']) {
+    assert(fs.existsSync('src/app/research/[slug]/' + route + '.tsx'));
+  }
+  const rendered = new Map();
+  for (const [position, article] of articles.entries()) {
+    const path = '/research/' + article.slug;
+    const params = Promise.resolve({ slug: article.slug });
+    const meta = await detail.generateMetadata({ params });
+    const html = renderToStaticMarkup(await detail.default({ params }));
+    const data = structuredData(html, 'Article');
+    const modified = article.updatedAt ?? article.publishedAt;
+    assert.equal(PAGE_REVISIONS[path], modified);
+    assert(modified <= collection.dateModified);
+    assert(article.paperPublishedAt <= article.abstractCheckedAt);
+    assert(article.abstractCheckedAt <= modified);
+    assert.equal(meta.alternates.canonical, path);
+    assert.equal(meta.openGraph.url, SITE_ORIGIN + path);
+    assert.equal(meta.openGraph.modifiedTime, modified);
+    assert.equal(meta.openGraph.publishedTime, article.publishedAt);
+    assert.equal(meta.description, article.summary);
+    assert.equal(data.dateModified, modified);
+    assert.equal(data.datePublished, article.publishedAt);
+    assert.equal(data.url, meta.openGraph.url);
+    assert.equal(data.image, data.url + '/opengraph-image');
+    assert.equal(data.description, article.summary);
+    assert.equal(data.citation.datePublished, article.paperPublishedAt);
+    assert.equal(data.citation.name, article.paperTitle);
+    assert.equal(data.citation.url, 'https://pubmed.ncbi.nlm.nih.gov/' + article.pmid + '/');
+    assert.equal(data.citation.sameAs, 'https://doi.org/' + article.doi);
+    assert(html.includes('href="' + data.citation.url + '"') && html.includes('href="' + data.citation.sameAs + '"'));
+    assert(html.includes('原著の掲載日') && html.includes('記事の公開日') && html.includes('抄録を確認'));
+    assert(index.includes('href="' + path + '"'));
+    assert.equal(full.split('](' + data.url + ')').length, 2, 'Each article is indexed once');
+    assert.equal(short.includes('](' + data.url + ')'), position < 3);
+    assert(full.includes(article.summary) && full.includes(data.citation.url));
+    rendered.set(article.pmid, html);
+  }
+  const insomnia = rendered.get('43162217');
+  assert.match(insomnia, /20回.*週5回.*29分/);
+  assert.match(insomnia, /95%信頼区間/);
+  assert.doesNotMatch(insomnia, /回数の上限の目安|dr-curve/);
+  const pilot = rendered.get('43159559');
+  assert.match(pilot, /p=0\.002/);
+  assert.match(pilot, /p=0\.201/);
+  assert.doesNotMatch(pilot, /総量では差がなく/);
+  const cough = rendered.get('43162204');
+  assert.match(cough, /2〜3mm/);
+  assert.match(cough, /盲検/);
+  assert.doesNotMatch(cough, /10〜25mm|rd-mm/);
+  for (const id of ['membership-ended', 'notes-ended', 'earlier-updates']) assert(updates.includes('id="' + id + '"'));
+  assert(updates.indexOf(SITE_UPDATES[0].label) < updates.indexOf('id="membership-ended"'));
+  assert.equal(PAGE_REVISIONS['/updates'], SITE_UPDATES[0].date);
+  assert(SITE_UPDATES.every((update, i) => !i || SITE_UPDATES[i - 1].date >= update.date));
+  console.log('Passed: research summaries, limitations, sources, dates, images, linked AI guides and updates.');
+}
+
+run().catch(error => { console.error(error); process.exitCode = 1; });

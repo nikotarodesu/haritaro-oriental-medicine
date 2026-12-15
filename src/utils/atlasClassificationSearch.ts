@@ -49,6 +49,6 @@ export function atlasClassificationHref(group: AtlasClassification) {
   return `/tsubo?${new URLSearchParams({ [key]: group.name })}#tsubo-list`;
 }
 
-export function belongsToAtlasClassification(point: AcupointMaster, category: AtlasClassification) {
+export function belongsToAtlasClassification(point: Pick<AcupointMaster, "bodyPart" | "meridianShort">, category: AtlasClassification) {
   return category.type === "region" ? point.bodyPart === category.name : point.meridianShort === category.name;
 }

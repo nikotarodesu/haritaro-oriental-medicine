@@ -143,6 +143,7 @@ export default async function ReadingLecturePage({ params }: Props) {
         "@type": "Article",
         "@id": `${canonical}#article`,
         mainEntityOfPage: canonical,
+        image: `${canonical}/opengraph-image`,
         headline: unit.title,
         description: unit.description,
         articleSection: chapter?.label,
@@ -173,7 +174,7 @@ export default async function ReadingLecturePage({ params }: Props) {
       </header>
 
       <div className={styles.readingTools}>
-        <ReadingContents label="講義の目次" headings={unit.parts.map(part => {
+        <ReadingContents id="lecture-contents" label="講義の目次" headings={unit.parts.map(part => {
           const diagram = getPublicLectureDiagram(part.lectureId);
           return {
             id: part.anchor,
@@ -187,7 +188,7 @@ export default async function ReadingLecturePage({ params }: Props) {
       </div>
 
       <div id="lecture-content" tabIndex={-1} className="reader-content">
-        {unit.parts.map(part => {
+        {unit.parts.map((part, index) => {
           const article = getPublicLectureArticle(part.lectureId);
           if (!article) notFound();
           const topic = ATLAS_STUDY_ROUTES.find(route => route.readingHref === `${unit.href}#${part.anchor}`);
@@ -271,6 +272,9 @@ export default async function ReadingLecturePage({ params }: Props) {
                 </figure>
               )}
               {article.links?.length ? <PublicLectureLinks links={article.links} unitHref={unit.href} /> : null}
+              {unit.parts.length >= 6 && index + 1 === Math.floor(unit.parts.length / 2) && (
+                <a href="#lecture-contents" className="ui-text-link inline-flex min-h-11 items-center text-sm print:hidden">講義の目次に戻る</a>
+              )}
             </section>
           );
         })}
@@ -278,7 +282,10 @@ export default async function ReadingLecturePage({ params }: Props) {
 
       <div className="lecture-unit-end">
         <section id="lecture-review" tabIndex={-1} className={`lecture-unit-review ${styles.review}`} aria-labelledby="lecture-takeaways">
-          <h2 id="lecture-takeaways" className="reader-section-title">要点まとめ</h2>
+          <div className="flex flex-wrap items-center justify-between gap-x-4">
+            <h2 id="lecture-takeaways" className="reader-section-title">要点まとめ</h2>
+            <a href="#lecture-contents" className="ui-text-link inline-flex min-h-11 items-center text-sm print:hidden">講義の目次に戻る</a>
+          </div>
           <ul className="lecture-takeaways">
             {revision.takeaways.map(takeaway => <li key={takeaway}>{takeaway}</li>)}
           </ul>

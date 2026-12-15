@@ -19,6 +19,8 @@ declare global {
 
 export type AnalyticsEventName =
   | "search_submit"
+  | "search_results_view"
+  | "search_zero_results"
   | "search_result_click"
   | "note_export"
   | "entry_select"
@@ -119,9 +121,16 @@ export function analyticsDocumentPath(pathname: string, hasQuery: boolean): stri
   return hasQuery && (path === "/search" || path === "/tsubo" || path === "/tsubo/pairs" || (path && EXTRA_POINT_PATHS.has(path))) ? null : path;
 }
 
+let disabledForRoute = false;
 export function setAnalyticsDisabled(disabled: boolean): void {
   const measurementId = process.env.NEXT_PUBLIC_GA_ID;
-  if (measurementId) (window as unknown as Record<string, unknown>)[`ga-disable-${measurementId}`] = disabled;
+  if (!measurementId) return;
+  const flags = window as unknown as Record<string, unknown>;
+  const key = `ga-disable-${measurementId}`;
+  // Never clear an opt-out set independently of our route guard.
+  if (!disabledForRoute && flags[key] === true) return;
+  flags[key] = disabled;
+  disabledForRoute = disabled;
 }
 
 const ACUPOINT_DETAIL_PATH = /^\/tsubo\/[a-z]{2}\d{1,2}$/;
@@ -147,6 +156,7 @@ export function trackPublicNavigationAction(action: string | null | undefined): 
   if (typeof window === "undefined" || !action || !Object.hasOwn(NAVIGATION_ACTIONS, action)) return;
   const entry = NAVIGATION_ACTIONS[action];
   const path = analyticsDocumentPath(window.location.pathname, Boolean(window.location.search));
+  if (entry?.event === "search_submit" && !canMeasureSearch()) return;
   if (entry && path && entry.allowedOn(path)) trackEvent(entry.event, { placement: entry.placement });
 }
 
@@ -209,7 +219,60 @@ type SafeEvent = { name: AnalyticsEventName; params: Record<string, string | num
 const pending: SafeEvent[] = [];
 const MAX_PENDING = 40;
 
+// Query-bearing documents never load or call GA. Keep only fixed action codes
+// in this tab and report them on the next eligible public page, if there is one.
+const SEARCH_QUEUE = "haritaro:analytics:search:v1";
+const RESULT_TYPES = new Set(["article", "acupoint", "lecture", "case", "tool", "glossary", "classic", "paper", "symptom"]);
+const COUNT_GROUPS = new Set(["zero", "one", "two_to_ten", "over_ten"]);
+type SearchPlacement = "global_search" | "platform_search";
+
+function canMeasureSearch() {
+  const id = process.env.NEXT_PUBLIC_GA_ID;
+  if (!id || !/^G-[A-Z0-9]+$/.test(id) || id === "G-XXXXXXXXXX") return false;
+  if (typeof navigator !== "undefined" && ((navigator as Navigator & { globalPrivacyControl?: boolean }).globalPrivacyControl || navigator.doNotTrack === "1")) return false;
+  return disabledForRoute || (window as unknown as Record<string, unknown>)[`ga-disable-${id}`] !== true;
+}
+
+function searchEvents(placement: SearchPlacement, action: string, pathname: string): SafeEvent[] {
+  const event = (name: AnalyticsEventName, fields: Record<string, string> = {}): SafeEvent =>
+    ({ name, params: { placement, ...fields }, pathname, excludeReferrer: true });
+  if (placement !== "platform_search" && placement !== "global_search") return [];
+  if (action === "submit") return [event("search_submit")];
+  if (RESULT_TYPES.has(action)) return [event("search_result_click", { result_type: action })];
+  if (!COUNT_GROUPS.has(action)) return [];
+  const events = [event("search_results_view", { content_type: action })];
+  if (action === "zero") events.push(event("search_zero_results"));
+  return events;
+}
+
+function readSearchQueue(): [SearchPlacement, string][] {
+  const stored: unknown = JSON.parse(window.sessionStorage.getItem(SEARCH_QUEUE) || "[]");
+  return Array.isArray(stored) ? stored.slice(-MAX_PENDING).filter(pair =>
+    Array.isArray(pair) && pair.length === 2 && searchEvents(pair[0], pair[1], "/search").length > 0) : [];
+}
+
+export function trackSearchAction(placement: SearchPlacement, value: number | string): void {
+  if (typeof window === "undefined" || !canMeasureSearch()) return;
+  if (typeof value === "number" && (!Number.isSafeInteger(value) || value < 0)) return;
+  const action = typeof value === "string" ? value
+    : value === 0 ? "zero" : value === 1 ? "one" : value <= 10 ? "two_to_ten" : "over_ten";
+  const { pathname, search } = window.location;
+  if (pathname === "/search" && search) {
+    if (!searchEvents(placement, action, "/search").length) return;
+    try {
+      const queue = readSearchQueue();
+      queue.push([placement, action]);
+      window.sessionStorage.setItem(SEARCH_QUEUE, JSON.stringify(queue.slice(-MAX_PENDING)));
+    } catch { /* Skip measurement when storage is unavailable. */ }
+    return;
+  }
+  const safePath = analyticsDocumentPath(pathname, Boolean(search));
+  if (safePath && placement === "global_search") searchEvents(placement, action, safePath).forEach(emit);
+}
+
 function emit(event: SafeEvent): void {
+  // Privacy preferences may have changed while the tag was loading.
+  if (event.name.startsWith("search_") && !canMeasureSearch()) return;
   if (!window.gtag) {
     if (pending.length === MAX_PENDING) pending.shift()?.onDrop?.();
     pending.push(event);
@@ -320,6 +383,11 @@ export function trackSubscriptionPurchase(receipt: unknown): boolean {
 export function flushAnalyticsEvents(): void {
   if (typeof window === "undefined" || !window.gtag || !analyticsDocumentPath(window.location.pathname, Boolean(window.location.search))) return;
   pending.splice(0).forEach(emit);
+  try {
+    const queue = readSearchQueue();
+    window.sessionStorage.removeItem(SEARCH_QUEUE);
+    if (canMeasureSearch()) queue.forEach(([placement, action]) => searchEvents(placement, action, "/search").forEach(emit));
+  } catch { /* Private browsing or corrupt storage must never interrupt navigation. */ }
 }
 
 function studyDay(date = new Date()): string {

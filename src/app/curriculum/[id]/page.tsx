@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { notFound, permanentRedirect } from "next/navigation";
 import PublicLectureReader from "@/components/curriculum/PublicLectureReader";
 import { PAGE_REVISIONS } from "@/config/contentUpdates";
-import { SHARED_OG_IMAGES, SITE_AUTHOR, SITE_NAME } from "@/config/seo";
+import { SITE_AUTHOR, SITE_NAME } from "@/config/seo";
 import { SERIES } from "@/config/series";
 import { getArticlePreviews } from "@/data/articleData";
 import { createCurriculumReadingLinks, getCurriculumRelatedArticleIds } from "@/data/curriculumReadingGuides";
@@ -39,8 +39,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     title: { absolute: title },
     description,
     alternates: { canonical: unit?.href ?? url },
-    openGraph: { images: SHARED_OG_IMAGES, siteName: SITE_NAME, title, description, url, type: "article" },
-    twitter: { card: "summary_large_image", title, description, images: SHARED_OG_IMAGES.map(image => image.url) },
+    openGraph: { siteName: SITE_NAME, title, description, url, type: "article" },
+    twitter: { card: "summary_large_image", title, description },
   };
 }
 
@@ -67,6 +67,7 @@ export default async function CurriculumDetailPage({ params }: Props) {
         "@type": "Article",
         "@id": `${url}#article`,
         mainEntityOfPage: url,
+        image: `${url}/opengraph-image`,
         headline: article.title,
         description: article.description,
         dateModified: PAGE_REVISIONS[path],
@@ -89,7 +90,7 @@ export default async function CurriculumDetailPage({ params }: Props) {
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema).replace(/</g, "\\u003c") }} />
-      <PublicLectureReader id={id} article={article} series={series} references={references} related={related} />
+      <PublicLectureReader id={id} revisedAt={PAGE_REVISIONS[path]} article={article} series={series} references={references} related={related} />
     </>
   );
 }

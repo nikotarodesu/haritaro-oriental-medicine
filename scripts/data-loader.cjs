@@ -9,7 +9,7 @@ function createDataLoader(globals = {}) {
   function load(candidate) {
     const file = path.isAbsolute(candidate) ? candidate : path.resolve(root, candidate);
     if (file.endsWith('.json')) return JSON.parse(fs.readFileSync(file, 'utf8'));
-    const source = /\.tsx?$/.test(file) ? file : [file + '.ts', file + '.tsx'].find(candidate => fs.existsSync(candidate));
+    const source = /\.tsx?$/.test(file) ? file : [file + '.ts', file + '.tsx', path.join(file, 'index.ts'), path.join(file, 'index.tsx')].find(candidate => fs.existsSync(candidate));
     if (!source) throw new Error('Cannot resolve TypeScript module ' + file);
     if (cache.has(source)) return cache.get(source);
     const exports = {}; cache.set(source, exports);

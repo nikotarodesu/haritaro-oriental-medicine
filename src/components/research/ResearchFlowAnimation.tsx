@@ -26,8 +26,8 @@ export default function ResearchFlowAnimation({ flow }: { flow: ResearchFlow }) 
       >
         <title id="rf-svg-title">試験の流れ</title>
         <desc id="rf-svg-desc">
-          {`${flow.population}を${flow.splitLabel}、${flow.groups.map((group) => group.name).join("と")}に分け、` +
-            `${flow.schedule}の治療を行い、${flow.measurePoints.join("、")}に${flow.measureLabel}試験の流れを、順に枠が灯るアニメーションで示します。`}
+          {`${flow.population}。${flow.splitLabel}。${flow.groups.map((group) => `${group.name}（${group.detail}）`).join("、")}。` +
+            `${flow.schedule}。${flow.measurePoints.join("、")}に${flow.measureLabel}。`}
         </desc>
 
         {/* 1: 対象 */}
@@ -47,11 +47,11 @@ export default function ResearchFlowAnimation({ flow }: { flow: ResearchFlow }) 
           const top = laneTop(index);
           return (
             <g key={group.name}>
-              <rect x="40" y={top} width="118" height="38" rx="6" className="rf-box rf-s3" />
-              <text x="50" y={top + 17} className="rf-lbl-l">{group.name}</text>
-              <text x="50" y={top + 30} className="rf-sub-l">{group.detail}</text>
-              <rect x="168" y={top + 9} width="106" height="20" rx="10" className="rf-bar" />
-              <text x="221" y={top + 22} className="rf-bar-label">{flow.schedule}</text>
+              <rect x="40" y={top} width="128" height="38" rx="6" className="rf-box rf-s3" />
+              <text x="47" y={top + 17} className="rf-lbl-l">{group.name}</text>
+              <text x="47" y={top + 30} className="rf-sub-l">{group.detail}</text>
+              <rect x="176" y={top + 9} width="98" height="20" rx="10" className="rf-bar" />
+              <text x="225" y={top + 22} className="rf-bar-label">{flow.schedule}</text>
               <text x="284" y={top + 17} className="rf-done">{group.completed}</text>
               <text x="284" y={top + 30} className="rf-sub-l">{group.completedNote}</text>
             </g>

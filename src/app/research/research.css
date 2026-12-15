@@ -7,12 +7,12 @@
 .rf-diagram { display: block; width: 100%; max-width: 26rem; margin-inline: auto; }
 .rf-box { fill: var(--bg-card); stroke: var(--text-secondary); stroke-width: 1.2; }
 .rf-bar { fill: var(--bg-muted); stroke: var(--text-secondary); stroke-width: 1; }
-.rf-bar-label { fill: var(--text-secondary); font-size: 9.5px; text-anchor: middle; }
-.rf-lbl { fill: var(--text-sumi); font-size: 11.5px; font-weight: 700; text-anchor: middle; }
-.rf-lbl-l { fill: var(--text-sumi); font-size: 11.5px; font-weight: 700; }
-.rf-sub { fill: var(--text-secondary); font-size: 9px; text-anchor: middle; }
-.rf-sub-l { fill: var(--text-secondary); font-size: 9px; }
-.rf-done { fill: var(--text-sumi); font-size: 11px; font-weight: 700; }
+.rf-bar-label { fill: var(--text-secondary); font-size: 12px; text-anchor: middle; }
+.rf-lbl { fill: var(--text-sumi); font-size: 13px; font-weight: 700; text-anchor: middle; }
+.rf-lbl-l { fill: var(--text-sumi); font-size: 13px; font-weight: 700; }
+.rf-sub { fill: var(--text-secondary); font-size: 11px; text-anchor: middle; }
+.rf-sub-l { fill: var(--text-secondary); font-size: 11px; }
+.rf-done { fill: var(--text-sumi); font-size: 13px; font-weight: 700; }
 .rf-num { fill: var(--text-secondary); font-size: 10px; font-weight: 700; text-anchor: middle; }
 .rf-ln { stroke: var(--text-secondary); stroke-width: 1.4; }
 .rf-dot { fill: var(--bg-card); stroke: var(--text-secondary); stroke-width: 1.4; }
@@ -36,39 +36,25 @@
   .rf-s1, .rf-s2, .rf-s3, .rf-s4, .rf-t1, .rf-t2, .rf-t3, .rf-t4 { animation: none; }
 }
 
-.rd-anim { margin: 0; padding: .4rem .25rem 0; --rf-accent: #7F3520; }
-.dark .rd-anim { --rf-accent: #C46A58; }
-.rd-diagram { display: block; width: 100%; max-width: 26rem; margin-inline: auto; }
+.rd-anim { margin-inline: auto; max-width: 30rem; }
+.rd-diagram { display: block; width: 100%; }
 .rd-skin { fill: rgba(160, 130, 90, 0.20); }
 .rd-tissue { fill: rgba(120, 120, 120, 0.10); }
-.rd-band { fill: rgba(127, 53, 32, 0.10); }
-.dark .rd-band { fill: rgba(196, 106, 88, 0.16); }
 .rd-surf { stroke: var(--text-secondary); stroke-width: 1.4; }
-.rd-tick { stroke: var(--text-secondary); stroke-width: 1; }
-.rd-mm { fill: var(--text-secondary); font-size: 8.5px; text-anchor: end; }
-.rd-lbl { fill: var(--text-sumi); font-size: 11px; font-weight: 700; text-anchor: middle; }
-.rd-sub { fill: var(--text-secondary); font-size: 9px; text-anchor: middle; }
-.rd-sub-l { fill: var(--text-secondary); font-size: 9px; }
-.rd-ndl { stroke: var(--rf-accent); stroke-width: 2.6; stroke-linecap: round; }
-.rd-nL { animation: rdIn 9s linear infinite; }
-.rd-nLm { animation: rdManip 9s linear infinite; }
-.rd-nR { animation: rdIn 9s linear infinite; }
-.rd-note { margin: .35rem auto 0; max-width: 26rem; padding: 0 .35rem; color: var(--text-secondary); font-size: .8rem; line-height: 1.6; }
-@keyframes rdIn { 0% { transform: translateY(-56px); } 22%, 78% { transform: translateY(0); } 92%, 100% { transform: translateY(-56px); } }
-@keyframes rdManip { 0%, 30% { transform: translateY(0); } 40% { transform: translateY(-7px); } 50% { transform: translateY(0); } 60% { transform: translateY(-7px); } 70%, 100% { transform: translateY(0); } }
-@media (prefers-reduced-motion: reduce) {
-  .rd-nL, .rd-nLm, .rd-nR { animation: none; }
+.rd-ndl, .rd-handle { stroke: var(--accent-readable); stroke-width: 1.8; stroke-linecap: round; }
+.rd-handle { stroke-width: 4; }
+.rd-nL { --position: 48px; }
+.rd-nR { --position: 24px; }
+.rd-nL, .rd-nR { transform: translateY(var(--position)); }
+@media (prefers-reduced-motion: no-preference) {
+  .rd-nL, .rd-nR { animation: rdIn 9s ease-in-out infinite; }
+  .rd-nLm { animation: rdManip 9s ease-in-out infinite; }
 }
-
-/* 用量反応の曲線図（静止画。結果の形を示す図なので動かさない） */
-.dr-anim { margin: 0; padding: .4rem .25rem 0; --dr-accent: #7F3520; }
-.dark .dr-anim { --dr-accent: #C46A58; }
-.dr-diagram { display: block; width: 100%; max-width: 30rem; margin-inline: auto; }
-.dr-curve { fill: none; stroke: var(--text-secondary); stroke-width: 1.6; }
-.dr-axis { stroke: var(--text-secondary); stroke-width: 1; }
-.dr-dash { stroke: var(--text-secondary); stroke-width: 1; stroke-dasharray: 3 3; }
-.dr-peak { fill: var(--dr-accent); }
-.dr-lbl { fill: var(--text-sumi); font-size: 11px; font-weight: 700; text-anchor: middle; }
-.dr-val { fill: var(--text-sumi); font-size: 10.5px; font-weight: 700; text-anchor: middle; }
-.dr-sub { fill: var(--text-secondary); font-size: 8.5px; text-anchor: middle; }
-.dr-note { margin: .35rem auto 0; max-width: 30rem; padding: 0 .35rem; color: var(--text-secondary); font-size: .8rem; line-height: 1.6; }
+@keyframes rdIn {
+  0%, 96%, 100% { transform: translateY(6px); }
+  25%, 78% { transform: translateY(var(--position)); }
+}
+@keyframes rdManip {
+  0%, 30%, 50%, 70%, 100% { transform: translateY(0); }
+  40%, 60% { transform: translateY(-7px); }
+}

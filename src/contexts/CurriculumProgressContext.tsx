@@ -40,12 +40,13 @@ export interface CurriculumProgressContextType {
   isMounted: boolean;
   completedLectures: Record<string, boolean>;
   lastVisitedLectureId: string | null;
+  lastVisitedExerciseId: string | null;
   quizResults: Record<string, QuizResultRecord>;
   quizHistory: QuizResultRecord[];
   revisedQuestionCount: number;
   toggleLectureCompleted: (lectureId: string) => void;
   setLectureCompleted: (lectureId: string, completed: boolean) => void;
-  recordVisitedLecture: (lectureId: string) => void;
+  recordVisitedLecture: (lectureId: string, kind?: 'reading' | 'exercise') => void;
   saveQuizResult: (record: QuizResultRecord) => void;
   clearQuizResult: (questionId: string) => void;
   resetAllProgress: () => void;
@@ -67,6 +68,7 @@ export function CurriculumProgressProvider({ children, catalog }: { children: Re
   const { values, ready: isMounted, setEntry, reset } = useLearningSync();
   const completedLectures = useMemo(() => Object.fromEntries(Object.entries(values).filter(([key, value]) => key.startsWith('lecture:') && value === true).map(([key]) => [key.slice(8), true])), [values]);
   const lastVisitedLectureId = typeof values['last-visit'] === 'string' ? values['last-visit'] : null;
+  const lastVisitedExerciseId = typeof values['settings:last-exercise'] === 'string' ? values['settings:last-exercise'] : null;
   const quizHistory = useMemo(() => Object.entries(values).filter(([key, value]) => key.startsWith('attempt:') && validQuizRecord(value)).sort(([keyA, valueA], [keyB, valueB]) => (valueA as QuizResultRecord).answeredAt.localeCompare((valueB as QuizResultRecord).answeredAt) || ((valueA as QuizResultRecord).attempts || 0) - ((valueB as QuizResultRecord).attempts || 0) || keyA.localeCompare(keyB)).map(([, value]) => value as QuizResultRecord), [values]);
   const storedQuizResults = useMemo(() => Object.fromEntries(Object.entries(values).filter(([key, value]) => key.startsWith('quiz:') && validQuizRecord(value) && key.slice(5) === value.questionId).map(([key, value]) => {
     const record = value as QuizResultRecord;
@@ -88,8 +90,8 @@ export function CurriculumProgressProvider({ children, catalog }: { children: Re
     setEntry('lecture:' + lectureId, completed);
   };
 
-  const recordVisitedLecture = (lectureId: string) => {
-    setEntry('last-visit', lectureId);
+  const recordVisitedLecture = (lectureId: string, kind: 'reading' | 'exercise' = 'reading') => {
+    setEntry(kind === 'exercise' ? 'settings:last-exercise' : 'last-visit', lectureId);
   };
 
   const saveQuizResult = useCallback((record: QuizResultRecord) => {
@@ -179,6 +181,7 @@ export function CurriculumProgressProvider({ children, catalog }: { children: Re
         isMounted,
         completedLectures,
         lastVisitedLectureId,
+        lastVisitedExerciseId,
         quizResults,
         quizHistory,
         revisedQuestionCount,

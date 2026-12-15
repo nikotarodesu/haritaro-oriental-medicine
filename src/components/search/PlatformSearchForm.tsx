@@ -1,4 +1,5 @@
 import { Search } from "lucide-react";
+import { SEARCH_QUERY_LIMIT } from "@/utils/search";
 import type { SearchPurpose } from "@/utils/searchPurpose";
 
 interface PlatformSearchFormProps {
@@ -25,7 +26,7 @@ export default function PlatformSearchForm({
       <label htmlFor={id}>{label}</label>
       <div className="platform-search-controls">
         <Search aria-hidden="true" />
-        <input id={id} name="q" type="search" defaultValue={query} placeholder={placeholder} autoComplete="off" maxLength={100}
+        <input id={id} name="q" type="search" defaultValue={query} placeholder={placeholder} autoComplete="off" maxLength={SEARCH_QUERY_LIMIT}
           required pattern={".*\\S.*"} title="空白以外の文字を入力してください" />
         <button type="submit">検索</button>
       </div>

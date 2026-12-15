@@ -21,6 +21,7 @@ function load(relative) {
   cache.set(file, exports);
   const js = ts.transpileModule(fs.readFileSync(file, 'utf8'), { compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2020, jsx: ts.JsxEmit.ReactJSX, esModuleInterop: true } }).outputText;
   const localRequire = id => {
+    if (id.endsWith('.module.css')) return {};
     if (id === 'next/navigation') return { useRouter: () => ({ push() {} }) };
     // Next-specific props are removed from the rendered HTML in this test shim.
     // eslint-disable-next-line @typescript-eslint/no-unused-vars
@@ -105,6 +106,12 @@ for (const query of ['陰陽', 'いんよう', '陰陽とは', '陰陽 意味', 
 assert.equal(rankPurposeSearchResults(learningFixtures, preparePurposeSearchQuery('陰陽 論文'))[0].item.id, 'research', 'Explicit research intent keeps precedence over term definitions');
 
 const publicIndex = load('src/data/searchCatalog').SEARCH_CATALOG.map(prepareSearchItem);
+for (const point of ACUPOINTS_MASTER) {
+  for (const query of [point.name + ' ツボ', 'ツボ ' + point.name, point.name + '　経穴', '経穴 ' + point.name]) {
+    const ranked = rankPurposeSearchResults(publicIndex, preparePurposeSearchQuery(query));
+    assert.equal(ranked[0]?.item.url, '/tsubo/' + point.codeLower, query);
+  }
+}
 for (const [query, href] of [
   ['LI-4', '/tsubo/li4'],
   ['ＬＩ－４', '/tsubo/li4'],
@@ -137,6 +144,36 @@ for (const [query, href] of [
 assert.equal(preparePurposeSearchQuery('学習').query.normalized, '学習', 'An intent-only learning word remains searchable');
 
 const GlobalSearchModal = load('src/components/search/GlobalSearchModal').default;
+function checkModalInteractions() {
+  // Capture the real JSX handlers during a server render, before converting to HTML.
+  const nodes = [];
+  function collect(element) {
+    if (!React.isValidElement(element)) return;
+    nodes.push(element);
+    React.Children.forEach(element.props.children, collect);
+  }
+  function Probe() {
+    collect(GlobalSearchModal({ isOpen: true, initialQuery: '合谷', onClose() {} }));
+    return null;
+  }
+  renderToStaticMarkup(React.createElement(Probe));
+  const outer = nodes.find(node => node.props.role === 'dialog').props.ref;
+  const inner = nodes.find(node => node.props.className?.includes('search-results-scroll')).props.ref;
+  const input = nodes.find(node => node.props.role === 'combobox');
+  const category = nodes.find(node => node.type === 'button' && node.key === 'atlas');
+  const order = nodes.find(node => node.type === 'button' && node.key === 'guide');
+  for (const change of [() => input.props.onChange({ target: { value: '腰痛' } }), category.props.onClick, order.props.onClick]) {
+    outer.current = { scrollTop: 173 };
+    inner.current = { scrollTop: 92 };
+    change();
+    assert.equal(outer.current.scrollTop, 0, 'Reset the dialog when a small keyboard viewport scrolls the outer panel');
+    assert.equal(inner.current.scrollTop, 0, 'Reset the inner scrollable results in taller viewports');
+  }
+  const full = nodes.find(node => node.props.href?.startsWith('/search?q='));
+  assert.equal(full.type, 'a', 'The full results URL must load a fresh document to isolate analytics');
+  assert.equal(full.props.onNavigate, undefined);
+}
+checkModalInteractions();
 function render(query, isOpen = true) { return renderToStaticMarkup(React.createElement(GlobalSearchModal, { isOpen, initialQuery: query, onClose() {} })); }
 assert.equal(render('陰陽', false), '');
 const empty = render('');
@@ -245,6 +282,35 @@ assert(absent.includes('一致する候補はありません'));
 assert(absent.includes('href="/search?q=zzzz-not-found-2026"'));
 assert(!absent.includes('role="option"'));
 const { findPublicReadingResults } = load('src/data/publicReadingSearch');
+for (const [query, href] of [
+  ['合谷 ツボ', '/tsubo/li4'], ['ツボ 合谷', '/tsubo/li4'], ['ＬＩ－４ 経穴', '/tsubo/li4'],
+  ['ツボ 腰痛', '/symptoms/lower-back-pain-sciatica'], ['肩こり ツボ', '/symptoms/headache-stiff-neck'],
+  ['膝の痛み ツボ', '/symptoms/knee-joint-pain'], ['腰痛 尿が出ない ツボ', '/symptoms/lower-back-pain-sciatica#safety'],
+  ['講義目次', '/learn#reading-topics'], ['講義の目次', '/learn#reading-topics'], ['演習目次', '/learn#exercise-topics'],
+  ['ミニケース', '/learn#mini-case-topics'], ['ツボの復習', '/tsubo/practice'], ['ツボ 復習', '/tsubo/practice'],
+  ['経穴 比較', '/tsubo/compare'], ['お問い合わせ', '/contact'], ['編集方針', '/editorial-policy'],
+  ['受診の目安', '/safety'], ['更新履歴', '/updates'], ['プライバシーポリシー', '/privacy'],
+  ['ツボの一覧', '/tsubo'], ['経穴の一覧', '/tsubo'],
+  ['PSQI', '/research/insomnia-acupuncture-dose-response'], ['CET', '/research/chronic-cough-acupuncture-depth'],
+  ['VAS 炎症', '/research/acute-cholecystitis-gb34-pilot'],
+]) {
+  assert.equal(findPublicReadingResults(query)[0]?.href, href, query + ' full results');
+  assert.equal(optionUrls(render(query))[0], href, query + ' quick results');
+}
+assert.equal(findPublicReadingResults('合谷 ツボ 未収録語').length, 0, 'Unrelated terms retain AND matching');
+assert.equal(findPublicReadingResults('腰痛 ツボ').length, findPublicReadingResults('腰痛のツボ').length);
+const { RESEARCH_ARTICLES } = load('src/data/researchData');
+for (const article of RESEARCH_ARTICLES) {
+  const url = '/research/' + article.slug;
+  assert(article.paperTitle.length <= load('src/utils/search').SEARCH_QUERY_LIMIT);
+  for (const term of [article.paperTitle, article.pmid, article.doi, 'PMID: ' + article.pmid, 'DOI：' + article.doi,
+    'https://pubmed.ncbi.nlm.nih.gov/' + article.pmid + '/', 'https://doi.org/' + article.doi]) {
+    assert.equal(findPublicReadingResults(term)[0]?.href, url, term + ' public research page');
+    assert.equal(rankPurposeSearchResults(publicIndex, preparePurposeSearchQuery(term))[0]?.item.url, url, term + ' quick index');
+  }
+  const bodyTerm = article.limitations[0].slice(0, 23);
+  assert.equal(findPublicReadingResults(bodyTerm)[0]?.href, url + '#' + article.slug + '-limitations');
+}
 const researchModal = renderToStaticMarkup(React.createElement(GlobalSearchModal, {
   isOpen: true, initialQuery: '肩こり', initialCategory: 'reading', initialPurpose: 'research', onClose() {},
 }));
@@ -320,4 +386,22 @@ assert(findPublicReadingResults('13,447,563').some(result =>
 assert(findPublicReadingResults('30分の会議').some(result =>
   result.href === '/learn/lectures/getting-started#part-lecture-intro-2-section-1'));
 assert.equal(findPublicReadingResults('LI4')[0].href, '/tsubo/li4');
-console.log('Search regression passed: all 361 exact codes, purpose-aware symptom/research ranking, individual symptom links, interpretation status, prepared scoring, category coverage, keyboard bounds, public learning links, combobox semantics, pagination and empty results.');
+async function checkSearchPage() {
+  const SearchPage = load('src/app/search/page').default;
+  const page = async params => renderToStaticMarkup(await SearchPage({ searchParams: Promise.resolve(params) }));
+  const result = await page({ q: '合谷 ツボ', category: 'atlas', purpose: 'guide' });
+  assert.match(result, /<details class="platform-search-filters"><summary>.+図鑑.+学習・症状ガイド.+\d+件.+<\/summary>/);
+  assert.equal((result.match(/aria-current="true"/g) || []).length, 2);
+  assert.match(result, /href="\/tsubo\/li4#acupoint-diagram"[^>]+data-result-type="acupoint"/);
+  assert.match(result, /name="category" value="atlas"/);
+  assert.match(result, /name="purpose" value="guide"/);
+  const fewer = await page({ q: 'お問い合わせ', category: 'atlas' });
+  assert(fewer.includes('この種類には該当するページがありません。') && fewer.includes('「お問い合わせ」の全1件を見る'));
+  const none = await page({ q: 'zzzz-not-found-2026' });
+  assert(none.includes('0件') && none.includes('一致するページが見つかりませんでした。'));
+  assert(!none.includes('data-result-type'));
+  assert(!(await page({})).includes('platform-search-filters'));
+}
+checkSearchPage().then(() => {
+  console.log('Search passed: 361 codes and both qualifier orders, symptom and safety ranking, research titles and identifiers, navigation, filters, public reading and quick search.');
+}).catch(error => { console.error(error); process.exitCode = 1; });

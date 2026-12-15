@@ -2,6 +2,9 @@ import { normalizeSearchAliases } from './searchAliases';
 import type { SearchPurpose } from './searchPurpose';
 import { whoAtlasPages } from '@/data/tsubo/atlas/whoAtlasPages';
 
+// Accommodate complete journal article titles in both search surfaces.
+export const SEARCH_QUERY_LIMIT = 300;
+
 function normalizePointCode(value: string): string {
   // Only normalize a complete code. Leave date separators and punctuation in mixed text intact.
   const match = /^([a-z]{2})\s*(?:[-‐‑‒–—−]\s*)?(\d{1,2})$/u.exec(value);
@@ -25,7 +28,11 @@ const POINT_QUESTION_END = /\s*(?:の\s*(?:近く|周り)\s*の|(?:周辺|付近
 
 export function getPointSearchTopic(normalizedQuery: string): string {
   const question = normalizedQuery.replace(/[?？。!！]+\s*$/, "").trim();
-  return normalizePointCode(question.replace(POINT_QUESTION_END, "").trim() || normalizedQuery);
+  // Keep compounds such as ツボの復習 and 経穴比較 intact. Strip only standalone
+  // qualifiers, allowing either word order and retaining all other search terms.
+  const topic = question.replace(POINT_QUESTION_END, "").trim().split(" ")
+    .filter(word => word !== "つぼ" && word !== "経穴").join(" ");
+  return normalizePointCode(topic || normalizedQuery);
 }
 
 export interface SearchableItem {
@@ -53,8 +60,8 @@ export function parseSearchCategory(value: unknown): SearchCategory {
 
 export function matchesSearchCategory(item: { type: SearchItemType; url: string }, category: SearchCategory): boolean {
   if (category === 'all') return true;
-  if (item.type === 'symptom' || /^\/safety(?:[?#]|$)/.test(item.url)) return category === 'symptom';
-  if (item.type === 'case' || /^\/(?:clinical|simulator|practice|diagnosis|learn\/review|tsubo\/practice)(?:[/?#]|$)/.test(item.url)) return category === 'practice';
+  if (item.type === 'symptom' || /^\/(?:safety|symptoms)(?:[?#]|$)/.test(item.url)) return category === 'symptom';
+  if (item.type === 'case' || /^\/learn#(?:exercise|mini-case)-topics$/.test(item.url) || /^\/(?:clinical|simulator|practice|diagnosis|learn\/review|tsubo\/practice)(?:[/?#]|$)/.test(item.url)) return category === 'practice';
   if (item.type === 'acupoint' || /^\/(?:tsubo|kikei)(?:[/?#]|$)/.test(item.url)) return category === 'atlas';
   return category === 'reading';
 }

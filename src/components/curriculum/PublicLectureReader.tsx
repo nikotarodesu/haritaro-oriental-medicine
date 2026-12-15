@@ -23,7 +23,8 @@ import type { ResolvedReference } from "@/types/references";
 const headingClass = "reader-section-title";
 const linkClass = "ui-text-link";
 
-export default function PublicLectureReader({ id, article, series, references, related }: {
+export default function PublicLectureReader({ id, article, series, references, related, revisedAt }: {
+  revisedAt?: string;
   id: string;
   article: PublicLectureArticle;
   series: PublicLectureSeries;
@@ -47,7 +48,7 @@ export default function PublicLectureReader({ id, article, series, references, r
 
   return (
     <article data-public-lecture={id} data-lecture-series={series} className="reader-article reader-article--lecture">
-      <PublicLecturePosition lectureId={id} />
+      <PublicLecturePosition lectureId={id} exercise={!unit} />
       <header className="reader-header">
         <Link href={shelf.href} className="reader-back"><ArrowLeft aria-hidden="true" />{shelf.name}</Link>
         <h1 className="reader-title">{article.title}</h1>
@@ -93,7 +94,8 @@ export default function PublicLectureReader({ id, article, series, references, r
       ) : (
         <ArticleReferences references={references} />
       )}
-      <AuthorSupervisorCard />
+      {!unit && <Link className="ui-text-link inline-flex min-h-11 items-center gap-2" href="/learn#exercise-topics"><ArrowLeft size={16} aria-hidden="true" />演習の目次へ</Link>}
+      <AuthorSupervisorCard revisedAt={revisedAt} />
     </article>
   );
 }

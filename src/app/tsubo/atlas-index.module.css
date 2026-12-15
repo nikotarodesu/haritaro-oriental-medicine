@@ -28,6 +28,8 @@
   border-top: 1px solid var(--atlas-line);
 }
 
+.index :global(.dictionary-search-shortcuts[data-searching]) small { display: none; }
+
 .index :global(.dictionary-search-shortcuts) a {
   color: var(--atlas-muted);
 }

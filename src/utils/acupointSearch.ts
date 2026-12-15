@@ -3,7 +3,9 @@ import { getPointLocationLabels } from '@/data/tsubo/pointLocationLabels';
 import { normalizeSearchText } from './search';
 
 /** Prepare the same normalized spellings for filtering and the visible match explanation. */
-export function prepareAcupointSearch(point: AcupointMaster) {
+export function prepareAcupointSearch(point: Pick<AcupointMaster,
+  'name' | 'code' | 'codeLower' | 'kana' | 'romaji' | 'aliases' | 'indications' | 'locationSimple' | 'locationDetail' | 'clinicalNote'
+>) {
   return {
     code: normalizeSearchText(point.code),
     name: normalizeSearchText(point.name),

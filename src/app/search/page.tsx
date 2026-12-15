@@ -1,11 +1,13 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { ChevronDown, SlidersHorizontal } from "lucide-react";
 import PlatformSearchForm from "@/components/search/PlatformSearchForm";
+import PlatformSearchResults from "@/components/search/PlatformSearchResults";
 import PlatformSearchResultCard from "@/components/search/PlatformSearchResultCard";
 import { preparePurposeSearchQuery, SEARCH_PURPOSES } from "@/utils/searchPurpose";
 import { atlasClassificationHref } from "@/utils/atlasClassificationSearch";
 import { findPublicReadingResults } from "@/data/publicReadingSearch";
-import { getPointSearchTopic, matchesSearchCategory, normalizeSearchText, parseSearchCategory, SEARCH_CATEGORIES, searchResultsHref } from "@/utils/search";
+import { getPointSearchTopic, matchesSearchCategory, normalizeSearchText, parseSearchCategory, SEARCH_CATEGORIES, SEARCH_QUERY_LIMIT, searchResultsHref } from "@/utils/search";
 
 export const metadata: Metadata = {
   title: "サイト内検索｜ツボ・症状・東洋医学",
@@ -19,9 +21,11 @@ export default async function SearchPage({ searchParams }: {
   searchParams: Promise<{ q?: string | string[]; page?: string | string[]; category?: string | string[]; purpose?: string | string[] }>;
 }) {
   const params = await searchParams;
-  const query = typeof params.q === "string" ? params.q.trim().slice(0, 100) : "";
+  const query = typeof params.q === "string" ? params.q.trim().slice(0, SEARCH_QUERY_LIMIT) : "";
   const category = parseSearchCategory(params.category);
-  const requestedPurpose = SEARCH_PURPOSES.find(option => option.id === params.purpose)?.id ?? "auto";
+  const selectedPurpose = SEARCH_PURPOSES.find(option => option.id === params.purpose) ?? SEARCH_PURPOSES[0];
+  const requestedPurpose = selectedPurpose.id;
+  const categoryLabel = SEARCH_CATEGORIES.find(option => option.id === category)?.label;
   const { matchedTopic, classification, purpose } = preparePurposeSearchQuery(query, requestedPurpose);
   const normalizedQuery = normalizeSearchText(query.replace(/[?？。!！]+\s*$/, ""));
   const dictionaryHref = getPointSearchTopic(normalizedQuery) !== normalizedQuery
@@ -34,28 +38,44 @@ export default async function SearchPage({ searchParams }: {
   const requestedPage = typeof params.page === "string" ? Number(params.page) : 1;
   const page = Number.isInteger(requestedPage) ? Math.max(1, Math.min(totalPages, requestedPage)) : 1;
   const searchUrl = (nextPage: number) => searchResultsHref(query, category, nextPage, requestedPurpose);
-  const emptyMessage = hasResultsInOtherCategories ? "この種類の検索結果は0件です。" : "0件。見つかりませんでした。";
+  const emptyMessage = hasResultsInOtherCategories ? "この種類には該当するページがありません。" : "一致するページが見つかりませんでした。";
 
   return (
-    <div className="page-layout platform-results">
+    <PlatformSearchResults key={searchUrl(page)} count={query ? results.length : undefined}>
       <h1 className="font-serif text-3xl font-bold">サイト内検索</h1>
       <PlatformSearchForm key={query} query={query} category={category} purpose={requestedPurpose} />
       {query && <section className="space-y-4" aria-labelledby="search-results-title">
-        <h2 id="search-results-title" className="text-lg font-bold">「{query}」の検索結果</h2>
-        <nav className="platform-search-categories" aria-label="検索結果の種類で絞り込む">
-          {SEARCH_CATEGORIES.map(filter => <Link key={filter.id} href={searchResultsHref(query, filter.id, 1, requestedPurpose)} aria-current={filter.id === category ? "true" : undefined} prefetch={false}>{filter.label}</Link>)}
-        </nav>
-        <nav className="platform-search-categories items-center" aria-label="検索結果の表示順">
-          <span className="text-sm font-semibold">表示順</span>
-          {SEARCH_PURPOSES.map(option => <Link key={option.id} href={searchResultsHref(query, category, 1, option.id)} aria-current={option.id === requestedPurpose ? "true" : undefined} prefetch={false}>{option.label}</Link>)}
-        </nav>
-        {matchedTopic && <p className="ui-muted text-sm">「{matchedTopic}」で検索しました。</p>}
-        <p className="ui-muted" role="status" aria-live="polite" aria-atomic="true">{results.length === 0 ? emptyMessage : totalPages === 1 ? `${results.length}件` : `全${results.length}件のうち${(page - 1) * PAGE_SIZE + 1}〜${Math.min(page * PAGE_SIZE, results.length)}件目`}</p>
+        <h2 id="search-results-title" className="sr-only">「{query}」の検索結果</h2>
+        <details className="platform-search-filters">
+          <summary>
+            <SlidersHorizontal aria-hidden="true" size={16} />
+            <span className="sr-only">種類と表示順を変更</span>
+            <span>{categoryLabel}</span>
+            <span className="platform-search-order">{selectedPurpose.label}</span>
+            <span className="platform-search-count" role="status" aria-live="polite" aria-atomic="true">
+              {results.length}件
+              {totalPages > 1 && <span className="hidden sm:inline">（{(page - 1) * PAGE_SIZE + 1}〜{Math.min(page * PAGE_SIZE, results.length)}件目）</span>}
+            </span>
+            <ChevronDown aria-hidden="true" size={17} />
+          </summary>
+          <nav className="platform-search-categories" aria-label="検索結果の種類で絞り込む">
+            <span className="text-sm font-semibold">種類</span>
+            {SEARCH_CATEGORIES.map(filter => <Link key={filter.id} href={searchResultsHref(query, filter.id, 1, requestedPurpose)} aria-current={filter.id === category ? "true" : undefined} prefetch={false}>
+              {filter.label}<span className="text-sm tabular-nums">{allResults.filter(({ item }) => matchesSearchCategory(item, filter.id)).length}件</span>
+            </Link>)}
+          </nav>
+          <nav className="platform-search-categories" aria-label="検索結果の表示順">
+            <span className="text-sm font-semibold">表示順</span>
+            {SEARCH_PURPOSES.map(option => <Link key={option.id} href={searchResultsHref(query, category, 1, option.id)} aria-current={option.id === requestedPurpose ? "true" : undefined} prefetch={false}>{option.label}</Link>)}
+          </nav>
+        </details>
+        {matchedTopic && <p className="ui-muted text-sm [overflow-wrap:anywhere]">「{matchedTopic}」で検索しました。</p>}
         {classification && purpose !== "research" && (category === "all" || category === "atlas")
           ? <Link href={atlasClassificationHref(classification)} prefetch={false} className="page-secondary-action">{classification.name}の{classification.count}穴を図鑑で見る</Link>
-          : !classification && category === "all" && dictionaryHref && <Link href={dictionaryHref} className="page-secondary-action">この検索語でツボ図鑑を絞り込む</Link>}
+          : !classification && hasAtlasPoints && category === "all" && dictionaryHref && results[0]?.item.type !== "acupoint" && <Link href={dictionaryHref} className="page-secondary-action">この検索語でツボ図鑑を絞り込む</Link>}
         {hasAtlasPoints && results.some(result => result.item.type === "symptom" || result.item.searchRole === "professional-guide") && <p className="ui-muted text-sm">ツボ図鑑の結果では、ツボの位置や注意点を確認できます。</p>}
         {results.length === 0 ? <div className="space-y-2 rounded-xl border border-frame px-4 py-3">
+          <p className="font-semibold">{emptyMessage}</p>
           {hasResultsInOtherCategories ? <Link href={searchResultsHref(query, "all", 1, requestedPurpose)} className="ui-text-link inline-flex min-h-11 items-center break-all">
             「{query}」の全{allResults.length}件を見る
           </Link> : <>
@@ -77,6 +97,6 @@ export default async function SearchPage({ searchParams }: {
           {page < totalPages && <Link href={searchUrl(page + 1)} className="ui-text-link">次のページ</Link>}
         </nav>}
       </section>}
-    </div>
+    </PlatformSearchResults>
   );
 }

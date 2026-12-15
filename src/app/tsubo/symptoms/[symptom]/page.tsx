@@ -52,15 +52,22 @@ async function symptomFromParams(params: Props["params"]) {
   return symptom;
 }
 
-function pageCopy(label: string) {
+function pageCopy({ label, points }: (typeof TRADITIONAL_SYMPTOM_PAGES)[number]) {
+  const regions = [...new Set(points.map(point => point.bodyPart))].map(region => ({
+    region, matches: points.filter(point => point.bodyPart === region),
+  }));
+  const summary = points.length <= 4
+    ? points.map(point => point.name).join("・") + `の${points.length}穴`
+    : `${points.length}穴（${regions.map(({ region, matches }) => region + matches.length + "穴").join("、")}）`;
   const heading = `「${label}」の記載があるツボ`;
-  const description = `伝統資料に「${label}」とともに記されたツボを紹介します。各ツボの部位と記載の出典を確認できます。`;
-  return { heading, description };
+  const description = `伝統資料で「${label}」に関連する${summary}を収録。ツボごとに場所と原典の記載を確認できます。治療効果を示す一覧ではありません。`;
+  return { heading, description, summary, regions };
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
-  const { label, href } = await symptomFromParams(params);
-  const { heading, description } = pageCopy(label);
+  const symptom = await symptomFromParams(params);
+  const { href } = symptom;
+  const { heading, description } = pageCopy(symptom);
   const title = seriesPageTitle(heading, "dictionary");
   return {
     title: { absolute: title },
@@ -71,8 +78,9 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 }
 
 export default async function TsuboSymptomPage({ params }: Props) {
-  const { slug, label, href, points } = await symptomFromParams(params);
-  const { heading, description } = pageCopy(label);
+  const symptom = await symptomFromParams(params);
+  const { slug, label, href, points } = symptom;
+  const { heading, description, summary, regions } = pageCopy(symptom);
   const urgent = URGENT_SYMPTOM_NOTES[slug];
   const guideSlug = guideBySymptom[slug];
   const guide = guideSlug ? getSymptomGuide(guideSlug) : undefined;
@@ -83,7 +91,7 @@ export default async function TsuboSymptomPage({ params }: Props) {
         .filter((symptom): symptom is NonNullable<typeof symptom> => !!symptom)
     : [];
   const pointLinks = points.map(({ href, name }) => ({ href, name }));
-  const bodyParts = [...new Set(points.map(({ bodyPart }) => bodyPart))];
+  const citations = points.map(({ source }) => ({ name: source.label, url: source.url }));
   const revisedAt = PAGE_REVISIONS[href] && PAGE_REVISIONS[href] > ATLAS_READABILITY_REVISED_AT ? PAGE_REVISIONS[href] : ATLAS_READABILITY_REVISED_AT;
   return (
     <article className={`page-layout atlas-page ${styles.page}`}>
@@ -92,11 +100,10 @@ export default async function TsuboSymptomPage({ params }: Props) {
         { href: TSUBO_SYMPTOM_INDEX_PATH, name: TSUBO_SYMPTOM_INDEX_TITLE },
         { href, name: label },
       ]} />
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: collectionPageJsonLd(href, heading, description, heading, pointLinks, { author: SITE_AUTHOR, dateModified: revisedAt }) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: collectionPageJsonLd(href, heading, description, heading, pointLinks, { author: SITE_AUTHOR, dateModified: revisedAt, citations }) }} />
       <header className={styles.heading}>
         <h1>{heading}</h1>
-        <p>伝統資料に記載されているのは{points.length}穴です。</p>
-        <p>このページは、伝統資料に「{label}」とともに記されたツボを、出典とあわせて紹介するものです。記載があることは、そのツボが症状に効くことを示すものではありません。各ツボの場所は、部位（{bodyParts.join("、")}）ごとに、それぞれの図鑑ページで図と目印から確認できます。</p>
+        <p>{summary}を収録しています。各ツボの名前から位置図へ、「出典」から原典へ進めます。</p>
       </header>
       {urgent && (
         <aside className="atlas-caution-priority" aria-label="受診を急ぐ症状">
@@ -108,9 +115,22 @@ export default async function TsuboSymptomPage({ params }: Props) {
         href={guide ? symptomGuidePath(guide) : "/symptoms"}
         linkText={guide ? `「${guide.title}」のガイドで受診の目安を調べる` : "症状別ガイド（受診の目安）を見る"}
       />
+      {points.length > 4 && (
+        <details className={styles.group}>
+          <summary>部位別に探す<small>{points.length}穴</small></summary>
+          <nav className={styles.regionList} aria-label="部位別のページ内目次">
+            {regions.map(({ region, matches }) => (
+              <div key={region}>
+                <strong>{region}</strong>
+                {matches.map(({ name, code }) => <a key={code} href={`#point-${code}`}>{name}</a>)}
+              </div>
+            ))}
+          </nav>
+        </details>
+      )}
       <ul className={styles.results} aria-label="該当するツボ" role="list">
         {points.map(({ code, name, kana, meridian, bodyPart, location, href, source }) => (
-          <li key={code} className={styles.result}>
+          <li key={code} id={`point-${code}`} tabIndex={-1} className={styles.result}>
             <Link href={href} prefetch={false} className={styles.point}>
               <span>
                 <strong>{name}</strong> <small>{kana}・{code}・{meridian}</small>
@@ -128,7 +148,6 @@ export default async function TsuboSymptomPage({ params }: Props) {
       {related.length > 0 && category && (
         <section aria-labelledby="tsubo-symptom-related">
           <h2 id="tsubo-symptom-related">{category.label}のほかの症状</h2>
-          <p>同じ分類の症状にも、伝統資料に記載のあるツボがあります。気になる症状があれば、あわせて確認できます。</p>
           <nav className={styles.continue} aria-label="関連する症状の索引">
             {related.map(symptom => (
               <Link key={symptom.slug} href={symptom.href} className="atlas-text-action">{symptom.label}（{symptom.points.length}穴）</Link>
@@ -138,14 +157,12 @@ export default async function TsuboSymptomPage({ params }: Props) {
       )}
       <section aria-labelledby="tsubo-symptom-guide-connection">
         <h2 id="tsubo-symptom-guide-connection">今の症状が気になるときは</h2>
-        <p>このページは伝統資料の記載をたどるための索引です。今ある症状について、受診を急ぐ目安や医療機関に相談する目安を知りたいときは、症状別ガイドで確認してください。ツボの記載と、受診の目安は、別の目的の情報です。</p>
         {guide
           ? <p><Link href={symptomGuidePath(guide)} className="atlas-text-action">「{guide.title}」のガイドで受診の目安を調べる</Link></p>
           : <p><Link href="/symptoms" className="atlas-text-action">症状別ガイドで受診の目安を調べる</Link></p>}
       </section>
       <nav className={styles.continue} aria-label="関連する検索とガイド">
         <Link href={TSUBO_SYMPTOM_INDEX_PATH} className="atlas-text-action">伝統資料の症状別索引に戻る</Link>
-        <Link href="/symptoms" className="atlas-text-action">受診の目安を調べる</Link>
       </nav>
       <AuthorSupervisorCard revisedAt={revisedAt} />
     </article>
