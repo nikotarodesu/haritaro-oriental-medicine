@@ -47,7 +47,7 @@ const studyGroups = [
   { label: "複数のツボを用いた研究", studies: ATLAS_STUDIES.filter(study => study.kind === "combination") },
 ];
 
-const DESCRIPTION = "全361穴を名前・部位・経絡から探せます。体表図でツボの場所を調べ、断面模式図で周りの骨や筋などを学べます。";
+const DESCRIPTION = "ツボの一覧と位置図。全361穴を名前・部位・経絡から探せます。体表図でツボの場所を調べ、断面模式図で周りの骨や筋などを学べます。";
 
 export default function TsuboPage() {
   const guideLinks = (

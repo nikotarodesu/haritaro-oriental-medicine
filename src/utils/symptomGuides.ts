@@ -6,6 +6,7 @@ import { VERIFIED_PAPERS } from '@/data/references/papersData';
 import type { SymptomGuide } from '@/types/oriental';
 import { SYMPTOM_GUIDES_REVISED_AT, symptomGuidePath } from './symptomGuidePaths';
 import { getSymptomStudies } from '@/data/tsubo/atlas/evidence';
+import { getAcupointByCode } from '@/data/tsubo';
 import { seriesPageTitle, SITE_AUTHOR } from '@/config/seo';
 import { PAGE_REVISIONS } from '@/config/contentUpdates';
 
@@ -58,8 +59,20 @@ export function getAcupointGuideLinks(code: string, editorialLinks: readonly { h
   return [...links.values()];
 }
 
+// 検索で探されるのは「どのツボをどう押すか」なので、タイトルと説明文では
+// おすすめツボの名前・場所・押し方を前に置く。ツボ名は図鑑データから解決し、
+// 効能の断定（効く・治る等）は入れない。
+export function symptomGuideTsuboNames(guide: SymptomGuide) {
+  return guide.recommendedTsuboIds.slice(0, 3).flatMap(code => {
+    const point = getAcupointByCode(code);
+    return point ? [point.name] : [];
+  });
+}
+
 export function symptomGuideTitle(guide: SymptomGuide) {
-  return seriesPageTitle(`${guide.title}｜受診の目安と記録例`, "dictionary");
+  const names = symptomGuideTsuboNames(guide);
+  if (names.length === 0) return seriesPageTitle(`${guide.title}｜受診の目安と記録例`, "dictionary");
+  return seriesPageTitle(`${guide.title}のツボ｜${names.join('・')}の場所と押し方、受診の目安`, "dictionary");
 }
 
 export function symptomGuideSummary(guide: SymptomGuide) {
@@ -67,7 +80,10 @@ export function symptomGuideSummary(guide: SymptomGuide) {
 }
 
 export function symptomGuideDescription(guide: SymptomGuide) {
-  return `受診の目安と症状の記録例。${symptomGuideSummary(guide)}`;
+  const names = symptomGuideTsuboNames(guide);
+  const summary = symptomGuideSummary(guide);
+  if (names.length === 0) return `受診の目安と症状の記録例。${summary}`;
+  return `${guide.title}で紹介するツボ、${names.join('・')}の場所と押し方を図で解説します。受診の目安と、症状の記録の付け方もあわせて確認できます。${summary}`;
 }
 
 export function getSymptomGuideSources(guide: SymptomGuide) {
