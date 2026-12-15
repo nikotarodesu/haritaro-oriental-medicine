@@ -130,31 +130,7 @@
 @keyframes tallySegD { 0%, 60% { opacity: 0; } 61% { opacity: 1; } 78% { opacity: 1; } 80%, 100% { opacity: 0; } }
 
 .diagram-player { min-width: 0; }
-.diagram-controls {
-  display: grid;
-  grid-template-columns: 1fr 1fr .8fr;
-  margin: .85rem auto .35rem;
-  max-width: 22rem;
-  border-block: 1px solid var(--border-washi);
-  color: var(--accent-readable);
-}
-.diagram-controls button {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: .25rem;
-  min-height: 44px;
-  padding: .35rem .125rem;
-  font: 600 .8125rem/1.4 var(--font-japanese-sans);
-  cursor: pointer;
-}
-.diagram-controls button + button { border-inline-start: 1px solid var(--border-washi); }
-.diagram-controls button:hover, .diagram-controls button:focus-visible { background: var(--bg-muted); }
-.diagram-controls button:focus-visible { outline: 2px solid currentColor; outline-offset: -2px; }
-.diagram-controls button[aria-pressed="true"] { background: var(--accent-readable); color: var(--bg-card); }
-.diagram-controls svg { width: 1rem; height: 1rem; flex: none; }
-.diagram-stage[data-visible="false"] *, .diagram-stage[data-paused="true"] * { animation-play-state: paused !important; }
+.diagram-player[data-visible="false"] * { animation-play-state: paused !important; }
 @media (prefers-reduced-motion: reduce), print, (scripting: none) {
-  .diagram-controls { display: none; }
-  .diagram-stage * { animation: none !important; }
+  .diagram-player * { animation: none !important; }
 }

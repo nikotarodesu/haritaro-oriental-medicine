@@ -99,17 +99,11 @@ for (const item of cases) {
   assert(defaultHtml.startsWith('<figure'), `${item.diagram}: actual figure HTML`);
   assert(defaultHtml.includes('<figcaption') && defaultHtml.includes(item.caption), `${item.diagram}: visible scope caption`);
   for (const text of item.required) assert(defaultHtml.includes(text), `${item.diagram}: ${text}`);
-  const playback = defaultHtml.match(/<div class="diagram-controls"[^>]*>[\s\S]*?<\/div>/g) ?? [];
-  assert.equal(playback.length, item.hasPlayer ? 1 : 0);
-  if (item.hasPlayer) {
-    assert.equal(playback[0].match(/<button\b/g)?.length, 3);
-    for (const label of ['一時停止', '最初から', '0.5倍速']) assert(playback[0].includes(label));
-    assert.equal(playback[0].match(/aria-pressed="false"/g)?.length, 1);
-  }
-  const teachingPanel = item.hasPlayer ? defaultHtml.replace(playback[0], '') : defaultHtml;
-  assert.equal((teachingPanel.match(/<button\b/g) ?? []).length, item.buttons);
-  assert.equal((teachingPanel.match(/aria-pressed="true"/g) ?? []).length, 1);
-  assert.equal((teachingPanel.match(/aria-pressed="false"/g) ?? []).length, item.buttons - 1);
+  assert(!defaultHtml.includes('diagram-controls'));
+  if (item.hasPlayer) assert.match(defaultHtml, /class="diagram-player" data-visible="false"/);
+  assert.equal((defaultHtml.match(/<button\b/g) ?? []).length, item.buttons);
+  assert.equal((defaultHtml.match(/aria-pressed="true"/g) ?? []).length, 1);
+  assert.equal((defaultHtml.match(/aria-pressed="false"/g) ?? []).length, item.buttons - 1);
 
   // Exercise each component's real native button handlers and every conditional panel.
   // Only hook storage is replaced; component logic and rendered markup are unchanged.
