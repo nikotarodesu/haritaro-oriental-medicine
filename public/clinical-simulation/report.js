@@ -1,4 +1,4 @@
-import { jsx, useEffect, playResult, vibrate, cases, days, shortLabel, outcomeFor, methodFit, rating } from "./engine.js";
+import { jsx, useEffect, useState, useRef, playSelect, splitScore, Portrait, playResult, vibrate, cases, days, shortLabel, outcomeFor, methodFit, rating } from "./engine.js";
 import { isTemporary } from "./progress.mjs";
 
 const el = (tag, className, ...children) => jsx(tag, { className, children });
@@ -32,7 +32,79 @@ function suggestionsFor({ wrongPicks, caseDef, askedQs, pickedExams, evidence, s
   return tips;
 }
 
+// Replay the original per-finding and per-point awards. This only presents the
+// already calculated score. Saving XP, progress and currency stays in Consultation.
+export function scoreSteps({ caseDef, askedQs, pickedExams, chartFoundIds, pScore, ptScore,
+  points, methods, hariBoostName, kyuBoostName, hearts, heartBonus, bedBonus,
+  orderResult, feelResult, hypothesisResult, total }) {
+  const rows = [];
+  const add = (part, title, score) => rows.push({ part, title, score });
+  const clues = [...askedQs, ...pickedExams].filter(item => !item.locked
+    && (item.relevance === "key" || caseDef.hiddenIds.includes(item.id))).map(item => shortLabel(item.label));
+  for (const item of caseDef.chart) {
+    if (item.clueTitle && chartFoundIds.includes(item.id)) clues.push(item.clueTitle);
+  }
+  const pattern = splitScore(pScore, [2, ...clues.map(() => 1)]);
+  add("証立て", "「" + caseDef.correctPattern + "」を見抜いた！", pattern[0]);
+  clues.forEach((title, i) => add("所見", title, pattern[i + 1]));
+  const selected = points.map(name => caseDef.points.find(item => item.name === name)).filter(Boolean);
+  const scores = splitScore(ptScore, selected.map(item => {
+    const method = methods[item.name] ?? "hari";
+    const value = item.name === hariBoostName || item.name === kyuBoostName ? 2 : item.effectiveness;
+    return Math.max(0, value - (methodFit(item, method) === "mismatch" ? 1 : 0));
+  }));
+  selected.forEach((item, i) => add("配穴", item.name + "（" + methodName(methods[item.name]) + "）", scores[i]));
+  add("ボーナス", "残りハート × " + hearts, heartBonus);
+  if (bedBonus) add("ボーナス", "高級治療ベッド", bedBonus);
+  if (orderResult) add("順番", "ツボの順番", orderResult.bonus);
+  if (feelResult) add("微調整", feelResult.label, feelResult.bonus);
+  if (hypothesisResult) add("仮説", hypothesisResult.pattern + (hypothesisResult.matched ? " 的中！" : ""), hypothesisResult.bonus);
+  const raw = rows.reduce((sum, row) => sum + row.score, 0);
+  const awards = raw === total ? rows.map(row => row.score) : splitScore(total, rows.map(row => row.score));
+  let sum = 0;
+  return rows.map((row, i) => {
+    sum += awards[i];
+    return { ...row, score: awards[i], sum };
+  });
+}
+
 export function Report(props) {
+  if (props.gaveUp || props.interrupted) return jsx(FinalReport, props);
+  return jsx(Tally, props);
+}
+
+function Tally(props) {
+  const [rows] = useState(() => scoreSteps(props));
+  const [count, setCount] = useState(() => window.matchMedia("(prefers-reduced-motion: reduce)").matches ? rows.length + 1 : 0);
+  const finished = count > rows.length;
+  useEffect(() => {
+    if (finished) return;
+    if (count > 0) playSelect();
+    const timer = setTimeout(() => setCount(i => i + 1), count === 0 ? 600 : 900);
+    return () => clearTimeout(timer);
+  }, [count, finished]);
+  if (finished) return jsx(FinalReport, props);
+  const current = rows[count - 1];
+  const sum = current?.sum ?? 0;
+  return el("section", "tally",
+    el("div", "tally-top", el("span", "cut-label", "診察終了"), button("スキップ ≫", () => setCount(rows.length + 1), "skip")),
+    jsx("button", {
+      type: "button", className: "tally-board", onClick: () => setCount(i => i + 1), "aria-label": "次の加点を表示",
+      children: [
+        el("span", "tally-label", "診察スコア"),
+        jsx("span", { className: "tally-total", "aria-live": "polite", children: [
+          jsx("strong", { children: sum }, count), el("small", "", " / 100 点")] }),
+        el("span", "tally-meter", jsx("span", { style: { width: sum + "%" } })),
+        el("span", "tally-lines", !count && el("span", "waiting", "集計中…"),
+          rows.slice(0, count).map((item, i) => jsx("span", {
+            className: "tally-row", children: [el("small", "", item.part), el("span", "", item.title), el("b", "", "+" + item.score)],
+          }, i))),
+        el("span", "tally-prompt", count + " / " + rows.length + "　タップで次へ ▶"),
+      ],
+    }));
+}
+
+function FinalReport(props) {
   const {
     caseDef, wrongPicks, evidence, decisiveCount, decisiveNeed, points, methods, pScore, ptScore,
     bedBonus, hariBoostName, kyuBoostName, total, shortage, hearts, heartBonus, heartEvents,
@@ -41,7 +113,13 @@ export function Report(props) {
     onStoryAdvance, onExit, onReplay, onNext, timePassage, timeEvent, tutorial, tutorialReplay,
     tutorialFinishFailed, onTutorialFinish,
   } = props;
-  useEffect(() => { playResult(); vibrate(25); }, []);
+  const playedRef = useRef(false);
+  useEffect(() => {
+    if (playedRef.current) return;
+    playedRef.current = true;
+    playResult();
+    vibrate(30);
+  }, []);
   const incomplete = interrupted || gaveUp;
   const ending = storyResult && outcomeFor(storyResult);
   const next = cases.find(item => item.no === caseDef.no + 1);
@@ -63,12 +141,14 @@ export function Report(props) {
   return el("div", "report",
     el("section", "result-card",
       el("div", "result-head",
+        jsx(Portrait, { figure: caseDef.figure, tone: caseDef.face, sex: caseDef.sex,
+          mood: interrupted ? "anxiety" : total >= 60 ? "joy" : "neutral", bust: true, still: true, className: "result-face" }),
         el("div", "", el("p", "eyebrow", topic, "　", caseDef.name, "さん"),
           el("h2", "", result, !incomplete && "　" + rating(total))),
         !incomplete && el("p", "score", total, el("small", "", " / 100点"))),
       ending && el("p", "outcome", el("strong", "", ending.title), "　", ending.line),
       !incomplete && el("dl", "summary", term("証立て", pScore + "点"), term("配穴", ptScore + "点"), term("ボーナス", bonus + "点")),
-      capped && !incomplete && el("p", "cap", "合計" + (pScore + ptScore + bonus) + "点。総合得点の上限は100点です。"),
+      capped && !incomplete && el("p", "cap", "合計" + (pScore + ptScore + bonus) + "点。上限の100点に合わせて加点を配分しました。"),
       el("p", "earnings", xp && "経験値 +" + xp.total + " XP", !!repDelta && "　評判 " + (repDelta > 0 ? "+" : "") + repDelta,
         jsx("span", { role: "status", children: status }))),
     el("section", "next-tip",

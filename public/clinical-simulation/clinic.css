@@ -249,7 +249,7 @@ button, a, summary { -webkit-tap-highlight-color: transparent; }
 }
 
 
-/* Results stay readable without waiting for an animation. */
+/* Final score and review */
 .report { max-width: 46rem; margin: 0 auto; padding-top: 1.5rem; }
 .result-card, .reasoning, .next-tip { padding: 1.25rem 1.45rem; border-radius: 12px; }
 .result-card, .reasoning { background: var(--surface); border: 1px solid var(--border); }

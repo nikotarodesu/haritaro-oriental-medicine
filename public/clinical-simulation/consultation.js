@@ -1,5 +1,7 @@
 // This standalone player uses the JSX runtime from the original game bundle.
-import { useQueryClient, useEffect, startMusic, stopMusic, useState, useRef, messageId, maxSpirit, skillLevel, skillBranch, reputationFor, hasSubstituted, shortLabel, skills, store, interludes, unlocked, pointScore, orderScore, adjustmentBonus, confidenceBonus, useMutation, levelFor, markSubstitution, actionCost, examCost, minimumSpirit, playLow, vibrate, playMiss, playClue, playSelect, playBonus, examKind, visualClues, playOpen, patternBase, playCorrect, unlockLevel, playBell, hitRadius, stages, labelOffsets, jsxs, jsx, Skills, Reaction, CutIn, Intro, Pulse, Tongue, Abdomen, Inspection, Hearts, Toggle, Spirit, Scene, Portrait, zooms, Fragment, meridians, shorten, areaOf, director } from "./engine.js";
+import { useQueryClient, useEffect, startMusic, stopMusic, useState, useRef, messageId, maxSpirit, skillLevel, skillBranch, reputationFor, hasSubstituted, shortLabel, skills, store, interludes, unlocked, pointScore, orderScore, adjustmentBonus, confidenceBonus, useMutation, levelFor, markSubstitution, actionCost, examCost, minimumSpirit, playLow, vibrate, playMiss, playClue, playSelect, playBonus, examKind, visualClues, playOpen, patternBase, playCorrect, unlockLevel, playBell, hitRadius, stages, labelOffsets, jsxs, jsx, Skills, Hearts, Toggle, Spirit, Scene, Portrait, zooms, Fragment, meridians, shorten, areaOf, director } from "./engine.js";
+import { CutIn, Intro } from "./interlude.js";
+import { Pulse, Tongue, Abdomen, Inspection, ExamIcon } from "./exams.js";
 import { Report } from "./report.js";
 import { Dialogue } from "./dialogue.js";
 function useConsultation({
@@ -92,22 +94,6 @@ function useConsultation({
   const [motion, setMotion] = useState(null);
   const [zoom, setZoom] = useState(null);
   const [cutIn, setCutIn] = useState(null);
-  const [emotion, setEmotion] = useState(null);
-  const reactionCountRef = useRef(0);
-  const react = (c, k = false) => {
-    if (!k && reactionCountRef.current >= 3) return;
-    reactionCountRef.current += 1;
-    setEmotion({
-      id: messageId(),
-      emotion: c
-    });
-  };
-  const reactionKey = emotion?.id ?? null;
-  useEffect(() => {
-    if (reactionKey === null) return;
-    const c = setTimeout(() => setEmotion(null), 2100);
-    return () => clearTimeout(c);
-  }, [reactionKey]);
   const [shake, setShake] = useState(null);
   const [shortages, setShortages] = useState(0);
   const [gaveUp, setGaveUp] = useState(false);
@@ -197,7 +183,7 @@ function useConsultation({
     };
   };
   const findingFor = c => {
-    const _ = !(!c.skillGate || skill(c.skillGate) >= 1 || grades[c.id] === "full");
+    const _ = grades[c.id] === "vague" || (grades[c.id] !== "full" && !!c.skillGate && skill(c.skillGate) < 1);
     const U = _ ? c.vagueFinding ?? c.finding : c.finding + (c.skillBonus && skill("myakushin") >= 2 ? c.skillBonus : "");
     return {
       ...c,
@@ -269,7 +255,6 @@ function useConsultation({
     return c + (_.relevance === "key" ? 1 : _.relevance === "useful" ? 0.5 : 0);
   }, 0) / evidence.length;
   const mood = phase === "result" ? "neutral" : motion === "bounce" ? "joy" : accepted ? "joy" : phase === "pattern" && wrong.length > 0 ? "angry" : keyCount >= 3 ? "relieved" : keyCount >= 1 ? "hopeful" : "worried";
-  const reactedRef = useRef(false);
   const [daysPassed] = useState(() => 2 + Math.floor(Math.random() * 3));
   const advancedRef = useRef(false);
   const [passage, setPassage] = useState(null);
@@ -352,11 +337,6 @@ function useConsultation({
   });
   // Each effect records its part of the result once, even as the query cache updates.
   useEffect(() => {
-    if (phase !== "result" || reactedRef.current) return;
-    reactedRef.current = true;
-    if (interrupted) react("anxiety", true);else if (total >= 60) react(caseDef.id === "case-2-jinkyo" ? "shy" : "joy", true);
-  });
-  useEffect(() => {
     if (phase !== "result" || advancedRef.current) return;
     advancedRef.current = true;
     if (tutorial) return;
@@ -428,6 +408,7 @@ function useConsultation({
     if (asked.length || examined.length || viewed.length) setConfirmLeave(true);else onExit();
   };
   const costOf = c => actionCost + examCost(c, levels);
+  const beforeExamRef = useRef(null);
   const payForExam = c => {
     if (paid.includes(c.id)) return true;
     const k = costOf(c);
@@ -519,21 +500,17 @@ function useConsultation({
     setTimeout(() => setFlashing(false), 500);
   };
   const afterCutInRef = useRef(null);
-  const showCutIn = (c, k, _, U) => {
-    afterCutInRef.current = U ?? null;
-    setCutIn({
-      id: messageId(),
-      kind: c,
-      title: k,
-      sub: _
-    });
+  const showCutIn = (kind, title, sub, onDone, mood) => {
+    afterCutInRef.current = onDone;
+    setCutIn({ id: messageId(), kind, title, sub, mood });
   };
-  const finishCutIn = c => {
-    setCutIn(null);
-    const k = afterCutInRef.current;
+  const skipCutIn = () => {
+    if (!cutIn) return;
+    const after = afterCutInRef.current;
     afterCutInRef.current = null;
-    k?.();
-    if (c === "correct") {
+    setCutIn(null);
+    after?.();
+    if (cutIn.kind === "correct") {
       setPhase("treatment");
       setRecordOpen(false);
     }
@@ -568,7 +545,7 @@ function useConsultation({
     playMiss();
     if (k <= 0) {
       setInterrupted(true);
-      setTimeout(() => setPhase("result"), 1300);
+      showCutIn("wrong", "診察を中断", c, () => setPhase("result"));
     }
   };
   const recover = () => {
@@ -593,11 +570,11 @@ function useConsultation({
       const U = caseDef.hitLines[hiddenCount % caseDef.hitLines.length] ?? caseDef.hitLines[0] ?? "";
       const B = c.replace(/^[「『]/, "").replace(/[」』]$/, "");
       const te = U ? `「${U} ${B}」` : c;
-      showCutIn("hidden", "隠れた症状！", "", () => say("patient", te, _));
+      showCutIn("hidden", "隠れた症状！", te, () => say("patient", te, _));
     } else {
       const U = caseDef.examHitLines[hiddenCount % caseDef.examHitLines.length] ?? caseDef.examHitLines[0] ?? "";
       const B = U ? `「${U}」${c}` : c;
-      showCutIn("hidden", "隠れた症状！", "", () => patientSays(B));
+      showCutIn("hidden", "隠れた症状！", B, () => patientSays(B));
     }
     recover();
   };
@@ -618,8 +595,7 @@ function useConsultation({
         angry: true
       });
       animate("slump");
-      react("angry");
-      showCutIn("wrong", "動揺…！", "");
+      showCutIn("wrong", "動揺…！", caseDef.shakeEvent.line, null, "angry");
       loseHeart("患者が急に不機嫌になり、動揺した");
       return;
     }
@@ -649,7 +625,7 @@ function useConsultation({
           kind: "low",
           text: "⚠ 避けていた話題を蒸し返して、患者が怒った"
         });
-        react("angry");
+        showCutIn("wrong", "動揺…！", "避けていた話題を蒸し返してしまった。", null, "angry");
         loseHeart("避けていた話題を蒸し返して動揺した");
       }
     } else if (caseDef.hiddenIds.includes(c.id)) reveal(k.answer, "question", _);else if (c.relevance === "key" || c.relevance === "useful") playSelect();
@@ -696,6 +672,9 @@ function useConsultation({
       return;
     }
     if (examined.length >= caseDef.examLimit) return;
+    // Cancelling a revisit must not refund the original exam. The tutorial can
+    // also charge less than the displayed cost when spirit is close to its floor.
+    beforeExamRef.current = paid.includes(c.id) ? null : spiritRef.current;
     if (!payForExam(c)) return;
     if (examKind(c) === "visual") {
       setInspection(c);
@@ -769,8 +748,9 @@ function useConsultation({
     } else patientSays(_.finding);
   };
   const refund = c => {
-    if (!paid.includes(c.id)) return;
-    spiritRef.current = Math.min(maxSpirit, spiritRef.current + costOf(c));
+    if (beforeExamRef.current === null) return;
+    spiritRef.current = beforeExamRef.current;
+    beforeExamRef.current = null;
     setSpirit(spiritRef.current);
     setCost(null);
     setPaid(k => k.filter(_ => _ !== c.id));
@@ -807,7 +787,7 @@ function useConsultation({
       setShortages(c => c + 1);
       patientSays(`「${caseDef.shortageLine ?? ""}」`);
       animate("slump");
-      showCutIn("wrong", "根拠が足りない…！", "", () => notify({
+      showCutIn("wrong", "根拠が足りない…！", caseDef.shortageLine || "もう少し所見を集めてみよう。", () => notify({
         key: messageId(),
         kind: "low",
         text: `足りない技術：${missingSkills.join("、") || "裏の症状あつめ"}`
@@ -829,9 +809,8 @@ function useConsultation({
       });
       patientSays(`「${caseDef.patternRightLine}」`);
       animate("bounce");
-      react("joy");
       const _ = shortage ? "ただし根拠が薄い…（証立て上限25点）" : strength < 0.99 ? "根拠が少しズレていた…" : "根拠も完璧！";
-      showCutIn("correct", "見抜いた！", "", () => notify({
+      showCutIn("correct", "見抜いた！", "証は「" + candidate + "」　" + _, () => notify({
         key: messageId(),
         kind: "useful",
         text: _
@@ -846,7 +825,7 @@ function useConsultation({
       patientSays(`「${caseDef.patternWrongLine}」`);
       animate("slump");
       const c = missing ? `未聴取の所見：「${shortLabel(missing.label)}」` : "カルテの所見を読み直そう";
-      showCutIn("wrong", "違う…！", "", () => notify({
+      showCutIn("wrong", "違う…！", c, () => notify({
         key: messageId(),
         kind: "low",
         text: c
@@ -855,17 +834,6 @@ function useConsultation({
       selectCandidate(null);
     }
   };
-  const skipCutIn = () => {
-    if (!cutIn) return;
-    finishCutIn(cutIn.kind);
-  };
-  const cutInKey = cutIn?.id ?? null;
-  const cutInType = cutIn?.kind ?? null;
-  useEffect(() => {
-    if (cutInKey === null || cutInType === null) return;
-    const k = setTimeout(() => finishCutIn(cutInType), cutInType === "clue" ? 1100 : cutInType === "correct" ? 1500 : 1400);
-    return () => clearTimeout(k);
-  }, [cutInKey, cutInType]);
   const pickPoint = c => {
     if (treating) return;
     if (!unlocked(c.name, level)) {
@@ -941,6 +909,7 @@ function useConsultation({
     const c = caseDef.points.filter(U => chosen.includes(U.name));
     const k = c.filter(U => U.effectiveness === 0);
     const _ = c.some(U => U.effectiveness >= 3);
+    let upset = false;
     if (k.length > 0) {
       patientSays(`「${caseDef.badPointLine}」`);
       animate("slump");
@@ -964,7 +933,7 @@ function useConsultation({
               text: "⚠ 顔をしかめた…合っていない点があったようだ"
             });
           } else {
-            react("angry");
+            upset = true;
             loseHeart(`合わないツボ「${B.name}」で施術して動揺した`);
           }
         }
@@ -973,6 +942,11 @@ function useConsultation({
       patientSays(`「${caseDef.treatLine}」`);
       animate("bounce");
     }
+    if (heartsRef.current <= 0) return;
+    if (upset) showCutIn("wrong", "動揺…！", caseDef.badPointLine, continueTreatment, "angry");
+    else continueTreatment();
+  };
+  const continueTreatment = () => {
     if (caseDef.feel) window.setTimeout(() => {
       setAdjustmentStep("choose");
       patientSays(caseDef.feel.reaction);
@@ -1026,7 +1000,7 @@ function useConsultation({
     setFolded(false);
   };
   const stageIndex = stages.findIndex(c => c.id === phase);
-  const clueCount = answers.filter(c => c.relevance !== "low").length + findings.filter(c => c.relevance !== "low").length + followupClues.filter(c => c.relevance !== "low").length + chartClues.length + observed.length;
+  const clueCount = clues.length;
   const visiblePoints = caseDef.points.filter(c => c.view === view);
   const visibleChosen = chosen.filter(c => visiblePoints.some(k => k.name === c)).map(c => visiblePoints.find(k => k.name === c)).filter(Boolean);
   const offsets = labelOffsets(visiblePoints, c => chosen.includes(c.name) || pendingPoint === c.name || target === c.name ? 11.5 : 9.5);
@@ -1063,7 +1037,7 @@ function useConsultation({
     }
   };
   return {
-    phase, celebration, player, afterLevel, emotion, caseDef, wrong, clues, evidence,
+    phase, celebration, player, afterLevel, caseDef, wrong, clues, evidence,
     decisiveCount, chosen, methods, answers, findings, patternScore, pointsScore,
     bedBonus, needleBoost, moxaBoost, total, shortage, hearts, heartBonus, losses,
     interrupted, xp, repDelta, gaveUp, missingSkills, found, required, save, order,
@@ -1081,7 +1055,7 @@ function useConsultation({
     spend, patientSays, shortages, methodPanelRef, pickMethod, adjustmentStep, adjustmentPanelRef,
     adjust, clueCount, submit, treat, reception, recordTab, log, detail, viewed,
     readChart, startInterview,
-    setCelebration, setAfterLevel, setEmotion, onTutorialComplete, onStoryAdvance,
+    setCelebration, setAfterLevel, onTutorialComplete, onStoryAdvance,
     onExit, onReplay, onNext, setPhase, setConfirmLeave, onToggleMute, onToggleVibe,
     setView, setFolded, setPrediction, setConfidence, setHypothesis, setShowMap,
     setEvidence, setConfirmed, setConfirmation, setGaveUp, setPendingPoint, setRecordTab,
@@ -1103,11 +1077,7 @@ export function Consultation(props) {
         game.setAfterLevel(null);
         c?.();
       }
-    }), game.emotion && jsx(Reaction, {
-      caseDef: game.caseDef,
-      emotion: game.emotion.emotion,
-      onDone: () => game.setEmotion(null)
-    }, game.emotion.id), jsx(Report, {
+    }), jsx(Report, {
       caseDef: game.caseDef,
       wrongPicks: game.wrong,
       evidence: game.clues.filter(item => game.evidence.includes(item.id)),
@@ -1183,16 +1153,11 @@ export function Consultation(props) {
   return jsxs("main", {
     className: "consultation",
     "data-phase": game.phase,
-    onPointerDown: () => {
-      if (game.cutIn) game.skipCutIn();
-    },
     children: [game.cutIn && jsx(CutIn, {
-      cutin: game.cutIn
-    }, game.cutIn.id), game.emotion && jsx(Reaction, {
+      cutin: game.cutIn,
       caseDef: game.caseDef,
-      emotion: game.emotion.emotion,
-      onDone: () => game.setEmotion(null)
-    }, game.emotion.id), game.phase === "intro" && jsx(Intro, {
+      onDone: game.skipCutIn
+    }, game.cutIn.id), game.phase === "intro" && jsx(Intro, {
       caseDef: game.caseDef,
       directorIntro: game.tutorial,
       onExit: game.leave,
@@ -1216,7 +1181,7 @@ export function Consultation(props) {
       onCancel: game.cancelExam
     }), game.exam && examKind(game.exam) === "abdomen" && jsx(Abdomen, {
       caseDef: game.caseDef,
-      level: game.skill("fukushin"),
+      level: game.exam.skillGate ? game.skill("fukushin") : 3,
       branch: game.branch("fukushin"),
       onDone: game.finishExam,
       onCancel: game.cancelExam
@@ -1252,7 +1217,7 @@ export function Consultation(props) {
         })]
       })]
     }), jsxs("header", {
-      inert: game.confirmLeave || game.phase === "intro" || game.recordOpen || !!game.exam || !!game.inspection,
+      inert: !!game.cutIn || game.confirmLeave || game.phase === "intro" || game.recordOpen || !!game.exam || !!game.inspection,
       className: "mt-2 shrink-0 rounded-[var(--radius)] border border-[var(--border)] bg-[var(--surface)] px-3 py-2",
       children: [jsxs("div", {
         className: "flex items-center gap-2",
@@ -1329,7 +1294,7 @@ export function Consultation(props) {
         }, c.id))
       })]
     }), jsxs("div", {
-      inert: game.confirmLeave || game.phase === "intro" || game.recordOpen || !!game.exam || !!game.inspection,
+      inert: !!game.cutIn || game.confirmLeave || game.phase === "intro" || game.recordOpen || !!game.exam || !!game.inspection,
       className: `workbench ${game.shake ? game.shake.size === "lg" ? "fx-shake-lg" : "fx-shake-sm" : ""}`,
       children: [jsxs("section", {
         "aria-label": "患者",
@@ -1636,10 +1601,10 @@ export function Consultation(props) {
                     "aria-pressed": k,
                     onClick: () => game.examine(c),
                     disabled: !k && (game.examined.length >= game.caseDef.examLimit || !te),
-                    className: `min-h-14 rounded-[var(--radius)] border px-3 py-2 text-left disabled:opacity-40 ${k ? "border-[var(--vermillion)] bg-[var(--surface-alt)]" : "border-[var(--border)]"}`,
+                    className: `exam-choice min-h-14 rounded-[var(--radius)] border px-3 py-2 text-left disabled:opacity-40 ${k ? "border-[var(--vermillion)] bg-[var(--surface-alt)]" : "border-[var(--border)]"}`,
                     children: [jsxs("span", {
                       className: "font-mincho text-base font-bold",
-                      children: [k ? "✓ " : "", He ? "視診（カメラ）" : shortLabel(c.label)]
+                      children: [jsx(ExamIcon, { kind: examKind(c) }), k ? "✓ " : "", He ? "視診（カメラ）" : shortLabel(c.label)]
                     }), jsx("span", {
                       className: "mt-0.5 block text-sm font-normal",
                       children: k ? He ? `見つけた特徴 ${game.observed.length} 件` : shorten(_.finding) : He ? "カメラで顔から足元まで" : c.rhythm ? "波形と指先で感じる" : areaOf(c) === "head" ? "舌を大きくみる" : "腹を押して反応をみる"

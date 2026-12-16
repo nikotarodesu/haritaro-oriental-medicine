@@ -1,7 +1,7 @@
 import {
   jsx, useState, useEffect, useQueryClient, store, days, cases, points, goods, clinicImage,
   protagonist, Avatar, Icon, experience, rank, reputationFor, availableSkills, unlockedCount,
-  followUp, conversations, events, Toggle, vibrate,
+  followUp, conversations, events, Toggle, vibrate, Director, Portrait,
 } from "./engine.js";
 import { completedCases } from "./progress.mjs";
 
@@ -40,6 +40,8 @@ function Today({ story, patient, day, navigate, start, nextDay }) {
   return el("section", "today",
     el("div", "scene",
       jsx("img", { src: clinicImage, alt: "夕日が差し込む鍼灸院の診察室", fetchPriority: "high" }),
+      first || !patient ? jsx(Director, { mood: "smile", bust: true, className: "scene-character" })
+        : jsx(Portrait, { figure: patient.figure, tone: patient.face, sex: patient.sex, bust: true, still: true, className: "scene-character" }),
       el("div", "chapter",
         el("span", "", first ? "チュートリアル" : done ? "物語を終えて" : "物語　" + day.day + "日目 / " + days.length + "日"),
         el("h2", "", title))),
