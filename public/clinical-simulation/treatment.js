@@ -347,7 +347,7 @@ export function MethodPicker({ game }) {
   });
 }
 
-function PointEffect({ point, method, prior }) {
+function PointEffect({ point, method, prior, last }) {
   const color = method === "hari" ? "#8de9ff" : "#ffaf59";
   return jsx("g", {
     className: "point-effect " + method, transform: "translate(" + point.x + " " + point.y + ")",
@@ -358,6 +358,8 @@ function PointEffect({ point, method, prior }) {
         stroke: color, strokeWidth: 2, className: "route-flash",
       }),
       jsx("circle", { r: 38, className: "point-aura", fill: color }),
+      last && jsx("path", { d: "M0 -43 43 0 0 43 -43 0Z M0 -36 36 0 0 36 -36 0Z",
+        stroke: "#ffedaf", strokeWidth: 1.2, fill: "none", className: "last-seal" }),
       [0, 1].map(n => jsx("circle", { r: 22, stroke: color, strokeWidth: 2, fill: "none",
         className: "point-ring", style: { animationDelay: n * .13 + "s" } }, n)),
       Array.from({ length: 12 }, (_, n) => {
@@ -368,7 +370,7 @@ function PointEffect({ point, method, prior }) {
           className: "point-spark", style: {
             "--dx": (Math.sin(angle) * distance).toFixed(1) + "px",
             "--dy": (method === "kyu" ? -distance * (1 + Math.cos(angle) * .7) : Math.cos(angle) * distance).toFixed(1) + "px",
-            animationDelay: .12 + n % 4 * .045 + "s",
+            animationDelay: .055 + n % 4 * .022 + "s",
           },
         }, n);
       }),
@@ -383,53 +385,91 @@ function PointEffect({ point, method, prior }) {
   });
 }
 
+// Each school draws its crest behind the portrait, on the same beat as the point.
+function Crest({ school, step }) {
+  const wind = school.id === "wind";
+  const sun = school.id === "sun";
+  const count = wind ? 3 : sun ? 12 : 2;
+  const stroke = wind ? "M-176 58Q-93 -16 172 -55Q-60 -4 -176 58Z"
+    : sun ? "M0 -87Q-27 -126 0 -171Q27 -126 0 -87ZM0 -100Q-13 -125 0 -149Q13 -125 0 -100Z"
+    : "M-147 0A147 147 0 0 1 147 0C119 -123 -115 -154 -147 0Z";
+  return jsx("svg", {
+    viewBox: "-180 -180 360 360", className: "art-crest " + school.id, "aria-hidden": true,
+    children: [
+      jsx("circle", { r: 117, fill: "none", stroke: "currentColor", strokeWidth: 4, strokeDasharray: "1 8" }),
+      jsx("circle", { r: 111, fill: "none", stroke: "currentColor" }),
+      jsx("g", { transform: "rotate(" + (wind ? -8 : step * (sun ? 15 : 45)) + ")", children:
+        Array.from({length: count}, (_, i) => jsx("g", {
+          transform: wind ? "translate(0 " + (i - 1) * 39 + ")" : "rotate(" + 360 * i / count + ")",
+          children: jsx("path", { d: stroke, className: "crest-stroke", fillRule: "evenodd",
+            fill: !sun && i === 1 ? "#fff7d7" : "currentColor",
+            style: { animationDelay: (sun ? i % 3 : i) * 45 + "ms" } }),
+        }, i)),
+      }, step),
+    ],
+  });
+}
+
+export function beatDuration(index, count, art, reduced) {
+  if (reduced) return 500;
+  if (index === count - 1) return 900;
+  if (index === 0) return art ? 960 : 810;
+  return 720;
+}
+
 // The reveal is presentation only. In particular, skipping and finishing the
 // last beat use the same single transition to the patient's response.
 export function TreatmentShow({ game }) {
   const [step, setStep] = useState(0);
   const [reduced] = useState(() => window.matchMedia("(prefers-reduced-motion: reduce)").matches);
   const count = game.chosen.length;
-  const finished = step >= count;
+  const [skipped, setSkipped] = useState(false);
+  const finished = skipped || step >= count;
   const route = game.chosen.map(name => portraitPoint(find(game, name), game.caseDef.figure));
-  const point = route[step];
+  const current = Math.min(step, count - 1);
+  const last = current === count - 1;
+  const school = game.techniqueResult.active ? game.techniqueResult.school : null;
+  const schoolId = school?.id;
+  const point = route[current];
   const name = point?.name;
   const method = game.methods[name];
   const callbackRef = useRef(game.resolveTreatment);
   useEffect(() => { callbackRef.current = game.resolveTreatment; }, [game.resolveTreatment]);
   useEffect(() => {
     if (finished) {
-      const timer = setTimeout(() => callbackRef.current(), 260);
+      const timer = setTimeout(() => callbackRef.current(), 220);
       return () => clearTimeout(timer);
     }
-    playPoint(method, step);
-    vibrate(method === "hari" ? 14 : 26);
-    const timer = setTimeout(() => setStep(i => Math.min(i + 1, count)), reduced ? 500 : 1080);
+    playPoint(method, step, schoolId, last);
+    vibrate(last ? 32 : method === "hari" ? 14 : 24);
+    const timer = setTimeout(() => setStep(i => Math.min(i + 1, count)), beatDuration(step, count, !!schoolId, reduced));
     return () => clearTimeout(timer);
-  }, [count, step, method, finished, reduced]);
-  const done = () => setStep(count);
-  const previous = route.slice(0, step).filter(item => item.view === point?.view);
+  }, [count, step, method, finished, reduced, schoolId, last]);
+  const done = () => setSkipped(true);
+  const previous = route.slice(0, current).filter(item => item.view === point.view);
   return jsx(Modal, {
-    className: "performance " + (method ?? "ending"), label: "施術の演出", onCancel: done,
-    children: finished ? el("div", "finish-glint", "施術終了") :
-      el("div", "performance-stage",
-        el("div", "show-top", el("span", "cut-label", "施術　" + (step + 1) + " / " + count),
-          jsx("button", { type: "button", className: "skip", onClick: done, children: "演出をスキップ ≫" })),
-        el("div", "show-art", game.techniqueResult.active && jsx("div", {
-          className:"art-flash "+game.techniqueResult.school.id, style:{"--ink":game.techniqueResult.school.color},
-          children: [el("i","",game.techniqueResult.school.mark),el("b","",game.techniqueResult.school.art)] }),
+    className: "performance " + method + (finished ? " ending" : ""), label: "施術の演出", onCancel: done,
+    children: el("div", "performance-stage",
+        el("div", "show-top", el("span", "cut-label", (school ? school.name + " 奥義" : "施術") + "　" + (current + 1) + " / " + count),
+          jsx("button", { type: "button", className: "skip", onClick: done, disabled: finished, children: "演出をスキップ ≫" })),
+        el("div", "show-art", school && jsx("div", {
+          className:"art-flash "+school.id, style:{"--ink":school.color},
+          children: [el("i","",school.mark),el("b","",school.art)] }),
+          school && jsx(Crest, { school, step: current }),
           el("div", "orbit"),
           jsx(Character, { game, view: point.view, className: "stage-figure",
             children: [
-              previous.map(item => jsx("circle", { cx: item.x, cy: item.y, r: 6, stroke: "#ffc669", strokeWidth: 2, fill: "#fffbe0" }, item.name)),
-              jsx(PointEffect, { point, prior: previous.at(-1), method }, step),
+              previous.map(item => jsx("circle", { cx: item.x, cy: item.y, r: 6, stroke: game.methods[item.name] === "hari" ? "#8de9ff" : "#ffc669", strokeWidth: 2, fill: "#fffbe0" }, item.name)),
+              jsx(PointEffect, { point, prior: previous.at(-1), method, last }, current),
             ],
           })),
         jsx("div", { className: "point-title", role: "status", children: [
           jsx(MethodIcon, { method }), el("div", "", el("small", "", sideName(point.view) + "　" + methodName(method)), el("strong", "", name)),
-        ] }, step),
+        ] }, current),
         el("ol", "show-progress", game.chosen.map((item, i) => jsx("li", {
-          "aria-current": i === step ? "step" : undefined,
-          children: [i < step && "✓ ", item],
+          "aria-current": i === current ? "step" : undefined,
+          className: game.methods[item] + (i < current ? " played" : ""),
+          children: [i < current && "✓ ", item],
         }, item)))),
   });
 }

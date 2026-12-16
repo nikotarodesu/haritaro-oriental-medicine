@@ -68,11 +68,18 @@ function voice(ctx, output, start, note, duration, volume, type = "sine", attack
   osc.stop(start + duration + .02);
 }
 
-export function playPoint(method, index) {
+export function playPoint(method, index, school, last) {
   const ctx = getAudioContext();
   if (!ctx) return;
   const note = [60, 64, 67, 69, 72][index] ?? 72;
   const now = ctx.currentTime;
+  if (school && index === 0) {
+    const motif = { wind: [67, 79, 84], sun: [48, 55, 64], moon: [72, 64, 79] }[school];
+    motif.forEach((tone, i) => voice(ctx, ctx.destination, now + i * .085, tone, .54, .04));
+  }
+  if (last) {
+    [48, 55, 72].forEach((tone, i) => voice(ctx, ctx.destination, now + .08 + i * .045, tone, .76, .046));
+  }
   if (method === "kyu") {
     voice(ctx, ctx.destination, now, note - 12, .95, .085, "triangle", .09);
     voice(ctx, ctx.destination, now + .13, note + 7, .85, .06);

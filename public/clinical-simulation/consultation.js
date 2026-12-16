@@ -924,7 +924,6 @@ function useConsultation({
     if (!reviewPlan || chosen.length < 3 || treating || pendingPoint) return;
     setReviewPlan(false);
     setInvoke(activate && techniqueResult.ready);
-    if (activate && techniqueResult.ready) playBonus();
     vibrate(20);
     spend("施術");
     setTreating(true);

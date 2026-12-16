@@ -3,7 +3,7 @@ import { readFileSync } from "node:fs";
 import { cases, days, store, storyFor, tutorialCase, unlocked, pointScore, pulseFor, pulseBand, visualClues } from "../public/clinical-simulation/engine.js";
 import { samplePulse, depths, cameraStops } from "../public/clinical-simulation/exams.js";
 import { scoreSteps } from "../public/clinical-simulation/report.js";
-import { changeOrder, mapLayout, portraitPoint, regionFor, mapPages, pageForPoint } from "../public/clinical-simulation/treatment.js";
+import { changeOrder, mapLayout, portraitPoint, regionFor, mapPages, pageForPoint, beatDuration } from "../public/clinical-simulation/treatment.js";
 import { trainingFor, paths, train, prepare, technique, schools, rewardMastery } from "../public/clinical-simulation/mastery.mjs";
 import "../public/clinical-simulation/academy.js";
 import { points as catalog, unlockedCount, skillList } from "../public/clinical-simulation/engine.js";
@@ -33,6 +33,13 @@ assert.ok(firstLesson.decisiveIds.includes(firstLesson.questions[0].id));
 assert.equal(firstLesson.points.filter(p => p.effectiveness === 3 && unlocked(p.name, 1)).length, 3);
 
 const plan = ["足三里", "気海", "脾兪"];
+for (const count of [3, 4, 5]) {
+  const duration = (art, reduced = false) => Array.from({ length: count }, (_, i) =>
+    beatDuration(i, count, art, reduced)).reduce((sum, ms) => sum + ms, 220);
+  assert.ok(duration(true) < 1080 * count + 260);
+  assert.equal(duration(true) - duration(false), 150);
+  assert.equal(duration(true, true), 500 * count + 220);
+}
 assert.deepEqual(changeOrder(plan, "気海", -1), ["気海", "足三里", "脾兪"]);
 assert.deepEqual(changeOrder(plan, "気海", 1), ["足三里", "脾兪", "気海"]);
 assert.deepEqual(plan, ["足三里", "気海", "脾兪"]);

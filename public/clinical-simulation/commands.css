@@ -339,7 +339,62 @@
 .show-progress { display: flex; justify-content: center; gap: .35rem; }
 .show-progress li { flex: 1; font: 700 clamp(.73rem,3.4vw,1.05rem) var(--heading); color: var(--dim); border-radius: 6px; background: #132639; padding: .5rem .1rem; }
 .show-progress li[aria-current] { background: var(--tone); color: #132639; }
-.finish-glint { font: 700 2rem var(--font-mincho); color: var(--glint); }
+.show-progress .played { color: var(--tone); box-shadow: inset 0 -2px var(--tone); }
+.art-crest {
+  position: absolute; width: min(96vw, 65dvh); height: auto; z-index: -1; pointer-events: none;
+  overflow: visible; opacity: .84;
+}
+.performance .art-flash b {
+  padding: .45rem .2rem .2rem; background: #102134de; border-radius: .35rem;
+  box-shadow: 0 0 8px #102134aa; border-inline: 1px solid currentColor;
+}
+@media (max-width: 23rem) {
+  .performance .show-top { gap: .25rem; }
+  .performance .show-top :is(.cut-label, .skip) {
+    font-size: .8rem; letter-spacing: 0; padding-inline: .4rem;
+  }
+}
+.art-crest.wind { color: #a8e4ff; }
+.art-crest.sun { color: #ffbd89; }
+.art-crest.moon { color: #bcefd8; }
+.show-art:has(.art-crest) .orbit { display: none; }
+.last-seal { opacity: .45; }
+@media (prefers-reduced-motion: no-preference) {
+  .performance.ending .performance-stage { animation: show-exit .21s ease-in both; }
+  .show-progress li[aria-current] { animation: beat-light .36s ease-out; }
+  .last-seal { animation: seal-open .8s ease-out both; }
+  .art-crest .crest-stroke { animation: solar-bloom .65s ease-out both; }
+  .wind .crest-stroke { animation-name: gale; }
+  .moon .crest-stroke { animation-name: lunar-arc; }
+  .performance .point-spark { animation-duration: .56s; }
+  .performance .point-ring { animation-duration: .57s; }
+  .performance .ember, .performance .point-aura { animation-duration: .7s; }
+  @keyframes show-exit { to { opacity: 0; } }
+  @keyframes beat-light { from { translate: 0 -4px; box-shadow: 0 0 16px var(--tone); } }
+  @keyframes seal-open {
+    from { transform: scale(.2) rotate(-45deg); opacity: 0; }
+    35% { opacity: 1; }
+    to { transform: scale(1.4); opacity: .35; }
+  }
+  @keyframes solar-bloom {
+    from { transform: scale(.45); opacity: 0; }
+    38% { transform: scale(1.06); opacity: 1; }
+    to { transform: scale(.94); opacity: .65; }
+  }
+  @keyframes gale {
+    from { transform: translate(-110px, 35px) scaleX(.1); opacity: 0; }
+    28% { transform: translate(0); opacity: 1; }
+    to { transform: translate(30px,-10px); opacity: .24; }
+  }
+  @keyframes lunar-arc {
+    from { transform: rotate(-80deg) scale(.74); opacity: 0; }
+    40% { opacity: 1; }
+    to { transform: rotate(12deg); opacity: .72; }
+  }
+}
+@media (max-height: 30rem) {
+  .performance .art-flash { top: 0; font-size: 1rem; gap: .15rem; }
+}
 .point-aura { filter: blur(10px); opacity: .72; animation: aura 1s ease-out both; }
 .route-flash { stroke-dasharray: 1; animation: draw-stroke .23s ease-out both; }
 .point-ring, .ice-flash, .ember, .point-spark { transform-origin: 0 0; transform-box: view-box; }
