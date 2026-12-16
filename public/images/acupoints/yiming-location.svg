@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 292 242" width="292" height="242" role="img" aria-labelledby="title desc">
+<title id="title">翳明（EX-HN14）の位置</title><desc id="desc">翳明（EX-HN14）の位置図。耳の後ろを横から見る。図の左が顔側。 耳たぶの後ろにある翳風（TE17）から、後頭部の方へ1寸離れたところです。左右にあります。</desc>
+<rect width="292" height="242" fill="#fffcf6"/>
+<path d="M56 158Q66 132 66 95Q76 38 128 28Q183 22 214 62Q231 90 207 132Q190 163 205 202L147 217 Q135 185 115 170 Q91 175 56 158Z" fill="#ead1bc" stroke="#8c6652" stroke-width="1.7"/>
+<path d="M111 109Q102 80 126 74Q150 66 157 89Q164 107 145 125Q133 133 132 144Q117 149 111 137 M119 97Q127 83 142 91Q150 105 135 115 M143 142Q149 146 151 160" fill="none" stroke="#8c6652" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="151" cy="144" r="3" fill="#fff8f1" stroke="#543d32"/>
+<circle cx="175" cy="144" r="7.7" fill="#fff8f1"/><circle data-extra-point-marker="" cx="175" cy="144" r="4.2" fill="#9e4b20" stroke="#763312"/>
+<text x="146" y="234" text-anchor="middle" fill="#3f322a" font-family="sans-serif" font-size="15" font-weight="600">翳明 · EX-HN14</text>
+</svg>

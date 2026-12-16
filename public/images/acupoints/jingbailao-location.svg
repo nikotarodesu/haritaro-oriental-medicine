@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 292 242" width="292" height="242" role="img" aria-labelledby="title desc">
+<title id="title">頸百労（EX-HN15）の位置</title><desc id="desc">頸百労（EX-HN15）の位置図。後頭部と首を背面から見る。 首の後ろにある第7頸椎の棘突起から上へ2寸の高さで、後ろの正中線から左右に各1寸離れたところです。</desc>
+<rect width="292" height="242" fill="#fffcf6"/>
+<path d="M103 122Q81 88 93 52Q104 22 146 22Q188 22 199 52Q212 88 189 122L187 147Q210 165 257 182 L267 209H25L35 182Q82 165 105 147Z" fill="#ead1bc" stroke="#8c6652" stroke-width="1.7"/>
+<path d="M108 119Q126 130 146 124Q164 130 186 119 M146 116V202 M131 146L127 152 M161 146L165 152 M141 174Q146 179 151 174" fill="none" stroke="#8c6652" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="146" cy="174" r="3" fill="#fff8f1" stroke="#543d32"/>
+<circle cx="130" cy="147" r="7.7" fill="#fff8f1"/><circle data-extra-point-marker="" cx="130" cy="147" r="4.2" fill="#9e4b20" stroke="#763312"/><circle cx="162" cy="147" r="7.7" fill="#fff8f1"/><circle data-extra-point-marker="" cx="162" cy="147" r="4.2" fill="#9e4b20" stroke="#763312"/>
+<text x="146" y="234" text-anchor="middle" fill="#3f322a" font-family="sans-serif" font-size="15" font-weight="600">頸百労 · EX-HN15</text>
+</svg>

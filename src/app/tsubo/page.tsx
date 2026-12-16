@@ -16,7 +16,7 @@ import { ATLAS_STUDIES, getAtlasStudyPoint } from "@/data/tsubo/atlas/evidence";
 import { ATLAS_LITERATURE_SEARCH_COUNTS, ATLAS_LITERATURE_SEARCH_DATE } from "@/data/tsubo/atlas/literatureSearch";
 import { TSUBO_SYMPTOM_INDEX_PATH, TSUBO_SYMPTOM_INDEX_TITLE } from "@/data/tsubo/atlas/traditionalSymptomIndex";
 import { ACUPOINT_NAME_INDEX_PATH } from "@/data/tsubo/names/characterIndex";
-import { EXTRA_POINTS_PATH } from "@/data/tsubo/extraPoints";
+import { EXTRA_POINTS, EXTRA_POINTS_PATH } from "@/data/tsubo/extraPoints";
 import { KEY_POINT_TYPES_GUIDE } from "@/data/tsubo/keyPointTypes";
 import { ATLAS_COMPARISON_GUIDES } from "@/data/tsubo/atlas/nearbyComparisonGuides";
 import { NEARBY_COMPARISON_LINKS } from "@/data/tsubo/atlas/nearbyComparisonLinks";
@@ -47,7 +47,7 @@ const studyGroups = [
   { label: "複数のツボを用いた研究", studies: ATLAS_STUDIES.filter(study => study.kind === "combination") },
 ];
 
-const DESCRIPTION = "ツボの一覧と位置図。全361穴を名前・部位・経絡から探せます。体表図でツボの場所を調べ、断面模式図で周りの骨や筋などを学べます。";
+const DESCRIPTION = `標準361経穴を名前・部位・経絡から探せるツボ図鑑です。体表図と断面模式図で位置や周囲の骨・筋を確認できます。奇穴はWHO名称案の${EXTRA_POINTS.length}項目を別の索引にまとめています。`;
 
 export default function TsuboPage() {
   const guideLinks = (
@@ -65,7 +65,7 @@ export default function TsuboPage() {
         <a href="#atlas-research-index" className="atlas-search-index-link">研究から探す</a>
         <Link href="/symptoms" className="atlas-search-index-link">受診の目安を調べる</Link>
         <Link href={KEY_POINT_TYPES_GUIDE} className="atlas-text-action"><ListFilter size={16} aria-hidden="true" />要穴の分類</Link>
-        <Link href={EXTRA_POINTS_PATH} className="atlas-text-action"><MapPinned size={16} aria-hidden="true" />奇穴（太陽・印堂）</Link>
+        <Link href={EXTRA_POINTS_PATH} className="atlas-text-action"><MapPinned size={16} aria-hidden="true" />奇穴の図鑑（{EXTRA_POINTS.length}項目）</Link>
       </nav>
     </details>
   );
@@ -78,7 +78,7 @@ export default function TsuboPage() {
       ) }} />
       <TsuboInteractiveClient bodyMapChoices={bodyMapChoices} indexLinks={indexLinks} heading={
         <header className={styles.header}>
-          <p>{MERIDIANS.length}経脈<span>全{ALL_ACUPOINTS.length}穴</span></p>
+          <p className="flex-wrap">{MERIDIANS.length}経脈<span>全{ALL_ACUPOINTS.length}穴</span><Link href={EXTRA_POINTS_PATH} prefetch={false} className="atlas-source-link">奇穴{EXTRA_POINTS.length}項目</Link></p>
           <h1>{SERIES.dictionary.name}</h1>
         </header>
       } symptomSearch={

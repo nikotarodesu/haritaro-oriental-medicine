@@ -12,7 +12,7 @@ const { POINT_GUIDES } = load("src/data/tsubo/pointGuides");
 const { whoAtlasPages, WHO_ATLAS_PDF } = load("src/data/tsubo/atlas/whoAtlasPages");
 
 assert.equal(ACUPOINTS_MASTER.length, 361);
-assert.equal(EXTRA_POINTS.length, 2);
+assert.equal(EXTRA_POINTS.length, 48);
 assert.equal(new Set(ACUPOINTS_MASTER.map(p => p.codeLower)).size, 361);
 for (const point of ACUPOINTS_MASTER) {
   const code = point.codeLower;
@@ -44,4 +44,4 @@ for (const code of ["pc6", "lr3", "te21", "ki3"]) assert.ok(ACUPOINT_SEARCH_COPY
 const page = fs.readFileSync("src/components/tsubo/AcupointAtlasArticle.tsx", "utf8");
 assert.match(page, /article\.visualOnly \? "図での確認"/);
 assert.match(page, /!article\.visualOnly && !citedSelfCare\?\.length/);
-console.log("Atlas: 361 WHO pages and point diagrams, 2 extra points, scope-safe reading labels, and targeted safety regressions verified.");
+console.log("Atlas: 361 WHO pages and point diagrams, 48 extra points, scope-safe reading labels, and targeted safety regressions verified.");

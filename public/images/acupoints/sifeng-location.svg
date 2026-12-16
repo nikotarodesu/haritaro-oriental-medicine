@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 292 242" width="292" height="242" role="img" aria-labelledby="title desc">
+<title id="title">四縫（EX-UE10）の位置</title><desc id="desc">四縫（EX-UE10）の位置図。左手のひら。 人差し指から小指までの4本を手のひら側から見て、それぞれの第2関節（近位指節間関節）の横じわの中央です。</desc>
+<rect width="292" height="242" fill="#fffcf6"/>
+<path d="M109 211 Q111 194 98 183 C80 168 75 153 61 142 L44 123 C33 108 43 96 55 102 Q67 107 78 120 Q87 130 92 122 L87 50 C85 31 107 31 109 47 L117 95 Q120 100 122 93 L123 32 C123 18 145 18 146 32 L149 93 Q152 97 155 94 L164 44 C167 27 187 30 186 46 L181 103 Q183 111 188 104 L200 72 C207 57 224 66 220 81 L205 137 Q201 172 185 194 L185 211" fill="#ead1bc" stroke="#8c6652" stroke-width="1.7"/>
+<path d="M107 188 Q142 194 186 188 M109 195 Q152 201 184 195M93 82 Q100 85 109 80 M127 71 Q135 73 145 70 M160 79 Q168 84 177 82 M195 99 Q200 105 208 103 M93 130 Q119 143 120 177 M98 123 Q133 140 179 142 M131 119 Q154 129 194 131 M92 65 L107 62 M128 52 L143 52 M163 62 L180 65 M201 88 L212 92 M57 129 L70 119" fill="none" stroke="#8c6652" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"/>
+
+<circle cx="101" cy="82" r="7.7" fill="#fff8f1"/><circle data-extra-point-marker="" cx="101" cy="82" r="4.2" fill="#9e4b20" stroke="#763312"/><circle cx="135" cy="71" r="7.7" fill="#fff8f1"/><circle data-extra-point-marker="" cx="135" cy="71" r="4.2" fill="#9e4b20" stroke="#763312"/><circle cx="169" cy="81" r="7.7" fill="#fff8f1"/><circle data-extra-point-marker="" cx="169" cy="81" r="4.2" fill="#9e4b20" stroke="#763312"/><circle cx="201" cy="102" r="7.7" fill="#fff8f1"/><circle data-extra-point-marker="" cx="201" cy="102" r="4.2" fill="#9e4b20" stroke="#763312"/>
+<text x="146" y="234" text-anchor="middle" fill="#3f322a" font-family="sans-serif" font-size="15" font-weight="600">四縫 · EX-UE10</text>
+</svg>

@@ -4,7 +4,7 @@ import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { pageSocialMetadata, seriesPageTitle } from "@/config/seo";
 import { getAcupointByCode } from "@/data/tsubo";
-import { EXTRA_POINTS_PATH } from "@/data/tsubo/extraPoints";
+import { EXTRA_POINTS, EXTRA_POINTS_PATH } from "@/data/tsubo/extraPoints";
 import { ATLAS_STUDY_ROUTES, atlasStudyExercise } from "@/data/tsubo/atlas/studyRoutes";
 import FiveTransportGuide from "./FiveTransportGuide";
 import {
@@ -65,7 +65,7 @@ export default function KeyPointTypesPage() {
           </nav>
           <h1 className="mt-2 text-3xl font-bold leading-snug sm:text-4xl">{heading}</h1>
           <p className="mt-3">要穴（ようけつ）は、鍼灸で使われる伝統的なツボの分類です。たとえば合谷は、手の陽明大腸経の原穴であり、古典に出てくる四総穴の一つでもあります。</p>
-          <p className="mt-2">標準361経穴には、十二経脈と任脈・督脈の経穴が含まれます。印堂・太陽の場所と、資料によるコードの違いは<Link href={EXTRA_POINTS_PATH} className="atlas-source-link">奇穴の図鑑</Link>で確認できます。</p>
+          <p className="mt-2">標準361経穴には、十二経脈と任脈・督脈の経穴が含まれます。これとは別に、WHOの名称案にある印堂・太陽など{EXTRA_POINTS.length}項目は、<Link href={EXTRA_POINTS_PATH} className="atlas-source-link">奇穴の図鑑</Link>で部位から探せます。</p>
           <nav aria-label="要穴の分類へ移動" className="atlas-directory-actions mt-2">
             {KEY_POINT_TYPES.map(({ id, label }) => (
               <a key={id} href={`#${id}`} className="atlas-text-action">{label}</a>

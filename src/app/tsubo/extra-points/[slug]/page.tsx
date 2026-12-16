@@ -11,8 +11,9 @@ import AcupointIntroDetails from "@/components/tsubo/AcupointIntroDetails";
 import AtlasLandmarkInteraction from "@/components/tsubo/atlas/AtlasLandmarkInteraction";
 import { landmarkChoice } from "@/components/tsubo/atlas/LandmarkInteraction";
 import { pageSocialMetadata, seriesPageTitle, SITE_AUTHOR, SITE_ORIGIN } from "@/config/seo";
-import { EXTRA_POINTS, EXTRA_POINTS_PATH, EXTRA_POINTS_REVISED_AT, getExtraPointLocationImage } from "@/data/tsubo/extraPoints";
+import { EXTRA_POINTS, EXTRA_POINTS_PATH, EXTRA_POINTS_REVISED_AT, getExtraPointFigure, getExtraPointLocationImage } from "@/data/tsubo/extraPoints";
 import PointStaticLocationImage from "@/components/tsubo/atlas/PointStaticLocationImage";
+import { TRADITIONAL_POINT_USES } from "@/data/tsubo/atlas/traditionalUses";
 import { getRegionalSection } from "@/data/tsubo/regionalSections";
 import ExtraPointDiagram from "../ExtraPointDiagram";
 import styles from "../extra-points.module.css";
@@ -48,7 +49,7 @@ async function pointFromParams(params: Props["params"]) {
 }
 
 function extraPointTitle(point: (typeof EXTRA_POINTS)[number]) {
-  return seriesPageTitle(`${point.name}（${point.kana}・${point.code}）の場所｜${point.landmark}を図解`, "dictionary");
+  return seriesPageTitle(`${point.name}（${point.kana}・${point.code}）の場所と目印｜奇穴図鑑`, "dictionary");
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
@@ -69,6 +70,7 @@ export default async function ExtraPointPage({ params }: Props) {
   const [nameSource, positionSource] = point.sources;
   const url = SITE_ORIGIN + point.href;
   const image = getExtraPointLocationImage(point);
+  const figure = getExtraPointFigure(point.code);
   const schema = {
     "@context": "https://schema.org",
     "@type": ["WebPage", "LearningResource"],
@@ -93,7 +95,7 @@ export default async function ExtraPointPage({ params }: Props) {
       "@id": url + "#term",
       "@type": "DefinedTerm",
       name: point.name,
-      alternateName: [point.kana, point.pinyin, ...point.alternateCodes],
+      alternateName: [point.kana, point.pinyin, ...point.alternateCodes, ...(point.aliases ?? [])],
       description: point.position,
       termCode: point.code,
       url,
@@ -120,19 +122,20 @@ export default async function ExtraPointPage({ params }: Props) {
       <AcupointTopic topic="location">
         <AtlasLandmarkInteraction>
           <div id="extra-point-location" tabIndex={-1} className={`atlas-target ${styles.location}`}>
-            <div className={styles.locationCopy}>
-              <p className={styles.position}><PositionText position={point.position} /></p>
+            <div className={styles.locationCopy} data-extra-location-copy="">
+              <p className={styles.position}>{figure ? point.position : <PositionText position={point.position} />}</p>
+              {figure && point.landmark !== point.position && <p>{point.landmark}</p>}
             </div>
             <figure id="extra-point-location-heading" className={`atlas-target ${styles.figure}`}>
               <ExtraPointDiagram point={point} annotated />
-              <figcaption>{point.figureCaption}</figcaption>
+              <figcaption>{point.figureCaption}{figure && <>。橙色の丸がツボ{(figure.anchors?.length ?? 0) > 0 ? "、白い丸が位置の基準" : ""}です。</>}</figcaption>
             </figure>
           </div>
         </AtlasLandmarkInteraction>
         <p className="atlas-point-meta">奇穴 <span aria-hidden="true">·</span> {point.bodyPart}</p>
         <AcupointLocationRows>
           <AcupointLocationDetails>
-            <p><a href={positionSource.href} className="atlas-source-link">{positionSource.title}（PDF）</a></p>
+            <p><a href={positionSource.href} className="atlas-source-link">{positionSource.title}</a></p>
             <p>{positionSource.note}</p>
             <PointStaticLocationImage image={image} />
           </AcupointLocationDetails>
@@ -152,6 +155,7 @@ export default async function ExtraPointPage({ params }: Props) {
         <>
           <dl className="atlas-name-identity">
             <div><dt>ピンイン</dt><dd lang="zh-Latn-pinyin">{point.pinyin}</dd></div>
+            {!!point.aliases?.length && <div><dt>別表記</dt><dd>{point.aliases.join("・")}</dd></div>}
           </dl>
           <p><a href={point.nameNote.href} className="atlas-source-link">{point.nameNote.source}</a></p>
         </>
@@ -161,12 +165,21 @@ export default async function ExtraPointPage({ params }: Props) {
 
       <AcupointTopic topic="uses">
         <AcupointTraditionalUses code={code} />
+        {!TRADITIONAL_POINT_USES[code] && <p id="acupoint-traditional" className="atlas-target atlas-use-status">この項目では名称と位置を掲載しています。出典を直接確認できた伝統的な使われ方は、この記事にはまだ掲載していません。</p>}
       </AcupointTopic>
 
-      <AcupointUses code={code} />
+      <AcupointUses code={code} separateResearch />
+
+      {point.caution && <section className={styles.section} aria-labelledby="extra-point-safety-heading">
+        <h2 id="extra-point-safety-heading" className={styles.sectionTitle}>図を読むときの注意</h2>
+        <p>{point.caution}</p>
+        <p>この図鑑は位置を学ぶための資料です。自己流の刺鍼や施術の手順には使わないでください。</p>
+        <p><Link href="/safety" className="atlas-source-link">鍼灸の安全性と受診の目安</Link></p>
+      </section>}
 
       <AcupointTopic topic="nearby">
-        <ul id="extra-point-nearby-heading" className={`atlas-target ${styles.nearby}`}>
+        {point.distinction && <p id={point.nearby.length ? undefined : "extra-point-nearby-heading"} className={styles.revision}>{point.distinction}</p>}
+        {point.nearby.length > 0 && <ul id="extra-point-nearby-heading" className={`atlas-target ${styles.nearby}`}>
           {point.nearby.map(nearby => (
             <li key={nearby.code}>
               <Link href={nearby.href}>
@@ -175,7 +188,7 @@ export default async function ExtraPointPage({ params }: Props) {
               </Link>
             </li>
           ))}
-        </ul>
+        </ul>}
       </AcupointTopic>
 
       <section id="extra-point-sources" className={`atlas-target ${styles.section}`} aria-labelledby="extra-point-sources-heading">

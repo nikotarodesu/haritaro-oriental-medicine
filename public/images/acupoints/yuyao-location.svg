@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 292 242" width="292" height="242" role="img" aria-labelledby="title desc">
+<title id="title">魚腰（EX-HN4）の位置</title><desc id="desc">魚腰（EX-HN4）の位置図。顔の正面。 左右の眉の中ほどで、まっすぐ前を見たときに瞳の真上にあたるところです。</desc>
+<rect width="292" height="242" fill="#fffcf6"/>
+<path d="M79 80 Q79 37 122 27 Q147 21 174 28 Q213 39 213 85 L209 139 Q205 181 171 203 Q146 220 121 202 Q86 184 82 141 Z" fill="#ead1bc" stroke="#8c6652" stroke-width="1.7"/>
+<path d="M81 81 Q104 51 146 58 Q189 51 211 81 M98 105Q112 94 129 103 M163 103Q179 94 194 105 M99 119Q113 109 129 120Q113 128 99 119 M163 120Q179 109 194 119Q178 129 163 120 M147 113 Q144 153 138 153 Q146 157 156 153 M132 170 Q146 165 163 170 Q147 179 132 170 M113 117v3 M179 117v3" fill="none" stroke="#8c6652" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="113" cy="118" r="3" fill="#fff8f1" stroke="#543d32"/><circle cx="179" cy="118" r="3" fill="#fff8f1" stroke="#543d32"/>
+<circle cx="113" cy="99" r="7.7" fill="#fff8f1"/><circle data-extra-point-marker="" cx="113" cy="99" r="4.2" fill="#9e4b20" stroke="#763312"/><circle cx="179" cy="99" r="7.7" fill="#fff8f1"/><circle data-extra-point-marker="" cx="179" cy="99" r="4.2" fill="#9e4b20" stroke="#763312"/>
+<text x="146" y="234" text-anchor="middle" fill="#3f322a" font-family="sans-serif" font-size="15" font-weight="600">魚腰 · EX-HN4</text>
+</svg>

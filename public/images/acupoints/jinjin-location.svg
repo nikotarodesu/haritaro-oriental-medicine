@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 292 242" width="292" height="242" role="img" aria-labelledby="title desc">
+<title id="title">金津（EX-HN12）の位置</title><desc id="desc">金津（EX-HN12）の位置図。舌を持ち上げて裏側を見る。左右は本人の左右。 舌の裏の中央にあるひだ（舌小帯）の、本人から見て左側の静脈上です。</desc>
+<rect width="292" height="242" fill="#fffcf6"/>
+<path d="M84 174 Q68 150 78 119 Q93 91 114 72 Q130 42 146 35 Q163 42 179 72 Q201 91 214 119 Q224 149 208 174 Q183 200 146 201 Q111 200 84 174Z" fill="#ead1bc" stroke="#8c6652" stroke-width="1.7"/>
+<path d="M146 92Q140 113 146 155 M117 96Q113 118 127 153 M176 96Q181 118 164 153 M92 169Q146 185 200 169" fill="none" stroke="#8c6652" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="146" cy="125" r="3" fill="#fff8f1" stroke="#543d32"/>
+<circle cx="174" cy="119" r="7.7" fill="#fff8f1"/><circle data-extra-point-marker="" cx="174" cy="119" r="4.2" fill="#9e4b20" stroke="#763312"/>
+<text x="146" y="234" text-anchor="middle" fill="#3f322a" font-family="sans-serif" font-size="15" font-weight="600">金津 · EX-HN12</text>
+</svg>

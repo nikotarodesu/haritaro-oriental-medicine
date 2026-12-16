@@ -18,19 +18,19 @@ const expected = [
     collection: "/tsubo/extra-points", aliases: [point.kana, ...point.alternateCodes],
   })),
 ];
-assert.equal(expected.length, 363);
-assert.equal(new Set(expected.map(({ image }) => image?.src)).size, 363);
+assert.equal(expected.length, 409);
+assert.equal(new Set(expected.map(({ image }) => image?.src)).size, 409);
 for (const { image, href, code } of expected) {
   assert.ok(image?.width > 0 && image?.height > 0 && image.alt, href);
   if (image.src.startsWith("/images/")) {
     const f = fs.readFileSync(path.join("public", image.src.slice(1)));
     if (image.src.endsWith(".svg")) {
-      assert.match(f.toString(), new RegExp(`<title>[^<]+${code}[^<]+</title>`));
+      assert.match(f.toString(), new RegExp(`<title[^>]*>[^<]+${code}[^<]+</title>`));
       assert.match(f.toString(), /data-extra-point-marker/); // decorative attributes may be serialized with the export.
     } else assert.equal(f.toString("ascii", 8, 12), "WEBP", href);
   }
 }
-console.log("Atlas discoverability: 363 distinguishable image URLs and valid local assets.");
+console.log("Atlas discoverability: 409 distinguishable image URLs and valid local assets.");
 if (process.argv.includes("--build-output")) {
   const root = path.join(".next", "server", "app");
   const sitemap = fs.readFileSync(path.join(root, "sitemap.xml.body"), "utf8");
@@ -70,5 +70,5 @@ if (process.argv.includes("--build-output")) {
       assert.ok(plate.includes(code), href + " standalone identity");
     }
   }
-  console.log("Built atlas: all 363 canonical pages, unique titles/descriptions, attributed identities, breadcrumb and rendered/sitemap images checked.");
+  console.log("Built atlas: all 409 canonical pages, unique titles/descriptions, attributed identities, breadcrumb and rendered/sitemap images checked.");
 }

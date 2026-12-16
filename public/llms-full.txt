@@ -45,7 +45,7 @@
 - [症状別ガイド](https://www.haritaro.jp/symptoms): 頭痛や腰痛など12の症状について、受診の目安、症状が始まった時刻や生活で困った動作の記録例、関連するツボを読めます。
 - [骨度寸法ガイド](https://www.haritaro.jp/tsubo/basics/bone-cun)
 - [要穴の分類](https://www.haritaro.jp/tsubo/basics/key-point-types): 原穴・絡穴・五輸穴などの意味と、分類ごとの経穴一覧を確認できます。
-- [奇穴の索引](https://www.haritaro.jp/tsubo/extra-points): 361経穴の一覧とは別に、太陽・印堂の場所を図で確認できます。
+- [奇穴の索引](https://www.haritaro.jp/tsubo/extra-points): 361経穴の一覧とは別に、WHO名称案（1991年）の奇穴を、部位・名称・コードから調べられます。
 - [経穴演習](https://www.haritaro.jp/tsubo/practice)
 - [経穴比較](https://www.haritaro.jp/tsubo/compare)
 
@@ -568,8 +568,54 @@
 - [承漿（CV24）](https://www.haritaro.jp/tsubo/cv24)
 
 ### 奇穴の個別ページ
+- [四神聡（EX-HN1）](https://www.haritaro.jp/tsubo/extra-points/sishencong)
+- [当陽（EX-HN2）](https://www.haritaro.jp/tsubo/extra-points/dangyang)
 - [印堂（EX-HN3）](https://www.haritaro.jp/tsubo/extra-points/yintang)
+- [魚腰（EX-HN4）](https://www.haritaro.jp/tsubo/extra-points/yuyao)
 - [太陽（EX-HN5）](https://www.haritaro.jp/tsubo/extra-points/taiyang)
+- [耳尖（EX-HN6）](https://www.haritaro.jp/tsubo/extra-points/erjian)
+- [球後（EX-HN7）](https://www.haritaro.jp/tsubo/extra-points/qiuhou)
+- [上迎香（EX-HN8）](https://www.haritaro.jp/tsubo/extra-points/shangyingxiang)
+- [内迎香（EX-HN9）](https://www.haritaro.jp/tsubo/extra-points/neiyingxiang)
+- [聚泉（EX-HN10）](https://www.haritaro.jp/tsubo/extra-points/juquan)
+- [海泉（EX-HN11）](https://www.haritaro.jp/tsubo/extra-points/haiquan)
+- [金津（EX-HN12）](https://www.haritaro.jp/tsubo/extra-points/jinjin)
+- [玉液（EX-HN13）](https://www.haritaro.jp/tsubo/extra-points/yuye)
+- [翳明（EX-HN14）](https://www.haritaro.jp/tsubo/extra-points/yiming)
+- [頸百労（EX-HN15）](https://www.haritaro.jp/tsubo/extra-points/jingbailao)
+- [子宮（EX-CA1）](https://www.haritaro.jp/tsubo/extra-points/zigong)
+- [定喘（EX-B1）](https://www.haritaro.jp/tsubo/extra-points/dingchuan)
+- [夾脊（EX-B2）](https://www.haritaro.jp/tsubo/extra-points/jiaji)
+- [胃脘下兪（EX-B3）](https://www.haritaro.jp/tsubo/extra-points/weiwanxiashu)
+- [痞根（EX-B4）](https://www.haritaro.jp/tsubo/extra-points/pigen)
+- [下志室（EX-B5）](https://www.haritaro.jp/tsubo/extra-points/xiazhishi)
+- [腰宜（EX-B6）](https://www.haritaro.jp/tsubo/extra-points/yaoyi)
+- [腰眼（EX-B7）](https://www.haritaro.jp/tsubo/extra-points/yaoyan)
+- [十七椎（EX-B8）](https://www.haritaro.jp/tsubo/extra-points/shiqizhui)
+- [腰奇（EX-B9）](https://www.haritaro.jp/tsubo/extra-points/yaoqi)
+- [肘尖（EX-UE1）](https://www.haritaro.jp/tsubo/extra-points/zhoujian)
+- [二白（EX-UE2）](https://www.haritaro.jp/tsubo/extra-points/erbai)
+- [中泉（EX-UE3）](https://www.haritaro.jp/tsubo/extra-points/zhongquan)
+- [中魁（EX-UE4）](https://www.haritaro.jp/tsubo/extra-points/zhongkui)
+- [大骨空（EX-UE5）](https://www.haritaro.jp/tsubo/extra-points/dagukong)
+- [小骨空（EX-UE6）](https://www.haritaro.jp/tsubo/extra-points/xiaogukong)
+- [腰痛点（EX-UE7）](https://www.haritaro.jp/tsubo/extra-points/yaotongdian)
+- [外労宮（EX-UE8）](https://www.haritaro.jp/tsubo/extra-points/wailaogong)
+- [八邪（EX-UE9）](https://www.haritaro.jp/tsubo/extra-points/baxie)
+- [四縫（EX-UE10）](https://www.haritaro.jp/tsubo/extra-points/sifeng)
+- [十宣（EX-UE11）](https://www.haritaro.jp/tsubo/extra-points/shixuan)
+- [髖骨（EX-LE1）](https://www.haritaro.jp/tsubo/extra-points/kuangu)
+- [鶴頂（EX-LE2）](https://www.haritaro.jp/tsubo/extra-points/heding)
+- [膝内（EX-LE3）](https://www.haritaro.jp/tsubo/extra-points/xinei)
+- [内膝眼（EX-LE4）](https://www.haritaro.jp/tsubo/extra-points/neixiyan)
+- [膝眼（EX-LE5）](https://www.haritaro.jp/tsubo/extra-points/xiyan)
+- [胆嚢（EX-LE6）](https://www.haritaro.jp/tsubo/extra-points/dannang)
+- [闌尾（EX-LE7）](https://www.haritaro.jp/tsubo/extra-points/lanwei)
+- [内踝尖（EX-LE8）](https://www.haritaro.jp/tsubo/extra-points/neihuaijian)
+- [外踝尖（EX-LE9）](https://www.haritaro.jp/tsubo/extra-points/waihuaijian)
+- [八風（EX-LE10）](https://www.haritaro.jp/tsubo/extra-points/bafeng)
+- [独陰（EX-LE11）](https://www.haritaro.jp/tsubo/extra-points/duyin)
+- [気端（EX-LE12）](https://www.haritaro.jp/tsubo/extra-points/qiduan)
 
 ### 症状別に伝統資料でツボを探す索引
 

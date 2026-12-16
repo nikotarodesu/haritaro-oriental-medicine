@@ -10,6 +10,7 @@ const root = path.resolve(__dirname, '..');
 const cache = new Map();
 function load(name) {
   const base = path.resolve(root, name);
+  if (base.endsWith(".json")) return JSON.parse(fs.readFileSync(base, "utf8"));
   const file = [base + '.ts', base + '.tsx', path.join(base, 'index.ts')].find(candidate => fs.existsSync(candidate));
   assert(file, `Cannot resolve ${name}`);
   if (cache.has(file)) return cache.get(file);

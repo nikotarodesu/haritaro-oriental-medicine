@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 292 242" width="292" height="242" role="img" aria-labelledby="title desc">
+<title id="title">二白（EX-UE2）の位置</title><desc id="desc">二白（EX-UE2）の位置図。前腕の手のひら側・左が親指側。 手のひら側の手首のしわから肘へ4寸、橈側手根屈筋腱を挟む2か所です。左右の腕で合わせて4か所あります。</desc>
+<rect width="292" height="242" fill="#fffcf6"/>
+<path d="M91 19 C83 70 102 103 110 150 Q114 169 105 189 L101 210 L202 210 Q195 189 189 171 C179 140 208 88 201 19" fill="#ead1bc" stroke="#8c6652" stroke-width="1.7"/>
+<path d="M111 158 Q145 163 187 155 M111 166 Q152 173 188 163 M132 46 C139 98 132 136 128 159 M164 33 C160 79 154 122 156 164 M116 207 Q132 184 131 173 M178 182 Q163 196 154 210 M106 32 Q110 69 117 99" fill="none" stroke="#8c6652" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="131" cy="166" r="3" fill="#fff8f1" stroke="#543d32"/>
+<circle cx="119" cy="101" r="7.7" fill="#fff8f1"/><circle data-extra-point-marker="" cx="119" cy="101" r="4.2" fill="#9e4b20" stroke="#763312"/><circle cx="146" cy="101" r="7.7" fill="#fff8f1"/><circle data-extra-point-marker="" cx="146" cy="101" r="4.2" fill="#9e4b20" stroke="#763312"/>
+<text x="146" y="234" text-anchor="middle" fill="#3f322a" font-family="sans-serif" font-size="15" font-weight="600">二白 · EX-UE2</text>
+</svg>

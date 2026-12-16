@@ -6,7 +6,25 @@ import { getTraditionalUseSource, TRADITIONAL_POINT_USES } from "@/data/tsubo/at
 
 const extraStudyIds: Readonly<Partial<Record<string, readonly string[]>>> = {
   "ex-hn3": ["chronic-insomnia", "seasonal-allergic-rhinitis"],
-  "ex-hn5": ["migraine-manual-acupuncture"],
+  "ex-hn5": ["migraine-manual-acupuncture", "persistent-facial-paralysis-three-methods"],
+  "ex-hn1": ["vascular-dementia-moxibustion-acupuncture", "poststroke-aphasia-language-training-points"],
+  "ex-hn4": ["persistent-facial-paralysis-three-methods"],
+  "ex-hn14": ["cervical-tinnitus-tianrong-regimen"],
+  "ex-ca1": ["premature-ovarian-insufficiency-acupuncture"],
+  "ex-b8": ["premature-ovarian-insufficiency-acupuncture"],
+  "ex-ue8": ["neck-spondylosis-hand-point-set"],
+  "ex-le4": ["knee-osteoarthritis"],
+  "ex-le10": ["chemotherapy-peripheral-neuropathy"],
+};
+
+const extraStudyContext: Readonly<Record<string, string>> = {
+  "vascular-dementia-moxibustion-acupuncture": "複数穴を使った鍼の一部",
+  "poststroke-aphasia-language-training-points": "言語訓練に加えた複数穴の一部",
+  "persistent-facial-paralysis-three-methods": "三群すべてに共通の配穴",
+  "cervical-tinnitus-tianrong-regimen": "一群で使った配穴の一部",
+  "premature-ovarian-insufficiency-acupuncture": "時期で使い分けた配穴の一部",
+  "neck-spondylosis-hand-point-set": "手の四つの部位の一つ",
+  "chemotherapy-peripheral-neuropathy": "八風の一部のみを使用",
 };
 
 export function AcupointTraditionalUses({ code }: { code: string }) {
@@ -35,12 +53,12 @@ export function AcupointTraditionalUses({ code }: { code: string }) {
   );
 }
 
-export default function AcupointUses({ code }: { code: string }) {
+export default function AcupointUses({ code, separateResearch = false }: { code: string; separateResearch?: boolean }) {
   const extraIds = extraStudyIds[code] ?? [];
   const studies = ATLAS_STUDIES.filter(study => extraIds.includes(study.id));
 
   return (
-    <section id={TRADITIONAL_POINT_USES[code] ? "acupoint-study-overview" : "acupoint-traditional"} className="atlas-target atlas-point-uses" aria-labelledby="atlas-use-research-title">
+    <section id={separateResearch || TRADITIONAL_POINT_USES[code] ? "acupoint-study-overview" : "acupoint-traditional"} className="atlas-target atlas-point-uses" aria-labelledby="atlas-use-research-title">
       <div className="atlas-use-card" data-use-kind="research">
         <h2 id="atlas-use-research-title" className="atlas-section-title"><FlaskConical size={19} aria-hidden="true" />研究で調べたこと</h2>
         {studies.length > 0 ? (
@@ -48,7 +66,7 @@ export default function AcupointUses({ code }: { code: string }) {
             {studies.map(study => (
               <li key={study.id}>
                 <a href={`/tsubo/${getAtlasStudyPoint(study)}#${study.id}`}>
-                  <span><small>{getStudyScopeLabel(study, code)}</small><strong>{study.topic}</strong></span>
+                  <span><small>{extraStudyContext[study.id] ?? getStudyScopeLabel(study, code)}</small><strong>{study.topic}</strong></span>
                   <ChevronRight size={16} aria-hidden="true" />
                 </a>
               </li>
@@ -58,7 +76,7 @@ export default function AcupointUses({ code }: { code: string }) {
           <p className="atlas-use-status">人を対象とした研究は掲載していません。</p>
         )}
         {studies.some(study => study.kind === "combination") && (
-          <p className="atlas-use-status">複数のツボを使った試験の結果は、比較された組み合わせと施術条件の範囲で読みます。</p>
+          <p className="atlas-use-status">複数のツボを使った試験では、このツボ一つの効果は分かりません。どの群でどう使われたかは、各研究の解説を確認してください。</p>
         )}
       </div>
     </section>

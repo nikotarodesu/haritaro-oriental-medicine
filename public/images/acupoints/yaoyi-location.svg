@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 292 242" width="292" height="242" role="img" aria-labelledby="title desc">
+<title id="title">腰宜（EX-B6）の位置</title><desc id="desc">腰宜（EX-B6）の位置図。腰の後ろ・第4腰椎の高さ。 第4腰椎の棘突起のすぐ下と同じ高さで、後正中線から左右に3寸ずつ離れたところです。</desc>
+<rect width="292" height="242" fill="#fffcf6"/>
+<path d="M54 20 C59 57 74 77 63 109 Q48 145 53 197 Q97 211 146 210 Q195 211 239 197 Q244 145 229 109 C218 77 233 57 238 20" fill="#ead1bc" stroke="#8c6652" stroke-width="1.7"/>
+<path d="M146 21 L146 143 M68 36 Q87 48 118 52 M224 36 Q205 48 174 52 M64 111 Q94 102 113 134 Q132 151 146 175 Q160 151 179 134 Q198 102 228 111 M146 175 L146 204 M107 143 Q115 150 123 143 M185 143 Q177 150 169 143 M132 50 Q120 87 130 124 M160 50 Q172 87 162 124M141 53 Q146 57 151 53 M141 71 Q146 75 151 71 M141 89 Q146 93 151 89 M141 107 Q146 111 151 107 M141 125 Q146 129 151 125" fill="none" stroke="#8c6652" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="146" cy="113" r="3" fill="#fff8f1" stroke="#543d32"/>
+<circle cx="92" cy="113" r="7.7" fill="#fff8f1"/><circle data-extra-point-marker="" cx="92" cy="113" r="4.2" fill="#9e4b20" stroke="#763312"/><circle cx="200" cy="113" r="7.7" fill="#fff8f1"/><circle data-extra-point-marker="" cx="200" cy="113" r="4.2" fill="#9e4b20" stroke="#763312"/>
+<text x="146" y="234" text-anchor="middle" fill="#3f322a" font-family="sans-serif" font-size="15" font-weight="600">腰宜 · EX-B6</text>
+</svg>

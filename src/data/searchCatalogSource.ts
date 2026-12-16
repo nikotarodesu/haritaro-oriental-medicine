@@ -248,7 +248,7 @@ const STATIC_TOOLS: SearchResultItem[] = [
     id: "tool-extra-points",
     type: "tool",
     title: "奇穴の索引",
-    subtitle: "太陽・印堂の場所と目印を図で見る",
+    subtitle: `WHOの名称案にある奇穴${EXTRA_POINTS.length}項目を、5つの部位から探す`,
     badge: "ツボ図鑑",
     url: EXTRA_POINTS_PATH,
     exactTerms: ["奇穴", "経外奇穴"],
@@ -435,8 +435,8 @@ export function buildSearchCatalog(): SearchResultItem[] {
       badge: "奇穴",
       url: point.href,
       exactCode: point.code,
-      exactTerms: [point.name, point.kana, point.slug, point.pinyin, ...point.alternateCodes],
-      tags: [point.name, point.kana, point.slug, point.pinyin, point.code, ...point.alternateCodes, "奇穴"],
+      exactTerms: [point.name, point.kana, point.slug, point.pinyin, ...point.alternateCodes, ...(point.aliases ?? [])],
+      tags: [point.name, point.kana, point.slug, point.pinyin, point.code, ...point.alternateCodes, ...(point.aliases ?? []), point.bodyPart, "奇穴"],
     })));
 
     // 5. 古典原典条文（CLASSICAL_TEXTS）

@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 292 242" width="292" height="242" role="img" aria-labelledby="title desc">
+<title id="title">球後（EX-HN7）の位置</title><desc id="desc">球後（EX-HN7）の位置図。顔の正面・眼窩下縁。 眼球と眼窩下縁（目を囲む骨の下の縁）の間で、外側から4分の1のところです。</desc>
+<rect width="292" height="242" fill="#fffcf6"/>
+<path d="M78 59Q146 28 214 59V153Q199 187 147 198Q95 187 78 153Z" fill="#ead1bc" stroke="#8c6652" stroke-width="1.7"/>
+<path d="M87 93Q100 67 135 86Q138 112 128 140Q102 151 85 126Q82 108 87 93 M158 86Q193 68 205 94Q214 114 206 126Q187 150 164 140Q155 117 158 86 M92 111Q108 99 129 111Q112 120 92 111 M163 111Q182 99 201 111Q180 121 163 111 M108 108v5 M184 108v5 M147 110Q144 148 140 158H155" fill="none" stroke="#8c6652" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"/>
+
+<circle cx="94" cy="135" r="7.7" fill="#fff8f1"/><circle data-extra-point-marker="" cx="94" cy="135" r="4.2" fill="#9e4b20" stroke="#763312"/><circle cx="198" cy="135" r="7.7" fill="#fff8f1"/><circle data-extra-point-marker="" cx="198" cy="135" r="4.2" fill="#9e4b20" stroke="#763312"/>
+<text x="146" y="234" text-anchor="middle" fill="#3f322a" font-family="sans-serif" font-size="15" font-weight="600">球後 · EX-HN7</text>
+</svg>

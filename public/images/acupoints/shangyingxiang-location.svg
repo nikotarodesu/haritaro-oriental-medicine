@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 292 242" width="292" height="242" role="img" aria-labelledby="title desc">
+<title id="title">上迎香（EX-HN8）の位置</title><desc id="desc">上迎香（EX-HN8）の位置図。鼻の正面。白丸は小鼻外側の溝。 小鼻と頬の間にある溝の上端付近です。鼻の左右にあります。</desc>
+<rect width="292" height="242" fill="#fffcf6"/>
+<path d="M112 42 Q120 62 119 90 L104 129Q81 139 91 160Q103 174 124 169Q147 183 168 169Q187 175 201 161Q212 142 190 129L176 90Q174 60 181 42 Z" fill="#ead1bc" stroke="#8c6652" stroke-width="1.7"/>
+<path d="M104 129Q99 144 107 157 M190 129Q194 144 186 157 M107 159Q119 150 131 159Q127 166 115 167 M161 159Q174 150 186 159Q180 166 166 167 M140 172 L138 192 M152 172 L155 192" fill="none" stroke="#8c6652" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="107" cy="155" r="3" fill="#fff8f1" stroke="#543d32"/><circle cx="186" cy="155" r="3" fill="#fff8f1" stroke="#543d32"/>
+<circle cx="101" cy="135" r="7.7" fill="#fff8f1"/><circle data-extra-point-marker="" cx="101" cy="135" r="4.2" fill="#9e4b20" stroke="#763312"/><circle cx="192" cy="135" r="7.7" fill="#fff8f1"/><circle data-extra-point-marker="" cx="192" cy="135" r="4.2" fill="#9e4b20" stroke="#763312"/>
+<text x="146" y="234" text-anchor="middle" fill="#3f322a" font-family="sans-serif" font-size="15" font-weight="600">上迎香 · EX-HN8</text>
+</svg>

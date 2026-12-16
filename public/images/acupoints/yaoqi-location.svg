@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 292 242" width="292" height="242" role="img" aria-labelledby="title desc">
+<title id="title">腰奇（EX-B9）の位置</title><desc id="desc">腰奇（EX-B9）の位置図。仙骨の下部を後ろから見た図。 中国の旧規格では、尾骨の先から真上へ2寸、左右の仙骨角の間にあるくぼみです。</desc>
+<rect width="292" height="242" fill="#fffcf6"/>
+<path d="M66 19 Q68 43 54 79 Q42 112 54 159 C64 184 111 195 146 176 C181 195 228 184 238 159 Q250 112 238 79 Q224 43 226 19" fill="#ead1bc" stroke="#8c6652" stroke-width="1.7"/>
+<path d="M146 21 L146 53 M68 48 Q103 47 119 72 L132 99 Q137 103 134 113 M224 48 Q189 47 173 72 L160 99 Q155 103 158 113 M117 83 Q110 87 103 83 M175 83 Q182 87 189 83 M146 122 L146 177 M127 100 Q131 97 134 110 M165 100 Q161 97 158 110" fill="none" stroke="#8c6652" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="134" cy="111" r="3" fill="#fff8f1" stroke="#543d32"/><circle cx="158" cy="111" r="3" fill="#fff8f1" stroke="#543d32"/>
+<circle cx="146" cy="111" r="7.7" fill="#fff8f1"/><circle data-extra-point-marker="" cx="146" cy="111" r="4.2" fill="#9e4b20" stroke="#763312"/>
+<text x="146" y="234" text-anchor="middle" fill="#3f322a" font-family="sans-serif" font-size="15" font-weight="600">腰奇 · EX-B9</text>
+</svg>

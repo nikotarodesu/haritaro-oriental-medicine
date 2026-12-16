@@ -7,7 +7,7 @@ export type AtlasReturnPosition = { href: string; scrollY: number };
 const atlasOrigin = "https://www.haritaro.jp";
 
 export function isAtlasReturnPath(pathname: string) {
-  return pathname === "/tsubo" || pathname === "/tsubo/compare" ||
+  return pathname === "/tsubo" || pathname === "/tsubo/extra-points" || pathname === "/tsubo/compare" ||
     ATLAS_COMPARISON_GUIDES.some(guide => guide.href === pathname) ||
     /^\/tsubo\/(?:[a-z]{2}\d{1,2}|extra-points\/[a-z-]+)$/.test(pathname);
 }

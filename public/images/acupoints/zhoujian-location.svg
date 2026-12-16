@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 292 242" width="292" height="242" role="img" aria-labelledby="title desc">
+<title id="title">肘尖（EX-UE1）の位置</title><desc id="desc">肘尖（EX-UE1）の位置図。曲げた肘を横から見た図。 肘の後ろで、尺骨の突起「肘頭」のいちばん先にあります。</desc>
+<rect width="292" height="242" fill="#fffcf6"/>
+<path d="M70 20 Q73 62 80 108 Q83 133 84 158 C83 189 98 202 122 195 Q151 185 170 166 C193 142 212 114 245 95 L220 59 Q191 75 168 87 Q157 97 144 105 Q132 74 132 20" fill="#ead1bc" stroke="#8c6652" stroke-width="1.7"/>
+<path d="M144 105 Q139 122 124 133 M152 105 Q149 115 143 119 M93 149 Q97 173 117 172 Q128 173 139 164 M102 39 Q97 80 109 120 M137 150 Q176 115 214 95 M95 179 Q102 189 115 184" fill="none" stroke="#8c6652" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"/>
+
+<circle cx="104" cy="181" r="7.7" fill="#fff8f1"/><circle data-extra-point-marker="" cx="104" cy="181" r="4.2" fill="#9e4b20" stroke="#763312"/>
+<text x="146" y="234" text-anchor="middle" fill="#3f322a" font-family="sans-serif" font-size="15" font-weight="600">肘尖 · EX-UE1</text>
+</svg>

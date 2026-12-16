@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 292 242" width="292" height="242" role="img" aria-labelledby="title desc">
+<title id="title">耳尖（EX-HN6）の位置</title><desc id="desc">耳尖（EX-HN6）の位置図。外耳を横から見る。 耳の外側を縁取る耳輪（じりん）の、いちばん高いところです。左右の耳にあります。</desc>
+<rect width="292" height="242" fill="#fffcf6"/>
+<path d="M121 188Q94 177 106 140Q81 113 83 76Q82 42 118 33Q167 24 188 57Q202 80 182 111Q166 133 161 159Q152 188 121 188Z" fill="#ead1bc" stroke="#8c6652" stroke-width="1.7"/>
+<path d="M101 105Q86 77 105 55Q129 33 156 53Q179 67 166 93Q152 106 143 117 M112 143Q105 126 118 114L128 106Q121 89 128 71 M130 151Q142 152 147 139" fill="none" stroke="#8c6652" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"/>
+
+<circle cx="130" cy="32" r="7.7" fill="#fff8f1"/><circle data-extra-point-marker="" cx="130" cy="32" r="4.2" fill="#9e4b20" stroke="#763312"/>
+<text x="146" y="234" text-anchor="middle" fill="#3f322a" font-family="sans-serif" font-size="15" font-weight="600">耳尖 · EX-HN6</text>
+</svg>

@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 292 242" width="292" height="242" role="img" aria-labelledby="title desc">
+<title id="title">中泉（EX-UE3）の位置</title><desc id="desc">中泉（EX-UE3）の位置図。手首の甲側・左が親指側。 手の甲側の手首の横じわ上で、総指伸筋の腱の親指側にあるくぼみです。</desc>
+<rect width="292" height="242" fill="#fffcf6"/>
+<path d="M95 19 L190 19 Q183 54 190 101 Q193 127 201 149 L207 210 L104 210 Q93 180 72 156 Q61 143 50 136 L60 106 Q79 110 90 114 Q99 102 95 78 Z" fill="#ead1bc" stroke="#8c6652" stroke-width="1.7"/>
+<path d="M95 99 Q139 107 187 102 M95 107 Q132 114 187 110 M119 23 Q119 70 107 106 Q97 126 69 134 M154 23 Q150 76 146 111 L154 205 M163 27 Q157 84 158 111 L179 205 M150 120 L123 202 M175 131 L197 199 M110 126 L109 177" fill="none" stroke="#8c6652" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="99" cy="107" r="3" fill="#fff8f1" stroke="#543d32"/><circle cx="147" cy="112" r="3" fill="#fff8f1" stroke="#543d32"/>
+<circle cx="123" cy="109" r="7.7" fill="#fff8f1"/><circle data-extra-point-marker="" cx="123" cy="109" r="4.2" fill="#9e4b20" stroke="#763312"/>
+<text x="146" y="234" text-anchor="middle" fill="#3f322a" font-family="sans-serif" font-size="15" font-weight="600">中泉 · EX-UE3</text>
+</svg>

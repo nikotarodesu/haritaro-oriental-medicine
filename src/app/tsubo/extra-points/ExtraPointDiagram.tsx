@@ -2,7 +2,7 @@ import { headViews, profileBrowOutline } from "@/components/tsubo/atlas/expanded
 import { landmarkChoice } from "@/components/tsubo/atlas/LandmarkInteraction";
 import { AtlasPenSurface } from "@/components/tsubo/AtlasPenArt";
 import { faceLandmarks } from "@/data/tsubo/atlas/expanded/head";
-import type { ExtraPoint } from "@/data/tsubo/extraPoints";
+import { getExtraPointFigure, type ExtraPoint } from "@/data/tsubo/extraPoints";
 import styles from "./extra-points.module.css";
 
 type Position = readonly [number, number];
@@ -32,6 +32,26 @@ export default function ExtraPointDiagram({ point, decorative = false, annotated
   decorative?: boolean;
   annotated?: boolean;
 }) {
+  const figure = getExtraPointFigure(point.code);
+  if (figure) {
+    const dense = figure.marks.length > 12;
+    return (
+      <svg className={styles.diagram} viewBox="0 0 292 242" role={decorative ? undefined : "img"}
+        aria-label={decorative ? undefined : point.figureDescription} aria-hidden={decorative || undefined} focusable="false">
+        <path className={styles.faceOutline} d={figure.outline} />
+        <path className={styles.faceDetails} d={figure.details} />
+        {figure.anchors?.map(([x, y]) => <circle key={`anchor-${x}-${y}`} className={styles.landmarkMark} cx={x} cy={y} r="3" />)}
+        {figure.marks.map(([x, y]) => (
+          <g key={`${x}-${y}`}>
+            <circle className={styles.pointHalo} cx={x} cy={y} r={dense ? 3.8 : 7.7} />
+            <circle data-extra-point-marker="" className={styles.pointMark} cx={x} cy={y} r={dense ? 2.5 : 4.2} />
+          </g>
+        ))}
+        {annotated && <g className={styles.labels}><text x="146" y="234" textAnchor="middle">{point.name}</text></g>}
+      </svg>
+    );
+  }
+  if (point.slug !== "yintang" && point.slug !== "taiyang") return null;
   const frontal = point.slug === "yintang";
   const view = frontal ? headViews.face : headViews.profile;
   return (

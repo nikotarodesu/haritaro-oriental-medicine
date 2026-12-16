@@ -71,7 +71,7 @@ for (const code of allCodes.filter(code => code !== 'li4')) {
   assert(related.length && related.every(other => other && other !== code), `${code}: position comparisons use valid other points`);
   assert.equal(new Set(related).size, related.length, `${code}: position comparisons do not repeat a point`);
 }
-const anatomyCodes = [...allCodes, ...Array.from(EXTRA_POINTS, point => point.code.toLowerCase())].sort();
+const anatomyCodes = [...allCodes, ...Array.from(EXTRA_POINTS.filter(point => point.slug === 'yintang' || point.slug === 'taiyang'), point => point.code.toLowerCase())].sort();
 const regionalCodes = Array.from(regionalSectionGroups).flatMap(({ codes }) => codes.trim().split(/\s+/)).sort();
 assert.deepEqual(regionalCodes, anatomyCodes, 'Every standard or extra point has one regional anatomy assignment');
 assert.equal(new Set(regionalSectionGroups.map(({ section }) => section.name)).size, regionalSectionGroups.length);
@@ -336,6 +336,7 @@ function checkBuiltPointPages(buildDir) {
   let paired = 0;
   for (const { code, name: pointName, route, positionSource } of routes) {
     const extra = Boolean(positionSource);
+    const extraSchematic = extra && !getRegionalSection(code);
     const raw = fs.readFileSync(path.join(buildDir, 'server', 'app', route.slice(1) + '.html'), 'utf8');
     const markup = raw.replace(/<!--[\s\S]*?-->|<script\b[^>]*>[\s\S]*?<\/script>/g, '');
     assert.equal((markup.match(/<h1\b/g) ?? []).length, 1, `${route}: one page heading`);
@@ -358,10 +359,10 @@ function checkBuiltPointPages(buildDir) {
     assert(locationChapter.index + locationChapter.markup.length <= name.index, `${route}: the position diagram comes before the name history`);
     if (extra) {
       const location = locationChapter.markup;
-      const sentence = location.indexOf('data-landmark-choice-name=');
+      const sentence = location.indexOf(extraSchematic ? 'data-extra-location-copy=' : 'data-landmark-choice-name=');
       const figure = location.indexOf('<figure id="extra-point-location-heading"');
       const classification = location.indexOf('>奇穴 ');
-      assert(sentence >= 0 && sentence < figure && figure < classification, `${route}: the plain location and face diagram precede the classification`);
+      assert(sentence >= 0 && sentence < figure && figure < classification, `${route}: the plain location and diagram precede the classification`);
     } else {
       const header = markup.match(/<header\b[^>]*class="atlas-point-header[^"]*"[^>]*>[\s\S]*?<\/header>/)?.[0];
       assert(header, `${route}: the point introduction is present`);
@@ -390,7 +391,7 @@ function checkBuiltPointPages(buildDir) {
     if (wantPairs) paired++;
     const traditionalUse = TRADITIONAL_POINT_USES[code];
     const hasTraditional = Boolean(traditionalUse) || Boolean(ATLAS_ARTICLES[code]?.traditional.length);
-    const order = hasTraditional ? ['location', 'uses', 'nearby'] : ['location', 'nearby'];
+    const order = (hasTraditional || extra) ? ['location', 'uses', 'nearby'] : ['location', 'nearby'];
     if (wantPairs) order.push('pairs');
     assert.deepEqual([...topics.keys()], order, `${route}: complete ordered topics and no empty pairs chapter`);
     for (const [topic, { opening, markup: content }] of topics) {
@@ -410,33 +411,35 @@ function checkBuiltPointPages(buildDir) {
     const legacyTargets = extra
       ? ['extra-point-location', 'acupoint-anatomy', 'acupoint-traditional', 'acupoint-study-overview', 'extra-point-nearby-heading', 'extra-point-sources']
       : ['acupoint-location', 'acupoint-anatomy', 'acupoint-who-location', 'acupoint-traditional', 'acupoint-cautions', 'acupoint-research', 'acupoint-compare', 'acupoint-sources'];
-    for (const id of [...legacyTargets, 'acupoint-anatomy-diagram', 'acupoint-location-resources']) {
+    for (const id of [...legacyTargets, 'acupoint-anatomy-diagram', 'acupoint-location-resources'].filter(id => !extraSchematic || !id.startsWith('acupoint-anatomy'))) {
       assert.equal(sectionIds.get(id), 1, `${route}: reachable fragment #${id}`);
     }
-    for (const id of [extra ? 'extra-point-location' : 'acupoint-location', 'acupoint-anatomy']) {
+    for (const id of [extra ? 'extra-point-location' : 'acupoint-location', ...(extraSchematic ? [] : ['acupoint-anatomy'])]) {
       assert(location.includes(`id="${id}"`), `${route}: ${id} belongs in the location chapter`);
     }
     const appendix = details.get('acupoint-location-resources');
     const anatomy = details.get('acupoint-anatomy');
     assert(appendix && location.includes(appendix.markup), `${route}: location sources follow the main diagram`);
-    assert(anatomy && location.includes(anatomy.markup), `${route}: anatomy has its own disclosure in the location chapter`);
-    const pointLabels = [...anatomy.markup.matchAll(/<(text|strong)\b[^>]*\bdata-anatomy-point-name[^>]*>([\s\S]*?)<\/\1>/g)];
-    assert.equal(pointLabels.length, 1, `${route}: one point label inside the anatomy disclosure`);
-    assert(pointLabels[0][2].includes(pointName), `${route}: the anatomy label names this point`);
-    if (anatomy.opening.includes('data-anatomy-kind="regional"')) {
-      const surfaceFigure = anatomy.markup.match(/<div\b[^>]*\bdata-anatomy-surface-view[^>]*>[\s\S]*?<\/svg>/)?.[0];
-      assert(surfaceFigure?.includes(extra ? 'data-extra-point-marker' : 'data-point-marker'), `${route}: the adjacent body-surface drawing marks the point`);
-      assert(!anatomy.markup.includes('data-anatomy-surface-point'), `${route}: a shared section does not invent a point coordinate`);
-    } else {
-      assert.match(anatomy.opening, /data-anatomy-kind="individual"/, `${route}: recognized section type`);
-      assert.match(anatomy.markup, /<circle\b[^>]*\bdata-anatomy-surface-point/, `${route}: the individual model marks the point on its surface`);
-      assert.match(anatomy.markup, /<circle\b[^>]*\bdata-anatomy-point-ring/, `${route}: the point is differentiated from anatomical dots by an outer ring`);
+    if (!extraSchematic) {
+      assert(anatomy && location.includes(anatomy.markup), `${route}: anatomy has its own disclosure in the location chapter`);
+      const pointLabels = [...anatomy.markup.matchAll(/<(text|strong)\b[^>]*\bdata-anatomy-point-name[^>]*>([\s\S]*?)<\/\1>/g)];
+      assert.equal(pointLabels.length, 1, `${route}: one point label inside the anatomy disclosure`);
+      assert(pointLabels[0][2].includes(pointName), `${route}: the anatomy label names this point`);
+      if (anatomy.opening.includes('data-anatomy-kind="regional"')) {
+        const surfaceFigure = anatomy.markup.match(/<div\b[^>]*\bdata-anatomy-surface-view[^>]*>[\s\S]*?<\/svg>/)?.[0];
+        assert(surfaceFigure?.includes(extra ? 'data-extra-point-marker' : 'data-point-marker'), `${route}: the adjacent body-surface drawing marks the point`);
+        assert(!anatomy.markup.includes('data-anatomy-surface-point'), `${route}: a shared section does not invent a point coordinate`);
+      } else {
+        assert.match(anatomy.opening, /data-anatomy-kind="individual"/, `${route}: recognized section type`);
+        assert.match(anatomy.markup, /<circle\b[^>]*\bdata-anatomy-surface-point/, `${route}: the individual model marks the point on its surface`);
+        assert.match(anatomy.markup, /<circle\b[^>]*\bdata-anatomy-point-ring/, `${route}: the point is differentiated from anatomical dots by an outer ring`);
+      }
     }
     const primaryLocation = `id="${extra ? 'extra-point-location' : 'acupoint-location'}"`;
     const visiblePosition = location.slice(0, location.indexOf(appendix.markup));
     const structures = new Set([...visiblePosition.matchAll(/data-landmark-structure="([^"]+)"/g)].flatMap(match => match[1].split(/\s+/)));
     const selectable = new Set([...visiblePosition.matchAll(/data-landmark-choice="([^"]+)"/g)].map(match => match[1]));
-    assert(selectable.size && visiblePosition.includes('data-landmark-viewer='), `${route}: the diagram exposes calibrated landmarks`);
+    if (!extraSchematic) assert(selectable.size && visiblePosition.includes('data-landmark-viewer='), `${route}: the diagram exposes calibrated landmarks`);
     for (const key of selectable) assert(structures.has(key), `${route}: every interactive label points to a drawn structure (${key})`);
     for (const match of appendix.markup.matchAll(/<a\b[^>]+data-landmark-choice="([^"]+)"[^>]+data-landmark-passage=/g)) {
       assert(structures.has(match[1]), `${route}: cited landmarks resolve in the main position figure`);
@@ -453,19 +456,21 @@ function checkBuiltPointPages(buildDir) {
     } else {
       assert(visiblePosition.includes('id="acupoint-diagram"') && visiblePosition.includes('data-point-marker') && visiblePosition.includes('atlas-location-key'), `${route}: main figure and marker key stay visible`);
     }
-    for (const disclosure of [appendix, anatomy]) {
+    for (const disclosure of [appendix, anatomy].filter(Boolean)) {
       assert(!/\sopen(?:=|\s|>)/.test(disclosure.opening), `${route}: both location disclosures start closed`);
     }
-    assert(appendix.index + appendix.markup.length <= anatomy.index, `${route}: anatomy follows location sources without being nested in them`);
+    if (anatomy) assert(appendix.index + appendix.markup.length <= anatomy.index, `${route}: anatomy follows location sources without being nested in them`);
     assert.match(appendix.markup, /<summary><h3>位置の資料<\/h3><\/summary>/, `${route}: location disclosure names its own content`);
     if (!extra) {
       assert(appendix.markup.includes('WHO標準の位置と出典'), `${route}: standard position and citation are grouped`);
       assert.doesNotMatch(appendix.markup, /ツボを探すときの補足|位置図の補足/, `${route}: location notes have distinct headings`);
     }
-    assert(!anatomy.markup.includes('aria-label="位置の距離を示す図"'), `${route}: surface measurements are grouped with the position sources`);
-    const anatomyLabel = anatomy.opening.includes('data-anatomy-kind="regional"') ? '断面図（部位の例）' : '断面図';
-    assert(anatomy.markup.includes(`<summary><h3 id="acupoint-anatomy-title">${anatomyLabel}</h3></summary>`), `${route}: anatomy disclosure distinguishes regional examples`);
-    assert(anatomy.markup.includes('id="acupoint-anatomy-diagram"'), `${route}: original anatomy anchor opens the separate anatomy row`);
+    if (anatomy) {
+      assert(!anatomy.markup.includes('aria-label="位置の距離を示す図"'), `${route}: surface measurements are grouped with the position sources`);
+      const anatomyLabel = anatomy.opening.includes('data-anatomy-kind="regional"') ? '断面図（部位の例）' : '断面図';
+      assert(anatomy.markup.includes(`<summary><h3 id="acupoint-anatomy-title">${anatomyLabel}</h3></summary>`), `${route}: anatomy disclosure distinguishes regional examples`);
+      assert(anatomy.markup.includes('id="acupoint-anatomy-diagram"'), `${route}: original anatomy anchor opens the separate anatomy row`);
+    }
     assert(!lectureHref.test(location) && !caseHref.test(location), `${route}: study links do not interrupt the location chapter`);
     if (hasTraditional) {
       assert.match(uses, /id="point-topic-uses-title"[^>]*>伝統的な使われ方<\/h2>/, `${route}: traditional chapter names its content`);
@@ -541,6 +546,10 @@ function checkBuiltPointPages(buildDir) {
     } else {
       assert(appendix.markup.includes(`href="${positionSource}"`), `${route}: extra-point position source inside its location disclosure`);
       assert(markup.includes('id="acupoint-study-overview"'), `${route}: extra-point evidence has its own target`);
+      if (extraSchematic) {
+        assert(!anatomy, `${route}: surface source does not imply a validated cross-section`);
+        assert(visiblePosition.includes('data-extra-point-marker'), `${route}: atlas surface shows a marked location`);
+      }
       assert(nearby.includes('id="extra-point-nearby-heading"'), `${route}: preserve the old nearby heading fragment in its chapter`);
     }
     if (wantPairs) {

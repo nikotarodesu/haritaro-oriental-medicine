@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 292 242" width="292" height="242" role="img" aria-labelledby="title desc">
+<title id="title">大骨空（EX-UE5）の位置</title><desc id="desc">大骨空（EX-UE5）の位置図。右手の甲。 中国の2021年版規格では、親指の付け根の関節（中手指節関節、MP関節）を手の甲側から見た中央です。</desc>
+<rect width="292" height="242" fill="#fffcf6"/>
+<path d="M109 211 Q111 194 98 183 C80 168 75 153 61 142 L44 123 C33 108 43 96 55 102 Q67 107 78 120 Q87 130 92 122 L87 50 C85 31 107 31 109 47 L117 95 Q120 100 122 93 L123 32 C123 18 145 18 146 32 L149 93 Q152 97 155 94 L164 44 C167 27 187 30 186 46 L181 103 Q183 111 188 104 L200 72 C207 57 224 66 220 81 L205 137 Q201 172 185 194 L185 211" fill="#ead1bc" stroke="#8c6652" stroke-width="1.7"/>
+<path d="M107 188 Q142 194 186 188 M109 195 Q152 201 184 195M92 82 Q101 79 109 80 M128 71 Q135 68 142 70 M161 79 Q169 78 177 82 M195 99 Q200 99 207 103 M72 143 Q76 137 84 135 M96 115 Q104 111 111 114 M129 111 Q136 107 143 110 M156 114 Q164 111 171 115 M185 123 Q191 119 196 124M96 44 Q100 40 104 45 L105 54 Q100 56 95 55 Z M129 30 Q135 25 140 30 L140 40 Q135 42 129 40 Z M171 43 Q176 38 181 44 L179 54 Q175 55 169 52 Z M207 75 Q212 71 215 77 L212 85 Q207 86 204 82 Z M45 114 Q43 109 50 107 L58 113 L52 120 ZM103 119 Q112 154 130 185 M136 115 L144 186 M163 119 L156 186 M190 129 Q184 159 170 186 M83 143 L119 181" fill="none" stroke="#8c6652" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"/>
+
+<circle cx="79" cy="139" r="7.7" fill="#fff8f1"/><circle data-extra-point-marker="" cx="79" cy="139" r="4.2" fill="#9e4b20" stroke="#763312"/>
+<text x="146" y="234" text-anchor="middle" fill="#3f322a" font-family="sans-serif" font-size="15" font-weight="600">大骨空 · EX-UE5</text>
+</svg>

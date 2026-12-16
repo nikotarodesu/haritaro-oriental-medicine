@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 292 242" width="292" height="242" role="img" aria-labelledby="title desc">
+<title id="title">内迎香（EX-HN9）の位置</title><desc id="desc">内迎香（EX-HN9）の位置図。鼻を下から見る。鼻の穴の入口付近。 左右の鼻の穴の内側で、鼻翼軟骨と鼻甲介の境にあたる粘膜の上です。</desc>
+<rect width="292" height="242" fill="#fffcf6"/>
+<path d="M74 135 Q98 88 122 78 Q145 56 169 78 Q197 89 218 136 Q209 184 147 187 Q84 184 74 135 Z" fill="#ead1bc" stroke="#8c6652" stroke-width="1.7"/>
+<path d="M88 140Q98 114 121 118Q131 126 126 139Q115 151 88 140Z M165 139Q160 126 172 118Q194 114 204 140Q177 151 165 139Z M146 113v46 M133 155Q146 164 159 155" fill="none" stroke="#8c6652" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"/>
+
+<circle cx="92" cy="135" r="7.7" fill="#fff8f1"/><circle data-extra-point-marker="" cx="92" cy="135" r="4.2" fill="#9e4b20" stroke="#763312"/><circle cx="200" cy="135" r="7.7" fill="#fff8f1"/><circle data-extra-point-marker="" cx="200" cy="135" r="4.2" fill="#9e4b20" stroke="#763312"/>
+<text x="146" y="234" text-anchor="middle" fill="#3f322a" font-family="sans-serif" font-size="15" font-weight="600">内迎香 · EX-HN9</text>
+</svg>

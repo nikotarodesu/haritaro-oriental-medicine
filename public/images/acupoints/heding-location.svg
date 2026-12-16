@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 292 242" width="292" height="242" role="img" aria-labelledby="title desc">
+<title id="title">鶴頂（EX-LE2）の位置</title><desc id="desc">鶴頂（EX-LE2）の位置図。左膝の正面・左が内側。 膝の前面、お皿（膝蓋骨）の上縁の中央を少し越えたくぼみです。</desc>
+<rect width="292" height="242" fill="#fffcf6"/>
+<path d="M78 19 Q80 57 90 94 C83 115 96 138 100 150 Q102 156 98 168 Q96 183 103 210 L194 210 Q195 188 200 169 Q196 153 200 133 C212 102 206 74 213 19" fill="#ead1bc" stroke="#8c6652" stroke-width="1.7"/>
+<path d="M125 98 Q144 90 165 98 C174 111 165 134 146 142 C128 135 117 108 125 98 Z M133 139 Q138 151 137 169 Q144 173 155 169 Q153 154 158 139 M120 132 Q109 129 104 119 M177 129 Q191 125 193 111 M111 152 Q119 148 128 152 M165 152 Q176 146 187 151 M108 34 Q102 62 114 84 Q125 92 130 75 M176 28 Q177 66 162 83 M144 175 L145 204 M114 155 Q120 173 116 198" fill="none" stroke="#8c6652" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"/>
+
+<circle cx="145" cy="89" r="7.7" fill="#fff8f1"/><circle data-extra-point-marker="" cx="145" cy="89" r="4.2" fill="#9e4b20" stroke="#763312"/>
+<text x="146" y="234" text-anchor="middle" fill="#3f322a" font-family="sans-serif" font-size="15" font-weight="600">鶴頂 · EX-LE2</text>
+</svg>

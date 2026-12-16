@@ -302,3 +302,75 @@
     grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
   }
 }
+
+/* The five regions stay in view together, without a horizontal carousel. */
+.regionNav {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  margin-block-start: 1rem;
+  border-block: 1px solid var(--atlas-line);
+}
+
+.regionNav a {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: .1rem .55rem;
+  padding-block: .625rem;
+  min-height: 2.75rem;
+  color: var(--atlas-accent);
+  font-size: clamp(.875rem, 2.4vw, 1rem);
+  font-weight: 650;
+  line-height: 1.45;
+}
+
+.regionNav a + a { border-inline-start: 1px solid var(--atlas-line); }
+.regionNav a:is(:hover, :focus-visible) { background: var(--atlas-soft); }
+.regionNav small {
+  margin: 0;
+  color: var(--atlas-muted);
+  font-size: .8125rem;
+  font-variant-numeric: tabular-nums;
+  font-weight: 500;
+}
+
+.scope p {
+  max-width: 44em;
+  margin-block-end: .625rem;
+  color: var(--atlas-muted);
+  font-size: .9375rem;
+}
+
+.regionHeading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0 .75rem;
+}
+
+.regionHeading .sectionTitle { margin: 0; color: var(--atlas-ink); }
+.region .cards { gap: 0 1.5rem; }
+.region .pointCard {
+  grid-template-columns: clamp(4.75rem, 14vw, 6rem) minmax(0, 1fr) auto;
+  align-items: center;
+  padding-block: .75rem;
+}
+
+.region .thumbnail .diagram { height: 5.25rem; }
+.region .cardCopy { gap: .2rem; padding: 0 .75rem; }
+.region .cardCopy h3 {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  column-gap: .5em;
+  font-size: 1.125rem;
+}
+
+.region .cardCopy small { margin: 0; font-size: .875rem; }
+.region .cardCopy p { font-size: .875rem; line-height: 1.5; }
+
+@media (max-width: 36rem) {
+  .regionNav a { flex-direction: column; }
+}

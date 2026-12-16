@@ -1,0 +1,1061 @@
+[
+  {
+    "code": "EX-HN1",
+    "name": "四神聡",
+    "kana": "ししんそう",
+    "pinyin": "Sìshéncōng",
+    "location": "頭のてっぺんにある百会（GV20）から、前後左右にそれぞれ1寸離れた4か所です。",
+    "landmark": "頭を真上から見て、額と後頭部を結ぶ線と、左右の耳を結ぶ方向の線を百会で交差させます。十字の先に一つずつあります。",
+    "distinguish": "中心の百会は4か所に含みません。前の1か所は、前頂（GV21）から百会へ向かって0.5寸の位置です。",
+    "caution": "頭皮に傷や腫れがあるときは、押して四つの位置を探さないでください。",
+    "sourceUrl": "https://www.ntcamsac.ac.cn/upload/std_info/202306192147233032.pdf#page=6",
+    "sourceLabel": "中国国家規格 GB/T 40997—2021 第7.1.1項",
+    "history": "宋代の『太平聖恵方』には「神聡」の名が見えます。「前神聡」と「後神聡」は4か所のうちの前と後を指し、別の2か所を足すわけではありません。",
+    "historyUrl": "https://www.ntcamsac.ac.cn/upload/std_info/202306192147233032.pdf#page=19",
+    "historyLabel": "中国国家規格 GB/T 40997—2021 附録C 表C.1「四神聡」",
+    "aliases": [
+      "四神聰"
+    ]
+  },
+  {
+    "code": "EX-HN2",
+    "name": "当陽",
+    "kana": "とうよう",
+    "pinyin": "Dāngyáng",
+    "location": "正面を向いたときの瞳の真上で、額の髪の生え際から頭頂へ1寸入ったところです。左右にあります。",
+    "landmark": "瞳の中心から眉を通る縦の線を考えます。高さの基準は眉ではなく、額の生え際です。",
+    "distinguish": "頭臨泣（GB15）は同じ線上で生え際から0.5寸。当陽はそこからさらに頭頂へ0.5寸進み、上星（GV23）と同じ高さです。",
+    "caution": "生え際には個人差があります。髪の輪郭だけで位置を決めず、図では瞳からの縦線と合わせて見ます。",
+    "sourceUrl": "https://www.ntcamsac.ac.cn/upload/std_info/202306192147233032.pdf#page=6",
+    "sourceLabel": "中国国家規格 GB/T 40997—2021 第7.1.2項",
+    "history": "宋代の『太平聖恵方』が名称の出典に挙げられています。中国の規格は、それより前の唐代の『千金要方』にも当陽を用いる記載があるとしています。",
+    "historyUrl": "https://www.ntcamsac.ac.cn/upload/std_info/202306192147233032.pdf#page=19",
+    "historyLabel": "中国国家規格 GB/T 40997—2021 附録C 表C.1「当陽」",
+    "aliases": [
+      "當陽",
+      "当阳",
+      "當陽穴"
+    ]
+  },
+  {
+    "code": "EX-HN4",
+    "name": "魚腰",
+    "kana": "ぎょよう",
+    "pinyin": "Yúyāo",
+    "location": "左右の眉の中ほどで、まっすぐ前を見たときに瞳の真上にあたるところです。",
+    "landmark": "正面図で瞳の中心から上へ線をたどり、眉と重なるところを見ます。目と眉の間ではなく、眉の中です。",
+    "distinguish": "印堂（EX-HN3）は左右の眉の間に1か所。魚腰は眉そのものの中央付近に、左右1か所ずつあります。",
+    "caution": "目のすぐ上です。位置を確かめるために、まぶたや眼球を押さないでください。",
+    "sourceUrl": "https://www.ntcamsac.ac.cn/upload/std_info/202306192147233032.pdf#page=6",
+    "sourceLabel": "中国国家規格 GB/T 40997—2021 第7.1.3項",
+    "history": "古い資料では「両眉中」という記載が、眉間の印堂と混同されてきました。魚腰でいう「中」は、左右それぞれの眉の中央を指します。",
+    "historyUrl": "https://www.ntcamsac.ac.cn/upload/std_info/202306192147233032.pdf#page=19",
+    "historyLabel": "中国国家規格 GB/T 40997—2021 附録C 表C.1「魚腰」",
+    "aliases": [
+      "鱼腰"
+    ]
+  },
+  {
+    "code": "EX-HN6",
+    "name": "耳尖",
+    "kana": "じせん",
+    "pinyin": "Ěrjiān",
+    "location": "耳の外側を縁取る耳輪（じりん）の、いちばん高いところです。左右の耳にあります。",
+    "landmark": "耳たぶから耳の外周を上へたどり、いちばん上で弧を描く部分を見ます。耳を前へ二つ折りにしたとき、上端になる場所が目印です。",
+    "distinguish": "角孫（TE20）は耳の上端に対応する頭側の生え際です。耳尖は頭皮ではなく、耳そのものにあります。",
+    "caution": "耳が赤く腫れていたり痛みがあったりするときは、折り曲げずに図で確認してください。",
+    "sourceUrl": "https://www.ntcamsac.ac.cn/upload/std_info/202306192147233032.pdf#page=6",
+    "sourceLabel": "中国国家規格 GB/T 40997—2021 第7.1.5項",
+    "history": "明代の『奇効良方』が出典です。別の書物には頭の側面にある率谷（GB8）の別名として「耳尖」が登場するため、耳と頭皮のどちらを指すかに注意します。",
+    "historyUrl": "https://www.ntcamsac.ac.cn/upload/std_info/202306192147233032.pdf#page=19",
+    "historyLabel": "中国国家規格 GB/T 40997—2021 附録C 表C.1「耳尖」",
+    "aliases": []
+  },
+  {
+    "code": "EX-HN7",
+    "name": "球後",
+    "kana": "きゅうご",
+    "pinyin": "Qiúhòu",
+    "location": "眼球と眼窩下縁（目を囲む骨の下の縁）の間で、外側から4分の1のところです。",
+    "landmark": "図で眼窩下縁を4等分し、こめかみ側から最初の区切りを見ます。目尻から目頭までの長さを分けるのではありません。",
+    "distinguish": "承泣（ST1）は正面を見たときの瞳の真下。球後は眼窩下縁に沿って、承泣よりこめかみ側にあります。",
+    "caution": "眼球に接する部位です。指や器具を入れたり、押して確かめたりせず、図だけで位置を学んでください。",
+    "sourceUrl": "https://www.ntcamsac.ac.cn/upload/std_info/202306192147233032.pdf#page=7",
+    "sourceLabel": "中国国家規格 GB/T 40997—2021 第7.1.6項",
+    "history": "中国の規格が出典に挙げるのは、1957年の『浙江中医雑誌』です。「球後」という名前だけで位置を推測せず、眼窩の下の縁との関係を図で確認します。",
+    "historyUrl": "https://www.ntcamsac.ac.cn/upload/std_info/202306192147233032.pdf#page=19",
+    "historyLabel": "中国国家規格 GB/T 40997—2021 附録C 表C.1「球後」",
+    "aliases": [
+      "球后"
+    ]
+  },
+  {
+    "code": "EX-HN8",
+    "name": "上迎香",
+    "kana": "じょうげいこう",
+    "pinyin": "Shàngyíngxiāng",
+    "location": "小鼻と頬の間にある溝の上端付近です。鼻の左右にあります。",
+    "landmark": "小鼻の丸みに沿った短い溝を、目の方へたどります。溝の上端付近が目印です。",
+    "distinguish": "迎香（LI20）は小鼻の外縁の中央と同じ高さ。上迎香はそれより上で、内迎香（EX-HN9）と向かい合う鼻の外側です。",
+    "caution": "鼻の外側の目印です。鼻の穴に指や器具を入れて確かめる必要はありません。",
+    "sourceUrl": "https://www.ntcamsac.ac.cn/upload/std_info/202306192147233032.pdf#page=7",
+    "sourceLabel": "中国国家規格 GB/T 40997—2021 第7.1.7項",
+    "history": "別名は「鼻通」「鼻穿」です。『銀海精微』にも上迎香の名はありますが、位置の記載が明確でないため、現在の位置とは区別して読まれています。",
+    "historyUrl": "https://www.ntcamsac.ac.cn/upload/std_info/202306192147233032.pdf#page=19",
+    "historyLabel": "中国国家規格 GB/T 40997—2021 附録C 表C.1「上迎香」",
+    "aliases": [
+      "鼻通",
+      "鼻穿"
+    ]
+  },
+  {
+    "code": "EX-HN9",
+    "name": "内迎香",
+    "kana": "ないげいこう",
+    "pinyin": "Nèiyíngxiāng",
+    "location": "左右の鼻の穴の内側で、鼻翼軟骨と鼻甲介の境にあたる粘膜の上です。",
+    "landmark": "小鼻の溝の上端付近にある上迎香（EX-HN8）が外側の目印です。内迎香はその反対側、鼻の中にあります。",
+    "distinguish": "上迎香と内迎香の違いは「高さ」ではなく「外と内」。鼻の外側の皮膚にある上迎香と、鼻の粘膜にある内迎香を分けます。",
+    "caution": "鼻の粘膜を傷つけるおそれがあります。指や器具を入れず、鼻の内側を示す図で確認してください。",
+    "sourceUrl": "https://www.ntcamsac.ac.cn/upload/std_info/202306192147233032.pdf#page=7",
+    "sourceLabel": "中国国家規格 GB/T 40997—2021 第7.1.8項",
+    "history": "元代の『竇太師針経』には「迎香」として載っています。手の陽明大腸経の迎香（LI20）と区別するため、「内」を付けた呼び名が使われました。",
+    "historyUrl": "https://www.ntcamsac.ac.cn/upload/std_info/202306192147233032.pdf#page=19",
+    "historyLabel": "中国国家規格 GB/T 40997—2021 附録C 表C.1「内迎香」",
+    "aliases": []
+  },
+  {
+    "code": "EX-HN10",
+    "name": "聚泉",
+    "kana": "じゅせん",
+    "pinyin": "Jùquán",
+    "location": "舌の上面を前後に走る、中央の溝の中点です。",
+    "landmark": "舌の上面を「舌背」といいます。舌先から奥へ向かう縦の溝を図で追い、その長さの半分にあたるところを見ます。",
+    "distinguish": "聚泉は舌の上面、海泉（EX-HN11）は舌の裏にあります。どちらも中央にあるので、まず舌の表と裏を見分けます。",
+    "caution": "溝の見え方には個人差があります。舌の表面をこすったり、器具で押したりしないでください。",
+    "sourceUrl": "https://www.ntcamsac.ac.cn/upload/std_info/202306192147233032.pdf#page=7",
+    "sourceLabel": "中国国家規格 GB/T 40997—2021 第7.1.9項",
+    "history": "明代の『奇効良方』が名称の出典に挙げられています。「泉」が付く海泉とは、別の項目として伝えられています。",
+    "historyUrl": "https://www.ntcamsac.ac.cn/upload/std_info/202306192147233032.pdf#page=19",
+    "historyLabel": "中国国家規格 GB/T 40997—2021 附録C 表C.1「聚泉」",
+    "aliases": []
+  },
+  {
+    "code": "EX-HN11",
+    "name": "海泉",
+    "kana": "かいせん",
+    "pinyin": "Hǎiquán",
+    "location": "舌の裏と口の底をつなぐ、舌小帯（ぜつしょうたい）という中央のひだの中点です。",
+    "landmark": "舌を持ち上げた図で、左右の静脈の間にある縦のひだを見ます。その上端と下端のちょうど間です。",
+    "distinguish": "金津（EX-HN12）と玉液（EX-HN13）はひだの両側の静脈上です。海泉は静脈上ではなく、中央のひだにあります。",
+    "caution": "舌小帯は薄い組織です。ひだを引っ張ったり、器具を当てたりせず、図で位置を確認してください。",
+    "sourceUrl": "https://www.ntcamsac.ac.cn/upload/std_info/202306192147233032.pdf#page=7",
+    "sourceLabel": "中国国家規格 GB/T 40997—2021 第7.1.10項",
+    "history": "元代の『竇太師針経』が出典に挙げられています。中国の規格では、『霊枢』に見える「舌柱」も海泉と同じ位置を指すと解釈しています。",
+    "historyUrl": "https://www.ntcamsac.ac.cn/upload/std_info/202306192147233032.pdf#page=19",
+    "historyLabel": "中国国家規格 GB/T 40997—2021 附録C 表C.1「海泉」",
+    "aliases": [
+      "舌柱"
+    ]
+  },
+  {
+    "code": "EX-HN12",
+    "name": "金津",
+    "kana": "きんしん",
+    "pinyin": "Jīnjīn",
+    "location": "舌の裏の中央にあるひだ（舌小帯）の、本人から見て左側の静脈上です。",
+    "landmark": "舌の裏を正面から見た図では、本人の左は見る人の右になります。中央のひだを境に、左右を読み分けます。",
+    "distinguish": "本人の左が金津、右が玉液（EX-HN13）です。二つの間にある舌小帯の中点は海泉（EX-HN11）です。",
+    "caution": "静脈上の位置を示す学習用の図です。血管を押したり、先のとがったもので刺激したりしないでください。",
+    "sourceUrl": "https://www.ntcamsac.ac.cn/upload/std_info/202306192147233032.pdf#page=7",
+    "sourceLabel": "中国国家規格 GB/T 40997—2021 第7.1.11項",
+    "history": "元代の鍼灸書では、舌の下の左右に別々の名を付け、左を「金津」としました。中国の現行規格では「金津玉液」の一項に、左右それぞれのコードが載っています。",
+    "historyUrl": "https://www.ntcamsac.ac.cn/upload/std_info/202306192147233032.pdf#page=19",
+    "historyLabel": "中国国家規格 GB/T 40997—2021 附録C 表C.1「金津玉液」",
+    "classification": "金津は本人の左、玉液は本人の右です。WHO名称案では別々の項目、中国国家規格 GB/T 40997—2021では「金津玉液」の一項の中で別々のコードを示します。",
+    "aliases": []
+  },
+  {
+    "code": "EX-HN13",
+    "name": "玉液",
+    "kana": "ぎょくえき",
+    "pinyin": "Yùyè",
+    "location": "舌の裏の中央にあるひだ（舌小帯）の、本人から見て右側の静脈上です。",
+    "landmark": "舌を上げた人と向かい合う図では、見る人の左側にあたります。ひだの上ではなく、ひだの脇の静脈が目印です。",
+    "distinguish": "玉液と対になるのは本人の左側の金津（EX-HN12）です。海泉（EX-HN11）は左右の静脈の間にあるひだの中点を指します。",
+    "caution": "舌の下の血管は傷つきやすいため、押して位置を探さず、図で左右の関係を確認してください。",
+    "sourceUrl": "https://www.ntcamsac.ac.cn/upload/std_info/202306192147233032.pdf#page=7",
+    "sourceLabel": "中国国家規格 GB/T 40997—2021 第7.1.11項",
+    "history": "元代の鍼灸書では、舌の下の右側を「玉液」と呼びました。WHOの名称案では金津と別の項目ですが、中国の現行規格では「金津玉液」としてまとめています。",
+    "historyUrl": "https://www.ntcamsac.ac.cn/upload/std_info/202306192147233032.pdf#page=19",
+    "historyLabel": "中国国家規格 GB/T 40997—2021 附録C 表C.1「金津玉液」",
+    "classification": "玉液は本人の右、金津は本人の左です。WHO名称案では別々の項目、中国国家規格 GB/T 40997—2021では「金津玉液」の一項の中で別々のコードを示します。",
+    "aliases": []
+  },
+  {
+    "code": "EX-HN14",
+    "name": "翳明",
+    "kana": "えいめい",
+    "pinyin": "Yìmíng",
+    "location": "耳たぶの後ろにある翳風（TE17）から、後頭部の方へ1寸離れたところです。左右にあります。",
+    "landmark": "横顔の図で、耳たぶのすぐ後ろにあるくぼみが翳風です。そこから耳たぶの下ではなく、後ろへたどります。",
+    "distinguish": "翳風は耳たぶのすぐ後ろ、翳明はさらに後ろです。耳の上の縁にある耳尖（EX-HN6）とは高さが違います。",
+    "caution": "耳の後ろや首の付け根に痛みや腫れがあるときは、押し込んで位置を探さないでください。",
+    "sourceUrl": "https://www.ntcamsac.ac.cn/upload/std_info/202306192147233032.pdf#page=7",
+    "sourceLabel": "中国国家規格 GB/T 40997—2021 第7.1.12項",
+    "history": "中国の規格では、1956年の『中華医学雑誌』を出典としています。翳風と見分けるときは、名前の末尾の「明」と「風」に注目します。",
+    "historyUrl": "https://www.ntcamsac.ac.cn/upload/std_info/202306192147233032.pdf#page=19",
+    "historyLabel": "中国国家規格 GB/T 40997—2021 附録C 表C.1「翳明」",
+    "aliases": [
+      "翳明穴"
+    ]
+  },
+  {
+    "code": "EX-HN15",
+    "name": "頸百労",
+    "kana": "けいひゃくろう",
+    "pinyin": "Jǐngbǎiláo",
+    "location": "首の後ろにある第7頸椎の棘突起から上へ2寸の高さで、後ろの正中線から左右に各1寸離れたところです。",
+    "landmark": "棘突起は背骨の後ろに出た突起です。首の付け根から頭側への高さを先に読み、次に首の中央から左右への距離を見ます。",
+    "distinguish": "大椎（GV14）は第7頸椎の棘突起のすぐ下にある中央の1点です。頸百労はそれより上で、背骨の左右に分かれます。",
+    "caution": "首の付け根で最も目立つ突起が必ず第7頸椎とは限りません。強く押したり、無理に首を曲げたりしないでください。",
+    "sourceUrl": "https://www.ntcamsac.ac.cn/upload/std_info/202306192147233032.pdf#page=8",
+    "sourceLabel": "中国国家規格 GB/T 40997—2021 第7.1.16項",
+    "history": "朝鮮の『鍼灸経験方』に見える「百労」が別名です。他の文献にも「百労」という名があるため、首の位置を表す「頸」を付けて区別しています。",
+    "historyUrl": "https://www.ntcamsac.ac.cn/upload/std_info/202306192147233032.pdf#page=20",
+    "historyLabel": "中国国家規格 GB/T 40997—2021 附録C 表C.1「頸百労」",
+    "aliases": [
+      "頸百勞",
+      "颈百劳",
+      "百労"
+    ]
+  },
+  {
+    "code": "EX-CA1",
+    "name": "子宮",
+    "kana": "しきゅう",
+    "pinyin": "Zǐgōng",
+    "location": "下腹部で、へその中心から下へ4寸の高さにあり、体の正面の中央から左右に各3寸離れたところです。",
+    "landmark": "へそから恥骨結合の上の縁までを5等分し、へそから4つ分下がった高さを見ます。中央にある中極（CV3）が目印です。",
+    "distinguish": "同じ「しきゅう」でも、子宮（EX-CA1）は下腹部の左右2か所、紫宮（CV19）は胸の中央の1か所です。",
+    "caution": "ここでの「子宮」は体表のツボの名前で、臓器の位置を示す印ではありません。妊娠中や腹痛があるときに下腹部を押さないでください。",
+    "sourceUrl": "https://www.ntcamsac.ac.cn/upload/std_info/202306192147233032.pdf#page=8",
+    "sourceLabel": "中国国家規格 GB/T 40997—2021 第7.2.2項",
+    "history": "中国の規格は、元代の『竇太師針経』を出典に挙げています。臓器と同じ表記ですが、奇穴の名称として調べるときは「EX-CA1」を添えると区別できます。",
+    "historyUrl": "https://www.ntcamsac.ac.cn/upload/std_info/202306192147233032.pdf#page=20",
+    "historyLabel": "中国国家規格 GB/T 40997—2021 附録C 表C.1「子宮」",
+    "aliases": [
+      "子宮穴",
+      "子宫穴"
+    ]
+  },
+  {
+    "code": "EX-B1",
+    "name": "定喘",
+    "kana": "ていぜん",
+    "pinyin": "Dìngchuǎn",
+    "location": "第7頸椎の棘突起のすぐ下と同じ高さで、背中の中心線から左右に0.5寸ずつ離れたところです。",
+    "landmark": "第7頸椎の棘突起と大椎",
+    "distinguish": "大椎を中央に置くと、定喘はその左右に並びます。夾脊のいちばん上の一対は、さらに一つ下の第1胸椎の高さです。",
+    "caution": "首のつけ根でいちばん出ている骨が、必ず第7頸椎とは限りません。息苦しいときは、ツボ探しより医療機関への相談を優先してください。",
+    "sourceUrl": "https://www.ntcamsac.ac.cn/upload/std_info/202306192147233032.pdf#page=8",
+    "sourceLabel": "中国国家規格 GB/T 40997—2021 第7.3.1項",
+    "bodyPart": "首のつけ根",
+    "history": "中国の規格の付録では、別名に「喘息」を挙げ、1954年の『北京中医雑誌』を出典としています。",
+    "historyUrl": "https://www.ntcamsac.ac.cn/upload/std_info/202306192147233032.pdf#page=20",
+    "historyLabel": "中国国家規格 GB/T 40997—2021 付録C 表C.1",
+    "nearby": [
+      {
+        "name": "大椎",
+        "code": "GV14",
+        "href": "/tsubo/gv14",
+        "distinction": "第7頸椎の棘突起のすぐ下。左右の定喘に挟まれた中央です。"
+      },
+      {
+        "name": "陶道",
+        "code": "GV13",
+        "href": "/tsubo/gv13",
+        "distinction": "第1胸椎の棘突起のすぐ下。大椎より一つ下の段です。"
+      }
+    ],
+    "aliases": []
+  },
+  {
+    "code": "EX-B2",
+    "name": "夾脊",
+    "kana": "きょうせき",
+    "pinyin": "Jiájǐ",
+    "location": "第1胸椎から第5腰椎まで、各棘突起のすぐ下の高さで、後正中線の左右0.5寸に並びます。片側17か所、左右で34か所をまとめた名前です。",
+    "landmark": "胸椎12個と腰椎5個の棘突起",
+    "distinguish": "背骨の真上ではなく、背骨を挟む二列です。例えば第7胸椎の高さでは、膈兪よりも背骨に近い位置にあります。",
+    "caution": "この規格では首の骨や仙骨の横は数に入れません。「夾脊」とだけ書かれた資料では、どの高さを指すかも確認します。",
+    "sourceUrl": "https://www.ntcamsac.ac.cn/upload/std_info/202306192147233032.pdf#page=9",
+    "sourceLabel": "中国国家規格 GB/T 40997—2021 第7.3.2項",
+    "bodyPart": "背中から腰",
+    "history": "「華佗夾脊」「佗脊」とも呼ばれます。中国の規格では『医心方』に引用された『華佗鍼灸経』を紹介しています。",
+    "historyUrl": "https://www.ntcamsac.ac.cn/upload/std_info/202306192147233032.pdf#page=20",
+    "historyLabel": "中国国家規格 GB/T 40997—2021 付録C 表C.1",
+    "nearby": [
+      {
+        "name": "陶道",
+        "code": "GV13",
+        "href": "/tsubo/gv13",
+        "distinction": "第1胸椎の棘突起下で、夾脊の最上段に挟まれる正中の点です。"
+      },
+      {
+        "name": "膈兪",
+        "code": "BL17",
+        "href": "/tsubo/bl17",
+        "distinction": "第7胸椎の棘突起下の高さで、後正中線から外方1.5寸です。"
+      }
+    ],
+    "aliases": [
+      "華佗夾脊",
+      "華佗夾脊穴",
+      "佗脊",
+      "夹脊",
+      "華陀夾脊"
+    ]
+  },
+  {
+    "code": "EX-B3",
+    "name": "胃脘下兪",
+    "kana": "いかんげゆ",
+    "pinyin": "Wèiwǎnxiàshū",
+    "location": "第8胸椎の棘突起のすぐ下と同じ高さで、後正中線から左右に1.5寸ずつ離れたところです。",
+    "landmark": "第8胸椎の棘突起と膈兪・肝兪の並び",
+    "distinguish": "背中の片側を上からたどると、膈兪、胃脘下兪、肝兪の順です。横にずれるのではなく、同じ縦の列で高さが変わります。",
+    "caution": "胃兪とは違う位置です。「胃」の字だけで、消化器の状態や症状の原因を判断することはできません。",
+    "sourceUrl": "https://www.ntcamsac.ac.cn/upload/std_info/202306192147233032.pdf#page=9",
+    "sourceLabel": "中国国家規格 GB/T 40997—2021 第7.3.3項",
+    "bodyPart": "背中の中央部",
+    "history": "古い文献には「胃管下兪」「胃下兪」の表記もあります。後者は『千金翼方』に見える名称です。",
+    "historyUrl": "https://www.ntcamsac.ac.cn/upload/std_info/202306192147233032.pdf#page=20",
+    "historyLabel": "中国国家規格 GB/T 40997—2021 付録C 表C.1",
+    "nearby": [
+      {
+        "name": "膈兪",
+        "code": "BL17",
+        "href": "/tsubo/bl17",
+        "distinction": "第7胸椎の高さ。胃脘下兪の一つ上です。"
+      },
+      {
+        "name": "肝兪",
+        "code": "BL18",
+        "href": "/tsubo/bl18",
+        "distinction": "第9胸椎の高さ。胃脘下兪の一つ下です。"
+      }
+    ],
+    "aliases": [
+      "胃脘下俞",
+      "胃管下兪",
+      "胃下兪",
+      "胃脘下兪"
+    ]
+  },
+  {
+    "code": "EX-B4",
+    "name": "痞根",
+    "kana": "ひこん",
+    "pinyin": "Pǐgēn",
+    "location": "第1腰椎の棘突起のすぐ下の高さで、背中の中心線から左右に3.5寸ずつ離れたところです。",
+    "landmark": "第1腰椎の棘突起と肓門",
+    "distinguish": "同じ高さの肓門から、さらに外へ0.5寸の位置です。腰眼も外方約3.5寸ですが、基準は第4腰椎です。",
+    "caution": "ここでいう3.5寸は体の比率を使う長さです。3.5cmや、背骨から指3本半の幅と読み替えないでください。",
+    "sourceUrl": "https://www.ntcamsac.ac.cn/upload/std_info/202306192147233032.pdf#page=9",
+    "sourceLabel": "中国国家規格 GB/T 40997—2021 第7.3.5項",
+    "bodyPart": "腰の上部",
+    "history": "中国の規格は、明代の『医学入門』を痞根の出典として挙げています。",
+    "historyUrl": "https://www.ntcamsac.ac.cn/upload/std_info/202306192147233032.pdf#page=20",
+    "historyLabel": "中国国家規格 GB/T 40997—2021 付録C 表C.1",
+    "nearby": [
+      {
+        "name": "肓門",
+        "code": "BL51",
+        "href": "/tsubo/bl51",
+        "distinction": "第1腰椎の棘突起下の高さで、後正中線から外方3寸。痞根の0.5寸内側です。"
+      }
+    ],
+    "aliases": [
+      "痞根穴"
+    ]
+  },
+  {
+    "code": "EX-B5",
+    "name": "下志室",
+    "kana": "げししつ",
+    "pinyin": "Xiàzhìshì",
+    "location": "日本の症例報告では、第3腰椎の棘突起のすぐ下の高さで、気海兪からさらに外へ1.5寸、後正中線から左右に3寸の位置です。",
+    "landmark": "第3腰椎の棘突起と気海兪",
+    "distinguish": "志室は第2腰椎、ここで示す下志室は第3腰椎の高さです。背骨からの距離を変えずに一段下へ移ります。",
+    "caution": "WHOの名称案は位置を規定していません。中国の旧規格の同じコードは正中線上の下極兪なので、コードだけでは照合できません。",
+    "sourceUrl": "https://harikyu-tokyo.or.jp/wordpress/wp-content/uploads/1997/06/199706%E5%8F%A4%E8%B3%80.pdf#page=3",
+    "sourceLabel": "東京都鍼灸師会掲載・古賀保臣の症例報告（1997年）p.5「経穴の位置」",
+    "bodyPart": "腰の中央部",
+    "history": "WHOの1991年の名称案でEX-B5は「下志室」。一方、中国の2006年版ではEX-B5を「下極兪」とし、第3腰椎の棘突起のすぐ下に置いていました。",
+    "historyUrl": "https://openstd.samr.gov.cn/bzgk/std/newGbInfo?hcno=66FB7D61A6999FFD9ED9701178228E0A",
+    "historyLabel": "中国旧規格 GB/T 12346—2006 第5.3.5項（p.40、書誌）",
+    "nearby": [
+      {
+        "name": "気海兪",
+        "code": "BL24",
+        "href": "/tsubo/bl24",
+        "distinction": "第3腰椎の高さで、後正中線から左右1.5寸。下志室より内側です。"
+      },
+      {
+        "name": "志室",
+        "code": "BL52",
+        "href": "/tsubo/bl52",
+        "distinction": "第2腰椎の高さで、後正中線から左右3寸。下志室の一段上です。"
+      }
+    ],
+    "aliases": [],
+    "classification": "WHO名称案のEX-B5は下志室です。中国の旧規格 GB/T 12346—2006のEX-B5は正中にある下極兪で、同じコードでも別の場所です。"
+  },
+  {
+    "code": "EX-B6",
+    "name": "腰宜",
+    "kana": "ようぎ",
+    "pinyin": "Yāoyí",
+    "location": "第4腰椎の棘突起のすぐ下と同じ高さで、後正中線から左右に3寸ずつ離れたところです。",
+    "landmark": "第4腰椎の棘突起と大腸兪",
+    "distinguish": "腰陽関から外へ向かって、大腸兪、腰宜、腰眼と並びます。腰宜は大腸兪の1.5寸外側、腰眼の少し内側です。",
+    "caution": "腰に見えるくぼみだけで腰宜と決めず、中心線からの距離も見比べます。くぼみを目印にするのは腰眼のほうです。",
+    "sourceUrl": "https://www.ntcamsac.ac.cn/upload/std_info/202306192147233032.pdf#page=9",
+    "sourceLabel": "中国国家規格 GB/T 40997—2021 第7.3.6項",
+    "bodyPart": "腰の下部",
+    "history": "中国の規格では『鍼灸孔穴及其療法便覧』を腰宜の出典として挙げています。",
+    "historyUrl": "https://www.ntcamsac.ac.cn/upload/std_info/202306192147233032.pdf#page=20",
+    "historyLabel": "中国国家規格 GB/T 40997—2021 付録C 表C.1",
+    "nearby": [
+      {
+        "name": "大腸兪",
+        "code": "BL25",
+        "href": "/tsubo/bl25",
+        "distinction": "同じ高さで、後正中線から1.5寸。腰宜までの中間にあります。"
+      },
+      {
+        "name": "腰陽関",
+        "code": "GV3",
+        "href": "/tsubo/gv3",
+        "distinction": "左右の腰宜と同じ高さで、第4腰椎の棘突起下にある正中の点です。"
+      }
+    ],
+    "aliases": [
+      "腰宜穴"
+    ]
+  },
+  {
+    "code": "EX-B7",
+    "name": "腰眼",
+    "kana": "ようがん",
+    "pinyin": "Yāoyǎn",
+    "location": "第4腰椎の棘突起のすぐ下の高さで、背中の中心線から左右に約3.5寸離れたくぼみです。",
+    "landmark": "腰陽関の左右に見える、丸いくぼみ",
+    "distinguish": "立った姿勢で腰の左右に見えるくぼみが目印です。同じ高さの腰宜は外方3寸で、腰眼より少し内側です。",
+    "caution": "くぼみの見え方には個人差があります。左右のくぼみが目立たないときは、図の第4腰椎の高さを手掛かりにします。",
+    "sourceUrl": "https://www.ntcamsac.ac.cn/upload/std_info/202306192147233032.pdf#page=9",
+    "sourceLabel": "中国国家規格 GB/T 40997—2021 第7.3.7項",
+    "bodyPart": "腰の左右のくぼみ",
+    "history": "古い文献の「腰目」は腰眼の別名です。中国の規格によると、宋代以降は「腰眼」の表記が増えました。",
+    "historyUrl": "https://www.ntcamsac.ac.cn/upload/std_info/202306192147233032.pdf#page=20",
+    "historyLabel": "中国国家規格 GB/T 40997—2021 付録C 表C.1",
+    "nearby": [
+      {
+        "name": "腰陽関",
+        "code": "GV3",
+        "href": "/tsubo/gv3",
+        "distinction": "背骨の真ん中にある点で、左右の腰眼の高さを比べる目印です。"
+      },
+      {
+        "name": "大腸兪",
+        "code": "BL25",
+        "href": "/tsubo/bl25",
+        "distinction": "第4腰椎の高さで後正中線から外方1.5寸。腰眼よりも背骨寄りです。"
+      }
+    ],
+    "aliases": [
+      "腰目",
+      "腰眼穴"
+    ]
+  },
+  {
+    "code": "EX-B8",
+    "name": "十七椎",
+    "kana": "じゅうななつい",
+    "pinyin": "Shíqīzhuī",
+    "location": "腰の中央で、第5腰椎の棘突起のすぐ下にあるくぼみです。仙骨の上端に近い位置です。",
+    "landmark": "第5腰椎の棘突起と仙骨の上端",
+    "distinguish": "腰陽関は第4腰椎のすぐ下、十七椎はその一段下です。どちらも背骨を通る中心線上にあります。",
+    "caution": "「十七」は首の骨から数える番号ではありません。胸椎12個と腰椎5個を順に並べたときの17番目が目印です。",
+    "sourceUrl": "https://www.ntcamsac.ac.cn/upload/std_info/202306192147233032.pdf#page=9",
+    "sourceLabel": "中国国家規格 GB/T 40997—2021 第7.3.8項",
+    "bodyPart": "腰と仙骨の境目",
+    "history": "「十七椎下」とも表記されます。中国の規格が挙げる出典は、唐代の『千金翼方』です。",
+    "historyUrl": "https://www.ntcamsac.ac.cn/upload/std_info/202306192147233032.pdf#page=20",
+    "historyLabel": "中国国家規格 GB/T 40997—2021 付録C 表C.1",
+    "nearby": [
+      {
+        "name": "腰陽関",
+        "code": "GV3",
+        "href": "/tsubo/gv3",
+        "distinction": "第4腰椎の棘突起下。十七椎より一段上です。"
+      }
+    ],
+    "aliases": [
+      "十七椎下",
+      "じゅうしちつい",
+      "じゅうしちついか"
+    ]
+  },
+  {
+    "code": "EX-B9",
+    "name": "腰奇",
+    "kana": "ようき",
+    "pinyin": "Yāoqí",
+    "location": "中国の旧規格では、尾骨の先から真上へ2寸、左右の仙骨角の間にあるくぼみです。",
+    "landmark": "尾骨の先端と左右の仙骨角",
+    "distinguish": "「腰」と付きますが、腰椎の列ではなく、その下にある仙骨が目印です。旧規格では、左右の仙骨角と尾骨の両方を使って表します。",
+    "caution": "腰兪の目印である仙骨裂孔と近い部位です。名称やコードが違うことだけで、体表で明確に離れているとはいえません。",
+    "sourceUrl": "https://openstd.samr.gov.cn/bzgk/std/newGbInfo?hcno=66FB7D61A6999FFD9ED9701178228E0A",
+    "sourceLabel": "中国旧規格 GB/T 12346—2006 第5.3.9項（p.40、リンクは旧規格の書誌）",
+    "bodyPart": "仙骨の下部",
+    "history": "WHOの1991年の名称案にあり、中国の2006年版にも記載されました。2021年の中国の常用奇穴規格からは外れています。",
+    "historyUrl": "https://www.samr.gov.cn/bzjss/bzjd/art/2022/art_18cda25e449d4613a57c587d4f7b14ea.html",
+    "historyLabel": "中国国家市場監督管理総局「経外奇穴名称と位置」の解説",
+    "nearby": [
+      {
+        "name": "腰兪",
+        "code": "GV2",
+        "href": "/tsubo/gv2",
+        "distinction": "督脈の経穴で、後正中線上の仙骨裂孔部にあります。腰奇の旧規格と目印の表し方が異なります。"
+      }
+    ],
+    "aliases": [
+      "腰奇穴"
+    ]
+  },
+  {
+    "code": "EX-UE1",
+    "name": "肘尖",
+    "kana": "ちゅうせん",
+    "pinyin": "Zhǒujiān",
+    "location": "肘の後ろで、尺骨の突起「肘頭」のいちばん先にあります。",
+    "landmark": "肘を曲げると後ろに出る骨の先",
+    "distinguish": "肘を曲げたときに後ろへ張り出す骨の先が肘尖です。そこから肩の方へ移ったくぼみにある天井と見分けます。",
+    "caution": "肘の内側と外側にも骨の出っ張りがあります。肘尖の目印はそのどちらでもなく、後ろに出る肘頭です。",
+    "sourceUrl": "https://www.ntcamsac.ac.cn/upload/std_info/202306192147233032.pdf#page=10",
+    "sourceLabel": "中国国家規格 GB/T 40997—2021 第7.5.1項",
+    "bodyPart": "肘の後ろ",
+    "history": "中国の規格では、元代の『竇太師鍼経』を肘尖の出典として挙げています。",
+    "historyUrl": "https://www.ntcamsac.ac.cn/upload/std_info/202306192147233032.pdf#page=21",
+    "historyLabel": "中国国家規格 GB/T 40997—2021 付録C 表C.1",
+    "nearby": [
+      {
+        "name": "天井",
+        "code": "TE10",
+        "href": "/tsubo/te10",
+        "distinction": "肘頭から肩の方へ1寸のくぼみ。骨の先ではありません。"
+      }
+    ],
+    "aliases": []
+  },
+  {
+    "code": "EX-UE2",
+    "name": "二白",
+    "kana": "にはく",
+    "pinyin": "Èrbái",
+    "location": "手のひら側の手首のしわから肘へ4寸、橈側手根屈筋腱を挟む2か所です。左右の腕で合わせて4か所あります。",
+    "landmark": "手首の横じわと橈側手根屈筋腱",
+    "distinguish": "手首に向かって走る腱の親指側と小指側に一つずつ並びます。小指側の点は、間使より1寸肘寄りです。",
+    "caution": "二つの点が手首から肘に向かって縦に並ぶわけではありません。腱を挟んで同じ高さに並ぶのが特徴です。",
+    "sourceUrl": "https://www.ntcamsac.ac.cn/upload/std_info/202306192147233032.pdf#page=10",
+    "sourceLabel": "中国国家規格 GB/T 40997—2021 第7.5.2項",
+    "bodyPart": "前腕の手のひら側",
+    "history": "『鍼灸玉龍歌』などに記載があり、中国の規格の付録では、腱の両側の位置を区別して説明しています。",
+    "historyUrl": "https://www.ntcamsac.ac.cn/upload/std_info/202306192147233032.pdf#page=21",
+    "historyLabel": "中国国家規格 GB/T 40997—2021 付録C 表C.1",
+    "nearby": [
+      {
+        "name": "間使",
+        "code": "PC5",
+        "href": "/tsubo/pc5",
+        "distinction": "手首のしわから肘へ3寸、長掌筋腱と橈側手根屈筋腱の間にある1点です。"
+      }
+    ],
+    "aliases": []
+  },
+  {
+    "code": "EX-UE3",
+    "name": "中泉",
+    "kana": "ちゅうせん",
+    "pinyin": "Zhōngquán",
+    "location": "手の甲側の手首の横じわ上で、総指伸筋の腱の親指側にあるくぼみです。",
+    "landmark": "手首の横じわと総指伸筋腱",
+    "distinguish": "手首の親指寄りにある陽渓と、手の甲の中央寄りにある陽池を結びます。中国の規格では、その中間が中泉の目安です。",
+    "caution": "肘尖と読みが同じ「ちゅうせん」です。漢字が分からないときは、肘か手首かを確かめると区別できます。",
+    "sourceUrl": "https://www.ntcamsac.ac.cn/upload/std_info/202306192147233032.pdf#page=10",
+    "sourceLabel": "中国国家規格 GB/T 40997—2021 第7.5.3項",
+    "bodyPart": "手首の甲側",
+    "history": "中国の規格は、明代の『奇効良方』を中泉の出典として挙げています。",
+    "historyUrl": "https://www.ntcamsac.ac.cn/upload/std_info/202306192147233032.pdf#page=21",
+    "historyLabel": "中国国家規格 GB/T 40997—2021 付録C 表C.1",
+    "nearby": [
+      {
+        "name": "陽渓",
+        "code": "LI5",
+        "href": "/tsubo/li5",
+        "distinction": "手首の甲側で、親指を反らすと見えるくぼみです。"
+      },
+      {
+        "name": "陽池",
+        "code": "TE4",
+        "href": "/tsubo/te4",
+        "distinction": "手首の同じしわの上で、総指伸筋腱を挟んで小指側です。"
+      }
+    ],
+    "aliases": []
+  },
+  {
+    "code": "EX-UE4",
+    "name": "中魁",
+    "kana": "ちゅうかい",
+    "pinyin": "Zhōngkuí",
+    "location": "中指の甲側で、指先から数えて二つ目の関節（近位指節間関節）の中央です。",
+    "landmark": "中指の第2関節と手の甲の向き",
+    "distinguish": "同じ関節を手のひら側から見ると、しわの中央に四縫の一つがあります。中魁の目印はその反対の、爪が見える側です。",
+    "caution": "「中央」は指全体の中点ではなく、関節の幅の中央を指します。指の付け根の関節とも区別します。",
+    "sourceUrl": "https://www.ntcamsac.ac.cn/upload/std_info/202306192147233032.pdf#page=10",
+    "sourceLabel": "中国国家規格 GB/T 40997—2021 第7.5.4項",
+    "bodyPart": "中指の甲側",
+    "history": "中国の規格では、元代の『鍼灸玉龍歌』『竇太師鍼経』を中魁の出典に挙げています。",
+    "historyUrl": "https://www.ntcamsac.ac.cn/upload/std_info/202306192147233032.pdf#page=21",
+    "historyLabel": "中国国家規格 GB/T 40997—2021 付録C 表C.1",
+    "nearby": [
+      {
+        "name": "中衝",
+        "code": "PC9",
+        "href": "/tsubo/pc9",
+        "distinction": "同じ中指にありますが、関節ではなく指先の中央です。"
+      }
+    ],
+    "aliases": []
+  },
+  {
+    "code": "EX-UE5",
+    "name": "大骨空",
+    "kana": "だいこっくう",
+    "pinyin": "Dàgǔkōng",
+    "location": "中国の2021年版規格では、親指の付け根の関節（中手指節関節、MP関節）を手の甲側から見た中央です。",
+    "landmark": "親指の付け根のMP関節",
+    "distinguish": "親指の爪に近い関節はIP関節、その一つ手首側はMP関節です。図では2021年版に合わせ、後者を示します。",
+    "caution": "中国の2006年版では指先寄りのIP関節でした。同じ名前でも示す関節が変わるため、資料の版を確認してください。",
+    "sourceUrl": "https://www.ntcamsac.ac.cn/upload/std_info/202306192147233032.pdf#page=10",
+    "sourceLabel": "中国国家規格 GB/T 40997—2021 第7.5.5項",
+    "bodyPart": "親指の付け根",
+    "history": "中国の規格の付録は、大骨空と小骨空を対にして紹介しています。大骨空は親指、小骨空は小指にあります。",
+    "historyUrl": "https://www.ntcamsac.ac.cn/upload/std_info/202306192147233032.pdf#page=21",
+    "historyLabel": "中国国家規格 GB/T 40997—2021 付録C 表C.1",
+    "nearby": [
+      {
+        "name": "少商",
+        "code": "LU11",
+        "href": "/tsubo/lu11",
+        "distinction": "同じ親指の爪の根元、人差し指とは反対側の角のきわです。"
+      }
+    ],
+    "aliases": [],
+    "previousSourceUrl": "https://openstd.samr.gov.cn/bzgk/std/newGbInfo?hcno=66FB7D61A6999FFD9ED9701178228E0A",
+    "previousSourceLabel": "中国旧規格 GB/T 12346—2006 第5.4.5項（p.40、書誌）"
+  },
+  {
+    "code": "EX-UE6",
+    "name": "小骨空",
+    "kana": "しょうこっくう",
+    "pinyin": "Xiǎogǔkōng",
+    "location": "小指の甲側で、指先から数えて二つ目の関節（近位指節間関節）の中央です。",
+    "landmark": "小指の第2関節と爪の向き",
+    "distinguish": "中魁と同じように指の甲側の第2関節を見ます。中指なら中魁、小指なら小骨空です。",
+    "caution": "大骨空と名前は対になりますが、同じ種類の関節ではありません。小骨空は小指の付け根より一つ指先側です。",
+    "sourceUrl": "https://www.ntcamsac.ac.cn/upload/std_info/202306192147233032.pdf#page=10",
+    "sourceLabel": "中国国家規格 GB/T 40997—2021 第7.5.6項",
+    "bodyPart": "小指の甲側",
+    "history": "中国の規格では、大骨空と同じく『鍼灸玉龍歌』『竇太師鍼経』にさかのぼる名称として紹介されています。",
+    "historyUrl": "https://www.ntcamsac.ac.cn/upload/std_info/202306192147233032.pdf#page=21",
+    "historyLabel": "中国国家規格 GB/T 40997—2021 付録C 表C.1",
+    "nearby": [
+      {
+        "name": "少沢",
+        "code": "SI1",
+        "href": "/tsubo/si1",
+        "distinction": "小指の爪の根元、薬指から遠い側の角のきわです。"
+      }
+    ],
+    "aliases": []
+  },
+  {
+    "code": "EX-UE7",
+    "name": "腰痛点",
+    "kana": "ようつうてん",
+    "pinyin": "Yāotòngdiǎn",
+    "location": "手の甲で、第2・第3中手骨の間と第4・第5中手骨の間にあります。どちらも手首の横じわと指の付け根の関節との中間で、片手に2か所です。",
+    "landmark": "手首のしわと、握ると出る指の付け根の関節",
+    "distinguish": "人差し指と中指の間、薬指と小指の間から、それぞれ手首側へたどった位置です。中指と薬指の間にはありません。",
+    "caution": "「腰痛」という名でも、位置は腰ではなく手の甲です。腰痛への効果や原因を示す名前ではありません。",
+    "sourceUrl": "https://www.ntcamsac.ac.cn/upload/std_info/202306192147233032.pdf#page=10",
+    "sourceLabel": "中国国家規格 GB/T 40997—2021 第7.5.7項",
+    "bodyPart": "手の甲",
+    "history": "中国の規格は『常用新医療法手冊』を出典に挙げています。WHOの名称案には繁体字で「腰痛點」と記されています。",
+    "historyUrl": "https://www.ntcamsac.ac.cn/upload/std_info/202306192147233032.pdf#page=21",
+    "historyLabel": "中国国家規格 GB/T 40997—2021 付録C 表C.1",
+    "nearby": [
+      {
+        "name": "合谷",
+        "code": "LI4",
+        "href": "/tsubo/li4",
+        "distinction": "親指と人差し指の骨の間で、第2中手骨の親指側。腰痛点の一つは同じ骨の中指側です。"
+      }
+    ],
+    "aliases": [
+      "腰痛點",
+      "腰痛点穴"
+    ]
+  },
+  {
+    "code": "EX-UE8",
+    "name": "外労宮",
+    "kana": "がいろうきゅう",
+    "pinyin": "Wàiláogōng",
+    "location": "手の甲で、人差し指と中指の中手骨の間にあります。指の付け根の関節から手首へ0.5寸（指寸）寄ったくぼみです。",
+    "landmark": "人差し指と中指の付け根と第2・第3中手骨",
+    "distinguish": "手のひらの労宮に対して、外労宮は手の甲にあります。同じ骨の間にある腰痛点よりも、指の付け根寄りです。",
+    "caution": "指の間のみずかきではなく、拳を握ると出る関節よりも手首側です。手の表裏と、関節からの距離を分けて見ます。",
+    "sourceUrl": "https://www.ntcamsac.ac.cn/upload/std_info/202306192147233032.pdf#page=10",
+    "sourceLabel": "中国国家規格 GB/T 40997—2021 第7.5.8項",
+    "bodyPart": "手の甲の指の付け根寄り",
+    "history": "中国の規格の付録は、推拿に登場する同名の穴と区別し、『鍼灸経外奇穴治療訣』を出典としています。",
+    "historyUrl": "https://www.ntcamsac.ac.cn/upload/std_info/202306192147233032.pdf#page=21",
+    "historyLabel": "中国国家規格 GB/T 40997—2021 付録C 表C.1",
+    "nearby": [
+      {
+        "name": "労宮",
+        "code": "PC8",
+        "href": "/tsubo/pc8",
+        "distinction": "手のひら側で第2・第3中手骨の間。拳を握ると、中指の先が当たる辺りです。"
+      }
+    ],
+    "aliases": [
+      "外勞宮",
+      "外劳宫"
+    ]
+  },
+  {
+    "code": "EX-UE9",
+    "name": "八邪",
+    "kana": "はちじゃ",
+    "pinyin": "Bāxié",
+    "location": "手の甲側で、隣り合う指のみずかきの縁より少し手首側、手のひらと甲の皮膚の境目にあります。片手に4か所、両手で8か所です。",
+    "landmark": "親指から小指までの四つのみずかき",
+    "distinguish": "親指と人差し指の間から薬指と小指の間まで、指の間を一つずつ数えます。足の指の間に並ぶ八風とは部位が違います。",
+    "caution": "薬指と小指の間の1点は、中国の規格では液門と同じ位置です。八邪と液門を数えるときは重なりに注意します。",
+    "sourceUrl": "https://www.ntcamsac.ac.cn/upload/std_info/202306192147233032.pdf#page=11",
+    "sourceLabel": "中国国家規格 GB/T 40997—2021 第7.5.9項",
+    "bodyPart": "手の指の間",
+    "history": "中国の規格の付録では、片手の4点に「大都・上都・中都・下都」という個別の呼び名も紹介されています。",
+    "historyUrl": "https://www.ntcamsac.ac.cn/upload/std_info/202306192147233032.pdf#page=21",
+    "historyLabel": "中国国家規格 GB/T 40997—2021 付録C 表C.1",
+    "nearby": [
+      {
+        "name": "液門",
+        "code": "TE2",
+        "href": "/tsubo/te2",
+        "distinction": "薬指と小指の間。八邪の小指寄りの1点と位置が重なります。"
+      }
+    ],
+    "aliases": []
+  },
+  {
+    "code": "EX-UE10",
+    "name": "四縫",
+    "kana": "しほう",
+    "pinyin": "Sìfèng",
+    "location": "人差し指から小指までの4本を手のひら側から見て、それぞれの第2関節（近位指節間関節）の横じわの中央です。",
+    "landmark": "親指を除く4本の指の第2関節のしわ",
+    "distinguish": "八邪は指と指の間ですが、四縫は指そのものの上にあります。親指を数に入れず、片手に4か所です。",
+    "caution": "しわが何本か見えるときは、本数ではなく、どの関節に対応するしわかを確かめます。爪にいちばん近い関節ではありません。",
+    "sourceUrl": "https://www.ntcamsac.ac.cn/upload/std_info/202306192147233032.pdf#page=11",
+    "sourceLabel": "中国国家規格 GB/T 40997—2021 第7.5.10項",
+    "bodyPart": "指の手のひら側",
+    "history": "中国の規格では、明代の『奇効良方』を四縫の出典として挙げています。",
+    "historyUrl": "https://www.ntcamsac.ac.cn/upload/std_info/202306192147233032.pdf#page=21",
+    "historyLabel": "中国国家規格 GB/T 40997—2021 付録C 表C.1",
+    "nearby": [
+      {
+        "name": "労宮",
+        "code": "PC8",
+        "href": "/tsubo/pc8",
+        "distinction": "手のひらの第2・第3中手骨の間。指の関節ではなく、手のひらにあります。"
+      }
+    ],
+    "aliases": [
+      "四缝"
+    ]
+  },
+  {
+    "code": "EX-UE11",
+    "name": "十宣",
+    "kana": "じゅっせん",
+    "pinyin": "Shíxuān",
+    "location": "両手の親指から小指まで、各指の先端にあります。中国の規格では、爪の先の縁から0.1寸（指寸）を目安とする計10か所です。",
+    "landmark": "左右の手の五つずつの指先",
+    "distinguish": "爪の付け根の角ではなく、指そのものの先端を見ます。中指の先端の1点は、中衝と同じ位置です。",
+    "caution": "十宣は10か所をまとめた名前です。指先を傷つけたり、出血させたりする自己処置は避けてください。",
+    "sourceUrl": "https://www.ntcamsac.ac.cn/upload/std_info/202306192147233032.pdf#page=11",
+    "sourceLabel": "中国国家規格 GB/T 40997—2021 第7.5.11項",
+    "bodyPart": "両手の指先",
+    "history": "中国の規格の付録によると、唐代の『千金要方』では「鬼城」とも呼ばれています。",
+    "historyUrl": "https://www.ntcamsac.ac.cn/upload/std_info/202306192147233032.pdf#page=21",
+    "historyLabel": "中国国家規格 GB/T 40997—2021 付録C 表C.1",
+    "nearby": [
+      {
+        "name": "中衝",
+        "code": "PC9",
+        "href": "/tsubo/pc9",
+        "distinction": "中指の先端の中央。十宣のうち中指の1点に当たります。"
+      },
+      {
+        "name": "商陽",
+        "code": "LI1",
+        "href": "/tsubo/li1",
+        "distinction": "人差し指の親指側の爪の根元。指の先端とは異なります。"
+      }
+    ],
+    "aliases": [
+      "じっせん",
+      "鬼城"
+    ]
+  },
+  {
+    "code": "EX-LE1",
+    "name": "髖骨",
+    "kana": "かんこつ",
+    "pinyin": "Kuāngǔ",
+    "location": "太ももの前面、梁丘（ST34）から内側と外側へ各1.5寸。片脚に2か所あります。",
+    "landmark": "膝のお皿（膝蓋骨）の上外側の角から上へ2寸の高さにある梁丘を、2点の間の目印にします。",
+    "distinguish": "梁丘は中央の目印で、髖骨の2点には含めません。耳の後ろの完骨（GB12）とは読み方が同じです。",
+    "caution": "骨盤の寛骨を思わせる名前ですが、この奇穴の位置は股関節ではなく膝の上です。",
+    "sourceUrl": "https://www.ntcamsac.ac.cn/upload/std_info/202306192147233032.pdf#page=11",
+    "sourceLabel": "GB/T 40997—2021『经外奇穴名称与定位』7.6.1",
+    "history": "名称に「骨」が付きますが、寛骨を指す言葉としての「髖骨」とは別に、膝の上に並ぶ二つの位置を指す奇穴名です。",
+    "historyUrl": "https://www.ntcamsac.ac.cn/upload/std_info/202306192147233032.pdf#page=11",
+    "historyLabel": "中国国家規格 GB/T 40997—2021（名称・付録C）",
+    "aliases": [
+      "髋骨",
+      "寛骨穴"
+    ]
+  },
+  {
+    "code": "EX-LE2",
+    "name": "鶴頂",
+    "kana": "かくちょう",
+    "pinyin": "Hèdǐng",
+    "location": "膝の前面、お皿（膝蓋骨）の上縁の中央を少し越えたくぼみです。",
+    "landmark": "図でお皿の上の縁を横にたどり、両端のちょうど中間に注目します。解剖学の「膝蓋骨底」はこの上の縁です。",
+    "distinguish": "鶴頂はお皿の上に1点。膝眼（EX-LE5）はお皿の下で、膝蓋靱帯を挟む2点です。",
+    "caution": "別名は膝頂。古い記載では梁丘（ST34）との混同があり、現代の位置を読む際はお皿の中央か外寄りかが手がかりです。",
+    "sourceUrl": "https://www.ntcamsac.ac.cn/upload/std_info/202306192147233032.pdf#page=11",
+    "sourceLabel": "GB/T 40997—2021『经外奇穴名称与定位』7.6.2・付録C 表C.1",
+    "history": "中国規格の付録には「膝頂」という別名が記載されています。名前を調べる際は、古い資料の「梁丘」と同じものと決めつけず、膝蓋骨に対する位置を照らし合わせます。",
+    "historyUrl": "https://www.ntcamsac.ac.cn/upload/std_info/202306192147233032.pdf#page=21",
+    "historyLabel": "中国国家規格 GB/T 40997—2021（名称・付録C）",
+    "aliases": [
+      "鹤顶",
+      "膝頂"
+    ]
+  },
+  {
+    "code": "EX-LE3",
+    "name": "膝内",
+    "kana": "しつない",
+    "pinyin": "Xīnèi",
+    "location": "太ももの前内側、膝のお皿の上縁の内側端から上に3寸。中国規格の百虫窩に対応する位置です。",
+    "landmark": "膝を曲げた姿勢の図で、血海（SP10）よりさらに1寸、太ももの付け根に近いところを見ます。",
+    "distinguish": "膝内は膝より上の太ももにあります。名前の似た内膝眼（EX-LE4）はお皿の下で、膝蓋靱帯の内側です。",
+    "caution": "WHO研究グループの1991年名称案は「膝内」、中国規格は同じEX-LE3を「百虫窩（ひゃくちゅうか）」と表記します。位置は後者に基づきます。",
+    "sourceUrl": "https://www.ntcamsac.ac.cn/upload/std_info/202306192147233032.pdf#page=11",
+    "sourceLabel": "GB/T 40997—2021『经外奇穴名称与定位』7.6.3 百虫窩（EX-LE3）",
+    "history": "「膝内」はWHO研究グループの名称案にある名前です。現行の中国国家規格は同じコードを「百虫窩」と表記します。",
+    "historyUrl": "https://www.ntcamsac.ac.cn/upload/std_info/202306192147233032.pdf#page=11",
+    "historyLabel": "中国国家規格 GB/T 40997—2021（名称・付録C）",
+    "classification": "WHO名称案の名称は「膝内」、中国国家規格 GB/T 40997—2021の同番号の名称は「百虫窩（ひゃくちゅうか）」です。位置は中国規格の百虫窩に基づきます。「しつない」は漢字の音読みを示したものです。",
+    "aliases": [
+      "膝內"
+    ]
+  },
+  {
+    "code": "EX-LE4",
+    "name": "内膝眼",
+    "kana": "ないしつがん",
+    "pinyin": "Nèixīyǎn",
+    "location": "膝のお皿の下、膝蓋靱帯の内側にできるくぼみの中央です。",
+    "landmark": "膝を曲げた図で、お皿の下端とすねの骨をつなぐ帯を見ます。反対の脚に近い側が内側です。",
+    "distinguish": "同じ高さで膝蓋靱帯を挟んだ外側が犢鼻（ST35）。内膝眼は内側の1点だけを指します。",
+    "caution": "「膝眼」と書かれている場合は内外の組を指すことがあります。内側だけか、両方を指すかを位置の記述で確認します。",
+    "sourceUrl": "https://www.ntcamsac.ac.cn/upload/std_info/202306192147233032.pdf#page=11",
+    "sourceLabel": "GB/T 40997—2021『经外奇穴名称与定位』7.6.4・付録C 表C.1",
+    "history": "「内」が付くと、膝蓋靱帯の内側の一点を指します。内と外をまとめていう「膝眼」とは項目を分けています。",
+    "historyUrl": "https://www.ntcamsac.ac.cn/upload/std_info/202306192147233032.pdf#page=21",
+    "historyLabel": "中国国家規格 GB/T 40997—2021（名称・付録C）",
+    "aliases": [
+      "內膝眼"
+    ]
+  },
+  {
+    "code": "EX-LE5",
+    "name": "膝眼",
+    "kana": "しつがん",
+    "pinyin": "Xīyǎn",
+    "location": "膝のお皿の下で、膝蓋靱帯の内側と外側に並ぶくぼみの総称です。片膝に2か所あります。",
+    "landmark": "お皿からすねに向かう膝蓋靱帯を中央に置いて、両脇のくぼみを一組として見ます。",
+    "distinguish": "内側は内膝眼（EX-LE4）、外側は現在の犢鼻（ST35、外膝眼）に当たります。この2点に別の1点を足すわけではありません。",
+    "caution": "WHO研究グループの1991年名称案は膝眼を独立項目とします。中国規格では独立した項目ではなく、付録の内膝眼の欄で「膝目」という古い呼び名と併せて解説しています。",
+    "sourceUrl": "https://www.ntcamsac.ac.cn/upload/std_info/202306192147233032.pdf#page=21",
+    "sourceLabel": "GB/T 40997—2021『经外奇穴名称与定位』付録C 表C.1「内膝眼」・7.6.4",
+    "history": "中国規格の付録には、膝眼を内と外の二つのくぼみで示す説明があり、「膝目」という古い表記も紹介されています。",
+    "historyUrl": "https://www.ntcamsac.ac.cn/upload/std_info/202306192147233032.pdf#page=21",
+    "historyLabel": "中国国家規格 GB/T 40997—2021（名称・付録C）",
+    "classification": "WHO名称案では膝眼が独立した一項目です。中国国家規格 GB/T 40997—2021では独立項目ではなく、付録の内膝眼の説明で、内と外の組を確認できます。",
+    "aliases": [
+      "膝目"
+    ]
+  },
+  {
+    "code": "EX-LE6",
+    "name": "胆嚢",
+    "kana": "たんのう",
+    "pinyin": "Dǎnnáng",
+    "location": "すねの外側、膝の外下方にある腓骨頭から真下へ2寸のところです。",
+    "landmark": "膝のお皿ではなく、膝より少し下の外側に丸く出ている骨が目印です。ここから足首の方向に位置を読みます。",
+    "distinguish": "陽陵泉（GB34）は腓骨頭のすぐ前下のくぼみ。胆嚢は腓骨頭からさらに下にあります。",
+    "caution": "初期の文献では幅のある範囲として記されたため、ここでは中国規格の位置を示します。この場所の痛みだけで胆嚢の異常は判断できません。",
+    "sourceUrl": "https://www.ntcamsac.ac.cn/upload/std_info/202306192147233032.pdf#page=11",
+    "sourceLabel": "GB/T 40997—2021『经外奇穴名称与定位』7.6.5・付録C 表C.1",
+    "history": "臓器と同じ名前ですが、奇穴としては膝の外側より下の位置を指します。「胆囊」「膽囊」という表記でも見つけられます。",
+    "historyUrl": "https://www.ntcamsac.ac.cn/upload/std_info/202306192147233032.pdf#page=11",
+    "historyLabel": "中国国家規格 GB/T 40997—2021（名称・付録C）",
+    "aliases": [
+      "膽囊",
+      "胆囊",
+      "胆囊穴"
+    ]
+  },
+  {
+    "code": "EX-LE7",
+    "name": "闌尾",
+    "kana": "らんび",
+    "pinyin": "Lánwěi",
+    "location": "すねの前外側、膝蓋靱帯外側のくぼみから下に5寸。脛骨の前縁から外へ中指1本分の場所です。",
+    "landmark": "すねの正面を縦に走る骨の縁が、左右の位置を決める目印です。高さは上巨虚（ST37）より1寸上です。",
+    "distinguish": "足三里（ST36）と上巨虚の間で、上巨虚に近い側が闌尾です。腓骨頭を基準にする胆嚢（EX-LE6）とは、位置を測り始める場所が違います。",
+    "caution": "「闌尾」は虫垂を指す言葉ですが、ツボの位置は腹部ではありません。脚の圧痛の有無で虫垂炎を判断しないでください。",
+    "sourceUrl": "https://www.ntcamsac.ac.cn/upload/std_info/202306192147233032.pdf#page=11",
+    "sourceLabel": "GB/T 40997—2021『经外奇穴名称与定位』7.6.6",
+    "history": "「闌尾」は虫垂を指す言葉でもあります。奇穴として検索するときは「闌尾 EX-LE7」と添えると区別できます。",
+    "historyUrl": "https://www.ntcamsac.ac.cn/upload/std_info/202306192147233032.pdf#page=11",
+    "historyLabel": "中国国家規格 GB/T 40997—2021（名称・付録C）",
+    "aliases": [
+      "阑尾",
+      "闌尾穴"
+    ]
+  },
+  {
+    "code": "EX-LE8",
+    "name": "内踝尖",
+    "kana": "ないかせん",
+    "pinyin": "Nèihuáijiān",
+    "location": "足首の内側、内くるぶし（内果）が最も出っ張っているところです。",
+    "landmark": "足の親指と同じ側にある、すねの骨（脛骨）の下端のふくらみが目印です。",
+    "distinguish": "内踝尖は骨の出っ張りそのもの。照海（KI6）はその下のくぼみ、太谿（KI3）は内くるぶしとアキレス腱の間です。",
+    "caution": "「尖」は床に最も近い下端ではなく、内側に最も張り出した点を指します。腫れて輪郭が分からないときは探って確かめないでください。",
+    "sourceUrl": "https://www.ntcamsac.ac.cn/upload/std_info/202306192147233032.pdf#page=11",
+    "sourceLabel": "GB/T 40997—2021『经外奇穴名称与定位』7.6.7",
+    "history": "解剖学で「内果」と呼ばれる内くるぶしが目印です。「尖」はくるぶしの出っ張りを指します。",
+    "historyUrl": "https://www.ntcamsac.ac.cn/upload/std_info/202306192147233032.pdf#page=11",
+    "historyLabel": "中国国家規格 GB/T 40997—2021（名称・付録C）",
+    "aliases": [
+      "內踝尖"
+    ]
+  },
+  {
+    "code": "EX-LE9",
+    "name": "外踝尖",
+    "kana": "がいかせん",
+    "pinyin": "Wàihuáijiān",
+    "location": "足首の外側、外くるぶし（外果）が最も出っ張っているところです。",
+    "landmark": "足の小指と同じ側にある、腓骨の下端のふくらみが目印です。足首を外側から見た図で位置を確認できます。",
+    "distinguish": "外踝尖は骨の上、申脈（BL62）はその下のくぼみ、崑崙（BL60）は外くるぶしとアキレス腱の間です。",
+    "caution": "外くるぶしの下縁とは区別します。足をひねった後に痛みや腫れがあるときは、強く押して位置を探さないでください。",
+    "sourceUrl": "https://www.ntcamsac.ac.cn/upload/std_info/202306192147233032.pdf#page=11",
+    "sourceLabel": "GB/T 40997—2021『经外奇穴名称与定位』7.6.8",
+    "history": "解剖学で「外果」と呼ばれる外くるぶしが目印です。「内踝尖」とは足首の反対側を表します。",
+    "historyUrl": "https://www.ntcamsac.ac.cn/upload/std_info/202306192147233032.pdf#page=11",
+    "historyLabel": "中国国家規格 GB/T 40997—2021（名称・付録C）",
+    "aliases": []
+  },
+  {
+    "code": "EX-LE10",
+    "name": "八風",
+    "kana": "はちふう",
+    "pinyin": "Bāfēng",
+    "location": "足の甲で、隣り合う足指の間にある水かきの付け根。片足に4か所、両足で8か所です。",
+    "landmark": "親指と第2趾の間から小指側へ順に見ます。足の甲側と足裏側の皮膚の境目を赤白肉際と呼びます。",
+    "distinguish": "第1・2趾間は行間（LR2）、第2・3趾間は内庭（ST44）、第4・5趾間は侠渓（GB43）と重なります。第3・4趾間も八風の一つです。",
+    "caution": "「八衝」と記す古い資料もあります。足指の先にある気端（EX-LE12）とは、目印も点の数も異なります。",
+    "sourceUrl": "https://www.ntcamsac.ac.cn/upload/std_info/202306192147233032.pdf#page=11",
+    "sourceLabel": "GB/T 40997—2021『经外奇穴名称与定位』7.6.9・付録C 表C.1",
+    "history": "足の指の間が片足に四つ、左右で八つあることに対応した名前です。位置の根拠には中国規格を採用しています。",
+    "historyUrl": "https://www.ntcamsac.ac.cn/upload/std_info/202306192147233032.pdf#page=11",
+    "historyLabel": "中国国家規格 GB/T 40997—2021（名称・付録C）",
+    "aliases": [
+      "八衝"
+    ]
+  },
+  {
+    "code": "EX-LE11",
+    "name": "独陰",
+    "kana": "どくいん",
+    "pinyin": "Dúyīn",
+    "location": "足の第2趾の裏側。爪に近いほうの趾節間関節にできる横じわの中央です。",
+    "landmark": "親指の隣の指を足裏から見ます。指の付け根のしわではなく、指先に近い関節（遠位趾節間関節）が目印です。",
+    "distinguish": "独陰は指の裏のしわ、気端（EX-LE12）は指先の中央。八風（EX-LE10）は足の甲側の指と指の間です。",
+    "caution": "古い資料では小指の先の記載と混同された例があります。ここでは中国規格が示す第2趾の位置を採用します。",
+    "sourceUrl": "https://www.ntcamsac.ac.cn/upload/std_info/202306192147233032.pdf#page=12",
+    "sourceLabel": "GB/T 40997—2021『经外奇穴名称与定位』7.6.11・付録C 表C.1",
+    "history": "同じ足指でも、独陰は第2趾の裏のしわにある一点です。中国規格では複数の趾先をまとめる気端とは別項目です。",
+    "historyUrl": "https://www.ntcamsac.ac.cn/upload/std_info/202306192147233032.pdf#page=12",
+    "historyLabel": "中国国家規格 GB/T 40997—2021（名称・付録C）",
+    "aliases": [
+      "獨陰",
+      "独阴"
+    ]
+  },
+  {
+    "code": "EX-LE12",
+    "name": "気端",
+    "kana": "きたん",
+    "pinyin": "Qìduān",
+    "location": "足の指先の中央に1か所ずつ。片足で5か所、両足で10か所をまとめた呼び名です。",
+    "landmark": "目印は爪の付け根ではなく、先端の伸びる側の縁（自由縁）です。規格ではここから0.1指寸と記します。",
+    "distinguish": "気端は足指の先で、八風（EX-LE10）は足指の間。手の指先にある十宣（EX-UE11）とも部位で区別します。",
+    "caution": "0.1指寸は爪の縁と位置の関係を表すための目安です。爪の脇や角ではなく、指先の中央であることに注目します。",
+    "sourceUrl": "https://www.ntcamsac.ac.cn/upload/std_info/202306192147233032.pdf#page=12",
+    "sourceLabel": "GB/T 40997—2021『经外奇穴名称与定位』7.6.12",
+    "history": "原文では「氣端」。各趾の先にある点を一つの名前でまとめます。表記が違っても、ここでは同じ奇穴を指します。",
+    "historyUrl": "https://www.ntcamsac.ac.cn/upload/std_info/202306192147233032.pdf#page=12",
+    "historyLabel": "中国国家規格 GB/T 40997—2021（名称・付録C）",
+    "aliases": [
+      "氣端",
+      "气端"
+    ]
+  }
+]

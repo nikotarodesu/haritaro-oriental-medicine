@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 292 242" width="292" height="242" role="img" aria-labelledby="title desc">
+<title id="title">外踝尖（EX-LE9）の位置</title><desc id="desc">外踝尖（EX-LE9）の位置図。足首の外側・左がつま先。 足首の外側、外くるぶし（外果）が最も出っ張っているところです。</desc>
+<rect width="292" height="242" fill="#fffcf6"/>
+<path d="M156 20 Q168 65 163 100 Q153 127 118 149 C93 165 67 163 50 175 Q40 185 52 189 Q72 199 106 192 Q147 183 179 195 C210 203 242 195 239 170 Q238 155 229 144 Q222 121 224 99 Q225 62 234 20" fill="#ead1bc" stroke="#8c6652" stroke-width="1.7"/>
+<path d="M188 118 C193 111 206 111 209 124 Q210 143 198 145 Q185 143 188 118 M198 145 Q191 159 175 166 Q144 172 119 172 M212 23 Q205 80 217 108 M152 120 Q135 146 83 166 M45 182 Q60 176 69 181 Q80 174 90 177 M94 188 Q134 177 166 184 M113 169 Q103 179 104 187" fill="none" stroke="#8c6652" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"/>
+
+<circle cx="198" cy="128" r="7.7" fill="#fff8f1"/><circle data-extra-point-marker="" cx="198" cy="128" r="4.2" fill="#9e4b20" stroke="#763312"/>
+<text x="146" y="234" text-anchor="middle" fill="#3f322a" font-family="sans-serif" font-size="15" font-weight="600">外踝尖 · EX-LE9</text>
+</svg>
