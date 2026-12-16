@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import { ArrowRight, BookOpen, GitCompareArrows, GraduationCap, Info, NotebookPen, ShieldCheck, Wrench } from 'lucide-react';
+import { ArrowRight, BookOpen, Gamepad2, GitCompareArrows, GraduationCap, Info, NotebookPen, ShieldCheck, Wrench } from 'lucide-react';
 import { PAGE_REVISIONS } from '@/config/contentUpdates';
 import { ALL_NAV_ITEMS } from '@/config/navigationItems';
 import { KNEE_RESEARCH_HREF, PATTERN_AGREEMENT_HREF } from '@/config/acupunctureLearning';
@@ -45,6 +45,7 @@ const caseCatalog = { ...ALL_NAV_ITEMS.cases, label: `全${CASE_STUDY_DESCRIPTOR
 const exercises = [
   { ...ALL_NAV_ITEMS.simulator, label: '弁証（所見から見立てる）', description: '3つの模擬症例を6段階で検討します。条件を変え、見立てを見直します。' },
   { ...ALL_NAV_ITEMS.haiketsu, label: '配穴を練習する', description: 'ツボを組み合わせ、選んだ理由を書きます。' },
+  { href: '/clinical/simulation', label: '臨床シミュレーション（ゲーム）', description: '架空の患者を問診・四診・証立て・施術まで通して診る物語形式の学習ゲームです。進行はこの端末に保存されます。', icon: Gamepad2 },
 ];
 
 const headacheCourseIntroHref = '/curriculum/lecture-practice-1';

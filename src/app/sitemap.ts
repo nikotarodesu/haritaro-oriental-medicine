@@ -207,6 +207,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...SYMPTOMS.map(guide => ({ url: `${baseUrl}${symptomGuidePath(guide)}`, lastModified: new Date(SYMPTOM_GUIDES_REVISED_AT) })),
     ...CLINICAL_COMPLAINTS.map(item => ({ url: `${baseUrl}/clinical/symptoms/${item.slug}`, lastModified: new Date('2026-10-04') })),
     { url: `${baseUrl}/clinical/records`, lastModified: new Date(PAGE_REVISIONS['/clinical/records'] ?? '2026-12-09') },
+    { url: `${baseUrl}/clinical/simulation`, lastModified: new Date(PAGE_REVISIONS['/clinical/simulation'] ?? '2026-12-16') },
     { url: `${baseUrl}/diagnosis/guide`, lastModified: new Date(PAGE_REVISIONS['/diagnosis/guide'] ?? '2026-12-09') },
     ...YOSEI_GUIDES.map(guide => ({ url: `${baseUrl}/diagnosis/guide/${guide.slug}`, lastModified: new Date(PAGE_REVISIONS[`/diagnosis/guide/${guide.slug}`] ?? '2026-12-09') })),
     { url: `${baseUrl}/glossary`, lastModified: new Date(SITE_REVISED_AT) },
