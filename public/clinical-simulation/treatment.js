@@ -184,11 +184,19 @@ export function mapPages(points) {
   return Array.from({length:count}, (_,i)=>sorted.slice(i*size,(i+1)*size));
 }
 
-export function PointMap({ game }) {
-  const [pages, setPages] = useState({front:0,back:0});
-  const visible = available(game).filter(point => point.view === game.view)
+function pagesForSide(game, view) {
+  const visible = available(game).filter(point => point.view === view)
     .map(point => portraitPoint(point, game.caseDef.figure));
-  const sections = mapPages(visible);
+  return mapPages(visible);
+}
+
+export function pageForPoint(game, point) {
+  return Math.max(0, pagesForSide(game, point.view).findIndex(page => page.some(p => p.name === point.name)));
+}
+
+export function PointMap({ game }) {
+  const { pages, setPages } = game;
+  const sections = pagesForSide(game, game.view);
   const current = pages[game.view] ?? 0;
   const advance = () => {
     playSelect();
@@ -202,7 +210,7 @@ export function PointMap({ game }) {
         type: "button", onClick: () => { game.setView(view); playSelect(); },
         "aria-pressed": game.view === view, "aria-label": sideName(view) + "を見る", children: sideName(view),
       }, view))),
-    el("div", "map-window", visible.length ? jsx(MapSurface, { game, points: sections[current] }, game.view+current) :
+    el("div", "map-window", sections[current].length ? jsx(MapSurface, { game, points: sections[current] }, game.view+current) :
       el("p","map-empty","この面には候補がありません。反対側を見よう。")));
 }
 
@@ -235,6 +243,12 @@ export function PointPlan({ game }) {
     })),
     school && el("p","art-hint",school.name,"・",school.art,"　",ready?"◆ 発動可能":school.rule),
     el("p", "plan-help", game.chosen.length ? "選んだ枠で方法・順番を変更、取り消し" : "図か下の一覧から3〜5点。枠をタップで編集。"),
+    game.tutorial && el("details", "pattern-guide",
+      el("summary", "", "院長のヒント　最初の3点"),
+      el("p", "", "この練習で高得点を狙える組み合わせだよ。背面にも注目！"),
+      choices.filter(p => p.effectiveness === 3).map(p =>
+        el("p", "", game.chosen.includes(p.name) ? "✓ " : "◇ ", sideName(p.view), "　", el("b", "", p.name),
+          p.method === "either" ? "鍼・灸どちらでも" : methodName(p.method)))),
     game.caseDef.companion && el("div", "pair-flow", ["main", "support"].map((role, i) =>
       el("span", role, game.chosen.some(name => find(game, name).role === role) ? "◆ " : "◇ ",
         i ? "兼証 " + game.caseDef.companion : "主証 " + game.accepted))),

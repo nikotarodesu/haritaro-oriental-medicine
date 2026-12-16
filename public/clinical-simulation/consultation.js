@@ -2,7 +2,7 @@
 import { useQueryClient, useEffect, useState, useRef, messageId, maxSpirit, skillLevel, skillBranch, reputationFor, hasSubstituted, shortLabel, skills, store, interludes, unlocked, pointScore, orderScore, adjustmentBonus, confidenceBonus, useMutation, levelFor, markSubstitution, actionCost, examCost, minimumSpirit, playLow, vibrate, playMiss, playClue, playSelect, playBonus, examKind, visualClues, playOpen, patternBase, playCorrect, playBell, stages, jsxs, jsx, Skills, Hearts, Toggle, Spirit, Scene, Portrait, Fragment, shorten, areaOf, director } from "./engine.js";
 import { MusicSwitch, useMusic } from "./music.js";
 import { Interview, FollowupChance, Candidates, Evidence } from "./commands.js";
-import { PointMap, PointPlan, MethodPicker, TreatmentShow, Adjustment, changeOrder } from "./treatment.js";
+import { PointMap, PointPlan, MethodPicker, TreatmentShow, Adjustment, changeOrder, pageForPoint } from "./treatment.js";
 import { CutIn, Intro } from "./interlude.js";
 import { Pulse, Tongue, Abdomen, Inspection, ExamIcon } from "./exams.js";
 import { Report } from "./report.js";
@@ -85,6 +85,7 @@ function useConsultation({
   const [pendingPoint, setPendingPoint] = useState(null);
   const [treating, setTreating] = useState(false);
   const [view, setView] = useState("front");
+  const [pages, setPages] = useState({ front: 0, back: 0 });
   const [nearby, setNearby] = useState([]);
   const [toast, notify] = useState(null);
   const toastKey = toast?.key ?? null;
@@ -482,11 +483,10 @@ function useConsultation({
   const patientSays = c => say("patient", c);
   const guide = c => say("director", c);
   const advice = {
-    interview: "まずは、患者さんがどんなときに困っているか聞いてみよう。",
+    interview: "まずは「疲れの様子」を聞こう。気になる反応が出たら、深掘りもできるよ。",
     exam: "問診で気になったことを、観察で確かめよう。",
     pattern: caseDef.companion ? "主訴と、背景にあるもう一つの訴え。別々の根拠を選んでみよう。"
-      : "どの所見が決め手かな。根拠を2つ以上選んでみよう。",
-    treatment: "見立てに合わせて、ツボを3〜5点選んでみよう。"
+      : "「証」は体の状態を表すよ。「証の手引き」で比べて、証を1つ、根拠を2つ選ぼう。"
   };
   const guidedRef = useRef(new Set());
   useEffect(() => {
@@ -869,6 +869,8 @@ function useConsultation({
     if (treating || !unlocked(point.name, level)) return;
     if (chosen.length >= 5 && !chosen.includes(point.name)) return;
     setView(point.view);
+    const page = pageForPoint({ caseDef, level }, point);
+    setPages(previous => ({ ...previous, [point.view]: page }));
     setNearby(adjacent);
     setPendingPoint(point.name);
     vibrate(10);
@@ -1035,7 +1037,7 @@ function useConsultation({
     readChart, startInterview,
     setCelebration, setAfterLevel, onTutorialComplete, onStoryAdvance,
     onExit, onReplay, onNext, setPhase, setConfirmLeave, onToggleMute, onToggleVibe,
-    setView, setFolded, setPrediction, setConfidence, setHypothesis, setShowMap,
+    setView, pages, setPages, setFolded, setPrediction, setConfidence, setHypothesis, setShowMap,
     setEvidence, setConfirmed, setConfirmation, setGaveUp, setPendingPoint, setRecordTab,
     setRecordOpen, setDetail,
   };

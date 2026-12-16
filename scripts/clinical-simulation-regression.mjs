@@ -3,7 +3,7 @@ import { readFileSync } from "node:fs";
 import { cases, days, store, storyFor, tutorialCase, unlocked, pointScore, pulseFor, pulseBand, visualClues } from "../public/clinical-simulation/engine.js";
 import { samplePulse, depths, cameraStops } from "../public/clinical-simulation/exams.js";
 import { scoreSteps } from "../public/clinical-simulation/report.js";
-import { changeOrder, mapLayout, portraitPoint, regionFor, mapPages } from "../public/clinical-simulation/treatment.js";
+import { changeOrder, mapLayout, portraitPoint, regionFor, mapPages, pageForPoint } from "../public/clinical-simulation/treatment.js";
 import { trainingFor, paths, train, prepare, technique, schools, rewardMastery } from "../public/clinical-simulation/mastery.mjs";
 import "../public/clinical-simulation/academy.js";
 import { points as catalog, unlockedCount, skillList } from "../public/clinical-simulation/engine.js";
@@ -27,6 +27,10 @@ const values = new Map([[key, JSON.stringify({ nextResultId: 6, caseResults: [],
 const storage = { getItem: name => values.get(name) ?? null, setItem: (name, value) => values.set(name, value) };
 Object.defineProperty(globalThis, "localStorage", { value: storage, configurable: true });
 const lookup = (mode, day) => encounterFor(mode, storyFor(day), cases, tutorialCase);
+const firstLesson = lookup("tutorial", 1).active;
+assert.equal(firstLesson.decisiveNeed, 1);
+assert.ok(firstLesson.decisiveIds.includes(firstLesson.questions[0].id));
+assert.equal(firstLesson.points.filter(p => p.effectiveness === 3 && unlocked(p.name, 1)).length, 3);
 
 const plan = ["足三里", "気海", "脾兪"];
 assert.deepEqual(changeOrder(plan, "気海", -1), ["気海", "足三里", "脾兪"]);
@@ -193,6 +197,7 @@ for (const caseDef of [tutorialCase, ...cases, ...plans]) {
       const visible = caseDef.points.filter(p => p.view === side && unlocked(p.name, level))
         .map(p => portraitPoint(p, caseDef.figure));
       const pages = mapPages(visible);
+      for (const point of visible) assert.ok(pages[pageForPoint({ caseDef, level }, point)].includes(point));
       assert.ok(pages.every(page=>page.length<=6));
       assert.deepEqual(new Set(pages.flat()),new Set(visible));
       for (const [width, height] of [[284, Math.max(154, 46 * Math.ceil(visible.length / 2) + 4)], [480, 610]]) {

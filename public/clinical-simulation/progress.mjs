@@ -93,6 +93,11 @@ export function encounterFor(mode, day, cases, tutorialCase) {
   const tutorial = mode === "tutorial";
   const storyMode = mode === "story" ? day : null;
   const id = storyMode?.caseId ?? mode;
-  const active = tutorial || id === tutorialCase.id ? tutorialCase : cases.find(item => item.id === id);
+  // The first exercise teaches evidence, before hidden clues become a goal.
+  const active = tutorial || id === tutorialCase.id ? {
+    ...tutorialCase,
+    decisiveIds: [...tutorialCase.questions, ...tutorialCase.exams]
+      .filter(item => item.relevance === "key").map(item => item.id),
+  } : cases.find(item => item.id === id);
   return { active, tutorial, storyMode };
 }

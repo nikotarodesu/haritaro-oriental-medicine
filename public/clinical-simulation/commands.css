@@ -132,8 +132,7 @@
   .choices .hypothesis { margin: .1rem 0; }
   .choices:has(.candidates) .instructions { margin-bottom: .3rem; }
   .choices:has(.candidates) .instructions:has([aria-expanded=false]) { float: right; }
-  .choices:has(.candidates) .hypothesis { clear: none; padding-inline: .45rem; }
-  .choices:has(.candidates) .hypothesis[open] { clear: both; }
+  .choices:has(.candidates) .hypothesis { clear: both; padding-inline: .45rem; }
 }
 @media (max-width: 24rem) {
   .consultation .clinic-status { gap: .14rem; }

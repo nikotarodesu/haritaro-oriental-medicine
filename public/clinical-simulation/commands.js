@@ -121,7 +121,7 @@ const basics = {
 };
 
 export function Candidates({ game }) {
-  const keyClues = [...game.collected, ...game.followupClues].filter(item => !item.locked && item.relevance === "key");
+  const keyClues = game.clues.filter(item => item.relevance === "key");
   const hidden = game.caseDef.visit?.rules.blind;
   const paired = !!game.caseDef.companion;
   return el("section", "candidates",
@@ -131,7 +131,7 @@ export function Candidates({ game }) {
     el("div", "pattern-cards", game.caseDef.patternOptions.map((name, i) => {
       const wrong = game.wrong.includes(name);
       const marked = game.candidate === name ? (paired ? "主証" : "選択中") : game.slots.other === name ? "兼証" : "";
-      const count = Math.min(3, keyClues.filter(item => game.supports(item).includes(name)).length);
+      const count = Math.min(3, keyClues.filter(item => item.supports.includes(name)).length);
       return jsx("button", {
         type: "button", "aria-pressed": !!marked, "data-support": marked === "兼証", disabled: wrong || !!game.accepted,
         "aria-label": name + (hidden ? "" : " 合うカルテ所見 " + count + " 件") + (wrong ? " 違った" : ""),
@@ -145,11 +145,12 @@ export function Candidates({ game }) {
       }, name);
     })),
     el("p", "match-legend", hidden ? "上級課題　所見の数は非表示。重なりマップで比べよう。" : "◆ は候補を支える主な所見の数（最大3件）"),
-    game.caseDef.visit && el("details", "pattern-guide",
+    (game.caseDef.visit || game.tutorial) && el("details", "pattern-guide",
       el("summary", "", "証の手引き　候補を見比べる"),
       game.caseDef.patternOptions.map(name => el("p", "", el("b", "", name), profiles[name]?.contrast ?? basics[name]))),
-    game.caseDef.visit && el("p", "decisive-line", "決め手　", game.decisiveCount, " / ", game.required, "件",
-      game.decisiveCount >= game.required ? "　✓ 達成" : game.caseDef.strictDecisive ? "　不足すると再挑戦。カルテも確認！" : "　不足時は証立て上限25点"));
+    el("p", "decisive-line", "決め手　", game.decisiveCount, " / ", game.required, "件",
+      game.decisiveCount >= game.required ? "　✓ 達成" : game.tutorial ? "　問診で「疲れの様子」を聞こう（不足時は上限25点）"
+        : game.caseDef.strictDecisive ? "　不足すると再挑戦。カルテも確認！" : "　不足時は証立て上限25点"));
 }
 
 export function Evidence({ game }) {
