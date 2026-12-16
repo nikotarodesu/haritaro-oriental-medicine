@@ -71,10 +71,10 @@ export default function HomePage() {
   return (
     <HomeEntryNavigation>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: collectionPageJsonLd("/", HOME_HEADING, PLATFORM_DESCRIPTION, "目的から探す", Object.values(SERIES)) }} />
-      <h1 className="sr-only">{HOME_HEADING}</h1>
       <div className="cover-spread">
         <div className="platform-container cover">
           <div className="cover-copy">
+            <h1 className="sr-only md:not-sr-only cover-site-heading">{HOME_HEADING}</h1>
             <fieldset className="cover-modes">
               <legend className="sr-only">目的から探す</legend>
               {modes.map(({ label, icon: Icon }, i) => (
@@ -85,7 +85,7 @@ export default function HomePage() {
               ))}
             </fieldset>
             <section className="cover-action cover-find" aria-labelledby="find-title">
-              <h2 id="find-title">ツボの位置を、<br />図で確かめる。</h2>
+              <h2 id="find-title"><span className="cover-headline-compact">ツボを図で探す</span><span className="cover-headline-wide">ツボの位置を、<br />図で確かめる。</span></h2>
               <PlatformSearchForm label="ツボ・症状・東洋医学の用語を探す" placeholder="合谷、肩こり、陰陽など" />
               <div className="cover-direct">
                 <Link className="cover-row" href="/tsubo" data-analytics-action="home_atlas">人体図から探す<ArrowRight aria-hidden="true" /></Link>
@@ -98,15 +98,15 @@ export default function HomePage() {
               </nav>
             </section>
             <section className="cover-action cover-study" aria-labelledby="study-title">
-              <h2 id="study-title">東洋医学を、<br />基礎から学ぶ。</h2>
+              <h2 id="study-title"><span className="cover-headline-compact">東洋医学を学ぶ</span><span className="cover-headline-wide">東洋医学を、<br />基礎から学ぶ。</span></h2>
               <PublicReadingStart firstHref={readingUnits[0].href} className="reading-start" />
               <Link className="cover-row" href="/learn" data-analytics-action="home_reading">講義・演習・ミニケースの一覧<ArrowRight aria-hidden="true" /></Link>
               <Link className="cover-row" href="/learn/essentials">図で要点を振り返る<ArrowRight aria-hidden="true" /></Link>
             </section>
             <section className="cover-action cover-practice" aria-labelledby="practice-title">
-              <h2 id="practice-title">症例をもとに、<br />見立てを練習。</h2>
-              <Link href="/clinical" className="reading-start" data-analytics-action="home_clinical"><strong>臨床演習を始める</strong><ArrowRight aria-hidden="true" /></Link>
-              <Link className="cover-row" href="/clinical/simulation">臨床シミュレーションで遊ぶ<ArrowRight aria-hidden="true" /></Link>
+              <h2 id="practice-title"><span className="cover-headline-compact">症例で見立てを練習</span><span className="cover-headline-wide">症例をもとに、<br />見立てを練習。</span></h2>
+              <Link href="/clinical" className="reading-start" data-analytics-action="home_clinical"><strong>臨床演習の一覧を見る</strong><ArrowRight aria-hidden="true" /></Link>
+              <Link className="cover-row" href="/clinical/simulation">ゲームで問診・見立てを練習<ArrowRight aria-hidden="true" /></Link>
               <Link className="cover-row" href="/cases#case-catalog">模擬症例を選ぶ<ArrowRight aria-hidden="true" /></Link>
               <Link className="cover-row" href="/tsubo/practice">ツボの位置を復習する<ArrowRight aria-hidden="true" /></Link>
             </section>

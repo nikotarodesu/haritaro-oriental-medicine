@@ -48,7 +48,10 @@ assert(home.includes('href="/learn#mini-case-topics"') && home.includes('解答�
 assert(!/<details[^>]*\bopen\b/.test(home));
 assert.match(home, /aria-label="気になる症状から探す"[^>]*>.*?href="\/symptoms\/headache-stiff-neck"/);
 assert.doesNotMatch(home, />\s*知\s*</);
-assert.match(home, /<h1[^>]*>東洋医学を学ぶ<\/h1>/);
+assert.match(home, /<h1 class="sr-only md:not-sr-only cover-site-heading">東洋医学を学ぶ<\/h1>/);
+for (const heading of ['ツボを図で探す', '東洋医学を学ぶ', '症例で見立てを練習']) assert(home.includes(`<span class="cover-headline-compact">${heading}</span>`));
+assert.match(home, /href="\/clinical"[^>]*><strong>臨床演習の一覧を見る<\/strong>/);
+assert.match(home, /href="\/clinical\/simulation"[^>]*>ゲームで問診・見立てを練習/);
 assert(home.includes('href="/learn/acupuncture"'), 'The acupuncture guide remains available from home');
 assert(home.indexOf('role="search"') < home.indexOf('href="/symptoms/headache-stiff-neck"'));
 assert(home.indexOf('href="/symptoms/headache-stiff-neck"') < home.indexOf('class="platform-series-grid"'), 'The general guide follows search and precedes the learning paths');
