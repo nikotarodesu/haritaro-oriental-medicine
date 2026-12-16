@@ -9,7 +9,7 @@ import { CASE_STUDY_DESCRIPTORS } from '@/data/cases/caseStudyCatalog';
 import CaseStudyResume from '@/components/cases/CaseStudyResume';
 import { ClinicalCheckArtwork } from '@/components/clinical/ClinicalArtwork';
 import ClinicalDashboard from '@/components/clinical/ClinicalDashboard';
-import styles from '@/components/clinical/ClinicalPractice.module.css';
+import CaseNotebook from './CaseNotebook';
 import LearningCredits from '@/components/common/LearningCredits';
 import PublicLectureIndex from '@/components/curriculum/PublicLectureIndex';
 
@@ -87,15 +87,18 @@ export default function ClinicalLandingPage() {
   const firstCase = CASE_STUDY_DESCRIPTORS[0];
   const firstCaseHref = firstCase ? `/cases/${firstCase.id}` : undefined;
   return (
-    <div className={`clinical-page clinical-page--focused ${styles.landing}`}>
+    <div className="clinical-page clinical-page--focused">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema).replace(/</g, '\\u003c') }} />
-      <header className={styles.hero}>
-        <div>
-          <span className={styles.heroKicker}>臨床演習 · 鍼灸学生・鍼灸師向け</span>
+      <header className="case-intro">
+        <div className="case-heading">
+          <span className="case-audience">臨床演習 · 鍼灸学生・鍼灸師向け</span>
           <h1 id="clinical-series-heading">症例で練習する</h1>
+        </div>
+        <CaseNotebook />
+        <div className="case-summary">
           <p>登録なしで架空の症例を読み、所見から見立てとツボの組み合わせを考えます。</p>
-          <div className={`${styles.caseActions} print:hidden`}>
-            <CaseStudyResume studies={CASE_STUDY_DESCRIPTORS} className="w-full" fallback={firstCaseHref && (
+          <div className="case-start print:hidden">
+            <CaseStudyResume studies={CASE_STUDY_DESCRIPTORS} className="case-resume" fallback={firstCaseHref && (
               <Link href={firstCaseHref} className="page-primary-action">
                 頭痛の1例で練習する<ArrowRight size={16} aria-hidden="true" />
               </Link>
@@ -108,21 +111,21 @@ export default function ClinicalLandingPage() {
         </div>
       </header>
 
-      <section id="headache-course" className={styles.caseCourse} aria-labelledby="headache-course-heading">
-        <div className={styles.caseCourseIntro}>
+      <section id="headache-course" className="case-course" aria-labelledby="headache-course-heading">
+        <div className="case-guide">
           <div>
-            <h2 id="headache-course-heading" className={styles.sectionTitle}>頭痛の別症例を7日後まで追う連続演習</h2>
+            <h2 id="headache-course-heading" className="clinical-title">頭痛の別症例を7日後まで追う連続演習</h2>
             <p>夕方の頭痛で仕事や家事に支障がある人の事例です。初回相談から7日後まで6段階の記録を読み、痛みと普段の生活の変化を比べます。</p>
           </div>
-          <Link href={headacheCourseIntroHref} className="page-secondary-action">
+          <Link href={headacheCourseIntroHref} className="case-guide-link">
             連続演習の進め方を読む<ArrowRight size={16} aria-hidden="true" />
           </Link>
         </div>
-        <ol className={styles.caseCourseStages} role="list">
+        <ol className="case-stages" role="list">
           {headacheCourseStages.map(({ href, label }, index) => (
             <li key={href}>
-              <Link href={href} prefetch={false} className={styles.caseCourseStage} aria-label={`第${index + 1}段階：${label}`}>
-                <span className={styles.caseCourseNumber} aria-hidden="true">{index + 1}</span>
+              <Link href={href} prefetch={false} className="case-stage" aria-label={`第${index + 1}段階：${label}`}>
+                <span className="case-number" aria-hidden="true">{String(index + 1).padStart(2, '0')}</span>
                 <span>{label}</span>
                 <ArrowRight aria-hidden="true" />
               </Link>
@@ -131,86 +134,88 @@ export default function ClinicalLandingPage() {
         </ol>
       </section>
 
-      <section id="tools" tabIndex={-1} className={styles.section} aria-labelledby="clinical-practice-heading">
-        <h2 id="clinical-practice-heading" className={styles.sectionTitle}>弁証・配穴の演習</h2>
-        <ul className={styles.exerciseGrid}>
+      <section id="tools" tabIndex={-1} className="clinical-directory" aria-labelledby="clinical-practice-heading">
+        <h2 id="clinical-practice-heading" className="clinical-title">弁証・配穴の演習</h2>
+        <ul className="clinical-list">
           {exercises.map(({ icon: Icon, ...tool }) => (
             <li key={tool.href}>
-              <Link href={tool.href} className={styles.exerciseCard}>
-                <span className={styles.exerciseIcon}><Icon aria-hidden="true" /></span>
-                <div className={styles.cardCopy}>
+              <Link href={tool.href} className="clinical-choice">
+                <span className="clinical-symbol"><Icon aria-hidden="true" /></span>
+                <div className="clinical-copy">
                   <h3>{tool.label}</h3>
                   <p>{tool.description}</p>
                 </div>
-                <ArrowRight className={styles.cardArrow} aria-hidden="true" />
+                <ArrowRight className="clinical-arrow" aria-hidden="true" />
               </Link>
             </li>
           ))}
         </ul>
       </section>
 
-      <section id="quick-checks" tabIndex={-1} className={styles.section} aria-labelledby="clinical-checks-heading">
-        <h2 id="clinical-checks-heading" className={styles.sectionTitle}>生活・体調のチェック</h2>
-        <p className={styles.checkNote}>
+      <section id="quick-checks" tabIndex={-1} className="clinical-directory" aria-labelledby="clinical-checks-heading">
+        <h2 id="clinical-checks-heading" className="clinical-title">生活・体調のチェック</h2>
+        <p className="clinical-scope">
           <Info aria-hidden="true" />
           <span>チェック結果は東洋医学を学ぶための目安です。病気の診断や施術の判断には使えません。</span>
         </p>
-        <ul className={styles.checkGrid}>
+        <ul className="clinical-list">
           {checks.map(check => (
             <li key={check.kind}>
-              <Link href={check.href} className={styles.checkCard} data-kind={check.kind}>
-                <div className={styles.cardCopy}>
+              <Link href={check.href} className="clinical-choice" data-kind={check.kind}>
+                <div className="clinical-copy">
                   <h3>{check.label}</h3>
                   <p>{check.description}</p>
                 </div>
-                <ClinicalCheckArtwork kind={check.kind} className={styles.checkArtwork} />
+                <ClinicalCheckArtwork kind={check.kind} className="clinical-drawing" />
               </Link>
             </li>
           ))}
         </ul>
       </section>
 
-      <section id="toolbox" tabIndex={-1} className={styles.section} aria-labelledby="clinical-toolbox-heading">
-        <h2 id="clinical-toolbox-heading" className={styles.sectionTitle}>鍼灸用品レビュー</h2>
-        <ul className={styles.exerciseGrid}>
-          <li>
-            <Link href="/tools" className={styles.exerciseCard}>
-              <span className={styles.exerciseIcon}><Wrench aria-hidden="true" /></span>
-              <div className={styles.cardCopy}>
-                <h3>実際に買って使った道具の記録</h3>
-                <p>鍼・灸・機器など20点について、良かった点と気になった点、今も使っているかどうかを書いています。</p>
-              </div>
-              <ArrowRight className={styles.cardArrow} aria-hidden="true" />
-            </Link>
-          </li>
-        </ul>
-      </section>
+      <div className="clinical-notes-pair">
+        <section id="toolbox" tabIndex={-1} className="clinical-directory" aria-labelledby="clinical-toolbox-heading">
+          <h2 id="clinical-toolbox-heading" className="clinical-title">鍼灸用品レビュー</h2>
+          <ul className="clinical-list">
+            <li>
+              <Link href="/tools" className="clinical-choice">
+                <span className="clinical-symbol"><Wrench aria-hidden="true" /></span>
+                <div className="clinical-copy">
+                  <h3>実際に買って使った道具の記録</h3>
+                  <p>鍼・灸・機器など20点について、良かった点と気になった点、今も使っているかどうかを書いています。</p>
+                </div>
+                <ArrowRight className="clinical-arrow" aria-hidden="true" />
+              </Link>
+            </li>
+          </ul>
+        </section>
 
-      <section id="records" tabIndex={-1} className={styles.section} aria-labelledby="clinical-records-heading">
-        <h2 id="clinical-records-heading" className={styles.sectionTitle}>鍼灸のカルテ（施術録）の書き方</h2>
-        <ul className={styles.exerciseGrid}>
-          <li>
-            <Link href="/clinical/records" className={styles.exerciseCard}>
-              <span className={styles.exerciseIcon}><NotebookPen aria-hidden="true" /></span>
-              <div className={styles.cardCopy}>
-                <h3>項目の型と、処方の記法</h3>
-                <p>書く項目をSOAPで分け、施術内容は順序と記号で短く残します。頭痛の記録例で、混ぜて書いた例との違いを確認できます。</p>
-              </div>
-              <ArrowRight className={styles.cardArrow} aria-hidden="true" />
-            </Link>
-          </li>
-        </ul>
-      </section>
+        <section id="records" tabIndex={-1} className="clinical-directory" aria-labelledby="clinical-records-heading">
+          <h2 id="clinical-records-heading" className="clinical-title">鍼灸のカルテ（施術録）の書き方</h2>
+          <ul className="clinical-list">
+            <li>
+              <Link href="/clinical/records" className="clinical-choice">
+                <span className="clinical-symbol"><NotebookPen aria-hidden="true" /></span>
+                <div className="clinical-copy">
+                  <h3>項目の型と、処方の記法</h3>
+                  <p>書く項目をSOAPで分け、施術内容は順序と記号で短く残します。頭痛の記録例で、混ぜて書いた例との違いを確認できます。</p>
+                </div>
+                <ArrowRight className="clinical-arrow" aria-hidden="true" />
+              </Link>
+            </li>
+          </ul>
+        </section>
+      </div>
 
       <ClinicalDashboard />
 
-      <div className={styles.studyGrid}>
-        <section className={styles.reading} aria-labelledby="clinical-study-exercises">
-          <h2 id="clinical-study-exercises" className={styles.sectionTitle}>研究を使った演習</h2>
-          <ul className={styles.researchList}>
+      <div className="clinical-reading">
+        <section className="clinical-extra" aria-labelledby="clinical-study-exercises">
+          <h2 id="clinical-study-exercises" className="clinical-title">研究を使った演習</h2>
+          <ul className="clinical-papers">
             {researchExercises.map(({ href, label, icon: Icon }) => (
               <li key={href}>
-                <Link href={href} className={styles.researchLink}>
+                <Link href={href} className="clinical-paper">
                   <Icon aria-hidden="true" />
                   <span>{label}</span>
                   <ArrowRight aria-hidden="true" />
@@ -220,14 +225,14 @@ export default function ClinicalLandingPage() {
           </ul>
         </section>
 
-        <section className={styles.reading} aria-labelledby="practice-reading">
-          <h2 id="practice-reading" className={styles.sectionTitle}>問診・四診・配穴の講義</h2>
+        <section className="clinical-extra" aria-labelledby="practice-reading">
+          <h2 id="practice-reading" className="clinical-title">問診・四診・配穴の講義</h2>
           <PublicLectureIndex series="practice" excludeHrefs={headacheCourseHrefs} />
         </section>
       </div>
       <section aria-labelledby="clinical-help-heading" className="clinical-help">
         <h2 id="clinical-help-heading">教材について</h2>
-        <details className="rounded-xl border border-frame bg-panel px-4">
+        <details className="border-b border-frame">
           <summary className={`min-h-11 cursor-pointer py-3 font-semibold ${focusClass}`}>教材の出典・確認範囲</summary>
           <p className="pb-4 text-sm leading-relaxed ui-muted">教材は新版東洋医学概論・経絡経穴概論、WHO標準経穴部位、中医基礎理論などを参照しています。資料ごとに、何を参照したかを示しています。伝統理論の分類と医学的な評価を区別して利用してください。</p>
         </details>

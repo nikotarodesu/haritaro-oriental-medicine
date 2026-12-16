@@ -1,65 +1,275 @@
-/* The clinical home prioritizes the current record, then the reference material. */
-.clinical-page.clinical-page--focused { max-width: 1024px; padding-top: 36px; }
-.clinical-page .clinical-hero { padding-bottom: 28px; border-bottom: 1px solid var(--border-washi); gap: 24px; }
-.clinical-page .clinical-hero h1 { font-family: var(--font-serif); font-size: clamp(1.75rem, 3.2vw, 2.5rem); line-height: 1.6; letter-spacing: .025em; }
-.clinical-page .clinical-hero-description { max-width: 34em; margin-top: 14px; line-height: 1.9; }
-.clinical-page .clinical-hero-artwork { max-height: 172px; opacity: .8; }
-.clinical-page .clinical-kicker { font-size: .8125rem; letter-spacing: .08em; }
-.clinical-page .clinical-record-start { margin-top: 28px; }
-.clinical-page .clinical-section-heading { margin-bottom: 12px; }
-.clinical-page .clinical-section-heading h2 { font-family: var(--font-serif); font-size: 1.25rem; }
-.clinical-page .clinical-record-actions { display: flex; flex-wrap: wrap; align-items: stretch; gap: 12px; }
-.clinical-page .clinical-record-action { flex: 1 1 20rem; min-height: 88px; padding: 18px 20px; border-radius: 12px; box-shadow: none; }
-.clinical-page .clinical-record-action[data-primary="false"] { flex: 0 1 auto; min-height: 56px; width: auto; background: transparent; border-color: transparent; }
-.clinical-page .clinical-record-action[data-primary="false"] small, .clinical-page .clinical-record-action[data-primary="false"] > svg:last-child { display: none; }
-.clinical-page .clinical-record-action[data-primary="false"] strong { font-size: .9375rem; }
-.clinical-page .clinical-record-action[data-primary="false"]:hover { background: var(--tokiwa-light); }
-.clinical-record-links { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0 24px; margin-top: 16px; }
-.clinical-record-links > a { display: flex; align-items: center; gap: 10px; min-width: 0; min-height: 52px; padding: 10px 2px; border-bottom: 1px solid var(--border-washi); font-size: .9375rem; color: var(--accent-readable); }
-.clinical-record-links > a > span { min-width: 0; flex: 1; overflow-wrap: anywhere; }
-.clinical-record-links svg { width: 18px; height: 18px; flex-shrink: 0; }
-.clinical-record-links > a > svg:last-child { width: 15px; height: 15px; opacity: .65; }
-.clinical-record-links a:hover > span { text-decoration: underline; text-underline-offset: 4px; }
-.clinical-page .clinical-recent-section { margin-top: 30px; }
-.clinical-page .clinical-recent-grid { grid-template-columns: minmax(0, 1fr); gap: 0; margin-top: 0; }
-.clinical-page .clinical-recent-card { min-height: 68px; padding: 14px 2px; border: 0; border-bottom: 1px solid var(--border-washi); border-radius: 0; background: transparent; }
-.clinical-page .clinical-recent-card:hover { background: var(--tokiwa-light); }
-.clinical-page #chief-complaints { margin-top: 36px; }
-.clinical-page .clinical-complaint-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 24px; }
-.clinical-page .clinical-complaint-card { flex-direction: row; justify-content: flex-start; gap: 12px; min-height: 80px; padding: 14px 2px; border: 0; border-bottom: 1px solid var(--border-washi); border-radius: 0; background: transparent; box-shadow: none; transform: none; }
-.clinical-page .clinical-complaint-card > svg:first-child { width: 34px; height: 34px; }
-.clinical-page .clinical-complaint-card > span { min-width: 0; text-align: left; overflow-wrap: anywhere; font-size: .9375rem; }
-.clinical-page .clinical-complaint-card .clinical-card-arrow { position: static; width: 15px; height: 15px; margin-left: auto; flex-shrink: 0; }
-.clinical-page .clinical-complaint-card:hover { background: var(--tokiwa-light); box-shadow: none; transform: none; }
-.clinical-reference-links { display: flex; flex-wrap: wrap; gap: 0 28px; margin-top: 14px; }
-.clinical-reference-links a { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; color: var(--text-secondary); font-size: .875rem; }
-.clinical-reference-links svg { width: 16px; height: 16px; }
-.clinical-reference-links a:hover { color: var(--accent-readable); text-decoration: underline; text-underline-offset: 4px; }
-.clinical-page .clinical-practice-disclosure { margin-top: 36px; border-block: 1px solid var(--border-washi); }
-.clinical-practice-disclosure > summary { display: flex; align-items: center; justify-content: space-between; gap: 20px; min-height: 76px; padding-block: 16px; list-style: none; cursor: pointer; }
-.clinical-practice-disclosure > summary::-webkit-details-marker { display: none; }
-.clinical-practice-disclosure > summary strong { display: block; font-family: var(--font-serif); font-size: 1.125rem; font-weight: 600; }
-.clinical-practice-disclosure > summary small { display: block; margin-top: 4px; color: var(--text-secondary); font-size: .8125rem; }
-.clinical-practice-disclosure > summary > svg { width: 17px; height: 17px; flex-shrink: 0; color: var(--text-secondary); }
-.clinical-practice-disclosure[open] > summary > svg { transform: rotate(180deg); }
-.clinical-practice-content { padding-bottom: 20px; }
-.clinical-page .clinical-tool-grid { grid-template-columns: minmax(0, 1fr); }
-.clinical-page .clinical-tool-card { min-height: 72px; gap: 12px; }
-.clinical-page .clinical-tool-icon { width: 24px; height: 24px; border-radius: 0; background: transparent; }
-.clinical-page .clinical-tool-icon svg { width: 20px; height: 20px; }
-.clinical-page .clinical-tool-card .clinical-card-arrow { width: 16px; height: 16px; flex-shrink: 0; }
-.clinical-page .clinical-practice-entry .clinical-tool-card { padding-inline: .5rem; }
-.clinical-practice-entry .clinical-tool-card:focus-visible { outline: 2px solid var(--accent-readable); outline-offset: 3px; }
-.clinical-page .clinical-help { margin-top: 32px; }
-.clinical-page .clinical-help h2 { font-size: 1rem; }
-@media (min-width: 640px) {
-  .clinical-record-links { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-  .clinical-page .clinical-complaint-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+/* The landing page alone owns this scope, including the guide imported below the exercises. */
+.clinical-page.clinical-page--focused {
+  --case-ink: #163f3c;
+  --case-vermilion: #9c462f;
+  --case-paper: var(--bg-card);
+  --case-rule: color-mix(in srgb, var(--case-ink) 21%, var(--bg-washi));
+  --case-tint: color-mix(in srgb, var(--case-ink) 5%, var(--bg-washi));
+  --clinical-art-gold: var(--case-vermilion);
+  --case-section-gap: clamp(2rem, 5vw, 3.4rem);
+  max-width: 1104px;
+  padding: clamp(1.375rem, 4vw, 3.35rem) var(--content-gutter) 3.5rem;
 }
-@media (min-width: 900px) {
-  .clinical-page.clinical-page--focused { padding-top: 44px; }
-  .clinical-page .clinical-hero { grid-template-columns: minmax(0, 1fr) 210px; }
+.dark .clinical-page.clinical-page--focused {
+  --case-ink: #b9ded3;
+  --case-vermilion: #f0a58a;
 }
-@media (max-width: 399px) {
-  .clinical-page .clinical-complaint-grid { grid-template-columns: minmax(0, 1fr); }
+
+.clinical-page--focused :is(.clinical-title, .clinical-section-heading h2, .clinical-help h2) {
+  font: 650 clamp(1.25rem, 2.25vw, 1.68rem)/1.5 var(--font-serif);
+  letter-spacing: .025em;
+  color: var(--case-ink);
+  text-wrap: balance;
+}
+.clinical-page--focused :is(.case-course, .clinical-directory, #chief-complaints, .clinical-reading, .clinical-extra) {
+  min-width: 0;
+  scroll-margin-block-start: .625rem;
+}
+.clinical-page--focused :is(.clinical-directory, #chief-complaints, .clinical-reading, .clinical-help) {
+  margin-top: var(--case-section-gap);
+}
+
+/* A single open spread, with the case record beside the headline. */
+.clinical-page--focused .case-intro {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) min(26%, 8rem);
+  align-items: center;
+  gap: .7rem .4rem;
+  padding-bottom: clamp(.8rem, 2vw, 1.75rem);
+}
+.clinical-page--focused .case-heading { min-width: 0; }
+.clinical-page--focused .case-audience {
+  display: block;
+  font-size: clamp(.75rem, 2vw, .875rem);
+  font-weight: 650;
+  line-height: 1.6;
+  letter-spacing: .035em;
+  color: var(--case-vermilion);
+}
+.clinical-page--focused .case-heading h1 {
+  margin-top: .38rem;
+  font: 700 clamp(1.875rem, 4vw, 2.75rem)/1.38 var(--font-serif);
+  letter-spacing: .04em;
+  color: var(--case-ink);
+  text-wrap: balance;
+}
+.clinical-page--focused .case-notebook {
+  width: 100%;
+  height: auto;
+  max-width: 24rem;
+  justify-self: center;
+  color: var(--case-ink);
+}
+.clinical-page--focused .case-summary { grid-column: 1 / -1; min-width: 0; }
+.clinical-page--focused .case-summary > p {
+  max-width: 30em;
+  color: var(--text-sumi);
+  font-size: clamp(1rem, 1.55vw, 1.1rem);
+  line-height: 1.85;
+  text-wrap: pretty;
+}
+.clinical-page--focused .case-start {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .5rem;
+  margin-top: 1rem;
+}
+.clinical-page--focused .case-start :is(.page-primary-action, .page-secondary-action) {
+  gap: .45rem;
+  min-height: 3.15rem;
+  padding-inline: clamp(.55rem, 1.7vw, 1.25rem);
+  border-radius: .45rem;
+  font-size: clamp(.875rem, 2.6vw, 1rem);
+}
+.clinical-page--focused .case-start > a { flex: auto; }
+.clinical-page--focused .case-start .page-primary-action,
+.clinical-page--focused .case-resume .page-secondary-action {
+  border-color: var(--case-ink);
+  background: var(--case-ink);
+  color: var(--case-paper);
+}
+.clinical-page--focused .case-start > .page-secondary-action {
+  border-color: var(--case-rule);
+  color: var(--case-ink);
+}
+.clinical-page--focused .case-start > .page-secondary-action:hover {
+  border-color: var(--case-ink);
+  background: var(--case-tint);
+}
+.clinical-page--focused .case-start .page-primary-action:hover,
+.clinical-page--focused .case-resume .page-secondary-action:hover {
+  background: color-mix(in srgb, var(--case-ink) 85%, black);
+}
+.clinical-page--focused .case-resume {
+  width: 100%;
+  background: var(--case-paper);
+  border: 1px solid var(--case-rule);
+  border-inline-start: 3px solid var(--case-vermilion);
+  border-radius: .3rem;
+}
+.clinical-page--focused .case-summary > a { color: var(--text-secondary); }
+
+/* The six dates are links within one course rather than separate modules. */
+.clinical-page--focused .case-course {
+  border-top: 1px solid var(--case-ink);
+  padding-top: clamp(1.15rem, 3vw, 1.875rem);
+}
+.clinical-page--focused .case-guide {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  column-gap: 2rem;
+}
+.clinical-page--focused .case-guide > div { min-width: 0; flex: 1 1 28rem; }
+.clinical-page--focused .case-guide p {
+  max-width: 40em;
+  margin-top: .55rem;
+  color: var(--text-secondary);
+  font-size: clamp(.9375rem, 1.5vw, 1rem);
+  line-height: 1.8;
+  text-wrap: pretty;
+}
+.clinical-page--focused .case-guide-link {
+  display: inline-flex;
+  align-items: center;
+  gap: .5rem;
+  min-height: 2.75rem;
+  color: var(--case-ink);
+  font-size: .9375rem;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: .3em;
+}
+.clinical-page--focused .case-guide-link:hover { color: var(--case-vermilion); }
+.clinical-page--focused .case-stages {
+  margin-top: .4rem;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: clamp(.75rem, 2vw, 1.75rem);
+}
+.clinical-page--focused .case-stage {
+  display: flex;
+  gap: .45rem;
+  align-items: center;
+  height: 100%;
+  min-height: 3.375rem;
+  padding-block: .6rem;
+  border-top: 1px solid var(--case-rule);
+  color: var(--case-ink);
+  font-size: clamp(.875rem, 1.75vw, 1rem);
+  font-weight: 600;
+  line-height: 1.55;
+  text-wrap: balance;
+}
+.clinical-page--focused .case-number {
+  align-self: baseline;
+  margin-block: auto;
+  color: var(--case-vermilion);
+  font: 500 1.08rem/1.4 Georgia, var(--font-serif);
+  font-variant-numeric: tabular-nums;
+}
+.clinical-page--focused .case-stage svg { width: .9rem; height: .9rem; margin-left: auto; flex-shrink: 0; }
+
+/* Secondary resources use the same rows as the symptom index. */
+.clinical-page--focused :is(.clinical-notes-pair, .clinical-list, .clinical-reading) {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  column-gap: clamp(1.5rem, 4vw, 3rem);
+}
+.clinical-page--focused .clinical-reading { row-gap: 2rem; }
+.clinical-page--focused :is(.clinical-list, .clinical-papers, .clinical-extra > .grid) { margin-top: .85rem; }
+.clinical-page--focused :is(.clinical-choice, .clinical-paper) {
+  display: flex;
+  gap: .875rem;
+  align-items: center;
+  min-width: 0;
+  height: 100%;
+  padding-block: 1.05rem;
+  border-block-start: 1px solid var(--case-rule);
+  color: var(--case-ink);
+}
+.clinical-page--focused .clinical-copy { min-width: 0; }
+.clinical-page--focused .clinical-copy h3 { font-size: clamp(1rem, 1.55vw, 1.15rem); font-weight: 650; line-height: 1.55; }
+.clinical-page--focused .clinical-copy p { margin-top: .3rem; color: var(--text-secondary); font-size: .9375rem; line-height: 1.75; }
+.clinical-page--focused :is(.clinical-symbol, .clinical-arrow, .clinical-paper svg, .clinical-scope svg) { flex-shrink: 0; }
+.clinical-page--focused .clinical-symbol { align-self: start; padding-top: .175rem; }
+.clinical-page--focused .clinical-symbol svg { width: 1.3rem; height: 1.3rem; }
+.clinical-page--focused :is(.clinical-arrow, .clinical-paper svg, .clinical-scope svg) { width: 1rem; height: 1rem; }
+.clinical-page--focused :is(.clinical-arrow, .clinical-paper svg:last-child) { margin-left: auto; }
+.clinical-page--focused .clinical-scope {
+  display: flex;
+  align-items: start;
+  gap: .5rem;
+  margin-top: .45rem;
+  color: var(--text-secondary);
+  font-size: .9rem;
+  line-height: 1.75;
+}
+.clinical-page--focused .clinical-scope svg { margin-top: .25rem; color: var(--case-vermilion); }
+.clinical-page--focused .clinical-drawing { width: clamp(3.5rem, 13vw, 5rem); height: auto; margin-left: auto; flex-shrink: 0; }
+.clinical-page--focused .clinical-paper { padding-block: .85rem; font-size: .9375rem; line-height: 1.65; }
+
+.clinical-page--focused .clinical-section-heading { display: block; margin-bottom: .85rem; }
+.clinical-page--focused .clinical-section-heading p { margin-top: .45rem; font-size: .9375rem; line-height: 1.75; }
+.clinical-page--focused .clinical-complaint-grid { grid-template-columns: minmax(0, 1fr); gap: 0 1.75rem; }
+.clinical-page--focused .clinical-complaint-card {
+  min-height: 4.5rem;
+  flex-direction: row;
+  justify-content: flex-start;
+  gap: .75rem;
+  padding: .875rem 0;
+  border: 0;
+  border-top: 1px solid var(--case-rule);
+  border-radius: 0;
+  background: transparent;
+  color: var(--case-ink);
+}
+.clinical-page--focused .clinical-complaint-card > svg:first-child { width: 2.25rem; height: 2.25rem; color: var(--case-ink); }
+.clinical-page--focused .clinical-complaint-card > span { min-width: 0; text-align: start; }
+.clinical-page--focused .clinical-complaint-card .clinical-card-arrow { position: static; width: 1rem; height: 1rem; margin-left: auto; flex-shrink: 0; }
+.clinical-page--focused .clinical-reference-links { display: flex; flex-wrap: wrap; gap: 0 1.5rem; margin-top: .65rem; }
+.clinical-page--focused .clinical-reference-links a { display: inline-flex; align-items: center; gap: .5rem; min-height: 2.75rem; color: var(--case-ink); font-size: .9rem; }
+.clinical-page--focused .clinical-reference-links svg { width: 1rem; height: 1rem; }
+.clinical-page--focused .clinical-help h2 { font-size: 1.15rem; }
+.clinical-page--focused :is(.clinical-choice, .clinical-paper, .clinical-complaint-card, .case-stage):hover {
+  border-color: var(--case-ink);
+  box-shadow: none;
+  transform: none;
+  background: var(--case-tint);
+}
+.clinical-page--focused :is(.clinical-choice:hover h3, .clinical-paper:hover span, .clinical-reference-links a:hover, .case-stage:hover span:nth-child(2)) {
+  text-decoration: underline;
+  text-underline-offset: .24em;
+}
+
+@media (max-width: 23rem) {
+  .clinical-page--focused .case-stage svg { display: none; }
+}
+@media (max-width: 21rem) {
+  .clinical-page--focused .case-notebook { display: none; }
+  .clinical-page--focused .case-heading { grid-column: 1 / -1; }
+}
+@media (min-width: 36rem) {
+  .clinical-page--focused .case-start > a { flex: none; }
+  .clinical-page--focused .case-stages { margin-top: .9rem; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .clinical-page--focused .clinical-complaint-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (min-width: 48rem) {
+  .clinical-page--focused .case-intro { grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); column-gap: 2rem; }
+  .clinical-page--focused .case-heading { align-self: end; }
+  .clinical-page--focused .case-notebook { grid-area: 1 / 2 / span 2; }
+  .clinical-page--focused .case-summary { grid-column: 1; align-self: start; }
+  .clinical-page--focused .clinical-reading,
+  .clinical-page--focused .clinical-notes-pair,
+  .clinical-page--focused .clinical-directory > .clinical-list:has(> li:nth-child(2)) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .clinical-page--focused .case-number { font-size: 1.3rem; }
+  .clinical-page--focused .case-stage { gap: 1rem; min-height: 4rem; }
+}
+@media (min-width: 60rem) {
+  .clinical-page--focused .clinical-complaint-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media print {
+  .clinical-page--focused .case-start { display: none; }
 }

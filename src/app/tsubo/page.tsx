@@ -1,15 +1,15 @@
 import Link from "next/link";
-import { ALL_ACUPOINTS, DETAILED_ACUPOINTS } from "@/data/tsubo";
-import { ArrowRight, BookOpen, FlaskConical, GitMerge, Layers, ListFilter, MapPinned, Ruler, ShieldCheck } from "lucide-react";
+import { ALL_ACUPOINTS, DETAILED_ACUPOINTS, MERIDIANS } from "@/data/tsubo";
+import { ArrowRight, BookOpen, FlaskConical, Layers, ListFilter, MapPinned, Ruler, ShieldCheck } from "lucide-react";
 import ClinicalPairsSection from "@/components/ClinicalPairsSection";
 import HashTargetDetails from "@/components/common/HashTargetDetails";
-import AtlasOverviewArt from "@/components/tsubo/AtlasOverviewArt";
+import PointPenPortrait, { hasPointPenPortrait } from "@/components/tsubo/PointPenPortrait";
 import FeaturedAcupointPairs from "@/components/tsubo/FeaturedAcupointPairs";
 import NearbyComparisonArtwork from "@/components/tsubo/atlas/NearbyComparisonArtwork";
 import PublicLectureIndex from "@/components/curriculum/PublicLectureIndex";
 import TsuboInteractiveClient from "@/components/tsubo/TsuboInteractiveClient";
 import TsuboReviewEntry from "@/components/tsubo/TsuboReviewEntry";
-import { DICTIONARY_TAGLINE, SERIES } from "@/config/series";
+import { SERIES } from "@/config/series";
 import { ACUPUNCTURE_GUIDE, ACUPUNCTURE_RESEARCH } from "@/config/acupunctureLearning";
 import { collectionPageJsonLd } from "@/config/seo";
 import { ATLAS_STUDIES, getAtlasStudyPoint } from "@/data/tsubo/atlas/evidence";
@@ -76,30 +76,39 @@ export default function TsuboPage() {
         "/tsubo", SERIES.dictionary.name, DESCRIPTION, "代表的なツボ",
         flagshipPoints.map(({ codeLower, name }) => ({ name, href: `/tsubo/${codeLower}` })),
       ) }} />
-      <header className={`atlas-directory-header ${styles.header}`}>
-        <div>
+      <TsuboInteractiveClient bodyMapChoices={bodyMapChoices} indexLinks={indexLinks} heading={
+        <header className={styles.header}>
+          <p>{MERIDIANS.length}経脈<span>全{ALL_ACUPOINTS.length}穴</span></p>
           <h1>{SERIES.dictionary.name}</h1>
-          <p className="atlas-directory-tagline">{DICTIONARY_TAGLINE}</p>
-        </div>
-        <AtlasOverviewArt />
-      </header>
-
-      <TsuboInteractiveClient bodyMapChoices={bodyMapChoices} indexLinks={indexLinks} symptomSearch={
+        </header>
+      } symptomSearch={
         <Link href={TSUBO_SYMPTOM_INDEX_PATH} className="dictionary-comparison-link">
-          <span>{TSUBO_SYMPTOM_INDEX_TITLE}</span><small>ツボの位置と出典を調べる</small>
+          <span>{TSUBO_SYMPTOM_INDEX_TITLE}</span><ArrowRight size={16} aria-hidden="true" />
         </Link>
       } featuredPoints={
-        <nav aria-label="代表的なツボ" className="atlas-directory-featured">
+        <nav aria-label="代表的なツボ" className={styles.featured}>
           <h2>代表的なツボ</h2>
           <ul>
-            {featuredPoints.map(({ name, code, codeLower }) => (
-              <li key={code}><Link href={`/tsubo/${codeLower}#acupoint-location`} prefetch={false}>{name}<span>{code}</span></Link></li>
+            {featuredPoints.map(({ name, kana, code, codeLower }) => (
+              <li key={code}>
+                <Link href={`/tsubo/${codeLower}#acupoint-location`} prefetch={false}>
+                  {hasPointPenPortrait(codeLower) && (
+                    <PointPenPortrait code={codeLower} className={styles.portrait} sizes="(max-width: 760px) 64px, 92px" />
+                  )}
+                  <span className={styles.featureLabel}>
+                    <small>{code}</small>
+                    <strong>{name}</strong>
+                    <span>{kana}</span>
+                  </span>
+                  <ArrowRight size={16} aria-hidden="true" />
+                </Link>
+              </li>
             ))}
           </ul>
         </nav>
       } nearbyComparisons={
         <section id="nearby-comparisons" tabIndex={-1} aria-labelledby="nearby-comparisons-title" className={`atlas-target ${styles.comparisonSection}`}>
-          <h2 id="nearby-comparisons-title"><GitMerge size={17} aria-hidden="true" />近いツボを比べる</h2>
+          <h2 id="nearby-comparisons-title">近いツボを比べる</h2>
           <ul className={styles.comparisonGuides}>
             {ATLAS_COMPARISON_GUIDES.map(({ id, title, href, cardSummary }) => {
               const comparison = NEARBY_COMPARISONS.find(entry => entry.id === id);

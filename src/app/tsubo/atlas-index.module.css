@@ -1,60 +1,264 @@
 .index {
-  max-width: 1100px;
-  padding-block-start: 1.25rem;
+  --atlas-signal: var(--shu-red);
+  --atlas-title: clamp(1.35rem, 2.5vw, 1.75rem);
+  max-width: var(--site-content-width);
+  gap: clamp(1.1rem, 3vw, 2.25rem);
+  padding-block-start: clamp(1rem, 3.4vw, 3.4rem);
 }
 
-.index .header {
-  gap: .625rem;
+.index :global(.atlas-search-layout) {
+  gap: clamp(1rem, 2.8vw, 2rem);
+}
+
+.index :global(.atlas-search-layout:has(.atlas-search-panel[data-searching])) { row-gap: .75rem; }
+
+.index :global(.atlas-search-panel) {
   min-width: 0;
+  align-items: start;
+  gap: .55rem;
+  padding: 0;
+}
+
+.index :global(.atlas-query),
+.index :global(.atlas-search-options) { min-width: 0; }
+
+.header { margin-block-end: clamp(.8rem, 2vw, 1.6rem); }
+.header p {
+  display: flex;
+  gap: .8em;
+  align-items: center;
+  color: var(--warm-readable);
+  font-size: .82rem;
+  font-weight: 600;
+  letter-spacing: .08em;
+  font-variant-numeric: tabular-nums;
+}
+.header p::before {
+  content: "";
+  width: 1.8rem;
+  height: 2px;
+  background: var(--atlas-signal);
+}
+.header p span {
+  border-inline-start: 1px solid var(--border-control);
+  line-height: 1;
+  padding-inline-start: .8em;
+}
+.header h1 {
+  margin-top: .2em;
+  color: var(--atlas-accent);
+  font: 600 clamp(1.52rem, 8.2vw, 2.55rem)/1.35 var(--font-serif);
+  letter-spacing: .025em;
+}
+
+.index :global(.atlas-query-field) {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+  padding: .23rem .23rem .23rem .8rem;
+  border: 1px solid var(--border-control);
+  border-radius: .5rem;
+  background: var(--atlas-paper);
+  color: var(--atlas-muted);
+}
+.index :global(.atlas-query-field:focus-within) {
+  border-color: var(--atlas-accent);
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--atlas-accent) 15%, transparent);
+}
+.index :global(.atlas-query-field .atlas-search-input) {
+  flex: 1 1 0;
+  width: 0;
+  min-width: 0;
+  min-height: 2.75rem;
+  padding: .25rem .5rem;
+  border: 0;
+  background: transparent;
+  outline: 0;
+  font-size: 1rem;
+}
+.index :global(.atlas-query-field) button {
+  min-height: 2.75rem;
+  border-radius: .3rem;
+}
+.index :global(.atlas-query-clear) {
+  display: grid;
+  place-items: center;
+  min-width: 2.75rem;
+}
+.index :global(.atlas-query-submit) {
+  padding-inline: clamp(.65rem, 3vw, 1.25rem);
+  background: var(--atlas-accent);
+  color: var(--atlas-paper);
+  font-weight: 650;
+  font-size: .9375rem;
+}
+.index :global(.atlas-query-submit:hover) { background: var(--atlas-ink); }
+.index :global(.atlas-query-hint) {
+  margin-top: .45rem;
+  color: var(--atlas-muted);
+  font-size: .8125rem;
+  line-height: 1.65;
+}
+
+/* Both selectors share a single plate, below the search on small screens. */
+.index :global(.atlas-search-panel .tsubo-filter-toggles) {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0;
+  padding-top: .55rem;
+  border-bottom: 1px solid var(--atlas-line);
+}
+.index :global(.atlas-search-panel .tsubo-filter-toggle) {
+  gap: .45rem;
+  min-height: 2.85rem;
+  margin-bottom: -1px;
+  padding: .5rem .1rem;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  border-radius: 0;
+  background: none;
+  color: var(--atlas-muted);
+}
+.index :global(.atlas-search-panel .tsubo-filter-toggle[aria-expanded="true"]) {
+  border-color: var(--atlas-accent);
+  color: var(--atlas-accent);
+  background: none;
+}
+.index :global(.atlas-search-panel #tsubo-body-filter),
+.index :global(.atlas-search-panel #tsubo-detail-filters) {
+  border: 0;
+  padding-block: 0;
+}
+.index :global(.tsubo-body-map) { padding: 0; }
+.index :global(.tsubo-map-header) { gap: .35rem; }
+.index :global(.tsubo-map-header h2),
+.index :global(#tsubo-detail-filters h2) {
+  font: 600 clamp(1rem, 4.8vw, 1.3rem)/1.5 var(--font-serif);
+  color: var(--atlas-accent);
+}
+.index :global(#tsubo-detail-filters h2) { padding-block: .6rem; }
+.index :global(.tsubo-map-views) {
   padding: 0;
   border: 0;
   border-radius: 0;
+  gap: .8rem;
+}
+.index :global(.tsubo-map-views) button {
+  padding: 0;
+  border-radius: 0;
+  border-block-end: 2px solid transparent;
+  font-size: .85rem;
+  min-width: 2.75rem;
+}
+.index :global(.tsubo-map-views) button[aria-pressed="true"] {
+  color: var(--atlas-accent);
+  background: none;
+  border-color: var(--atlas-signal);
+}
+.index :global(.tsubo-map-plate) {
+  padding: .25rem;
+  border: 0;
+  border-radius: .25rem;
   background: transparent;
 }
-
-.header h1 {
-  font-size: clamp(1.5rem, 5.8vw, 2.35rem);
+:global(.dark) .index :global(.tsubo-map-plate),
+:global(.dark) .index .portrait { background: #f7f3e8; }
+.index :global(.tsubo-map-figure) { width: min(100%, 17.5rem); }
+.index :global(.tsubo-map-regions) { gap: 0; }
+.index :global(.tsubo-map-choice) {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .15rem .4rem;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 2.95rem;
+  border: 0;
+  border-block-end: 1px solid var(--atlas-line);
+  border-radius: 0;
+  padding: .35rem .25rem;
+  font-size: .9375rem;
+  background: transparent;
 }
-
-.header :global(.atlas-overview-art) {
-  width: 6rem;
+.index :global(.tsubo-map-choice:first-child) { border-block-start: 1px solid var(--atlas-line); }
+.index :global(.tsubo-map-choice small) { font-variant-numeric: tabular-nums; }
+.index :global(.tsubo-map-choice[aria-pressed="true"]) {
+  background: var(--atlas-soft);
+  box-shadow: inset 3px 0 var(--atlas-signal);
+  padding-inline-start: .55rem;
+}
+.index :global(.tsubo-map-choice:hover) { background: var(--atlas-soft); }
+.index :global(.tsubo-map-choice:hover span) { text-decoration: underline; text-underline-offset: .25em; }
+.index :global(.atlas-filter-destinations) { justify-content: end; gap: .6rem; }
+.index :global(.atlas-filter-destinations:empty) { display: none; }
+.index :global(.atlas-search-panel .atlas-meridian-choices) { grid-template-columns: repeat(auto-fit, minmax(min(100%, 5rem), 1fr)); }
+.index :global(.atlas-search-panel .atlas-meridian-choices) button {
+  min-height: 4.25rem;
+  gap: .1rem;
+  border-radius: .35rem;
 }
 
 .index :global(.dictionary-search-shortcuts) {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0 .85rem;
-  margin-top: .25rem;
-  border-top: 1px solid var(--atlas-line);
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: 1.3rem;
 }
-
-.index :global(.dictionary-search-shortcuts[data-searching]) small { display: none; }
-
 .index :global(.dictionary-search-shortcuts) a {
-  color: var(--atlas-muted);
-}
-
-.index :global(.dictionary-search-shortcuts) :global(.dictionary-comparison-link) {
   display: flex;
-  min-height: 2.75rem;
-  flex-direction: column;
-  justify-content: center;
-  padding-block: .35rem;
+  gap: .5rem;
+  justify-content: space-between;
+  align-items: center;
+  min-height: 3.25rem;
+  padding-block: .4rem;
+  border-block-end: 1px solid var(--atlas-line);
   color: var(--atlas-accent);
-  font-size: .875rem;
   font-weight: 600;
+  font-size: .875rem;
+  line-height: 1.55;
+}
+.index :global(.dictionary-search-shortcuts) a svg { flex: none; }
+.index :global(.dictionary-search-shortcuts) a span { text-wrap: balance; }
+.index :global(.atlas-result-title h3) {
+  font-family: var(--font-serif);
+  font-size: 1.2rem;
+  color: var(--atlas-accent);
   line-height: 1.5;
 }
-
-.index :global(.dictionary-comparison-link) > span { text-decoration: underline; text-underline-offset: .2em; }
-.index :global(.dictionary-comparison-link) > small { color: var(--atlas-muted); font-size: .8125rem; font-weight: 400; }
-
+.index :global(.atlas-result-title h3) span {
+  font-family: var(--font-sans);
+  display: inline-block;
+  font-size: .8125rem;
+}
+.index :global(.atlas-result-location) { text-wrap: pretty; }
+.index :global(.atlas-result-card) {
+  border-radius: .4rem;
+  padding-block: .8rem;
+}
+@media (min-width: 600px) {
+  .index :global(.atlas-result-grid:not(:has(> :nth-child(3)))) {
+    grid-template-columns: repeat(auto-fit, minmax(45%, 1fr));
+  }
+  .index :global(.atlas-result-grid:not(:has(> :nth-child(3))) .atlas-result-card) {
+    grid-template-columns: clamp(3.5rem, 6.3vw, 5rem) minmax(0, 1fr);
+    gap: .4rem 1rem;
+    padding: 1.15rem;
+  }
+}
+.index :global(.dictionary-search-shortcuts) a:hover { text-decoration: underline; text-underline-offset: .2em; }
+.index :global(.dictionary-search-shortcuts) a:only-child { grid-column: 1 / -1; }
+.index :global(.dictionary-search-shortcuts[data-searching]) a {
+  border: 0;
+  color: var(--atlas-muted);
+  font-size: .8125rem;
+  font-weight: 500;
+  min-height: 2.75rem;
+}
+.index :global(.dictionary-search-shortcuts:not([data-searching])) {
+  border-block-start: 1px solid var(--atlas-line);
+}
 .index :global(.dictionary-index-links) {
   min-width: 0;
-  padding-inline: .5rem;
   border-block: 1px solid var(--atlas-line);
 }
-
 .index :global(.dictionary-index-links) nav {
   display: flex;
   flex-wrap: wrap;
@@ -62,13 +266,137 @@
   padding-block-end: .5rem;
 }
 
-@media (max-width: 399px) {
-  .index :global(.dictionary-search-shortcuts),
-  .index :global(.dictionary-index-links) nav {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 0 .5rem;
+@container (min-width: 16rem) {
+  .index :global(.tsubo-map-picker) {
+    grid-template-columns: minmax(0, 1fr) minmax(6.1rem, .65fr);
+    grid-template-areas: "plate regions" "examples examples";
+    align-items: center;
+    gap: .6rem 1rem;
   }
+  .index :global(.tsubo-map-picker .tsubo-map-plate),
+  .index :global(.tsubo-map-picker:not(:has(.tsubo-map-examples)) .tsubo-map-regions) {
+    grid-row: 1;
+    align-self: center;
+  }
+  .index :global(.tsubo-map-regions) { grid-template-columns: minmax(0, 1fr); }
+}
+@container (min-width: 31rem) {
+  .index :global(.tsubo-map-picker) {
+    gap: 1rem 2rem;
+    grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+    grid-template-areas: "plate regions" "plate examples";
+  }
+  .index :global(.tsubo-map-picker .tsubo-map-plate),
+  .index :global(.tsubo-map-picker:not(:has(.tsubo-map-examples)) .tsubo-map-regions) { grid-row: 1 / 3; }
+  .index :global(.tsubo-map-choice) { min-height: 3.35rem; font-size: 1rem; }
+  .index :global(.tsubo-map-picker:has(.tsubo-map-examples) .tsubo-map-choice) { min-height: 2.75rem; }
+}
+
+@media (min-width: 55rem) {
+  .index :global(.atlas-search-panel) {
+    grid-template-columns: minmax(0, 45fr) minmax(0, 55fr);
+    gap: .55rem clamp(2rem, 5vw, 4.5rem);
+  }
+  .index :global(.atlas-search-panel[data-panel]) { grid-template-rows: max-content 1fr; }
+  .index :global(.atlas-search-panel) .header h1 { font-size: clamp(2.05rem, 3.8vw, 2.55rem); }
+  .index :global(.atlas-search-panel) > section {
+    grid-column: 2;
+    grid-row: 1 / 3;
+    border-inline-start: 1px solid var(--atlas-line);
+    padding-inline-start: clamp(1.4rem, 3.7vw, 3.3rem);
+  }
+  .index :global(.atlas-search-panel:not([data-panel]) .atlas-search-options) { align-self: end; }
+  .index :global(.atlas-search-panel:not([data-panel]) .dictionary-search-shortcuts[data-searching]) {
+    grid-template-columns: minmax(0, 1fr);
+    border-block-start: 1px solid var(--atlas-line);
+  }
+  .index :global(.atlas-search-panel:not([data-panel]) .dictionary-search-shortcuts[data-searching]) a {
+    color: var(--atlas-accent);
+    font-size: .95rem;
+    min-height: 3.25rem;
+    border-block-end: 1px solid var(--atlas-line);
+  }
+  .index :global(.atlas-search-panel[data-panel] .dictionary-search-shortcuts:not([data-searching])) {
+    margin-top: .7rem;
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .index :global(.atlas-search-panel[data-panel] .dictionary-search-shortcuts) a { font-size: .95rem; }
+  .index :global(.atlas-search-panel[data-panel] .tsubo-body-map .tsubo-map-picker) {
+    grid-template-columns: minmax(0, 1fr) minmax(8rem, .72fr);
+  }
+}
+
+@media (max-width: 39.99rem) {
+  .index .header h1 { font-size: clamp(1.48rem, 8vw, 1.8rem); }
+  .index :global(.tsubo-map-choice) { font-size: .875rem; }
+  .index :global(.atlas-search-panel .tsubo-filter-toggle) { gap: .32rem; padding-inline: .1rem; }
+  .index :global(.dictionary-search-shortcuts) { column-gap: .65rem; }
+  .index :global(.dictionary-search-shortcuts) a { gap: .15rem; font-size: .8125rem; }
+  .index :global(.dictionary-search-shortcuts) a span { text-decoration: underline; text-underline-offset: .2em; }
+  .index :global(.dictionary-search-shortcuts) svg { display: none; }
+  .index :global(.dictionary-search-shortcuts:not([data-searching])) { grid-template-columns: minmax(0, 1fr); }
+  .index :global(.dictionary-search-shortcuts:not([data-searching])) a {
+    font-size: .9rem;
+    min-height: 2.85rem;
+  }
+  .index :global(.dictionary-search-shortcuts:not([data-searching])) a span { text-decoration: none; }
+  .index :global(.dictionary-search-shortcuts:not([data-searching])) svg { display: block; }
+  .index :global(.tsubo-results-toolbar) { gap: .55rem; }
+  .index :global(.tsubo-map-header) { font-size: .8rem; }
+  .index :global(.tsubo-map-views) { gap: .4rem; }
+  .index :global(.atlas-query-field) { padding-inline-start: .55rem; }
+}
+
+@media (max-width: 22rem) {
+  .index :global(.tsubo-map-choice) { justify-content: center; }
+  .index :global(.tsubo-filter-toggle) > svg:first-child,
+  .index :global(.atlas-query-field) > svg { display: none; }
+  .index :global(.tsubo-map-views) { gap: .25rem; }
+  .index :global(.tsubo-map-views) button { font-size: .78rem; }
+  .index :global(.atlas-query-hint) { font-size: .75rem; }
+}
+
+/* Drawings stay at their original aspect ratio so the red markers register. */
+.index .featured h2,
+.index .comparisonSection h2,
+.index :global(.atlas-section-title) {
+  color: var(--atlas-accent);
+  font: 600 var(--atlas-title)/1.5 var(--font-serif);
+  letter-spacing: .035em;
+}
+
+.featured ul {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: .75rem 1rem;
+  margin-top: .75rem;
+}
+.featured a {
+  min-height: 100%;
+  display: flex;
+  align-items: center;
+  gap: clamp(.4rem, 1vw, 1rem);
+  padding: .7rem 0;
+  border-block: 1px solid var(--atlas-line);
+  color: var(--atlas-accent);
+}
+.featured a:hover { border-color: var(--atlas-accent); }
+.featured a:hover strong { text-decoration: underline; text-underline-offset: .18em; }
+.featured a > svg { margin-inline-start: auto; margin-inline-end: .25rem; }
+.featureLabel { display: grid; gap: .2rem; }
+.featureLabel strong { font: 600 clamp(1.15rem, 2.2vw, 1.5rem)/1.45 var(--font-serif); }
+.featureLabel small { color: var(--warm-readable); font: 600 .75rem/1.5 ui-monospace, monospace; }
+.featureLabel > span { color: var(--atlas-muted); font-size: .8125rem; }
+.portrait { width: clamp(3rem, 16vw, 5rem); flex: none; border-radius: .2rem; }
+
+@media (max-width: 39.99rem) {
+  .featured ul { gap: 0 1rem; }
+  .featured a > svg { display: none; }
+  .featured li:nth-child(n + 3) a { border-block-start: 0; }
+}
+@media (min-width: 45rem) {
+  .featured ul { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .portrait { width: clamp(3.3rem, 7.25vw, 5.4rem); }
 }
 
 .index :global(.dictionary-index-disclosure),
@@ -100,33 +428,25 @@
 
 .comparisonSection {
   display: grid;
-  gap: .5rem;
+  gap: .9rem;
   min-width: 0;
-}
-
-.comparisonSection h2 {
-  display: flex;
-  align-items: center;
-  gap: .425rem;
-  font-size: 1rem;
-  font-weight: 700;
 }
 
 .comparisonGuides {
   display: grid;
-  gap: .375rem;
+  gap: .75rem;
 }
 
 .comparisonGuide {
   display: grid;
-  grid-template-columns: 4.25rem minmax(0, 1fr) auto;
+  grid-template-columns: 5.5rem minmax(0, 1fr) auto;
   align-items: center;
-  gap: .25rem .625rem;
+  gap: .55rem .85rem;
   height: 100%;
   min-width: 0;
-  padding: .375rem .625rem;
+  padding: .9rem;
   border: 1px solid var(--atlas-line);
-  border-radius: .65rem;
+  border-radius: .35rem;
   background: var(--atlas-paper);
   color: var(--atlas-accent);
 }
@@ -142,12 +462,12 @@
 }
 
 .comparisonGuide small {
-  color: var(--atlas-muted);
-  font-size: .75rem;
+  color: var(--warm-readable);
+  font-size: .8125rem;
 }
 
 .comparisonGuide strong {
-  font-size: .875rem;
+  font-size: 1rem;
   line-height: 1.45;
   overflow-wrap: anywhere;
 }
@@ -163,9 +483,7 @@
 .comparisonPreview {
   display: block;
   width: 100%;
-  height: 3rem;
-  border-radius: .4rem;
-  background: var(--atlas-soft);
+  height: 4.25rem;
 }
 
 .comparisonPreview text {
@@ -225,11 +543,30 @@
 .indexGroups {
   display: grid;
   align-items: start;
-  gap: .5rem;
+  gap: 0 2rem;
 }
 
-.indexGroups details {
+.index .indexGroups details {
   min-width: 0;
+  padding-inline: .25rem;
+  border: 0;
+  border-bottom: 1px solid var(--atlas-line);
+  border-radius: 0;
+  background: transparent;
+}
+.index .indexGroups summary {
+  min-height: 3.35rem;
+  font-size: 1rem;
+  color: var(--atlas-accent);
+}
+.index .indexGroups details[open] { grid-column: 1 / -1; }
+.index .indexGroups details[open] summary { color: var(--warm-readable); }
+.index :global(.atlas-directory-policy) {
+  padding-inline: 0;
+  border: 0;
+  border-block-start: 1px solid var(--atlas-line);
+  border-radius: 0;
+  background: transparent;
 }
 
 .indexGroups .prefix,
@@ -296,16 +633,6 @@
   outline-offset: 1px;
 }
 
-@media (max-width: 359px) {
-  .index :global(.tsubo-filter-toggle) {
-    gap: .3rem;
-  }
-
-  .index :global(.tsubo-filter-toggle) > svg:first-child {
-    display: none;
-  }
-}
-
 @media (min-width: 640px) {
   .indexGroups {
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -322,50 +649,12 @@
   }
 
   .comparisonGuide {
-    grid-template-columns: 3.25rem minmax(0, 1fr) auto;
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-rows: auto auto 1fr;
+    padding: 1rem 1.25rem;
   }
-
-}
-
-.index :global(.atlas-search-panel) {
-  min-width: 0;
-  border-block-start: 1px solid var(--atlas-line);
-  padding-top: 1.1rem;
-}
-.index :global(.tsubo-filter-toggle) {
-  min-height: 3rem;
-  border-radius: .45rem;
-}
-.index :global(.tsubo-map-choice) {
-  min-height: 2.8rem;
-  font-size: .9375rem;
-}
-.index :global(.tsubo-map-header h2) { font: 600 1.18rem/1.5 var(--font-serif); }
-.index :global(.tsubo-map-plate) { border-color: transparent; border-radius: .65rem; }
-.index :global(.tsubo-map-choice[aria-pressed=true]) { box-shadow: inset 3px 0 var(--atlas-accent); }
-.index :global(.tsubo-map-choice:hover) { border-color: var(--atlas-accent); }
-@media (min-width: 62rem) {
-  .index :global(.atlas-search-panel:has(#tsubo-body-filter:not([hidden]))) {
-    grid-template-columns: minmax(0, .78fr) minmax(0, 1.22fr);
-    column-gap: clamp(1.5rem, 4vw, 3rem);
-    grid-auto-rows: max-content;
-    align-items: start;
+  .comparisonPreview {
+    grid-column: 1 / -1;
+    height: 6.5rem;
   }
-  .index :global(.atlas-search-panel) > * { grid-column: 1; }
-  .index :global(.atlas-search-panel #tsubo-body-filter) {
-    grid-column: 2;
-    grid-row: 1 / span 9;
-    padding-block: 0;
-    border: 0;
-  }
-  .index :global(.tsubo-body-map) { padding-top: 0; }
-  .index :global(.dictionary-search-shortcuts) { display: grid; }
-  .index :global(.dictionary-search-shortcuts a) { min-height: 2.8rem; }
-  .index :global(.tsubo-map-figure) { width: min(100%, 17.5rem); }
-}
-@media (max-width: 39.99rem) {
-  .index :global(.atlas-search-panel) { padding-top: .625rem; }
-  .index :global(.tsubo-map-header) { gap: .4rem; }
-  .index :global(.tsubo-map-views button) { padding-inline: .45rem; }
-  .index :global(.tsubo-map-choice) { padding-block: .15rem; font-size: .875rem; }
 }

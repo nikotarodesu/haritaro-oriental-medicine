@@ -2,3 +2,57 @@
 .site-menu-search { display: flex; align-items: center; gap: 12px; min-height: 48px; width: 100%; padding: 8px 12px; border-radius: 8px; color: var(--text-secondary); background: var(--bg-washi); text-align: left; font-size: 1rem; }
 .site-menu-customize { display: block; min-height: 44px; padding-block: 8px; margin-bottom: 12px; font-size: .875rem; text-decoration: underline; text-underline-offset: 4px; }
 .site-menu :is(a, button, summary) { scroll-margin-block: 12px; }
+
+.header-desktop .site-nav-command {
+  font-size: .9375rem;
+  letter-spacing: .025em;
+  color: var(--text-sumi);
+}
+.header-desktop .site-nav-command:is(:hover, [aria-expanded="true"]) {
+  background: var(--accent-soft);
+  color: var(--accent-readable);
+}
+.header-desktop .site-nav-command[aria-current] {
+  position: relative;
+  background: transparent;
+  color: var(--accent-readable);
+}
+.header-desktop .site-nav-command[aria-current]::after {
+  content: "";
+  position: absolute;
+  inset: auto .75rem 0;
+  border-bottom: 2px solid currentColor;
+}
+.header-desktop button.site-nav-command[aria-haspopup="dialog"] {
+  margin-inline-start: 1.15rem;
+  border-color: var(--border-washi);
+  background-color: var(--bg-washi);
+  padding-inline: 1rem;
+}
+.header-desktop button.site-nav-command[aria-haspopup="dialog"]:hover { border-color: currentColor; }
+.site-footer-inner { padding-block: clamp(1.5rem, 3vw, 2.75rem) 1.25rem; }
+.site-footer-primary { column-gap: 1.4rem; }
+.site-footer-disclosure > summary { color: var(--text-sumi); font-size: .9375rem; min-height: 3.25rem; }
+@media (min-width: 48rem) {
+  .site-footer-inner { display: grid; grid-template-columns: auto 1fr; column-gap: 1.5rem; align-items: center; }
+  .site-footer .site-footer-brand { justify-self: start; }
+  .site-footer-primary { justify-self: end; }
+  .site-footer-inner > :is(.site-footer-groups, .site-footer-notice, .site-footer-legal, .site-footer-copyright) { grid-column: 1 / -1; }
+}
+@supports (animation-timeline: scroll()) {
+  @media (prefers-reduced-motion: no-preference) {
+    body:has(main :is(.reader-article, .atlas-entry, .research-article)) header:has(> .site-header-container)::after {
+      content: "";
+      display: block;
+      position: absolute;
+      inset: auto 0 -1px;
+      height: 2px;
+      background: var(--accent-readable);
+      transform-origin: left;
+      animation: articleProgress linear both;
+      animation-timeline: scroll(root block);
+      pointer-events: none;
+    }
+    @keyframes articleProgress { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+  }
+}

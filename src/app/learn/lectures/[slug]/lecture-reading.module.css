@@ -1,5 +1,7 @@
 .header:global(.reader-header) {
-  gap: clamp(.75rem, 2vw, 1rem);
+  gap: clamp(.6rem, 2.1vw, 1.1rem);
+  border: 0;
+  padding-bottom: 0;
 }
 
 .header :global(.lecture-reading-position) {
@@ -7,34 +9,38 @@
 }
 
 .header :global(.lecture-reading-position) > span:first-child {
-  padding: .1rem .55rem;
-  border-radius: var(--radius-tag);
-  background: var(--tokiwa-light);
-  color: var(--text-sumi);
+  color: var(--warm-readable);
+  font-weight: 600;
 }
 
 .header :global(.lecture-unit-opening) {
-  padding-inline-start: clamp(.65rem, 2vw, 1rem);
-  border-inline-start: 2px solid var(--tokiwa-green);
+  max-width: none;
+  color: var(--text-sumi);
 }
 
 .readingTools {
   display: grid;
   align-items: start;
+  grid-template-columns: minmax(6rem, 1fr) auto;
   gap: .5rem;
+  border-block: 1px solid var(--border-washi);
 }
+.readingTools :global(.reader-contents) { border: 0; background: transparent; }
+.readingTools :global(.reader-contents) > summary { min-height: 3.25rem; padding-inline: 0 .8rem; }
+.readingTools :global(.reader-contents) > summary::after { margin-left: auto; }
+.readingTools :global(.reader-contents[open]) { grid-column: 1 / -1; }
+.readingTools :global(.reader-contents[open]) + .reviewLink { grid-column: 1 / -1; border-top: 1px solid var(--border-subtle); }
+.readingTools :global(.reader-contents) nav { padding-inline: .1rem; }
+.header :global(.reader-title) { font-family: var(--font-serif); text-wrap: pretty; letter-spacing: .025em; }
 
 .reviewLink {
   display: grid;
   grid-template-columns: auto 1fr auto;
   align-items: center;
   gap: .5rem;
-  min-height: 50px;
-  padding: .45rem .75rem;
-  border: 1px solid var(--border-washi);
-  border-radius: var(--radius-control);
-  background: var(--tokiwa-light);
-  color: var(--text-sumi);
+  min-height: 3.25rem;
+  padding: .45rem 0;
+  color: var(--accent-readable);
   font-size: .9375rem;
   font-weight: 600;
 }
@@ -59,8 +65,7 @@
   gap: .55rem;
 }
 
-@media (min-width: 34rem) {
-  .readingTools {
-    grid-template-columns: minmax(0, 1fr) minmax(11rem, auto);
-  }
+@media (max-width: 22rem) {
+  .readingTools { grid-template-columns: minmax(0, 1fr); }
+  .reviewLink { border-top: 1px solid var(--border-subtle); }
 }

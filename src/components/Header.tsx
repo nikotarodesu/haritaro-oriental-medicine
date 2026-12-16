@@ -53,7 +53,7 @@ const NAV_ICONS: Record<string, LucideIcon> = {
 const FOCUS_STYLE = "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent-readable)]";
 const DESKTOP_LAYOUT = "header-desktop";
 const COMPACT_LAYOUT = "header-compact";
-const NAV_CONTROL = `inline-flex min-h-[44px] shrink-0 items-center justify-center gap-2 whitespace-nowrap rounded-lg px-3 py-2 text-sm font-semibold hover:bg-[var(--accent-soft)] ${FOCUS_STYLE}`;
+const NAV_CONTROL = `site-nav-command inline-flex min-h-[44px] shrink-0 items-center justify-center gap-2 whitespace-nowrap rounded-lg px-3 py-2 text-sm font-semibold hover:bg-[var(--accent-soft)] ${FOCUS_STYLE}`;
 const HEADER_PANEL = "border-[var(--border-washi)] bg-[var(--bg-card)]";
 
 function HeaderLinks({ links, pathname, onNavigate, plain = false }: { links: readonly HeaderLink[]; pathname: string; onNavigate: () => void; plain?: boolean }) {
@@ -283,7 +283,8 @@ export default function Header() {
             <BrandLogo className="gap-2.5" symbolClassName="h-[34px]! w-[34px]! shrink-0" wordmarkClassName="header-wordmark text-xl! font-semibold tracking-[0.025em]!" />
           </Link>
           <nav aria-label="主要ナビゲーション" className={`${DESKTOP_LAYOUT} shrink-0 items-center gap-2 whitespace-nowrap`}>
-            <Link href={SERIES.dictionary.href} onClick={closeNavigation} aria-current={dictionaryActive ? pathname === "/tsubo" ? "page" : "true" : undefined} className={`${NAV_CONTROL} ${dictionaryActive ? "bg-[var(--accent-soft)]" : ""}`}>{SERIES.dictionary.shortName}</Link>
+            <Link href={SERIES.dictionary.href} onClick={closeNavigation} aria-current={dictionaryActive && !symptomsActive ? pathname === "/tsubo" ? "page" : "true" : undefined} className={NAV_CONTROL}>{SERIES.dictionary.shortName}</Link>
+            <Link href={ALL_NAV_ITEMS.symptoms.href} onClick={closeNavigation} aria-current={symptomsActive ? pathname === ALL_NAV_ITEMS.symptoms.href ? "page" : "true" : undefined} className={NAV_CONTROL}>症状別ガイド</Link>
             <div className="relative">
               {dropdownButton("learn", SERIES.reading.shortName, learnActive)}
               {openDropdown === "learn" ? <div id={dropdownId("learn")} className={`absolute left-0 top-full mt-2 max-h-[70vh] w-80 overflow-y-auto whitespace-normal rounded-xl border p-2 shadow-lg ${HEADER_PANEL}`}><HeaderLinks links={LEARN_LINKS} pathname={pathname} onNavigate={closeNavigation} /></div> : null}
@@ -293,7 +294,7 @@ export default function Header() {
               {openDropdown === "clinical" ? <div id={dropdownId("clinical")} className={`clinical-header-menu absolute left-0 top-full mt-2 max-h-[75vh] overflow-y-auto whitespace-normal rounded-xl border p-2 shadow-lg ${HEADER_PANEL}`}><ClinicalMenu pathname={pathname} onNavigate={closeNavigation} /></div> : null}
             </div>
             <button ref={desktopSearchRef} type="button" onClick={() => openSearch()} aria-label="サイト内検索を開く" aria-haspopup="dialog" title="サイト内検索（Ctrl+K / ⌘K）" className={`${NAV_CONTROL} border border-[var(--border-washi)]`}><Search aria-hidden="true" className="h-[18px] w-[18px] shrink-0" /><span>検索</span></button>
-            <ThemeSwitch />
+            <ThemeSwitch compact />
             <div className="relative">
               {dropdownButton("settings", "サイト設定", false)}
               {openDropdown === "settings" ? <div id={dropdownId("settings")} className={`absolute right-0 top-full mt-2 max-h-[75vh] w-88 space-y-3 overflow-y-auto whitespace-normal rounded-xl border p-3 shadow-lg ${HEADER_PANEL}`}><HeaderLinks links={SITE_LINKS} pathname={pathname} onNavigate={closeNavigation} /><HeaderSettings onOpenInstall={openInstallGuide} /></div> : null}

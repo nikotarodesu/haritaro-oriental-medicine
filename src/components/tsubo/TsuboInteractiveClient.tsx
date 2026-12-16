@@ -78,7 +78,8 @@ function TsuboUrlSync({ restore }: { restore: (query: string) => void | (() => v
   return null;
 }
 
-export default function TsuboInteractiveClient({ bodyMapChoices, featuredPoints, nearbyComparisons, indexLinks, symptomSearch }: {
+export default function TsuboInteractiveClient({ bodyMapChoices, heading, featuredPoints, nearbyComparisons, indexLinks, symptomSearch }: {
+  heading: ReactNode;
   bodyMapChoices: BodyMapChoice[];
   featuredPoints?: ReactNode;
   nearbyComparisons?: ReactNode;
@@ -301,6 +302,7 @@ export default function TsuboInteractiveClient({ bodyMapChoices, featuredPoints,
     searchInputRef.current?.focus();
   };
   const clearSearchQuery = () => {
+    if (!hasSelectionFilters && !showFilters) setShowBodyMap(true);
     updateFilters({ searchQuery: "", currentPage: 1 });
     searchInputRef.current?.focus();
   };
@@ -414,79 +416,82 @@ export default function TsuboInteractiveClient({ bodyMapChoices, featuredPoints,
   return (
     <div className="tsubo-search-layout atlas-search-layout">
       <Suspense fallback={null}><TsuboUrlSync restore={restoreUrl} /></Suspense>
-      <form action="/search" role="search" aria-label="ツボ図鑑内の検索" className="atlas-search-panel" onSubmit={event => {
+      <form action="/search" role="search" aria-label="ツボ図鑑内の検索" className="atlas-search-panel"
+        data-panel={showBodyMap ? "map" : showFilters ? "meridians" : undefined}
+        data-searching={hasSearchQuery || undefined} onSubmit={event => {
         event.preventDefault();
         if (composingSearch.current) return;
         const results = resultsRef.current;
         if (!results) return;
         const disclosure = results.closest("details");
         if (disclosure) disclosure.open = true;
-        results.focus();
+        focusResults();
       }}>
-        <label htmlFor="tsubo-search" className="atlas-search-label">
-          ツボを検索
-        </label>
-        <div className="relative">
-          <Search aria-hidden="true" className="w-5 h-5 text-[#737C77] absolute left-4 top-1/2 -translate-y-1/2 pointer-events-none" />
-          <input
-            id="tsubo-search"
-            name="q"
-            ref={searchInputRef}
-            aria-describedby="tsubo-search-examples"
-            type="search"
-            enterKeyHint="search"
-            autoComplete="off"
-            value={searchQuery}
-            onCompositionStart={() => { composingSearch.current = true; }}
-            onCompositionEnd={() => { composingSearch.current = false; }}
-            onChange={event => {
-              const value = event.target.value;
-              if (!searchQuery.trim() && value.trim()) {
-                setShowBodyMap(false);
-                setShowFilters(false);
-              }
-              updateFilters({ searchQuery: value, currentPage: 1 });
-            }}
-            placeholder="合谷、手首のツボ、LI4"
-            className="atlas-search-input atlas-target"
-          />
-          {searchQuery && (
-            <button
-              type="button"
-              onClick={clearSearchQuery}
-              className="absolute right-2 top-1/2 -translate-y-1/2 min-h-[44px] min-w-[44px] inline-flex items-center justify-center text-[#737C77] hover:text-[#232826] dark:hover:text-[#FAF8F5] p-2 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors focus-visible:outline-2 focus-visible:outline-offset-2"
-              title="検索語をクリア"
-              aria-label="検索語をクリア"
-            >
-              <X className="w-5 h-5" />
-            </button>
-          )}
-        </div>
-        <p id="tsubo-search-examples" className="text-sm text-[#59615D] dark:text-[#A0B0BC] leading-relaxed">
-          ツボの名前・読み・部位・経絡・コードで探せます。
-        </p>
-        {extraPoint && totalItems > 0 && (
-          <div className="rounded-lg border border-frame bg-panel-selected px-3">
-            <Link href={extraPoint.href} className="atlas-text-action">
-              奇穴の索引で{extraPoint.name}（{extraPoint.code}）を見る <ArrowRight size={15} aria-hidden="true" />
-            </Link>
+        <div className="atlas-query">
+          {heading}
+          <label htmlFor="tsubo-search" className="sr-only">ツボを検索</label>
+          <div className="atlas-query-field">
+            <Search aria-hidden="true" size={19} />
+            <input
+              id="tsubo-search"
+              name="q"
+              ref={searchInputRef}
+              aria-describedby="tsubo-search-examples"
+              type="search"
+              enterKeyHint="search"
+              autoComplete="off"
+              value={searchQuery}
+              onCompositionStart={() => { composingSearch.current = true; }}
+              onCompositionEnd={() => { composingSearch.current = false; }}
+              onChange={event => {
+                const value = event.target.value;
+                if (!searchQuery.trim() && value.trim()) {
+                  setShowBodyMap(false);
+                  setShowFilters(false);
+                }
+                if (searchQuery.trim() && !value.trim() && !hasSelectionFilters && !showFilters) setShowBodyMap(true);
+                updateFilters({ searchQuery: value, currentPage: 1 });
+              }}
+              placeholder="合谷、手首、LI4"
+              className="atlas-search-input atlas-target"
+            />
+            {searchQuery && (
+              <button
+                type="button"
+                onClick={clearSearchQuery}
+                className="atlas-query-clear"
+                title="検索語をクリア"
+                aria-label="検索語をクリア"
+              >
+                <X className="w-5 h-5" />
+              </button>
+            )}
+            <button type="submit" className="atlas-query-submit">検索</button>
           </div>
-        )}
-        <noscript><button type="submit" className="atlas-text-action">サイト内検索で調べる</button></noscript>
-
-        <div className="tsubo-filter-toggles">
-          <button type="button" onClick={() => { setShowBodyMap(!showBodyMap); setShowFilters(false); }}
-            aria-expanded={showBodyMap} aria-controls="tsubo-body-filter" className="tsubo-filter-toggle">
-            <Compass aria-hidden="true" className="h-4 w-4" />
-            <span>{hasRegion ? `部位（${selectedBodyPart}）` : "部位から探す"}</span>
-            <ChevronDown aria-hidden="true" className="tsubo-toggle-chevron h-4 w-4" />
-          </button>
-          <button type="button" onClick={() => { setShowFilters(!showFilters); setShowBodyMap(false); }}
-            aria-expanded={showFilters} aria-controls="tsubo-detail-filters" className="tsubo-filter-toggle">
-            <SlidersHorizontal aria-hidden="true" className="h-4 w-4" />
-            <span>{hasMeridian ? `経絡（${selectedMeridian}）` : "経絡から探す"}</span>
-            <ChevronDown aria-hidden="true" className="tsubo-toggle-chevron h-4 w-4" />
-          </button>
+          <p id="tsubo-search-examples" className={hasSearchQuery ? "sr-only" : "atlas-query-hint"}>
+            名前・読み・部位・経絡・コードで探せます。
+          </p>
+          {extraPoint && totalItems > 0 && (
+            <div className="rounded-lg border border-frame bg-panel-selected px-3">
+              <Link href={extraPoint.href} className="atlas-text-action">
+                奇穴の索引で{extraPoint.name}（{extraPoint.code}）を見る <ArrowRight size={15} aria-hidden="true" />
+              </Link>
+            </div>
+          )}
+          <div className="tsubo-filter-toggles">
+            <button type="button" onClick={() => { setShowBodyMap(!showBodyMap); setShowFilters(false); }}
+              aria-expanded={showBodyMap} aria-controls="tsubo-body-filter" className="tsubo-filter-toggle">
+              <Compass aria-hidden="true" className="h-4 w-4" />
+              <span>{hasRegion ? `部位（${selectedBodyPart}）` : "部位から探す"}</span>
+              <ChevronDown aria-hidden="true" className="tsubo-toggle-chevron h-4 w-4" />
+            </button>
+            <button type="button" onClick={() => { setShowFilters(!showFilters); setShowBodyMap(false); }}
+              aria-expanded={showFilters} aria-controls="tsubo-detail-filters" className="tsubo-filter-toggle">
+              <SlidersHorizontal aria-hidden="true" className="h-4 w-4" />
+              <span>{hasMeridian ? `経絡（${selectedMeridian}）` : "経絡から探す"}</span>
+              <ChevronDown aria-hidden="true" className="tsubo-toggle-chevron h-4 w-4" />
+            </button>
+          </div>
         </div>
         <section id="tsubo-body-filter" hidden={!showBodyMap} aria-label="部位を選択">
           <BodyMapSvg choices={bodyMapChoices} selectedBodyPart={selectedBodyPart} showCounts={regionalBrowse}
@@ -498,6 +503,7 @@ export default function TsuboInteractiveClient({ bodyMapChoices, featuredPoints,
           </div>
         </section>
         <section id="tsubo-detail-filters" hidden={!showFilters} aria-label="経絡を選択">
+          <h2>経絡を選ぶ</h2>
           <div className="atlas-filter-list atlas-meridian-choices">
             {MERIDIANS.map(({ id, shortName, codePrefix, totalPoints }) => (
               <button key={id} type="button" aria-pressed={selectedMeridian === shortName}
@@ -512,28 +518,32 @@ export default function TsuboInteractiveClient({ bodyMapChoices, featuredPoints,
             <a href="#tsubo-index" className="atlas-search-index-link">経絡別の索引</a>
           </div>
         </section>
-        <details className="atlas-other-filters" open={hasOtherFilters || undefined}>
-          <summary>{hasOtherFilters ? [selectedCategory !== "すべて" && selectedCategory, onlyPublished && "主要経穴"].filter(Boolean).join("・") : "要穴・主要経穴で絞る"}</summary>
-          <div className="atlas-filter-list" aria-label="要穴分類" role="group">
-            {KEY_POINT_FILTER_LABELS.map(category => (
-              <button key={category} type="button" aria-pressed={selectedCategory === category}
-                onClick={() => updateFilters({ selectedCategory: selectedCategory === category ? "すべて" : category, currentPage: 1 })}>
-                {category}
-              </button>
-            ))}
-          </div>
-          <label><input type="checkbox" checked={onlyPublished}
-            onChange={event => updateFilters({ onlyPublished: event.target.checked, currentPage: 1 })} />
-            主要経穴（{publishedCount}穴）のみ表示</label>
-        </details>
-        {!showBodyMap && !showFilters && emptyResults}
-        <nav aria-label="症状・一覧・比較" className="dictionary-search-shortcuts" data-searching={hasSearchQuery || undefined}>
-          {!hasSearchQuery && symptomSearch}
-          {!hasSearchQuery && totalItems > 0 && !(showBodyMap && hasRegion || showFilters && hasMeridian) &&
-            <a href="#tsubo-list" className="atlas-search-index-link">{browsingWithoutFilters ? `全${allPoints.length}穴を見る` : resultsLinkText}</a>}
-          {nearbyComparisons && <a href="#nearby-comparisons" className="dictionary-comparison-link"><span>近いツボを比べる</span><small>同じ部位の目印を図で見分ける</small></a>}
-          <Link href="/tsubo/compare?empty=1" className="dictionary-comparison-link"><span>ツボを選んで比べる</span><small>名前や番号で2〜3穴を選ぶ</small></Link>
-        </nav>
+        <div className="atlas-search-options">
+          <details className="atlas-other-filters" open={hasOtherFilters || undefined}>
+            <summary>{hasOtherFilters ? [selectedCategory !== "すべて" && selectedCategory, onlyPublished && "主要経穴"].filter(Boolean).join("・") : "要穴・主要経穴で絞る"}</summary>
+            <div className="atlas-filter-list" aria-label="要穴分類" role="group">
+              {KEY_POINT_FILTER_LABELS.map(category => (
+                <button key={category} type="button" aria-pressed={selectedCategory === category}
+                  onClick={() => updateFilters({ selectedCategory: selectedCategory === category ? "すべて" : category, currentPage: 1 })}>
+                  {category}
+                </button>
+              ))}
+            </div>
+            <label><input type="checkbox" checked={onlyPublished}
+              onChange={event => updateFilters({ onlyPublished: event.target.checked, currentPage: 1 })} />
+              主要経穴（{publishedCount}穴）のみ表示</label>
+          </details>
+          {!showBodyMap && !showFilters && emptyResults}
+          <nav aria-label="症状・一覧・比較" className="dictionary-search-shortcuts" data-searching={hasSearchQuery || undefined}>
+            {!hasSearchQuery && symptomSearch}
+            {!hasSearchQuery && totalItems > 0 && !(showBodyMap && hasRegion || showFilters && hasMeridian) &&
+              <a href="#tsubo-list" className="dictionary-comparison-link">
+                <span>{browsingWithoutFilters ? `全${allPoints.length}穴を見る` : resultsLinkText}</span><ArrowRight size={16} aria-hidden="true" />
+              </a>}
+            {nearbyComparisons && <a href="#nearby-comparisons" className="dictionary-comparison-link"><span>近いツボを比べる</span><ArrowRight size={16} aria-hidden="true" /></a>}
+            <Link href="/tsubo/compare?empty=1" className="dictionary-comparison-link"><span>ツボを選んで比べる</span><ArrowRight size={16} aria-hidden="true" /></Link>
+          </nav>
+        </div>
       </form>
       {!hasSearchQuery && indexLinks}
 

@@ -6,24 +6,24 @@ import type { PublicLectureSeries } from "@/data/publicLectures";
 import { getLectureIndexGroups, readingUnits } from "@/data/publicLectures/readingUnits";
 
 const stages = [
-  { title: "基礎を知る", chapters: ["intro", "yin-yang", "five-elements"] },
-  { title: "体の働きを学ぶ", chapters: ["qi-blood-water", "zangfu", "vital-function", "meridians"] },
-  { title: "不調の経過を考える", chapters: ["pathology"] },
-  { title: "問診と施術方針", chapters: ["diagnosis", "treatment"] },
+  { title: "基礎を知る", topics: "東洋医学の見方、陰陽、五行", chapters: ["intro", "yin-yang", "five-elements"] },
+  { title: "体の働きを学ぶ", topics: "気・血・津液、五臓六腑、経絡", chapters: ["qi-blood-water", "zangfu", "vital-function", "meridians"] },
+  { title: "不調の経過を考える", topics: "病因・病機、不足と滞り", chapters: ["pathology"] },
+  { title: "問診と施術方針", topics: "四診、弁証、治法", chapters: ["diagnosis", "treatment"] },
 ];
 
-function ReadingChapters() {
+function ReadingChapters({ showTopics }: { showTopics: boolean }) {
   const groups = getLectureIndexGroups("reading");
   return (
     <div className="reading-chapters">
-      {stages.map(({ title, chapters }) => {
+      {stages.map(({ title, chapters, topics }) => {
         const sections = groups.filter(group => chapters.includes(group.id));
         const units = readingUnits.filter(unit => chapters.includes(unit.chapter));
         if (!units.length) return null;
         const start = readingUnits.indexOf(units[0]) + 1;
         return (
           <HashTargetDetails key={title} className="reader-contents" summary={<>
-            <span>{title}</span>
+            <span>{title}{showTopics && <span className="chapter-topics">{topics}</span>}</span>
             <small>第{start}〜{start + units.length - 1}講</small>
             <ChevronDown aria-hidden="true" />
           </>}>
@@ -51,12 +51,13 @@ function ReadingChapters() {
   );
 }
 
-export default function PublicLectureIndex({ series, excludeHrefs = [], separateChapterAnchors = false }: {
+export default function PublicLectureIndex({ series, showTopics = false, excludeHrefs = [], separateChapterAnchors = false }: {
   series?: PublicLectureSeries;
+  showTopics?: boolean;
   excludeHrefs?: readonly string[];
   separateChapterAnchors?: boolean;
 }) {
-  if (series === "reading") return <ReadingChapters />;
+  if (series === "reading") return <ReadingChapters showTopics={showTopics} />;
   const excluded = new Set(excludeHrefs);
   const groups = getLectureIndexGroups(series).map(group => ({
     ...group,

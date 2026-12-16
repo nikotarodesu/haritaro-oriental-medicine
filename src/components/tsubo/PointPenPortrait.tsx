@@ -14,18 +14,19 @@ export function hasPointPenPortrait(code: string): code is PortraitCode {
   return Object.hasOwn(portraits, code);
 }
 
-export default function PointPenPortrait({ code, className, sizes, alt = "", cover = false }: {
+export default function PointPenPortrait({ code, className, sizes, alt = "", cover = false, eager = false }: {
   code: PortraitCode;
   className?: string;
   sizes: string;
   alt?: string;
   cover?: boolean;
+  eager?: boolean;
 }) {
   const { file, x, y } = portraits[code];
   return (
     <span className={`point-pen-portrait ${className ?? ""}`} data-portrait={code}>
       <Image src={`/illustrations/${file}`} width={768} height={1152} sizes={sizes} alt={alt}
-        loading={cover ? "eager" : "lazy"} fetchPriority={cover ? "high" : undefined} />
+        loading={cover || eager ? "eager" : "lazy"} fetchPriority={cover ? "high" : eager ? "low" : undefined} />
       <span className="platform-hand-point" style={{ left: x, top: y }} aria-hidden="true" />
     </span>
   );
