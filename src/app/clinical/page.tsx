@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import { ArrowRight, BookOpen, Gamepad2, GitCompareArrows, GraduationCap, Info, NotebookPen, ShieldCheck } from 'lucide-react';
+import { ArrowRight, BookOpen, GitCompareArrows, GraduationCap, Info, NotebookPen, ShieldCheck } from 'lucide-react';
 import { PAGE_REVISIONS } from '@/config/contentUpdates';
 import { ALL_NAV_ITEMS } from '@/config/navigationItems';
 import { KNEE_RESEARCH_HREF, PATTERN_AGREEMENT_HREF } from '@/config/acupunctureLearning';
@@ -41,11 +41,11 @@ const checks = [
 ] as const;
 
 const caseCatalog = { ...ALL_NAV_ITEMS.cases, label: `全${CASE_STUDY_DESCRIPTORS.length}例から選ぶ` };
+const simulation = ALL_NAV_ITEMS.clinical_simulation;
 
 const exercises = [
   { ...ALL_NAV_ITEMS.simulator, label: '弁証（所見から見立てる）', description: '3つの模擬症例を6段階で検討します。条件を変え、見立てを見直します。' },
   { ...ALL_NAV_ITEMS.haiketsu, label: '配穴を練習する', description: 'ツボを組み合わせ、選んだ理由を書きます。' },
-  { href: '/clinical/simulation', label: '臨床シミュレーション（ゲーム）', description: '架空の患者を問診・四診・証立て・施術まで通して診る物語形式の学習ゲームです。進行はこの端末に保存されます。', icon: Gamepad2 },
 ];
 
 const headacheCourseIntroHref = '/curriculum/lecture-practice-1';
@@ -78,7 +78,7 @@ const schema = {
   publisher: { '@id': SITE_ORIGIN + '/#organization' },
   mainEntity: {
     '@type': 'ItemList',
-    itemListElement: [caseCatalog, ...exercises, ...checks].map((item, index) => ({
+    itemListElement: [caseCatalog, simulation, ...exercises, ...checks].map((item, index) => ({
       '@type': 'ListItem', position: index + 1, name: item.label, url: SITE_ORIGIN + item.href,
     })),
   },
@@ -111,6 +111,15 @@ export default function ClinicalLandingPage() {
           <Link href="/symptoms" className="ui-text-link mt-2 inline-flex min-h-11 items-center text-sm">症状から受診の目安を探す（一般向け）</Link>
         </div>
       </header>
+
+      <Link className="case-simulation print:hidden" href={simulation.href}>
+        <span className="case-scene" aria-hidden="true" />
+        <span>
+          <strong>臨床シミュレーション</strong>
+          <span>鍼灸院の見習いとして過ごす5日間。まずは院長と一緒に、患者さんの話を聞いてみましょう。</span>
+        </span>
+        <span>ゲームで練習する<ArrowRight size={18} aria-hidden="true" /></span>
+      </Link>
 
       <section id="headache-course" className="case-course" aria-labelledby="headache-course-heading">
         <div className="case-guide">

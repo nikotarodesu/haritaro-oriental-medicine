@@ -419,7 +419,7 @@ export const PAGE_REVISIONS: Record<string, string> = {
     '/learn/lectures/how-patterns-change',
   ].map(route => [route, '2026-12-09'])),
   '/updates': '2026-12-15',
-  '/clinical': '2026-12-11',
+  '/clinical': '2026-12-16',
   // 2026-12-16: 臨床シミュレーション（学習ゲーム）を /clinical/simulation に新設。
   '/clinical/simulation': '2026-12-16',
   '/learn/lectures/meridians-and-points': '2026-12-11',

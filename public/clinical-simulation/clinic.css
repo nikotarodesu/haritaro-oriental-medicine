@@ -1,0 +1,311 @@
+/* Match the paper, ink and evergreen accents of the clinical directory. */
+:root {
+  --bg: #faf9f5;
+  --surface: #fffefb;
+  --surface-alt: #eff3ee;
+  --text: #193532;
+  --dim: #52645f;
+  --border: #cbd6ce;
+  --accent: #17564e;
+  --on-accent: #fffaf4;
+  --vermillion: #9c462f;
+  --gold: #865521;
+  --moss: #31664c;
+  --radius: 10px;
+  --action: #164d46;
+  --soft: #e5efeb;
+  --warm: #9c462f;
+  --font-round: "Hiragino Sans", "Yu Gothic Medium", "Meiryo", system-ui, sans-serif;
+  --font-game: var(--font-round);
+  --font-mincho: "Yu Mincho", "Hiragino Mincho ProN", "Noto Serif JP", serif;
+  color-scheme: light;
+}
+:root[data-theme=dark] {
+  --bg: #151d24;
+  --surface: #202a33;
+  --surface-alt: #29383f;
+  --text: #f0ede7;
+  --dim: #b9c9ce;
+  --border: #43565d;
+  --accent: #a7dacf;
+  --on-accent: #162c2a;
+  --vermillion: #f0a58a;
+  --gold: #e6c387;
+  --moss: #a1cba8;
+  --action: #296457;
+  --soft: #273f3e;
+  --warm: #f0a58a;
+  color-scheme: dark;
+}
+:root[data-font-size=large] { font-size: 112.5%; }
+:root[data-font-size=xlarge] { font-size: 125%; }
+body { background: var(--bg); color: var(--text); font: 1rem/1.65 var(--font-round); }
+button, summary { cursor: pointer; touch-action: manipulation; }
+button:disabled { cursor: default; }
+button:not(:disabled):active { transform: translateY(1px); }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+button, a, summary { -webkit-tap-highlight-color: transparent; }
+.loading { padding: 3rem; color: var(--dim); text-align: center; }
+#storage-warning { padding: .6rem; text-align: center; background: #f8e8da; color: #603e29; font-size: .875rem; }
+.lobby {
+  display: grid;
+  grid-template-columns: minmax(0, 1.18fr) minmax(0, 1fr);
+  align-items: start;
+  gap: clamp(1.2rem, 3.2vw, 2.4rem);
+  max-width: 66rem;
+  margin-inline: auto;
+  padding-block: 2px .5rem;
+}
+.today { background: var(--surface); border: 1px solid var(--border); border-radius: 13px; overflow: hidden; }
+.scene { position: relative; display: grid; align-items: end; min-height: clamp(11rem, 24vw, 17rem); isolation: isolate; }
+.scene img, .scene::after { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: -2; }
+.scene::after { content: ""; background: linear-gradient(0deg, #0a1c27ea, #0a1c2759 43%, transparent 70%); z-index: -1; }
+.chapter { padding: 1.1rem clamp(1rem, 2.5vw, 1.65rem); color: white; text-shadow: 0 1px 4px #101c2c; }
+.chapter span { font-size: .82rem; letter-spacing: .09em; font-weight: 700; color: #ffe4b8; }
+.chapter h2 { font: 700 clamp(1.5rem, 3.5vw, 2rem)/1.4 var(--font-mincho); letter-spacing: .055em; }
+.invitation { padding: 1.1rem clamp(1rem, 2.5vw, 1.65rem) 1.35rem; }
+.route { display: flex; justify-content: space-between; align-items: center; color: var(--accent); font-size: .9rem; font-weight: 700; }
+.route i { font: 1.25rem/1 var(--font-mincho); color: var(--warm); }
+.storyline { margin-block: .75rem 1rem; line-height: 1.8; text-wrap: pretty; }
+.primary, .secondary, .payday {
+  display: inline-flex; justify-content: center; align-items: center; min-height: 44px;
+  font-weight: 700; border-radius: 8px; padding: .5rem .9rem;
+}
+.primary { position: relative; width: 100%; min-height: 3.35rem; background: var(--action); color: #fffaf4; font-size: 1.08rem; padding-inline: 1.8rem; }
+.primary span { position: absolute; right: 1rem; font-size: 1.2em; }
+.primary:hover { background: #103e38; }
+.secondary, .payday { border: 1px solid var(--border); color: var(--accent); font-size: .9rem; }
+.payday { width: 100%; margin-bottom: .6rem; color: var(--warm); }
+.timeline { display: flex; gap: .4rem; }
+.timeline li { flex: 1; border-top: 3px solid var(--border); text-align: center; padding-top: .25rem; font-weight: 600; font-size: .875rem; color: var(--dim); }
+.timeline small { display: block; }
+.timeline .visited { border-color: var(--accent); color: var(--accent); }
+.timeline [aria-current] { border-color: var(--warm); color: var(--warm); }
+.profile { display: flex; gap: 1rem; align-items: center; }
+.portrait { flex: none; height: 5.75rem; width: 3.25rem; border-radius: 8px; background: var(--soft); }
+.portrait svg { width: 100%; height: 100%; }
+.stats { flex: 1; min-width: 0; }
+.identity, .xp, .tool-title, .settings > div { display: flex; justify-content: space-between; flex-wrap: wrap; align-items: center; gap: .2rem; }
+.identity h2, .tool-title h2 { font: 700 1.2rem/1.5 var(--font-mincho); letter-spacing: .035em; }
+.identity span { color: var(--warm); font-size: .9rem; font-weight: 650; }
+.xp, .summary dt, .actions small, .records small { font-size: .8125rem; color: var(--dim); }
+.stats progress { display: block; width: 100%; height: 7px; margin-block: .65rem .45rem; background: var(--border); color: var(--accent); accent-color: var(--accent); border: 0; border-radius: 8px; overflow: hidden; }
+.stats progress::-webkit-progress-bar { background: var(--border); }
+.stats progress::-webkit-progress-value { background: var(--accent); }
+.summary { display: grid; grid-template-columns: .85fr 1fr 1.15fr; padding-block: .8rem; margin-block: 1.1rem; border-block: 1px solid var(--border); text-align: center; }
+.summary div + div { border-left: 1px solid var(--border); }
+.summary dd { font-weight: 700; font-size: .96rem; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+.actions { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: .65rem; }
+.actions button { display: flex; align-items: center; gap: clamp(.55rem, 1.2vw, 1rem); padding: .8rem clamp(.65rem, 1.3vw, 1.25rem); border: 1px solid var(--border); border-radius: 9px; background: var(--surface); text-align: left; }
+.actions svg { color: var(--accent); width: 1.45rem; height: 1.45rem; flex: none; stroke-width: 1.7; }
+.actions strong, .actions small, .records small { display: block; line-height: 1.6; }
+.actions button:hover, .actions button[aria-expanded=true], .secondary:hover, .records button:hover { background: var(--soft); border-color: var(--accent); }
+.help summary { display: flex; justify-content: space-between; align-items: center; min-height: 46px; font-weight: 600; color: var(--accent); margin-top: .65rem; }
+.help summary::after { content: "+"; font-size: 1.15rem; }
+.help details[open] summary::after { content: "−"; }
+.help, .tool-panel, .event, .news { font-size: .9rem; }
+.help p, .tool-panel p, .event p, .items strong { display: block; margin-bottom: .6rem; }
+.help p { color: var(--dim); }
+.tool-panel, .event, .news { margin-top: .75rem; padding: 1rem; background: var(--soft); border-radius: 8px; }
+.tool-title { margin-bottom: .75rem; }
+.records button { display: flex; justify-content: space-between; align-items: center; gap: .5rem; width: 100%; text-align: left; background: var(--surface); padding: .65rem; margin-top: .45rem; border-radius: 6px; }
+.practice-link { flex: none; font-size: .82rem; color: var(--accent); }
+.settings > div { min-height: 3.25rem; }
+.event button { margin: .1rem .3rem .1rem 0; }
+.event h3 { font-weight: 700; }
+@media (max-width: 45rem) {
+  .lobby { grid-template-columns: minmax(0,1fr); gap: 1.25rem; max-width: 34rem; }
+  .scene { min-height: clamp(8.2rem, 44vw, 13rem); }
+  .chapter { padding: .75rem 1rem; }
+  .invitation { padding: .85rem .95rem 1rem; }
+  .storyline { font-size: .94rem; margin-block: .55rem .8rem; }
+  .summary { margin-block: .8rem; padding-block: .55rem; }
+  .actions { gap: .45rem; }
+  .actions button { gap: .55rem; padding: .65rem; }
+  .portrait { height: 4.9rem; width: 2.8rem; }
+}
+@media (max-width: 23rem) {
+  .actions button { flex-direction: column; align-items: flex-start; gap: .2rem; }
+  .actions svg { width: 1.1rem; height: 1.1rem; }
+  .primary { font-size: 1rem; }
+  .primary span { right: .5rem; }
+  .route { font-size: .8rem; }
+  .timeline li { font-size: .75rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
+}
+
+/* Keep the art and the dialogue together and give the choices their own scroll area. */
+.consultation {
+  width: 100%; max-width: 75rem; height: 100dvh; min-height: 32rem;
+  margin: 0 auto; padding: 0 clamp(.4rem, 1.3vw, 1rem) .5rem;
+  display: flex; flex-direction: column; gap: .6rem;
+}
+.consultation > header { padding: .55rem .8rem; }
+.consultation > header nav { font-size: .88rem; gap: .6rem; }
+.consultation > header nav > span { gap: .6rem; }
+.consultation > header nav [aria-current] {
+  border-radius: 5px; padding: .2rem .65rem; color: var(--accent); background: var(--soft);
+}
+.workbench {
+  flex: 1; min-height: 0; display: grid; grid-template-columns: minmax(0,.85fr) minmax(0,1.15fr);
+  grid-template-rows: minmax(0, 1fr); gap: .75rem;
+}
+.workbench .spotlight { height: 100%; min-width: 0; }
+.conversation { min-width: 0; min-height: 0; display: flex; flex-direction: column; }
+.dialogue { background: var(--soft); border-radius: var(--radius); padding: .15rem .95rem .3rem; min-width: 0; }
+.dialogue button { display: flex; justify-content: space-between; align-items: center; width: 100%; color: var(--accent); font-size: .88rem; min-height: 2.1rem; }
+.dialogue button span { font-size: .79rem; }
+.dialogue p { padding-bottom: .25rem; font-size: 1.12rem; max-height: 8em; overflow: auto; line-height: 1.6; }
+.dialogue mark { background: transparent; color: var(--gold); font-weight: 700; text-decoration: underline; }
+.cue { display: none; }
+.angry { color: var(--vermillion); }
+.choices { min-height: 0; flex: 1; overflow-y: auto; padding: .85rem; scroll-padding: .6rem; scrollbar-color: var(--border) transparent; }
+.choices button:not(:disabled):hover { outline: 1px solid var(--accent); }
+.complaint { font-size: 1rem; font-weight: 600; padding-bottom: .5rem; margin-bottom: .4rem; border-bottom: 1px solid var(--border); }
+.instructions { display: flow-root; margin-bottom: .4rem; }
+.instructions:has([aria-expanded=false]) { float: right; margin: 0 0 .2rem .5rem; }
+.instructions button, .hypothesis summary { color: var(--accent); font-weight: 600; font-size: .84rem; min-height: 2rem; padding-inline: .3rem; }
+.instructions button { float: right; }
+.instructions p, .hypothesis, .more-clues { padding: .55rem .7rem; background: var(--soft); border-radius: 8px; font-size: .875rem; }
+.hypothesis { padding-block: .3rem; margin-block: .55rem; }
+.hypothesis summary { line-height: 2rem; }
+.choices [aria-label=証立ての手順] { padding-top: .2rem; font-size: .8rem; }
+.choices [aria-label=証立て] .hypothesis { clear: both; }
+.more-clues { color: var(--warm); margin-top: .55rem; }
+.more-clues button { padding: .55rem .45rem 0 0; text-decoration: underline; }
+.point-list { display: flex; gap: .4rem; flex-wrap: wrap; margin: .6rem 0; }
+.point-list p { flex-basis: 100%; font-size: .9rem; font-weight: 650; }
+.point-list button { border: 1px solid var(--border); padding: .45rem .7rem; min-height: 44px; border-radius: 6px; font-size: .95rem; }
+.point-list [aria-pressed=true] { background: var(--accent); color: var(--on-accent); border-color: var(--accent); }
+.point-list [aria-pressed=true]::before { content: "✓ "; }
+.point-list button:disabled { opacity: .55; }
+.consultation-footer { flex: none; border-top: 1px solid var(--border); padding: .6rem; display: flex; gap: .55rem; }
+.consultation-footer button { font-family: var(--font-round); min-height: 46px; }
+.consultation-footer [role=group] button { border-width: 1px; border-color: var(--border); color: var(--accent); }
+.consultation-footer div:last-child button { background: var(--action); color: white; padding-inline: .4rem; }
+.consultation-footer div:last-child button:disabled { color: var(--dim); background: var(--surface-alt); opacity: 1; font-size: .94rem; }
+.next-glow { animation: none; box-shadow: none; }
+.leave-prompt { position: fixed; inset: 0; z-index: 90; display: grid; place-items: center; background: #081819a1; padding: 1rem; }
+.leave-prompt > div { max-width: 24rem; padding: 1.4rem; border-radius: 12px; background: var(--surface); }
+.leave-prompt h2 { font-weight: 700; font-size: 1.2rem; }
+.leave-prompt p { margin: 1rem 0; }
+.leave-prompt .secondary { width: 100%; margin-top: .5rem; }
+
+/* Scenes and examination overlays use dark illustrations in both themes. */
+.fixed[role=dialog], .night-scene, .morning-scene, .record-in, #clinic:is([data-screen=shop], [data-screen=salary]) {
+  --surface: #202a33; --surface-alt: #29383f; --text: #f0ede7; --dim: #c2d2d8; --bg: #151d24;
+  --accent: #a7dacf; --on-accent: #162c2a; --vermillion: #f0a58a; --gold: #e6c387;
+  --moss: #a1cba8; --border: #52616b; color: var(--text);
+}
+.night-scene, .morning-scene { overflow-y: auto; align-items: safe center; justify-content: safe center; }
+.morning-scene > div > button:first-child { background: #142129ee; color: white; }
+.night-scene { padding-block: 1rem; }
+@media (max-height: 42rem), (max-width: 22rem) {
+  .night-scene .spotlight { margin-bottom: .35rem; }
+  .night-scene .spotlight svg { height: clamp(4.5rem, 19dvh, 7rem); }
+  .night-scene .text-2xl { font-size: 1.15rem; margin-top: .5rem; }
+  .night-scene .text-base { font-size: .9rem; margin-top: .45rem; }
+  .night-scene .next-glow { margin-top: .85rem; padding-block: .65rem; }
+}
+[class~="bg-[var(--gold)]"][class~="text-[#2a2113]"] { background: #f0cd8d; color: #332313; }
+[class~="bg-[var(--vermillion)]"].text-white { background-color: #9d452d; color: white; }
+[class~="bg-[var(--gold)]"].text-white { background-color: #84541c; color: white; }
+[class~="bg-[var(--surface-alt)]"].text-white { color: var(--text); }
+@media (max-width: 45rem) {
+  .consultation { gap: .4rem; min-height: 30rem; padding-bottom: .3rem; }
+  .consultation > header { padding: .3rem .45rem; margin-top: .3rem; }
+  .consultation > header > div:first-child { gap: .35rem; }
+  .consultation > header > div:first-child button:first-child { padding-inline: .45rem; }
+  .consultation > header nav, .consultation > header nav > span { font-size: .82rem; gap: .4rem; }
+  .consultation > header nav { justify-content: space-around; }
+  .consultation > header > div:nth-child(2):has([role=status]) > span:last-child { display: none; }
+  .workbench { grid-template-columns: 24% minmax(0,1fr); grid-template-rows: auto minmax(0,1fr); gap: .4rem; }
+  .conversation { display: contents; }
+  .conversation > section { grid-column: 1 / -1; margin: 0; }
+  .workbench .spotlight { height: clamp(5.6rem, 13dvh, 8rem); }
+  .dialogue { padding: .1rem .6rem .2rem; }
+  .dialogue p { font-size: .96rem; max-height: 6em; line-height: 1.5; }
+  .consultation:not([data-phase=treatment]) .spotlight .clue-pop { display: none; }
+  .consultation:not([data-phase=treatment]) .cue { display: block; color: var(--gold); font-weight: 600; font-size: .78rem; line-height: 1.45; }
+  .consultation[data-phase=treatment] .workbench { grid-template-columns: minmax(0,1fr); grid-template-rows: auto auto minmax(0,1fr); }
+  .consultation[data-phase=treatment] .spotlight { height: clamp(10rem, 34dvh, 21rem); }
+  .consultation[data-phase=treatment] { min-height: 40rem; }
+  .consultation[data-phase=treatment] .dialogue p { max-height: 3em; font-size: .88rem; }
+  .choices { padding: .55rem; }
+  .complaint { font-size: .9rem; padding-bottom: .35rem; margin-bottom: .25rem; }
+  .choices [aria-label=証立ての手順] { display: none; }
+  .consultation-footer { padding: .38rem; gap: .35rem; }
+  .consultation-footer button { font-size: .8rem; padding: .3rem .4rem; }
+  .consultation-footer div:last-child button, .consultation-footer div:last-child button:disabled { font-size: .9rem; }
+}
+@media (max-width: 24rem) {
+  .consultation > header > div:first-child p span:last-child, .consultation > header > div:nth-child(2) > span:last-child { display: none; }
+  .consultation > header nav, .consultation > header nav > span { gap: .15rem; font-size: .78rem; }
+  .consultation-footer [role=group] button { padding-inline: .25rem; }
+  .dialogue button { font-size: .78rem; }
+  .dialogue button span { font-size: .72rem; }
+}
+
+
+/* Results stay readable without waiting for an animation. */
+.report { max-width: 46rem; margin: 0 auto; padding-top: 1.5rem; }
+.result-card, .reasoning, .next-tip { padding: 1.25rem 1.45rem; border-radius: 12px; }
+.result-card, .reasoning { background: var(--surface); border: 1px solid var(--border); }
+.result-head, .earnings, .review-links { display: flex; justify-content: space-between; align-items: center; gap: .25rem .6rem; flex-wrap: wrap; }
+.eyebrow { font-size: .88rem; color: var(--dim); }
+.result-head h2 { font: 700 1.6rem/1.6 var(--font-mincho); color: var(--accent); }
+.score { font-size: 2.5rem; font-weight: 700; line-height: 1.2; color: var(--warm); font-variant-numeric: tabular-nums; }
+.score small { font-size: .88rem; color: var(--dim); }
+.report .summary { margin: .8rem 0 .6rem; grid-template-columns: repeat(3,1fr); }
+.report .summary dd { font-size: 1.1rem; color: var(--accent); }
+.outcome, .earnings { margin-top: .65rem; font-size: .92rem; }
+.earnings { color: var(--accent); font-weight: 650; }
+.earnings span, .cap { font-size: .8rem; color: var(--dim); font-weight: 500; }
+.next-tip { background: var(--soft); margin-top: .8rem; }
+.report h3, .point-review h4 { font-weight: 700; color: var(--accent); margin-bottom: .35rem; }
+.report-actions { display: flex; flex-wrap: wrap; gap: .5rem; margin: 1rem 0 .55rem; }
+.report-actions button { flex: 1 1 auto; line-height: 1.5; }
+.report-actions .primary { width: auto; min-height: 3rem; padding: .6rem .95rem; }
+.basis { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; font-size: .88rem; font-weight: 600; margin-block: .75rem; }
+.basis span { color: var(--accent); background: var(--soft); padding: .3rem .45rem; border-radius: 5px; }
+.reasoning { margin: 1.3rem auto .8rem; }
+.report details { border-bottom: 1px solid var(--border); padding-inline: .3rem; }
+.report summary { min-height: 3rem; padding: .8rem 0; font-weight: 700; color: var(--accent); }
+.report details p { margin-bottom: .8rem; font-size: .94rem; }
+.review-links { justify-content: flex-start; gap: 0 1.25rem; margin: .65rem auto; }
+.review-links a { padding: .65rem 0; text-decoration: underline; text-underline-offset: .25rem; font-size: .9rem; color: var(--accent); }
+.choices .grid button[aria-pressed=true] [class~="bg-[var(--gold)]"] { background: #ffdda3; }
+.choices .grid button[aria-pressed=true] { --dim: var(--on-accent); }
+.choices [aria-label=証立て] > .grid { grid-template-columns: repeat(auto-fit, minmax(4.9rem,1fr)); }
+@media (max-width: 45rem) {
+  .report { padding-top: .8rem; }
+  .result-card, .reasoning, .next-tip { padding: .85rem 1rem; }
+  .result-head h2 { font-size: 1.25rem; }
+  .score { font-size: 2rem; }
+  .report-actions .primary { flex-basis: 100%; }
+  .choices [aria-label=証立て] > .grid > button { padding: .25rem .1rem; font-size: 1.1rem; }
+  .choices [aria-label=証立て] > .grid > button > span:first-child { margin-top: .25rem; }
+  .choices [aria-label=証立て] > .grid > button > span:first-child > span:first-child { display: none; }
+  .choices [aria-label=証立て] > .grid { grid-template-columns: repeat(auto-fit, minmax(4.5rem,1fr)); gap: .3rem; }
+  .choices [aria-label=証立て] > .grid:has(> :nth-child(5)) { grid-template-columns: repeat(3,minmax(0,1fr)); }
+  .consultation[data-phase=treatment]:has([aria-label="手応えの微調整"]) .spotlight { height: 18dvh; }
+  .consultation[data-phase=treatment] .workbench:has([aria-label="手応えの微調整"]) .choices { scroll-padding: 0; }
+}
+@media (max-width: 24rem) {
+  .consultation > header > div:first-child p { overflow: hidden; }
+  .consultation > header > div:first-child p span:first-child { display: none; }
+  .consultation > header > div:first-child p span:last-child { display: block; font-size: .75rem; }
+  .choices [aria-label=証立て] > .grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
+}
+@media (max-height: 42rem) and (max-width: 45rem) {
+  .consultation[data-phase=treatment] { min-height: 31rem; }
+  .consultation[data-phase=treatment] .spotlight { height: 24dvh; }
+  .consultation[data-phase=treatment] .dialogue p { max-height: 2.9em; }
+  .consultation[data-phase=treatment]:has(.record-in) .spotlight { display: none; }
+  .consultation[data-phase=treatment]:has(.record-in) .workbench { grid-template-rows: auto minmax(0,1fr); }
+  .consultation[data-phase=treatment]:has(.record-in) .dialogue { display: none; }
+  .consultation[data-phase=treatment]:has(.record-in) .conversation > section { grid-row: 1 / -1; }
+  .consultation .choices > [aria-label=施術] > div { margin-top: .2rem; }
+}

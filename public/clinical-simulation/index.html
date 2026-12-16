@@ -1,18 +1,27 @@
 <!doctype html>
-<html lang="en">
+<html lang="ja">
   <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="color-scheme" content="light dark" />
-    <!-- Empty inline icon: stops the browser fetching /favicon.ico, which
-         lives outside the space's routes and fails auth. -->
-    <link rel="icon" href="data:," />
-    <title>東洋医学 臨床シミュレーション</title>
-    
-  <link rel="stylesheet" crossorigin href="./assets/index-fjp3q7y0.css"><script type="module" crossorigin src="./assets/index-pxn46vmc.js"></script></head>
+    <meta name="robots" content="noindex" />
+    <link rel="canonical" href="https://www.haritaro.jp/clinical/simulation" />
+    <title>臨床シミュレーション｜はり太郎の臨床演習</title>
+    <link rel="stylesheet" href="./assets/index-fjp3q7y0.css" />
+    <link rel="stylesheet" href="./clinic.css" />
+    <link rel="modulepreload" href="./engine.js" />
+  </head>
   <body>
-    <div
-      data-generated-space-root=""
-    ></div>
+    <div id="clinic">
+      <p id="storage-warning" role="alert" hidden>ブラウザに保存できません。今回はページを閉じるまで遊べます。</p>
+      <div id="game"><p class="loading" role="status">診察室を準備しています…</p></div>
+    </div>
+    <script type="module">
+      import("./app.js").catch(() => {
+        document.getElementById("clinic").dataset.screen = "error";
+        document.getElementById("game").textContent = "ゲームを読み込めませんでした。ページを再読み込みしてください。";
+      });
+    </script>
+    <noscript>ゲームを遊ぶにはJavaScriptが必要です。</noscript>
   </body>
 </html>

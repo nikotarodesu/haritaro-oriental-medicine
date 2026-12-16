@@ -104,6 +104,29 @@
   font-size: clamp(.875rem, 2.6vw, 1rem);
 }
 .clinical-page--focused .case-start > a { flex: auto; }
+.case-simulation {
+  display: grid;
+  grid-template-columns: clamp(6rem, 18vw, 11rem) minmax(0, 1fr) auto;
+  gap: .4rem clamp(1rem, 2.5vw, 2rem);
+  align-items: center;
+  border-top: 1px solid var(--case-rule);
+  padding-block: 1.2rem;
+  color: var(--case-ink);
+}
+.case-scene {
+  background: url('/clinical-simulation/assets/clinic-855mc744.jpg') center / cover;
+  aspect-ratio: 1.75;
+  border-radius: .45rem;
+}
+.case-simulation strong { display: block; font: 700 clamp(1.1rem, 2vw, 1.4rem)/1.55 var(--font-serif); }
+.case-simulation strong + span { display: block; margin-top: .3rem; color: var(--text-secondary); font-size: .92rem; line-height: 1.7; }
+.case-simulation > span:last-child { display: flex; align-items: center; gap: .55rem; font-weight: 650; font-size: .95rem; }
+.case-simulation:hover > span:last-child { text-decoration: underline; text-underline-offset: .28em; }
+@media (max-width: 45rem) {
+  .case-simulation { grid-template-columns: minmax(0, 1fr) 24%; column-gap: .6rem; }
+  .case-simulation .case-scene { grid-area: 1 / 2; aspect-ratio: 1; }
+  .case-simulation > span:last-child { grid-column: 1 / -1; }
+}
 .clinical-page--focused .case-start .page-primary-action,
 .clinical-page--focused .case-resume .page-secondary-action {
   border-color: var(--case-ink);

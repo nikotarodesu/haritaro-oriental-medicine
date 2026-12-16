@@ -106,6 +106,7 @@ export default function HomePage() {
             <section className="cover-action cover-practice" aria-labelledby="practice-title">
               <h2 id="practice-title">症例をもとに、<br />見立てを練習。</h2>
               <Link href="/clinical" className="reading-start" data-analytics-action="home_clinical"><strong>臨床演習を始める</strong><ArrowRight aria-hidden="true" /></Link>
+              <Link className="cover-row" href="/clinical/simulation">臨床シミュレーションで遊ぶ<ArrowRight aria-hidden="true" /></Link>
               <Link className="cover-row" href="/cases#case-catalog">模擬症例を選ぶ<ArrowRight aria-hidden="true" /></Link>
               <Link className="cover-row" href="/tsubo/practice">ツボの位置を復習する<ArrowRight aria-hidden="true" /></Link>
             </section>

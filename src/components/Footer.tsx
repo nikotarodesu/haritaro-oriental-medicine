@@ -9,7 +9,7 @@ import BrandLogo from "@/components/brand/BrandLogo";
 const groups = [
   { title: "図鑑で調べる", links: [[ALL_NAV_ITEMS.tsubo_compare.href, ALL_NAV_ITEMS.tsubo_compare.label], ["/tsubo/pairs", "ツボの組み合わせを見る"], ["/tsubo/basics", "ツボ図鑑の読み方"], ["/tsubo/practice", "ツボの復習"]] },
   { title: "学ぶ", links: [[ACUPUNCTURE_GUIDE.href, ACUPUNCTURE_GUIDE.label], ["/learn/essentials", "学習の要点"], ["/articles", "解説記事"], ["/research", "研究アーカイブ"], [ALL_NAV_ITEMS.kokushi.href, ALL_NAV_ITEMS.kokushi.label], ["/glossary", "用語集"], ["/library", "古典・論文"]] },
-  { title: "演習", links: [ALL_NAV_ITEMS.diagnosis, ALL_NAV_ITEMS.gorou, ALL_NAV_ITEMS.cases, ALL_NAV_ITEMS.simulator, ALL_NAV_ITEMS.haiketsu].map(({ href, label }) => [href, label]) },
+  { title: "演習", links: [ALL_NAV_ITEMS.clinical_simulation, ALL_NAV_ITEMS.diagnosis, ALL_NAV_ITEMS.gorou, ALL_NAV_ITEMS.cases, ALL_NAV_ITEMS.simulator, ALL_NAV_ITEMS.haiketsu].map(({ href, label }) => [href, label]) },
   { title: "運営・出典", links: [["/about", "執筆・運営者"], ["/editorial-policy", "出典・専門確認の状況"], ["/safety", "受診の目安・安全性"], ["/updates", "更新情報"], ["/contact", "お問い合わせ"]] },
 ];
 

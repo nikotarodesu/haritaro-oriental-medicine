@@ -1,6 +1,7 @@
 import { 
   Home, 
   ClipboardPenLine,
+  Gamepad2,
   GraduationCap, 
   RotateCcw, 
   Award, 
@@ -20,6 +21,7 @@ import {
 export type NavItemId =
   | "home"
   | "clinical"
+  | "clinical_simulation"
   | "clinical_guides"
   | "tsubo_compare"
   | "curriculum"
@@ -52,6 +54,10 @@ export const ALL_NAV_ITEMS: Record<NavItemId, NavItemDefinition> = {
   },
   clinical_guides: {
     id: "clinical_guides", label: "臨床演習ガイド", shortLabel: "演習ガイド", description: "症状別に、学習用の問診・観察項目を確認する", icon: BookOpen, href: "/clinical#chief-complaints",
+  },
+  clinical_simulation: {
+    id: "clinical_simulation", label: "臨床シミュレーション（ゲーム）", shortLabel: "臨床ゲーム",
+    description: "架空の鍼灸院で、問診から配穴までを体験する", icon: Gamepad2, href: "/clinical/simulation",
   },
   tsubo_compare: {
     id: "tsubo_compare", label: "ツボを比べる", shortLabel: "ツボ比較", description: "ツボの位置・目印・注意点を並べて見る", icon: GitCompare, href: "/tsubo/compare",
@@ -173,6 +179,7 @@ export const ALL_NAV_ITEMS: Record<NavItemId, NavItemDefinition> = {
 
 /** Everyday destinations shared by the header and clinical home. */
 export const CLINICAL_PRIMARY_ITEMS = [
+  ALL_NAV_ITEMS.clinical_simulation,
   ALL_NAV_ITEMS.clinical_guides,
   ALL_NAV_ITEMS.tsubo_compare,
 ] as const satisfies readonly NavItemDefinition[];
