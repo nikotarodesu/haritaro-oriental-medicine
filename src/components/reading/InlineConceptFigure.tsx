@@ -1,3 +1,4 @@
+import DiagramPlayer from "@/components/design/DiagramPlayer";
 import type { ConceptIcon, ReadingFigure } from "@/types/reading";
 import type { ReactNode } from "react";
 
@@ -54,7 +55,7 @@ function FigureGraphic({ graphic, items }: { graphic: NonNullable<ReadingFigure[
   const positions = items.map((_, index) => trackWidth * (index + 0.5) / items.length);
   const List = graphic === "comparison" ? "ul" : "ol";
   return (
-    <>
+    <DiagramPlayer>
       <svg viewBox={`0 0 ${trackWidth} 82`} className="reading-graphic-track w-full text-accent" aria-hidden="true" focusable="false">
         <g fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
           {graphic === "comparison" && (
@@ -71,7 +72,7 @@ function FigureGraphic({ graphic, items }: { graphic: NonNullable<ReadingFigure[
             </>
           )}
           {items.map(({ label, icon }, index) => (
-            <g key={label}>
+            <g key={label} className="reading-step">
               <circle cx={positions[index]} cy="48" r="20" className="fill-panel-selected" />
               <ConceptGlyph icon={icon} x={positions[index] - 12} y={36} />
             </g>
@@ -89,7 +90,7 @@ function FigureGraphic({ graphic, items }: { graphic: NonNullable<ReadingFigure[
           </li>
         ))}
       </List>
-    </>
+    </DiagramPlayer>
   );
 }
 
@@ -113,7 +114,7 @@ export default function InlineConceptFigure({ figure }: { figure: ReadingFigure 
   const grid = figure.items.length === 2 || figure.items.length > 3 ? "sm:grid-cols-2" : "sm:grid-cols-3";
 
   return (
-    <figure id={`reading-figure-${figure.id}`} aria-labelledby={titleId} aria-describedby={captionId} data-reading-figure={figure.id} data-reading-graphic={typeof figure.graphic === "string" ? figure.graphic : figure.graphic?.kind} className="not-prose my-8 scroll-mt-32 overflow-hidden rounded-xl border border-frame bg-page p-4 sm:p-6">
+    <figure id={`reading-figure-${figure.id}`} aria-labelledby={titleId} aria-describedby={captionId} data-reading-figure={figure.id} data-reading-graphic={typeof figure.graphic === "string" ? figure.graphic : figure.graphic?.kind} className="not-prose my-8 scroll-mt-32 border-y border-frame py-5">
       <figcaption className="mb-4">
         <strong id={titleId} className="block font-serif text-lg leading-relaxed font-semibold text-ink sm:text-xl">{figure.title}</strong>
       </figcaption>

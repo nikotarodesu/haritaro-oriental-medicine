@@ -36,10 +36,7 @@
   display: grid;
   gap: clamp(1rem, 2.8vw, 1.75rem);
   min-width: 0;
-  padding: clamp(1rem, 4vw, 2.5rem);
-  border: 1px solid var(--border-washi);
-  border-radius: var(--radius-card);
-  background: var(--bg-card);
+  padding-block: .25rem;
 }
 
 .reader-article--lecture {
@@ -513,13 +510,6 @@
   display: none;
 }
 
-.learning-guide-intro {
-  padding: clamp(.9rem, 3.5vw, 2.2rem);
-  border: 1px solid var(--border-washi);
-  border-radius: var(--radius-card);
-  background: var(--bg-card);
-}
-
 .learning-guide-intro .page-intro {
   margin-bottom: clamp(1rem, 3.2vw, 1.85rem);
 }
@@ -580,3 +570,31 @@
   font-weight: 600;
   line-height: 1.55;
 }
+
+/* Match the highlighted node on the wide diagram to the same note in the list. */
+.reading-step:nth-last-child(2), .reading-graphic-items > li:nth-last-child(2) { --remaining: 1; }
+.reading-step:nth-last-child(3), .reading-graphic-items > li:nth-last-child(3) { --remaining: 2; }
+.reading-step:nth-last-child(4), .reading-graphic-items > li:nth-last-child(4) { --remaining: 3; }
+@media screen and (prefers-reduced-motion: no-preference) {
+  .diagram-player[data-visible="true"] :is(.reading-step > circle, .reading-graphic-items > li strong) {
+    animation: readingStep 1.15s ease-in-out calc((3 - var(--remaining, 0)) * .78s);
+  }
+}
+@keyframes readingStep {
+  30%, 65% { color: var(--warm-readable); fill: var(--action-soft); stroke: var(--warm-readable); }
+}
+
+#article-top .reader-navigation[aria-label] {
+  gap: .25rem 1rem;
+  border-block-end: 1px solid var(--border-washi);
+}
+#article-top .reader-navigation[aria-label] a {
+  min-height: 2.75rem;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--accent-readable);
+  font-size: .875rem;
+  gap: .35rem;
+}
+#article-top .reader-navigation[aria-label] a:hover { text-decoration: underline; text-underline-offset: .25em; }

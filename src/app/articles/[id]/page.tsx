@@ -1,3 +1,4 @@
+import FourPointComparison from "@/components/tsubo/FourPointComparison";
 import { SITE_AUTHOR, SITE_AUTHOR_PROFILE_PATH, SITE_NAME, SITE_ORIGIN } from "@/config/seo";
 import { Metadata } from "next";
 import { notFound } from "next/navigation";
@@ -227,6 +228,7 @@ export default async function ArticleDetailPage({ params }: Props) {
           {/* 本文 */}
           <div id="article-content" tabIndex={-1} className="reader-content">
           {learningGuide && <p className="mb-5 text-sm leading-relaxed text-muted">{learningGuide.limitation}</p>}
+          {article.id === FOUR_COMMAND_REVIEW_ID && <FourPointComparison />}
           <MarkdownBody
             contentMarkdown={article.contentMarkdown}
             idPrefix="article-heading"

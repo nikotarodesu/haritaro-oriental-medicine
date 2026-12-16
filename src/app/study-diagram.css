@@ -37,10 +37,8 @@
   align-content: start;
   column-gap: .45rem;
   height: 100%;
-  padding: .45rem .55rem;
-  border: 1px solid var(--border-subtle);
-  border-radius: var(--radius-tag);
-  background: var(--bg-card);
+  padding: .55rem .15rem;
+  border-top: 1px solid var(--border-washi);
 }
 
 [data-study-diagram="compare"] .study-diagram-point > svg {
@@ -143,10 +141,8 @@
 
 [data-study-diagram="flow"] .study-diagram-point {
   flex: 1;
-  padding: .5rem .7rem;
-  border: 1px solid var(--border-washi);
-  border-radius: var(--radius-tag);
-  background: var(--bg-card);
+  padding: .45rem .6rem;
+  border-inline-start: 2px solid var(--border-washi);
 }
 
 [data-study-diagram="flow"] .study-diagram-point:has(> .study-diagram-point-icon) {
@@ -173,15 +169,12 @@
   grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr) minmax(0, 1fr);
   align-items: center;
   gap: .2rem;
-  padding: .35rem;
-  border: 1px solid var(--border-subtle);
-  border-radius: var(--radius-tag);
+  padding-block: .35rem;
+  border-top: 1px solid var(--border-washi);
 }
 
 .study-diagram-term {
   padding: .3rem .2rem;
-  border-radius: var(--radius-tag);
-  background: var(--bg-card);
   font-weight: 600;
   text-align: center;
 }
@@ -451,9 +444,7 @@
 .essentials-topics {
   display: grid;
   margin-top: .6rem;
-  border: 1px solid var(--border-washi);
-  border-radius: var(--radius-card);
-  background: var(--bg-card);
+  border-top: 1px solid var(--border-washi);
 }
 
 .essentials-topic {
@@ -462,7 +453,7 @@
   align-items: flex-start;
   gap: .45rem;
   min-width: 0;
-  padding: clamp(.8rem, 2.5vw, 1.4rem);
+  padding-block: clamp(.8rem, 2.5vw, 1.4rem);
 }
 
 .essentials-topic + .essentials-topic {
@@ -559,12 +550,12 @@
   }
 
   .essentials-topics {
+    column-gap: 1.6rem;
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 
   .essentials-topic + .essentials-topic {
     border-top: 0;
-    border-inline-start: 1px solid var(--border-subtle);
   }
 }
 
@@ -854,4 +845,100 @@
   .four-methods-card, .four-methods-slot, .four-methods-panel, .four-methods-chip { animation: none; }
   .four-methods-chip { opacity: 1; transform: translateY(88px); }
   .four-methods-slot { opacity: .45; }
+}
+
+/* Explanations stay legible before playback, after playback and in print. */
+.concept-panels {
+  display: grid;
+  grid-auto-columns: minmax(0, 1fr);
+  grid-auto-flow: column;
+  text-align: center;
+  font-size: .875rem;
+  font-weight: 600;
+  color: var(--guide-green);
+}
+.concept-panels > div + div { border-inline-start: 1px solid var(--border-washi); }
+.concept-panels svg { max-width: 6.4rem; margin: 0 auto .3rem; }
+.concept-panels > div:has(~ div:nth-child(4)) svg, .concept-panels > div:nth-child(4) svg { max-width: 5.25rem; }
+.concept-branch { max-width: 21rem; margin: auto; font-weight: 600; text-align: center; font-size: .9rem; }
+.concept-branch > span { color: var(--guide-rose); }
+.concept-branch > div { display: grid; grid-template-columns: 1fr 1fr; gap: .5rem; color: var(--guide-green); }
+.concept-trace, .concept-ink { color: var(--guide-rose); }
+.concept-panels > div:nth-child(2), .study-diagram-points > li:nth-child(2) { --beat: .85s; }
+.concept-panels > div:nth-child(3), .study-diagram-points > li:nth-child(3) { --beat: 1.7s; }
+.concept-panels > div:nth-child(4), .study-diagram-points > li:nth-child(4) { --beat: 2.55s; }
+.study-diagram-points > li:nth-child(5) { --beat: 3.4s; }
+@container (max-width: 18rem) {
+  .concept-panels:has(> div:nth-child(4)) { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-flow: row; row-gap: .8rem; }
+  .concept-panels > div:nth-child(3) { border-inline-start: 0; }
+}
+@media screen and (prefers-reduced-motion: no-preference) {
+  .diagram-player[data-visible="true"] .concept-trace {
+    stroke-dasharray: 1;
+    stroke-width: 2.7;
+    animation: conceptTrace 1.35s ease-out var(--beat, 0s) backwards;
+  }
+  .concept-ink, .concept-rebound, .concept-grow, .concept-settle, .concept-harvest, .concept-gather {
+    animation-duration: 1.15s;
+    animation-delay: var(--beat, 0s);
+    animation-timing-function: ease-in-out;
+    transform-box: fill-box;
+  }
+  .concept-ink { animation-name: conceptLevel; transform-origin: left; }
+  .concept-rebound { animation-name: conceptRebound; }
+  .concept-grow { animation-name: conceptGrow; transform-origin: bottom; }
+  .concept-settle, .concept-harvest { animation-name: conceptSettle; }
+  .concept-gather { animation-name: conceptGather; }
+  .diagram-player[data-visible="true"] .study-diagram-point {
+    animation: followSequence 1.25s var(--beat, 0s) ease-in-out;
+  }
+  .diagram-player[data-visible="true"] .study-diagram-flow-arrow path {
+    animation: traceSequence .72s ease-out calc(var(--beat, 0s) + .45s) backwards;
+  }
+  .diagram-player[data-visible="true"] .study-diagram-bar-value { animation: compareValues 1.7s ease-out; }
+  .study-diagram-bars li:nth-child(2) .study-diagram-bar-value { animation-delay: .6s; }
+  .study-diagram-bars li:nth-child(3) .study-diagram-bar-value { animation-delay: 1.2s; }
+}
+@keyframes conceptTrace { from { stroke-dashoffset: 1; } }
+@keyframes conceptRebound { 50% { transform: translateX(-7px); opacity: .4; } }
+@keyframes conceptLevel { from { transform: scaleX(.25); } }
+@keyframes conceptGrow { from { transform: scaleY(.28); } }
+@keyframes conceptSettle { from { transform: translateY(-9px); } }
+@keyframes conceptGather { from { transform: translateX(-14px); } }
+@keyframes followSequence {
+  30%, 60% { background-color: var(--bg-card); border-color: var(--guide-rose); }
+}
+@keyframes traceSequence {
+  from { stroke-dasharray: 50; stroke-dashoffset: 50; opacity: .4; }
+  to { stroke-dasharray: 50; stroke-dashoffset: 0; opacity: 1; }
+}
+@keyframes compareValues { 40% { fill: var(--guide-rose); } }
+
+.meridian-example-trace { stroke: var(--guide-rose); stroke-width: 3; }
+@media screen and (prefers-reduced-motion: no-preference) {
+  .diagram-player[data-visible="true"] .meridian-example-trace {
+    stroke-dasharray: 1;
+    animation: conceptTrace 2.6s linear;
+  }
+}
+
+/* Keep each season's name and explanation under its picture when the four fit. */
+@container (min-width: 19rem) {
+  [data-study-illustration="four-seasons"] { margin-bottom: 0; }
+  [data-study-illustration="four-seasons"] .concept-panels span,
+  [data-study-illustration="four-seasons"] + .study-diagram-points .study-diagram-flow-arrow { display: none; }
+  [data-study-illustration="four-seasons"] + .study-diagram-points {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    max-width: 27rem;
+    margin-inline: auto;
+    gap: 0;
+  }
+  [data-study-illustration="four-seasons"] + .study-diagram-points .study-diagram-point {
+    align-content: start;
+    padding: .15rem .23rem;
+    border: 0;
+    text-align: center;
+    font-size: .875rem;
+    text-wrap: balance;
+  }
 }

@@ -36,6 +36,7 @@ export const appliedDiagrams = {
     note: "矢印は起きた順番です。眠った時間や、似た日にどうだったかを次に聞けます。",
   },
   "lecture-pathomechanism-3": {
+    illustration: "qi-patterns",
     title: "気の働きが足りないときと、動きに偏りがあるとき",
     layout: "matrix",
     columns: ["着目する点", "伝統医学での説明"],
@@ -177,6 +178,7 @@ export const appliedDiagrams = {
     note: "架空の聞き取り例です。体温を測った場合は、測った時刻と値を別に残します。",
   },
   "lecture-diagnosis-8": {
+    illustration: "shortage-stagnation",
     title: "気と血を、不足と滞りに分ける",
     layout: "matrix",
     columns: ["働きが足りない", "巡りが滞る"],
@@ -234,6 +236,7 @@ export const appliedDiagrams = {
     ],
   },
   "lecture-treatment-3": {
+    illustration: "supplement-reduce",
     title: "補瀉は、どちらに方向づけるかを表す",
     layout: "compare",
     items: [["補法", "不足と考えた働きを支える方向。"], ["瀉法", "過剰や偏りを減らす方向。"]],

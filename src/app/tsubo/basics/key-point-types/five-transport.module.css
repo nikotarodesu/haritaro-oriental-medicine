@@ -59,3 +59,24 @@
 }
 .elements a span { text-decoration: underline; text-underline-offset: .18em; }
 .elements small { font-size: .75rem; font-weight: 400; color: var(--atlas-muted); }
+
+.current {
+  fill: none;
+  stroke: var(--warm-readable);
+  stroke-linecap: round;
+  stroke-width: 2;
+  stroke-dasharray: .012 .035;
+}
+@media screen and (prefers-reduced-motion: no-preference) {
+  :global(.diagram-player[data-visible="true"]) .current {
+    stroke-dasharray: 1;
+    animation: riverFlow 3.6s linear;
+  }
+  .stage { animation: nameStage .95s ease-in-out; }
+  .stage:nth-of-type(2) { animation-delay: .75s; }
+  .stage:nth-of-type(3) { animation-delay: 1.5s; }
+  .stage:nth-of-type(4) { animation-delay: 2.25s; }
+  .stage:nth-of-type(5) { animation-delay: 3s; }
+}
+@keyframes riverFlow { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+@keyframes nameStage { 45% { fill: var(--warm-readable); text-decoration: underline; } }

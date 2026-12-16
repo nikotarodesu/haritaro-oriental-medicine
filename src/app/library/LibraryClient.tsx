@@ -63,7 +63,7 @@ export default function LibraryClient({ groups, children }: { groups: LibraryGro
   const count = tabs.find(tab => tab.id === category)?.count ?? 0;
 
   return <>
-    <section id="library-search-panel" tabIndex={-1} aria-label="資料を探す" className="library-discovery scroll-mt-28 rounded-xl border border-frame bg-panel p-4 sm:p-6">
+    <section id="library-search-panel" tabIndex={-1} aria-label="資料を探す" className="library-discovery scroll-mt-28">
       <div className="library-search">
         <div className="library-search-label">
           <label htmlFor="library-search" className="text-sm font-bold text-pine">資料を検索</label>
@@ -85,7 +85,7 @@ export default function LibraryClient({ groups, children }: { groups: LibraryGro
         {tabs.map(tab => {
           const Icon = icons[tab.id];
           return <button key={tab.id} type="button" aria-pressed={tab.id === category}
-            onClick={() => filter(tab.id, query)} className="library-category-button rounded-xl border font-semibold">
+            onClick={() => filter(tab.id, query)} className="library-category-button font-semibold">
             <Icon aria-hidden="true" size={18} /><span>{tab.label}</span><span>({tab.count})</span>
           </button>;
         })}

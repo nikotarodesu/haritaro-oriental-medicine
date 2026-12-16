@@ -23,14 +23,13 @@ export default function ResearchIndexClient({ articles, tags }: Props) {
         <span className="text-sm font-normal text-muted">公開日の新しい順</span>
       </h2>
       {tags.length > 1 && (
-        <div role="group" aria-label="症状タグで絞り込む" className="flex flex-wrap gap-2">
+        <div role="group" aria-label="症状タグで絞り込む" className="directory-filters">
           {["すべて", ...tags].map((tag) => (
             <button
               key={tag}
               type="button"
               aria-pressed={activeTag === tag}
               onClick={() => setActiveTag(tag)}
-              className="inline-flex min-h-11 items-center rounded-full border border-frame px-3 text-sm font-semibold text-ink aria-pressed:border-[var(--accent-readable)] aria-pressed:bg-panel aria-pressed:underline aria-pressed:underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-2"
             >
               {tag}
             </button>
@@ -38,13 +37,13 @@ export default function ResearchIndexClient({ articles, tags }: Props) {
         </div>
       )}
 
-      <ul role="list" className="grid gap-3">
+      <ul role="list" className="grid">
         {visible.map((article) => (
           <li key={article.slug}>
             <Link
               href={`/research/${article.slug}`}
               aria-labelledby={`research-title-${article.slug}`}
-              className="group flex h-full items-start justify-between gap-3 rounded-lg border border-frame bg-panel px-4 py-5 hover:border-[var(--accent-readable)] sm:p-6 focus-visible:outline-2 focus-visible:outline-offset-2"
+              className="group flex h-full items-start justify-between gap-3 border-t border-frame py-5 hover:border-[var(--accent-readable)] sm:p-6 focus-visible:outline-2 focus-visible:outline-offset-2"
             >
               <div className="min-w-0">
                 <span className="flex flex-wrap items-baseline gap-x-3 gap-y-1 text-xs text-muted">

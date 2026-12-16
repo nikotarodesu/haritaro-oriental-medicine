@@ -29,12 +29,11 @@
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   align-items: start;
-  gap: 1rem;
+  gap: .6rem 2rem;
   margin-block: 1rem;
 }
 .library-grid .library-record {
-  background: var(--bg-card);
-  padding: .75rem clamp(1rem, 2vw, 1.35rem) .25rem;
+  padding-block: 1rem .35rem;
   overflow-wrap: anywhere;
 }
 .library-grid .library-record:target {

@@ -10,8 +10,6 @@ import PageIntro from "@/components/design/PageIntro";
 import { useSearchParams, useRouter } from "next/navigation";
 import { 
   getAllAcupoints, 
-  AcupointMaster, 
-  MERIDIANS,
   StudySession, 
   QuizQuestion, 
   StudySkillType,
@@ -23,7 +21,6 @@ import {
   savePausedSession,
   removePausedSession,
   recordAnswerInStore,
-  recordSelfEvaluationInStore,
   toggleFlagForReview,
   getStudySummary,
   getDueReviewRecords,
@@ -33,28 +30,19 @@ import {
   COURSE_UNITS,
   generateQuestionsForPoints,
   getTodayString,
-  addDays
 } from "@/data/tsubo";
 import { 
   CheckCircle2, 
   XCircle, 
-  HelpCircle, 
-  RotateCcw, 
   ArrowRight, 
   ArrowLeft,
-  Sparkles, 
-  Eye, 
-  EyeOff, 
   Bookmark,
-  Shuffle,
   Target,
   Check,
-  ChevronRight,
   Settings,
   Download,
   Upload,
   AlertTriangle,
-  Play,
   Award,
   X
 } from "lucide-react";
@@ -125,7 +113,6 @@ function PracticePageContent() {
 
   // 回答ステート（1問ずつモード用一時選択）
   const [tempSelectedOption, setTempSelectedOption] = useState<string | null>(null);
-  const [isCardFlipped, setIsCardFlipped] = useState(false);
 
   // 更新サマリーの同期
   const refreshSummary = () => {
@@ -226,7 +213,6 @@ function PracticePageContent() {
     setResumeSession(null);
     setPausedSessions(loadPausedSessions());
     setTempSelectedOption(null);
-    setIsCardFlipped(false);
   };
 
   // 14経脈小単位ユニットの開始
@@ -328,7 +314,6 @@ function PracticePageContent() {
         currentIndex: nextIdx,
       });
       setTempSelectedOption(null);
-      setIsCardFlipped(false);
     }
   };
 
@@ -344,7 +329,6 @@ function PracticePageContent() {
       currentIndex: prevIdx,
     });
     setTempSelectedOption(null);
-    setIsCardFlipped(false);
   };
 
   // ==================== 回答操作（まとめ表示モード） ====================
@@ -406,44 +390,6 @@ function PracticePageContent() {
     refreshSummary();
   };
 
-  // ==================== 自己確認カード操作 ====================
-
-  const handleSelfEvaluation = (evaluation: "remembered" | "needsReview") => {
-    if (!activeSession) return;
-    const currentQ = activeSession.questions[activeSession.currentIndex];
-    if (!currentQ) return;
-
-    recordSelfEvaluationInStore(currentQ, evaluation, todayStr);
-
-    const updatedSelf = {
-      ...activeSession.selfEvaluations,
-      [currentQ.id]: evaluation,
-    };
-
-    const nextIdx = activeSession.currentIndex + 1;
-    if (nextIdx >= activeSession.questions.length) {
-      const completedSession: StudySession = {
-        ...activeSession,
-        selfEvaluations: updatedSelf,
-        isCompleted: true,
-        completedAt: Date.now(),
-      };
-      setActiveSession(completedSession);
-      saveActiveSession(completedSession);
-      trackEvent('tsubo_practice_complete', { placement: 'tsubo_practice', total: completedSession.questions.length });
-    } else {
-      const nextSession: StudySession = {
-        ...activeSession,
-        currentIndex: nextIdx,
-        selfEvaluations: updatedSelf,
-      };
-      setActiveSession(nextSession);
-      saveActiveSession(nextSession);
-      setIsCardFlipped(false);
-    }
-    refreshSummary();
-  };
-
   const handleResumeSession = (session: StudySession) => {
     const previous = loadActiveSession();
     if (previous && previous.sessionId !== session.sessionId && !previous.isCompleted && !savePausedSession(previous)) {
@@ -460,7 +406,6 @@ function PracticePageContent() {
     setResumeSession(null);
     setPausedSessions(loadPausedSessions());
     setTempSelectedOption(null);
-    setIsCardFlipped(false);
     router.replace('/tsubo/practice', { scroll: false });
   };
 
@@ -893,7 +838,7 @@ function PracticePageContent() {
       <div className="max-w-4xl mx-auto space-y-6 sm:space-y-8">
         
         {/* パンくず */}
-        <nav className="flex items-center gap-2 text-xs text-fog ">
+        <nav className="flex flex-wrap items-center gap-2 text-sm text-muted">
           <Link href="/" className="hover:text-[#1E3D34] dark:hover:text-[#74BA9E] transition-colors">
             ホーム
           </Link>
@@ -960,14 +905,14 @@ function PracticePageContent() {
         )}
 
         {/* メインアクションCTA（優先順位：復習 ➜ 再開 ➜ 今日の10問） */}
-        <div className="p-6 sm:p-8 rounded-3xl bg-gradient-to-br from-[#1E3D34] to-[#162A24] text-white shadow-md flex flex-col sm:flex-row sm:items-center justify-between gap-5">
+        <div className="flex flex-col items-start justify-between gap-4 border-t border-frame pt-5 sm:flex-row sm:items-center">
           <div className="space-y-1">
             <h2 className="text-xl sm:text-2xl font-serif font-bold">
               {summary.dueReviewCount > 0
                 ? `今日の復習に取り組む（${summary.dueReviewCount}件）`
                 : "十四経脈の小テストを始める"}
             </h2>
-            <p className="text-xs text-white/80 max-w-md">
+            <p className="text-sm text-muted leading-relaxed max-w-md">
               {summary.dueReviewCount > 0
                 ? "復習日を迎えたツボと、「要復習」に追加したツボから出題します。"
                 : "最初の範囲は、中府から孔最までの6穴です。"}
@@ -978,25 +923,23 @@ function PracticePageContent() {
             <button
               type="button"
               onClick={startReviewSession}
-              className="px-7 py-3.5 rounded-2xl bg-[#E6C387] text-[#1E3D34] font-bold text-sm hover:bg-[#F2DEB0] transition-all shadow-md shrink-0 flex items-center justify-center gap-2"
+              className="page-primary-action shrink-0"
             >
-              <Play className="w-4 h-4 fill-current" />
-              <span>今日の復習を始める</span>
+              <span>今日の復習を始める</span><ArrowRight aria-hidden="true" />
             </button>
           ) : (
             <button
               type="button"
               onClick={() => startUnitSession(COURSE_UNITS[0], "batch")}
-              className="px-7 py-3.5 rounded-2xl bg-[#E6C387] text-[#1E3D34] font-bold text-sm hover:bg-[#F2DEB0] transition-all shadow-md shrink-0 flex items-center justify-center gap-2"
+              className="page-primary-action shrink-0"
             >
-              <Play className="w-4 h-4 fill-current" />
-              <span>肺経の基礎から始める</span>
+              <span>肺経の基礎から始める</span><ArrowRight aria-hidden="true" />
             </button>
           )}
         </div>
 
         <dl aria-label="学習の進捗" className="practice-progress-strip">
-          <div><dt>今日の目標</dt><dd>{summary.todayAnswered} / {summary.todayGoal}問 <span>（{summary.progressPercent}%）</span>{summary.streakDays > 0 && <span> · {summary.streakDays}日連続</span>}</dd></div>
+          <div><dt>今日の目標</dt><dd>{summary.todayAnswered} / {summary.todayGoal}問 <span>（{summary.progressPercent}%）</span>{summary.streakDays > 0 && <span> · {summary.streakDays}日連続</span>}<progress aria-hidden="true" className="practice-goal" value={summary.progressPercent} max={100} /></dd></div>
           <div><dt>今日の復習</dt><dd>{summary.dueReviewCount}件待ち</dd></div>
           <div><dt>全361穴の学習状況</dt><dd>学習済み {summary.totalPracticedPoints}穴 · 別の日に3回以上連続正解 {summary.totalMasteredPoints}穴</dd></div>
         </dl>

@@ -1,4 +1,8 @@
 export type DiagramIllustration =
+  | "window-seat" | "two-questions"
+  | "cause-process" | "three-functions"
+  | "shared-observation" | "guard-retain" | "storage-transit" | "four-seasons"
+  | "qi-patterns" | "shortage-stagnation" | "supplement-reduce"
   | "temperature" | "dawn" | "qi-blood" | "five-elements" | "meridian" | "water"
   | "reading-sources" | "daily-goals" | "research-reading"
   | "zong-qi" | "movement-directions" | "lung-movement" | "five-elements-family"

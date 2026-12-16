@@ -2,6 +2,7 @@ import type { LectureDiagram } from "./types";
 
 export const foundationDiagrams = {
   "lecture-intro-1": {
+    illustration: "shared-observation",
     title: "「夕方に疲れる」と聞いて、何を確かめる？",
     layout: "matrix",
     anchor: "intro-three-concepts",
@@ -101,6 +102,7 @@ export const foundationDiagrams = {
     note: "架空の記録です。夜8時に二つとも感じたのは上の例だけです。",
   },
   "lecture-qiblood-1": {
+    illustration: "guard-retain",
     title: "外から守る「防御」と、内に保つ「固摂」",
     layout: "matrix",
     columns: ["防御", "固摂"],
@@ -139,6 +141,7 @@ export const foundationDiagrams = {
     note: "記録に添えるのは、いつ、どんな場面で感じたかです。",
   },
   "lecture-zangfu-1": {
+    illustration: "storage-transit",
     title: "五臓と六腑は、何をしていると考えたか",
     layout: "matrix",
     columns: ["五臓", "六腑"],
@@ -244,6 +247,7 @@ export const foundationDiagrams = {
     note: "架空の睡眠メモ。古典の昼夜の説明とは分けて、実際にあったことを記録します。",
   },
   "lecture-lifedynamics-9": {
+    illustration: "four-seasons",
     title: "自然の変化を表す春生・夏長・秋収・冬蔵",
     layout: "flow",
     items: [["春生", "芽が出る。"], ["夏長", "伸び育つ。"], ["秋収", "実りを収める。"], ["冬蔵", "蓄えて次に備える。"]],

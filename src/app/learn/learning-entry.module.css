@@ -69,13 +69,14 @@
 .actions :global(.reading-start) {
   max-width: 28rem;
   border-radius: .35rem;
-  background: var(--learn-ink);
-  color: var(--bg-card);
-  padding: .95rem 1.15rem;
+  background: var(--bg-card);
+  color: var(--learn-ink);
+  border: 1px solid var(--border-control);
+  padding: .8rem 1rem;
 }
 
 .actions :global(.reading-start) strong { font-size: 1.0625rem; }
-.actions :global(.reading-start):hover { background: color-mix(in srgb, var(--learn-ink) 90%, var(--text-sumi)); }
+.actions :global(.reading-start):hover { border-color: var(--learn-ink); }
 .actions :global(.ui-text-link) { justify-self: start; font-size: .9rem; }
 
 .actions :global(.ui-text-link),

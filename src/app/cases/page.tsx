@@ -35,7 +35,7 @@ export default function CasesIndexPage() {
         </div>
       </PageIntro>
 
-      <aside aria-label="模擬症例の注意" className="rounded-xl border border-frame px-3 text-sm sm:px-4">
+      <aside aria-label="模擬症例の注意" className="border-y border-frame text-sm">
         <div className="flex flex-wrap items-center justify-between gap-x-4">
           <p className="py-2 font-medium">すべて学習用の架空症例です。</p>
           <Link href="/safety" className="ui-text-link inline-flex min-h-11 items-center">受診の目安と鍼灸の安全性</Link>

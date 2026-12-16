@@ -1,3 +1,4 @@
+import FourPointComparison from "@/components/tsubo/FourPointComparison";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
@@ -81,17 +82,13 @@ export default function KeyPointTypesPage() {
           const exercise = topic && atlasStudyExercise(topic);
 
           return (
-            <section id={id} key={id} aria-labelledby={`${id}-heading`} className={`atlas-target min-w-0 space-y-2 rounded-xl border border-frame bg-panel p-4 ${id === "five-transport" ? "sm:col-span-2" : ""}`}>
+            <section id={id} key={id} aria-labelledby={`${id}-heading`} className={`atlas-target min-w-0 space-y-2 border-t border-frame py-4 ${id === "five-transport" ? "sm:col-span-2" : ""}`}>
               <h2 id={`${id}-heading`} className="atlas-section-title">{label}<span className="ml-2 text-sm font-normal ui-muted">（{reading}）</span></h2>
               <p>{description}</p>
               {id === "five-transport" && <FiveTransportGuide />}
               {id === "four-command" && (
                 <>
-                  <ul className="flex flex-wrap gap-x-4" aria-label="四総穴の図鑑リンク">
-                    {codes.map(getAcupointByCode).map(point => point && (
-                      <li key={point.code}><Link href={`/tsubo/${point.codeLower}`} className="atlas-text-action">{point.name}（{point.code}）</Link></li>
-                    ))}
-                  </ul>
+                  <FourPointComparison />
                   <Link href={FOUR_COMMAND_REVIEW_HREF} className="atlas-text-action">
                     四総穴を3分で復習 <ArrowRight aria-hidden="true" size={15} />
                   </Link>

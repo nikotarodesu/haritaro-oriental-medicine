@@ -1,0 +1,67 @@
+.counts {
+  container-type: inline-size;
+  margin-block: 1.1rem;
+  color: var(--text-sumi);
+  font-size: .9375rem;
+}
+.counts > figcaption { font-family: var(--font-serif); font-size: 1.08rem; font-weight: 600; margin-bottom: .65rem; }
+.row {
+  display: grid;
+  grid-template-columns: 6.4em minmax(0, 1fr);
+  align-items: center;
+  border-block-start: 1px solid var(--border-washi);
+  padding-block: .6rem;
+}
+.row:last-child { border-bottom: 1px solid var(--border-washi); }
+.row small { display: block; font-size: .84rem; text-decoration: none; font-weight: 500; color: var(--text-secondary); }
+.row .names, .row .pairs {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  align-items: center;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.row .names li { padding: 0; margin: 0; }
+.row .pairs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.row a {
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  gap: .2rem;
+  min-height: 2.75rem;
+  text-align: center;
+  color: var(--accent-readable);
+  text-decoration: underline;
+  text-underline-offset: .2em;
+}
+.names a::before, .pairs a::before {
+  content: "";
+  width: .6rem;
+  height: .6rem;
+  border-radius: 50%;
+  background: currentColor;
+}
+.pairs a::before {
+  width: 100%;
+  border-radius: 0;
+  background: radial-gradient(circle at 25% 50%, currentColor .28rem, transparent .31rem),
+    radial-gradient(circle at 75% 50%, currentColor .28rem, transparent .31rem),
+    linear-gradient(var(--border-control), var(--border-control)) center / 50% 1px no-repeat;
+}
+.pairs a { text-decoration: none; }
+.pairs span { text-decoration: underline; text-underline-offset: .2em; }
+.row a:hover { color: var(--warm-readable); }
+@container (max-width: 22rem) {
+  .row { grid-template-columns: 1fr; gap: .5rem; }
+  .row strong { display: flex; gap: .65rem; align-items: baseline; }
+}
+@media screen and (prefers-reduced-motion: no-preference) {
+  :global(.diagram-player[data-visible="true"]) .row a::before { animation: countPoint .78s ease; }
+  .row .names li:nth-child(2) a::before { animation-delay: .5s; }
+  .row .names li:nth-child(3) a::before { animation-delay: 1s; }
+  .row .names li:nth-child(4) a::before { animation-delay: 1.5s; }
+  .row .pairs a:first-child::before { animation-delay: 2.35s; }
+  .row .pairs a:last-child::before { animation-delay: 3.25s; }
+}
+@keyframes countPoint { 45% { color: var(--warm-readable); transform: translateY(-.22rem); } }

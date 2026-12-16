@@ -12,7 +12,7 @@ type CatalogEntry = Pick<ClinicalCase, "id" | "caseNumber" | "title" | "difficul
 
 function CaseGrid({ entries, symptom = null }: { entries: readonly CatalogEntry[]; symptom?: string | null }) {
   return (
-    <div className="grid grid-cols-1 gap-3 sm:gap-4 md:grid-cols-2 lg:grid-cols-3">
+    <div className="grid grid-cols-1 gap-x-7 md:grid-cols-2 lg:grid-cols-3">
       {entries.map(({ id, caseNumber, title, difficulty, age, gender, chiefComplaint }) => (
         <Link
           key={id}
@@ -53,14 +53,13 @@ function FilteredCatalog({ entries }: { entries: readonly CatalogEntry[] }) {
     <div className="space-y-4">
       <fieldset className="space-y-2 print:hidden">
         <legend className="text-sm font-semibold text-ink">症状で絞り込む</legend>
-        <div className="flex flex-wrap gap-2">
+        <div className="directory-filters">
           {CASE_CATALOG_FILTERS.map(({ id, label }) => (
             <button
               key={id}
               type="button"
               aria-pressed={selectedFilter === id}
               onClick={() => selectFilter(id)}
-              className="min-h-11 rounded-full border border-field bg-page px-3 py-1.5 text-sm font-semibold text-ink hover:border-accent focus-visible:outline-2 focus-visible:outline-offset-2 aria-pressed:border-accent aria-pressed:bg-panel-selected aria-pressed:text-accent"
             >
               {label}
             </button>

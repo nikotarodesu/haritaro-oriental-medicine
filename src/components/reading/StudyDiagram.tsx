@@ -1,3 +1,5 @@
+import { Fragment, type ReactNode } from "react";
+import DiagramPlayer from "@/components/design/DiagramPlayer";
 import { CloudRain, Ear, Eye, Footprints, Hand, MessageCircle, Moon, Sun, Sunrise } from "lucide-react";
 import type { LectureDiagram } from "@/data/publicLectures/diagrams/types";
 import StudyDiagramArtwork from "./StudyDiagramArtwork";
@@ -62,17 +64,19 @@ function DiagramBars({ rows }: { rows: Extract<LectureDiagram, { layout: "bars" 
   );
 }
 
-export default function StudyDiagram({ diagram, id }: { diagram: LectureDiagram; id: string }) {
+export default function StudyDiagram({ diagram, id, visual }: { diagram: LectureDiagram; id: string; visual?: ReactNode }) {
   const titleId = `${id}-title`;
   const noteId = diagram.note ? `${id}-note` : undefined;
+  const Sequence = diagram.layout === "flow" && !diagram.illustration ? DiagramPlayer : Fragment;
   const List = diagram.layout === "flow" ? "ol" : "ul";
 
   return (
     <figure id={id} className="study-diagram" aria-labelledby={titleId} aria-describedby={noteId} data-study-diagram={diagram.layout}>
       <figcaption id={titleId}>{diagram.title}</figcaption>
+      {visual && <DiagramPlayer>{visual}</DiagramPlayer>}
       {diagram.illustration && <StudyDiagramArtwork kind={diagram.illustration} id={id} />}
       {diagram.layout === "bars" ? (
-        <DiagramBars rows={diagram.rows} />
+        <DiagramPlayer><DiagramBars rows={diagram.rows} /></DiagramPlayer>
       ) : diagram.layout === "matrix" ? (
         <DiagramMatrix diagram={diagram} id={id} />
       ) : diagram.layout === "relations" ? (
@@ -89,27 +93,29 @@ export default function StudyDiagram({ diagram, id }: { diagram: LectureDiagram;
           ))}
         </ul>
       ) : (
-        <List className="study-diagram-points" role="list">
-          {diagram.items.map(([label, explanation, icon], index) => {
-            const Icon = icon && pointIcons[icon];
-            return (
-              <li key={label}>
-                <div className="study-diagram-point">
-                  {Icon ? <Icon className="study-diagram-point-icon" aria-hidden="true" /> : diagram.layout === "compare" && (
-                    <svg width="12" height="20" viewBox="0 0 12 20" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" aria-hidden="true" focusable="false">
-                      <path d="M2 3v14m0-7h7" />
-                    </svg>
+        <Sequence>
+          <List className="study-diagram-points" role="list">
+            {diagram.items.map(([label, explanation, icon], index) => {
+              const Icon = icon && pointIcons[icon];
+              return (
+                <li key={label}>
+                  <div className="study-diagram-point">
+                    {Icon ? <Icon className="study-diagram-point-icon" aria-hidden="true" /> : diagram.layout === "compare" && (
+                      <svg width="12" height="20" viewBox="0 0 12 20" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" aria-hidden="true" focusable="false">
+                        <path d="M2 3v14m0-7h7" />
+                      </svg>
+                    )}
+                    <strong>{label}</strong>
+                    <span>{explanation}</span>
+                  </div>
+                  {diagram.layout === "flow" && index < diagram.items.length - 1 && (
+                    <DiagramConnector directional className="study-diagram-flow-arrow" />
                   )}
-                  <strong>{label}</strong>
-                  <span>{explanation}</span>
-                </div>
-                {diagram.layout === "flow" && index < diagram.items.length - 1 && (
-                  <DiagramConnector directional className="study-diagram-flow-arrow" />
-                )}
-              </li>
-            );
-          })}
-        </List>
+                </li>
+              );
+            })}
+          </List>
+        </Sequence>
       )}
       {diagram.note && <p id={noteId} className="study-diagram-note">{diagram.note}</p>}
     </figure>

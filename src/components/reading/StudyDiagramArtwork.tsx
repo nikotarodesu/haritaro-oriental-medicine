@@ -1,3 +1,5 @@
+import DiagramPlayer from "@/components/design/DiagramPlayer";
+import { conceptArtwork } from "./ConceptMotion";
 import type { ReactNode } from "react";
 import type { DiagramIllustration } from "@/data/publicLectures/diagrams/types";
 import { appliedArtwork } from "./StudyAppliedArtwork";
@@ -149,10 +151,11 @@ function FiveElements({ id }: { id: string }) {
 
 function Meridian() {
   return (
-    <>
+    <DiagramPlayer>
       <div className="study-artwork-line-caption">大腸経の一部（経穴の並び順）</div>
       <Canvas height={42}>
         <path d="M18 21h324" className="study-artwork-accent" strokeWidth="3" />
+        <path className="meridian-example-trace" d="M60 21h240" pathLength="1" />
         <circle cx="60" cy="21" r="5" className="study-artwork-accent study-artwork-paper" />
         <circle cx="180" cy="21" r="10" className="study-artwork-warm study-artwork-highlight" />
         <circle cx="300" cy="21" r="5" className="study-artwork-accent study-artwork-paper" />
@@ -160,7 +163,7 @@ function Meridian() {
       <div className="study-artwork-scale">
         <span>三間<br />LI3</span><strong>合谷<br />LI4</strong><span>陽谿<br />LI5</span>
       </div>
-    </>
+    </DiagramPlayer>
   );
 }
 
@@ -190,6 +193,7 @@ const artwork: Record<DiagramIllustration, (props: { id: string }) => ReactNode>
   "five-elements": FiveElements,
   meridian: Meridian,
   water: Water,
+  ...conceptArtwork,
   ...introArtwork,
   ...foundationArtwork,
   ...appliedArtwork,

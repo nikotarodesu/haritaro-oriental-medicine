@@ -65,20 +65,20 @@ export default function ArticlesListClient({ articles }: ArticlesListClientProps
         })}</div>
       </section>}
 
-      <section aria-labelledby="article-search-title" className="space-y-4 rounded-xl border border-frame bg-panel p-4 sm:p-6">
+      <section aria-labelledby="article-search-title" className="space-y-2">
         <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
           <h2 id="article-search-title" className="font-serif text-lg font-bold text-ink">記事を探す</h2>
           <div className="w-full sm:max-w-sm">
             <label htmlFor="article-search" className="sr-only">記事をキーワードで絞る</label>
             <div id="article-search-hint" className="relative">
               <Search aria-hidden="true" className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted" />
-              <input ref={searchInput} id="article-search" type="text" inputMode="search" value={searchQuery} onChange={event => updateFilters({ query: event.target.value, category: selectedCategory })} placeholder="例：陰陽・経絡・脈診" className="min-h-11 w-full rounded-lg border border-field bg-page py-2 pl-10 pr-12 text-base placeholder:text-muted focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent" />
+              <input ref={searchInput} id="article-search" type="text" inputMode="search" value={searchQuery} onChange={event => updateFilters({ query: event.target.value, category: selectedCategory })} placeholder="例：陰陽・経絡・脈診" className="min-h-11 w-full rounded-lg border border-field bg-panel py-2 pl-10 pr-12 text-base placeholder:text-muted focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent" />
               {searchQuery && <button type="button" onClick={clearSearch} aria-label="検索キーワードを消す" className="absolute right-0 top-1/2 inline-flex min-h-11 min-w-11 -translate-y-1/2 items-center justify-center rounded-lg text-muted hover:bg-panel-selected focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"><X aria-hidden="true" className="h-4 w-4" /></button>}
             </div>
           </div>
         </div>
-        <div role="group" aria-label="記事のカテゴリ" className="flex flex-wrap gap-2">
-          {categories.map(category => <button key={category} type="button" aria-pressed={selectedCategory === category} onClick={() => updateFilters({ query: searchQuery, category })} className={`min-h-11 cursor-pointer rounded-lg border px-3 py-2 text-sm font-semibold focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent ${selectedCategory === category ? "border-accent bg-panel-selected text-accent" : "border-frame bg-panel text-muted hover:bg-page"}`}>{CATEGORY_LABELS[category] || category}</button>)}
+        <div role="group" aria-label="記事のカテゴリ" className="directory-filters">
+          {categories.map(category => <button key={category} type="button" aria-pressed={selectedCategory === category} onClick={() => updateFilters({ query: searchQuery, category })}>{CATEGORY_LABELS[category] || category}</button>)}
         </div>
       </section>
 
@@ -95,7 +95,7 @@ export default function ArticlesListClient({ articles }: ArticlesListClientProps
           <h3 className="font-serif text-lg font-bold text-ink">該当する記事が見つかりませんでした</h3>
           <p className="text-sm leading-relaxed text-muted">「陰陽」「経絡」「脈診」など、短い言葉で探せます。</p>
           <button type="button" onClick={resetFilters} className="page-primary-action">条件をクリア</button>
-        </div> : <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">{filteredArticles.map(article => <Link key={article.id} id={`article-link-${article.id}`} onNavigate={() => rememberLink(`article-link-${article.id}`)} href={`/articles/${article.id}`} aria-labelledby={`article-list-${article.id}`} onClick={() => trackEvent("context_link_click", { placement: "article_list", article_id: article.id })} className="article-cover-card group flex flex-col gap-3 rounded-2xl border border-frame p-5 hover:border-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent">
+        </div> : <div className="grid gap-x-7 md:grid-cols-2 lg:grid-cols-3">{filteredArticles.map(article => <Link key={article.id} id={`article-link-${article.id}`} onNavigate={() => rememberLink(`article-link-${article.id}`)} href={`/articles/${article.id}`} aria-labelledby={`article-list-${article.id}`} onClick={() => trackEvent("context_link_click", { placement: "article_list", article_id: article.id })} className="article-cover-card group flex flex-col gap-3 border-t border-frame py-5 hover:border-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent">
           <ArticleCover articleId={article.id} />
           <div className="article-card-meta flex flex-wrap items-center justify-between gap-2 text-sm text-muted"><span className="font-semibold text-accent">{CATEGORY_LABELS[article.category] || article.category}</span><span className="inline-flex items-center gap-1"><Clock aria-hidden="true" className="h-4 w-4" />約{article.readTime}</span></div>
             <div id={`article-action-${article.id}`} className="article-card-heading flex items-start justify-between gap-3">

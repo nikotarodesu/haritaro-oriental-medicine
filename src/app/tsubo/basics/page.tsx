@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, BookOpen, GitFork, Layers, Ruler, ScanSearch } from "lucide-react";
 import PageIntro from "@/components/design/PageIntro";
 import { pageSocialMetadata, seriesPageTitle } from "@/config/seo";
 import { KEY_POINT_TYPES_GUIDE } from "@/data/tsubo/keyPointTypes";
@@ -19,26 +19,31 @@ export const metadata: Metadata = {
 
 const GUIDES = [
   {
+    icon: Ruler,
     href: "/tsubo/basics/bone-cun",
     title: "寸の測り方",
     description: "骨度法・指寸・指幅など、ツボの位置を示す「寸」の測り方を図で解説します。",
   },
   {
+    icon: Layers,
     href: KEY_POINT_TYPES_GUIDE,
     title: "要穴の分類",
     description: "五輸穴・原穴など、経穴を役割で分ける伝統的な分類の読み方です。",
   },
   {
+    icon: BookOpen,
     href: TSUBO_SYMPTOM_INDEX_PATH,
     title: TSUBO_SYMPTOM_INDEX_TITLE,
     description: "症状に関わるツボを、伝統資料の記載と出典から探せます。",
   },
   {
+    icon: ScanSearch,
     href: "/tsubo/compare",
     title: "ツボを比べる",
     description: "近い場所にあるツボ同士の位置の違いを見比べられます。",
   },
   {
+    icon: GitFork,
     href: "/tsubo/pairs",
     title: "伝統的な配穴例",
     description: "古典や教材に載るツボの組み合わせの例を一覧で見られます。",
@@ -53,6 +58,7 @@ export default function TsuboBasicsPage() {
         {GUIDES.map(guide => (
           <li key={guide.href}>
             <Link href={guide.href} className="page-link-card">
+              <span className="page-link-icon"><guide.icon aria-hidden="true" strokeWidth={1.5} /></span>
               <div className="flex-1">
                 <h2>{guide.title}</h2>
                 <p>{guide.description}</p>

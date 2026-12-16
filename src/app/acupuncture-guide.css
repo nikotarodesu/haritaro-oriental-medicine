@@ -27,10 +27,6 @@
 .acupuncture-guide-hero {
   display: grid;
   gap: .65rem;
-  padding: clamp(.85rem, 3.2vw, 1.65rem);
-  border: 1px solid var(--border-washi);
-  border-radius: 1rem;
-  background: color-mix(in srgb, var(--bg-card) 78%, var(--tokiwa-light));
 }
 
 .acupuncture-guide-hero h1, .acupuncture-chapter-heading h2, .acupuncture-guide-section > h3, .acupuncture-history-card h3, .ancient-needles-header h3 {

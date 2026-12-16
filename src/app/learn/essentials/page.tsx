@@ -1,3 +1,7 @@
+import type { ReactNode } from "react";
+import FiveElementsAnimation from "@/components/reading/FiveElementsAnimation";
+import FourMethodsAnimation from "@/components/reading/FourMethodsAnimation";
+import TripleBurnerAnimation from "@/components/reading/TripleBurnerAnimation";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowDown, ArrowLeft, ArrowRight, BookOpen, ChevronDown } from "lucide-react";
@@ -26,6 +30,7 @@ interface Topic {
   example: string;
   lectureId: string;
   diagram: LectureDiagram;
+  visual?: ReactNode;
 }
 
 const groups: readonly { id: string; title: string; topics: readonly Topic[] }[] = [
@@ -53,12 +58,14 @@ const groups: readonly { id: string; title: string; topics: readonly Topic[] }[]
         lectureId: "lecture-yinyang-1",
         diagram: {
           title: "昼休みの同じ場面を、二つの基準で見る",
+          illustration: "window-seat",
           layout: "compare",
           items: [["部屋の奥と比べる", "明るい窓辺が陽。", "sun"], ["歩いていた時と比べる", "座っている今が陰。", "footprints"]],
         },
       },
       {
         term: "五行",
+        visual: <FiveElementsAnimation />,
         question: "五行とは？",
         answer: "木・火・土・金・水の五つで、性質とつながりを整理する考え方です。",
         example: "「枝が伸びる」は木の性質を表し、「木が火を支える」は木と火の関係を表します。",
@@ -84,6 +91,7 @@ const groups: readonly { id: string; title: string; topics: readonly Topic[] }[]
         lectureId: "lecture-qiblood-1",
         diagram: {
           title: "働き・養い・潤いの三つの見方",
+          illustration: "three-functions",
           layout: "compare",
           items: [["気", "体を動かすなどの働き。"], ["血", "体の各部を養う役割。"], ["津液", "体を潤す水分。"]],
         },
@@ -96,12 +104,14 @@ const groups: readonly { id: string; title: string; topics: readonly Topic[] }[]
         lectureId: "lecture-zangfu-1",
         diagram: {
           title: "飲食の説明に出てくる一組",
+          illustration: "storage-transit",
           layout: "compare",
-          items: [["胃・六腑", "飲食物を受け入れる。"], ["脾・五臓", "飲食物から得たものを変えて運ぶ。"]],
+          items: [["脾・五臓", "飲食物から得たものを変えて運ぶ。"], ["胃・六腑", "飲食物を受け入れる。"]],
         },
       },
       {
         term: "三焦",
+        visual: <TripleBurnerAnimation />,
         question: "三焦で何を見ている？",
         answer: "体の働きを、上・中・下の三つの範囲で整理する見方です。",
         example: "食事の話でも、呼吸や分配、飲食、水分を出す働きのどれを指すかを分けて読むと整理できます。",
@@ -140,6 +150,7 @@ const groups: readonly { id: string; title: string; topics: readonly Topic[] }[]
         lectureId: "lecture-pathomechanism-1",
         diagram: {
           title: "「翌朝だるかった」から考える二つの問い",
+          illustration: "cause-process",
           layout: "compare",
           items: [["病因", "夜更かしなど、何が関わったか。"], ["病機", "だるさが出るまでに、どんな変化があったと考えるか。"]],
           note: "夜更かしの翌日に起きたという順序だけでは、だるさの原因は分かりません。",
@@ -153,6 +164,7 @@ const groups: readonly { id: string; title: string; topics: readonly Topic[] }[]
         lectureId: "lecture-pathomechanism-6",
         diagram: {
           title: "寒熱と虚実は、見るところが違う",
+          illustration: "two-questions",
           layout: "compare",
           items: [["寒熱", "冷え・熱の側面を読む。"], ["虚実", "不足・過剰・停滞の側面を読む。"]],
         },
@@ -165,6 +177,7 @@ const groups: readonly { id: string; title: string; topics: readonly Topic[] }[]
     topics: [
       {
         term: "四診",
+        visual: <FourMethodsAnimation />,
         question: "四診では何を確かめる？",
         answer: "情報を、見る・音やにおいを確かめる・本人に聞く・触れて確かめる方法で集めます。",
         example: "歩き方を見た記録と、「いつから歩きづらいか」を本人に聞いた記録は分けて残せます。",
@@ -228,7 +241,7 @@ export default function EssentialsPage() {
                 <div className="essentials-actions">
                   <details className="essentials-diagram" open={groupIndex === 0 && topicIndex === 0}>
                     <summary>{topic.term}を図で確認<ChevronDown aria-hidden="true" size={16} /></summary>
-                    <StudyDiagram id={`essential-${topic.lectureId}`} diagram={topic.diagram} />
+                    <StudyDiagram id={`essential-${topic.lectureId}`} diagram={topic.diagram} visual={topic.visual} />
                   </details>
                   <Link href={readingPartHref(topic.lectureId)} prefetch={false} className="ui-text-link">
                     講義で「{topic.term}」を読む<ArrowRight aria-hidden="true" />

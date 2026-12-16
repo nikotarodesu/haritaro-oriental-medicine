@@ -128,6 +128,7 @@
 }
 .practice-progress-strip { display: flex; flex-wrap: wrap; gap: 10px 28px; border-block: 1px solid var(--border-washi); padding-block: 16px; color: var(--text-sumi); }
 .practice-progress-strip > div { min-width: 0; }
+.practice-goal { display: block; width: 100%; height: .38rem; margin-top: .4rem; accent-color: var(--accent-readable); }
 .practice-progress-strip dt { margin-bottom: 4px; color: var(--text-secondary); font-size: .75rem; }
 .practice-progress-strip dd { font-size: .875rem; font-variant-numeric: tabular-nums; line-height: 1.75; }
 .practice-progress-strip dd > span { color: var(--text-secondary); }

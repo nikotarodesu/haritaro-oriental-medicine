@@ -364,7 +364,15 @@
   background: transparent;
 }
 
-.directoryPage .card { border-color: var(--atlas-line); gap: .75rem; }
+.directoryPage .card {
+  gap: .8rem;
+  padding: 1.15rem 0;
+  border: 0;
+  border-block-start: 1px solid var(--atlas-line);
+  border-radius: 0;
+}
+.directoryPage .point { background: var(--atlas-paper); }
+.directoryPage .cards { gap: 0 2rem; }
 .directoryPage .card h3 { font-family: var(--font-serif); }
 .directoryPage .point .figure svg text { display: none; }
 .directoryPage .takeaways > div + div:not(.limits) { border-inline-start-color: var(--atlas-line); }

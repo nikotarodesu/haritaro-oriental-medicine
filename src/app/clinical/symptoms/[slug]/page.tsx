@@ -15,7 +15,7 @@ import { getResearchArticlesMatchingSymptom } from '@/data/researchData';
 import { readingPartHref } from '@/data/publicLectures/readingUnitCatalog';
 import { SYMPTOM_LEARNING_RESOURCES } from '@/utils/symptomGuides';
 import { ACUPOINT_LOOKUP } from '@/data/acupointLookup';
-import { ArrowLeft, ArrowRight, ClipboardList, GitCompareArrows, NotebookPen, RefreshCw } from 'lucide-react';
+import { ArrowRight, ClipboardList, GitCompareArrows, NotebookPen, RefreshCw } from 'lucide-react';
 
 const guideSections = [
   { href: '#questions', label: '問診の項目', Icon: ClipboardList },
@@ -74,14 +74,13 @@ export default async function Page({ params }: Props) {
   return <article className="page-layout page-layout--reading space-y-7">
     <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, '\\u003c') }} />
     <PageBreadcrumb items={[{ href: "/clinical", name: "臨床演習" }, { href: pagePath, name: `${item.title}の問診・再評価` }]} />
-    <Link className="inline-flex min-h-11 items-center gap-2 text-sm page-muted" href="/clinical"><ArrowLeft aria-hidden="true" className="h-4 w-4" />臨床演習に戻る</Link>
     <PageIntro compact art="care" eyebrow="鍼灸学生・鍼灸師向けの臨床演習ガイド" title={`${item.title}の問診・再評価`} description={item.summary} />
     <p><Link href={publicGuide ? `/symptoms/${publicGuide[0]}#safety` : '/symptoms'} className="ui-text-link inline-flex min-h-11 items-center">
       {publicGuide ? 'この症状の受診の目安を読む（一般向け）' : '症状から受診の目安を探す（一般向け）'}
     </Link></p>
-    <nav aria-label="ガイドの項目" className="grid grid-cols-2 gap-2 sm:grid-cols-4">
+    <nav aria-label="ガイドの項目" className="grid grid-cols-2 gap-x-4 sm:grid-cols-4">
       {guideSections.map(({ href, label, Icon }) => (
-        <a href={href} key={href} className="flex min-h-11 min-w-0 items-center gap-2 rounded-lg border border-frame bg-panel px-3 py-2 text-sm font-semibold text-accent hover:border-accent focus-visible:outline-2 focus-visible:outline-offset-2">
+        <a href={href} key={href} className="flex min-h-11 min-w-0 items-center gap-2 border-b border-frame py-2 text-sm font-semibold text-accent hover:border-accent focus-visible:outline-2 focus-visible:outline-offset-2">
           <Icon aria-hidden="true" className="h-4 w-4 shrink-0" />
           <span>{label}</span>
         </a>

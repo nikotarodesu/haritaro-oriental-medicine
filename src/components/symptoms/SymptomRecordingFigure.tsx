@@ -1,3 +1,4 @@
+import DiagramPlayer from "@/components/design/DiagramPlayer";
 import type { RecordingChange, SymptomRecordingExample } from "./recordingFigureTypes";
 
 type TimelineExample = Extract<SymptomRecordingExample, { layout: "flow" }>;
@@ -10,20 +11,21 @@ function RecordingTimeline({ items, offsets }: TimelineExample) {
   const start = 22;
   const length = 312;
   const lastOffset = offsets?.at(-1);
+  const fraction = (i: number) => offsets && lastOffset ? offsets[i] / lastOffset : i / (items.length - 1);
 
   return (
     <>
       <svg className="symptoms-recording-axis" viewBox="0 0 360 32" aria-hidden="true" focusable="false" data-recording-scale={lastOffset ? "interval" : "sequence"}>
         <path d="M14 16H348m-6-5 6 5-6 5" className="symptoms-recording-axis-line" />
+        <path className="symptoms-time-trace" d="M22 16H334" pathLength="1" />
         {items.map(([label], index) => {
-          const fraction = offsets && lastOffset ? offsets[index] / lastOffset : index / (items.length - 1);
-          const x = start + length * fraction;
+          const x = start + length * fraction(index);
           return <path key={label} className="symptoms-recording-event-mark" d={eventMarks[index]} transform={`translate(${x} 16)`} />;
         })}
       </svg>
       <ol className="symptoms-recording-events" role="list">
         {items.map(([label, observation], index) => (
-          <li key={label}>
+          <li key={label} style={{ animationDelay: `${fraction(index) * 3}s` }}>
             <strong>
               <svg viewBox="0 0 18 18" className="symptoms-recording-key-mark" aria-hidden="true" focusable="false">
                 <path d={eventMarks[index]} transform="translate(9 9)" className="symptoms-recording-event-mark" />
@@ -92,7 +94,9 @@ export default function SymptomRecordingFigure({ diagram }: { diagram: SymptomRe
   return (
     <figure id="recording-example" className="study-diagram symptoms-recording-figure" data-symptom-recording={figureKind} aria-labelledby="recording-example-title" aria-describedby={note ? "recording-example-note" : undefined}>
       <figcaption id="recording-example-title">{diagram.title}</figcaption>
-      {diagram.layout === "flow" ? <RecordingTimeline {...diagram} /> : diagram.layout === "matrix" ? <RecordingComparison {...diagram} /> : <StairsComparison {...diagram} />}
+      <DiagramPlayer>
+        {diagram.layout === "flow" ? <RecordingTimeline {...diagram} /> : diagram.layout === "matrix" ? <RecordingComparison {...diagram} /> : <StairsComparison {...diagram} />}
+      </DiagramPlayer>
       {note && <p id="recording-example-note" className="study-diagram-note">{note}</p>}
     </figure>
   );

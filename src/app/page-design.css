@@ -15,7 +15,7 @@
 /* タイトルサイズは compact でも変えない（B-06: .page-intro-title のサイズ統一）。compact の役割は余白と図版の大きさだけにする。 */
 .page-compact-art { display: none; width: 96px; height: 96px; color: var(--accent-readable); }
 .page-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; margin-top: 20px; }
-.page-primary-action, .page-secondary-action { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-width: 0; min-height: 48px; padding: 12px 20px; border-radius: 12px; font-size: .9375rem; font-weight: 600; line-height: 1.6; text-align: center; }
+.page-primary-action, .page-secondary-action { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-width: 0; min-height: 48px; padding: 12px 20px; border-radius: var(--radius-control); font-size: .9375rem; font-weight: 600; line-height: 1.6; text-align: center; }
 .page-primary-action { background: var(--action-bg); color: var(--action-text); border: 1px solid transparent; }
 .page-primary-action:hover { background: var(--action-hover); }
 .page-secondary-action { border: 1px solid var(--border-washi); background: var(--bg-card); color: var(--accent-readable); }
@@ -25,16 +25,17 @@
 .page-section-heading { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 6px 20px; margin-bottom: 16px; }
 .page-section-heading h2, h2.page-section-heading { font-family: var(--font-serif); font-size: 1.375rem; line-height: 1.6; font-weight: 600; }
 .page-section-heading > p, .page-section-heading > span { font-size: .8125rem; color: var(--text-secondary); }
-.page-link-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: 14px; }
-.page-link-card { display: flex; align-items: center; gap: 16px; min-width: 0; min-height: 96px; padding: 20px; border: 1px solid var(--border-washi); border-radius: 16px; background: var(--bg-card); color: var(--text-sumi); text-decoration: none; transition: border-color .15s, box-shadow .15s; }
-.page-link-card:hover { border-color: var(--accent-readable); box-shadow: 0 5px 18px #10291f08; }
+.page-link-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: 0 1.75rem; }
+.page-link-card { display: flex; align-items: center; gap: .85rem; min-width: 0; min-height: 4.5rem; padding-block: 1.05rem; border-top: 1px solid var(--border-washi); color: var(--text-sumi); text-decoration: none; }
+a.page-link-card:hover { border-color: var(--accent-readable); }
+a.page-link-card:is(:hover, :focus-visible) :is(h2, h3) { text-decoration: underline; text-underline-offset: .23em; }
 .page-link-card > :is(div, span) { min-width: 0; }
 .page-link-card h2, .page-link-card h3 { font-family: var(--font-sans); font-size: 1rem; line-height: 1.65; font-weight: 600; }
 .page-link-card p { color: var(--text-secondary); font-size: .875rem; line-height: 1.75; }
 .page-link-card > svg { width: 20px; height: 20px; color: var(--accent-readable); flex-shrink: 0; }
-.page-link-icon { display: grid; place-items: center; width: 48px; height: 48px; flex-shrink: 0; border-radius: 14px; background: var(--accent-soft); color: var(--accent-readable); }
+.page-link-icon { display: grid; place-items: center; width: 2.25rem; height: 2.25rem; flex-shrink: 0; color: var(--accent-readable); }
 .page-link-icon svg { width: 25px; height: 25px; }
-.page-link-card--stack { flex-direction: column; align-items: stretch; }
+.page-link-card--stack { flex-direction: column; align-items: stretch; gap: .55rem; }
 .page-link-icon--large { width: 64px; height: 64px; }
 .page-link-icon--large svg { width: 48px; height: 48px; }
 .page-help { margin-top: 24px; border: 0; border-top: 1px solid var(--border-washi); border-bottom: 1px solid var(--border-washi); border-radius: 0; background: transparent; padding: 0; }
@@ -118,3 +119,52 @@
 }
 @keyframes inkTrace { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
 @keyframes pageIllustration { from { opacity: 0; transform: translateY(5px); } }
+
+/* Use the same selection cue across searchable indexes, including wrapped rows. */
+.directory-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .1rem .65rem;
+}
+.directory-filters button {
+  min-height: 2.75rem;
+  padding: .45rem .45rem;
+  border-bottom: 2px solid transparent;
+  color: var(--text-secondary);
+  font-size: .9rem;
+  font-weight: 550;
+  line-height: 1.4;
+  cursor: pointer;
+}
+.directory-filters button:hover { color: var(--text-sumi); border-color: var(--border-control); }
+.directory-filters button[aria-pressed="true"] {
+  color: var(--warm-readable);
+  font-weight: 700;
+  border-color: currentColor;
+}
+.page-layout .page-actions .page-secondary-action:not(:only-child),
+.essentials-index .page-secondary-action {
+  background: transparent;
+  border: 0;
+  padding: .4rem .15rem;
+  min-height: 2.75rem;
+  text-decoration: underline;
+  text-underline-offset: .25em;
+}
+.page-intro-title { word-break: auto-phrase; overflow-wrap: anywhere; }
+.page-layout .page-intro-description { text-wrap: pretty; }
+
+@media (max-width: 38rem) {
+  .symptoms-filter-bar .directory-filters, .clinical-case-catalog .directory-filters {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    flex-basis: 100%;
+    gap: 0 .3rem;
+  }
+  .symptoms-filter-bar .directory-filters button, .clinical-case-catalog .directory-filters button {
+    padding-inline: .1rem;
+    font-size: .875rem;
+    overflow-wrap: anywhere;
+    text-wrap: balance;
+  }
+}

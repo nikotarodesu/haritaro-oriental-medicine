@@ -244,7 +244,7 @@ function ReviewWorkspace({ owner, compact, readingQuestions, practiceQuestions }
   };
   const similar = q && !session?.returnTo && lectureQuestions.find(other => other.id !== q.id && other.lectureId === q.lectureId);
   const questionsForFilter = practiceFilter === 'weak' ? weak : due.slice(0, 10);
-  const mainAction = 'min-h-11 rounded-xl bg-[#1E3D34] p-3 text-left text-white';
+  const mainAction = 'min-h-11 rounded-lg border border-field bg-panel p-3 text-left font-semibold text-accent hover:border-accent';
   const secondaryAction = 'min-h-11 rounded-xl bg-white p-3 text-left text-[#1E3D34] dark:bg-[#17212A] dark:text-[#83BEA8]';
   const lectureLink = !compact && <Link href={lastVisitedLectureId ? `/curriculum/${lastVisitedLectureId}` : '/learn/lectures/getting-started'}
     className="ui-text-link inline-flex min-h-11 items-center text-sm">{lastVisitedLectureId ? '前回の講義を読む' : '第1講を読む'}</Link>;
@@ -287,7 +287,7 @@ function ReviewWorkspace({ owner, compact, readingQuestions, practiceQuestions }
       </> : <Link href={shortExampleHref} className="inline-block min-h-11 content-center text-sm font-semibold underline text-[#1E3D34] dark:text-[#83BEA8]">短い例で、学んだ用語を振り返る →</Link>}
   </div>;
   return (
-    <section id="learning-review" className={compact ? 'curriculum-review-compact scroll-mt-24 print:hidden' : 'scroll-mt-24 rounded-2xl border border-[#C5DED4] dark:border-[#2A5243] bg-[#EBF3EF] dark:bg-[#182823] p-4 sm:p-6 space-y-4 print:hidden'}>
+    <section id="learning-review" className={compact ? 'curriculum-review-compact scroll-mt-24 print:hidden' : 'scroll-mt-24 border-y border-frame py-5 space-y-4 print:hidden'}>
       {compact ? <details className="curriculum-review-disclosure">
         <summary><span>{reviewHeading}</span>{dueCount > 0 && <span className="curriculum-review-due">{dueCount}問</span>}</summary>
         <div className="space-y-4 pb-4 pt-2">{reviewControls}{!showSyncAttention && <LearningSyncStatus compact />}{reviewSupport}</div>

@@ -83,7 +83,7 @@ export default function SymptomsIndexClient({ guides }: { guides: GuidePreview[]
         </div>
       </div>
       <div className="symptoms-filter-bar">
-        <div role="group" className="atlas-filter-list" aria-label="部位・分野で絞り込む">
+        <div role="group" className="directory-filters" aria-label="部位・分野で絞り込む">
           {categories.map(category => <button key={category} type="button" aria-pressed={selectedCategory === category} onClick={() => updateFilters(query, category)}>{categoryLabel(category)}</button>)}
         </div>
         <p role="status" aria-live="polite" className="atlas-muted atlas-guide-count">{visibleGuides.length}件のガイド</p>

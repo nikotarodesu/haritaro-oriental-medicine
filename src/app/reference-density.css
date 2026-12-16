@@ -84,9 +84,8 @@
   min-height: 44px;
   padding: 8px 12px;
   text-align: left;
-  border-color: var(--border-washi);
+  border-bottom: 1px solid var(--border-washi);
   color: var(--text-secondary);
-  transition: border-color .15s ease, background-color .15s ease;
 }
 
 .library-category-button:hover,
@@ -96,7 +95,8 @@
 }
 
 .library-category-button[aria-pressed="true"] {
-  background: var(--accent-soft);
+  color: var(--warm-readable);
+  border-bottom: 2px solid currentColor;
 }
 
 .library-category-button svg {
@@ -144,8 +144,7 @@
 
 .library-record {
   min-width: 0;
-  border: 1px solid var(--border-washi);
-  border-radius: var(--radius-control);
+  border-top: 1px solid var(--border-washi);
 }
 
 .library-paper-actions {
@@ -269,23 +268,10 @@
 }
 
 .library-flow-branches ul {
-  --branch-end: 25%;
-  position: relative;
   display: grid;
   grid-auto-flow: column;
   grid-auto-columns: minmax(0, 1fr);
   gap: .375rem;
-  padding-top: .625rem;
-  margin-top: .375rem;
-}
-
-.library-flow-branches ul[data-groups="3"] { --branch-end: 16.667%; }
-.library-flow-branches ul::before {
-  content: "";
-  position: absolute;
-  top: 0;
-  inset-inline: var(--branch-end);
-  border-top: 1px solid var(--accent-readable);
 }
 
 .library-flow-branches li {
@@ -304,15 +290,6 @@
   font-size: .875rem;
   font-weight: 600;
   line-height: 1.45;
-}
-
-.library-flow-branches li::before {
-  content: "";
-  position: absolute;
-  left: 50%;
-  top: -.6875rem;
-  height: .625rem;
-  border-left: 1px solid var(--accent-readable);
 }
 
 .library-flow-branches li strong {
@@ -373,3 +350,14 @@
 .notes-file-actions { display: flex; flex-wrap: wrap; gap: 8px; }
 .notes-file-actions button { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 8px 12px; border: 1px solid var(--border-washi); border-radius: 10px; background: var(--bg-card); color: var(--text-sumi); font-size: .875rem; }
 .notes-file-actions svg { width: 16px; height: 16px; color: var(--accent-readable); }
+
+.library-allocation { display: block; width: 100%; margin: .5rem auto 0; stroke: var(--accent-readable); }
+.library-allocation path:nth-child(2) { stroke: var(--warm-readable); }
+.library-allocation path:nth-child(3) { stroke: var(--text-secondary); }
+@media screen and (prefers-reduced-motion: no-preference) {
+  .diagram-player[data-visible="true"] .library-allocation path {
+    stroke-dasharray: 1;
+    animation: studyAllocation 1.2s ease-out;
+  }
+}
+@keyframes studyAllocation { from { stroke-dashoffset: 1; } }

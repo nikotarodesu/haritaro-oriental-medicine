@@ -236,6 +236,7 @@ export const ARTICLE_READING_GUIDES: Record<string, ArticleReadingGuide> = {
         afterParagraph: 1,
         figure: {
           id: "tongue-observation-followup",
+          graphic: "flow",
           title: "見た特徴を、追加確認につなげる",
           layout: "steps",
           items: [

@@ -15,7 +15,7 @@ export default function PlatformSearchResultCard({ item, href, hint }: {
   const target = pointCode ? href + (extraPoint ? "#extra-point-location" : "#acupoint-diagram") : href;
 
   return (
-    <Link href={target} className="ui-card platform-result" data-result-type={item.type} data-point={pointCode} prefetch={false}>
+    <Link href={target} className="platform-result" data-result-type={item.type} data-point={pointCode} prefetch={false}>
       {pointCode && <ResultThumbnail code={pointCode}>
         {extraPoint ? <ExtraPointDiagram point={extraPoint} decorative /> : undefined}
       </ResultThumbnail>}

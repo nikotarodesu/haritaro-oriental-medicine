@@ -85,8 +85,8 @@
 .clinical-page--focused .case-start .page-primary-action,
 .clinical-page--focused .case-resume .page-secondary-action {
   border-color: var(--case-ink);
-  background: var(--case-ink);
-  color: var(--case-paper);
+  background: var(--bg-card);
+  color: var(--case-ink);
 }
 .clinical-page--focused .case-start > .page-secondary-action {
   border-color: var(--case-rule);
@@ -98,7 +98,7 @@
 }
 .clinical-page--focused .case-start .page-primary-action:hover,
 .clinical-page--focused .case-resume .page-secondary-action:hover {
-  background: color-mix(in srgb, var(--case-ink) 85%, black);
+  background: var(--case-tint);
 }
 .clinical-page--focused .case-resume {
   width: 100%;
