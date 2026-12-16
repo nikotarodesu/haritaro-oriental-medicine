@@ -1,3 +1,4 @@
+import Copyright from "./Copyright";
 import Link from "next/link";
 import { SITE_NAME } from "@/config/seo";
 import { SERIES } from "@/config/series";
@@ -38,7 +39,7 @@ export default function Footer() {
           <Link href="/tokushoho">特定商取引法に基づく表記</Link>
           <Link href="/privacy">プライバシーポリシー</Link>
         </div>
-        <p className="site-footer-copyright">© {new Date().getFullYear()} {SITE_NAME}</p>
+        <p className="site-footer-copyright"><Copyright>© {new Date().getFullYear()} {SITE_NAME}</Copyright></p>
       </div>
     </footer>
   );
