@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import { ArrowRight, BookOpen, Gamepad2, GitCompareArrows, GraduationCap, Info, NotebookPen, ShieldCheck, Wrench } from 'lucide-react';
+import { ArrowRight, BookOpen, Gamepad2, GitCompareArrows, GraduationCap, Info, NotebookPen, ShieldCheck } from 'lucide-react';
 import { PAGE_REVISIONS } from '@/config/contentUpdates';
 import { ALL_NAV_ITEMS } from '@/config/navigationItems';
 import { KNEE_RESEARCH_HREF, PATTERN_AGREEMENT_HREF } from '@/config/acupunctureLearning';
@@ -174,39 +174,21 @@ export default function ClinicalLandingPage() {
         </ul>
       </section>
 
-      <div className="clinical-notes-pair">
-        <section id="toolbox" tabIndex={-1} className="clinical-directory" aria-labelledby="clinical-toolbox-heading">
-          <h2 id="clinical-toolbox-heading" className="clinical-title">鍼灸用品レビュー</h2>
-          <ul className="clinical-list">
-            <li>
-              <Link href="/tools" className="clinical-choice">
-                <span className="clinical-symbol"><Wrench aria-hidden="true" /></span>
-                <div className="clinical-copy">
-                  <h3>実際に買って使った道具の記録</h3>
-                  <p>鍼・灸・機器など20点について、良かった点と気になった点、今も使っているかどうかを書いています。</p>
-                </div>
-                <ArrowRight className="clinical-arrow" aria-hidden="true" />
-              </Link>
-            </li>
-          </ul>
-        </section>
-
-        <section id="records" tabIndex={-1} className="clinical-directory" aria-labelledby="clinical-records-heading">
-          <h2 id="clinical-records-heading" className="clinical-title">鍼灸のカルテ（施術録）の書き方</h2>
-          <ul className="clinical-list">
-            <li>
-              <Link href="/clinical/records" className="clinical-choice">
-                <span className="clinical-symbol"><NotebookPen aria-hidden="true" /></span>
-                <div className="clinical-copy">
-                  <h3>項目の型と、処方の記法</h3>
-                  <p>書く項目をSOAPで分け、施術内容は順序と記号で短く残します。頭痛の記録例で、混ぜて書いた例との違いを確認できます。</p>
-                </div>
-                <ArrowRight className="clinical-arrow" aria-hidden="true" />
-              </Link>
-            </li>
-          </ul>
-        </section>
-      </div>
+      <section id="records" tabIndex={-1} className="clinical-directory" aria-labelledby="clinical-records-heading">
+        <h2 id="clinical-records-heading" className="clinical-title">施術録の書き方</h2>
+        <ul className="clinical-list">
+          <li>
+            <Link href="/clinical/records" className="clinical-choice">
+              <span className="clinical-symbol"><NotebookPen aria-hidden="true" /></span>
+              <div className="clinical-copy">
+                <h3>頭痛の例で学ぶカルテの書き方</h3>
+                <p>書く項目をSOAPで分け、施術内容は順序と記号で短く残します。頭痛の記録例で、混ぜて書いた例との違いを確認できます。</p>
+              </div>
+              <ArrowRight className="clinical-arrow" aria-hidden="true" />
+            </Link>
+          </li>
+        </ul>
+      </section>
 
       <ClinicalDashboard />
 

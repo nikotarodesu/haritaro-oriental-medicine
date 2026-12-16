@@ -29,6 +29,28 @@
   margin-top: var(--case-section-gap);
 }
 
+/* A shared heading band groups each activity without boxing every link. */
+.clinical-page--focused :is(.clinical-directory, .clinical-extra, .clinical-section-heading, .clinical-help) > h2 {
+  background: var(--case-tint);
+  border-inline-start: 3px solid var(--case-ink);
+  padding: .62rem .85rem;
+  font-size: clamp(1.125rem, 2vw, 1.4rem);
+  text-wrap: pretty;
+}
+.clinical-page--focused .clinical-directory > .clinical-scope {
+  margin-block: .85rem;
+}
+.clinical-page--focused .clinical-directory > h2 + .clinical-list,
+.clinical-page--focused .clinical-extra > h2 + .clinical-papers {
+  margin-top: 0;
+}
+.clinical-page--focused :is(.clinical-list, .clinical-papers) > li:first-child > a {
+  border-top: 0;
+}
+@media (min-width: 48rem) {
+  .clinical-page--focused .clinical-directory > .clinical-list > li:nth-child(2) > a { border-top: 0; }
+}
+
 /* A single open spread, with the case record beside the headline. */
 .clinical-page--focused .case-intro {
   display: grid;
@@ -171,7 +193,7 @@
 .clinical-page--focused .case-stage svg { width: .9rem; height: .9rem; margin-left: auto; flex-shrink: 0; }
 
 /* Secondary resources use the same rows as the symptom index. */
-.clinical-page--focused :is(.clinical-notes-pair, .clinical-list, .clinical-reading) {
+.clinical-page--focused :is(.clinical-list, .clinical-reading) {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   column-gap: clamp(1.5rem, 4vw, 3rem);
@@ -260,7 +282,6 @@
   .clinical-page--focused .case-notebook { grid-area: 1 / 2 / span 2; }
   .clinical-page--focused .case-summary { grid-column: 1; align-self: start; }
   .clinical-page--focused .clinical-reading,
-  .clinical-page--focused .clinical-notes-pair,
   .clinical-page--focused .clinical-directory > .clinical-list:has(> li:nth-child(2)) {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }

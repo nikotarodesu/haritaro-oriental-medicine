@@ -114,7 +114,7 @@ export default function ContactPage() {
           </Link>
         </div>
 
-        <PageIntro title="お問い合わせ" description="記事の訂正、サイトの使い方、取材や執筆、鍼灸用品のレビューや広告掲載について連絡できます。掲載内容については、該当するページのURLと文章を添えてください。提供いただいた製品でも使用感は率直に記載し、広告・提供の関係は記事内に明記します。" art="notes" compact />
+        <PageIntro title="お問い合わせ" description="記事の訂正、サイトの使い方、取材や執筆についてご連絡いただけます。記事についてのお問い合わせには、ページのURLと該当箇所を添えてください。" art="notes" compact />
 
         {/* フォームカード */}
         <div className="bg-[#FFFFFF]/95 dark:bg-[#17212A]/95 backdrop-blur-sm rounded-2xl sm:rounded-3xl border border-linen  p-4 sm:p-10 shadow-sm transition-colors">
