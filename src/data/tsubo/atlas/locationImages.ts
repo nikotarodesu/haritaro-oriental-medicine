@@ -1,4 +1,8 @@
-interface AcupointLocationImage {
+import { hasPointPenPortrait } from "@/components/tsubo/PointPenPortrait";
+import type { AcupointMaster } from "@/data/tsubo/types";
+import { resultThumbnail } from "./resultThumbnail";
+
+export interface AcupointLocationImage {
   src: string;
   width: number;
   height: number;
@@ -44,3 +48,24 @@ export const ACUPOINT_LOCATION_IMAGES: Readonly<Partial<Record<string, AcupointL
     alt: "右足の甲で、第1・第2中足骨の根元が接するところのすぐ指先側にある太衝（LR3）の位置図",
   },
 };
+
+/** Prefer a labelled location plate; otherwise reuse the verified marker in the directory's simplified figure. */
+export function getAcupointLocationImage(
+  point: Pick<AcupointMaster, "codeLower" | "code" | "name">,
+): AcupointLocationImage | undefined {
+  const { codeLower, code, name } = point;
+  if (!/^[a-z]{2}\d{1,2}$/.test(codeLower)) return undefined;
+  const labelled = ACUPOINT_LOCATION_IMAGES[codeLower];
+  if (labelled) return labelled;
+  // Portraits are excluded from /illustrations/tsubo static params.
+  if (hasPointPenPortrait(codeLower)) return undefined;
+  const thumbnail = resultThumbnail(codeLower);
+  if (!thumbnail) return undefined;
+  const [, , width, height] = thumbnail.viewBox.split(" ").map(Number);
+  return {
+    src: `/illustrations/tsubo/${codeLower}.svg`,
+    width,
+    height,
+    alt: `${name}（${code}）の位置を丸印で示す簡略図`,
+  };
+}

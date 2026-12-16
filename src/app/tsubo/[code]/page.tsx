@@ -32,7 +32,7 @@ import { ATLAS_ARTICLES } from "@/data/tsubo/atlas/articles";
 import { ACUPOINT_SEARCH_COPY } from "@/data/tsubo/atlas/searchCopy";
 import { ATLAS_POINT_MARKERS } from "@/data/tsubo/atlas/markers";
 import { POINT_ILLUSTRATIONS } from "@/data/tsubo/atlas/illustrations";
-import { ACUPOINT_LOCATION_IMAGES } from "@/data/tsubo/atlas/locationImages";
+import { ACUPOINT_LOCATION_IMAGES, getAcupointLocationImage } from "@/data/tsubo/atlas/locationImages";
 import { getAcupointStudies, getClassicalCombinations } from "@/data/tsubo/atlas/evidence";
 import { ATLAS_SELF_CARE } from "@/data/tsubo/atlas/selfCare";
 import { getFeaturedPairs } from "@/data/tsubo/atlas/featuredPairs";
@@ -74,6 +74,12 @@ function atlasPageTitle(point: AcupointMaster, topic = "場所と注意点") {
   return `${subject}｜${topic}｜はり太郎のツボ図鑑`;
 }
 
+function atlasPageDescription(point: AcupointMaster) {
+  const atlas = ATLAS_ARTICLES[point.codeLower];
+  const preferred = ACUPOINT_SEARCH_COPY[point.codeLower]?.lead ?? atlas?.description;
+  return preferred ?? `${point.name}（${point.kana}・${point.code}）の場所と目印。${point.locationSimple} ${point.meridian}の中での位置、近くのツボ、注意点を紹介します。`;
+}
+
 export async function generateStaticParams() {
   return ACUPOINTS_MASTER.map((point) => ({
     code: point.codeLower,
@@ -94,7 +100,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const atlasArticle = ATLAS_ARTICLES[point.codeLower];
   const copy = ACUPOINT_SEARCH_COPY[point.codeLower];
   const title = (copy || atlasArticle) ? atlasPageTitle(point, atlasArticle?.titleTopic) : acupointPageTitle(point);
-  const description = copy?.lead ?? atlasArticle?.description ?? `${point.name}（${point.code}）の場所と目印。${point.locationSimple} ${point.meridian}の中での位置、近くのツボ、注意点を紹介します。`;
+  const description = atlasPageDescription(point);
   const share = ACUPOINT_LOCATION_IMAGES[point.codeLower]?.share;
   const shareImage = share && { url: SITE_ORIGIN + share.path, width: share.width, height: share.height, alt: share.alt };
 
@@ -164,7 +170,7 @@ export default async function AcupointDetailPage({ params }: Props) {
   const meridianRelations = MERIDIAN_RELATIONS[relationId] || [];
 
   const pageUrl = `${SITE_ORIGIN}/tsubo/${point.codeLower}`;
-  const locationImage = ACUPOINT_LOCATION_IMAGES[point.codeLower];
+  const locationImage = getAcupointLocationImage(point);
   const pointRevisedAt = PAGE_REVISIONS[`/tsubo/${point.codeLower}`];
   const dateModified = pointRevisedAt && pointRevisedAt > ATLAS_READABILITY_REVISED_AT ? pointRevisedAt : ATLAS_READABILITY_REVISED_AT;
   const nameGuide = getAcupointName(point.codeLower);
@@ -195,6 +201,7 @@ export default async function AcupointDetailPage({ params }: Props) {
   ].map(source => [source.url, source])).values()];
 
   // 表示内容に対応するページ・用語・パンくずの構造化データ。
+  const pageDescription = atlasPageDescription(point);
   const jsonLd = {
     "@context": "https://schema.org",
     "@graph": [
@@ -218,18 +225,9 @@ export default async function AcupointDetailPage({ params }: Props) {
         "publisher": { "@id": "https://www.haritaro.jp/#organization" },
         "author": SITE_AUTHOR,
         ...(sources.length > 0 && { citation: sources.map(({ name, url }) => ({ "@type": "CreativeWork", name, url })) }),
-        "description": copy?.lead ?? atlasArticle?.description ?? (point.locationDetail || point.locationSimple),
-        "about": [
-          {
-            "@type": "MedicalEntity",
-            "name": point.name,
-            "code": {
-              "@type": "MedicalCode",
-              "code": point.code,
-              "codingSystem": "WHO Standard Acupuncture Point",
-            },
-          },
-        ],
+        "description": pageDescription,
+        "isPartOf": { "@id": `${SITE_ORIGIN}/#website` },
+        "about": { "@id": `${pageUrl}#term` },
         "mainEntity": {
           "@type": "DefinedTerm",
           "@id": `${pageUrl}#term`,
@@ -267,12 +265,6 @@ export default async function AcupointDetailPage({ params }: Props) {
           {
             "@type": "ListItem",
             "position": 3,
-            "name": point.meridianShort,
-            "item": `https://www.haritaro.jp/tsubo?meridian=${encodeURIComponent(point.meridianShort)}`,
-          },
-          {
-            "@type": "ListItem",
-            "position": 4,
             "name": `${point.name}（${point.code}）`,
             "item": pageUrl,
           },

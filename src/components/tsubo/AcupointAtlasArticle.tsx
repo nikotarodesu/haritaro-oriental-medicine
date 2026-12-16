@@ -1,3 +1,5 @@
+import { getAcupointLocationImage } from "@/data/tsubo/atlas/locationImages";
+import PointStaticLocationImage from "@/components/tsubo/atlas/PointStaticLocationImage";
 import ContentEndAd from "@/components/ads/ContentEndAd";
 import AcupointAnatomy from "./AcupointAnatomy";
 import RegionalPointAnatomy from "./RegionalPointAnatomy";
@@ -106,6 +108,7 @@ export default function AcupointAtlasArticle({ point, article, marker, meridianP
             <PointAtlasLocationSupplement point={point} meridianPoints={meridianPoints} illustration={article.illustration} marker={marker} finding={[...article.location, ...locationNotes]}>
               <WhoPointLocation code={point.codeLower} pointName={point.name} />
             </PointAtlasLocationSupplement>
+            <PointStaticLocationImage image={getAcupointLocationImage(point)} />
           </AcupointLocationDetails>
           {hasIndividualAnatomy && <AcupointAnatomy point={point} />}
           {regionalSection && (

@@ -13,9 +13,9 @@ import { CLINICAL_COMPLAINTS } from "@/data/clinicalWorkflow";
 import { YOSEI_GUIDES } from "@/data/yoseiGuides";
 import { SYMPTOMS } from "@/data/symptomData";
 import { SYMPTOM_GUIDES_REVISED_AT, symptomGuidePath } from "@/utils/symptomGuidePaths";
-import { EXTRA_POINTS, EXTRA_POINTS_PATH, EXTRA_POINTS_REVISED_AT } from "@/data/tsubo/extraPoints";
+import { EXTRA_POINTS, EXTRA_POINTS_PATH, EXTRA_POINTS_REVISED_AT, getExtraPointLocationImage } from "@/data/tsubo/extraPoints";
 import { KEY_POINT_TYPES_GUIDE } from "@/data/tsubo/keyPointTypes";
-import { ACUPOINT_LOCATION_IMAGES } from "@/data/tsubo/atlas/locationImages";
+import { getAcupointLocationImage } from "@/data/tsubo/atlas/locationImages";
 import { ACUPOINT_PAIRS_PATH } from "@/data/tsubo/atlas/featuredPairs";
 import { ATLAS_COMPARISON_GUIDES } from "@/data/tsubo/atlas/nearbyComparisonGuides";
 import { TRADITIONAL_SYMPTOM_PAGES, TSUBO_SYMPTOM_INDEX_PATH } from "@/data/tsubo/atlas/traditionalSymptomIndex";
@@ -105,9 +105,11 @@ export default function sitemap(): MetadataRoute.Sitemap {
       url: baseUrl + KEY_POINT_TYPES_GUIDE,
       lastModified: new Date(PAGE_REVISIONS[KEY_POINT_TYPES_GUIDE]),
     },
-    ...[EXTRA_POINTS_PATH, ...EXTRA_POINTS.map(point => point.href)].map(href => ({
-      url: baseUrl + href,
+    { url: baseUrl + EXTRA_POINTS_PATH, lastModified: new Date(EXTRA_POINTS_REVISED_AT) },
+    ...EXTRA_POINTS.map(point => ({
+      url: baseUrl + point.href,
       lastModified: new Date(EXTRA_POINTS_REVISED_AT),
+      images: [baseUrl + getExtraPointLocationImage(point).src],
     })),
     {
       url: `${baseUrl}/articles`,
@@ -163,7 +165,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   // 全361経穴詳細ページ
   const acupointPages: MetadataRoute.Sitemap = ALL_ACUPOINTS.map((point) => {
-    const image = ACUPOINT_LOCATION_IMAGES[point.codeLower];
+    const image = getAcupointLocationImage(point);
     return {
       url: `${baseUrl}/tsubo/${point.codeLower}`,
       lastModified: new Date(ATLAS_READABILITY_REVISED_AT),

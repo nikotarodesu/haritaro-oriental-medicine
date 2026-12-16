@@ -2,21 +2,9 @@
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
-const ts = require('typescript');
-const vm = require('node:vm');
 const root = path.resolve(__dirname, '..');
-const cache = new Map();
-function load(relative) {
-  const candidate = path.resolve(root, relative);
-  const file = candidate.endsWith('.ts') ? candidate : fs.existsSync(candidate + '.ts') ? candidate + '.ts' : path.join(candidate, 'index.ts');
-  if (cache.has(file)) return cache.get(file);
-  const exports = {};
-  cache.set(file, exports);
-  const js = ts.transpileModule(fs.readFileSync(file, 'utf8'), { compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2020 } }).outputText;
-  const localRequire = id => id.startsWith('@/') ? load('src/' + id.slice(2)) : id.startsWith('.') ? load(path.resolve(path.dirname(file), id)) : require(id);
-  vm.runInNewContext(js, { exports, require: localRequire, process, URL, console }, { filename: file });
-  return exports;
-}
+const { createDataLoader } = require('./data-loader.cjs');
+const load = createDataLoader();
 
 const { normalizeSearchText, prepareSearchItem, scoreSearchItem, matchesSearchText } = load('src/utils/search');
 const { ACUPOINTS_MASTER } = load('src/data/tsubo/acupointsMaster');

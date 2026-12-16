@@ -11,7 +11,8 @@ import AcupointIntroDetails from "@/components/tsubo/AcupointIntroDetails";
 import AtlasLandmarkInteraction from "@/components/tsubo/atlas/AtlasLandmarkInteraction";
 import { landmarkChoice } from "@/components/tsubo/atlas/LandmarkInteraction";
 import { pageSocialMetadata, seriesPageTitle, SITE_AUTHOR, SITE_ORIGIN } from "@/config/seo";
-import { EXTRA_POINTS, EXTRA_POINTS_PATH, EXTRA_POINTS_REVISED_AT } from "@/data/tsubo/extraPoints";
+import { EXTRA_POINTS, EXTRA_POINTS_PATH, EXTRA_POINTS_REVISED_AT, getExtraPointLocationImage } from "@/data/tsubo/extraPoints";
+import PointStaticLocationImage from "@/components/tsubo/atlas/PointStaticLocationImage";
 import { getRegionalSection } from "@/data/tsubo/regionalSections";
 import ExtraPointDiagram from "../ExtraPointDiagram";
 import styles from "../extra-points.module.css";
@@ -46,9 +47,13 @@ async function pointFromParams(params: Props["params"]) {
   return point;
 }
 
+function extraPointTitle(point: (typeof EXTRA_POINTS)[number]) {
+  return seriesPageTitle(`${point.name}（${point.kana}・${point.code}）の場所｜${point.landmark}を図解`, "dictionary");
+}
+
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const point = await pointFromParams(params);
-  const title = seriesPageTitle(`${point.name}（${point.kana}・${point.code}）の場所｜奇穴`, "dictionary");
+  const title = extraPointTitle(point);
   return {
     title: { absolute: title },
     description: point.description,
@@ -63,19 +68,38 @@ export default async function ExtraPointPage({ params }: Props) {
   const anatomySection = getRegionalSection(code);
   const [nameSource, positionSource] = point.sources;
   const url = SITE_ORIGIN + point.href;
+  const image = getExtraPointLocationImage(point);
   const schema = {
     "@context": "https://schema.org",
     "@type": ["WebPage", "LearningResource"],
-    "@id": url,
+    "@id": url + "#webpage",
     url,
-    name: `${point.name}（${point.code}）の場所`,
+    name: extraPointTitle(point),
     description: point.description,
     inLanguage: "ja",
     learningResourceType: "奇穴の位置",
     dateModified: EXTRA_POINTS_REVISED_AT,
     isPartOf: { "@id": SITE_ORIGIN + EXTRA_POINTS_PATH },
     author: SITE_AUTHOR,
-    citation: point.sources.map(source => source.href),
+    primaryImageOfPage: {
+      "@type": "ImageObject",
+      contentUrl: SITE_ORIGIN + image.src,
+      width: image.width,
+      height: image.height,
+      caption: image.alt,
+    },
+    about: { "@id": url + "#term" },
+    mainEntity: {
+      "@id": url + "#term",
+      "@type": "DefinedTerm",
+      name: point.name,
+      alternateName: [point.kana, point.pinyin, ...point.alternateCodes],
+      description: point.position,
+      termCode: point.code,
+      url,
+      inDefinedTermSet: { "@type": "DefinedTermSet", name: "はり太郎の奇穴図鑑", url: SITE_ORIGIN + EXTRA_POINTS_PATH },
+    },
+    citation: point.sources.map(source => ({ "@type": "CreativeWork", name: source.title, url: source.href })),
   };
 
   return (
@@ -110,6 +134,7 @@ export default async function ExtraPointPage({ params }: Props) {
           <AcupointLocationDetails>
             <p><a href={positionSource.href} className="atlas-source-link">{positionSource.title}（PDF）</a></p>
             <p>{positionSource.note}</p>
+            <PointStaticLocationImage image={image} />
           </AcupointLocationDetails>
           {anatomySection && (
             <RegionalPointAnatomy

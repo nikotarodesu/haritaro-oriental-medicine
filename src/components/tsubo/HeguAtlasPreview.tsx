@@ -1,3 +1,5 @@
+import { getAcupointLocationImage } from "@/data/tsubo/atlas/locationImages";
+import PointStaticLocationImage from "@/components/tsubo/atlas/PointStaticLocationImage";
 import ContentEndAd from "@/components/ads/ContentEndAd";
 import AcupointAnatomy from "@/components/tsubo/AcupointAnatomy";
 import AcupointArticleHeader from "@/components/tsubo/AcupointArticleHeader";
@@ -63,6 +65,7 @@ export default function HeguAtlasPreview({ point }: { point: AcupointDetail }) {
             <AcupointAtlasLocationSupplement point={point} meridianPoints={getMeridianPoints(point.meridianId)}>
               <WhoPointLocation code={point.codeLower} pointName={point.name} />
             </AcupointAtlasLocationSupplement>
+            <PointStaticLocationImage image={getAcupointLocationImage(point)} />
           </AcupointLocationDetails>
           <AcupointAnatomy point={point} />
         </AcupointLocationRows>

@@ -1,9 +1,11 @@
 export const EXTRA_POINTS_PATH = "/tsubo/extra-points";
-export const EXTRA_POINTS_REVISED_AT = "2026-12-02";
+export const EXTRA_POINTS_REVISED_AT = "2026-12-16";
+export const EXTRA_POINTS_WHO_NOMENCLATURE = "https://apps.who.int/iris/bitstream/handle/10665/40001/9241544171_eng.pdf";
+export const EXTRA_POINTS_CHINA_STANDARD_GUIDE = "https://www.samr.gov.cn/bzjss/bzjd/art/2022/art_18cda25e449d4613a57c587d4f7b14ea.html";
 
 const whoNomenclature = {
   title: "WHO『A proposed standard international acupuncture nomenclature』（1991年）",
-  href: "https://apps.who.int/iris/bitstream/handle/10665/40001/9241544171_eng.pdf",
+  href: EXTRA_POINTS_WHO_NOMENCLATURE + "#page=20",
   note: "3.5節の頭頸部の表（p. 15）で、奇穴のコードと名称を確認しました。",
   checkedAt: "2026-11-25",
 };
@@ -33,7 +35,7 @@ export const EXTRA_POINTS = [
       whoNomenclature,
       {
         title: "中国国家規格 GB/T 12346—2021『経穴名称と位置』",
-        href: "https://www.ntcamsac.ac.cn/upload/std_info/202306192125376309.pdf",
+        href: "https://www.ntcamsac.ac.cn/upload/std_info/202306192125376309.pdf#page=43",
         note: "第5.13.25項で、印堂の位置と督脈でのコード（GV24+）を確認しました。",
         checkedAt: "2026-11-25",
       },
@@ -67,7 +69,7 @@ export const EXTRA_POINTS = [
       whoNomenclature,
       {
         title: "中国国家規格 GB/T 40997—2021『経外奇穴名称と位置』",
-        href: "https://zynj.shutcm.edu.cn/_upload/article/files/66/b4/b34a95604d04b0bf686251b2d317/72823dbe-8f55-4e2b-b98b-ff106160f598.pdf",
+        href: "https://zynj.shutcm.edu.cn/_upload/article/files/66/b4/b34a95604d04b0bf686251b2d317/72823dbe-8f55-4e2b-b98b-ff106160f598.pdf#page=6",
         note: "第7.1.4項で、太陽の位置と目印を確認しました。",
         checkedAt: "2026-11-25",
       },
@@ -77,3 +79,7 @@ export const EXTRA_POINTS = [
 ] as const;
 
 export type ExtraPoint = (typeof EXTRA_POINTS)[number];
+
+export function getExtraPointLocationImage(point: Pick<ExtraPoint, "slug" | "figureDescription">) {
+  return { src: `/images/acupoints/${point.slug}-location.svg`, width: 292, height: 242, alt: point.figureDescription };
+}
