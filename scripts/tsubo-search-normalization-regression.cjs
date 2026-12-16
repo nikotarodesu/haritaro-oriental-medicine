@@ -137,6 +137,14 @@ function dictionary(params = '') {
     url: () => location.href,
     hasSearchForm: () => nodes(tree).some(node => node.type === 'form' && node.props.action === '/search'),
     searchLinks: () => nodes(nodes(tree).find(node => node.type === 'form')).filter(node => node.type === 'a').map(node => node.props.href),
+    browseLinks: () => nodes(nodes(tree).find(node => node.type === 'nav' && node.props['data-atlas-browse-tools'])).filter(node => node.type === 'a').map(node => node.props.href),
+    browseToolsFollowResults() {
+      const elements = nodes(tree);
+      const nav = elements.findIndex(node => node.type === 'nav' && node.props['data-atlas-browse-tools']);
+      const results = elements.findIndex(node => node.props?.id === 'tsubo-list');
+      assert(nav >= 0 && results >= 0);
+      return nav > results;
+    },
     indexLinks: () => nodes(nodes(tree).find(node => node.props?.['aria-label'] === 'ツボ図鑑の索引')).filter(node => node.type === 'a').map(node => node.props.href),
     comparisonFollowsResults() {
       const elements = nodes(tree);
@@ -199,7 +207,11 @@ assert.deepEqual(initial.resultCodes(), points.filter(point => point.meridianSho
 initial.navigate('/tsubo');
 assert.equal(initial.resultCodes().length, 24, 'The initial card list renders independently of the URL observer');
 assert(initial.hasSearchForm(), 'Native search remains available before JavaScript starts');
-for (const href of ['#nearby-comparisons', '/tsubo/compare?empty=1']) assert(initial.searchLinks().includes(href), href);
+for (const href of ['#tsubo-list', '#nearby-comparisons', '/tsubo/compare?empty=1']) {
+  assert(initial.browseLinks().includes(href), href);
+  assert(!initial.searchLinks().includes(href), href + ' is secondary to search');
+}
+assert(!initial.browseToolsFollowResults(), 'Browsing shortcuts are available before the unopened directory');
 assert(initial.indexLinks().includes('/symptoms') && !initial.searchLinks().includes('/symptoms'), 'Symptom guides have one entry in the secondary index navigation');
 assert(!initial.comparisonFollowsResults(), 'The comparison index is near the search form while browsing');
 const firstPoint = points.find(point => point.code === initial.resultCodes()[0]);
@@ -253,7 +265,8 @@ assert.deepEqual(codeResults.similarCodes(), []);
 const restored = dictionary('q=' + encodeURIComponent('ﾀｲｼｮｳ'));
 assert.deepEqual(restored.resultCodes(), ['LR3'], 'An existing search bookmark accepts half-width kana');
 assert(restored.comparisonFollowsResults(), 'A filtered list shows results before the comparison index');
-assert(restored.searchLinks().includes('#nearby-comparisons'), 'The comparison link still works after a search');
+assert(restored.browseLinks().includes('#nearby-comparisons'), 'The comparison link still works after a search');
+assert(restored.browseToolsFollowResults(), 'Search results are shown before secondary browsing shortcuts');
 const filtered = dictionary('meridian=' + encodeURIComponent('肝経'));
 filtered.change('ｺﾞｳｺｸ'); assert.deepEqual(filtered.resultCodes(), [], 'A reading match must not bypass a selected meridian');
 assert(nodes(filtered.emptyPanel()).some(node => node.props?.href === '/tsubo/li4#acupoint-diagram' && text(node) === '経絡の指定を外して合谷を見る'));

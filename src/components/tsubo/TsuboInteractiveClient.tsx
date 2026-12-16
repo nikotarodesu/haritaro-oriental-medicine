@@ -413,6 +413,25 @@ export default function TsuboInteractiveClient({ bodyMapChoices, heading, featur
     </section>
   );
 
+  const browseTools = (
+    <nav aria-label="ツボ図鑑のほかの探し方" className="dictionary-search-shortcuts" data-atlas-browse-tools>
+      {!hasSearchQuery && browsingWithoutFilters && totalItems > 0 && (
+        <a href="#tsubo-list" className="dictionary-comparison-link">
+          <span>全{allPoints.length}穴を見る</span><ArrowRight size={16} aria-hidden="true" />
+        </a>
+      )}
+      {symptomSearch}
+      {nearbyComparisons && (
+        <a href="#nearby-comparisons" className="dictionary-comparison-link">
+          <span>部位別の比較図</span><ArrowRight size={16} aria-hidden="true" />
+        </a>
+      )}
+      <Link href="/tsubo/compare?empty=1" className="dictionary-comparison-link">
+        <span>自分で選んで比べる<small>最大3穴</small></span><ArrowRight size={16} aria-hidden="true" />
+      </Link>
+    </nav>
+  );
+
   return (
     <div className="tsubo-search-layout atlas-search-layout">
       <Suspense fallback={null}><TsuboUrlSync restore={restoreUrl} /></Suspense>
@@ -482,7 +501,7 @@ export default function TsuboInteractiveClient({ bodyMapChoices, heading, featur
             <button type="button" onClick={() => { setShowBodyMap(!showBodyMap); setShowFilters(false); }}
               aria-expanded={showBodyMap} aria-controls="tsubo-body-filter" className="tsubo-filter-toggle">
               <Compass aria-hidden="true" className="h-4 w-4" />
-              <span>{hasRegion ? `部位（${selectedBodyPart}）` : "部位から探す"}</span>
+              <span>{hasRegion ? `部位（${selectedBodyPart}）` : "人体図から探す"}</span>
               <ChevronDown aria-hidden="true" className="tsubo-toggle-chevron h-4 w-4" />
             </button>
             <button type="button" onClick={() => { setShowFilters(!showFilters); setShowBodyMap(false); }}
@@ -534,18 +553,13 @@ export default function TsuboInteractiveClient({ bodyMapChoices, heading, featur
               主要経穴（{publishedCount}穴）のみ表示</label>
           </details>
           {!showBodyMap && !showFilters && emptyResults}
-          <nav aria-label="症状・一覧・比較" className="dictionary-search-shortcuts" data-searching={hasSearchQuery || undefined}>
-            {!hasSearchQuery && symptomSearch}
-            {!hasSearchQuery && totalItems > 0 && !(showBodyMap && hasRegion || showFilters && hasMeridian) &&
-              <a href="#tsubo-list" className="dictionary-comparison-link">
-                <span>{browsingWithoutFilters ? `全${allPoints.length}穴を見る` : resultsLinkText}</span><ArrowRight size={16} aria-hidden="true" />
-              </a>}
-            {nearbyComparisons && <a href="#nearby-comparisons" className="dictionary-comparison-link"><span>近いツボを比べる</span><ArrowRight size={16} aria-hidden="true" /></a>}
-            <Link href="/tsubo/compare?empty=1" className="dictionary-comparison-link"><span>ツボを選んで比べる</span><ArrowRight size={16} aria-hidden="true" /></Link>
-          </nav>
+          {!browsingWithoutFilters && !hasSearchQuery && totalItems > 0 &&
+            !(showBodyMap && hasRegion || showFilters && hasMeridian) && (
+              <a href="#tsubo-list" className="tsubo-result-jump">{resultsLinkText}<ArrowRight size={16} aria-hidden="true" /></a>
+            )}
         </div>
       </form>
-      {!hasSearchQuery && indexLinks}
+      {!hasSearchQuery && <>{browseTools}{indexLinks}</>}
 
       {browsingWithoutFilters && <>{featuredPoints}{nearbyComparisons}</>}
 
@@ -753,7 +767,7 @@ export default function TsuboInteractiveClient({ bodyMapChoices, heading, featur
       </HashTargetDetails>}
 
       {hasSearchQuery && <>
-        <nav aria-label="症状別の索引" className="dictionary-search-shortcuts">{symptomSearch}</nav>
+        {browseTools}
         {indexLinks}
       </>}
       {!browsingWithoutFilters && nearbyComparisons}
