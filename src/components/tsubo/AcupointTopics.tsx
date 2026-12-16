@@ -37,14 +37,14 @@ export function AcupointAnatomyDetails({ children, kind }: { children: ReactNode
   );
 }
 
-export function AcupointContentsNav({ hasTraditional = true, hasPairs = false }: { hasTraditional?: boolean; hasPairs?: boolean }) {
+export function AcupointContentsNav({ hasTraditional = true, hasPairs = false, nearbyAnchor }: { hasTraditional?: boolean; hasPairs?: boolean; nearbyAnchor?: string }) {
   return (
     <nav id="point-contents" tabIndex={-1} className="point-toc atlas-target" aria-label="このページの内容">
       <a href="#point-topic-location">位置図</a>
       <a href="#acupoint-cautions">注意事項</a>
       <a href="#acupoint-research">研究</a>
       {hasTraditional && <a href="#point-topic-uses">伝統的な用途</a>}
-      <a href="#point-topic-nearby">近くのツボ</a>
+      <a href={`#${nearbyAnchor ?? "point-topic-nearby"}`}>{nearbyAnchor ? "近くのツボを比較" : "近くのツボ"}</a>
       {hasPairs && <a href="#point-topic-pairs">組み合わせ</a>}
     </nav>
   );

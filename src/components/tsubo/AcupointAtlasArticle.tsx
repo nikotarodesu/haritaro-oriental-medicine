@@ -24,6 +24,7 @@ import WhoPointLocation from "./WhoPointLocation";
 import NearbyPointComparison from "./atlas/NearbyPointComparison";
 import { PointAtlasLocationFigure, PointAtlasLocationSupplement, PointAtlasThumbnail } from "./atlas/PointAtlasDiagrams";
 import { getNearbyComparisons, nearbyComparisonAnchor } from "@/data/tsubo/atlas/nearbyComparisons";
+import { getAtlasComparisonGuide } from "@/data/tsubo/atlas/nearbyComparisonGuides";
 import { TRADITIONAL_POINT_USES } from "@/data/tsubo/atlas/traditionalUses";
 import { whoLocationNotes } from "@/data/tsubo/atlas/whoLocations";
 import { getAtlasSafetyNotices } from "@/data/tsubo/atlas/safetyNotices";
@@ -48,6 +49,10 @@ export default function AcupointAtlasArticle({ point, article, marker, meridianP
 }) {
   const { comparisonNotes, researchNotes } = article;
   const nearbyComparisons = getNearbyComparisons(point.codeLower);
+  const featuredComparison = nearbyComparisons.find(group =>
+    group.points.some(({ code }) => code === point.codeLower) && getAtlasComparisonGuide(group.id),
+  );
+  const nearbyAnchor = featuredComparison && nearbyComparisonAnchor(point.codeLower, featuredComparison.id);
   const illustratedNeighbors = article.relatedPoints.flatMap(({ code }) => {
     const neighbor = code.toLowerCase();
     const comparison = nearbyComparisons.find(group => group.points.some(point => point.code === neighbor));
@@ -74,7 +79,7 @@ export default function AcupointAtlasArticle({ point, article, marker, meridianP
   return (
     <article data-atlas-point={point.code} className="page-layout atlas-page atlas-entry">
       <AcupointArticleHeader point={point} />
-      <AcupointContentsNav hasTraditional={hasTraditional} hasPairs={hasPairs} />
+      <AcupointContentsNav hasTraditional={hasTraditional} hasPairs={hasPairs} nearbyAnchor={nearbyAnchor} />
       <section className="point-quick-summary" aria-label="まずここだけ">
         <h2 className="point-quick-summary-title">まずここだけ</h2>
         <dl className="point-quick-summary-list">
@@ -162,7 +167,7 @@ export default function AcupointAtlasArticle({ point, article, marker, meridianP
               comparison={comparison}
               code={point.codeLower}
               anchorId={nearbyComparisonAnchor(point.codeLower, comparison.id)}
-              initiallyOpen={index === 0}
+              initiallyOpen={featuredComparison ? comparison.id === featuredComparison.id : index === 0}
               pairedCodes={illustratedNeighbors.filter(neighbor => neighbor.comparisonId === comparison.id).map(neighbor => neighbor.code)}
             />
           ))}

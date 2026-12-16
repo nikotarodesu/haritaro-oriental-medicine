@@ -13,7 +13,7 @@ const { STANDARD_NAMES } = load('src/data/tsubo/names/standardNames');
 const { NAME_READINGS } = load('src/data/tsubo/names/nameReadings');
 const { CHARACTER_MEANINGS } = load('src/data/tsubo/names/characterMeanings');
 const { getAcupointNameCharacter, acupointNameIndexHref, NAME_INDEX_EXAMPLES } = load('src/data/tsubo/names/characterIndex');
-const { NEARBY_COMPARISONS, findNearbyComparison, getNearbyComparisons, comparisonSize, comparisonTransforms } = load('src/data/tsubo/atlas/nearbyComparisons');
+const { NEARBY_COMPARISONS, findNearbyComparison, getNearbyComparisons, nearbyComparisonAnchor, comparisonSize, comparisonTransforms } = load('src/data/tsubo/atlas/nearbyComparisons');
 const { ATLAS_COMPARISON_GUIDES, getAtlasComparisonGuide } = load('src/data/tsubo/atlas/nearbyComparisonGuides');
 const { nearbyPracticeReview } = load('src/data/tsubo/atlas/practiceReviews');
 const { WHO_ATLAS_PDF, whoAtlasPages } = load('src/data/tsubo/atlas/whoAtlasPages');
@@ -700,11 +700,23 @@ function checkBuiltComparisonGuides(buildDir) {
     for (const { code } of comparison.points.concat((comparison.referenceCodes ?? []).map(code => ({ code })))) {
       assert(content.includes(`href="${WHO_ATLAS_PDF}#page=${whoAtlasPages[code]}"`), `${code}: exact WHO source retained`);
     }
-    if (guide.practice) {
-      const [practicePath, target] = nearbyPracticeReview(comparison).href.split('#');
-      assert(content.includes(`href="${practicePath}#${target}"`), `${guide.id}: links directly to the existing one-question exercise`);
-      const practiceHtml = fs.readFileSync(path.join(buildDir, 'server', 'app', `${practicePath.slice(1)}.html`), 'utf8');
-      assert(practiceHtml.includes(`id="${target}"`), `${guide.id}: exercise fragment has a real target`);
+    assert(guide.practice, `${guide.id}: reuses a location exercise`);
+    const [practicePath, target] = nearbyPracticeReview(comparison).href.split('#');
+    const practiceLink = `href="${practicePath}#${target}"`;
+    assert.equal(content.split(practiceLink).length, 2, `${guide.id}: exactly one exercise link`);
+    assert(content.indexOf(practiceLink) > content.indexOf(figure) && content.indexOf(practiceLink) < content.indexOf('id="compared-points"'),
+      `${guide.id}: practice follows the diagram, before additional reading`);
+    const practiceHtml = fs.readFileSync(path.join(buildDir, 'server', 'app', `${practicePath.slice(1)}.html`), 'utf8');
+    assert(practiceHtml.includes(`id="${target}"`), `${guide.id}: exercise fragment has a real target`);
+    for (const { code } of comparison.points) {
+      const article = fs.readFileSync(path.join(buildDir, 'server', 'app', `tsubo/${code}.html`), 'utf8');
+      const anchor = nearbyComparisonAnchor(code, guide.id);
+      const toc = article.match(/<nav id="point-contents"[^>]*>[\s\S]*?<\/nav>/)?.[0];
+      assert(toc?.includes(`href="#${anchor}">近くのツボを比較</a>`), `${code}: TOC jumps directly to the related guide`);
+      const details = [...article.matchAll(/<details\b[^>]*>/g)].map(match => match[0]);
+      assert(details.some(tag => tag.includes(`data-nearby-comparison="${guide.id}"`) && /\sopen(?=[=>\s])/.test(tag)),
+        `${code}: the guide is open when starting cold`);
+      assert(article.includes(`id="${anchor}" tabindex="-1"`), `${code}: the direct link has a focusable target`);
     }
     if (guide.referenceCode) {
       assert(content.includes(`href="/tsubo/${guide.referenceCode}#acupoint-location"`), `${guide.id}: points to a nearby but different landmark`);
