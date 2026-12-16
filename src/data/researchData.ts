@@ -385,8 +385,14 @@ export function getResearchArticlesByPointCode(code: string): ResearchArticle[] 
  * 症状ガイド側の見出し文（タイトル・分類名など）に、記事の症状タグが含まれる記事（新しい順）。
  * 症状ガイドと臨床症状ガイドの横リンク用。タグが一致しない記事は出ない。
  */
+const SYMPTOM_TAG_ALIASES: Record<string, readonly string[]> = {
+  不眠: ["不眠", "睡眠", "寝つけない"],
+};
+
 export function getResearchArticlesMatchingSymptom(texts: readonly string[]): ResearchArticle[] {
   return RESEARCH_ARTICLES
-    .filter((article) => article.symptomTags.some((tag) => texts.some((text) => text.includes(tag))))
+    .filter((article) => article.symptomTags.some((tag) =>
+      (SYMPTOM_TAG_ALIASES[tag] ?? [tag]).some((alias) => texts.some((text) => text.includes(alias))),
+    ))
     .sort((a, b) => b.publishedAt.localeCompare(a.publishedAt));
 }
