@@ -3,7 +3,9 @@ import { readFileSync } from "node:fs";
 import { cases, days, store, storyFor, tutorialCase, unlocked, pointScore, pulseFor, pulseBand, visualClues } from "../public/clinical-simulation/engine.js";
 import { samplePulse, depths, cameraStops } from "../public/clinical-simulation/exams.js";
 import { scoreSteps } from "../public/clinical-simulation/report.js";
-import { changeOrder, mapLayout, portraitPoint } from "../public/clinical-simulation/treatment.js";
+import { changeOrder, mapLayout, portraitPoint, regionFor } from "../public/clinical-simulation/treatment.js";
+import { points as catalog, unlockedCount, skillList } from "../public/clinical-simulation/engine.js";
+import { additions } from "../public/clinical-simulation/point-deck.mjs";
 import { notesAt, startScore, readMusic, saveMusic } from "../public/clinical-simulation/music.js";
 import { completedCases, encounterFor, isTemporary } from "../public/clinical-simulation/progress.mjs";
 import { compareVisit, visitCase, replayFor, metObjective, summaryFor } from "../public/clinical-simulation/visits.js";
@@ -96,12 +98,32 @@ for (const { day } of days) {
 assert.equal(levelFor(950), 6);
 assert.equal(levelFor(levelSteps.at(-1)), 18);
 assert.equal(availableSkills(18, {}), 18);
+assert.equal(availableSkills(18, Object.fromEntries(skillList.map(s => [s.id, 3]))), 0);
+assert.equal(new Set(catalog.map(item => item.name)).size, 60);
+assert.equal(unlockedCount(4), 30);
+assert.equal(unlockedCount(18), 60);
+for (let level = 5; level <= 18; level++) assert.ok(unlockedCount(level) > unlockedCount(level - 1));
+const lookupText = readFileSync(new URL("../src/data/acupointLookup.ts", import.meta.url), "utf8");
+const reference = JSON.parse(lookupText.split(" = ")[1].split(" as const")[0]);
+for (const card of additions) {
+  const entry = reference.find(item => item.code === card.code);
+  assert.equal(card.name, entry.name);
+  assert.equal(card.meridian, entry.meridianShort);
+  assert.equal(unlocked(card.name, card.unlockLevel - 1), false);
+  assert.equal(unlocked(card.name, card.unlockLevel), true);
+}
+const plans = days.map(day => visitCase(day, { outcomes: [], career: { run: 1, rooms: [] } }));
+for (const card of catalog) {
+  assert.ok(plans.some(plan => plan.points.some(p => p.name === card.name && p.effectiveness > 0)), card.name);
+}
 assert.equal(cases.length, 4, "Keep the original practice cards");
 assert.equal(singleRounds.length, 13);
 assert.equal(doubleRounds.length, 29);
 assert.equal(new Set(doubleRounds.map(key => key.split("+").sort().join("+"))).size, 23);
+const practiceOptions = new Set();
 for (const focus of [...singleRounds, ...doubleRounds]) {
   const lesson = trainingCase(focus, { career: { rooms: [], run: 1 }, outcomes: [] });
+  for (const card of lesson.points) if (card.effectiveness >= 2) practiceOptions.add(card.name);
   assert.equal(lesson.visit.previous, null);
   assert.equal(lesson.strictDecisive, false);
   assert.ok(lesson.questionLimit >= 4);
@@ -110,12 +132,14 @@ for (const focus of [...singleRounds, ...doubleRounds]) {
     assert.ok(lesson.order[role].some(name => unlocked(name, 1)), focus + " / " + role);
   }
 }
+assert.ok(additions.every(card => practiceOptions.has(card.name)), "Every new point has a practice case");
 assert.deepEqual([days.slice(0, 29), days.slice(29, 30), days.slice(30, 60), days.slice(60)]
   .map(list => list.filter(day => day.companion).length), [0, 1, 10, 21]);
 const exercises = days.filter(d => d.main).map(d => visitCase(d, { career: { rooms: [], run: 1 }, outcomes: [] }));
 assert.equal(new Set(exercises.map(c => c.id)).size, 42);
 assert.equal(new Set([tutorialCase, ...cases, ...exercises].map(c => c.correctPattern)).size, 18);
-for (const caseDef of [tutorialCase, ...cases, ...exercises]) {
+for (const caseDef of [tutorialCase, ...cases, ...plans]) {
+  assert.ok(caseDef.points.every(pt => regionFor(pt) && catalog.some(c => c.name === pt.name)));
   for (const side of ["front", "back"]) {
     for (const level of [1, 99]) {
       const visible = caseDef.points.filter(p => p.view === side && unlocked(p.name, level))
@@ -206,7 +230,8 @@ function checkVisit(entry, story) {
     assert.ok(patient.exams[1].finding.includes(pulseFor(patient).labels[0]));
     assert.equal(abdomenFor(patient).length, 4);
     assert.ok(patient.exams[3].finding.includes(visualClues(patient)[0].label));
-    assert.equal(new Set(patient.points.map(pt => pt.name)).size, 14);
+    assert.equal(new Set(patient.points.map(pt => pt.name)).size, patient.points.length);
+    assert.ok(patient.points.length >= 14 && patient.points.length <= 18);
     assert.equal(patient.feel.options.filter(item => item.best).length, 1);
     assert.equal(new Set(patient.questions.map(q => q.label)).size, patient.questions.length);
     assert.equal(patient.questions.filter(q => q.press?.relevance === "key").length, entry.companion ? 2 : 1);

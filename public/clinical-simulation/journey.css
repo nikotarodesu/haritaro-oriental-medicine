@@ -196,6 +196,13 @@
 .pattern-guide summary { min-height: 44px; padding: .65rem .8rem; cursor: pointer; color: #a3ecdc; font-size: .9rem; }
 .pattern-guide p { margin: 0 .8rem; padding: .5rem 0; border-top: 1px solid #334c5e; font-size: .88rem; line-height: 1.65; }
 .pattern-guide b { margin-right: .6rem; color: var(--glint); }
+.deck-reward { display: flex; align-items: center; gap: .75rem; margin-top: .6rem; padding: .55rem .75rem;
+  border: 1px solid #856d43; border-radius: 8px; background: linear-gradient(105deg,#393439,#192f40); font-size: .86rem; }
+.deck-reward strong { flex-shrink: 0; color: var(--glint); }
+.list-mode { display: grid; grid-template-columns: 1fr 1fr; gap: .4rem; margin-top: .6rem; }
+.list-mode button { min-height: 44px; background: #122638; border-radius: 7px; border: 1px solid #486277; font-size: .9rem; }
+.list-mode button[aria-pressed=true] { background: #294f60; color: #b1f8ed; border-color: #77cfc0; }
+.method-panel .point-code { color: #a5e8dc; font-size: .88rem; }
 @media (max-width: 360px) {
   .pair-panel + .pattern-cards button[data-long=true] strong { font-size: .87rem; }
   .pair-slot strong { font-size: .94rem; }

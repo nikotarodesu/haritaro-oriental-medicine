@@ -17,6 +17,11 @@ export function portraitPoint(point, figure) {
   const build = figure.build === "stocky" ? 1.22 : figure.build === "slim" ? .88 : 1;
   const shoulder = 100 - 34 * build;
   const leg = 13 * build;
+  if (point.code) {
+    const side = Math.sign(point.x - 100);
+    if (point.y > 240) return { ...point, x: point.x + side * (leg - 13) };
+    if (Math.abs(point.x - 100) >= 48) return { ...point, x: point.x + side * (66 - shoulder) };
+  }
   switch (point.name) {
     case "合谷": return { ...point, x: shoulder - 24, y: 210 };
     case "内関": return { ...point, x: shoulder - 23 };
@@ -184,7 +189,17 @@ export function PointMap({ game }) {
     el("div", "map-window", jsx(MapSurface, { game, points: visible }, game.view)));
 }
 
+export function regionFor(point) {
+  if (point.y < 80) return "頭・首";
+  if (point.y >= 240) return "脚・足";
+  if (Math.abs(point.x - 100) >= 48) return "腕・手";
+  return point.view === "back" ? "背中・腰" : "胸・お腹";
+}
+
 export function PointPlan({ game }) {
+  const [byArea, setByArea] = useState(false);
+  const choices = available(game);
+  const groups = byArea ? ["頭・首", "胸・お腹", "背中・腰", "腕・手", "脚・足"] : ["前面", "背面"];
   const locked = game.caseDef.points.filter(p => !unlocked(p.name, game.level));
   return el("div", "point-plan",
     el("div", "plan-title", el("h3", "", "証　", el("strong", "", game.caseDef.patternLabel ?? game.accepted)),
@@ -206,10 +221,15 @@ export function PointPlan({ game }) {
         i ? "兼証 " + game.caseDef.companion : "主証 " + game.accepted))),
     game.caseDef.order && (game.chosen.length >= 2 || game.caseDef.companion) && el("p", "flow-hint", game.caseDef.order.note,
       game.order.state === "match" ? "　✓ 流れに合っています" : game.order.state === "mixed" ? "　逆の順番です" : ""),
-    ["front", "back"].map(view => jsx("div", {
+    choices.length > 9 && el("div", "list-mode", ["前後別", "部位別"].map((label, i) => jsx("button", {
+      type: "button", "aria-pressed": byArea === !!i, onClick: () => { setByArea(!!i); playSelect(); }, children: label,
+    }, label))),
+    groups.map(group => {
+      const members = choices.filter(p => (byArea ? regionFor(p) : sideName(p.view)) === group);
+      return members.length > 0 && jsx("div", {
       className: "point-group",
-      children: [el("h4", "", sideName(view)),
-        el("div", "point-grid", available(game).filter(p => p.view === view).map(point => {
+      children: [el("h4", "", group + "　" + members.length + "点"),
+        el("div", "point-grid", members.map(point => {
           const slot = game.chosen.indexOf(point.name);
           return jsx("button", {
             type: "button", "aria-label": point.name, "aria-pressed": slot >= 0,
@@ -217,7 +237,8 @@ export function PointPlan({ game }) {
             children: [slot >= 0 && el("b", "", slot + 1), point.name],
           }, point.name);
         }))],
-    }, view)),
+    }, group);
+    }),
     locked.length > 0 && el("details", "locked-points", el("summary", "", "これから使えるツボ　" + locked.length + "点"),
       el("p", "", locked.map(point => point.name + " Lv." + unlockLevel(point.name)).join(" ／ "))),
     game.skill("keiraku") > 0 && el("p", "equipment", "経絡 Lv." + game.skill("keiraku") + "　図に経絡のラインを表示中"));
@@ -240,6 +261,8 @@ export function MethodPicker({ game }) {
           onClick: () => game.pickPoint(find(game, option), options), children: option,
         }, option))),
       el("h2", "", name),
+      find(game, name).code && el("p", "point-code", find(game, name).meridian, "　", find(game, name).code,
+        "　／　", regionFor(find(game, name))),
       game.caseDef.order?.lead && find(game, name).role && el("p", "point-focus",
         find(game, name).role === "main" ? "主訴のカード　" + game.accepted
           : game.caseDef.companion ? "兼証のカード　" + game.caseDef.companion : "補助のカード"),

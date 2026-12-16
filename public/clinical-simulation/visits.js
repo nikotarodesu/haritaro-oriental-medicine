@@ -2,6 +2,7 @@ import { cases, tutorialCase, days, storyFor, shortLabel } from "./engine.js";
 import { caseIds, people, dayLabel, finalDay } from "./campaign.mjs";
 import { priorVisit, followupBonus } from "./career.mjs";
 import { expandedTemplate } from "./episodes.js";
+import { extendPlan } from "./point-deck.mjs";
 import { profiles as lessons } from "./patterns.mjs";
 
 // Change the focus within a coherent set. The sprites, four exams, candidate
@@ -199,7 +200,8 @@ export function visitCase(visit, story, event = null, prior = priorVisit(story, 
   const person = people[patientId];
   const { run, rooms } = story.career;
   const seed = day * 139 + run * 577;
-  const base = visit.main ? expandedTemplate(visit, person, seed) : original(visit.caseId);
+  const template = visit.main ? expandedTemplate(visit, person, seed) : original(visit.caseId);
+  const base = day > 4 ? extendPlan(template, seed) : template;
   const previous = prior && {
     day: prior.day, caseId: prior.caseId, focus: prior.focus, listened: prior.listened,
     pattern: prior.pattern, complaint: chief(prior), result: prior.result,

@@ -133,6 +133,7 @@ export function Lobby(props) {
   const [panel, setPanel] = useState(null);
   const xp = experience(player.xp);
   const skillPoints = availableSkills(level, player.skillLevels);
+  const upcoming = points.filter(item => item.unlockLevel === level + 1);
   const cleared = completedCases(cases, progress.summary);
   const wallet = player.wallet.toLocaleString() + "円";
   const open = kind => {
@@ -164,6 +165,8 @@ export function Lobby(props) {
         ["所持金", wallet],
         ["評判", reputationFor(player.reputation).name + " (" + player.reputation + ")"],
       ].map(([label, value]) => el("div", "", el("dt", "", label), el("dd", "", value)))),
+      el("div", "deck-reward", el("strong", "", upcoming.length ? "Lv." + (level + 1) + " で解放" : "全ツボ解放"),
+        el("span", "", upcoming.length ? upcoming.map(item => item.name).join("・") : points.length + "種類　図鑑で使用記録を確認")),
       player.respecOpen && el("p", "news", "次の診察が終わるまで、スキルを振り直せます。"),
       jsx("nav", { className: "actions", "aria-label": "拠点メニュー", children: actions.map(([icon, id, label, detail]) =>
         jsx("button", {
