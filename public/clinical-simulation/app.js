@@ -1,10 +1,11 @@
 import {
   useState, useEffect, useQuery, QueryProvider, QueryClient, createRoot, jsx,
-  readMute, readVibration, setMuted, setVibration, vibrate, store, levelFor, storyFor, cases,
+  readMute, readVibration, setMuted, setVibration, vibrate, store, levelFor, storyFor, cases, getAudioContext,
   tutorialCase, referrals, Morning, Salary, Shop, Skills, Encyclopedia,
 } from "./engine.js";
 import { Consultation } from "./consultation.js";
 import { Lobby } from "./lobby.js";
+import { readMusic, saveMusic } from "./music.js";
 import { encounterFor } from "./progress.mjs";
 
 const clinic = document.getElementById("clinic");
@@ -16,6 +17,7 @@ function Game() {
   const [attempt, setAttempt] = useState(0);
   const [mode, setMode] = useState("story");
   const [muted, changeSound] = useState(readMute);
+  const [music, changeMusic] = useState(readMusic);
   const [vibe, changeVibe] = useState(readVibration);
   const { data: progress } = useQuery({ queryKey: ["progress"], queryFn: () => store.getProgress({}) });
   const { data: player } = useQuery({ queryKey: ["player"], queryFn: () => store.getPlayer({}) });
@@ -28,10 +30,21 @@ function Game() {
 
   if (!player || !story || !progress) return jsx("p", { className: "loading", children: "診察室を準備しています…" });
   const options = {
-    muted, vibe,
+    muted, music, vibe,
     onToggleMute() {
       setMuted(!muted);
+      if (muted) getAudioContext();
       changeSound(!muted);
+    },
+    onToggleMusic() {
+      const next = muted || !music;
+      if (muted) {
+        setMuted(false);
+        changeSound(false);
+      }
+      if (next) getAudioContext();
+      changeMusic(next);
+      saveMusic(next);
     },
     onToggleVibe() {
       setVibration(!vibe);
@@ -44,6 +57,7 @@ function Game() {
   const patient = cases.find(item => item.id === day?.caseId);
   const home = () => navigate("home");
   const start = selection => {
+    if (!muted) getAudioContext();
     vibrate(12);
     setMode(selection);
     setAttempt(value => value + 1);

@@ -4,6 +4,7 @@ import {
   followUp, conversations, events, Toggle, vibrate, Director, Portrait,
 } from "./engine.js";
 import { completedCases } from "./progress.mjs";
+import { MusicSwitch } from "./music.js";
 
 // The standalone game uses the JSX runtime already bundled with the illustrations.
 const el = (tag, className, ...children) => jsx(tag, { className, children });
@@ -114,7 +115,7 @@ function RecordList({ progress, start }) {
     button("院長ともう一度練習する", () => start("tutorial")));
 }
 
-function ToolPanel({ panel, close, progress, player, start, navigate, muted, vibe, onToggleMute, onToggleVibe }) {
+function ToolPanel({ panel, close, progress, player, start, navigate, muted, music, vibe, onToggleMute, onToggleMusic, onToggleVibe }) {
   const items = goods.filter(item => player.items.includes(item.id));
   useEffect(() => {
     // The parent expands the frame after measuring the updated lobby.
@@ -133,7 +134,8 @@ function ToolPanel({ panel, close, progress, player, start, navigate, muted, vib
         : el("p", "", "まだ道具を持っていません。給料日を迎えると道具屋で買い物ができます。"),
       button("道具屋へ行く", () => navigate("shop"))),
     panel === "settings" && el("div", "settings",
-      el("div", "", "効果音", jsx(Toggle, { kind: "sound", on: !muted, onToggle: onToggleMute, ariaLabel: "効果音のオン・オフ" })),
+      el("div", "", "ゲーム音全体", jsx(Toggle, { kind: "sound", on: !muted, onToggle: onToggleMute, ariaLabel: "ゲーム音全体のオン・オフ" })),
+      el("div", "", "診察中のBGM", jsx(MusicSwitch, { muted, music, onToggleMusic })),
       el("div", "", "振動", jsx(Toggle, { kind: "vibe", on: vibe, onToggle: onToggleVibe, ariaLabel: "振動のオン・オフ" }))));
 }
 

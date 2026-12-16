@@ -22,7 +22,7 @@ export function Modal({ label, className, onCancel, children }) {
   });
 }
 
-const banners = { hidden: "新しい手がかり", wrong: "ピンチ", correct: "証立て成功", arrival: "患者さんが来院" };
+const banners = { hidden: "新しい手がかり", wrong: "ピンチ", correct: "証立て成功", arrival: "患者さんが来院", complete: "患者さんの反応" };
 
 export function CutIn({ caseDef, cutin, onDone }) {
   const { kind, title, sub } = cutin;
@@ -35,7 +35,7 @@ export function CutIn({ caseDef, cutin, onDone }) {
     const timer = setTimeout(() => callbackRef.current(), 260);
     return () => clearTimeout(timer);
   }, [closing]);
-  const mood = kind === "correct" ? "joy" : kind === "wrong" ? cutin.mood ?? "anxiety" : "neutral";
+  const mood = cutin.mood ?? (kind === "correct" ? "joy" : kind === "wrong" ? "anxiety" : "neutral");
   return jsx(Modal, {
     label: banners[kind], className: "cut-scene cut-" + kind + (closing ? " closing" : ""), onCancel: dismiss,
     children: jsx("button", {

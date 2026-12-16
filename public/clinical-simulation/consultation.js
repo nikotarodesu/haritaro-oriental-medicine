@@ -1,5 +1,8 @@
 // This standalone player uses the JSX runtime from the original game bundle.
-import { useQueryClient, useEffect, startMusic, stopMusic, useState, useRef, messageId, maxSpirit, skillLevel, skillBranch, reputationFor, hasSubstituted, shortLabel, skills, store, interludes, unlocked, pointScore, orderScore, adjustmentBonus, confidenceBonus, useMutation, levelFor, markSubstitution, actionCost, examCost, minimumSpirit, playLow, vibrate, playMiss, playClue, playSelect, playBonus, examKind, visualClues, playOpen, patternBase, playCorrect, unlockLevel, playBell, hitRadius, stages, labelOffsets, jsxs, jsx, Skills, Hearts, Toggle, Spirit, Scene, Portrait, zooms, Fragment, meridians, shorten, areaOf, director } from "./engine.js";
+import { useQueryClient, useEffect, useState, useRef, messageId, maxSpirit, skillLevel, skillBranch, reputationFor, hasSubstituted, shortLabel, skills, store, interludes, unlocked, pointScore, orderScore, adjustmentBonus, confidenceBonus, useMutation, levelFor, markSubstitution, actionCost, examCost, minimumSpirit, playLow, vibrate, playMiss, playClue, playSelect, playBonus, examKind, visualClues, playOpen, patternBase, playCorrect, playBell, stages, jsxs, jsx, Skills, Hearts, Toggle, Spirit, Scene, Portrait, Fragment, shorten, areaOf, director } from "./engine.js";
+import { MusicSwitch, useMusic } from "./music.js";
+import { Interview, FollowupChance, Candidates, Evidence } from "./commands.js";
+import { PointMap, PointPlan, MethodPicker, TreatmentShow, Adjustment, changeOrder } from "./treatment.js";
 import { CutIn, Intro } from "./interlude.js";
 import { Pulse, Tongue, Abdomen, Inspection, ExamIcon } from "./exams.js";
 import { Report } from "./report.js";
@@ -29,19 +32,12 @@ function useConsultation({
   const visitedRef = useRef(new Set(["interview"]));
   const [tutorialReplay] = useState(alreadyFinished);
   const choiceListRef = useRef(null);
-  const methodPanelRef = useRef(null);
-  const adjustmentPanelRef = useRef(null);
   const [confirmLeave, setConfirmLeave] = useState(false);
   const tips = {
     interview: "まず1つ質問します。「深掘り」では質問回数を使わずに聞き返せます。",
     exam: "項目を選び、観察を1つ終えたら次に進めます。記録はカルテで読み返せます。",
     pattern: "証を1つ選び、根拠にする所見を2〜3個選びます。足りないときは上の「問診」「観察」から戻れます。",
-    treatment: "図か一覧でツボを選び、鍼か灸を選択します。選んだ名前を押すと取り消せます。"
   };
-  useEffect(() => {
-    startMusic();
-    return () => stopMusic();
-  }, []);
   const [phase, setPhase] = useState("intro");
   const dayRecordedRef = useRef(false);
   const [recordTab, setRecordTab] = useState("chart");
@@ -60,7 +56,6 @@ function useConsultation({
   const [skippedAdjustment, setSkippedAdjustment] = useState(false);
   const [showMap, setShowMap] = useState(false);
   const [entered, setEntered] = useState(false);
-  const [leaving, setLeaving] = useState(false);
   const referredRef = useRef(false);
   const [examined, setExamined] = useState([]);
   const [candidate, selectCandidate] = useState(null);
@@ -72,7 +67,7 @@ function useConsultation({
   const [pendingPoint, setPendingPoint] = useState(null);
   const [treating, setTreating] = useState(false);
   const [view, setView] = useState("front");
-  const [target, setTarget] = useState(null);
+  const [nearby, setNearby] = useState([]);
   const [toast, notify] = useState(null);
   const toastKey = toast?.key ?? null;
   useEffect(() => {
@@ -92,7 +87,6 @@ function useConsultation({
   }]);
   const [folded, setFolded] = useState(false);
   const [motion, setMotion] = useState(null);
-  const [zoom, setZoom] = useState(null);
   const [cutIn, setCutIn] = useState(null);
   const [shake, setShake] = useState(null);
   const [shortages, setShortages] = useState(0);
@@ -629,18 +623,14 @@ function useConsultation({
         loseHeart("避けていた話題を蒸し返して動揺した");
       }
     } else if (caseDef.hiddenIds.includes(c.id)) reveal(k.answer, "question", _);else if (c.relevance === "key" || c.relevance === "useful") playSelect();
-    if (c.press && c.press.cue && !k.locked) if (heartsRef.current >= 3) {
-      setCue(c.id);
-      notify({
+    if (c.press?.cue && !k.locked && followups.length < followupLimit) {
+      if (heartsRef.current >= 3) setCue(c.id);
+      else notify({
         key: messageId(),
-        kind: "useful",
-        text: `合図：${c.press.cue} ― いま深掘りすると踏み込めそうだ`
+        kind: "low",
+        text: "患者が警戒していて、表情の合図が読めない…"
       });
-    } else notify({
-      key: messageId(),
-      kind: "low",
-      text: "患者が警戒していて、表情の合図が読めない…"
-    });
+    }
   };
   const followupLimit = 2;
   const probe = c => {
@@ -668,7 +658,6 @@ function useConsultation({
     if (examined.includes(c.id)) {
       setEvidence(ids => ids.filter(id => id !== c.id));
       setExamined(k => k.filter(_ => _ !== c.id));
-      setZoom(null);
       return;
     }
     if (examined.length >= caseDef.examLimit) return;
@@ -684,7 +673,6 @@ function useConsultation({
   };
   const recordExam = (c, k) => {
     if (!examined.includes(c.id)) setExamined(U => [...U, c.id]);
-    setZoom(null);
     const _ = !k.locked && caseDef.hiddenIds.includes(c.id);
     if (!_) patientSays(k.finding);
     if (k.locked) {
@@ -711,7 +699,6 @@ function useConsultation({
       [k.id]: c ? "full" : "vague"
     }));
     if (!examined.includes(k.id)) setExamined(_ => [..._, k.id]);
-    setZoom(null);
     if (c) {
       vibrate(25);
       const _ = {
@@ -739,7 +726,6 @@ function useConsultation({
     if (!k) return;
     setObserved(c);
     if (!examined.includes(k.id)) setExamined(U => [...U, k.id]);
-    setZoom(null);
     const _ = findingFor(k);
     if (c.length > 0) {
       const U = visualClues(caseDef).filter(B => c.includes(B.id)).map(B => B.label).join("／");
@@ -834,57 +820,43 @@ function useConsultation({
       selectCandidate(null);
     }
   };
-  const pickPoint = c => {
-    if (treating) return;
-    if (!unlocked(c.name, level)) {
-      vibrate();
-      playLow();
-      notify({
-        key: messageId(),
-        kind: "low",
-        text: `「${c.name}」はLv.${unlockLevel(c.name)}で解放される（図鑑で先が見える）`
-      });
-      return;
-    }
-    vibrate();
-    setTarget(c.name);
-    if (chosen.includes(c.name)) {
-      setChosen(k => k.filter(_ => _ !== c.name));
-      setMethods(k => {
-        const _ = {
-          ...k
-        };
-        delete _[c.name];
-        return _;
-      });
-      if (pendingPoint === c.name) setPendingPoint(null);
-      playSelect();
-      return;
-    }
-    if (chosen.length >= 5) return;
-    setPendingPoint(c.name);
-    setFolded(true);
+  const pickPoint = (point, adjacent = []) => {
+    if (treating || !unlocked(point.name, level)) return;
+    if (chosen.length >= 5 && !chosen.includes(point.name)) return;
+    setView(point.view);
+    setNearby(adjacent);
+    setPendingPoint(point.name);
+    vibrate(10);
     playSelect();
   };
-  const pickMethod = c => {
+  const removePoint = () => {
+    if (!pendingPoint || treating) return;
+    setChosen(names => names.filter(name => name !== pendingPoint));
+    setMethods(previous => {
+      const result = { ...previous };
+      delete result[pendingPoint];
+      return result;
+    });
+    setPendingPoint(null);
+    playSelect();
+  };
+  const reorder = offset => {
+    if (!pendingPoint || treating) return;
+    setChosen(names => changeOrder(names, pendingPoint, offset));
+    vibrate(10);
+    playSelect();
+  };
+  const pickMethod = method => {
     if (!pendingPoint || treating) return;
     vibrate(12);
-    setChosen(k => [...k, pendingPoint]);
-    setMethods(k => ({
-      ...k,
-      [pendingPoint]: c
-    }));
+    setChosen(names => names.includes(pendingPoint) ? names : [...names, pendingPoint]);
+    setMethods(previous => ({ ...previous, [pendingPoint]: method }));
     setPendingPoint(null);
     playSelect();
   };
   const finishTreatment = () => {
-    window.setTimeout(() => {
-      setLeaving(true);
-      playBell();
-    }, 500);
-    window.setTimeout(() => {
-      if (heartsRef.current > 0) setPhase("result");
-    }, 1150);
+    playBell();
+    if (heartsRef.current > 0) setPhase("result");
   };
   const adjust = c => {
     if (adjustmentStep !== "choose") return;
@@ -898,7 +870,8 @@ function useConsultation({
       patientSays("（このまま様子を見ることにした）");
     }
     setAdjustmentStep("done");
-    finishTreatment();
+    if (c) showCutIn("complete", "施術完了", c.resultLine, finishTreatment, c.best ? "joy" : "neutral");
+    else finishTreatment();
   };
   const treat = () => {
     if (chosen.length < 3 || treating || pendingPoint) return;
@@ -906,6 +879,11 @@ function useConsultation({
     spend("施術");
     setTreating(true);
     setPendingPoint(null);
+    setAdjustmentStep("show");
+  };
+  const resolveTreatment = () => {
+    if (adjustmentStep !== "show") return;
+    setAdjustmentStep("response");
     const c = caseDef.points.filter(U => chosen.includes(U.name));
     const k = c.filter(U => U.effectiveness === 0);
     const _ = c.some(U => U.effectiveness >= 3);
@@ -947,43 +925,10 @@ function useConsultation({
     else continueTreatment();
   };
   const continueTreatment = () => {
-    if (caseDef.feel) window.setTimeout(() => {
+    if (caseDef.feel) {
       setAdjustmentStep("choose");
       patientSays(caseDef.feel.reaction);
-    }, 1250);else {
-      window.setTimeout(() => {
-        setLeaving(true);
-        playBell();
-      }, 1150);
-      window.setTimeout(() => {
-        if (heartsRef.current > 0) setPhase("result");
-      }, 1750);
-    }
-  };
-  const hitTest = (c, k, _, U) => {
-    if (!_) return;
-    let B;
-    let te;
-    const He = typeof _.getScreenCTM === "function" ? _.getScreenCTM() : null;
-    if (He) {
-      const qe = new DOMPoint(c, k).matrixTransform(He.inverse());
-      B = qe.x;
-      te = qe.y;
-    } else {
-      const qe = _.getBoundingClientRect();
-      if (qe.width <= 0 || qe.height <= 0) return;
-      B = (c - qe.left) / qe.width * 200;
-      te = (k - qe.top) / qe.height * 400;
-    }
-    let sn = null;
-    for (let qe of U) {
-      const Di = Math.hypot(qe.x - B, qe.y - te);
-      if (Di <= hitRadius && (sn === null || Di < sn.d)) sn = {
-        d: Di,
-        run: qe.run
-      };
-    }
-    if (sn) sn.run();
+    } else finishTreatment();
   };
   const moveTo = c => {
     if (treating || interrupted || cutIn) return;
@@ -995,15 +940,11 @@ function useConsultation({
     setPendingPoint(null);
     setPhase(c);
     setRecordOpen(false);
-    setZoom(null);
     notify(null);
     setFolded(false);
   };
   const stageIndex = stages.findIndex(c => c.id === phase);
   const clueCount = clues.length;
-  const visiblePoints = caseDef.points.filter(c => c.view === view);
-  const visibleChosen = chosen.filter(c => visiblePoints.some(k => k.name === c)).map(c => visiblePoints.find(k => k.name === c)).filter(Boolean);
-  const offsets = labelOffsets(visiblePoints, c => chosen.includes(c.name) || pendingPoint === c.name || target === c.name ? 11.5 : 9.5);
   const withLevelUp = c => (...k) => {
     if (levelUp !== null) {
       setAfterLevel(() => () => c(...k));
@@ -1015,17 +956,6 @@ function useConsultation({
     window.scrollTo(0, 0);
     if (choiceListRef.current) choiceListRef.current.scrollTop = 0;
   }, [phase]);
-  useEffect(() => {
-    const panel = pendingPoint ? methodPanelRef : adjustmentStep === "choose" ? adjustmentPanelRef : null;
-    if (panel?.current) {
-      panel.current.scrollIntoView({
-        block: "nearest"
-      });
-      panel.current.querySelector("button")?.focus({
-        preventScroll: true
-      });
-    }
-  }, [pendingPoint, adjustmentStep]);
   const startInterview = () => {
     vibrate(12);
     playBell();
@@ -1047,12 +977,12 @@ function useConsultation({
     skill, branch, finishPulse, cancelExam, finishExam, inspection, observed, finishInspection,
     cancelInspection, confirmLeave, recordOpen, treating, calendar, lost, healed,
     muted, vibe, spirit, flashing, flashKey, cost, stageIndex, accepted, moveTo,
-    shake, entered, leaving, hitTest, visiblePoints, pickPoint, mood, view, motion,
-    zoom, visibleChosen, pendingPoint, offsets, target, toast, bubble, folded, choiceListRef,
+    shake, entered, pickPoint, mood, view, motion, nearby, reorder, removePoint, resolveTreatment,
+    pendingPoint, toast, bubble, folded, choiceListRef,
     tips, dismissed, dismiss, limit, asked, ask, followups, followupLimit, cue, probe,
     examined, findingFor, costOf, paid, examine, candidate, prediction, confidence,
     notify, selectCandidate, collected, followupClues, supports, showMap, confirmed,
-    spend, patientSays, shortages, methodPanelRef, pickMethod, adjustmentStep, adjustmentPanelRef,
+    spend, patientSays, shortages, pickMethod, adjustmentStep,
     adjust, clueCount, submit, treat, reception, recordTab, log, detail, viewed,
     readChart, startInterview,
     setCelebration, setAfterLevel, onTutorialComplete, onStoryAdvance,
@@ -1065,6 +995,7 @@ function useConsultation({
 
 export function Consultation(props) {
   const game = useConsultation(props);
+  useMusic(game.phase, props.music && !game.muted);
   if (game.phase === "result") return jsxs("main", {
     className: "mx-auto w-full max-w-4xl px-4 pb-8",
     children: [game.celebration !== null && jsx(Skills, {
@@ -1216,11 +1147,14 @@ export function Consultation(props) {
           children: "中断して拠点へ"
         })]
       })]
-    }), jsxs("header", {
+    }), game.pendingPoint && jsx(MethodPicker, { game }),
+    game.adjustmentStep === "show" && jsx(TreatmentShow, { game }),
+    game.adjustmentStep === "choose" && jsx(Adjustment, { game }),
+    jsxs("header", {
       inert: !!game.cutIn || game.confirmLeave || game.phase === "intro" || game.recordOpen || !!game.exam || !!game.inspection,
       className: "mt-2 shrink-0 rounded-[var(--radius)] border border-[var(--border)] bg-[var(--surface)] px-3 py-2",
       children: [jsxs("div", {
-        className: "flex items-center gap-2",
+        className: "clinic-status flex items-center gap-2",
         children: [jsxs("button", {
           type: "button",
           onClick: game.leave,
@@ -1245,9 +1179,9 @@ export function Consultation(props) {
           kind: "sound",
           on: !game.muted,
           onToggle: game.onToggleMute,
-          ariaLabel: "効果音のオン・オフ",
+          ariaLabel: "ゲーム音全体のオン・オフ",
           caption: "音"
-        }), jsx(Toggle, {
+        }), jsx(MusicSwitch, { music: props.music, muted: game.muted, onToggleMusic: props.onToggleMusic }), jsx(Toggle, {
           kind: "vibe",
           on: game.vibe,
           onToggle: game.onToggleVibe,
@@ -1273,13 +1207,14 @@ export function Consultation(props) {
       }), jsx("nav", {
         "aria-label": "進行",
         "aria-description": "完了した段階を選ぶと戻れます",
-        className: "mt-1 flex items-center gap-1 text-xs whitespace-nowrap sm:text-sm",
+        className: "turn-steps mt-1 flex items-center gap-1 text-xs whitespace-nowrap sm:text-sm",
         children: stages.filter(c => c.id !== "result").map((c, k) => jsxs("span", {
           className: "flex items-center gap-1",
+          "data-passed": k < game.stageIndex,
           children: [k > 0 && jsx("span", {
             className: "text-[var(--dim)]",
             "aria-hidden": "true",
-            children: "→"
+            children: "›"
           }), k < game.stageIndex && !game.accepted && !game.treating && !game.interrupted ? jsx("button", {
             type: "button",
             onClick: () => game.moveTo(c.id),
@@ -1296,205 +1231,24 @@ export function Consultation(props) {
     }), jsxs("div", {
       inert: !!game.cutIn || game.confirmLeave || game.phase === "intro" || game.recordOpen || !!game.exam || !!game.inspection,
       className: `workbench ${game.shake ? game.shake.size === "lg" ? "fx-shake-lg" : "fx-shake-sm" : ""}`,
-      children: [jsxs("section", {
+      children: [game.phase === "treatment" ? jsx(PointMap, { game }) : jsxs("section", {
         "aria-label": "患者",
-        className: `spotlight relative shrink-0 overflow-hidden rounded-[var(--radius)] border border-[var(--border)] lg:h-full lg:shrink ${game.phase === "treatment" ? "h-[57dvh]" : game.phase === "exam" ? "h-64 sm:h-80" : game.phase === "interview" ? "h-24 sm:h-36" : "h-32 sm:h-44"}`,
-        children: [jsx(Scene, {
-          month: game.calendar.month
-        }), jsxs("div", {
-          className: "relative flex h-full items-stretch justify-center",
-          children: [jsx("div", {
-            className: `relative h-full ${game.entered ? "figure-enter" : ""} ${game.leaving ? "figure-leave" : ""} ${game.phase === "treatment" ? "flex min-w-0 flex-1 justify-center" : ""}`,
-            onClick: c => {
-              if (game.phase !== "treatment") return;
-              const k = c.currentTarget.querySelector("svg");
-              if (!k) return;
-              game.hitTest(c.clientX, c.clientY, k, game.visiblePoints.map(_ => ({
-                x: _.x,
-                y: _.y,
-                run: () => game.pickPoint(_)
-              })));
-            },
+        className: "spotlight relative shrink-0 overflow-hidden rounded-[var(--radius)] border",
+        children: [jsx(Scene, { month: game.calendar.month }),
+          jsx("div", { className: "patient-stage",
             children: jsx(Portrait, {
-              figure: game.caseDef.figure,
-              tone: game.caseDef.face,
-              mood: game.mood,
-              view: game.phase === "treatment" ? game.view : "front",
-              react: game.motion,
-              still: game.phase === "exam" || game.phase === "treatment",
-              zoomOrigin: game.zoom ? zooms[game.zoom].origin : undefined,
-              zoomScale: game.phase === "exam" && game.zoom ? zooms[game.zoom].scale : 1,
-              sex: game.caseDef.sex,
-              undressed: game.phase === "treatment",
-              bust: game.phase !== "exam" && game.phase !== "treatment",
-              className: "h-full w-auto",
-              children: game.phase === "treatment" && jsxs(Fragment, {
-                children: [game.skill("keiraku") >= 1 && game.visiblePoints.length >= 2 && jsx("polyline", {
-                  points: [...game.visiblePoints].sort((c, k) => c.y - k.y).map(c => `${c.x},${c.y}`).join(" "),
-                  fill: "none",
-                  stroke: "var(--gold)",
-                  strokeWidth: "2",
-                  strokeLinecap: "round",
-                  strokeLinejoin: "round",
-                  opacity: game.skill("keiraku") >= 2 ? 0.45 : 0.16,
-                  className: game.branch("keiraku") === "flow" && game.skill("keiraku") >= 2 ? "meridian-flow" : undefined,
-                  style: game.skill("keiraku") >= 2 ? {
-                    filter: "drop-shadow(0 0 4px rgba(255,214,120,0.8))"
-                  } : undefined
-                }), (game.skill("keiraku") >= 3 || game.branch("keiraku") === "point" && game.skill("keiraku") >= 2) && (() => {
-                  const c = game.visiblePoints.filter(U => U.effectiveness >= 2);
-                  if (c.length === 0) return null;
-                  const k = c.reduce((U, B) => U + B.x, 0) / c.length;
-                  const _ = c.reduce((U, B) => U + B.y, 0) / c.length;
-                  return jsx("circle", {
-                    cx: k,
-                    cy: _,
-                    r: "62",
-                    fill: "rgba(255,214,120,0.16)",
-                    className: "glow-disc",
-                    style: {
-                      filter: "blur(10px)"
-                    },
-                    "aria-hidden": "true"
-                  });
-                })(), game.visibleChosen.length >= 2 && jsx("polyline", {
-                  points: game.visibleChosen.map(c => `${c.x},${c.y}`).join(" "),
-                  fill: "none",
-                  stroke: "var(--vermillion)",
-                  strokeWidth: "2.5",
-                  strokeLinecap: "round",
-                  strokeLinejoin: "round",
-                  className: "meridian-line",
-                  opacity: "0.9"
-                }), game.visiblePoints.map(c => {
-                  const k = game.chosen.includes(c.name);
-                  const _ = game.pendingPoint === c.name;
-                  const U = !unlocked(c.name, game.level);
-                  const B = meridians(c.x, c.y);
-                  const te = game.offsets.get(c.name);
-                  const He = k || _ || game.target === c.name ? 11.5 : 9.5;
-                  const sn = c.name.length * He * 1.04 + 10;
-                  const qe = k || _;
-                  return jsxs("g", {
-                    onClick: Di => {
-                      Di.stopPropagation();
-                      game.pickPoint(c);
-                    },
-                    style: {
-                      pointerEvents: "none"
-                    },
-                    role: "button",
-                    "aria-label": U ? `${c.name}（Lv.${unlockLevel(c.name)}で解放）` : `${c.name}を${k ? "外す" : "選ぶ"}`,
-                    "aria-pressed": k,
-                    children: [jsx("rect", {
-                      x: B.x,
-                      y: B.y,
-                      width: hitRadius * 2,
-                      height: hitRadius * 2,
-                      fill: "transparent"
-                    }), te?.leader && jsxs(Fragment, {
-                      children: [jsx("line", {
-                        x1: c.x,
-                        y1: c.y,
-                        x2: te.lx,
-                        y2: te.ly,
-                        stroke: qe ? "var(--gold)" : "rgba(240,244,246,0.55)",
-                        strokeWidth: "1.1"
-                      }), jsx("circle", {
-                        cx: c.x,
-                        cy: c.y,
-                        r: "1.9",
-                        fill: qe ? "var(--gold)" : "rgba(240,244,246,0.8)"
-                      })]
-                    }), jsx("circle", {
-                      cx: c.x,
-                      cy: c.y,
-                      r: "8.5",
-                      fill: U ? "rgba(88,98,106,0.92)" : k ? "var(--vermillion)" : _ ? "var(--gold)" : "rgba(240,244,246,0.92)",
-                      stroke: U ? "rgba(200,210,216,0.65)" : k ? "#fff" : _ ? "#fff" : "var(--vermillion)",
-                      strokeWidth: "2.4",
-                      className: k ? "point-on" : undefined
-                    }), U && jsxs("g", {
-                      transform: `translate(${c.x} ${c.y})`,
-                      "aria-hidden": "true",
-                      children: [jsx("rect", {
-                        x: "-3.6",
-                        y: "0.2",
-                        width: "7.2",
-                        height: "5.8",
-                        rx: "1.4",
-                        fill: "#20262c",
-                        stroke: "rgba(230,200,160,0.95)",
-                        strokeWidth: "1"
-                      }), jsx("path", {
-                        d: "M-2.2 0.2 V-1.8 a2.2 2.2 0 0 1 4.4 0 V0.2",
-                        fill: "none",
-                        stroke: "rgba(230,200,160,0.95)",
-                        strokeWidth: "1.1"
-                      })]
-                    }), te && jsxs("g", {
-                      "aria-hidden": "true",
-                      children: [jsx("rect", {
-                        x: te.lx - sn / 2,
-                        y: te.ly - He / 2 - 3.5,
-                        width: sn,
-                        height: He + 7,
-                        rx: "3.5",
-                        fill: "rgba(10,15,20,0.78)",
-                        stroke: qe ? "var(--gold)" : "rgba(255,255,255,0.28)",
-                        strokeWidth: qe ? 1.4 : 0.8
-                      }), jsx("text", {
-                        x: te.lx,
-                        y: te.ly + He * 0.36,
-                        textAnchor: "middle",
-                        fontSize: He,
-                        fontWeight: "800",
-                        fill: U ? "rgba(178,190,197,0.8)" : qe ? "#ffd9a8" : "rgba(240,244,246,0.95)",
-                        children: c.name
-                      })]
-                    }), k && game.methods[c.name] && jsx("text", {
-                      x: c.x,
-                      y: c.y + 20,
-                      textAnchor: "middle",
-                      fontSize: "8.5",
-                      fontWeight: "800",
-                      fill: "#ffd9a8",
-                      stroke: "rgba(0,0,0,0.55)",
-                      strokeWidth: "2.2",
-                      paintOrder: "stroke",
-                      children: game.methods[c.name] === "hari" ? "鍼" : "灸"
-                    }), jsx("circle", {
-                      cx: c.x,
-                      cy: c.y,
-                      r: "9",
-                      fill: "transparent",
-                      style: {
-                        pointerEvents: "all"
-                      },
-                      className: "cursor-pointer"
-                    })]
-                  }, c.name);
-                })]
-              })
-            })
-          }), game.toast && jsx("p", {
-            role: "status",
-            className: `clue-pop pointer-events-none absolute z-10 w-max max-w-[92%] -translate-x-1/2 rounded-full px-3 py-1.5 text-center text-xs leading-snug font-bold shadow-lg ${game.phase === "treatment" ? "bottom-16 left-1/2" : "bottom-2 left-1/2"} ${game.toast.kind === "key" ? "bg-[var(--vermillion)] text-white" : game.toast.kind === "useful" ? "bg-[var(--surface-alt)] text-white" : "bg-[rgba(20,26,32,0.88)] text-[#ffb59d]"}`,
-            children: game.toast.text
-          }, game.toast.key), game.phase === "treatment" && jsx("button", {
-            type: "button",
-            onClick: () => {
-              vibrate();
-              game.setView(game.view === "front" ? "back" : "front");
-            },
-            "aria-label": game.view === "front" ? "背面を見る" : "前面を見る",
-            className: "absolute bottom-2 left-2 z-10 rounded-full border-2 border-[var(--accent)] bg-[rgba(13,20,27,0.9)] px-4 py-2.5 font-mincho text-base font-bold text-white shadow-lg backdrop-blur-sm",
-            children: game.view === "front" ? "背面を見る" : "前面を見る"
-          })]
-        })]
+              figure: game.caseDef.figure, tone: game.caseDef.face, mood: game.mood,
+              view: "front", react: game.motion, still: game.phase === "exam",
+              sex: game.caseDef.sex, bust: game.phase !== "exam",
+              className: game.entered ? "figure-enter h-full w-auto" : "h-full w-auto",
+            }),
+          }),
+          jsx("div", { className: "name-plate", children: [game.caseDef.name, " さん"] }),
+          game.toast && jsx("p", { role: "status", className: "clue-pop toast-note", children: game.toast.text }, game.toast.key),
+        ],
       }), jsxs("div", {
         className: "conversation",
-        children: [jsx(Dialogue, {
+        children: [game.phase !== "treatment" && jsx(Dialogue, {
           bubble: game.bubble,
           notification: game.toast,
           patientName: game.caseDef.name,
@@ -1509,7 +1263,7 @@ export function Consultation(props) {
             children: [game.phase === "interview" && jsx("p", {
               className: "complaint",
               children: "主訴　" + game.caseDef.chiefComplaint
-            }), game.tips[game.phase] && jsxs("div", {
+            }), game.phase !== "treatment" && game.tips[game.phase] && jsxs("div", {
               className: "instructions",
               children: [jsx("button", {
                 type: "button",
@@ -1527,57 +1281,8 @@ export function Consultation(props) {
                 className: "text-sm font-bold text-[var(--dim)]",
                 children: game.tutorial ? "院長が見ている。落ち着いて始めよう" : "患者さんが来た。問診から始めよう"
               })
-            }), game.phase === "interview" && jsxs("div", {
-              role: "group",
-              "aria-label": "問診",
-              className: "rise-in",
-              children: [jsxs("p", {
-                className: "text-sm font-bold",
-                children: ["聞けるのはあと ", jsx("span", {
-                  className: "font-game text-2xl font-bold text-[var(--vermillion)]",
-                  children: game.limit - game.asked.length
-                }), " 回"]
-              }), jsxs("div", {
-                className: "mt-2 grid grid-cols-2 gap-1.5",
-                children: [game.caseDef.questions.filter(c => !game.asked.includes(c.id)).map(c => jsx("button", {
-                  type: "button",
-                  onClick: () => game.ask(c),
-                  disabled: game.asked.length >= game.limit,
-                  className: "min-h-12 rounded-[var(--radius)] border border-[var(--border)] bg-[var(--surface)] px-2 py-1.5 text-center text-sm leading-snug font-bold disabled:opacity-40 sm:text-base",
-                  children: shortLabel(c.label)
-                }, c.id)), game.answers.map(c => jsxs("span", {
-                  className: "flex min-h-12 items-center justify-center rounded-[var(--radius)] bg-[var(--surface-alt)] px-2 py-1.5 text-center text-sm leading-snug font-bold text-[var(--dim)]",
-                  children: ["✓ ", shortLabel(c.label)]
-                }, c.id))]
-              }), (() => {
-                const c = game.answers.filter(_ => _.press && !game.followups.includes(_.id));
-                if (c.length === 0) return null;
-                const k = game.followupLimit - game.followups.length;
-                return jsxs("div", {
-                  className: "mt-2.5 border-t border-dashed border-[var(--border)] pt-2",
-                  children: [jsxs("p", {
-                    className: "text-xs font-bold text-[var(--gold)]",
-                    children: ["深掘り ― 曖昧な答えを聞き返す（あと", k, "回・質問回数には数えない）"]
-                  }), jsx("div", {
-                    className: "mt-1.5 flex flex-wrap gap-1.5",
-                    children: c.map(_ => {
-                      const U = game.cue === _.id;
-                      return jsxs("button", {
-                        type: "button",
-                        disabled: k <= 0,
-                        onClick: () => game.probe(game.caseDef.questions.find(B => B.id === _.id)),
-                        "aria-label": `「${shortLabel(_.label)}」を深掘りする${U ? "（合図が出ている）" : ""}`,
-                        className: `min-h-11 rounded-full border-2 px-3 py-1.5 text-sm font-bold disabled:opacity-40 ${U ? "pick-bounce border-[var(--vermillion)] bg-[var(--vermillion)] text-white" : "border-dashed border-[var(--gold)]"}`,
-                        children: ["深掘り：「", shortLabel(_.label), "」", U ? " ― 合図が出ている！" : ""]
-                      }, _.id);
-                    })
-                  }), game.cue && jsx("p", {
-                    className: "mt-1.5 text-xs font-bold text-[var(--vermillion)]",
-                    children: "合図は次の質問を聞くまで。タイミングよく深掘りすると、追加の所見が出る"
-                  })]
-                });
-              })()]
-            }), game.phase === "exam" && jsxs("div", {
+            }), game.phase === "interview" && jsx(Interview, { game }),
+            game.phase === "exam" && jsxs("div", {
               role: "group",
               "aria-label": "観察",
               className: "rise-in",
@@ -1619,25 +1324,7 @@ export function Consultation(props) {
               role: "group",
               "aria-label": "証立て",
               className: "rise-in",
-              children: [!game.accepted && jsx("ol", {
-                className: "flex flex-wrap items-center gap-x-1.5 gap-y-0.5 text-xs whitespace-nowrap sm:text-sm",
-                "aria-label": "証立ての手順",
-                children: ["① 証を選ぶ", "② 根拠を2〜3個選ぶ", "③ 見立てを決める"].map((c, k) => {
-                  const _ = !game.candidate ? 0 : game.evidence.length < 2 ? 1 : 2;
-                  return jsxs("li", {
-                    className: "flex items-center gap-1.5",
-                    children: [k > 0 && jsx("span", {
-                      className: "text-[var(--dim)]",
-                      "aria-hidden": "true",
-                      children: "→"
-                    }), jsx("span", {
-                      "aria-current": k === _ ? "step" : undefined,
-                      className: k === _ ? "font-bold text-[var(--gold)]" : "text-[var(--dim)]",
-                      children: c
-                    })]
-                  }, c);
-                })
-              }), !game.accepted && jsxs("details", {
+              children: [!game.accepted && jsxs("details", {
                 className: "hypothesis",
                 children: [jsx("summary", {
                   children: game.hypothesis ? "仮説を確認" : "先に仮説を立てる（任意）"
@@ -1718,49 +1405,7 @@ export function Consultation(props) {
                   onClick: () => game.moveTo("exam"),
                   children: "観察へ戻る"
                 })]
-              }), jsx("p", {
-                className: "mt-2 text-sm font-bold",
-                children: game.accepted ? "選んだ証　" + game.accepted : "① 証を選ぶ"
-              }), jsx("p", {
-                className: "mt-0.5 text-xs leading-relaxed text-[var(--dim)]",
-                children: "「合う所見」は、候補を支える主な所見の数です（最大3件）。"
-              }), jsx("div", {
-                className: "mt-2 grid grid-cols-3 gap-2 sm:grid-cols-5",
-                children: game.caseDef.patternOptions.map(c => {
-                  const k = game.wrong.includes(c);
-                  return jsxs("button", {
-                    type: "button",
-                    "aria-pressed": game.candidate === c,
-                    disabled: k || !!game.accepted,
-                    onClick: () => {
-                      vibrate();
-                      game.selectCandidate(c);
-                    },
-                    className: `relative min-h-16 overflow-hidden rounded-[var(--radius)] border px-1 py-2 font-mincho text-xl font-bold disabled:opacity-40 ${game.candidate === c ? "pick-bounce border-[var(--vermillion)] bg-[var(--vermillion)] text-white" : "border-[var(--border)]"}`,
-                    children: [c, (() => {
-                      const _ = Math.min(3, [...game.collected.filter(U => !U.locked && U.relevance === "key"), ...game.followupClues.filter(U => U.relevance === "key")].filter(U => game.supports(U).includes(c)).length);
-                      return jsxs("span", {
-                        className: "mt-1.5 block whitespace-nowrap",
-                        "aria-label": `合うカルテ所見 ${_} 件`,
-                        children: [jsx("span", {
-                          className: "flex items-center justify-center gap-1.5",
-                          "aria-hidden": "true",
-                          children: [0, 1, 2].map(U => jsx("span", {
-                            className: `h-2.5 w-2.5 shrink-0 rounded-full ${U < _ ? "bg-[var(--gold)]" : "border border-current opacity-50"}`
-                          }, U))
-                        }), jsxs("span", {
-                          className: `mt-1 block text-center text-[11px] font-bold ${game.candidate === c ? "text-white" : "text-[var(--dim)]"}`,
-                          "aria-hidden": "true",
-                          children: ["合う所見 ", _, "件"]
-                        })]
-                      });
-                    })(), k && jsx("span", {
-                      className: "block text-xs",
-                      children: "✕ 違った"
-                    })]
-                  }, c);
-                })
-              }), jsxs("div", {
+              }), jsx(Candidates, { game }), jsxs("div", {
                 className: "mt-2.5",
                 children: [jsx("button", {
                   type: "button",
@@ -1823,42 +1468,7 @@ export function Consultation(props) {
                     })]
                   })]
                 })]
-              }), jsxs("div", {
-                className: `mt-3 rounded-[var(--radius)] ${game.candidate && !game.accepted && game.evidence.length < 2 ? "border-2 border-[var(--gold)] bg-[var(--surface-alt)] px-2.5 py-2" : ""}`,
-                children: [jsxs("p", {
-                  className: "text-sm font-bold",
-                  children: [game.candidate && game.evidence.length < 2 ? jsxs(Fragment, {
-                    children: ["② 根拠にする所見を選ぶ ", jsxs("span", {
-                      className: "text-[var(--vermillion)]",
-                      children: ["（あと", 2 - game.evidence.length, "個）"]
-                    })]
-                  }) : jsx(Fragment, {
-                    children: "② 根拠にする所見（2〜3個）"
-                  }), " ", jsxs("span", {
-                    className: "font-normal text-[var(--dim)]",
-                    children: [game.evidence.length, "/3"]
-                  })]
-                }), jsxs("div", {
-                  className: "mt-1.5 flex flex-wrap gap-1.5",
-                  children: [game.clues.length === 0 && jsx("span", {
-                    className: "text-sm text-[var(--dim)]",
-                    children: "所見が不足している。問診・観察へ戻って集めよう。"
-                  }), game.clues.map(c => {
-                    const k = game.evidence.includes(c.id);
-                    return jsx("button", {
-                      type: "button",
-                      "aria-pressed": k,
-                      disabled: !!game.accepted || !k && game.evidence.length >= 3,
-                      onClick: () => {
-                        vibrate();
-                        game.setEvidence(_ => k ? _.filter(U => U !== c.id) : _.length >= 3 ? _ : [..._, c.id]);
-                      },
-                      className: `min-h-11 rounded-full border px-3 py-2 text-sm font-bold ${k ? "pick-bounce border-[var(--gold)] bg-[var(--gold)] text-white" : "border-[var(--border)]"}`,
-                      children: c.title
-                    }, c.id);
-                  })]
-                })]
-              }), game.wrong.length > 0 && jsxs("p", {
+              }), jsx(Evidence, { game }), game.wrong.length > 0 && jsxs("p", {
                 className: "mt-2 text-sm font-bold text-[var(--vermillion)]",
                 children: ["外した証：", game.wrong.join("、")]
               }), game.candidate && !game.accepted && game.caseDef.confirmLines && jsxs("div", {
@@ -1898,153 +1508,8 @@ export function Consultation(props) {
                 className: "mt-3 w-full rounded-[var(--radius)] border border-[var(--border)] px-4 py-2.5 font-bold",
                 children: "今日はここまで（結果へ）"
               })]
-            }), game.phase === "treatment" && jsxs("div", {
-              role: "group",
-              "aria-label": "施術",
-              className: "rise-in",
-              children: [jsxs("div", {
-                className: "flex flex-wrap items-baseline gap-x-3 gap-y-1",
-                children: [jsxs("p", {
-                  className: "text-base font-bold",
-                  children: ["証：", jsx("span", {
-                    className: "font-mincho text-xl font-bold text-[var(--vermillion)]",
-                    children: game.accepted
-                  })]
-                }), jsx("p", {
-                  className: "text-sm text-[var(--dim)]",
-                  children: "図か一覧から3〜5点選びます。"
-                })]
-              }), jsxs("div", {
-                className: "mt-2 rounded-[var(--radius)] border border-[var(--border)] bg-[var(--surface-alt)] px-2.5 py-2",
-                children: [jsxs("div", {
-                  className: "flex items-baseline justify-between gap-2",
-                  role: "status",
-                  "aria-label": `選んだツボ ${game.chosen.length} 点（3〜5点）`,
-                  children: [jsx("span", {
-                    className: "text-xs font-bold text-[var(--dim)]",
-                    children: "選んだツボ（押すと外す）"
-                  }), jsxs("span", {
-                    className: "font-mincho leading-none font-bold whitespace-nowrap",
-                    children: [jsx("span", {
-                      className: "text-2xl",
-                      children: game.chosen.length
-                    }), jsx("span", {
-                      className: "text-xs text-[var(--dim)]",
-                      children: " / 5点"
-                    })]
-                  })]
-                }), game.pendingPoint && !game.treating && jsxs("div", {
-                  className: "record-in mt-2 rounded-md border-2 border-dashed border-[var(--gold)] bg-[rgba(20,26,32,0.92)] px-3 py-2.5",
-                  role: "group",
-                  ref: game.methodPanelRef,
-                  "aria-label": `${game.pendingPoint}の方法を選ぶ`,
-                  children: [jsxs("p", {
-                    className: "font-mincho text-lg leading-tight font-bold text-[#ffd9a8]",
-                    children: [game.pendingPoint, " に、鍼と灸のどちらをする？"]
-                  }), jsxs("div", {
-                    className: "mt-2 grid grid-cols-2 gap-2",
-                    children: [jsx("button", {
-                      type: "button",
-                      onClick: () => game.pickMethod("hari"),
-                      className: "rounded-[var(--radius)] bg-[var(--vermillion)] px-3 py-3 font-mincho text-lg font-bold text-white",
-                      children: "鍼をする"
-                    }), jsx("button", {
-                      type: "button",
-                      onClick: () => game.pickMethod("kyu"),
-                      className: "rounded-[var(--radius)] bg-[var(--gold)] px-3 py-3 font-mincho text-lg font-bold text-[#2a2113]",
-                      children: "灸をする"
-                    })]
-                  }), jsx("button", {
-                    type: "button",
-                    onClick: () => {
-                      vibrate();
-                      game.setPendingPoint(null);
-                    },
-                    "aria-label": "方法の選択をやめる",
-                    className: "mt-2 w-full rounded-[var(--radius)] border border-[var(--border)] px-3 py-2 text-sm font-bold text-[#c8d2d8]",
-                    children: "やめる（選ばない）"
-                  })]
-                }), jsx("div", {
-                  className: "mt-2 flex flex-wrap gap-1.5",
-                  children: game.chosen.length === 0 ? jsx("p", {
-                    className: "text-xs text-[var(--dim)]",
-                    children: "まだ選んでいません"
-                  }) : game.chosen.map((c, k) => jsxs("button", {
-                    type: "button",
-                    onClick: () => game.pickPoint(game.caseDef.points.find(_ => _.name === c)),
-                    "aria-label": `${k + 1}番目に選んだ${c}を外す`,
-                    className: "pick-bounce flex items-center gap-1.5 rounded-full bg-[var(--vermillion)] px-3 py-1.5 font-mincho text-base leading-tight font-bold text-white",
-                    children: [jsxs("span", {
-                      className: "whitespace-nowrap",
-                      children: [k + 1, ". ", c]
-                    }), jsxs("span", {
-                      className: "rounded-full bg-[rgba(0,0,0,0.35)] px-1.5 py-0.5 text-xs whitespace-nowrap",
-                      children: [game.methods[c] === "kyu" ? "灸" : "鍼", " ×"]
-                    })]
-                  }, c))
-                })]
-              }), !game.treating && !game.pendingPoint && jsxs("div", {
-                className: "point-list",
-                role: "group",
-                "aria-label": "ツボの一覧",
-                children: [jsx("p", {
-                  children: "一覧から選ぶ"
-                }), ...game.caseDef.points.filter(item => unlocked(item.name, game.level)).map(item => jsx("button", {
-                  type: "button",
-                  "aria-pressed": game.chosen.includes(item.name),
-                  disabled: game.chosen.length >= 5 && !game.chosen.includes(item.name),
-                  onClick: () => {
-                    game.setView(item.view);
-                    game.pickPoint(item);
-                  },
-                  children: item.name
-                }, item.name))]
-              }), game.caseDef.order && game.chosen.length >= 2 && !game.treating && jsxs("p", {
-                className: "mt-1.5 text-xs leading-relaxed text-[var(--dim)]",
-                children: ["順番（補瀉）：", game.caseDef.order.note, "。選んだ順に番号がつき、流れが合うと評価が少し上がる", game.order.state === "match" && jsx("span", {
-                  className: "font-bold text-[var(--gold)]",
-                  children: " ― いまの順番は流れに合っている"
-                }), game.order.state === "mixed" && jsx("span", {
-                  className: "font-bold text-[var(--vermillion)]",
-                  children: " ― いまの順番は流れと逆になっている"
-                })]
-              }), game.treating && game.adjustmentStep !== "choose" && jsx("p", {
-                className: "mt-2 text-sm font-bold text-[var(--gold)]",
-                role: "status",
-                children: "施術中…患者の反応を見ている"
-              }), game.treating && game.adjustmentStep === "choose" && game.caseDef.feel && jsxs("div", {
-                className: "record-in mt-2 rounded-[var(--radius)] border-2 border-[var(--gold)] bg-[var(--surface-alt)] px-3 py-2.5",
-                role: "group",
-                ref: game.adjustmentPanelRef,
-                "aria-label": "手応えの微調整",
-                children: [jsx("p", {
-                  className: "font-mincho text-base font-bold text-[var(--gold)]",
-                  children: "手応え ― 残った感覚に、1回だけ微調整できる"
-                }), jsx("p", {
-                  className: "mt-0.5 text-sm leading-relaxed",
-                  children: game.caseDef.feel.reaction
-                }), jsxs("div", {
-                  className: "mt-2 grid gap-1.5",
-                  children: [game.caseDef.feel.options.map(c => jsx("button", {
-                    type: "button",
-                    onClick: () => game.adjust(c),
-                    "aria-label": `微調整：${c.label}`,
-                    className: "min-h-11 rounded-[var(--radius)] border border-[var(--border)] bg-[var(--surface)] px-3 py-2 text-left text-sm font-bold",
-                    children: c.label
-                  }, c.id)), jsx("button", {
-                    type: "button",
-                    onClick: () => game.adjust(null),
-                    "aria-label": "微調整しないで施術を終える",
-                    className: "min-h-11 rounded-[var(--radius)] border border-dashed border-[var(--border)] px-3 py-2 text-sm font-bold text-[var(--dim)]",
-                    children: "調整しないで終える"
-                  })]
-                })]
-              }), game.skill("keiraku") >= 1 && jsx("p", {
-                className: "mt-1 text-xs text-[var(--dim)]",
-                children: game.skill("keiraku") >= 3 ? "経絡Lv.3：合うツボの辺りに気配の光が出る（点そのものは光らない。最後は自分の判断で）" : game.skill("keiraku") >= 2 && game.branch("keiraku") === "point" ? "反応点の目：合うツボの辺りに気配の光が出る（点そのものは光らない。最後は自分の判断で）" : game.skill("keiraku") >= 2 && game.branch("keiraku") === "flow" ? "流れの目：経絡のラインに気が流れて見える" : game.skill("keiraku") >= 2 ? "経絡Lv.2：経絡のラインが光って見える" : "経絡Lv.1：経絡のラインがかすかに見える"
-              })]
-            })]
-          }), jsxs("div", {
+            }), game.phase === "treatment" && jsx(PointPlan, { game })]
+          }), game.phase === "interview" && game.cue && jsx(FollowupChance, { game }), jsxs("div", {
             className: "consultation-footer",
             children: [jsx("div", {
               className: "flex shrink-0 gap-1",

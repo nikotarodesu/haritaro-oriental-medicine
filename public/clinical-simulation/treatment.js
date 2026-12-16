@@ -1,0 +1,360 @@
+import {
+  jsx, useState, useEffect, useRef, Portrait, unlocked, unlockLevel, playSelect, vibrate,
+} from "./engine.js";
+import { Modal } from "./interlude.js";
+import { playPoint } from "./music.js";
+
+const el = (tag, className, ...children) => jsx(tag, { className, children });
+const sideName = view => view === "front" ? "前面" : "背面";
+const methodName = method => method === "hari" ? "鍼" : "灸";
+const available = game => game.caseDef.points.filter(point => unlocked(point.name, game.level));
+const find = (game, name) => game.caseDef.points.find(point => point.name === name);
+
+// The map and the animated reveal use the same straight, arms-down pose.
+// Fit the original fixed-size markers to the sprite's sleeves, legs and feet.
+// Keep these drawing offsets out of case data and scoring.
+export function portraitPoint(point, figure) {
+  const build = figure.build === "stocky" ? 1.22 : figure.build === "slim" ? .88 : 1;
+  const shoulder = 100 - 34 * build;
+  const leg = 13 * build;
+  switch (point.name) {
+    case "合谷": return { ...point, x: shoulder - 24, y: 210 };
+    case "内関": return { ...point, x: shoulder - 23 };
+    case "肩井": return { ...point, x: shoulder + 3 };
+    case "足三里": return { ...point, x: 100 + leg + 2 };
+    case "陽陵泉": return { ...point, x: 100 + leg + 5 };
+    case "豊隆": return { ...point, x: 100 + leg + 3 };
+    case "陰陵泉":
+    case "三陰交": return { ...point, x: 100 - leg + 3 };
+    case "太白": return { ...point, x: 100 - leg - 3, y: 362 };
+    case "太衝": return { ...point, x: 100 + leg + 1, y: 362 };
+    default: return point;
+  }
+}
+
+export function changeOrder(names, name, offset) {
+  const index = names.indexOf(name);
+  const to = index + offset;
+  if (index < 0 || to < 0 || to >= names.length) return names;
+  const next = names.slice();
+  next.splice(index, 1);
+  next.splice(to, 0, name);
+  return next;
+}
+
+// Portrait artwork uses a 200 x 400 coordinate system. Place interactive name
+// plates outside the figure. Balance the two sides, then resolve vertical gaps.
+export function mapLayout(points, width, height) {
+  const labelWidth = Math.max(65, Math.min(108, Math.floor(width * .245)));
+  const scale = Math.min((width - 2 * labelWidth - 20) / 160, (height - 12) / 400);
+  const slots = Math.ceil(points.length / 2);
+  const rows = [[], []];
+  for (const point of [...points].sort((a, b) => a.y - b.y)) {
+    const x = width / 2 + (point.x - 100) * scale;
+    const y = height / 2 + (point.y - 200) * scale;
+    const preferred = point.x === 100 ? Number(rows[0].length > rows[1].length) : Number(point.x > 100);
+    const side = rows[preferred].length < slots ? preferred : 1 - preferred;
+    rows[side].push({ point, x, y, side, endX: side ? width - labelWidth - 6 : labelWidth + 6 });
+  }
+  const pitch = Math.min(52, Math.floor(height / Math.max(1, slots)));
+  for (const lane of rows) {
+    let next = pitch / 2;
+    lane.forEach((item, i) => {
+      item.endY = Math.min(height - (lane.length - i - .5) * pitch, Math.max(item.y, next));
+      next = item.endY + pitch;
+    });
+  }
+  return { scale, labelWidth, pitch, pins: rows.flat() };
+}
+
+function useSize() {
+  const ref = useRef(null);
+  const [size, setSize] = useState({ width: 340, height: 280 });
+  useEffect(() => {
+    const observer = new ResizeObserver(([entry]) => {
+      const { width, height } = entry.contentRect;
+      if (width && height) setSize({ width, height });
+    });
+    observer.observe(ref.current);
+    return () => observer.disconnect();
+  }, []);
+  return [ref, size];
+}
+
+function MethodIcon({ method }) {
+  return jsx("svg", {
+    viewBox: "0 0 48 48", "aria-hidden": true, fill: "none", stroke: "currentColor",
+    strokeWidth: 2.5, strokeLinecap: "round", strokeLinejoin: "round",
+    children: method === "hari" ? [
+      jsx("path", { d: "M9 39 29 19m-3-3 11-11 6 6-11 11zM19 28l1 6m-7-13 6 1M5 9h12M11 3v12m21 17h9m-4-5v10" }),
+      jsx("path", { d: "m33 10 5 5m-8-2 5 5" }),
+    ] : [
+      jsx("path", { d: "M26 4c3 9-5 10-1 18 5-3 7-6 7-10 7 6 10 14 7 21a16 16 0 0 1-30-1c-3-9 1-13 6-18-1 4 0 7 2 8 0-8 8-11 9-18Z" }),
+      jsx("path", { d: "M23 26c1 4-6 6-5 11 1 8 14 7 13-1-1-5-5-5-8-10Z", fill: "currentColor" }),
+    ],
+  });
+}
+
+function Character({ game, view, className, children }) {
+  const { figure, face, sex } = game.caseDef;
+  return jsx(Portrait, { className, figure: { ...figure, posture: "straight" }, tone: face,
+    sex, view, still: true, undressed: true, mood: game.mood, children });
+}
+
+function Guidance({ game, points }) {
+  const level = game.skill("keiraku");
+  const branch = game.branch("keiraku");
+  if (!level || points.length < 2) return null;
+  const relevant = points.filter(item => item.effectiveness >= 2);
+  const center = key => relevant.reduce((sum, item) => sum + item[key], 0) / relevant.length;
+  return jsx("g", {
+    "aria-hidden": true, children: [
+      jsx("polyline", {
+        points: [...points].sort((a, b) => a.y - b.y).map(p => p.x + "," + p.y).join(" "),
+        stroke: "#ffc964", fill: "none", strokeWidth: 2, opacity: level >= 2 ? .6 : .25,
+        className: level >= 2 && branch === "flow" ? "meridian-flow" : "",
+      }),
+      (level >= 3 || (level >= 2 && branch === "point")) && relevant.length > 0 &&
+        jsx("circle", { cx: center("x"), cy: center("y"), r: 60, fill: "#ffd76c66", className: "glow-disc", style: { filter: "blur(10px)" } }),
+    ],
+  });
+}
+
+function MapSurface({ game, points }) {
+  const [ref, { width, height }] = useSize();
+  const { pins, pitch, labelWidth, scale } = mapLayout(points, width, height);
+  const selected = game.chosen.map(name => pins.find(pin => pin.point.name === name)).filter(Boolean);
+  const blocked = name => game.chosen.length === 5 && !game.chosen.includes(name);
+  const inspect = event => {
+    const rect = event.currentTarget.getBoundingClientRect();
+    const distance = pin => Math.hypot(event.clientX - rect.left - pin.x, event.clientY - rect.top - pin.y);
+    const nearby = pins.filter(pin => distance(pin) < 22 && !blocked(pin.point.name))
+      .sort((a, b) => distance(a) - distance(b));
+    if (nearby.length) game.pickPoint(nearby[0].point, nearby.map(pin => pin.point.name));
+  };
+  return jsx("div", {
+    className: "body-map", ref, style: { minHeight: Math.ceil(points.length / 2) * 46 + 4 },
+    children: [
+      jsx("div", { className: "map-figure", style: { height: scale * 400, width: scale * 200 },
+        children: jsx(Character, { game, view: game.view, className: "map-patient", children: jsx(Guidance, { game, points }) }) }),
+      jsx("svg", {
+        className: "map-lines", viewBox: [0, 0, width, height].join(" "), onClick: inspect, "aria-hidden": true,
+        children: [
+          selected.length >= 2 && jsx("polyline", {
+            points: selected.map(pin => pin.x + "," + pin.y).join(" "), fill: "none",
+            stroke: "#ffe3a4", strokeWidth: 2, strokeDasharray: "4 5", className: "flow-trace",
+          }),
+          pins.map(({ x, y, endX, endY, point }) => {
+            const selected = game.chosen.includes(point.name);
+            const color = selected ? "#ffce6b" : "#c6e8f0";
+            return jsx("g", {
+              opacity: blocked(point.name) ? .35 : 1, children: [
+                jsx("line", { x1: x, y1: y, x2: endX, y2: endY, stroke: "#172d3aab", strokeWidth: 3 }),
+                jsx("line", { x1: x, y1: y, x2: endX, y2: endY, stroke: color, strokeWidth: 1.35 }),
+                jsx("circle", { cx: x, cy: y, r: selected ? 7.5 : 5.5, fill: color, stroke: "#192938", strokeWidth: 1.7 }),
+                jsx("circle", { cx: x, cy: y, r: selected ? 4 : 2, fill: selected ? "#a54228" : "#27556e" }),
+              ],
+            }, point.name);
+          }),
+        ],
+      }),
+      pins.map(({ point, endY, side }) => {
+        const slot = game.chosen.indexOf(point.name);
+        return jsx("button", {
+          type: "button", className: "point-tag", "aria-pressed": slot >= 0,
+          "aria-label": point.name + (slot === -1 ? "を選ぶ" : "の施術を編集"),
+          style: { [side ? "right" : "left"]: 6, top: endY, width: labelWidth, height: Math.min(46, pitch - 2) },
+          disabled: blocked(point.name), onClick: () => game.pickPoint(point),
+          children: [slot >= 0 && el("b", "", slot + 1), point.name],
+        }, point.name);
+      }),
+    ],
+  });
+}
+
+export function PointMap({ game }) {
+  const visible = available(game).filter(point => point.view === game.view)
+    .map(point => portraitPoint(point, game.caseDef.figure));
+  return el("section", "point-map",
+    el("div", "map-bar", el("b", "", "配穴図"),
+      ["front", "back"].map(view => jsx("button", {
+        type: "button", onClick: () => { game.setView(view); playSelect(); },
+        "aria-pressed": game.view === view, "aria-label": sideName(view) + "を見る", children: sideName(view),
+      }, view))),
+    el("div", "map-window", jsx(MapSurface, { game, points: visible }, game.view)));
+}
+
+export function PointPlan({ game }) {
+  const locked = game.caseDef.points.filter(p => !unlocked(p.name, game.level));
+  return el("div", "point-plan",
+    el("div", "plan-title", el("h3", "", "証　", el("strong", "", game.accepted)),
+      jsx("span", { role: "status", "aria-label": "選んだツボ " + game.chosen.length + " 点（3〜5点）",
+        children: ["配穴　", el("b", "", game.chosen.length), " / 5点"] })),
+    el("ol", "slots", Array.from({ length: 5 }, (_, i) => {
+      const name = game.chosen[i];
+      const method = game.methods[name];
+      return jsx("li", { className: name ? method : "empty",
+        children: name ? jsx("button", {
+          type: "button", onClick: () => game.pickPoint(find(game, name)),
+          "aria-label": (i + 1) + "番目の" + name + "（" + methodName(method) + "）を編集",
+          children: [el("small", "", i + 1, " ", methodName(method)), el("strong", "", name)],
+        }) : el("span", "", i + 1, el("small", "", i < 3 ? "必須" : "任意")) }, i);
+    })),
+    el("p", "plan-help", game.chosen.length ? "選んだ枠をタップで、方法・順番の変更や取り消し" : "図か一覧でツボを3〜5点選び、鍼か灸を決めよう。"),
+    game.caseDef.order && game.chosen.length >= 2 && el("p", "flow-hint", game.caseDef.order.note,
+      game.order.state === "match" ? "　✓ 流れに合っています" : game.order.state === "mixed" ? "　逆の順番です" : ""),
+    ["front", "back"].map(view => jsx("div", {
+      className: "point-group",
+      children: [el("h4", "", sideName(view)),
+        el("div", "point-grid", available(game).filter(p => p.view === view).map(point => {
+          const slot = game.chosen.indexOf(point.name);
+          return jsx("button", {
+            type: "button", "aria-label": point.name, "aria-pressed": slot >= 0,
+            onClick: () => game.pickPoint(point), disabled: slot === -1 && game.chosen.length === 5,
+            children: [slot >= 0 && el("b", "", slot + 1), point.name],
+          }, point.name);
+        }))],
+    }, view)),
+    locked.length > 0 && el("details", "locked-points", el("summary", "", "これから使えるツボ　" + locked.length + "点"),
+      el("p", "", locked.map(point => point.name + " Lv." + unlockLevel(point.name)).join(" ／ "))),
+    game.skill("keiraku") > 0 && el("p", "equipment", "経絡 Lv." + game.skill("keiraku") + "　図に経絡のラインを表示中"));
+}
+
+export function MethodPicker({ game }) {
+  const name = game.pendingPoint;
+  const index = game.chosen.indexOf(name);
+  const editing = index >= 0;
+  const cancel = () => game.setPendingPoint(null);
+  const options = game.nearby;
+  const slot = editing ? index + 1 : game.chosen.length + 1;
+  return jsx(Modal, {
+    className: "method-modal", label: name + "の方法を選ぶ", onCancel: cancel,
+    children: el("section", "method-panel",
+      el("span", "cut-label", "配穴　" + slot + "点目　／　" + sideName(game.view)),
+      options.length > 1 && el("div", "nearby", el("p", "", "近くにツボがあります。選ぶ場所を確認しよう。"),
+        options.map(option => jsx("button", {
+          type: "button", "aria-pressed": option === name,
+          onClick: () => game.pickPoint(find(game, option), options), children: option,
+        }, option))),
+      el("h2", "", name),
+      el("p", "", editing ? "方法や順番を変更できます。" : "どちらの方法にする？"),
+      el("div", "methods", ["hari", "kyu"].map(method => jsx("button", {
+        type: "button", className: method, onClick: () => game.pickMethod(method),
+        "aria-pressed": game.methods[name] === method,
+        children: [jsx(MethodIcon, { method }), methodName(method) + "をする"],
+      }, method))),
+      editing && el("div", "reorder",
+        jsx("button", { type: "button", disabled: !index, onClick: () => game.reorder(-1), children: "← 前へ" }),
+        jsx("button", { type: "button", disabled: index === game.chosen.length - 1, onClick: () => game.reorder(1), children: "後ろへ →" }),
+        jsx("button", { type: "button", onClick: game.removePoint, children: "外す" })),
+      jsx("button", { type: "button", className: "cancel-method", onClick: cancel, children: editing ? "閉じる" : "キャンセル" })),
+  });
+}
+
+function PointEffect({ point, method, prior }) {
+  const color = method === "hari" ? "#8de9ff" : "#ffaf59";
+  return jsx("g", {
+    className: "point-effect " + method, transform: "translate(" + point.x + " " + point.y + ")",
+    "aria-hidden": true,
+    children: [
+      prior && jsx("line", {
+        x1: prior.x - point.x, y1: prior.y - point.y, x2: 0, y2: 0, pathLength: 1,
+        stroke: color, strokeWidth: 2, className: "route-flash",
+      }),
+      jsx("circle", { r: 38, className: "point-aura", fill: color }),
+      [0, 1].map(n => jsx("circle", { r: 22, stroke: color, strokeWidth: 2, fill: "none",
+        className: "point-ring", style: { animationDelay: n * .13 + "s" } }, n)),
+      Array.from({ length: 12 }, (_, n) => {
+        const angle = n * Math.PI / 6;
+        const distance = 26 + (n % 3) * 11;
+        return jsx("path", {
+          d: "M0 -5 1 -1 4 0 1 1 0 5 -1 1 -4 0 -1 -1Z", fill: n % 2 ? color : "#fffce0",
+          className: "point-spark", style: {
+            "--dx": (Math.sin(angle) * distance).toFixed(1) + "px",
+            "--dy": (method === "kyu" ? -distance * (1 + Math.cos(angle) * .7) : Math.cos(angle) * distance).toFixed(1) + "px",
+            animationDelay: .12 + n % 4 * .045 + "s",
+          },
+        }, n);
+      }),
+      method === "hari" ? jsx("path", {
+        d: "M0 -48 3 -4 23 0 3 4 0 48 -3 4 -23 0 -3 -4Z", className: "ice-flash", fill: "white",
+      }) : jsx("path", {
+        d: "M0 -29C5 -20 -6 -16 4 -9Q10 -14 8 -19C28 6 5 12 0 12Q-19 9 -12 -9Q-9 -18 0 -29Z",
+        className: "ember", fill: "#ffdb7f", stroke: "#ff985b", strokeWidth: 2,
+      }),
+      jsx("circle", { r: 6, fill: "#fffadd", stroke: color, strokeWidth: 2.5 }),
+    ],
+  });
+}
+
+// The reveal is presentation only. In particular, skipping and finishing the
+// last beat use the same single transition to the patient's response.
+export function TreatmentShow({ game }) {
+  const [step, setStep] = useState(0);
+  const [reduced] = useState(() => window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+  const count = game.chosen.length;
+  const finished = step >= count;
+  const route = game.chosen.map(name => portraitPoint(find(game, name), game.caseDef.figure));
+  const point = route[step];
+  const name = point?.name;
+  const method = game.methods[name];
+  const callbackRef = useRef(game.resolveTreatment);
+  useEffect(() => { callbackRef.current = game.resolveTreatment; }, [game.resolveTreatment]);
+  useEffect(() => {
+    if (finished) {
+      const timer = setTimeout(() => callbackRef.current(), 260);
+      return () => clearTimeout(timer);
+    }
+    playPoint(method, step);
+    vibrate(method === "hari" ? 14 : 26);
+    const timer = setTimeout(() => setStep(i => Math.min(i + 1, count)), reduced ? 500 : 1080);
+    return () => clearTimeout(timer);
+  }, [count, step, method, finished, reduced]);
+  const done = () => setStep(count);
+  const previous = route.slice(0, step).filter(item => item.view === point?.view);
+  return jsx(Modal, {
+    className: "performance " + (method ?? "ending"), label: "施術の演出", onCancel: done,
+    children: finished ? el("div", "finish-glint", "施術終了") :
+      el("div", "performance-stage",
+        el("div", "show-top", el("span", "cut-label", "施術　" + (step + 1) + " / " + count),
+          jsx("button", { type: "button", className: "skip", onClick: done, children: "演出をスキップ ≫" })),
+        el("div", "show-art", el("div", "orbit"),
+          jsx(Character, { game, view: point.view, className: "stage-figure",
+            children: [
+              previous.map(item => jsx("circle", { cx: item.x, cy: item.y, r: 6, stroke: "#ffc669", strokeWidth: 2, fill: "#fffbe0" }, item.name)),
+              jsx(PointEffect, { point, prior: previous.at(-1), method }, step),
+            ],
+          })),
+        jsx("div", { className: "point-title", role: "status", children: [
+          jsx(MethodIcon, { method }), el("div", "", el("small", "", sideName(point.view) + "　" + methodName(method)), el("strong", "", name)),
+        ] }, step),
+        el("ol", "show-progress", game.chosen.map((item, i) => jsx("li", {
+          "aria-current": i === step ? "step" : undefined,
+          children: [i < step && "✓ ", item],
+        }, item)))),
+  });
+}
+
+export function Adjustment({ game }) {
+  const { feel } = game.caseDef;
+  const mismatch = game.chosen.some(name => find(game, name).effectiveness === 0);
+  return jsx(Modal, {
+    className: "method-modal", label: "手応えの微調整", onCancel: () => game.adjust(null),
+    children: el("section", "method-panel adjust-panel",
+      el("span", "cut-label", "患者さんの反応"),
+      el("div", "adjust-line",
+        jsx(Portrait, { figure: game.caseDef.figure, tone: game.caseDef.face, sex: game.caseDef.sex, mood: mismatch ? "anxiety" : "hopeful", still: true, bust: true }),
+        el("p", "", feel.reaction)),
+      mismatch && el("p", "adjust-warning", game.tutorial
+        ? "途中で顔をしかめたけれど、院長がフォローしてくれた。"
+        : "途中で顔をしかめた。合わないツボがあったようだ。"),
+      el("h2", "", "最後にどうする？"),
+      el("p", "", "微調整は1回だけできます。"),
+      el("div", "adjust-picks", feel.options.map((option, i) => jsx("button", {
+        type: "button", "aria-label": "微調整：" + option.label, onClick: () => game.adjust(option),
+        children: [el("span", "", i + 1), option.label],
+      }, option.id))),
+      jsx("button", { type: "button", className: "cancel-method", onClick: () => game.adjust(null),
+        "aria-label": "微調整しないで施術を終える", children: "調整しないで終える" })),
+  });
+}

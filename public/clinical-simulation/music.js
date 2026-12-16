@@ -1,0 +1,140 @@
+import { jsx, useEffect, useRef, getAudioContext } from "./engine.js";
+
+const preference = "haritaro-clinical-sim:bgm";
+export function readMusic() {
+  try { return localStorage.getItem(preference) !== "off"; } catch { return true; }
+}
+export function saveMusic(enabled) {
+  try { localStorage.setItem(preference, enabled ? "on" : "off"); } catch { /* Session only. */ }
+}
+
+export function MusicSwitch({ music, muted, onToggleMusic }) {
+  return jsx("button", {
+    type: "button", className: "music-switch", onClick: onToggleMusic,
+    "aria-label": "BGMのオン・オフ", "aria-pressed": music && !muted,
+    title: muted ? "全体の音をオンにしてBGMを再生" : "BGMのオン・オフ",
+    children: [jsx("span", { "aria-hidden": true, children: music && !muted ? "♫" : "♪" }), "BGM"],
+  });
+}
+
+// An original eight-bar theme. Each column is an eighth note. Leave space for
+// dialogue, with a second ending and a moving accompaniment during treatment.
+const phrases = [
+  [76, 0, 79, 81, 0, 79, 76, 0],
+  [74, 0, 0, 72, 0, 0, 0, 0],
+  [69, 0, 72, 0, 74, 76, 0, 0],
+  [79, 0, 0, 0, 76, 0, 74, 0],
+  [72, 0, 76, 79, 0, 0, 81, 0],
+  [84, 0, 0, 81, 79, 0, 76, 0],
+  [74, 0, 76, 0, 72, 0, 69, 0],
+  [72, 0, 0, 0, 0, 0, 0, 0],
+];
+const harmony = [
+  [48, 55, 64], [43, 55, 62], [45, 52, 60], [40, 52, 59],
+  [41, 53, 60], [48, 55, 64], [38, 53, 57], [43, 55, 62],
+];
+const ending = [79, 0, 76, 0, 74, 0, 0, 0];
+const pitch = note => 440 * 2 ** ((note - 69) / 12);
+
+export function notesAt(step, phase) {
+  const bar = Math.floor(step / 8) % 8;
+  const tick = step % 8;
+  const melody = bar === 7 && step % 128 >= 64 ? ending : phrases[bar];
+  const [bass, low, high] = harmony[bar];
+  const notes = [];
+  if (tick === 0) notes.push([bass, 2.4, .06, "sine", .055]);
+  if (tick === 2 || tick === 6) notes.push([tick === 2 ? low : high, 1.4, .027, "triangle", .05]);
+  if (phase === "treatment" && tick % 2 === 1) notes.push([tick === 3 ? high : low, .56, .024, "sine", .015]);
+  if (phase === "pattern" && tick === 4) notes.push([bass + 12, 1.5, .04, "triangle", .08]);
+  const note = melody[tick];
+  if (note) {
+    const tone = phase === "pattern" ? note - 12 : note;
+    notes.push([tone, 1.55, .061, "sine", .014], [tone + 12, .42, .011, "triangle", .008]);
+  }
+  return notes;
+}
+
+function voice(ctx, output, start, note, duration, volume, type = "sine", attack = .012) {
+  const osc = ctx.createOscillator();
+  const envelope = ctx.createGain();
+  osc.type = type;
+  osc.frequency.value = pitch(note);
+  const gain = envelope.gain;
+  gain.setValueAtTime(0, start);
+  gain.linearRampToValueAtTime(volume, start + attack);
+  gain.exponentialRampToValueAtTime(.0001, start + duration);
+  osc.connect(envelope).connect(output);
+  osc.start(start);
+  osc.stop(start + duration + .02);
+}
+
+export function playPoint(method, index) {
+  const ctx = getAudioContext();
+  if (!ctx) return;
+  const note = [60, 64, 67, 69, 72][index] ?? 72;
+  const now = ctx.currentTime;
+  if (method === "kyu") {
+    voice(ctx, ctx.destination, now, note - 12, .95, .085, "triangle", .09);
+    voice(ctx, ctx.destination, now + .13, note + 7, .85, .06);
+  } else {
+    voice(ctx, ctx.destination, now, note + 12, .78, .075);
+    voice(ctx, ctx.destination, now + .055, note + 19, .47, .035);
+  }
+}
+
+// Schedule against audio time. On backgrounding discard queued notes so the
+// next visible beat is never a burst of missed notes.
+export function startScore(ctx, phase) {
+  const bus = ctx.createGain();
+  bus.gain.value = .48;
+  bus.connect(ctx.destination);
+  let step = 0;
+  let next = ctx.currentTime + .035;
+  function queue() {
+    const now = ctx.currentTime;
+    if (next < now) next = now + .02;
+    while (next < now + .35) {
+      const scene = phase();
+      for (const note of notesAt(step, scene)) voice(ctx, bus, next, ...note);
+      step++;
+      next += scene === "treatment" ? .30 : scene === "pattern" ? .34 : .38;
+    }
+  }
+  queue();
+  const timer = setInterval(queue, 120);
+  return () => {
+    clearInterval(timer);
+    bus.gain.setTargetAtTime(0, ctx.currentTime, .03);
+    setTimeout(() => bus.disconnect(), 160);
+  };
+}
+
+export function useMusic(phase, enabled) {
+  const phaseRef = useRef(phase);
+  useEffect(() => { phaseRef.current = phase; }, [phase]);
+  const active = enabled && phase !== "result";
+  useEffect(() => {
+    if (!active) return;
+    let stop;
+    function pause() { stop?.(); stop = undefined; }
+    function resume() {
+      if (document.hidden) return pause();
+      const ctx = getAudioContext();
+      if (ctx && !stop) stop = startScore(ctx, () => phaseRef.current);
+    }
+    resume();
+    document.addEventListener("visibilitychange", resume);
+    document.addEventListener("pointerdown", resume, true);
+    document.addEventListener("keydown", resume, true);
+    window.addEventListener("pagehide", pause);
+    window.addEventListener("pageshow", resume);
+    return () => {
+      pause();
+      document.removeEventListener("visibilitychange", resume);
+      document.removeEventListener("pointerdown", resume, true);
+      document.removeEventListener("keydown", resume, true);
+      window.removeEventListener("pagehide", pause);
+      window.removeEventListener("pageshow", resume);
+    };
+  }, [active]);
+}

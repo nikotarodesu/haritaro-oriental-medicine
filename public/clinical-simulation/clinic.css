@@ -175,12 +175,6 @@ button, a, summary { -webkit-tap-highlight-color: transparent; }
 .choices [aria-label=証立て] .hypothesis { clear: both; }
 .more-clues { color: var(--warm); margin-top: .55rem; }
 .more-clues button { padding: .55rem .45rem 0 0; text-decoration: underline; }
-.point-list { display: flex; gap: .4rem; flex-wrap: wrap; margin: .6rem 0; }
-.point-list p { flex-basis: 100%; font-size: .9rem; font-weight: 650; }
-.point-list button { border: 1px solid var(--border); padding: .45rem .7rem; min-height: 44px; border-radius: 6px; font-size: .95rem; }
-.point-list [aria-pressed=true] { background: var(--accent); color: var(--on-accent); border-color: var(--accent); }
-.point-list [aria-pressed=true]::before { content: "✓ "; }
-.point-list button:disabled { opacity: .55; }
 .consultation-footer { flex: none; border-top: 1px solid var(--border); padding: .6rem; display: flex; gap: .55rem; }
 .consultation-footer button { font-family: var(--font-round); min-height: 46px; }
 .consultation-footer [role=group] button { border-width: 1px; border-color: var(--border); color: var(--accent); }
@@ -229,10 +223,6 @@ button, a, summary { -webkit-tap-highlight-color: transparent; }
   .dialogue p { font-size: .96rem; max-height: 6em; line-height: 1.5; }
   .consultation:not([data-phase=treatment]) .spotlight .clue-pop { display: none; }
   .consultation:not([data-phase=treatment]) .cue { display: block; color: var(--gold); font-weight: 600; font-size: .78rem; line-height: 1.45; }
-  .consultation[data-phase=treatment] .workbench { grid-template-columns: minmax(0,1fr); grid-template-rows: auto auto minmax(0,1fr); }
-  .consultation[data-phase=treatment] .spotlight { height: clamp(10rem, 34dvh, 21rem); }
-  .consultation[data-phase=treatment] { min-height: 40rem; }
-  .consultation[data-phase=treatment] .dialogue p { max-height: 3em; font-size: .88rem; }
   .choices { padding: .55rem; }
   .complaint { font-size: .9rem; padding-bottom: .35rem; margin-bottom: .25rem; }
   .choices [aria-label=証立ての手順] { display: none; }
@@ -278,34 +268,15 @@ button, a, summary { -webkit-tap-highlight-color: transparent; }
 .review-links a { padding: .65rem 0; text-decoration: underline; text-underline-offset: .25rem; font-size: .9rem; color: var(--accent); }
 .choices .grid button[aria-pressed=true] [class~="bg-[var(--gold)]"] { background: #ffdda3; }
 .choices .grid button[aria-pressed=true] { --dim: var(--on-accent); }
-.choices [aria-label=証立て] > .grid { grid-template-columns: repeat(auto-fit, minmax(4.9rem,1fr)); }
 @media (max-width: 45rem) {
   .report { padding-top: .8rem; }
   .result-card, .reasoning, .next-tip { padding: .85rem 1rem; }
   .result-head h2 { font-size: 1.25rem; }
   .score { font-size: 2rem; }
   .report-actions .primary { flex-basis: 100%; }
-  .choices [aria-label=証立て] > .grid > button { padding: .25rem .1rem; font-size: 1.1rem; }
-  .choices [aria-label=証立て] > .grid > button > span:first-child { margin-top: .25rem; }
-  .choices [aria-label=証立て] > .grid > button > span:first-child > span:first-child { display: none; }
-  .choices [aria-label=証立て] > .grid { grid-template-columns: repeat(auto-fit, minmax(4.5rem,1fr)); gap: .3rem; }
-  .choices [aria-label=証立て] > .grid:has(> :nth-child(5)) { grid-template-columns: repeat(3,minmax(0,1fr)); }
-  .consultation[data-phase=treatment]:has([aria-label="手応えの微調整"]) .spotlight { height: 18dvh; }
-  .consultation[data-phase=treatment] .workbench:has([aria-label="手応えの微調整"]) .choices { scroll-padding: 0; }
 }
 @media (max-width: 24rem) {
   .consultation > header > div:first-child p { overflow: hidden; }
   .consultation > header > div:first-child p span:first-child { display: none; }
   .consultation > header > div:first-child p span:last-child { display: block; font-size: .75rem; }
-  .choices [aria-label=証立て] > .grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
-}
-@media (max-height: 42rem) and (max-width: 45rem) {
-  .consultation[data-phase=treatment] { min-height: 31rem; }
-  .consultation[data-phase=treatment] .spotlight { height: 24dvh; }
-  .consultation[data-phase=treatment] .dialogue p { max-height: 2.9em; }
-  .consultation[data-phase=treatment]:has(.record-in) .spotlight { display: none; }
-  .consultation[data-phase=treatment]:has(.record-in) .workbench { grid-template-rows: auto minmax(0,1fr); }
-  .consultation[data-phase=treatment]:has(.record-in) .dialogue { display: none; }
-  .consultation[data-phase=treatment]:has(.record-in) .conversation > section { grid-row: 1 / -1; }
-  .consultation .choices > [aria-label=施術] > div { margin-top: .2rem; }
 }
