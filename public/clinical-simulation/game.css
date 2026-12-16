@@ -140,7 +140,15 @@ body:has(.game-modal[open], .fixed[role=dialog]) { overflow: hidden; }
 }
 .cut-wrong .cut-title { color: #ffc0a3; text-shadow: 0 3px 0 #9b412e, 0 5px 0 #0e1a2c; }
 .cut-sub { font: 700 clamp(1rem, 2.3vmin, 1.25rem)/1.6 var(--font-mincho); text-wrap: pretty; }
-.cut-next { margin-top: clamp(1.4rem, 6dvh, 3.5rem); font: 1rem var(--font-game); letter-spacing: .09em; }
+.cut-next {
+  margin-top: clamp(.65rem, 4dvh, 2.6rem); font: 1rem var(--font-game); letter-spacing: .09em;
+  padding: .6rem 1.25rem; border: 1px solid #ffda8c; border-radius: 2rem;
+  color: #ffdf9d; background: #122435; box-shadow: 0 3px 0 #101d2b;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .cut-scene:not(.closing) .cut-next { animation: prompt-glow 1.6s ease-in-out infinite alternate; }
+  @keyframes prompt-glow { to { box-shadow: 0 3px 0 #101d2b, 0 0 16px #ffcb6655; } }
+}
 .closing .cut-strip, .closing .cut-next { opacity: 0; transform: scale(.96); transition: opacity .25s, transform .25s; }
 @keyframes strip-enter { from { opacity: 0; transform: translateX(-12%); } }
 @media (max-width: 40rem) and (orientation: portrait) {

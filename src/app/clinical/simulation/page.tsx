@@ -7,8 +7,14 @@ import { pageSocialMetadata, seriesPageTitle, SITE_AUTHOR, SITE_ORIGIN } from "@
 import { PAGE_REVISIONS } from "@/config/contentUpdates";
 
 const path = "/clinical/simulation";
-const title = seriesPageTitle("東洋医学 臨床シミュレーション｜架空の患者を診る学習ゲーム", "practice");
-const description = "見習いから独立開業までの90日間を描く鍼灸の学習ゲーム。架空の患者さんの経過を追い、18種類の証や、主証と兼証を見分ける複合症例で問診・観察・証立て・配穴を練習。開業後も期限なく遊べます。";
+const title = seriesPageTitle("鍼灸の臨床シミュレーションゲーム｜問診・証立て・配穴の練習", "practice");
+const description = "鍼灸学生・鍼灸師向けの東洋医学学習ゲーム。架空の患者さんの経過を追い、問診・舌診・脈診から証立てと配穴までを練習できます。18種類の証と60のツボが登場。登録不要で、見習いの90日間から独立開業後まで遊べます。";
+const guide = [
+  ["初めてでも遊べますか？", "登録は不要です。「院長と一緒に診察する」から始めましょう。練習中は間違えてもハートが減りません。証を選ぶときは「証の手引き」、ツボを選ぶときは「院長のヒント」を開けます。"],
+  ["どんな練習ができますか？", "問診と舌診・脈診などの観察で手がかりを集め、体の状態を表す「証」とその根拠を選びます。最後にツボを3〜5点選んで配穴し、結果画面で得点の内訳を振り返ります。"],
+  ["90日間で何が変わりますか？", "再来院した患者さんの訴えを前回のカルテと比べます。30日目からは、中心となる主証と、背景にある兼証を見分ける複合症例も登場します。90日間を終えて独立開業した後も、期限なく遊べます。"],
+  ["途中で閉じても続けられますか？", "成績とカルテはこのブラウザに保存されます。診察中に閉じると、その日の最初から再開します。端末やブラウザを替えたり、サイトのデータを消したりすると、記録は引き継がれません。"],
+];
 
 export const metadata: Metadata = {
   title: { absolute: title },
@@ -27,6 +33,18 @@ export default function ClinicalSimulationPage() {
     description,
     inLanguage: "ja",
     learningResourceType: "臨床シミュレーションゲーム",
+    teaches: ["問診", "舌診", "脈診", "証立て", "配穴"],
+    audience: { "@type": "Audience", audienceType: "鍼灸学生・鍼灸師" },
+    mainEntity: {
+      "@type": "VideoGame",
+      "@id": `${SITE_ORIGIN}${path}#game`,
+      name: "鍼灸の臨床シミュレーションゲーム",
+      url: `${SITE_ORIGIN}${path}`,
+      description,
+      inLanguage: "ja",
+      gamePlatform: "Webブラウザ",
+      genre: "教育シミュレーション",
+    },
     author: SITE_AUTHOR,
     dateModified: PAGE_REVISIONS[path] ?? "2026-12-16",
     isPartOf: { "@id": `${SITE_ORIGIN}/#website` },
@@ -37,11 +55,17 @@ export default function ClinicalSimulationPage() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }} />
       <PageBreadcrumb items={[{ href: "/clinical", name: "臨床演習" }, { href: path, name: "臨床シミュレーション" }]} />
       <SimulationPlayer />
-      <aside className={styles.note} aria-label="学習と保存について">
-        <p>鍼灸学生・鍼灸師向けの架空症例です。得点や患者さんの反応はゲーム内の設定です。実際の診断や施術の判断には使えません。</p>
-        <p>本編は90日間。18種類の証が登場し、30日目からは主証と兼証を見分ける複合症例も出てきます。拠点の「カルテ」では、日付を進めずに練習できます。</p>
-        <p>開業後も期限なく遊べます。登録は不要です。成績とカルテはこのブラウザに保存され、診察中に離れるとその日の最初からになります。</p>
-      </aside>
+      <section className={styles.note} aria-labelledby="play-guide">
+        <h2 id="play-guide">鍼灸の臨床シミュレーションの遊び方</h2>
+        <p>鍼灸学生・鍼灸師が、架空の患者さんを通して東洋医学の考え方を練習できるブラウザゲームです。18種類の証と60のツボが登場します。拠点の「カルテ」では、日付を進めずに復習できます。</p>
+        {guide.map(([question, answer]) => (
+          <details key={question}>
+            <summary>{question}</summary>
+            <p>{answer}</p>
+          </details>
+        ))}
+        <p>得点や患者さんの反応はゲーム内の設定です。実際の診断や施術の判断には使えません。</p>
+      </section>
       <nav className={styles.links} aria-label="関連する演習">
         <Link href="/clinical">臨床演習に戻る</Link>
         <Link href="/simulator">弁証を練習する</Link>

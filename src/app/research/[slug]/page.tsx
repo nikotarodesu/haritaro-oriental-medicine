@@ -120,8 +120,9 @@ export default async function ResearchDetailPage({ params }: Props) {
           <dd>{article.population}</dd>
         </div>
         <div className="flex gap-2">
-          <dt className="font-semibold">原著の掲載日</dt>
-          <dd><time dateTime={article.paperPublishedAt}>{article.paperPublishedAt}</time>（{article.journal}）</dd>
+          <dt className="font-semibold">{article.paperIssueMonth ? "原著の先行公開日" : "原著の掲載日"}</dt>
+          <dd><time dateTime={article.paperPublishedAt}>{article.paperPublishedAt}</time>（{article.journal}
+            {article.paperIssueMonth && <>、掲載号 <time dateTime={article.paperIssueMonth}>{article.paperIssueMonth}</time></>}）</dd>
         </div>
         <div className="flex gap-2">
           <dt className="font-semibold">記事の公開日</dt>
@@ -189,7 +190,7 @@ export default async function ResearchDetailPage({ params }: Props) {
             <time dateTime={article.abstractCheckedAt}>{article.abstractCheckedAt}</time> にPubMedの原著抄録を確認しました。記事の解説は抄録の記載に基づきます。
           </p>
           <p className="mt-3 leading-[1.9] [overflow-wrap:anywhere]">
-            {article.authors}. “{article.paperTitle}” {article.journal}, {article.paperPublishedAt.slice(0, 4)}.
+            {article.authors}. “{article.paperTitle}” {article.journal}, {(article.paperIssueMonth ?? article.paperPublishedAt).slice(0, 4)}.
           </p>
           <ul className="mt-2 space-y-1 text-sm [overflow-wrap:anywhere]">
             <li>

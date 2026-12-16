@@ -151,13 +151,15 @@ function MapSurface({ game, points }) {
           }),
           pins.map(({ x, y, endX, endY, point }) => {
             const selected = game.chosen.includes(point.name);
-            const color = selected ? "#ffce6b" : "#c6e8f0";
+            const method = game.methods[point.name];
+            const color = selected ? method === "hari" ? "#a4e6fc" : "#ffce87" : "#c6e8f0";
             return jsx("g", {
               opacity: blocked(point.name) ? .35 : 1, children: [
                 jsx("line", { x1: x, y1: y, x2: endX, y2: endY, stroke: "#172d3aab", strokeWidth: 3 }),
                 jsx("line", { x1: x, y1: y, x2: endX, y2: endY, stroke: color, strokeWidth: 1.35 }),
                 jsx("circle", { cx: x, cy: y, r: selected ? 7.5 : 5.5, fill: color, stroke: "#192938", strokeWidth: 1.7 }),
-                jsx("circle", { cx: x, cy: y, r: selected ? 4 : 2, fill: selected ? "#a54228" : "#27556e" }),
+                jsx("circle", { cx: x, cy: y, r: selected ? 4 : 2, fill: method === "kyu" ? "#a54228" : "#27556e" }),
+                selected && jsx("circle", { className: "pin-ripple", cx: x, cy: y, r: 8, fill: "none", stroke: color, strokeWidth: 1.5 }, method),
               ],
             }, point.name);
           }),
@@ -167,7 +169,8 @@ function MapSurface({ game, points }) {
         const slot = game.chosen.indexOf(point.name);
         return jsx("button", {
           type: "button", className: "point-tag", "aria-pressed": slot >= 0,
-          "aria-label": point.name + (slot === -1 ? "を選ぶ" : "の施術を編集"),
+          "data-method": game.methods[point.name],
+          "aria-label": point.name + (slot === -1 ? "を選ぶ" : "の施術を編集（" + methodName(game.methods[point.name]) + "）"),
           style: { [side ? "right" : "left"]: 6, top: endY, width: labelWidth, height: Math.min(46, pitch - 2) },
           disabled: blocked(point.name), onClick: () => game.pickPoint(point),
           children: [slot >= 0 && el("b", "", slot + 1), point.name],
@@ -242,7 +245,8 @@ export function PointPlan({ game }) {
         }) : el("span", "", i + 1, el("small", "", i < 3 ? "必須" : "任意")) }, i);
     })),
     school && el("p","art-hint",school.name,"・",school.art,"　",ready?"◆ 発動可能":school.rule),
-    el("p", "plan-help", game.chosen.length ? "選んだ枠で方法・順番を変更、取り消し" : "図か下の一覧から3〜5点。枠をタップで編集。"),
+    el("p", "plan-help", game.chosen.length === 5 ? "5点選択中。入れ替えるには、上の枠から1点外そう。" :
+      game.chosen.length ? "選んだ枠をタップで方法・順番の変更や取り消し" : "図か下の一覧から3〜5点。枠をタップで編集。"),
     game.tutorial && el("details", "pattern-guide",
       el("summary", "", "院長のヒント　最初の3点"),
       el("p", "", "この練習で高得点を狙える組み合わせだよ。背面にも注目！"),
@@ -266,6 +270,7 @@ export function PointPlan({ game }) {
           const slot = game.chosen.indexOf(point.name);
           return jsx("button", {
             type: "button", "aria-label": point.name, "aria-pressed": slot >= 0,
+            "data-method": game.methods[point.name],
             onClick: () => game.pickPoint(point), disabled: slot === -1 && game.chosen.length === 5,
             children: [slot >= 0 && el("b", "", slot + 1), point.name],
           }, point.name);

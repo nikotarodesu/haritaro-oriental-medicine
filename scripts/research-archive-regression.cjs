@@ -42,6 +42,10 @@ async function run() {
     assert.equal(PAGE_REVISIONS[path], modified);
     assert(modified <= collection.dateModified);
     assert(article.paperPublishedAt <= article.abstractCheckedAt);
+    if (article.paperIssueMonth) {
+      assert(article.paperPublishedAt.slice(0, 7) <= article.paperIssueMonth);
+      assert(html.includes('原著の先行公開日') && html.includes(article.paperIssueMonth));
+    }
     assert(article.abstractCheckedAt <= modified);
     assert.equal(meta.alternates.canonical, path);
     assert.equal(meta.openGraph.url, SITE_ORIGIN + path);
@@ -58,7 +62,7 @@ async function run() {
     assert.equal(data.citation.url, 'https://pubmed.ncbi.nlm.nih.gov/' + article.pmid + '/');
     assert.equal(data.citation.sameAs, 'https://doi.org/' + article.doi);
     assert(html.includes('href="' + data.citation.url + '"') && html.includes('href="' + data.citation.sameAs + '"'));
-    assert(html.includes('原著の掲載日') && html.includes('記事の公開日') && html.includes('抄録を確認'));
+    assert(html.includes(article.paperIssueMonth ? '原著の先行公開日' : '原著の掲載日') && html.includes('記事の公開日') && html.includes('抄録を確認'));
     assert(index.includes('href="' + path + '"'));
     assert.equal(full.split('](' + data.url + ')').length, 2, 'Each article is indexed once');
     assert.equal(short.includes('](' + data.url + ')'), position < 3);

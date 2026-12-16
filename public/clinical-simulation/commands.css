@@ -18,6 +18,11 @@
 .consultation > header .turn-steps { justify-content: space-around; font-weight: 700; }
 .turn-steps [data-passed=true] :is(span:last-child, button)::before { content: "✓ "; color: var(--mint); }
 .turn-steps [aria-current=step] { box-shadow: inset 0 1px 0 #ffedb0, 0 2px 0 #865528; }
+.turn-steps button { min-width: 3.5rem; min-height: 2rem; color: var(--mint); text-underline-offset: .25em; }
+@media (prefers-reduced-motion: no-preference) {
+  .turn-steps [aria-current=step] { animation: step-light .4s ease-out; }
+  @keyframes step-light { from { box-shadow: 0 0 0 4px #ffcf7970, 0 0 18px #ffca65; } }
+}
 .patient-stage { position: relative; height: 100%; display: flex; justify-content: center; }
 .name-plate, .toast-note {
   position: absolute; left: 50%; translate: -50% 0; width: max-content; max-width: 94%;
@@ -175,6 +180,15 @@
 .point-tag[aria-pressed=true], .point-grid button[aria-pressed=true] {
   background: linear-gradient(145deg,#905026,#633320); color: #fff4c8; border-color: var(--sun);
 }
+.consultation :is(.point-tag, .point-grid button)[data-method=hari] {
+  background: linear-gradient(145deg,#285c7f,#172c3d); color: #def7ff; border-color: var(--blue);
+}
+.consultation [data-method=hari] b { background: var(--blue); }
+.pin-ripple { opacity: 0; pointer-events: none; }
+@media (prefers-reduced-motion: no-preference) {
+  .pin-ripple { transform-box: fill-box; transform-origin: center; animation: pin-wave .55s ease-out; }
+  @keyframes pin-wave { from { opacity: 1; } to { opacity: 0; transform: scale(2.5); } }
+}
 .point-tag b, .point-grid button b {
   font: 700 .8rem/1.2rem var(--heading); min-width: 1.2rem; background: var(--sun); border-radius: 50%; color: var(--night);
   text-align: center;
@@ -196,6 +210,14 @@
 .slots small { font-size: .79rem; }
 .slots .empty > span { background: #132738; border: 1px dashed #58738a; color: var(--dim); }
 .slots .empty:nth-child(-n+3) small { color: var(--sun); }
+/* Reserve room for scrolling and keyboard focus beneath the selected points. */
+@media (min-height: 40rem) {
+  .consultation[data-phase=treatment] .choices { scroll-padding-top: 5rem; }
+  .point-plan .slots {
+    position: sticky; top: 0; z-index: 2; background: #192e40; border-radius: .55rem;
+    box-shadow: 0 0 0 4px #192e40, 0 5px 10px #0b182b80;
+  }
+}
 @keyframes fill-slot { from { opacity: .6; scale: .9; } }
 .flow-hint { border-left: 3px solid var(--sun); padding: .5rem .65rem; background: var(--soft); color: var(--glint); }
 .point-group { margin-block: .65rem; }

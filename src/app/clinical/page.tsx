@@ -116,7 +116,7 @@ export default function ClinicalLandingPage() {
         <span className="case-scene" aria-hidden="true" />
         <span>
           <strong>臨床シミュレーション</strong>
-          <span>見習いから独立開業までの90日間。再来院の患者さんの変化を追い、18種類の証から主証と兼証を見極めよう。開業後も遊べます。</span>
+          <span>問診から証立て、配穴までを練習できる鍼灸ゲーム。再来院の変化を追い、18種類の証を見極めよう。見習いの90日間を終えて開業した後も遊べます。</span>
         </span>
         <span>ゲームで練習する<ArrowRight size={18} aria-hidden="true" /></span>
       </Link>

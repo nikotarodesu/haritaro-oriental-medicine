@@ -77,7 +77,23 @@
   line-height: 1.8;
   color: var(--text-secondary);
 }
-.note p + p { margin-top: .3rem; }
+.note h2 {
+  font: 700 clamp(1.1rem, 3vw, 1.4rem)/1.5 var(--font-serif);
+  color: var(--text-sumi);
+  margin-bottom: .6rem;
+}
+.note p { max-width: 48rem; margin-block: .65rem; font-size: .95rem; }
+.note details { border-bottom: 1px solid var(--border-washi); }
+.note summary {
+  cursor: pointer;
+  padding-block: .8rem;
+  min-height: 48px;
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--text-sumi);
+}
+.note summary::marker, .note details[open] summary { color: var(--accent-readable); }
+.note details p { margin: 0 0 1rem; padding-inline-start: 1rem; border-left: 3px solid var(--border-washi); }
 .links { display: flex; flex-wrap: wrap; gap: 0 1.4rem; margin-top: .75rem; }
 .links a, .player a {
   display: inline-flex;

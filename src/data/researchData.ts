@@ -85,6 +85,7 @@ export interface ResearchArticle {
   journal: string;
   /** PubMedのPublication date（先行公開を含む）。 */
   paperPublishedAt: string;
+  paperIssueMonth?: string;
   /** 論文の原題。 */
   paperTitle: string;
   authors: string;
@@ -122,7 +123,9 @@ export const RESEARCH_ARTICLES: readonly ResearchArticle[] = [
     design: "ランダム化比較試験",
     population: "慢性腰痛の患者60人",
     journal: "Integrative Medicine Research",
-    paperPublishedAt: "2027-01",
+    // Online release on ScienceDirect (S2213422026001241), print issue per Crossref.
+    paperPublishedAt: "2026-10-14",
+    paperIssueMonth: "2027-01",
     paperTitle:
       "Analgesic efficacy of electroacupuncture at trigger points in patients with chronic low back pain: A randomized controlled trial",
     authors: "Bui MP, Pham HM, Le NC, Trinh DT（ベトナム）",
