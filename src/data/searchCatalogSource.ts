@@ -127,7 +127,7 @@ const STATIC_TOOLS: SearchResultItem[] = [
   },
   { id: "tool-learning-essentials", type: "tool", title: "東洋医学の要点", subtitle: "陰陽・気血津液・経絡などの基本を一問ずつ確認する", badge: "学習ガイド", url: "/learn/essentials", tags: ["東洋医学", "要点", "まとめ", "基礎", "陰陽", "気血津液", "経絡"] },
   { id: 'clinical-home', type: 'tool', title: '臨床演習', subtitle: '体質チェック、模擬症例、主訴別の確認ガイドを選ぶ', badge: '臨床', url: '/clinical', tags: ['主訴','問診','臨床','鍼灸師'] },
-  { id: 'clinical-simulation', type: 'tool', title: '臨床シミュレーション（ゲーム）', subtitle: '見習いから独立開業までの90日間。架空の患者さんの経過を追い、問診・観察・証立て・配穴を練習できます。開業後も期限なく遊べます。', badge: '学習ゲーム', url: '/clinical/simulation', tags: ['ゲーム','臨床ゲーム','学習ゲーム','シミュレーション','シミュレーター','シュミレーション','鍼灸','問診','四診','弁証','証立て','配穴','模擬症例','再来院','独立開業','エンドレス'] },
+  { id: 'clinical-simulation', type: 'tool', title: '臨床シミュレーション（ゲーム）', subtitle: '見習いから独立開業までの90日間。架空の患者さんの経過を追い、18種類の証と複合症例で問診・観察・証立て・配穴を練習できます。開業後も期限なく遊べます。', badge: '学習ゲーム', url: '/clinical/simulation', tags: ['ゲーム','臨床ゲーム','学習ゲーム','シミュレーション','シミュレーター','シュミレーション','鍼灸','問診','四診','弁証','証立て','配穴','模擬症例','主証','兼証','複合症例','再来院','独立開業','エンドレス'] },
   { id: 'tools-home', type: 'tool', title: '鍼灸用品レビュー', subtitle: '臨床で実際に買って使った鍼灸の道具20点の記録', badge: '鍼灸用品', url: '/tools', tags: ['道具','鍼','灸','用品','レビュー','鍼灸師'] },
   { id: 'research-home', type: 'paper', title: '研究アーカイブ', subtitle: '鍼灸に関する新しい研究を、結果と限界をセットで紹介する記録', badge: '研究', url: '/research', tags: ['研究','論文','エビデンス','ランダム化比較試験','新しい研究'] },
   ...researchEntries,

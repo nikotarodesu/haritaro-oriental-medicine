@@ -1,6 +1,8 @@
-import { jsx, useState, useQueryClient, store, Portrait, Director, clinicImage, playSelect, playBell, storyFor } from "./engine.js";
-import { chapters, finalDay, dayLabel, eventFor, eventOptions } from "./campaign.mjs";
-import { chief, patientName, replayFor, resultLabel, summaryFor } from "./visits.js";
+import { jsx, useState, useQueryClient, store, Portrait, Director, clinicImage, playSelect, playBell, storyFor, days } from "./engine.js";
+import { chapters, finalDay, dayLabel, eventFor, eventOptions, people } from "./campaign.mjs";
+import { chief, patientName, replayFor, resultLabel, summaryFor, visitCase } from "./visits.js";
+import { profiles } from "./patterns.mjs";
+import { singleRounds, doubleRounds } from "./rounds.mjs";
 import { upgrades } from "./career.mjs";
 
 const el = (tag, className, ...children) => jsx(tag, { className, children });
@@ -21,6 +23,8 @@ export function VisitHistory({ visit }) {
     el("p", "", "「", prev.complaint, "」"),
     prev.pattern && el("p", "history-detail", prev.pattern, prev.evidence?.length ? "　" + prev.evidence.join("・") : ""),
     prev.selected?.length > 0 && el("p", "history-detail", "配穴　", prev.selected.join(" → ")),
+    prev.tracking && prev.tracking !== visit.notes?.topic && el("p", "history-detail", "前回の申し送り　", prev.tracking),
+    visit.notes && el("p", "history-detail", "経過を追う　", visit.notes.topic, "（", visit.notes.dates.join("・"), "）"),
     el("p", "change-note", el("b", "", visit.comparison.status), "　", visit.comparison.concern, " → ", visit.subject),
     visit.comparison.bonus > 0 && el("p", "change-note", "前回の聞き取りで精神力 ＋", visit.comparison.bonus));
 }
@@ -62,6 +66,7 @@ export function JourneyMap({ story }) {
           el("span", "", start === 91 ? "91日〜" : start + "〜" + end + "日")] }, start);
     })),
     el("p", "", "試験クリア　", career.trials.length, " / 4　　目標達成　", career.stamps, "回"),
+    el("p", "", "30日目から複合症例が登場。主証と兼証を見分けて、それぞれの根拠を選びます。"),
     el("p", "", career.run > 1
       ? "6日目から難度が一段上がります。8日目から質問が減り、16日目からは候補の所見数が隠れます。"
       : "8日目から経過の聞き取りが増えます。16日目からは質問回数が少なくなり、31日目からは証の候補が6つに増えて所見数が隠れます。"));
@@ -88,6 +93,10 @@ export function Morning({ patient, story, onStart, onBack }) {
       el("div", "morning-brief",
         el("p", "script-line", (day <= 5 || independent) ? visit.morningLine : "「" + visit.morningLine + "」"),
         el("p", "main-complaint", "「", patient.chiefComplaint, "」"),
+        patient.companion && el("section", "dual-brief",
+          el("strong", "", "◆ 複合症例　主証 ＋ 兼証"),
+          el("p", "", "今日の主訴「", visit.subject, "」を主証に。背景にある別の訴えは、問診や持参したメモから探そう。"),
+          day === 30 && el("p", "", "初めての複合症例。最初の取り違えは院長がフォローします。")),
         day === 8 && el("p", "new-rule", "第2週　再来院の患者さんに、前回からの変化を聞いてみよう。"),
         day === (repeat ? 8 : 16) && el("p", "new-rule", "今日から問診は基本4回。カルテのメモと深掘りを活用しよう。"),
         day === (repeat ? 16 : 31) && el("p", "new-rule", "今日から証の候補は6つ。所見数は非表示ですが、重なりマップで比べられます。"),
@@ -126,6 +135,39 @@ export function Opening({ story, onOpen }) {
       button(payday ? "最後の給料を受け取る" : "独立開業する　→", () => { playBell(); onOpen(); }, "primary")));
 }
 
+// Use real case material without future story dialogue or fictitious history.
+export function trainingCase(focus, story) {
+  const entry = days.find(day => day.focus === focus);
+  const lesson = visitCase({ ...entry, trial: false, practice: true, title: profiles[entry.main].subject,
+    morningLine: people[entry.patientId].routine }, story, null, null);
+  return { ...lesson, questionLimit: Math.max(4, lesson.questionLimit), decisiveNeed: 3 };
+}
+
+export function CasePractice({ story, start }) {
+  const [paired, setPaired] = useState(true);
+  const [index, choose] = useState(0);
+  const lessons = paired ? doubleRounds : singleRounds;
+  const focus = lessons[index];
+  const [main, other] = focus.split("+");
+  const buttonFor = (dual, name) => jsx("button", {
+    type: "button", "aria-pressed": dual === paired, onClick: () => { setPaired(dual); choose(0); playSelect(); },
+    children: [name, el("strong", "", dual ? doubleRounds.length : singleRounds.length)],
+  });
+  return el("section", "case-practice",
+    el("h3", "", "症例を選んで練習"),
+    el("div", "lesson-mode", buttonFor(false, "単独症例"), buttonFor(true, "複合症例")),
+    jsx("select", { "aria-label": "主訴から症例を選ぶ", value: index,
+      onChange: e => choose(Number(e.target.value)),
+      children: lessons.map((key, i) => {
+        const [a, b] = key.split("+");
+        return jsx("option", { value: i, children: String(i + 1).padStart(2, "0") + "　" +
+          profiles[a].subject + (b ? " ／ " + profiles[b].subject : "") }, key);
+      }) }),
+    el("p", "", "「", profiles[main].complaint, "」"),
+    other && el("p", "background-topic", "もう一つの相談　", profiles[other].subject),
+    button(paired ? "主証と兼証に挑戦" : "この症例に挑戦", () => start(trainingCase(focus, story)), "primary"));
+}
+
 export function RecordBook({ story, start }) {
   const [patient, select] = useState("");
   const rows = [...story.outcomes].reverse();
@@ -146,13 +188,13 @@ export function RecordBook({ story, start }) {
           el("b", "", patientName(row))), el("strong", "", row.mission ? "★ " : "", resultLabel(row))),
         el("p", "", "「", chief(row), "」"),
         row.pattern && el("p", "", "見立て　", row.pattern),
+        row.tracking && el("p", "", "次回確認　", row.tracking),
         !!row.evidence?.length && el("p", "", "根拠　", row.evidence.join("・")),
         !!row.selected?.length && el("p", "", row.selected.join(" → ")),
         button("この日の症例を練習", () => start(replayFor(row, story))),
       ] }, row.day);
     })),
-    story.currentDay > finalDay && el("p", "", "本編と開業後の直近42日分を表示しています。"),
-    el("h3", "", "基本の症例"));
+    story.currentDay > finalDay && el("p", "", "本編と開業後の直近42日分を表示しています。"));
 }
 
 export function Business({ story, player }) {

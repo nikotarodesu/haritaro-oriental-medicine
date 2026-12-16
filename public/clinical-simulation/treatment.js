@@ -187,7 +187,7 @@ export function PointMap({ game }) {
 export function PointPlan({ game }) {
   const locked = game.caseDef.points.filter(p => !unlocked(p.name, game.level));
   return el("div", "point-plan",
-    el("div", "plan-title", el("h3", "", "証　", el("strong", "", game.accepted)),
+    el("div", "plan-title", el("h3", "", "証　", el("strong", "", game.caseDef.patternLabel ?? game.accepted)),
       jsx("span", { role: "status", "aria-label": "選んだツボ " + game.chosen.length + " 点（3〜5点）",
         children: ["配穴　", el("b", "", game.chosen.length), " / 5点"] })),
     el("ol", "slots", Array.from({ length: 5 }, (_, i) => {
@@ -201,7 +201,10 @@ export function PointPlan({ game }) {
         }) : el("span", "", i + 1, el("small", "", i < 3 ? "必須" : "任意")) }, i);
     })),
     el("p", "plan-help", game.chosen.length ? "選んだ枠をタップで、方法・順番の変更や取り消し" : "図か一覧でツボを3〜5点選び、鍼か灸を決めよう。"),
-    game.caseDef.order && game.chosen.length >= 2 && el("p", "flow-hint", game.caseDef.order.note,
+    game.caseDef.companion && el("div", "pair-flow", ["main", "support"].map((role, i) =>
+      el("span", role, game.chosen.some(name => find(game, name).role === role) ? "◆ " : "◇ ",
+        i ? "兼証 " + game.caseDef.companion : "主証 " + game.accepted))),
+    game.caseDef.order && (game.chosen.length >= 2 || game.caseDef.companion) && el("p", "flow-hint", game.caseDef.order.note,
       game.order.state === "match" ? "　✓ 流れに合っています" : game.order.state === "mixed" ? "　逆の順番です" : ""),
     ["front", "back"].map(view => jsx("div", {
       className: "point-group",
@@ -237,6 +240,9 @@ export function MethodPicker({ game }) {
           onClick: () => game.pickPoint(find(game, option), options), children: option,
         }, option))),
       el("h2", "", name),
+      game.caseDef.order?.lead && find(game, name).role && el("p", "point-focus",
+        find(game, name).role === "main" ? "主訴のカード　" + game.accepted
+          : game.caseDef.companion ? "兼証のカード　" + game.caseDef.companion : "補助のカード"),
       el("p", "", editing ? "方法や順番を変更できます。" : "どちらの方法にする？"),
       el("div", "methods", ["hari", "kyu"].map(method => jsx("button", {
         type: "button", className: method, onClick: () => game.pickMethod(method),
@@ -339,7 +345,7 @@ export function Adjustment({ game }) {
   const { feel } = game.caseDef;
   const mismatch = game.chosen.some(name => find(game, name).effectiveness === 0);
   return jsx(Modal, {
-    className: "method-modal", label: "手応えの微調整", onCancel: () => game.adjust(null),
+    className: "method-modal", label: feel.prompt ?? "手応えの微調整", onCancel: () => game.adjust(null),
     children: el("section", "method-panel adjust-panel",
       el("span", "cut-label", "患者さんの反応"),
       el("div", "adjust-line",
@@ -348,13 +354,13 @@ export function Adjustment({ game }) {
       mismatch && el("p", "adjust-warning", game.tutorial
         ? "途中で顔をしかめたけれど、院長がフォローしてくれた。"
         : "途中で顔をしかめた。合わないツボがあったようだ。"),
-      el("h2", "", "最後にどうする？"),
-      el("p", "", "微調整は1回だけできます。"),
+      el("h2", "", feel.prompt ?? "最後にどうする？"),
+      el("p", "", feel.prompt ? "次の診察に向けて、記録を一つ選びます。" : "微調整は1回だけできます。"),
       el("div", "adjust-picks", feel.options.map((option, i) => jsx("button", {
-        type: "button", "aria-label": "微調整：" + option.label, onClick: () => game.adjust(option),
+        type: "button", "aria-label": (feel.prompt ? "記録 " : "微調整：") + option.label, onClick: () => game.adjust(option),
         children: [el("span", "", i + 1), option.label],
       }, option.id))),
       jsx("button", { type: "button", className: "cancel-method", onClick: () => game.adjust(null),
-        "aria-label": "微調整しないで施術を終える", children: "調整しないで終える" })),
+        "aria-label": feel.prompt ? "振り返らずに施術を終える" : "微調整しないで施術を終える", children: feel.prompt ? "今回は見送る" : "調整しないで終える" })),
   });
 }

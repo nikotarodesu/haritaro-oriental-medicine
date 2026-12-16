@@ -8,7 +8,7 @@ import { PAGE_REVISIONS } from "@/config/contentUpdates";
 
 const path = "/clinical/simulation";
 const title = seriesPageTitle("東洋医学 臨床シミュレーション｜架空の患者を診る学習ゲーム", "practice");
-const description = "見習いから独立開業までの90日間を描く鍼灸の学習ゲーム。架空の患者さんの経過を追い、問診・観察・証立て・配穴を練習。開業後も期限なく遊べます。";
+const description = "見習いから独立開業までの90日間を描く鍼灸の学習ゲーム。架空の患者さんの経過を追い、18種類の証や、主証と兼証を見分ける複合症例で問診・観察・証立て・配穴を練習。開業後も期限なく遊べます。";
 
 export const metadata: Metadata = {
   title: { absolute: title },
@@ -39,7 +39,8 @@ export default function ClinicalSimulationPage() {
       <SimulationPlayer />
       <aside className={styles.note} aria-label="学習と保存について">
         <p>鍼灸学生・鍼灸師向けの架空症例です。得点や患者さんの反応はゲーム内の設定です。実際の診断や施術の判断には使えません。</p>
-        <p>本編は90日間。開業後も期限なく遊べます。登録は不要です。成績とカルテはこのブラウザに保存され、診察中に離れるとその日の最初からになります。</p>
+        <p>本編は90日間。18種類の証が登場し、30日目からは主証と兼証を見分ける複合症例も出てきます。拠点の「カルテ」では、日付を進めずに練習できます。</p>
+        <p>開業後も期限なく遊べます。登録は不要です。成績とカルテはこのブラウザに保存され、診察中に離れるとその日の最初からになります。</p>
       </aside>
       <nav className={styles.links} aria-label="関連する演習">
         <Link href="/clinical">臨床演習に戻る</Link>

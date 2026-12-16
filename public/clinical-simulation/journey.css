@@ -128,3 +128,76 @@
   .name-strip h1 { font-size: 1.2rem; }
   .morning-art { right: 0; }
 }
+
+/* The two evidence paths keep their colour and label through the report. */
+.dual-brief {
+  background: linear-gradient(110deg,#4a352b,#1a3040 54%,#15423f);
+  padding: .7rem .85rem; margin: .7rem 0; border: 1px solid #d4ab63;
+  box-shadow: inset 0 0 0 3px #101d2a9c; border-radius: 6px 15px;
+}
+.dual-brief strong { color: #ffe09c; font: 700 1rem var(--font-mincho); }
+.dual-brief p { font-size: .87rem; margin-top: .24rem; line-height: 1.65; }
+.pair-slots { display: grid; grid-template-columns: 1fr 3.7rem 1fr; align-items: stretch; margin: .5rem 0 .3rem; }
+.pair-slot {
+  display: grid; place-items: center; gap: .18rem; min-height: 60px;
+  --signal: #ffcf75; color: var(--signal); background: linear-gradient(145deg,#613a26,#30282a);
+  border: 1px solid #876743; border-radius: 13px 4px; padding: .42rem .18rem;
+}
+.pair-slot.other { --signal: #92f4dd; background: linear-gradient(145deg,#135455,#16313c); border-color: #438c87; border-radius: 4px 13px; }
+.pair-slot[aria-pressed=true] { border-color: var(--signal); box-shadow: 0 0 8px -3px var(--signal), inset 0 0 0 2px #102130, inset 0 0 0 3px var(--signal); }
+.pair-slot small { font-size: .73rem; font-weight: 700; }
+.pair-slot strong { font: 700 1.06rem/1.3 var(--font-mincho); color: #fff7e2; }
+.swap-pair { display: grid; align-content: center; justify-items: center; color: #ffdf9c; }
+.swap-pair b { font: bold 1.4rem/1.1 sans-serif; }
+.swap-pair small { font-size: .72rem; }
+.swap-pair:disabled { opacity: .5; }
+.pair-hint { font-size: .8rem; line-height: 1.5; color: var(--dim); }
+.missing-link { color: #ffd18b; font-weight: 700; margin: .6rem 0; }
+.pair-panel + .pattern-cards { gap: .34rem; }
+.pair-panel + .pattern-cards button { min-height: 54px; padding: .4rem .1rem; gap: .2rem; justify-content: center; }
+.pair-panel + .pattern-cards button[data-long=true] strong { font-size: 1rem; }
+.pattern-cards button[data-support=true] { background: linear-gradient(130deg,#196961,#16333a); border-color: #77eadf; box-shadow: inset 0 0 0 2px #173449; color: #baffee; }
+.basis-marks { margin-left: auto; display: grid; gap: .1rem; }
+.basis-marks:empty { display: none; }
+.basis-marks i { font: bold .71rem/1.45 sans-serif; text-align: center; min-width: 1.35em; border-radius: 4px; background: #ffd280; color: #412811; }
+.basis-marks .other { background: #95f1dd; color: #0d4039; }
+.overlap-scroll th { min-width: 3.35rem; }
+.overlap-scroll th:first-child { min-width: 5rem; position: sticky; left: 0; background: var(--surface-alt); }
+.overlap-scroll .companion-column, .pair-flow .support, .pair-review .other strong { color: #98ebdc; }
+.pair-flow { display: flex; gap: .35rem; flex-wrap: wrap; margin: .35rem 0; font-size: .85rem; font-weight: 700; }
+.pair-flow span { flex: 1; text-align:center; padding: .32rem; border-radius: 5px; background: #102c37; }
+.pair-flow .main, .pair-review .main strong, .point-focus { color: #ffcf75; }
+.pair-review { display: grid; gap: .55rem; margin: .7rem 0; grid-template-columns: repeat(auto-fit,minmax(min(100%,15rem),1fr)); }
+.pair-review section { padding: .75rem; background: #182d40; border-left: 3px solid #ffcf75; border-radius: 4px 10px 10px 4px; }
+.pair-review section.other { border-color: #80decb; }
+.pair-review strong { font: 700 1rem/1.6 var(--font-mincho); }
+.pair-review p { margin-top: .4rem; font-size: .9rem; }
+
+.records, .case-practice { min-width: 0; }
+.tool-panel { scroll-margin-top: 4rem; }
+.case-practice {
+  display: grid; grid-template-columns: minmax(0,1fr); gap: .65rem; padding: clamp(.65rem,3vw,1rem);
+  margin: .85rem 0 1.15rem; border-radius: 12px; border: 1px solid #587185;
+  background: radial-gradient(ellipse at top left,#294a60,#112637 84%);
+}
+.case-practice h3 { font: 700 1.08rem/1.45 var(--font-mincho); color: var(--glint); }
+.lesson-mode { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: .4rem; }
+.case-practice button { justify-content: center; text-align: center; margin-top: 0; min-height: 46px; }
+.lesson-mode button { padding: .5rem .25rem; gap: .35rem; font-size: .9rem; }
+.lesson-mode button[aria-pressed=true] { color: var(--glint); border-color: var(--sun); background: #354f60; }
+.lesson-mode strong { font: bold 1.05rem/1 var(--heading); }
+.case-practice select {
+  width: 100%; min-width: 0; min-height: 46px; padding: .45rem; border-radius: 7px;
+  border: 1px solid #7093a7; color: white; background: #0e2030; font-size: 1rem;
+}
+.case-practice p { line-height: 1.65; font-size: .93rem; }
+.case-practice .background-topic { color: #98ebdc; font-size: .85rem; }
+.pattern-guide { margin: .4rem 0; border: 1px solid #47687a; border-radius: 8px; background: #142839; }
+.pattern-guide summary { min-height: 44px; padding: .65rem .8rem; cursor: pointer; color: #a3ecdc; font-size: .9rem; }
+.pattern-guide p { margin: 0 .8rem; padding: .5rem 0; border-top: 1px solid #334c5e; font-size: .88rem; line-height: 1.65; }
+.pattern-guide b { margin-right: .6rem; color: var(--glint); }
+@media (max-width: 360px) {
+  .pair-panel + .pattern-cards button[data-long=true] strong { font-size: .87rem; }
+  .pair-slot strong { font-size: .94rem; }
+  .pair-slot small { font-size: .68rem; }
+}

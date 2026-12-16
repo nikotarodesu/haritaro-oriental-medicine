@@ -1,6 +1,7 @@
 import { jsx, useEffect, useState, useRef, playSelect, splitScore, Portrait, playResult, vibrate, cases, shortLabel, outcomeFor, methodFit, rating } from "./engine.js";
 import { finalDay, dayLabel } from "./campaign.mjs";
 import { resultLabel } from "./visits.js";
+import { labelFor } from "./reasoning.mjs";
 import { isTemporary } from "./progress.mjs";
 
 const el = (tag, className, ...children) => jsx(tag, { className, children });
@@ -21,7 +22,7 @@ function suggestionsFor({ wrongPicks, caseDef, askedQs, pickedExams, evidence, s
   if ((shortage || interrupted || gaveUp || wrongPicks.length) && missing.length) {
     tips.push("「" + shortLabel(missing[0].label) + "」も確認すると、見立ての手がかりが増えます。");
   }
-  if (wrongPicks.length) tips.push("最初に選んだ「" + wrongPicks[0] + "」と「" + caseDef.correctPattern + "」の違いを、下の解説で確かめてみましょう。");
+  if (wrongPicks.length) tips.push("最初に選んだ「" + wrongPicks[0] + "」と「" + labelFor(caseDef) + "」の違いを、下の解説で確かめてみましょう。");
   if (evidence.some(item => item.relevance !== "key")) tips.push("選んだ所見の中に、補助的なものがあります。下の解説を読み、特に重要な所見を選び直してみましょう。");
   for (const item of selected) {
     if (item.effectiveness === 0) tips.push("この症例で「" + item.name + "」を選んだ理由を、証と照らし合わせてみましょう。");
@@ -46,9 +47,11 @@ export function scoreSteps({ caseDef, askedQs, pickedExams, chartFoundIds, pScor
   for (const item of caseDef.chart) {
     if (item.clueTitle && chartFoundIds.includes(item.id)) clues.push(item.clueTitle);
   }
-  const pattern = splitScore(pScore, [2, ...clues.map(() => 1)]);
-  add("証立て", "「" + caseDef.correctPattern + "」を見抜いた！", pattern[0]);
-  clues.forEach((title, i) => add("所見", title, pattern[i + 1]));
+  const weights = caseDef.companion ? [2, 2] : [2];
+  const pattern = splitScore(pScore, [...weights, ...clues.map(() => 1)]);
+  add("証立て", (caseDef.companion ? "主証 " : "") + "「" + caseDef.correctPattern + "」を見抜いた！", pattern[0]);
+  if (caseDef.companion) add("証立て", "兼証「" + caseDef.companion + "」も発見！", pattern[1]);
+  clues.forEach((title, i) => add("所見", title, pattern[i + weights.length]));
   const selected = points.map(name => caseDef.points.find(item => item.name === name)).filter(Boolean);
   const scores = splitScore(ptScore, selected.map(item => {
     const method = methods[item.name] ?? "hari";
@@ -59,7 +62,7 @@ export function scoreSteps({ caseDef, askedQs, pickedExams, chartFoundIds, pScor
   add("ボーナス", "残りハート × " + hearts, heartBonus);
   if (bedBonus) add("ボーナス", "高級治療ベッド", bedBonus);
   if (orderResult) add("順番", "ツボの順番", orderResult.bonus);
-  if (feelResult) add("微調整", feelResult.label, feelResult.bonus);
+  if (feelResult) add(caseDef.feel?.prompt ? "振り返り" : "微調整", feelResult.label, feelResult.bonus);
   if (hypothesisResult) add("仮説", hypothesisResult.pattern + (hypothesisResult.matched ? " 的中！" : ""), hypothesisResult.bonus);
   const raw = rows.reduce((sum, row) => sum + row.score, 0);
   const awards = raw === total ? rows.map(row => row.score) : splitScore(total, rows.map(row => row.score));
@@ -155,6 +158,7 @@ function FinalReport(props) {
         el("p", "", xp?.mission ? "★ 達成　" : "◇ 目標　", visit.mission.label,
           xp?.mission ? "　＋" + xp.mission + " XP" : "　未達成"),
         visit.previous && el("p", "", "前回 ", resultLabel(visit.previous), "　", visit.comparison.concern, " → 今回 ", visit.subject),
+        caseDef.feel?.prompt && feelResult?.best && el("p", "", "次回のカルテに記録　", caseDef.memoTopic),
         timePassage?.nextDay && el("p", "", "次回予約　", dayLabel(timePassage.nextDay),
           timePassage.bonus > 0 && "　聞き取り成功！ 次回の精神力 ＋" + timePassage.bonus),
         visit.independent && el("p", "", "本日の収入　", (timePassage?.income ?? 0).toLocaleString(), "円")),
@@ -170,8 +174,13 @@ function FinalReport(props) {
     el("div", "report-actions", primary, button("もう一度練習する", onReplay), showExit && button("拠点へ戻る", onExit)),
     storyResult && el("p", "cap", timePassage?.error ? "本編の記録に失敗しました。拠点に戻って確認してください。" : "練習しても今日の結末は変わりません。"),
     el("section", "reasoning",
-      el("h3", "", "この症例の見立て　" + caseDef.correctPattern),
-      el("p", "", caseDef.patternWhy),
+      el("h3", "", "この症例の見立て　" + labelFor(caseDef)),
+      caseDef.companion ? el("div", "pair-review", caseDef.comparisonTopics.map((item, i) =>
+        jsx("section", { className: i ? "other" : "main", children: [
+          el("strong", "", i ? "兼証　" : "主証　", item.name, " ・ ", item.subject),
+          el("p", "", "「", item.quote, "」"), el("p", "", item.why),
+        ] }, item.name))) : el("p", "", caseDef.patternWhy),
+      caseDef.companion && !incomplete && !props.linked && el("p", "cap", "両方の証に別々の根拠を選ぶと、証立ての上限が30点から50点に上がります。"),
       evidence.length > 0 && el("div", "basis", "選んだ根拠", evidence.map(item =>
         jsx("span", { children: item.title + (item.relevance === "key" ? "（決め手）" : "（補助）") }, item.id))),
       el("p", "cap", "発見した重要な所見 " + decisiveCount + "件（目標 " + decisiveNeed + "件）",
@@ -198,7 +207,7 @@ function FinalReport(props) {
       !incomplete && el("p", "", "ハート " + hearts + "個で +" + heartBonus + "点", bedBonus > 0 && "　ベッド +" + bedBonus + "点"),
       heartEvents.map(event => jsx("p", { children: event.reason }, event.key)),
       orderResult && el("p", "", "選んだ順番 +" + orderResult.bonus + "点　" + orderResult.note),
-      feelResult && el("p", "", "微調整 +" + feelResult.bonus + "点　" + feelResult.label + "。", feelResult.explain),
+      feelResult && el("p", "", (caseDef.feel?.prompt ? "振り返り +" : "微調整 +") + feelResult.bonus + "点　" + feelResult.label + "。", feelResult.explain),
       hypothesisResult && el("p", "", "仮説「" + hypothesisResult.pattern + "」 +" + hypothesisResult.bonus + "点"),
       confirmKind && el("p", "", "最後の確認　" + ({ match: "一致", near: "一部一致", off: "不一致" })[confirmKind]),
       !!timedPressCount && el("p", "", "合図に合わせた深掘り " + timedPressCount + "回"),

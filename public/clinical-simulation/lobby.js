@@ -4,7 +4,7 @@ import {
   followUp, conversations, events, Toggle, vibrate, Director, Portrait,
 } from "./engine.js";
 import { completedCases } from "./progress.mjs";
-import { Week, JourneyMap, RecordBook, Business } from "./journey.js";
+import { Week, JourneyMap, RecordBook, Business, CasePractice } from "./journey.js";
 import { finalDay, dayLabel } from "./campaign.mjs";
 import { resultLabel } from "./visits.js";
 import { MusicSwitch } from "./music.js";
@@ -37,7 +37,8 @@ function Today({ story, patient, day, navigate, start, nextDay }) {
       first || !patient ? jsx(Director, { mood: "smile", bust: true, className: "scene-character" })
         : jsx(Portrait, { figure: patient.figure, tone: patient.face, sex: patient.sex, bust: true, still: true, className: "scene-character" }),
       el("div", "chapter",
-        el("span", "", first ? "チュートリアル" : day.independent ? "独立開業　" + (day.day - finalDay) + "日目" : day.chapter + "　" + dayLabel(day.day)),
+        el("span", "", first ? "チュートリアル" : day.independent ? "独立開業　" + (day.day - finalDay) + "日目" : day.chapter + "　" + dayLabel(day.day),
+          !first && day.companion && "　◆ 複合"),
         el("h2", "", title))),
     el("div", "invitation",
       first ? el("p", "route", "問診", el("i", "", "›"), "観察", el("i", "", "›"), "証立て", el("i", "", "›"), "施術")
@@ -88,8 +89,10 @@ function ClinicEvent({ story, day }) {
 
 function RecordList({ progress, start, story }) {
   return el("div", "records",
-    el("p", "", "本編の進み具合は変わりません。60点以上でクリアです。"),
+    el("p", "", "日付を進めず練習できます。60点以上でクリア。経験値と評判は変わります。"),
+    jsx(CasePractice, { story, start }),
     jsx(RecordBook, { story, start }),
+    el("h3", "", "基本の症例"),
     cases.map(item => {
       const record = progress.summary.find(row => row.caseId === item.id);
       const best = record?.attempts ? "最高 " + record.bestScore + "点 ・ " + record.attempts + "回" : "未挑戦";
@@ -106,9 +109,9 @@ function ToolPanel({ panel, close, progress, story, player, start, navigate, mut
   useEffect(() => {
     // The parent expands the frame after measuring the updated lobby.
     const frame = requestAnimationFrame(() => {
-      const panel = document.querySelector(".tool-panel");
-      panel?.scrollIntoView({ block: "center" });
-      panel?.querySelector("button")?.focus({ preventScroll: true });
+      const section = document.querySelector(".tool-panel");
+      section?.scrollIntoView({ block: panel === "chart" ? "start" : "center" });
+      section?.querySelector("button")?.focus({ preventScroll: true });
     });
     return () => cancelAnimationFrame(frame);
   }, [panel]);
@@ -140,7 +143,7 @@ export function Lobby(props) {
   const actions = [
     ["skill", "skills", "スキル", skillPoints ? "あと" + skillPoints + "pt 使えます" : "習得状況を見る"],
     ["zukan", "book", "図鑑", "ツボ " + unlockedCount(level) + " / " + points.length],
-    ["chart", "chart", "カルテ", story.outcomes.length ? "経過 " + story.outcomes.length + "件" : "基本 " + cleared + " / " + cases.length + "件"],
+    ["chart", "chart", "カルテ", story.outcomes.length ? "経過 " + story.outcomes.length + "件" : cleared ? "基本 " + cleared + " / " + cases.length + "件" : "複合症例も練習"],
     ["items", "items", "道具", "所持 " + player.items.length + "点"],
     ["shop", "shop", "買い物", goods.some(item => !player.items.includes(item.id) && item.price <= player.wallet) ? "購入できます" : "道具屋を見る"],
     ["settings", "settings", "設定", "音" + (muted ? "オフ" : "オン") + "・振動" + (vibe ? "オン" : "オフ")],
@@ -175,7 +178,7 @@ export function Lobby(props) {
           el("p", "", "患者さんの話を聞き、体の様子を観察します。所見を2〜3個選んで見立てを決め、ツボを3〜5点選ぶと結果に進みます。"),
           el("p", "", "本編は90日間。卒業後は独立開業し、期限なく続けられます。診察が終わると成績と経験値をこのブラウザに保存します。診察中の操作は保存されません。"),
           el("p", "", "今日の訴えに関わる質問か「前回からの変化」を聞いてクリアすると、その人の次の来院時に精神力が5増えます。"),
-          el("p", "", "カルテで過去の診察や基本の4症例を練習できます。練習は経験値と評判だけに反映され、日付や患者さんの経過は変わりません。"),
+          el("p", "", "カルテでは過去の診察に加えて、単独症例と複合症例も練習できます。練習では日付や患者さんの経過は変わりません。"),
           story.tutorialDone && button("院長と練習する", () => start("tutorial")),
         ] }))));
 }

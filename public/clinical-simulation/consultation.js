@@ -10,6 +10,8 @@ import { Dialogue } from "./dialogue.js";
 import { metObjective } from "./visits.js";
 import { dayLabel } from "./campaign.mjs";
 import { VisitHistory, Mission } from "./journey.js";
+import { sequenceBonus } from "./episodes.js";
+import { checkPair, coversBoth, labelFor, placeCard } from "./reasoning.mjs";
 function useConsultation({
   caseDef,
   player,
@@ -39,7 +41,8 @@ function useConsultation({
   const tips = {
     interview: "まず1つ質問します。「深掘り」では質問回数を使わずに聞き返せます。",
     exam: "項目を選び、観察を1つ終えたら次に進めます。記録はカルテで読み返せます。",
-    pattern: "証を1つ選び、根拠にする所見を2〜3個選びます。足りないときは上の「問診」「観察」から戻れます。",
+    pattern: caseDef.companion ? "主訴に対応する主証と、背景にある兼証を選び、別々の根拠をそろえよう。"
+      : "証を1つ選び、根拠にする所見を2〜3個選びます。足りないときは上の「問診」「観察」から戻れます。",
   };
   const [phase, setPhase] = useState("intro");
   const dayRecordedRef = useRef(false);
@@ -61,7 +64,11 @@ function useConsultation({
   const [entered, setEntered] = useState(false);
   const referredRef = useRef(false);
   const [examined, setExamined] = useState([]);
-  const [candidate, selectCandidate] = useState(null);
+  const [slots, setSlots] = useState({ main: null, other: null, active: "main" });
+  const { main: candidate, other } = slots;
+  const selectCandidate = name => setSlots(prev => caseDef.companion && name
+    ? placeCard(prev, name) : { main: name, other: null, active: "main" });
+  const [misses, setMisses] = useState(0);
   const [wrong, setWrong] = useState([]);
   const [accepted, setAccepted] = useState(null);
   const [patternScore, setPatternScore] = useState(0);
@@ -201,7 +208,7 @@ function useConsultation({
       relevance: c.press.relevance,
       answer: c.press.answer,
       hidden: c.press.hidden === true,
-      supports: undefined
+      supports: c.press.supports
     };
     if (timed.includes(c.id) && c.press.bonusAnswer) return [k, {
       id: `press-bonus:${c.id}`,
@@ -247,8 +254,10 @@ function useConsultation({
     id: `chart:${c.id}`,
     title: c.clueTitle ?? c.label,
     relevance: "key",
-    supports: [caseDef.correctPattern]
+    supports: c.supports ?? [caseDef.correctPattern]
   }))];
+  const selectedClues = clues.filter(item => evidence.includes(item.id));
+  const linked = !caseDef.companion || coversBoth(selectedClues, candidate, other);
   const strength = evidence.length === 0 ? 0 : evidence.reduce((c, k) => {
     const _ = clues.find(U => U.id === k);
     if (!_) return c;
@@ -281,7 +290,7 @@ function useConsultation({
   })();
   const heartBonus = hearts * 5;
   const bedBonus = player.items.includes("bed") && accepted ? 5 : 0;
-  const order = orderScore(accessibleCase, chosen);
+  const order = caseDef.order?.lead ? sequenceBonus(caseDef.order, chosen) : orderScore(accessibleCase, chosen);
   const feelBonus = adjustment?.best ? adjustmentBonus : 0;
   const hypothesisBonus = hypothesis && accepted && hypothesis.pattern === accepted ? confidenceBonus[hypothesis.confidence] ?? 0 : 0;
   const total = Math.min(100, patternScore + pointsScore + heartBonus + bedBonus + order.bonus + feelBonus + hypothesisBonus);
@@ -289,7 +298,7 @@ function useConsultation({
     mutationFn: async () => await store.saveResult({
       caseId: caseDef.id,
       visitDay: caseDef.visit?.day,
-      patternChosen: accepted ?? "",
+      patternChosen: accepted ? labelFor(caseDef) : "",
       patternCorrect: wrong.length === 0,
       patternScore,
       pointScore: pointsScore,
@@ -306,7 +315,7 @@ function useConsultation({
   const mission = metObjective(caseDef, {
     cleared: outcome === "cleared", total, decisive: decisiveCount, asked, probed: !!followups.length,
     exams: examined.length, evidence: evidence.length, order: order.state, chart: !!found.length,
-    first: !wrong.length, forecast: hypothesis?.pattern === accepted,
+    first: !wrong.length, forecast: hypothesis?.pattern === accepted, linked,
   });
   const [finishError, setFinishError] = useState(false);
   const finish = useMutation({
@@ -353,7 +362,8 @@ function useConsultation({
       day: storyMode.day,
       caseId: caseDef.id,
       complaint: caseDef.chiefComplaint,
-      pattern: accepted,
+      pattern: accepted ? labelFor(caseDef) : null,
+      tracking: adjustment?.best ? adjustment.tracking : undefined,
       listened: answers.some(item => !item.locked && (item.id === "course" || item.id === caseDef.visit.question)),
       evidence: clues.filter(item => evidence.includes(item.id)).map(item => item.title),
       selected: chosen.map(name => name + (methods[name] === "hari" ? "（鍼）" : "（灸）")),
@@ -460,7 +470,8 @@ function useConsultation({
   const advice = {
     interview: "まずは、患者さんがどんなときに困っているか聞いてみよう。",
     exam: "問診で気になったことを、観察で確かめよう。",
-    pattern: "どの所見が決め手かな。根拠を2つ以上選んでみよう。",
+    pattern: caseDef.companion ? "主訴と、背景にあるもう一つの訴え。別々の根拠を選んでみよう。"
+      : "どの所見が決め手かな。根拠を2つ以上選んでみよう。",
     treatment: "見立てに合わせて、ツボを3〜5点選んでみよう。"
   };
   const guidedRef = useRef(new Set());
@@ -762,8 +773,27 @@ function useConsultation({
   const submit = () => {
     if (!candidate || accepted) return;
     if (evidence.length < 2) return;
+    if (caseDef.companion && !other) return;
     vibrate(20);
+    const pair = caseDef.companion ? checkPair(caseDef, candidate, other) : null;
+    if (pair?.reversed) {
+      showCutIn("hidden", "組み合わせは正解！", "今日の主訴に合う方を主証へ。「入れ替え」で順番を直そう。ハートは減りません。");
+      return;
+    }
     spend("証立て");
+    if (pair && !pair.ok) {
+      const kept = pair.retry.main ?? pair.retry.other;
+      const help = caseDef.visit.day === 30 && !misses;
+      setSlots(pair.retry);
+      setWrong(prev => [...prev, ...pair.wrong]);
+      setMisses(n => n + 1);
+      playMiss();
+      const hint = kept ? "「" + kept + "」は合っています。" + (pair.retry.main ? "持参したメモを見て兼証を探そう。" : "最初の訴えから主証を探そう。")
+        : "今日の訴えは「" + caseDef.visit.subject + "」。カルテの記録と持参したメモを比べよう。";
+      showCutIn("wrong", kept ? "一つ見抜いた！" : "もう一度考えよう", hint + (help ? " 初回は院長がフォロー！" : ""));
+      if (!help) loseHeart("複合症例の見立てを再検討");
+      return;
+    }
     if (candidate === caseDef.correctPattern && caseDef.strictDecisive && shortage) {
       playMiss();
       setShake({
@@ -782,9 +812,10 @@ function useConsultation({
       return;
     }
     if (candidate === caseDef.correctPattern) {
-      const c = patternBase(wrong.length);
+      const c = patternBase(caseDef.companion ? misses : wrong.length);
       let k = Math.round(c * (0.3 + 0.7 * strength));
       if (shortage) k = Math.min(k, 25);
+      if (!linked) k = Math.min(k, 30);
       setPatternScore(k);
       setAccepted(candidate);
       playCorrect();
@@ -795,8 +826,8 @@ function useConsultation({
       });
       patientSays(`「${caseDef.patternRightLine}」`);
       animate("bounce");
-      const _ = shortage ? "ただし根拠が薄い…（証立て上限25点）" : strength < 0.99 ? "根拠が少しズレていた…" : "根拠も完璧！";
-      showCutIn("correct", "見抜いた！", "証は「" + candidate + "」　" + _, () => notify({
+      const _ = shortage ? "決め手が不足（証立て上限25点）" : !linked ? "片方の根拠が不足（証立て上限30点）" : strength < 0.99 ? "補助の所見も含まれていました。" : "根拠も完璧！";
+      showCutIn("correct", pair ? "二つの証を見抜いた！" : "見抜いた！", "「" + labelFor(caseDef) + "」　" + _, () => notify({
         key: messageId(),
         kind: "useful",
         text: _
@@ -980,7 +1011,7 @@ function useConsultation({
     shake, entered, pickPoint, mood, view, motion, nearby, reorder, removePoint, resolveTreatment,
     pendingPoint, toast, bubble, folded, choiceListRef,
     tips, dismissed, dismiss, limit, asked, ask, followups, followupLimit, cue, probe,
-    examined, findingFor, costOf, paid, examine, candidate, prediction, confidence,
+    examined, findingFor, costOf, paid, examine, candidate, prediction, confidence, slots, setSlots, linked,
     notify, selectCandidate, collected, followupClues, supports, showMap, confirmed,
     spend, patientSays, shortages, pickMethod, adjustmentStep,
     adjust, clueCount, submit, treat, reception, recordTab, log, detail, viewed,
@@ -1034,6 +1065,7 @@ export function Consultation(props) {
       missingSkillNames: game.missingSkills,
       chartFoundIds: game.found,
       decisiveNeed: game.required,
+      linked: game.linked,
       saved: game.save.isSuccess,
       saveFailed: game.save.isError,
       orderResult: game.order.state === "none" ? null : {
@@ -1048,9 +1080,9 @@ export function Consultation(props) {
         bonus: game.feelBonus
       } : game.skippedAdjustment ? {
         skipped: true,
-        label: "調整しないで終えた",
+        label: game.caseDef.feel?.prompt ? "記録を見送った" : "調整しないで終えた",
         best: false,
-        explain: "微調整は見送った。反応が読めない時は、無理に足さない判断も正解の一つ",
+        explain: game.caseDef.feel?.prompt ? "次回は経過の手がかりを一つ選ぼう。" : "微調整は見送った。反応が読めない時は、無理に足さない判断も正解の一つ",
         bonus: 0
       } : null,
       hypothesisResult: game.hypothesis ? {
@@ -1328,7 +1360,7 @@ export function Consultation(props) {
               children: [!game.accepted && jsxs("details", {
                 className: "hypothesis",
                 children: [jsx("summary", {
-                  children: game.hypothesis ? "仮説を確認" : "先に仮説を立てる（任意）"
+                  children: game.hypothesis ? "仮説を確認" : game.caseDef.companion ? "主証の仮説を立てる（任意）" : "先に仮説を立てる（任意）"
                 }), game.hypothesis ? jsxs("p", {
                   className: "text-sm font-bold",
                   children: ["仮説：", jsx("span", {
@@ -1419,7 +1451,7 @@ export function Consultation(props) {
                   className: "min-h-10 rounded-full border border-[var(--gold)] px-3.5 py-1.5 text-sm font-bold text-[var(--gold)]",
                   children: game.showMap ? "重なりマップを閉じる" : "重なりマップを見る"
                 }), game.showMap && jsxs("div", {
-                  className: "record-in mt-2 overflow-x-auto rounded-[var(--radius)] border border-[var(--border)] bg-[var(--surface-alt)] p-2.5",
+                  className: "overlap-scroll record-in mt-2 overflow-x-auto rounded-[var(--radius)] border border-[var(--border)] bg-[var(--surface-alt)] p-2.5",
                   children: [jsx("p", {
                     className: "text-xs leading-relaxed font-bold text-[var(--dim)]",
                     children: "カルテの所見が、どの証にどう重なるかの目安。候補を消すものではない ― 最後は自分の判断で。"
@@ -1434,7 +1466,7 @@ export function Consultation(props) {
                           className: "px-1 py-1 text-left text-xs font-bold text-[var(--dim)]",
                           children: "所見"
                         }), game.caseDef.patternOptions.map(c => jsx("th", {
-                          className: `px-1 py-1 font-mincho text-sm font-bold ${c === game.candidate ? "text-[var(--gold)]" : ""}`,
+                          className: `px-1 py-1 font-mincho text-sm font-bold ${c === game.candidate ? "text-[var(--gold)]" : c === game.slots.other ? "companion-column" : ""}`,
                           children: c
                         }, c))]
                       })
@@ -1481,7 +1513,7 @@ export function Consultation(props) {
                     vibrate(12);
                     game.spend("確認");
                     game.setConfirmed(true);
-                    const c = game.candidate === game.caseDef.correctPattern ? "match" : (game.caseDef.nearMiss[game.candidate] ?? 0) > 0 ? "near" : "off";
+                    const c = game.candidate === game.caseDef.correctPattern ? "match" : game.candidate === game.caseDef.companion || (game.caseDef.nearMiss[game.candidate] ?? 0) > 0 ? "near" : "off";
                     game.setConfirmation(c);
                     game.patientSays(game.caseDef.confirmLines[c]);
                     game.notify({
@@ -1563,10 +1595,13 @@ export function Consultation(props) {
                 children: "施術へ →"
               }) : jsx("button", {
                 type: "button",
-                disabled: !game.candidate || game.evidence.length < 2,
+                disabled: !game.candidate || (!!game.caseDef.companion && !game.slots.other) || game.evidence.length < 2,
                 onClick: game.submit,
                 className: "next-glow w-full rounded-[var(--radius)] bg-[var(--vermillion)] px-4 py-3 font-mincho text-lg font-bold text-white disabled:opacity-40",
-                children: game.clues.length < 2 ? "所見をあと" + (2 - game.clues.length) + "個集める" : !game.candidate ? "① まず証を選ぶ" : game.evidence.length < 2 ? `② 根拠をあと${2 - game.evidence.length}個選ぶ` : "見立てを決める"
+                children: game.clues.length < 2 ? "所見をあと" + (2 - game.clues.length) + "個集める"
+                  : !game.candidate ? game.caseDef.companion ? "① 主証を選ぶ" : "① まず証を選ぶ"
+                  : game.caseDef.companion && !game.slots.other ? "① 兼証を選ぶ"
+                  : game.evidence.length < 2 ? `② 根拠をあと${2 - game.evidence.length}個選ぶ` : "見立てを決める"
               })), game.phase === "treatment" && jsx("button", {
                 type: "button",
                 disabled: game.chosen.length < 3 || game.treating || !!game.pendingPoint,

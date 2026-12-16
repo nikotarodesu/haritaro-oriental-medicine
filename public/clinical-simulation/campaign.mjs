@@ -1,3 +1,5 @@
+import { assignRound } from "./rounds.mjs";
+
 // Case keys identify the original, matched examination / point / reasoning sets.
 // A person can present with different sets over time. Never key a chart by the set.
 export const caseIds = {
@@ -155,8 +157,8 @@ export function calendar(opening) {
   const counts = {};
   return script.map(([id, focus, title, line], i) => {
     counts[id] = (counts[id] ?? 0) + 1;
-    return { ...opening[i], ...appointment(i + 1, id, focus,
-      title ?? opening[i].title, line ?? opening[i].morningLine, counts[id]) };
+    return assignRound({ ...opening[i], ...appointment(i + 1, id, focus,
+      title ?? opening[i].title, line ?? opening[i].morningLine, counts[id]) });
   });
 }
 
@@ -195,7 +197,7 @@ export function endlessVisit(day) {
   const [title, line] = trial ? challenges[Math.floor(n / 7) % challenges.length] : rounds[n % rounds.length];
   const count = script.filter(([id]) => id === person.id).length + block + 1;
   const visit = appointment(day, person.id, focus, title, line, count);
-  return { ...visit, trial, independent: true };
+  return assignRound({ ...visit, trial, independent: true }, index, block);
 }
 
 export function nextAppointment(visit) {

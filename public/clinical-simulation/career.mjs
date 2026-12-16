@@ -68,7 +68,7 @@ export function careerStore({ newStory, newPlayer, decode, lookup }) {
         day, caseId: visit.caseId, patientId: patient.id, encounter: visit.encounter,
         result, score, mission, income, pattern: input.pattern, complaint: input.complaint,
         selected: input.selected, listened: !!input.listened, focus: visit.focus,
-        evidence: input.evidence, event: input.event,
+        evidence: input.evidence, event: input.event, tracking: input.tracking,
         // The preceding encounter may fall outside the rolling six-week archive.
         // The projection from visitCase contains only one level of history.
         previous: visit.independent ? input.previous : undefined,

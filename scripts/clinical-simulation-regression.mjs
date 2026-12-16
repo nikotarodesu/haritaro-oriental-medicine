@@ -9,6 +9,12 @@ import { completedCases, encounterFor, isTemporary } from "../public/clinical-si
 import { compareVisit, visitCase, replayFor, metObjective, summaryFor } from "../public/clinical-simulation/visits.js";
 import { chapters, eventFor, dayLabel, people, levelSteps, caseIds } from "../public/clinical-simulation/campaign.mjs";
 import { levelFor, availableSkills } from "../public/clinical-simulation/engine.js";
+import { tongueFor, abdomenFor, examKind } from "../public/clinical-simulation/engine.js";
+import { singleRounds, doubleRounds } from "../public/clinical-simulation/rounds.mjs";
+import { profiles } from "../public/clinical-simulation/patterns.mjs";
+import { trainingCase } from "../public/clinical-simulation/journey.js";
+import { sequenceBonus } from "../public/clinical-simulation/episodes.js";
+import { checkPair, placeCard, coversBoth, labelFor } from "../public/clinical-simulation/reasoning.mjs";
 import "../public/clinical-simulation/consultation.js";
 import "../public/clinical-simulation/lobby.js";
 
@@ -69,7 +75,7 @@ async function record(patient, score = 80) {
   assert.ok(patient.patternOptions.includes(patient.correctPattern));
   assert.ok(pointScore({ ...patient, points }, selected) >= 0);
   return store.saveResult({
-    caseId: patient.id, visitDay: patient.visit?.day, patternChosen: patient.correctPattern, patternCorrect: true,
+    caseId: patient.id, visitDay: patient.visit?.day, patternChosen: labelFor(patient), patternCorrect: true,
     patternScore: 40, pointScore: 25, totalScore: score, selectedPoints: selected.map(point => point.name), questionsAsked: 3,
   });
 }
@@ -90,8 +96,26 @@ for (const { day } of days) {
 assert.equal(levelFor(950), 6);
 assert.equal(levelFor(levelSteps.at(-1)), 18);
 assert.equal(availableSkills(18, {}), 18);
-assert.equal(cases.length, 4);
-for (const caseDef of [tutorialCase, ...cases]) {
+assert.equal(cases.length, 4, "Keep the original practice cards");
+assert.equal(singleRounds.length, 13);
+assert.equal(doubleRounds.length, 29);
+assert.equal(new Set(doubleRounds.map(key => key.split("+").sort().join("+"))).size, 23);
+for (const focus of [...singleRounds, ...doubleRounds]) {
+  const lesson = trainingCase(focus, { career: { rooms: [], run: 1 }, outcomes: [] });
+  assert.equal(lesson.visit.previous, null);
+  assert.equal(lesson.strictDecisive, false);
+  assert.ok(lesson.questionLimit >= 4);
+  assert.equal(lesson.decisiveNeed, 3);
+  for (const role of ["lead", "support"]) {
+    assert.ok(lesson.order[role].some(name => unlocked(name, 1)), focus + " / " + role);
+  }
+}
+assert.deepEqual([days.slice(0, 29), days.slice(29, 30), days.slice(30, 60), days.slice(60)]
+  .map(list => list.filter(day => day.companion).length), [0, 1, 10, 21]);
+const exercises = days.filter(d => d.main).map(d => visitCase(d, { career: { rooms: [], run: 1 }, outcomes: [] }));
+assert.equal(new Set(exercises.map(c => c.id)).size, 42);
+assert.equal(new Set([tutorialCase, ...cases, ...exercises].map(c => c.correctPattern)).size, 18);
+for (const caseDef of [tutorialCase, ...cases, ...exercises]) {
   for (const side of ["front", "back"]) {
     for (const level of [1, 99]) {
       const visible = caseDef.points.filter(p => p.view === side && unlocked(p.name, level))
@@ -132,6 +156,7 @@ for (const caseDef of [tutorialCase, ...cases]) {
       pScore: 45, ptScore: 30, heartBonus: 15, hearts: 3, bedBonus: 0, hypothesisResult: { bonus }, total,
     });
     assert.equal(steps.filter(item => item.part === "配穴").length, points.length);
+    assert.equal(steps.filter(item => item.part === "証立て").length, caseDef.companion ? 2 : 1);
     let previous = 0;
     for (const step of steps) {
       assert.ok(Number.isInteger(step.score) && step.score >= 0);
@@ -158,14 +183,59 @@ assert.equal(old.calendar.day, 17);
 assert.equal(visitCase(storyFor(8), old).visit.previous.day, 1);
 assert.equal(visitCase(storyFor(6), old).visit.encounter, 1);
 assert.equal(await store.advanceToNextDay({}), false);
+await record(trainingCase(doubleRounds[0], old));
+assert.deepEqual(await store.getStory({}), old, "Practice must not alter the calendar or patient history");
 values.set(key, initialSave);
 
 const last = new Map();
 function checkVisit(entry, story) {
   const patient = visitCase(entry, story);
   assert.equal(entry.day, story.currentDay);
-  assert.ok(people[entry.patientId].types.includes(entry.focus[0]));
-  assert.equal(patient.id, caseIds[entry.focus[0]]);
+  const legacy = entry.original ?? entry;
+  assert.ok(people[entry.patientId].types.includes(legacy.focus[0]));
+  assert.equal(legacy.caseId, caseIds[legacy.focus[0]]);
+  assert.equal(patient.id, entry.caseId);
+  if (entry.main) {
+    assert.ok(profiles[entry.main]);
+    assert.equal(patient.correctPattern, entry.main);
+    assert.equal(patient.companion, entry.companion);
+    assert.equal(labelFor(patient), entry.focus.replace("+", "＋"));
+    assert.ok(labelFor(patient).length <= 20);
+    assert.deepEqual(patient.exams.map(examKind), ["tongue", "pulse", "abdomen", "visual"]);
+    assert.ok(patient.exams[0].finding.includes(tongueFor(patient).bodyLabel));
+    assert.ok(patient.exams[1].finding.includes(pulseFor(patient).labels[0]));
+    assert.equal(abdomenFor(patient).length, 4);
+    assert.ok(patient.exams[3].finding.includes(visualClues(patient)[0].label));
+    assert.equal(new Set(patient.points.map(pt => pt.name)).size, 14);
+    assert.equal(patient.feel.options.filter(item => item.best).length, 1);
+    assert.equal(new Set(patient.questions.map(q => q.label)).size, patient.questions.length);
+    assert.equal(patient.questions.filter(q => q.press?.relevance === "key").length, entry.companion ? 2 : 1);
+    assert.ok(patient.feel.options.length >= 2);
+    const { lead, support } = patient.order;
+    assert.equal(sequenceBonus(patient.order, [...lead, ...support]).bonus, 3);
+    assert.equal(sequenceBonus(patient.order, [...support, ...lead]).state, "mixed");
+    assert.equal(sequenceBonus(patient.order, lead).state, "none");
+    assert.ok(patient.points.every(pt => pt.view && pt.method && pt.name && pt.reason));
+    if (entry.companion) {
+      assert.ok(profiles[entry.companion]);
+      const { main, companion } = entry;
+      assert.notEqual(main, companion);
+      assert.ok(patient.patternOptions.includes(companion));
+      const other = patient.patternOptions.find(key => key !== main && key !== companion);
+      const slots = placeCard(placeCard({ main: null, other: null, active: "main" }, main), companion);
+      assert.ok(checkPair(patient, slots.main, slots.other).ok);
+      assert.ok(checkPair(patient, companion, main).reversed);
+      assert.equal(placeCard(slots, companion).other, null);
+      assert.deepEqual(checkPair(patient, other, companion).retry, { main: null, other: companion, active: "main" });
+      assert.deepEqual(checkPair(patient, companion, other).wrong, [other]);
+      assert.equal(checkPair(patient, main, other).retry.main, main);
+      const claims = patient.chart.filter(c => c.clueTitle);
+      assert.ok(coversBoth(claims, main, companion));
+      assert.ok(!coversBoth([{ id: "one", supports: [main, companion] }], main, companion));
+      assert.ok(!coversBoth(patient.questions.filter(q => ["lead", "detail"].includes(q.id)), main, companion));
+      assert.ok(!coversBoth(patient.questions.filter(q => ["second", "another"].includes(q.id)), main, companion));
+    }
+  }
   assert.equal(patient.name, people[entry.patientId].name);
   assert.equal(patient.visit.previous?.day, last.get(entry.patientId));
   assert.equal(patient.patternOptions.filter(p => p === patient.correctPattern).length, 1);
@@ -185,8 +255,9 @@ function checkVisit(entry, story) {
     assert.ok(Math.min(keys.length, patient.questionLimit) + notes.length >= patient.decisiveNeed, "Enough evidence without skill unlocks");
   }
   if (entry.trial) {
-    assert.ok(metObjective(patient, { cleared: true, total: 75, decisive: patient.decisiveNeed }));
-    assert.ok(!metObjective(patient, { cleared: true, total: 75, decisive: patient.decisiveNeed - 1 }));
+    assert.ok(metObjective(patient, { cleared: true, total: 75, decisive: patient.decisiveNeed, linked: true }));
+    assert.ok(!metObjective(patient, { cleared: true, total: 75, decisive: patient.decisiveNeed - 1, linked: true }));
+    if (patient.companion) assert.ok(!metObjective(patient, { cleared: true, total: 100, decisive: 8, linked: false }));
   }
   last.set(entry.patientId, entry.day);
   return patient;
@@ -196,15 +267,29 @@ for (const entry of days) {
   assert.equal(storyMode, entry);
   const active = checkVisit(entry, await store.getStory({}));
   assert.equal(active.id, entry.caseId);
+  if (entry.original) {
+    const earlier = replayFor(entry.original, await store.getStory({}));
+    assert.equal(earlier.id, entry.original.caseId);
+    assert.equal(earlier.companion, undefined);
+  }
   if (entry.day === 8) {
     assert.equal(active.visit.previous.day, 1);
     assert.equal(active.visit.comparison.shift, false);
     assert.notEqual(active.visit.comparison.line, compareVisit({ ...active.visit.previous, result: "gaveup" }, entry.focus).line);
   }
   if (entry.day === 17) assert.equal(active.visit.comparison.shift, true);
+  if (entry.day === 51) {
+    assert.equal(active.visit.previous.tracking, "夕方の見え方");
+    assert.ok(active.questions.find(q => q.id === "course").answer.includes("夕方の見え方"));
+  }
+  if (entry.day === 74) assert.match(active.visit.notes.line, /今はいちばん/);
+  if (entry.day === 89) {
+    assert.deepEqual(active.visit.notes.dates, [dayLabel(30), dayLabel(51)]);
+    assert.match(active.visit.notes.line, /夕方の見え方/);
+  }
   await record(active);
-  const passage = await store.completeDay({ ...entry, result: "cleared", score: 80, pattern: active.correctPattern,
-    complaint: active.chiefComplaint, mission: true, listened: entry.day === 1 });
+  const passage = await store.completeDay({ ...entry, result: "cleared", score: 80, pattern: labelFor(active),
+    complaint: active.chiefComplaint, tracking: active.memoTopic, mission: true, listened: entry.day === 1 });
   assert.equal(storyFor(passage.nextDay).patientId, entry.patientId);
   assert.ok(passage.nextDay > entry.day);
   if (entry.day === 1) {
@@ -218,6 +303,8 @@ for (const entry of days) {
   assert.equal(await store.completeDay({ ...entry, result: "cleared", score: 99 }), false);
   assert.equal(lookup(active.id, entry.day).storyMode, null);
   const replay = replayFor(evening.outcomes.at(-1), evening);
+  assert.equal(evening.outcomes.at(-1).pattern, labelFor(active));
+  assert.equal(replay.companion, active.companion);
   assert.equal(replay.chiefComplaint, active.chiefComplaint);
   assert.deepEqual(replay.visit.previous, active.visit.previous);
   await record(replay, 45);
@@ -247,6 +334,7 @@ let victories = 0;
 for (let n = 91; n <= 455; n++) {
   const entry = storyFor(n);
   const visit = checkVisit(entry, await store.getStory({}));
+  if (entry.trial) assert.ok(visit.companion);
   assert.notEqual(entry.patientId, storyFor(n - 1).patientId);
   assert.equal(visit.questionLimit, 4);
   const result = n % 31 === 0 ? "interrupted" : "cleared";
@@ -308,4 +396,4 @@ assert.equal(values.get(key), "{");
 const html = readFileSync(new URL("../public/clinical-simulation/index.html", import.meta.url), "utf8");
 assert.ok(html.includes('lang="ja"') && !html.includes("user-scalable=no"));
 assert.match(readFileSync(new URL("../src/data/searchCatalog.ts", import.meta.url), "utf8"), /"url":"\/clinical\/simulation"/);
-console.log("Simulation passed: original mechanics, tally, legacy saves, 90 days, follow-ups, 4 trials, salaries, 365 days of independent practice, upgrades, replay, reset, storage failures and search entry.");
+console.log("Simulation passed: 18 patterns, 29 paired lessons, partial retries, tally, legacy saves, 90 days, follow-ups, 4 trials, salaries, 365 days of independent practice, upgrades, replay, reset, storage failures and search entry.");

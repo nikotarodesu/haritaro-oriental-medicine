@@ -1,6 +1,8 @@
 import { cases, tutorialCase, days, storyFor, shortLabel } from "./engine.js";
 import { caseIds, people, dayLabel, finalDay } from "./campaign.mjs";
 import { priorVisit, followupBonus } from "./career.mjs";
+import { expandedTemplate } from "./episodes.js";
+import { profiles as lessons } from "./patterns.mjs";
 
 // Change the focus within a coherent set. The sprites, four exams, candidate
 // explanations and point ratings always come from the same original case.
@@ -71,14 +73,14 @@ function clinicNote(person, visit) {
     routine + "帰りに、いつもと違うところを思い出してみたよ。",
     "今度は何も予定のない日と比べてみたよ。" + routine,
     routine + "何時ごろ気になったかも覚えてきたよ。",
-  ][(visit.encounter + Number(visit.focus[1])) % 5];
+  ][(visit.encounter + visit.day) % 5];
   return [
     routine + "その日の夜に、気になったことを書きました。",
     "先週の手帳には丸をつけた日があります。" + routine,
     routine + "いつもと違ったところを、帰り道に思い出してみました。",
     "今度は予定のない日と比べてみたんです。" + routine,
     routine + "一日の中で、何時ごろ気になったかも覚えてきました。",
-  ][(visit.encounter + Number(visit.focus[1])) % 5];
+  ][(visit.encounter + visit.day) % 5];
 }
 const original = key => profiles.find(item => item.id === key);
 export const patientName = row => people[row.patientId ?? days[row.day - 1]?.patientId]?.name ?? original(row.caseId)?.name;
@@ -88,8 +90,9 @@ export const resultLabel = row => ({ interrupted: "中断", gaveup: "見送り" 
 export function compareVisit(prior, focus, person) {
   if (!prior) return null;
   const was = prior.focus ?? days[prior.day - 1]?.focus;
-  const concern = was ? themes[was[0]][Number(was[1])][0] : "前の訴え";
-  const shift = prior.caseId !== caseIds[focus[0]];
+  const concern = was ? lessons[was.split("+")[0]]?.subject ?? themes[was[0]]?.[Number(was[1])]?.[0] : "前の訴え";
+  const family = key => original(caseIds[key[0]])?.correctPattern ?? key.split("+")[0];
+  const shift = (was ? family(was) : original(prior.caseId)?.correctPattern) !== family(focus);
   const settled = prior.result === "cleared";
   const casual = person?.sex === "male" && person.id !== "iwa";
   const line = casual ? (
@@ -110,6 +113,24 @@ export function compareVisit(prior, focus, person) {
     status: !settled ? "前回の続き" : shift ? "別の訴え" : "経過を確認" };
 }
 
+// A symptom the player chose to track can resurface several visits later.
+// Use only real, earlier notes for this patient, including during replays.
+function followupNotes(visit, story) {
+  if (!visit.main || visit.practice) return null;
+  for (const name of [visit.main, visit.companion].filter(Boolean)) {
+    const topic = lessons[name].other[0];
+    const past = story.outcomes.filter(row => row.patientId === visit.patientId &&
+      row.day < visit.day && row.tracking === topic).slice(-2);
+    if (!past.length) continue;
+    const wasSecondary = past.at(-1).focus?.split("+")[1] === name;
+    const role = name !== visit.main ? "今日もあわせて相談したいです。"
+      : wasSecondary ? "前は最後に少し話しただけでしたが、今はいちばん気になります。"
+      : "今も気になるので、また記録してきました。";
+    return { dates: past.map(row => dayLabel(row.day)), topic, line: "『" + topic + "』のこと、" + role };
+  }
+  return null;
+}
+
 const tasks = {
   listen: "「前回からの変化」を聞く", probe: "問診で一度深掘りする",
   clues: "根拠を3つ選ぶ", chart: "カルテから手がかりを見つける",
@@ -118,7 +139,7 @@ const tasks = {
 };
 
 function objective(visit, previous, lead, target) {
-  if (visit.trial) return { id: "trial", label: "決め手を" + target + "件集めて75点以上", bonus: 45 };
+  if (visit.trial) return { id: "trial", label: (visit.companion ? "両方の根拠を選び、" : "") + "決め手" + target + "件・75点以上", bonus: 45 };
   const menu = ["focus", "chart", "probe", "first", "exam", "clues"];
   if (visit.day >= 16) menu.push("order", "forecast");
   const id = previous && (visit.encounter === 2 || visit.day % 5 === 0) ? "listen" :
@@ -131,7 +152,7 @@ export function metObjective(patient, stats) {
   const id = patient.visit?.mission.id;
   if (!id || !stats.cleared) return false;
   switch (id) {
-    case "trial": return stats.total >= 75 && stats.decisive >= patient.decisiveNeed;
+    case "trial": return stats.total >= 75 && stats.decisive >= patient.decisiveNeed && (!patient.companion || stats.linked);
     case "listen": return stats.asked.includes("course");
     case "focus": return stats.asked.includes(patient.visit.question);
     case "probe": return stats.probed;
@@ -165,27 +186,28 @@ export function rulesFor(visit, run = 1) {
 
 const patterns = [...new Set(profiles.flatMap(item => item.patternOptions))];
 function candidates(base, rules, seed) {
-  const fixed = [base.correctPattern, ...Object.keys(base.nearMiss)];
-  const pool = permute(patterns.filter(name => !fixed.includes(name)), seed + 17);
-  const choices = [...fixed, ...pool].slice(0, rules.level >= 3 ? 6 : 5);
+  const fixed = [base.correctPattern, ...(base.companion ? [base.companion] : []), ...Object.keys(base.nearMiss)];
+  const all = [...new Set([...patterns, ...Object.keys(lessons)])];
+  const pool = permute(all.filter(name => !fixed.includes(name)), seed + 17);
+  const choices = [...fixed, ...pool].slice(0, rules.level >= 3 || base.companion ? 6 : 5);
   return permute(choices, seed + 5);
 }
 
 // Keep each appointment stable on reload and while XP or calendar queries refresh.
 export function visitCase(visit, story, event = null, prior = priorVisit(story, visit, days)) {
   const { day, patientId, focus } = visit;
-  const base = original(visit.caseId);
   const person = people[patientId];
+  const { run, rooms } = story.career;
+  const seed = day * 139 + run * 577;
+  const base = visit.main ? expandedTemplate(visit, person, seed) : original(visit.caseId);
   const previous = prior && {
     day: prior.day, caseId: prior.caseId, focus: prior.focus, listened: prior.listened,
     pattern: prior.pattern, complaint: chief(prior), result: prior.result,
-    score: prior.score, selected: prior.selected, evidence: prior.evidence,
+    score: prior.score, selected: prior.selected, evidence: prior.evidence, tracking: prior.tracking,
   };
   const comparison = compareVisit(prior, focus, person);
-  const [subject, complaint, question, answer] = themes[focus[0]][Number(focus[1])];
-  const { run, rooms } = story.career;
+  const [subject, complaint, question, answer] = base.theme ?? themes[focus[0]][Number(focus[1])];
   const rules = rulesFor(visit, run);
-  const seed = day * 139 + run * 577;
   const lead = base.questions.find(q => q.id === question);
   const isReturn = !!previous;
   const newEpisode = day > 4;
@@ -195,7 +217,8 @@ export function visitCase(visit, story, event = null, prior = priorVisit(story, 
   const detail = day === 5 ? "今度は、食後の仕事のことも話しておこうと思ってな。"
     : visit.independent ? clinicNote(person, visit) : visit.morningLine;
   const complaintNow = newEpisode ? complaint : base.chiefComplaint;
-  const current = { ...visit, previous, comparison, mission, question, subject, rules, event };
+  const notes = previous && followupNotes(visit, story);
+  const current = { ...visit, previous, comparison, mission, question, subject, rules, event, notes };
   const next = {
     ...base, visit: current,
     questionLimit: rules.questions + Number(event === "talk") + Number(!!visit.independent && rooms.includes("desk")),
@@ -205,11 +228,15 @@ export function visitCase(visit, story, event = null, prior = priorVisit(story, 
     difficulty: Math.min(5, rules.level + 1),
   };
   if (!newEpisode) return next;
-  const course = comparison ? comparison.line + detail : detail;
+  const handoff = previous?.tracking ? "前に話した『" + previous.tracking + "』の記録も持ってきました。" : "";
+  const opening = notes?.line ?? (handoff + (comparison?.line ?? ""));
+  const secondary = lessons[base.companion]?.other;
+  const course = opening + (opening && secondary ? "" : detail) +
+    (secondary ? (notes?.topic === secondary[0] ? "" : "それと、") + secondary[1] : "");
   const background = {
     id: "course", label: isReturn ? "前回からの変化" : "最近の出来事",
-    relevance: "key", answer: "「" + course + "」", keyword: subject, supports: [base.correctPattern],
-    press: { answer: "「" + complaint + "」", relevance: "useful" },
+    relevance: "key", answer: "「" + course + "」", keyword: subject, supports: [base.companion ?? base.correctPattern],
+    press: { answer: "「" + (base.notes?.[0] ?? complaint) + "」", relevance: "useful", supports: [base.correctPattern] },
   };
   const questions = base.questions.map(q => {
     const item = focus[0] === "E" && patientId !== "yasu" ? adaptQuestion(q) : q;
@@ -226,12 +253,14 @@ export function visitCase(visit, story, event = null, prior = priorVisit(story, 
   const chart = [
     { id: "schedule", label: isReturn ? "前回の記録" : "生活の記録",
       detail: isReturn ? dayLabel(prior.day) + "「" + chief(prior) + "」" : detail,
-      clueTitle: isReturn ? "前回との比較" : "生活の変化", clueBody: isReturn ? comparison.concern + " → " + subject + "。" + comparison.line : detail },
-    { id: "memo", label: "持参したメモ", detail: answer,
-      clueTitle: "メモ・" + subject, clueBody: answer },
+      clueTitle: isReturn ? "前回との比較" : "生活の変化", supports: [base.correctPattern],
+      clueBody: (isReturn ? comparison.concern + " → " + subject + "。" : "") + (base.notes?.[0] ?? comparison?.line ?? detail) },
+    { id: "memo", label: "持参したメモ", detail: base.notes?.[1] ?? answer,
+      supports: [base.companion ?? base.correctPattern],
+      clueTitle: "メモ・" + (base.memoTopic ?? subject), clueBody: base.notes?.[1] ?? answer },
     { id: "bio", label: "仕事と暮らし", detail: person.job + "。" + (isReturn ? detail : "今日は" + subject + "について相談したい。") },
   ];
-  const exams = base.exams.map(item => {
+  const exams = visit.main ? base.exams : base.exams.map(item => {
     // Look for a different corroborating observation on each return. Do not
     // change the medical wording or detach an exam from its matching artwork.
     const index = base.exams.indexOf(item);
@@ -275,7 +304,8 @@ export function visitCase(visit, story, event = null, prior = priorVisit(story, 
 }
 
 export function replayFor(row, story) {
-  const schedule = storyFor(row.day);
+  const current = storyFor(row.day);
+  const schedule = current.original?.caseId === row.caseId ? current.original : current;
   return visitCase(schedule, { ...story, currentDay: row.day }, row.event, row.previous);
 }
 

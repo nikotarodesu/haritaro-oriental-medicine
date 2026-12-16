@@ -1,5 +1,6 @@
 import { jsx, useState, shortLabel, vibrate, playSelect, playOpen } from "./engine.js";
 import { Modal } from "./interlude.js";
+import { profiles } from "./patterns.mjs";
 
 const el = (tag, className, ...children) => jsx(tag, { className, children });
 const paths = {
@@ -94,34 +95,66 @@ export function Interview({ game }) {
   });
 }
 
+function PairSlots({ game }) {
+  const { main, other, active } = game.slots;
+  const slot = (key, label, hint) => jsx("button", {
+    type: "button", className: "pair-slot " + key, disabled: !!game.accepted,
+    "aria-label": label + "を選び直す　" + (game.slots[key] ?? "未選択"), "aria-pressed": active === key,
+    onClick: () => { game.setSlots(prev => ({ ...prev, active: key })); playSelect(); },
+    children: [el("small", "", label, " ・ ", hint), el("strong", "", game.slots[key] ?? "＋ 選ぶ")],
+  });
+  return el("div", "pair-panel",
+    el("div", "pair-slots", slot("main", "主証", "主訴"), jsx("button", {
+      type: "button", className: "swap-pair", disabled: !main || !other || !!game.accepted,
+      "aria-label": "主証と兼証を入れ替える",
+      onClick: () => { game.setSlots({ main: other, other: main, active }); vibrate(12); playSelect(); },
+      children: [el("b", "", "⇄"), el("small", "", "入れ替え")],
+    }), slot("other", "兼証", "背景")),
+    el("p", "pair-hint", main && other ? "枠を選ぶと変更できます。主証と兼証に合う根拠を一つずつ選ぼう。"
+      : "次は" + (active === "main" ? "主証。「" + game.caseDef.visit.subject + "」に注目。" : "兼証。もう一つの訴えをメモや問診で確かめよう。")));
+}
+
+const basics = {
+  腎虚: "腰やひざの頼りなさと、下半身の冷えや夜のトイレの話を比べます。",
+  水滞: "体の重さとむくみが、天候や時間帯によって変わるかを見ます。",
+  肝鬱脾虚: "気がかりが重なったときの張りと、食欲の波や食後の眠気に注目します。",
+};
+
 export function Candidates({ game }) {
   const keyClues = [...game.collected, ...game.followupClues].filter(item => !item.locked && item.relevance === "key");
   const hidden = game.caseDef.visit?.rules.blind;
+  const paired = !!game.caseDef.companion;
   return el("section", "candidates",
-    el("div", "command-heading", el("h3", "", el("span", "step-no", "1"), "証を選ぶ"),
-      el("span", "step-value", game.candidate || "未選択")),
+    el("div", "command-heading", el("h3", "", el("span", "step-no", "1"), paired ? "主証と兼証を選ぶ" : "証を選ぶ"),
+      el("span", "step-value", paired ? "複合症例" : game.candidate || "未選択")),
+    paired && jsx(PairSlots, { game }),
     el("div", "pattern-cards", game.caseDef.patternOptions.map((name, i) => {
       const wrong = game.wrong.includes(name);
+      const marked = game.candidate === name ? (paired ? "主証" : "選択中") : game.slots.other === name ? "兼証" : "";
       const count = Math.min(3, keyClues.filter(item => game.supports(item).includes(name)).length);
       return jsx("button", {
-        type: "button", "aria-pressed": game.candidate === name, disabled: wrong || !!game.accepted,
+        type: "button", "aria-pressed": !!marked, "data-support": marked === "兼証", disabled: wrong || !!game.accepted,
         "aria-label": name + (hidden ? "" : " 合うカルテ所見 " + count + " 件") + (wrong ? " 違った" : ""),
         "data-long": name.length > 2,
         onClick: () => { vibrate(12); playSelect(); game.selectCandidate(name); },
         children: [
-          el("small", "", wrong ? "外れ" : game.candidate === name ? "選択中" : "候補 " + (i + 1)),
+          el("small", "", wrong ? "外れ" : marked || "候補 " + (i + 1)),
           el("strong", "", name),
-          hidden ? el("span", "blind-clue", "？") : el("span", "diamonds", [0, 1, 2].map(slot => jsx("i", { className: slot < count ? "filled" : "" }, slot))),
+          hidden ? !paired && el("span", "blind-clue", "？") : el("span", "diamonds", [0, 1, 2].map(slot => jsx("i", { className: slot < count ? "filled" : "" }, slot))),
         ],
       }, name);
     })),
     el("p", "match-legend", hidden ? "上級課題　所見の数は非表示。重なりマップで比べよう。" : "◆ は候補を支える主な所見の数（最大3件）"),
+    game.caseDef.visit && el("details", "pattern-guide",
+      el("summary", "", "証の手引き　候補を見比べる"),
+      game.caseDef.patternOptions.map(name => el("p", "", el("b", "", name), profiles[name]?.contrast ?? basics[name]))),
     game.caseDef.visit && el("p", "decisive-line", "決め手　", game.decisiveCount, " / ", game.required, "件",
       game.decisiveCount >= game.required ? "　✓ 達成" : game.caseDef.strictDecisive ? "　不足すると再挑戦。カルテも確認！" : "　不足時は証立て上限25点"));
 }
 
 export function Evidence({ game }) {
   const goal = game.evidence.length >= 2;
+  const paired = !!game.caseDef.companion;
   return el("section", "evidence",
     el("div", "command-heading", el("h3", "", el("span", "step-no", "2"), "根拠を2〜3個選ぶ"),
       el("span", "step-value", game.evidence.length, " / 3")),
@@ -136,8 +169,14 @@ export function Evidence({ game }) {
           vibrate(10);
           game.setEvidence(ids => ids.includes(item.id) ? ids.filter(id => id !== item.id) : [...ids, item.id]);
         },
-        children: [slot < 0 ? seal(kind) : el("b", "", slot + 1), el("span", "", item.title)],
+        children: [slot < 0 ? seal(kind) : el("b", "", slot + 1), el("span", "", item.title),
+          paired && el("span", "basis-marks",
+            item.supports.includes(game.candidate) && el("i", "main", "主"),
+            item.supports.includes(game.slots.other) && el("i", "other", "兼"))],
       }, item.id);
     })),
-    goal && game.candidate && el("p", "ready-line", seal("check"), "「" + game.candidate + "」の根拠を" + game.evidence.length + "個選択中"));
+    paired && (!goal || !game.slots.other || !game.candidate) && el("p", "pair-hint", "主・兼の印は選んだ証と所見の重なりです。"),
+    goal && game.candidate && (!paired || game.slots.other) &&
+      (game.linked ? el("p", "ready-line", seal("check"), paired ? "主証と兼証の根拠がそろいました" : "「" + game.candidate + "」の根拠を" + game.evidence.length + "個選択中")
+        : el("p", "pair-hint missing-link", "片方の根拠が不足しています。このままでは証立ては最大30点です。")));
 }
