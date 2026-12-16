@@ -27,6 +27,10 @@ const extraStudyContext: Readonly<Record<string, string>> = {
   "chemotherapy-peripheral-neuropathy": "八風の一部のみを使用",
 };
 
+export function hasExtraPointResearch(code: string) {
+  return ATLAS_STUDIES.some(study => (extraStudyIds[code] ?? []).includes(study.id));
+}
+
 export function AcupointTraditionalUses({ code }: { code: string }) {
   const traditional = TRADITIONAL_POINT_USES[code];
   if (!traditional) return null;

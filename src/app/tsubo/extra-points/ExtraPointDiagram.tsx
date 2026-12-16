@@ -4,6 +4,8 @@ import { AtlasPenSurface } from "@/components/tsubo/AtlasPenArt";
 import { faceLandmarks } from "@/data/tsubo/atlas/expanded/head";
 import { getExtraPointFigure, type ExtraPoint } from "@/data/tsubo/extraPoints";
 import styles from "./extra-points.module.css";
+import ExtraPointFigureGuide from "./ExtraPointFigureGuide";
+import { ExtraPointLandmarkLegend, getExtraPointLandmarks, LandmarkKeys, LandmarkLeaders } from "./ExtraPointLandmarkLabels";
 
 type Position = readonly [number, number];
 
@@ -35,11 +37,14 @@ export default function ExtraPointDiagram({ point, decorative = false, annotated
   const figure = getExtraPointFigure(point.code);
   if (figure) {
     const dense = figure.marks.length > 12;
-    return (
+    const cues = annotated && !decorative ? getExtraPointLandmarks(point.code) : undefined;
+    const legend = cues && <ExtraPointLandmarkLegend cues={cues} />;
+    const plate = (
       <svg className={styles.diagram} viewBox="0 0 292 242" role={decorative ? undefined : "img"}
         aria-label={decorative ? undefined : point.figureDescription} aria-hidden={decorative || undefined} focusable="false">
         <path className={styles.faceOutline} d={figure.outline} />
         <path className={styles.faceDetails} d={figure.details} />
+        {cues && <LandmarkLeaders cues={cues} />}
         {figure.anchors?.map(([x, y]) => <circle key={`anchor-${x}-${y}`} className={styles.landmarkMark} cx={x} cy={y} r="3" />)}
         {figure.marks.map(([x, y]) => (
           <g key={`${x}-${y}`}>
@@ -47,9 +52,15 @@ export default function ExtraPointDiagram({ point, decorative = false, annotated
             <circle data-extra-point-marker="" className={styles.pointMark} cx={x} cy={y} r={dense ? 2.5 : 4.2} />
           </g>
         ))}
+        {cues && <LandmarkKeys cues={cues} />}
         {annotated && <g className={styles.labels}><text x="146" y="234" textAnchor="middle">{point.name}</text></g>}
       </svg>
     );
+    const code = point.code;
+    if (annotated && !decorative && (code === "EX-HN1" || code === "EX-B2" || code === "EX-LE5")) {
+      return <ExtraPointFigureGuide code={code} legend={legend}>{plate}</ExtraPointFigureGuide>;
+    }
+    return <>{plate}{legend}</>;
   }
   if (point.slug !== "yintang" && point.slug !== "taiyang") return null;
   const frontal = point.slug === "yintang";

@@ -4,7 +4,7 @@ import limbFigures from "./whoExtraLimbFigures.json";
 
 export const EXTRA_POINTS_PATH = "/tsubo/extra-points";
 export const EXTRA_POINTS_REVISED_AT = "2026-12-16";
-export const EXTRA_POINTS_WHO_NOMENCLATURE = "https://apps.who.int/iris/bitstream/handle/10665/40001/9241544171_eng.pdf";
+export const EXTRA_POINTS_WHO_NOMENCLATURE = "https://iris.who.int/bitstreams/3db35063-e694-463e-a8df-29c68b50a1e7/download";
 export const EXTRA_POINTS_CHINA_STANDARD_GUIDE = "https://www.samr.gov.cn/bzjss/bzjd/art/2022/art_18cda25e449d4613a57c587d4f7b14ea.html";
 
 const whoNomenclature = {

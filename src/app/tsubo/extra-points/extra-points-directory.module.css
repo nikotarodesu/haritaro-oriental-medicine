@@ -1,0 +1,96 @@
+.directory { display: grid; gap: .875rem; min-inline-size: 0; }
+
+.search { min-inline-size: 0; }
+.searchHeading {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: .125rem .75rem;
+  margin-block-end: .3rem;
+}
+.searchHeading label { color: var(--atlas-ink); font-weight: 700; }
+.count { color: var(--atlas-muted); font-size: .875rem; font-variant-numeric: tabular-nums; }
+
+.searchField {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: .375rem;
+}
+.searchIcon {
+  position: absolute;
+  inset-block-start: 50%;
+  inset-inline-start: .75rem;
+  color: var(--atlas-accent);
+  transform: translateY(-50%);
+  pointer-events: none;
+}
+.searchInput, .clear {
+  min-block-size: 2.75rem;
+  border: 1px solid var(--atlas-line);
+  border-radius: var(--radius-control);
+  background: var(--atlas-paper);
+  color: var(--atlas-ink);
+}
+.searchInput {
+  box-sizing: border-box;
+  inline-size: 100%;
+  min-inline-size: 0;
+  padding: .4rem .625rem .4rem 2.375rem;
+  font: inherit;
+  font-size: max(1rem, 16px);
+}
+.searchInput::placeholder { color: var(--atlas-muted); opacity: 1; }
+.searchInput::-webkit-search-cancel-button { appearance: none; }
+.clear {
+  padding: .4rem .7rem;
+  color: var(--atlas-accent);
+  font-size: .875rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+.clear:hover { background: var(--atlas-soft); }
+.directory .regionNav { margin: 0; }
+
+.results { display: grid; gap: clamp(1.25rem, 3.5vw, 2rem); min-inline-size: 0; }
+.cards { display: grid; gap: 0 1.25rem; }
+.cards > li { min-inline-size: 0; }
+.pointCard {
+  display: grid;
+  grid-template-columns: clamp(3.25rem, 11vw, 4rem) minmax(0, 1fr) auto;
+  align-items: center;
+  gap: .625rem;
+  block-size: 100%;
+  padding-block: .625rem;
+  border-block-start: 1px solid var(--atlas-line);
+}
+.pointCard:hover { border-color: var(--atlas-accent); }
+.pointCard:hover h3 { text-decoration: underline; text-underline-offset: .2em; }
+.thumbnail {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 1;
+  min-inline-size: 0;
+  border-radius: var(--radius-control);
+  background: var(--extra-figure);
+}
+.thumbnail svg { display: block; inline-size: 100%; block-size: 100%; }
+.cardCopy { display: grid; gap: .2rem; min-inline-size: 0; }
+.cardCopy h3 {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  column-gap: .5em;
+  font-size: 1.125rem;
+  font-weight: 700;
+  line-height: 1.4;
+}
+.cardCopy small { color: var(--atlas-muted); font-size: .875rem; font-weight: 500; }
+.cardCopy p, .empty { color: var(--atlas-muted); font-size: .875rem; line-height: 1.55; }
+.cardCopy p { overflow-wrap: anywhere; }
+.cardArrow { color: var(--atlas-accent); }
+
+@media (min-width: 640px) {
+  .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}

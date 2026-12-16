@@ -1,0 +1,13 @@
+.edition { max-width: 49em; font-size: .9375rem; line-height: 1.65; }
+.edition :global(.atlas-source-link) { display: inline; }
+.figureCaution {
+  border-inline-start: 3px solid #a25b35;
+  padding: .5rem .7rem;
+  margin: 0;
+  background: var(--bg-card);
+  font-size: .9375rem;
+  line-height: 1.65;
+}
+.figureCaution strong { color: var(--text-primary); }
+.source { display: inline-flex; align-items: center; gap: .35rem; width: fit-content; min-height: 44px; }
+.referenceDisclosure > section { margin-block-start: .8rem; }

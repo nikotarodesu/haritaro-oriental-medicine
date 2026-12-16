@@ -1,11 +1,13 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowRight, ArrowUp } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import PageBreadcrumb from "@/components/design/PageBreadcrumb";
 import { collectionPageJsonLd, pageSocialMetadata, seriesPageTitle } from "@/config/seo";
 import { EXTRA_POINTS, EXTRA_POINTS_PATH, EXTRA_POINTS_REVISED_AT, EXTRA_POINTS_WHO_NOMENCLATURE, EXTRA_POINTS_CHINA_STANDARD_GUIDE } from "@/data/tsubo/extraPoints";
 import { KEY_POINT_TYPES_GUIDE } from "@/data/tsubo/keyPointTypes";
 import ExtraPointDiagram from "./ExtraPointDiagram";
+import ExtraPointsDirectory from "./ExtraPointsDirectory";
+import directory from "./extra-points-directory.module.css";
 import styles from "./extra-points.module.css";
 
 const title = "奇穴の図鑑";
@@ -46,12 +48,31 @@ export default function ExtraPointsIndex() {
       <header className={styles.header}>
         <PageBreadcrumb items={[{ href: "/tsubo", name: "はり太郎のツボ図鑑" }, { href: EXTRA_POINTS_PATH, name: title }]} />
         <h1>{title}</h1>
-        <p>奇穴（きけつ）は、標準361経穴とは別に扱うツボです。WHOの名称案にある全{EXTRA_POINTS.length}項目を、部位から探せます。</p>
-        <nav id="extra-points-heading" tabIndex={-1} aria-label="奇穴を部位から探す" className={`atlas-target ${styles.regionNav}`}>
-          {regions.map(({ id, label, points }) => (
-            <a key={id} href={`#${id}`}>{label}<small>{points.length}項目</small></a>
-          ))}
-        </nav>
+        <p>奇穴（きけつ）は、標準361経穴とは別に扱うツボです。WHOの名称案にある全{EXTRA_POINTS.length}項目を、名前や部位から探せます。</p>
+      </header>
+      <ExtraPointsDirectory regions={regions.map(({ id, label, points }) => ({
+        id,
+        label,
+        entries: points.map(point => {
+          const codes = [point.code, ...point.alternateCodes];
+          return {
+            slug: point.slug,
+            terms: [point.name, point.kana, point.pinyin, ...codes, ...(point.aliases ?? [])],
+            codes,
+            card: (
+              <Link href={point.href} prefetch={false} className={directory.pointCard}>
+                <div className={directory.thumbnail}><ExtraPointDiagram point={point} decorative /></div>
+                <div className={directory.cardCopy}>
+                  <span className={styles.code}>{point.code}</span>
+                  <h3>{point.name}<small>{point.kana}</small></h3>
+                  <p>{point.position}</p>
+                </div>
+                <ArrowRight className={directory.cardArrow} size={16} aria-hidden="true" />
+              </Link>
+            ),
+          };
+        }),
+      }))} scope={(
         <details className={`atlas-disclosure ${styles.scope}`}>
           <summary>収録範囲と出典</summary>
           <p><a className="atlas-source-link" href={EXTRA_POINTS_WHO_NOMENCLATURE + "#page=20"}>WHOの国際鍼灸名称案（1991年、3.5節）</a>が選んだ48項目を収録しています。たとえば四神聡は頭頂の4か所をまとめて1項目と数えます。歴史上の奇穴をすべて数えたものではありません。</p>
@@ -59,30 +80,7 @@ export default function ExtraPointsIndex() {
           <p><a className="atlas-source-link" href={EXTRA_POINTS_CHINA_STANDARD_GUIDE}>中国の国家規格 GB/T 40997—2021</a>は、常用の経外奇穴を51項目選んでいます。たとえば印堂は、WHOの名称案では奇穴（EX-HN3）、中国の別規格では督脈（GV24+）です。金津と玉液はWHOの案では別項目、中国国家規格では一項にまとめています。</p>
           <Link href={KEY_POINT_TYPES_GUIDE} className="atlas-text-action">標準経穴とツボの分類を読む<ArrowRight size={16} aria-hidden="true" /></Link>
         </details>
-      </header>
-      {regions.map(({ id, label, points }) => (
-        <section key={id} id={id} tabIndex={-1} className={`atlas-target ${styles.region}`} aria-labelledby={`${id}-heading`}>
-          <div className={styles.regionHeading}>
-            <h2 id={`${id}-heading`} className={styles.sectionTitle}>{label}の奇穴</h2>
-            <a className="atlas-text-action" href="#extra-points-heading">部位一覧へ<ArrowUp size={15} aria-hidden="true" /></a>
-          </div>
-          <ul className={styles.cards}>
-            {points.map(point => (
-              <li key={point.slug}>
-                <Link href={point.href} prefetch={false} className={styles.pointCard}>
-                  <div className={styles.thumbnail}><ExtraPointDiagram point={point} decorative /></div>
-                  <div className={styles.cardCopy}>
-                    <span className={styles.code}>{point.code}</span>
-                    <h3>{point.name}<small>{point.kana}</small></h3>
-                    <p>{point.position}</p>
-                  </div>
-                  <ArrowRight className={styles.cardArrow} size={17} aria-hidden="true" />
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </section>
-      ))}
+      )} />
       <Link className="atlas-text-action" href="/tsubo">361経穴の図鑑へ<ArrowRight size={16} aria-hidden="true" /></Link>
     </div>
   );
