@@ -26,8 +26,8 @@ export default function ResearchFlowAnimation({ flow }: { flow: ResearchFlow }) 
       >
         <title id="rf-svg-title">試験の流れ</title>
         <desc id="rf-svg-desc">
-          {`${flow.population}を${flow.splitLabel}、${flow.groups.map((group) => group.name).join("と")}に分け、` +
-            `${flow.schedule}の治療を行い、${flow.measurePoints.join("、")}に${flow.measureLabel}試験の流れを、順に枠が灯るアニメーションで示します。`}
+          {`${flow.population}。${flow.splitLabel}。${flow.groups.map((group) => `${group.name}（${group.detail}）`).join("、")}。` +
+            `${flow.schedule}。${flow.measurePoints.join("、")}に${flow.measureLabel}。`}
         </desc>
 
         {/* 1: 対象 */}
