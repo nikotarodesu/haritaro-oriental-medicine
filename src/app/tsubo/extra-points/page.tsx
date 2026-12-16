@@ -10,6 +10,11 @@ import ExtraPointsDirectory from "./ExtraPointsDirectory";
 import directory from "./extra-points-directory.module.css";
 import styles from "./extra-points.module.css";
 
+// Cross-standard search only: keep the WHO card label and classification intact.
+const regionalSearchTerms: Record<string, readonly string[]> = {
+  "EX-LE3": ["百虫窩", "百蟲窩", "ひゃくちゅうか"],
+};
+
 const title = "奇穴の図鑑";
 const pageTitle = seriesPageTitle(`奇穴の図鑑｜WHO名称案の${EXTRA_POINTS.length}項目を部位から探す`, "dictionary");
 const description = `印堂・太陽・四神聡・内膝眼など、WHOの名称案（1991年）にある奇穴${EXTRA_POINTS.length}項目の一覧です。頭・首から脚・足まで、部位ごとに読み方、EXコード、位置図と目印を確認できます。`;
@@ -57,7 +62,7 @@ export default function ExtraPointsIndex() {
           const codes = [point.code, ...point.alternateCodes];
           return {
             slug: point.slug,
-            terms: [point.name, point.kana, point.pinyin, ...codes, ...(point.aliases ?? [])],
+            terms: [point.name, point.kana, point.pinyin, ...codes, ...(point.aliases ?? []), ...(regionalSearchTerms[point.code] ?? [])],
             codes,
             card: (
               <Link href={point.href} prefetch={false} className={directory.pointCard}>
