@@ -1531,8 +1531,8 @@ export const ACUPOINTS_MASTER: AcupointMaster[] = [
     "meridianOrder": 17,
     "bodyPart": "胸・腹",
     "bodyRegionDetail": "胸・腹・胃経部",
-    "locationSimple": "乳中（ST17）は、前胸部、第4肋間、乳頭中央。",
-    "locationDetail": "前胸部、第4肋間、乳頭中央。",
+    "locationSimple": "乳中（ST17）は乳頭の中央です。男性では第4肋間の高さが目安です。",
+    "locationDetail": "前胸部、乳頭中央。男性では第4肋間の高さが目安。",
     "locationSource": "WHO Standard Acupuncture Point Locations in the Western Pacific Region",
     "indications": [
       "胃経の走行部に関する疼痛・腫脹・運動制限（経絡の走行部に共通する学習分類）",
@@ -5746,7 +5746,7 @@ export const ACUPOINTS_MASTER: AcupointMaster[] = [
     "meridianOrder": 55,
     "bodyPart": "足・脚",
     "bodyRegionDetail": "足・脚・膀胱経部",
-    "locationSimple": "ひざ裏のしわから下へ2寸、ふくらはぎの二つの筋肉の間。",
+    "locationSimple": "ひざ裏のしわから下へ2寸、腓腹筋の内側頭と外側頭の間。",
     "locationDetail": "下腿後面、委中と承山を結ぶ線上、委中の下方2寸。",
     "locationSource": "WHO Standard Acupuncture Point Locations in the Western Pacific Region",
     "indications": [
@@ -5777,7 +5777,7 @@ export const ACUPOINTS_MASTER: AcupointMaster[] = [
     "meridianOrder": 56,
     "bodyPart": "足・脚",
     "bodyRegionDetail": "足・脚・膀胱経部",
-    "locationSimple": "ひざ裏のしわから下へ5寸、ふくらはぎの二つの筋肉の間。",
+    "locationSimple": "ひざ裏のしわから下へ5寸、腓腹筋の二つの筋腹の間。",
     "locationDetail": "下腿後面、腓腹筋の2つの筋腹の間、委中の下方5寸。",
     "locationSource": "WHO Standard Acupuncture Point Locations in the Western Pacific Region",
     "indications": [
@@ -5808,7 +5808,7 @@ export const ACUPOINTS_MASTER: AcupointMaster[] = [
     "meridianOrder": 57,
     "bodyPart": "足・脚",
     "bodyRegionDetail": "足・脚・膀胱経部",
-    "locationSimple": "ふくらはぎの二つの筋肉がアキレス腱に移るくぼみ。",
+    "locationSimple": "腓腹筋の二つのふくらみがアキレス腱につながるところ。",
     "locationDetail": "下腿後面、腓腹筋の筋腹と腱の移行部の陥凹部。",
     "locationSource": "WHO Standard Acupuncture Point Locations in the Western Pacific Region",
     "indications": [
@@ -10538,7 +10538,7 @@ export const ACUPOINTS_MASTER: AcupointMaster[] = [
     "meridianOrder": 20,
     "bodyPart": "頭部・顔面",
     "bodyRegionDetail": "頭部・顔面・督脈部",
-    "locationSimple": "左右の耳の穴を結んだ線と、顔の真ん中の縦線が頭頂部で交わる、わずかなくぼみ。",
+    "locationSimple": "頭の正中線上で、額の生え際から頭頂に向かって5寸。",
     "locationDetail": "頭頂部の正中線上、前髪際から上方5寸。",
     "locationSource": "WHO Standard Acupuncture Point Locations in the Western Pacific Region",
     "indications": [

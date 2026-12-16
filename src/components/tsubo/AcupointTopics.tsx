@@ -30,7 +30,7 @@ export function AcupointAnatomyDetails({ children, kind }: { children: ReactNode
       className={`atlas-target atlas-disclosure ${styles.locationDetails}`}
       data-anatomy-kind={kind}
       analytics={kind ? { kind } : undefined}
-      summary={<h3 id="acupoint-anatomy-title">断面図</h3>}
+      summary={<h3 id="acupoint-anatomy-title">{kind === "regional" ? "断面図（部位の例）" : "断面図"}</h3>}
     >
       <div id="acupoint-anatomy-diagram" className={`atlas-target ${styles.locationContent}`}>{children}</div>
     </HashTargetDetails>

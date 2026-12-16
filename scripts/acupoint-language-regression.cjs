@@ -15,6 +15,7 @@ const { CHARACTER_MEANINGS } = load('src/data/tsubo/names/characterMeanings');
 const { getAcupointNameCharacter, acupointNameIndexHref, NAME_INDEX_EXAMPLES } = load('src/data/tsubo/names/characterIndex');
 const { NEARBY_COMPARISONS, findNearbyComparison, getNearbyComparisons, comparisonSize, comparisonTransforms } = load('src/data/tsubo/atlas/nearbyComparisons');
 const { ATLAS_COMPARISON_GUIDES, getAtlasComparisonGuide } = load('src/data/tsubo/atlas/nearbyComparisonGuides');
+const { nearbyPracticeReview } = load('src/data/tsubo/atlas/practiceReviews');
 const { WHO_ATLAS_PDF, whoAtlasPages } = load('src/data/tsubo/atlas/whoAtlasPages');
 const { ATLAS_POINT_MARKERS, shinEndpoints, volarForearmGeometry } = load('src/data/tsubo/atlas/markers');
 const { getAcupointStudies, getClassicalCombinations } = load('src/data/tsubo/atlas/evidence');
@@ -161,6 +162,20 @@ for (const guide of ATLAS_COMPARISON_GUIDES) {
   assert.equal(findNearbyComparison(codes)?.id, guide.id, `${guide.id}: all selected points in any order use the dedicated figure`);
   assert.equal(findNearbyComparison(codes.slice(1))?.id === guide.id, false, `${guide.id}: a partial selection has no unrelated point markers`);
   assert.equal(findNearbyComparison([...codes, codes[0]]), undefined, `${guide.id}: the comparison must be an exact match`);
+}
+for (const [id, slug, codes, cue, correct] of [
+  ['ear', 'te21-si19-gb2', ['te21', 'si19', 'gb2'], /上が耳門、中央が聴宮、下が聴会/, 'si19'],
+  ['ankle', 'ki3-ki6-lr4', ['ki3', 'ki6', 'lr4'], /後ろが太谿、1寸下が照海、前が中封/, 'ki6'],
+  ['shoulder', 'li15-te14', ['li15', 'te14'], /胸側のくぼみが肩髃、背中側が肩髎/, 'te14'],
+]) {
+  const guide = getAtlasComparisonGuide(id);
+  const group = getNearbyComparisons(codes[0]).find(entry => entry.id === id);
+  assert.equal(guide.href, `/tsubo/compare/${slug}`);
+  assert.match(guide.cardSummary, cue);
+  assert.deepEqual(Array.from(group.points, ({ code }) => code), codes);
+  assert.equal(group.question.answerCode, correct);
+  assert(guide.practice, `${id}: includes a one-question exercise`);
+  assert(nearbyPracticeReview(group).href.startsWith(`/tsubo/${codes[0]}#`));
 }
 const { wristY, elbowY, units } = volarForearmGeometry;
 for (const [index, point] of forearm.points.entries()) {
@@ -448,7 +463,8 @@ function checkBuiltPointPages(buildDir) {
       assert.doesNotMatch(appendix.markup, /ツボを探すときの補足|位置図の補足/, `${route}: location notes have distinct headings`);
     }
     assert(!anatomy.markup.includes('aria-label="位置の距離を示す図"'), `${route}: surface measurements are grouped with the position sources`);
-    assert.match(anatomy.markup, /<summary><h3 id="acupoint-anatomy-title">断面図<\/h3><\/summary>/, `${route}: anatomy disclosure has a short label`);
+    const anatomyLabel = anatomy.opening.includes('data-anatomy-kind="regional"') ? '断面図（部位の例）' : '断面図';
+    assert(anatomy.markup.includes(`<summary><h3 id="acupoint-anatomy-title">${anatomyLabel}</h3></summary>`), `${route}: anatomy disclosure distinguishes regional examples`);
     assert(anatomy.markup.includes('id="acupoint-anatomy-diagram"'), `${route}: original anatomy anchor opens the separate anatomy row`);
     assert(!lectureHref.test(location) && !caseHref.test(location), `${route}: study links do not interrupt the location chapter`);
     if (hasTraditional) {
@@ -675,6 +691,17 @@ function checkBuiltComparisonGuides(buildDir) {
     for (const { code } of comparison.points.concat((comparison.referenceCodes ?? []).map(code => ({ code })))) {
       assert(content.includes(`href="${WHO_ATLAS_PDF}#page=${whoAtlasPages[code]}"`), `${code}: exact WHO source retained`);
     }
+    if (guide.practice) {
+      const [practicePath, target] = nearbyPracticeReview(comparison).href.split('#');
+      assert(content.includes(`href="${practicePath}#${target}"`), `${guide.id}: links directly to the existing one-question exercise`);
+      const practiceHtml = fs.readFileSync(path.join(buildDir, 'server', 'app', `${practicePath.slice(1)}.html`), 'utf8');
+      assert(practiceHtml.includes(`id="${target}"`), `${guide.id}: exercise fragment has a real target`);
+    }
+    if (guide.referenceCode) {
+      assert(content.includes(`href="/tsubo/${guide.referenceCode}#acupoint-location"`), `${guide.id}: points to a nearby but different landmark`);
+      assert(content.includes(`href="${WHO_ATLAS_PDF}#page=${whoAtlasPages[guide.referenceCode]}"`), `${guide.id}: includes the exact WHO source for the separate landmark`);
+    }
+    assert(content.replaceAll("<!-- -->", "").includes(`この${comparison.points.length}穴の注意点・経絡を比べる`), `${guide.id}: the linked comparison has the right number of points`);
     const parameters = new URLSearchParams(comparison.points.map(({ code }, index) => [['a', 'b', 'c'][index], code]));
     assert(content.includes(`href="/tsubo/compare?${parameters.toString().replaceAll('&', '&amp;')}&amp;section=facts#tsubo-compare-facts-title"`), `${guide.id}: free comparison preserves the selected points`);
     for (const related of ATLAS_COMPARISON_GUIDES) {

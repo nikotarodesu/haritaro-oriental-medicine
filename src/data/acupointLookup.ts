@@ -1258,21 +1258,21 @@ export const ACUPOINT_LOOKUP = [
     "name": "合陽",
     "code": "BL55",
     "meridianShort": "膀胱経",
-    "locationSimple": "ひざ裏のしわから下へ2寸、ふくらはぎの二つの筋肉の間。寸は体の区間を等分した位置の目安です。"
+    "locationSimple": "ひざ裏のしわから下へ2寸、腓腹筋の内側頭と外側頭の間。寸は体の区間を等分した位置の目安です。"
   },
   {
     "id": "bl56",
     "name": "承筋",
     "code": "BL56",
     "meridianShort": "膀胱経",
-    "locationSimple": "ひざ裏のしわから下へ5寸、ふくらはぎの二つの筋肉の間。寸は体の区間を等分した位置の目安です。"
+    "locationSimple": "ひざ裏のしわから下へ5寸、腓腹筋の二つの筋腹の間。寸は体の区間を等分した位置の目安です。"
   },
   {
     "id": "bl57",
     "name": "承山",
     "code": "BL57",
     "meridianShort": "膀胱経",
-    "locationSimple": "ふくらはぎの二つの筋肉がアキレス腱に移るくぼみ。"
+    "locationSimple": "腓腹筋の二つのふくらみがアキレス腱につながるところ。"
   },
   {
     "id": "bl58",
@@ -1545,7 +1545,7 @@ export const ACUPOINT_LOOKUP = [
     "name": "天泉",
     "code": "PC2",
     "meridianShort": "心包経",
-    "locationSimple": "わきの前のしわからひじへ2寸で、力こぶをつくる二つの筋の間。寸は体の区間を等分した位置の目安です。"
+    "locationSimple": "わきの前のしわからひじへ2寸、上腕二頭筋の長頭と短頭の間。寸は体の区間を等分した位置の目安です。"
   },
   {
     "id": "pc3",

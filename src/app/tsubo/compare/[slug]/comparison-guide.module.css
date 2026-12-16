@@ -21,6 +21,8 @@
   gap: .375rem;
 }
 
+.points[data-point-count="2"] { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+
 .points li {
   min-width: 0;
   padding-inline: clamp(.375rem, 1.8vw, .75rem);

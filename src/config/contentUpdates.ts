@@ -422,6 +422,8 @@ export const PAGE_REVISIONS: Record<string, string> = {
   '/clinical': '2026-12-16',
   // 2026-12-16: 臨床シミュレーション（学習ゲーム）を /clinical/simulation に新設。
   '/clinical/simulation': '2026-12-16',
+  // 位置と注意事項の整合・比較導線・研究の役割表示を改訂。専門家による一括監修日ではない。
+  ...Object.fromEntries(ACUPOINTS_MASTER.map(point => [`/tsubo/${point.codeLower}`, '2026-12-16'])),
   '/learn/lectures/meridians-and-points': '2026-12-11',
   // 研究一覧、個別の構造化データ、サイトマップで同じ記事の更新日を使う。
   '/research': RESEARCH_ARTICLES.reduce((latest, article) => {

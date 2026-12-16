@@ -59,7 +59,11 @@ export default function AcupointAtlasArticle({ point, article, marker, meridianP
   const summaryLocation = article.locationSummary ?? point.locationSimple;
   const lead = atlasLocationWithoutUnitNote(point.locationSimple);
   const additionalLocation = summaryLocation.startsWith(lead) ? summaryLocation.slice(lead.length).trim() : summaryLocation;
-  const quickPress = article.selfCare[0] ?? ATLAS_SELF_CARE[point.codeLower]?.[0]?.instructions;
+  const citedSelfCare = ATLAS_SELF_CARE[point.codeLower];
+  const quickCare = article.selfCare[0] ?? citedSelfCare?.[0]?.instructions;
+  const quickWarning = pointWarning ?? article.cautions[0];
+  const otherCautions = Array.from(new Set([...article.cautions, ...article.selfCare]))
+    .filter(text => text !== quickCare && text !== quickWarning && text !== symptomWarning);
   const isMidline = point.meridianId === "governor-vessel" || point.meridianId === "conception-vessel";
   const hasPairs = hasPointPairs(point);
   const hasSymptomTiles = Boolean(TRADITIONAL_POINT_USES[point.codeLower]);
@@ -78,16 +82,16 @@ export default function AcupointAtlasArticle({ point, article, marker, meridianP
               <dd>{additionalLocation}</dd>
             </div>
           )}
-          {(pointWarning || article.cautions[0]) && (
+          {quickWarning && (
             <div className="point-warning">
               <dt>注意</dt>
-              <dd>{pointWarning ?? article.cautions[0]}</dd>
+              <dd>{quickWarning}</dd>
             </div>
           )}
-          {quickPress && (
+          {quickCare && (
             <div>
-              <dt>自分で押すとき</dt>
-              <dd>{quickPress}</dd>
+              <dt>{article.visualOnly ? "図での確認" : citedSelfCare?.length && !article.selfCare[0] ? "自分で押すとき" : "位置の確かめ方"}</dt>
+              <dd>{quickCare}</dd>
             </div>
           )}
         </dl>
@@ -137,12 +141,11 @@ export default function AcupointAtlasArticle({ point, article, marker, meridianP
           {symptomWarning && <p>{symptomWarning}</p>}
           {pointWarning && <p>{pointWarning}</p>}
         </>}>
-          <Paragraphs paragraphs={article.cautions} />
-          {article.selfCare.length > 0 && <Paragraphs paragraphs={article.selfCare} />}
+          {otherCautions.length > 0 && <Paragraphs paragraphs={otherCautions} />}
         </AcupointCautions>
         <AcupointSelfCare code={point.codeLower} />
         {!hasTraditional && <AcupointGuideNotes code={point.codeLower} variant="tradition" />}
-        {!ATLAS_SELF_CARE[point.codeLower]?.length && <AcupointSelfPress code={point.codeLower} />}
+        {!article.visualOnly && !citedSelfCare?.length && <AcupointSelfPress code={point.codeLower} />}
         <AcupointResearch point={point} anchorId={hasTraditional ? "acupoint-study-overview" : undefined}
           context={researchNotes && { title: "出典に挙げた研究", paragraphs: researchNotes }} />
       </AcupointCareAndResearch>

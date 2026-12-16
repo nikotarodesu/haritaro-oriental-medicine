@@ -1,3 +1,4 @@
+import { getPointContrast } from "@/data/tsubo/atlas/pointContrasts";
 import Link from "next/link";
 import { comparisonSelectionHref } from "@/app/tsubo/compare/selection";
 import { getAcupointByCode } from "@/data/tsubo";
@@ -16,7 +17,8 @@ export default function AcupointLocationComparison({ point, related, byName = fa
     if (!other) return [];
     const relation = text?.trim() ?? "";
     const location = includeLocation || !relation ? atlasLocationWithoutUnitNote(other.locationSimple) : "";
-    return [{ other, description: relation + location }];
+    const contrast = byName ? undefined : getPointContrast(point.codeLower, other.codeLower);
+    return [{ other, description: contrast ?? relation + location }];
   });
   if (!entries.length && !children) return null;
   const Heading = byName ? "h4" : "h3";

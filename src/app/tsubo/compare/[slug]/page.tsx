@@ -8,7 +8,8 @@ import { SERIES } from "@/config/series";
 import { pageSocialMetadata, seriesPageTitle, SITE_AUTHOR, SITE_ORIGIN } from "@/config/seo";
 import { getAcupointByCode } from "@/data/tsubo";
 import { NEARBY_COMPARISONS } from "@/data/tsubo/atlas/nearbyComparisons";
-import { ATLAS_COMPARISON_GUIDES, ATLAS_COMPARISON_GUIDES_REVISED_AT } from "@/data/tsubo/atlas/nearbyComparisonGuides";
+import { ATLAS_COMPARISON_GUIDES } from "@/data/tsubo/atlas/nearbyComparisonGuides";
+import { nearbyPracticeReview } from "@/data/tsubo/atlas/practiceReviews";
 import { WHO_ATLAS_PDF, whoAtlasPages } from "@/data/tsubo/atlas/whoAtlasPages";
 import { comparisonSelectionHref } from "../selection";
 import styles from "./comparison-guide.module.css";
@@ -45,10 +46,11 @@ export default async function ComparisonGuidePage({ params }: Props) {
     const point = getAcupointByCode(code);
     return point ? [{ code, name: point.name, codeLabel: point.code }] : [];
   });
-  const pointNotes: Readonly<Partial<Record<string, string>>> | undefined = guide.pointNotes;
+  const { pointNotes } = guide;
+  const practice = guide.practice ? nearbyPracticeReview(comparison) : undefined;
   const sourcePoints = [
     ...points,
-    ...(comparison.referenceCodes ?? []).flatMap(code => {
+    ...[...(comparison.referenceCodes ?? []), ...(guide.referenceCode ? [guide.referenceCode] : [])].flatMap(code => {
       const point = getAcupointByCode(code);
       return point ? [{ code, name: point.name }] : [];
     }),
@@ -71,7 +73,7 @@ export default async function ComparisonGuidePage({ params }: Props) {
         inLanguage: "ja",
         author: SITE_AUTHOR,
         publisher: { "@id": SITE_ORIGIN + "/#organization" },
-        dateModified: ATLAS_COMPARISON_GUIDES_REVISED_AT,
+        dateModified: guide.revisedAt,
         citation: sources.map(source => ({ "@type": "CreativeWork", ...source })),
       },
       {
@@ -100,7 +102,7 @@ export default async function ComparisonGuidePage({ params }: Props) {
 
       <section aria-labelledby="compared-points">
         <h2 id="compared-points" className="atlas-section-title">詳しい位置図</h2>
-        <ul className={styles.points} role="list">
+        <ul className={styles.points} data-point-count={points.length} role="list">
           {points.map(({ code, codeLabel, name }) => (
             <li key={code}>
               <Link href={`/tsubo/${code}#acupoint-location`} className={styles.pointLink} prefetch={false}>
@@ -116,13 +118,17 @@ export default async function ComparisonGuidePage({ params }: Props) {
         <h2 id="comparison-landmarks" className="atlas-section-title">{guide.landmarkHeading}</h2>
         <p>{guide.landmark}</p>
         {guide.note && <p>{guide.note}</p>}
-        {(guide.id === "forearm" || guide.id === "shin") && <Link href="/tsubo/basics/bone-cun#bone-cun-table" className="atlas-text-action">寸の測り方を見る</Link>}
+        {guide.referenceCode === "gb21" && (
+          <p>肩の上の<Link href="/tsubo/gb21#acupoint-location" className="atlas-text-action" prefetch={false}>肩井（GB21）</Link>は、首の第7頸椎の突起と肩峰の外端を結ぶ線の中点です。肩の外側のくぼみとは別の場所です。</p>
+        )}
+        {(guide.id === "forearm" || guide.id === "shin" || guide.id === "ankle") && <Link href="/tsubo/basics/bone-cun#bone-cun-table" className="atlas-text-action">寸の測り方を見る</Link>}
       </section>
 
       <nav className={styles.related} aria-labelledby="comparison-related">
         <h2 id="comparison-related" className="atlas-section-title">続けて比べる</h2>
         <ul role="list">
-          <li><Link href={`${comparisonSelectionHref(points.map(({ code }) => code))}&section=facts#tsubo-compare-facts-title`} className="atlas-text-action" prefetch={false}>この3穴の注意点・経絡を比べる</Link></li>
+          {practice && <li><Link href={practice.href} className="atlas-text-action" prefetch={false}>図で位置を当てる（1問）</Link></li>}
+          <li><Link href={`${comparisonSelectionHref(points.map(({ code }) => code))}&section=facts#tsubo-compare-facts-title`} className="atlas-text-action" prefetch={false}>この{points.length}穴の注意点・経絡を比べる</Link></li>
           {ATLAS_COMPARISON_GUIDES.filter(({ id }) => id !== guide.id).map(({ href, title }) => (
             <li key={href}><Link href={href} className="atlas-text-action" prefetch={false}>{title}</Link></li>
           ))}

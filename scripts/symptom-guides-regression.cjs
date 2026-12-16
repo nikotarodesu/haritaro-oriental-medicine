@@ -77,7 +77,7 @@ async function main() {
   const { CLINICAL_COMPLAINTS } = load('src/data/clinicalWorkflow');
   const { CLINICAL_CASES } = load('src/data/clinicalCasesData');
   const { ACUPOINTS_MASTER } = load('src/data/tsubo/acupointsMaster');
-  const { ATLAS_STUDIES, getAcupointStudies, getAtlasStudyPoint, getStudyPointRole, getSymptomStudies } = load('src/data/tsubo/atlas/evidence');
+  const { ATLAS_STUDIES, getAcupointStudies, getAcupointStudyPresentation, getAtlasStudyPoint, getStudyPointRole, getSymptomStudies } = load('src/data/tsubo/atlas/evidence');
   const { SUPPLEMENTAL_ATLAS_STUDIES } = load('src/data/tsubo/atlas/supplementalClinicalStudies');
   const { SCITE_FOLLOWUP_ATLAS_STUDIES, SCITE_SYMPTOM_ATLAS_STUDIES } = load('src/data/tsubo/atlas/sciteFollowupStudies');
   const { RARE_POINT_REHAB_STUDIES } = load('src/data/tsubo/atlas/rarePointRehabStudies');
@@ -92,6 +92,32 @@ async function main() {
   assert.equal((featuredStudies.match(/class="atlas-study-card /g) ?? []).length, 3);
   assert.equal((remainingStudies.match(/class="atlas-study-card /g) ?? []).length, getAcupointStudies('li4').length - 3);
   for (const { id } of getAcupointStudies('li4')) assert(heguResearch.includes(`id="${id}"`), id + ' still has a fragment target');
+  for (const { codeLower: code } of ACUPOINTS_MASTER) {
+    const existing = getAcupointStudies(code);
+    const { studies } = getAcupointStudyPresentation(code);
+    assert.deepEqual(studies.map(study => study.id).sort(), existing.map(study => study.id).sort(), `${code}: no studies or anchors lost when reordering`);
+    const rank = study => {
+      const role = getStudyPointRole(study, code);
+      return role === 'main' ? (study.kind === 'point' ? 0 : 1) : role === 'additional' ? 2 : 3;
+    };
+    const ranks = Array.from(studies, rank);
+    assert.deepEqual(ranks, [...ranks].sort((a, b) => a - b), `${code}: direct uses precede candidates and comparisons`);
+  }
+  const renderResearch = code => renderToStaticMarkup(React.createElement(AcupointResearch, { point: getAcupointDetail(code) }));
+  const comparisonOnly = renderResearch('lu3');
+  assert.match(comparisonOnly, /研究（2件）｜比較群のみ/);
+  assert.match(comparisonOnly, /このツボ自体の効果を示す結果ではありません/);
+  assert.match(heguResearch, /複数穴の研究あり/);
+  assert.match(renderResearch('lu8'), /追加・共通配穴/);
+  assert.match(renderResearch('ki10'), /追加配穴・比較群/);
+  const eyeResearch = renderResearch('bl1');
+  const dryEye = eyeResearch.match(/id="bl1-moderate-severe-dry-eye"[\s\S]*?<\/article>/)?.[0] ?? '';
+  assert.match(eyeResearch, /単穴の比較あり/);
+  assert.equal(eyeResearch.match(/class="atlas-study-card[^>]+id="([^"]+)"/)?.[1], 'bl1-moderate-severe-dry-eye');
+  assert.match(dryEye, /5\.23 mm.*NRS[\s\S]*?32週時点.*5例/);
+  const breech = renderResearch('bl67').match(/id="bl67-breech"[\s\S]*?<\/article>/)?.[0] ?? '';
+  assert.match(breech, /13試験・2,181人.*7試験・1,152人/);
+  assert.match(renderResearch('st17'), /研究の掲載状況[\s\S]*?このページでは未掲載です/);
   const { VERIFIED_PAPERS } = load('src/data/references/papersData');
   const ResearchReferences = load('src/components/symptoms/SymptomResearchReferences').default;
   const helpers = load('src/utils/symptomGuides');

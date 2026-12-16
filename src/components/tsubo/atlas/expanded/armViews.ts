@@ -36,7 +36,7 @@ export const armViews = {
     features: {
       axillary: f("わきの前のしわ", 154, 75, "M134 78Q149 78 148 101", "guide"),
       biceps: f("力こぶの筋肉", 123, 158, biceps, "soft"),
-      bicepsHeads: f("力こぶを作る／2つの筋の境", 109, 140, `${biceps} M122 84Q127 117 122 150L116 183`, "soft"),
+      bicepsHeads: f("上腕二頭筋の／長頭と短頭の間", 109, 140, `${biceps} M122 84Q127 117 122 150L116 183`, "soft"),
       axillaryArtery: f("わきを通る動脈", 156, 118, "M152 66Q155 82 149 93Q141 109 138 132", "soft"),
       upperBone: f("上腕の骨", 94, 71, "M109 54Q116 44 129 53L120 215Q128 226 127 237H101Q99 227 107 214Z"),
       elbow: f("ひじのしわ", 130, 251, "M81 237Q111 247 145 237", "guide"),

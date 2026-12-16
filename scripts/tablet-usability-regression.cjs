@@ -539,7 +539,8 @@ async function checkComparisonHeader() {
   const shoulder = await page.render({ searchParams: Promise.resolve({ a: 'te14', b: 'li15' }) });
   const group = nodes(shoulder).find(node => node.props?.sharedDiagram)?.props.sharedDiagram;
   assert.equal(group?.figure.props.comparison.id, 'shoulder', 'The same-region shoulder pair shares one diagram in either selection order');
-  assert.equal(group.guideHref, '/tsubo/li15#acupoint-nearby', 'A comparison without a standalone guide links to the point-specific landmarks');
+  assert.equal(group.guideHref, '/tsubo/compare/li15-te14', 'The shoulder diagram links to the standalone guide');
+
 }
 
 checkComparisonHeader().then(() => {

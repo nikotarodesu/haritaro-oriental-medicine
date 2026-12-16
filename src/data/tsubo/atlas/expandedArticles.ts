@@ -58,9 +58,10 @@ const expandedCatalog = ACUPOINTS_MASTER.filter((point) => expandedPoints[point.
 function makeArticle(point: AcupointMaster): AcupointAtlasArticle {
   const profile = expandedPoints[point.codeLower];
   const view = viewCopy[profile.view];
-  const care = careCopy[view.care];
+  const careType = ["gb22", "gb23", "sp21"].includes(point.codeLower) ? "chest" : view.care;
+  const care = careCopy[careType];
   const careOverride = cautionSites[point.codeLower];
-  const hasHeartCaution = view.care === "chest" || point.meridianId === "heart" || point.meridianId === "pericardium"
+  const hasHeartCaution = careType === "chest" || point.meridianId === "heart" || point.meridianId === "pericardium"
     || ["cv14", "cv15", "bl14", "bl15"].includes(point.codeLower);
   const nameWithCode = `${point.name}（${point.kana}・${point.code}）`;
   const isMidline = point.meridianId === "governor-vessel" || point.meridianId === "conception-vessel";
@@ -69,7 +70,7 @@ function makeArticle(point: AcupointMaster): AcupointAtlasArticle {
   const adjacent = sequenceNeighbors(point, graph);
   const comparison = nearbyInView(point, profile, expandedCatalog);
   const related = [...adjacent, ...(comparison && !adjacent.includes(comparison) ? [comparison] : [])];
-  const symptom = view.symptom;
+  const symptom = careType === view.care ? view.symptom : undefined;
   const whoPage = whoAtlasPages[point.codeLower];
   const alternate = alternateLocations[point.codeLower];
 
@@ -82,8 +83,8 @@ function makeArticle(point: AcupointMaster): AcupointAtlasArticle {
   const meridianStart = Math.max(1, point.meridianOrder - 2);
   const meridianEnd = Math.min(graph.length, meridianStart + 3);
   const symptomWarning = [
-    view.care === "chest" ? heartWarning : care.emergency,
-    view.care !== "chest" && hasHeartCaution ? heartWarning : undefined,
+    careType === "chest" ? heartWarning : care.emergency,
+    careType !== "chest" && hasHeartCaution ? heartWarning : undefined,
   ].filter(Boolean).join(" ") || undefined;
   const pointWarning = point.codeLower === "gb21" ? "妊娠中は肩井への強い刺激を控え、施術については担当の産科へ相談してください。" : undefined;
 
@@ -119,7 +120,12 @@ function makeArticle(point: AcupointMaster): AcupointAtlasArticle {
         scope: `${point.code}の場所と体表の目印。`,
       },
       ...(point.codeLower === "gv27" ? [gv27JapaneseCorrection] : []),
-      ...(view.care === "touch" ? [touchSource] : []),
+      ...(careType === "touch" ? [touchSource] : []),
+      ...(point.codeLower === "gb21" ? [{
+        name: "全日本鍼灸学会『鍼灸安全対策ガイドライン 2025年版』",
+        url: "https://safety.jsam.jp/img/file1.pdf#page=20",
+        scope: "妊婦に対する施術者向けの安全上の留意点。家庭での指圧の効果や禁忌を示す資料ではありません。",
+      }] : []),
       ...(care.emergency || hasHeartCaution ? [emergencySource] : []),
     ],
     illustration: {

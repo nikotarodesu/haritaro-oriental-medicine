@@ -3,7 +3,7 @@ import { ACUPUNCTURE_TRIAL_COMPARISON_HREF, RADIATION_DRY_MOUTH_RESEARCH_HREF, S
 import { BookOpen, FlaskConical } from "lucide-react";
 import { getAcupointByCode } from "@/data/tsubo";
 import { EXTRA_POINTS } from "@/data/tsubo/extraPoints";
-import { getAcupointStudies, getAtlasStudyPoint, getStudyPointRole, getStudyScopeLabel } from "@/data/tsubo/atlas/evidence";
+import { getAcupointStudyPresentation, getAtlasStudyPoint, getStudyPointRole, getStudyScopeLabel } from "@/data/tsubo/atlas/evidence";
 import { ATLAS_LITERATURE_SEARCH_COUNTS, ATLAS_LITERATURE_SEARCH_DATE } from "@/data/tsubo/atlas/literatureSearch";
 import { TRADITIONAL_POINT_USES } from "@/data/tsubo/atlas/traditionalUses";
 import type { AtlasStudy } from "@/data/tsubo/atlas/types";
@@ -113,7 +113,20 @@ export default function AcupointResearch({ point, context, anchorId }: {
   context?: { title: string; paragraphs: readonly string[] };
   anchorId?: string;
 }) {
-  const studies = getAcupointStudies(point.codeLower);
+  const { studies, scope } = getAcupointStudyPresentation(point.codeLower);
+  const title =
+    scope === "single" ? "単穴の比較あり"
+      : scope === "combination" ? "複数穴の研究あり"
+      : scope === "comparison" ? "比較群のみ"
+      : scope === "additional" ? "追加・共通配穴"
+      : scope === "additional-and-comparison" ? "追加配穴・比較群"
+      : "研究の掲載状況";
+  const scopeNote =
+    scope === "comparison" ? "このページのツボは比較群のみに登場します。このツボ自体の効果を示す結果ではありません。"
+      : scope === "additional" ? "このページのツボは追加・共通の配穴やその候補として登場します。単独の効果は分かりません。"
+      : scope === "additional-and-comparison" ? "このページのツボは追加の配穴や比較群などとして登場します。単独の効果は分かりません。"
+      : studies.some(study => study.kind === "combination") ? "複数のツボを用いた試験の結果は、組み合わせ全体についてのものです。"
+      : undefined;
   const firstStudies = studies.slice(0, 3);
   const remainingStudies = studies.slice(firstStudies.length);
   const researchLinks = [...new Set(studies.map(study => study.guide))].flatMap(guide => {
@@ -129,16 +142,14 @@ export default function AcupointResearch({ point, context, anchorId }: {
       id={anchorId ?? (TRADITIONAL_POINT_USES[point.codeLower] ? "acupoint-study-overview" : "acupoint-traditional")}
       analytics={studies.length ? { kind: "research", studyIds: studies.map(study => study.id) } : undefined}
       className="atlas-disclosure atlas-evidence-disclosure atlas-target"
-      summary={<h2 id="acupoint-research-title">{studies.length ? `研究で調べたこと（${studies.length}件）` : "研究の掲載状況"}</h2>}
+      summary={<h2 id="acupoint-research-title">{studies.length ? `研究（${studies.length}件）｜${title}` : title}</h2>}
     >
     <section id="acupoint-research" className="atlas-evidence atlas-target" aria-labelledby="acupoint-research-title">
-      {studies.some(study => study.kind === "combination") && (
-        <p className="atlas-evidence-empty">複数のツボを一緒に使った試験の結果は、組み合わせ全体についてのものです。</p>
-      )}
+      {scopeNote && <p className="atlas-evidence-empty">{scopeNote}</p>}
       {studies.length ? (
         <AtlasStudyList studies={firstStudies} code={point.codeLower} />
       ) : (
-        <p className="atlas-evidence-empty">人を対象にした研究は、このページでは紹介していません。</p>
+        <p className="atlas-evidence-empty">人を対象とした研究は、このページでは未掲載です。研究がないという意味ではありません。</p>
       )}
       {remainingStudies.length > 0 && (
         <HashTargetDetails
@@ -187,7 +198,7 @@ export default function AcupointResearch({ point, context, anchorId }: {
           {context.paragraphs.map(paragraph => <p key={paragraph}>{paragraph}</p>)}
         </div>
       )}
-      <Link href="/editorial-policy" className="atlas-source-link atlas-evidence-policy"><BookOpen size={15} aria-hidden="true" />研究の掲載・監修について</Link>
+      <Link href="/editorial-policy" className="atlas-source-link atlas-evidence-policy"><BookOpen size={15} aria-hidden="true" />研究資料の確認範囲と編集方針</Link>
     </section>
     </HashTargetDetails>
   );

@@ -23,9 +23,9 @@ const existingStudies: readonly AtlasStudy[] = [
     topic: "骨盤位（逆子）に対する至陰の灸",
     kind: "point",
     points: ["bl67"],
-    result: "通常の妊婦健診・管理に至陰への灸を加えると、出生時に頭が下を向いていない割合が減る可能性があります。帝王切開の割合は、ほとんど変わらないと考えられています。",
-    design: "単胎の骨盤位を対象としたコクランレビューです。通常管理と比べた出生時の胎位の解析には7試験・1,152人が含まれ、根拠の確かさは中程度でした。",
-    limits: "子宮収縮ややけどなどの報告があり、安全性の評価には限界があります。骨盤位や灸については、産科の担当者に相談してください。",
+    result: "通常の管理に至陰への灸を加えた場合、通常の管理だけの場合に比べ、出生時に頭が下を向いていない割合は低くなると考えられます。帝王切開の割合にはほとんど差がないと考えられます。",
+    design: "単胎の骨盤位を対象としたコクランレビュー全体では13試験・2,181人です。通常の管理のみと比べた出生時の胎位の解析は、このうち7試験・1,152人で、根拠の確かさは中程度でした。",
+    limits: "子宮収縮ややけどなどの報告がありますが、報告が少なく、安全性は十分には分かっていません。骨盤位や灸については、産科の担当者に相談してください。",
     sources: [{ label: "Coyle ほか · Cochrane（2023）", url: "https://www.cochrane.org/evidence/CD003928_moxibustion-turning-baby-breech-position" }],
   },
   {
@@ -35,7 +35,7 @@ const existingStudies: readonly AtlasStudy[] = [
     points: ["sp6"],
     comparisonPoints: ["gb39"],
     guide: "menstrual-pain-chill",
-    result: "初回の電気鍼後、三陰交の群は比較群より痛みが100 mmの尺度で約4 mm小さくなりました。研究者は、この差を臨床的に意味のある大きさとは評価していません。",
+    result: "初回の電気鍼後、三陰交の群の痛みは、二つの比較群それぞれに比べて100 mmの尺度で平均4 mm小さくなりました。研究者は、この差を臨床的に意味のある大きさとは評価していません。",
     design: "原発性月経困難症の501人を、三陰交・懸鐘・ツボに指定されていない場所の3群に分け、電気鍼後の痛みを比較した試験です。",
     limits: "評価の中心は施術直後の痛みです。子宮内膜症など別の原因がある月経痛や、長期的な改善については、この結果から判断できません。",
     sources: [{ label: "Liu ほか · Pain Medicine（2014）", url: "https://pubmed.ncbi.nlm.nih.gov/24636695/" }],
@@ -247,6 +247,23 @@ export function getStudyScopeLabel(study: AtlasStudy, code?: string) {
 
 export function getAcupointStudies(code: string) {
   return ATLAS_STUDIES.filter(study => getStudyPointRole(study, code));
+}
+
+export function getAcupointStudyPresentation(code: string) {
+  const sections = { single: [] as AtlasStudy[], combination: [] as AtlasStudy[], additional: [] as AtlasStudy[], comparison: [] as AtlasStudy[] };
+  for (const study of getAcupointStudies(code)) {
+    const role = getStudyPointRole(study, code);
+    if (role === "main") sections[study.kind === "point" ? "single" : "combination"].push(study);
+    else if (role) sections[role].push(study);
+  }
+  // Keep all links and the editorial order within each group; presence in a
+  // comparison or candidate list is not evidence for this point by itself.
+  const { single, combination, additional, comparison } = sections;
+  const studies = [...single, ...combination, ...additional, ...comparison];
+  const scope = single.length ? "single" : combination.length ? "combination"
+    : additional.length ? (comparison.length ? "additional-and-comparison" : "additional")
+    : comparison.length ? "comparison" : "unlisted";
+  return { studies, scope };
 }
 
 export function getAtlasStudyPoint(study: AtlasStudy) {

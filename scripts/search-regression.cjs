@@ -134,7 +134,9 @@ for (const [query, href] of [
   ['足三里 上巨虚 条口', '/tsubo/compare/st36-st37-st38'],
   ['条口・足三里の位置の違い', '/tsubo/compare/st36-st37-st38'],
   ['合谷と太衝の違い', '/tsubo/compare?a=li4&b=lr3'],
-  ['肩髃と肩髎の違い', '/tsubo/li15#acupoint-nearby'],
+  ['耳門 聴宮 聴会の違い', '/tsubo/compare/te21-si19-gb2'],
+  ['太谿 照海 中封 比較', '/tsubo/compare/ki3-ki6-lr4'],
+  ['肩髃と肩髎の違い', '/tsubo/compare/li15-te14'],
   ['曲池 尺沢 曲沢 比較', '/tsubo/compare/li11-lu5-pc3'],
 ]) {
   const ranked = rankPurposeSearchResults(publicIndex, preparePurposeSearchQuery(query));

@@ -71,7 +71,7 @@ function Posterior({ code, labelled }: { code: LegCode; labelled?: boolean }) {
       <Badge x={129} y={249} number={1} />
       <text x="202" y="25">右脚を後ろから</text>
       <text {...landmarkChoice("kneeCrease", "ひざ裏のしわ")} x="202" y="52">ひざ裏のしわ</text>
-      <text {...landmarkChoice("gastrocnemius", "ふくらはぎの筋肉")} x="202" y="76">{code === "bl39" ? "右の緑は外側の腱" : code === "ki10" ? "橙色は半腱様筋の腱" : code === "lr8" ? "左の緑2本は内側の腱" : "ふくらはぎの2つの筋肉"}</text>
+      <text {...landmarkChoice("gastrocnemius", "ふくらはぎの筋肉")} x="202" y="76">{code === "bl39" ? "右の緑は外側の腱" : code === "ki10" ? "橙色は半腱様筋の腱" : code === "lr8" ? "左の緑2本は内側の腱" : "腓腹筋の内側頭・外側頭"}</text>
       <text {...landmarkChoice("heel", "① かかとの骨")} x="202" y="231">① かかとの骨</text>
       <text x="27" y="287">← 内側</text><text x="211" y="287">外側 →</text>
     </>}

@@ -21,21 +21,22 @@ export default function AcupointReferences({ point, editorialLinks, sources, sou
     <div className="atlas-reference-list">
       <AcupointReadingLinks code={point.codeLower} editorialLinks={editorialLinks} />
       {researchArticles.length > 0 && (
-        <section aria-label="このツボを使った研究" className="atlas-reference-content">
-          <h3 className="text-sm font-semibold">このツボを使った研究</h3>
+        <section aria-label="このツボが登場する研究解説" className="atlas-reference-content">
+          <h3 className="text-sm font-semibold">このツボが登場する研究解説</h3>
           <ul className="space-y-1 text-sm leading-6">
             {researchArticles.map((article) => (
               <li key={article.slug}>
                 <Link href={`/research/${article.slug}`} className="atlas-source-link" prefetch={false}>{article.title}</Link>
-                <span className="atlas-muted">（研究アーカイブ）</span>
+
               </li>
             ))}
           </ul>
         </section>
       )}
-      <HashTargetDetails className="atlas-disclosure atlas-reference-row" summary="出典・執筆者">
-        <section id="acupoint-sources" className="atlas-reference-content atlas-target" aria-label="出典と執筆者">
+      <HashTargetDetails className="atlas-disclosure atlas-reference-row" summary="出典・確認範囲">
+        <section id="acupoint-sources" className="atlas-reference-content atlas-target" aria-label="出典と確認範囲">
           {sourceNote}
+          <p className="text-sm atlas-muted">出典は、位置・安全上の注意など、各資料の参照範囲を示します。外部の専門家による監修を示すものではありません。</p>
           <ul className="list-disc space-y-2 pl-5 text-sm leading-6">
             {sources.map(({ name, url, scope }) => (
               <li key={url}>{scope}{" "}<a href={url} className="atlas-source-link">{name}</a></li>
