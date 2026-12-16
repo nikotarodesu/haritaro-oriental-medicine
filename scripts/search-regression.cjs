@@ -297,6 +297,14 @@ for (const [query, href] of [
   assert.equal(findPublicReadingResults(query)[0]?.href, href, query + ' full results');
   assert.equal(optionUrls(render(query))[0], href, query + ' quick results');
 }
+for (const query of ['PSQI', 'ｐｓｑｉ']) {
+  assert.match(render(query), /研究の概要と結果に「PSQI」を掲載/);
+  for (const urls of [optionUrls(render(query)), findPublicReadingResults(query).map(item => item.href)]) {
+    const main = urls.indexOf('/research/insomnia-acupuncture-dose-response');
+    const secondary = urls.indexOf('/research/insomnia-acupuncture-course-duration');
+    assert(main >= 0 && secondary > main, 'Keep the secondary outcome discoverable after the dedicated analysis');
+  }
+}
 assert.equal(findPublicReadingResults('合谷 ツボ 未収録語').length, 0, 'Unrelated terms retain AND matching');
 assert.equal(findPublicReadingResults('腰痛 ツボ').length, findPublicReadingResults('腰痛のツボ').length);
 const { RESEARCH_ARTICLES } = load('src/data/researchData');

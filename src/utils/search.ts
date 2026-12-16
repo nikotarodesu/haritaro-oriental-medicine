@@ -36,6 +36,7 @@ export function getPointSearchTopic(normalizedQuery: string): string {
 }
 
 export interface SearchableItem {
+  type?: SearchItemType;
   title: string;
   subtitle?: string;
   context?: string;
@@ -120,6 +121,7 @@ export function searchMatchHint(index: ReturnType<typeof prepareSearchItem>, que
   if (note && query.tokens.includes(normalizeSearchText(note.term))) return note.text;
   if (index.exactTerms.includes(query.normalized) && !index.title.includes(query.normalized)) {
     const term = index.item.exactTerms?.[index.exactTerms.indexOf(query.normalized)];
+    if (term && index.item.type === 'paper') return '研究の概要と結果に「' + term + '」を掲載';
     return term ? '索引の名前・読み方「' + term + '」に一致' : null;
   }
   const missing = query.tokens.filter(token => !index.title.includes(token) && !index.subtitle.includes(token));

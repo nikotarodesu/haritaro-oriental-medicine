@@ -45,10 +45,15 @@ const progressiveCaseDescriptions: Readonly<Record<string, string>> = {
 // Index only public metadata in the quick search. Long passages stay on the server.
 const researchTerms = ["PSQI", "CRP", "VAS", "CET", "LCQ", "留針時間", "用量反応", "睡眠の質", "ピッツバーグ睡眠質問票", "レスター咳嗽質問票", "せきの評価テスト", "曲線下面積", "炎症のマーカー"];
 const researchEntries = RESEARCH_ARTICLES.map((article): SearchResultItem => {
-  const text = [...article.about, ...article.results, ...article.limitations].join(" ");
+  const about = article.about.join(" ");
+  const results = article.results.join(" ");
+  const text = [about, results, ...article.limitations].join(" ");
   return {
     id: `research-${article.slug}`, type: "paper", title: article.title,
     subtitle: article.summary, badge: "研究アーカイブ", url: `/research/${article.slug}`,
+    // An outcome explained in both the study overview and the results is a direct
+    // lookup. Incidental mentions remain searchable, regardless of article order.
+    exactTerms: researchTerms.filter(term => about.includes(term) && results.includes(term)),
     tags: [article.title, article.paperTitle, article.authors, article.design, article.journal,
       article.paperPublishedAt, "PMID " + article.pmid, "DOI " + article.doi, ...article.symptomTags,
       "研究", "論文", ...article.points.flatMap(point => [point.name, point.codeLabel]),
