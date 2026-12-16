@@ -22,6 +22,7 @@ type ComparisonGuideContent = {
 const guides: readonly ComparisonGuideContent[] = [
   {
     id: "forearm",
+    practice: true,
     slug: "pc6-pc5-pc4",
     title: "内関・間使・郄門の違い",
     cardSummary: "手首のしわからひじへ、内関は2寸、間使は3寸、郄門は5寸。",
@@ -33,6 +34,7 @@ const guides: readonly ComparisonGuideContent[] = [
   },
   {
     id: "elbow",
+    practice: true,
     slug: "li11-lu5-pc3",
     title: "曲池・尺沢・曲沢の違い",
     cardSummary: "力こぶの腱の親指側が尺沢、小指側が曲沢。曲池は尺沢とひじの外側の骨の中間。",
@@ -48,6 +50,7 @@ const guides: readonly ComparisonGuideContent[] = [
   },
   {
     id: "shin",
+    practice: true,
     slug: "st36-st37-st38",
     title: "足三里・上巨虚・条口の違い",
     cardSummary: "ひざ下の外側のくぼみから足首へ、足三里は3寸、上巨虚は6寸、条口は8寸。",

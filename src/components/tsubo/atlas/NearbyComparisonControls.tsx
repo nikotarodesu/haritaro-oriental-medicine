@@ -119,7 +119,7 @@ export default function NearbyComparisonControls({
       open={initiallyOpen}
       summary={<>{isQuiz ? "図で位置を当てる" : (heading ?? "近くのツボを図で比べる")}<span>{region}</span></>}
     >
-      <div id={anchorId} className={`atlas-target atlas-comparison-content ${styles.articleContent}`}>
+      <div id={anchorId} tabIndex={-1} className={`atlas-target atlas-comparison-content ${styles.articleContent}`}>
         {!isQuiz && introduction}
         <div id={reviewAnchor} tabIndex={-1} className="atlas-target atlas-comparison-actions print:hidden">
           <button type="button" onClick={toggleQuiz}>
