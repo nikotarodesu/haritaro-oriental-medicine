@@ -3,7 +3,9 @@ import { readFileSync } from "node:fs";
 import { cases, days, store, storyFor, tutorialCase, unlocked, pointScore, pulseFor, pulseBand, visualClues } from "../public/clinical-simulation/engine.js";
 import { samplePulse, depths, cameraStops } from "../public/clinical-simulation/exams.js";
 import { scoreSteps } from "../public/clinical-simulation/report.js";
-import { changeOrder, mapLayout, portraitPoint, regionFor } from "../public/clinical-simulation/treatment.js";
+import { changeOrder, mapLayout, portraitPoint, regionFor, mapPages } from "../public/clinical-simulation/treatment.js";
+import { trainingFor, paths, train, prepare, technique, schools, rewardMastery } from "../public/clinical-simulation/mastery.mjs";
+import "../public/clinical-simulation/academy.js";
 import { points as catalog, unlockedCount, skillList } from "../public/clinical-simulation/engine.js";
 import { additions } from "../public/clinical-simulation/point-deck.mjs";
 import { notesAt, startScore, readMusic, saveMusic } from "../public/clinical-simulation/music.js";
@@ -96,7 +98,53 @@ for (const { day } of days) {
   if (event) assert.ok(event.length === 4 && event[2] !== event[3]);
 }
 assert.equal(levelFor(950), 6);
-assert.equal(levelFor(levelSteps.at(-1)), 18);
+assert.equal(levelFor(9230),18);
+assert.equal(levelFor(levelSteps.at(-1)),99);
+assert.equal(levelFor(999999),99);
+levelSteps.forEach((xp,i)=>assert.equal(levelFor(xp),i+1));
+assert.equal(availableSkills(99,{}),18);
+const beforeAcademy = values.get(key);
+const saveAt = async lv => {
+  values.set(key, JSON.stringify({...JSON.parse(values.get(key)),player:{...JSON.parse(values.get(key)).player,
+    xp:levelSteps[lv-1],skills:"[]",items:"[]",wallet:0}}));
+  return store.getPlayer({});
+};
+await saveAt(18);
+assert.equal(train("learn","probe"),false);
+await saveAt(19);
+assert.equal(train("learn","talk"),false);
+assert.ok(train("learn","probe"));
+assert.equal(train("learn","calm"),false);
+assert.ok(train("reset"));
+await saveAt(30);
+assert.equal(train("school","moon"),false);
+for (const [,branch] of paths) for (const [id] of branch) assert.ok(train("learn",id));
+const trained = trainingFor(await store.getPlayer({}),30);
+assert.equal(trained.skills.length,12);
+assert.equal(trained.remaining,0);
+const lesson = prepare(cases[0],trained);
+assert.equal(lesson.questionLimit,cases[0].questionLimit+1);
+assert.equal(lesson.examLimit,Math.min(cases[0].exams.length,cases[0].examLimit+1));
+await saveAt(51);
+const cards = ["a","b","c","d"].map(name=>({name,method:"either",effectiveness:2}));
+for (const school of schools) {
+  assert.ok(train("school",school.id));
+  const player = await store.getPlayer({});
+  const t = trainingFor(player,51);
+  const sequence = {wind:"hhh",sun:"kkk",moon:"hkhk"}[school.id].split("").map((x,i)=>({name:cards[i].name,method:x==="h"?"hari":"kyu"}));
+  for (const other of schools) assert.equal(technique({...t,school:other},sequence,cards,{},false,true).active,school===other);
+  assert.equal(technique(t,sequence,cards,{},false,false).active,false);
+  const art = technique(t,sequence,cards,{},false,true);
+  assert.equal(art.reward.score,school.score+2);
+  assert.equal(art.rows.at(-1).value,art.reward.score);
+  assert.equal(art.reward.xp,school.xp+15);
+  assert.equal(technique(t,sequence,cards.slice(1),{},false,true).active,false);
+  const input = {school:school.id, specialty:true, art:true, result:"cleared"};
+  assert.equal(rewardMastery(player,{},input),null);
+  assert.equal(rewardMastery(player,{independent:true}, {...input,result:"struggled"}),null);
+  for (let i=1;i<=4;i++) assert.equal(rewardMastery(player,{independent:true},input).prize,i===4?2000:0);
+}
+values.set(key,beforeAcademy);
 assert.equal(availableSkills(18, {}), 18);
 assert.equal(availableSkills(18, Object.fromEntries(skillList.map(s => [s.id, 3]))), 0);
 assert.equal(new Set(catalog.map(item => item.name)).size, 60);
@@ -144,6 +192,9 @@ for (const caseDef of [tutorialCase, ...cases, ...plans]) {
     for (const level of [1, 99]) {
       const visible = caseDef.points.filter(p => p.view === side && unlocked(p.name, level))
         .map(p => portraitPoint(p, caseDef.figure));
+      const pages = mapPages(visible);
+      assert.ok(pages.every(page=>page.length<=6));
+      assert.deepEqual(new Set(pages.flat()),new Set(visible));
       for (const [width, height] of [[284, Math.max(154, 46 * Math.ceil(visible.length / 2) + 4)], [480, 610]]) {
         const { pins, pitch, labelWidth } = mapLayout(visible, width, height);
         assert.equal(pins.length, visible.length);
@@ -347,6 +398,17 @@ assert.equal(final.career.trials.length, 4);
 assert.equal(dayLabel(91), "開業 1日目");
 assert.equal(await store.openClinic(), true);
 assert.equal(await store.openClinic(), false);
+const untrainedClinic = values.get(key);
+await saveAt(51);
+assert.ok(train("school","moon"));
+const played = {...storyFor(91), result:"cleared", score:90, specialty:true, school:"moon",art:true};
+assert.equal((await store.completeDay(played)).mastery.gain,3);
+assert.equal(await store.completeDay(played),false);
+assert.ok(train("school","wind"));
+assert.equal(trainingFor(await store.getPlayer({}),51).marks,0);
+assert.ok(train("school","moon"));
+assert.equal(trainingFor(await store.getPlayer({}),51).marks,3);
+values.set(key,untrainedClinic);
 const wallet = (await store.getPlayer({})).wallet;
 const basic = (await store.getProgress({})).summary;
 assert.equal(basic.find(row => row.caseId === caseIds.M).attempts, 2);

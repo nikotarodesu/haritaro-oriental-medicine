@@ -1,5 +1,6 @@
 import { readGame, writeGame } from "./progress.mjs";
 import { finalDay, people, nextAppointment } from "./campaign.mjs";
+import { rewardMastery } from "./mastery.mjs";
 
 export const upgrades = [
   { id: "desk", name: "問診室", cost: 16000, effect: "毎回の質問 ＋1回" },
@@ -86,6 +87,8 @@ export function careerStore({ newStory, newPlayer, decode, lookup }) {
         else career.trials.push(day);
       }
       const player = game.player ??= newPlayer();
+      const mastery = rewardMastery(player, visit, input);
+      if (mastery) player.wallet += mastery.prize;
       player.respecOpen = 0;
       story.calDay++;
       if (visit.independent) {
@@ -111,7 +114,7 @@ export function careerStore({ newStory, newPlayer, decode, lookup }) {
       story.career = career;
       writeGame(game);
       return { currentDay: day, month: story.calMonth, day: story.calDay, days: 1,
-        pendingPayday: !!story.pendingPayday, income,
+        pendingPayday: !!story.pendingPayday, income, mastery,
         nextDay: nextAppointment(visit), bonus: followupBonus(summary) };
     },
     advanceToNextDay: advance,

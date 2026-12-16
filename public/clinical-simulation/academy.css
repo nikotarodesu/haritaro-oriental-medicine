@@ -1,0 +1,64 @@
+.dojo-entry { width:100%; min-height:48px; justify-content:space-between; text-align:left; }
+.dojo-entry span { color:#a7efda; text-align:right; }
+.academy[open] { background: radial-gradient(ellipse at top,#35546b,#11273b 75%); }
+.dojo { width:min(100%,51rem); margin:auto; padding:clamp(.65rem,2.5vw,1.5rem); color:#edf6fc; }
+.dojo-top,.dojo-head,.school-card header,.dojo-reset,.plan-review li { display:flex; gap:.45rem; align-items:center; justify-content:space-between; }
+.dojo-top b,.dojo-head b,.dojo h1 { color:var(--glint); }
+.dojo h1 { text-align:center; font:bold 2.6rem/1.5 var(--heading); text-shadow:0 3px #955420; }
+.dojo h2,.dojo h3 { font:700 1.18rem/1.5 var(--font-mincho); color:#ffe6ac; }
+.dojo p { font-size:.89rem; line-height:1.65; margin:.35rem 0; color:#d4e4ee; }
+.dojo button,.plan-review button { min-height:46px; border-radius:.65rem; padding:.55rem; font-weight:700; }
+.dojo nav,.branches,.schools { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:clamp(.35rem,1.5vw,.8rem); margin:1rem 0; }
+.dojo nav button,.branch button,.school-card { background:linear-gradient(145deg,#243d51,#102535); border:1px solid #597689; }
+.dojo nav button { font-size:.88rem; padding:.25rem; }
+.dojo nav button[aria-pressed=true] { background:#ffe0a1; color:#342314; border-color:#fff0c3; }
+.dojo-message:not(:empty) { background:#123732; border-left:3px solid #a3edda; padding:.5rem; margin-bottom:.6rem; color:#adf4e2; }
+.branch { --ink:#ffce88; display:grid; grid-template-rows:auto repeat(4,1fr); gap:1rem; text-align:center; }
+.branch:nth-child(2) { --ink:#94dbff; }
+.branch:nth-child(3) { --ink:#a2f1d8; }
+.branch h3,.branch button span,.school-card :is(i,h3,b),.art-flash { color:var(--ink); }
+.branch button { position:relative; display:grid; gap:.32rem; align-content:space-between; padding:.65rem .32rem; line-height:1.4; font-size:.94rem; }
+.branch button::before { content:""; position:absolute; top:-1.08rem; left:50%; width:2px; height:1rem; background:#7791a1; }
+.branch button small { color:#cadae4; font-weight:400; font-size:.8rem; }
+.branch button span { font-size:.75rem; }
+.branch button.learned,.branch button.learnable { border-color:var(--ink); }
+.branch button.learned { background:#23484a; }
+.branch button.learnable { box-shadow:0 0 12px #fcdf945c,inset 0 0 10px #f9cc721a; }
+.branch button.learnable::before,.branch button.learned::before { background:var(--ink); }
+.school-card { padding:.85rem; border-radius:12px; display:flex; flex-direction:column; font-size:.88rem; }
+.school-card[data-active=true] { border:2px solid var(--ink); background:linear-gradient(150deg,#355568,#15323e); }
+.school-card header { flex-wrap:wrap; margin-bottom:.45rem; }
+.school-card i,.art-flash i { display:grid; place-items:center; border:2px double currentColor; width:2rem; height:2rem; transform:rotate(-8deg); font:700 1.3rem var(--font-mincho); border-radius:8px; }
+.school-card header span { margin-left:auto; }
+.school-card progress { width:100%; margin-top:auto; accent-color:var(--ink); }
+.school-card small { margin:.2rem 0 .65rem; font-size:.8rem; }
+.dojo .milestone { border-bottom:1px solid #7291a648; padding:.45rem; }
+.dojo .dojo-note { padding:.7rem; background:#152634; margin-bottom:2rem; }
+.plan-review button { display:block; margin-top:.65rem; width:100%; }
+.plan-review li { padding:.4rem; border-bottom:1px solid #7197ab59; }
+.art-hint { color:#a4f1dc; text-align:left; margin:.45rem 0; font-size:.86rem; line-height:1.55; }
+.art-flash { pointer-events:none; position:absolute; right:7%; top:8%; z-index:2; display:grid; justify-items:center; gap:.65rem;
+  font:700 clamp(1.3rem,5vmin,2.5rem) var(--font-mincho); text-shadow:0 2px 5px #102130; }
+.art-flash b { writing-mode:vertical-rl; letter-spacing:.25em; }
+.art-flash i { background:#142738; box-shadow:0 0 22px var(--ink); }
+.art-flash.sun i { border-radius:50%; }
+.art-flash.moon i { border-left-width:5px; border-radius:50%; }
+@media (prefers-reduced-motion:no-preference) {
+ .art-flash,.dojo h1 { animation:reply-in .35s ease-out; }
+ .art-flash i { animation:art-breathe 1.15s ease-in-out infinite alternate; }
+ @keyframes art-breathe { to { box-shadow:0 0 4px var(--ink); scale:1.12; } }
+}
+.point-map .map-bar .turn-page { margin-right:auto; color:var(--glint); border-color:#a18960; }
+.map-empty { text-align:center; padding:1rem; }
+.point-plan .slots { position:sticky; top:0; z-index:2; background:var(--surface); border-radius:8px; }
+.consultation[data-phase=treatment] .choices { scroll-padding-top:4.4rem; }
+.consultation[data-phase=treatment] .choices:has(.point-plan) { padding-top:0; }
+.point-map .map-bar button,.nearby button { min-height:44px; }
+@media (max-width:42rem) {
+  .schools { grid-template-columns:minmax(0,1fr); }
+  .point-map .map-bar button { padding:.2rem .55rem; font-size:.84rem; }
+  .point-map .map-bar { gap:.28rem; }
+  .point-plan .point-grid { grid-template-columns:repeat(3,minmax(0,1fr)); gap:.5rem; }
+  .point-plan .point-grid button { min-height:48px; }
+}
+@media (max-height:570px) { .point-plan .slots { position:static; } }

@@ -177,16 +177,33 @@ function MapSurface({ game, points }) {
   });
 }
 
+export function mapPages(points) {
+  const sorted = [...points].sort((a,b)=>a.y-b.y || a.x-b.x);
+  const count = Math.max(1, Math.ceil(points.length / 6));
+  const size = Math.ceil(points.length / count);
+  return Array.from({length:count}, (_,i)=>sorted.slice(i*size,(i+1)*size));
+}
+
 export function PointMap({ game }) {
+  const [pages, setPages] = useState({front:0,back:0});
   const visible = available(game).filter(point => point.view === game.view)
     .map(point => portraitPoint(point, game.caseDef.figure));
+  const sections = mapPages(visible);
+  const current = pages[game.view] ?? 0;
+  const advance = () => {
+    playSelect();
+    setPages(prev=>({...prev,[game.view]:(current+1)%sections.length}));
+  };
   return el("section", "point-map",
-    el("div", "map-bar", el("b", "", "配穴図"),
+    el("div", "map-bar", sections.length > 1 ? jsx("button",{
+      type:"button",className:"turn-page",onClick:advance,"aria-label":"次のツボを表示　"+(current+1)+" / "+sections.length,
+      children:["次のツボ ",current+1,"/",sections.length," ›"]}) : el("b", "", "配穴図"),
       ["front", "back"].map(view => jsx("button", {
         type: "button", onClick: () => { game.setView(view); playSelect(); },
         "aria-pressed": game.view === view, "aria-label": sideName(view) + "を見る", children: sideName(view),
       }, view))),
-    el("div", "map-window", jsx(MapSurface, { game, points: visible }, game.view)));
+    el("div", "map-window", visible.length ? jsx(MapSurface, { game, points: sections[current] }, game.view+current) :
+      el("p","map-empty","この面には候補がありません。反対側を見よう。")));
 }
 
 export function regionFor(point) {
@@ -197,7 +214,8 @@ export function regionFor(point) {
 }
 
 export function PointPlan({ game }) {
-  const [byArea, setByArea] = useState(false);
+  const [byArea, setByArea] = useState(available(game).length > 9);
+  const {school, ready} = game.techniqueResult;
   const choices = available(game);
   const groups = byArea ? ["頭・首", "胸・お腹", "背中・腰", "腕・手", "脚・足"] : ["前面", "背面"];
   const locked = game.caseDef.points.filter(p => !unlocked(p.name, game.level));
@@ -215,7 +233,8 @@ export function PointPlan({ game }) {
           children: [el("small", "", i + 1, " ", methodName(method)), el("strong", "", name)],
         }) : el("span", "", i + 1, el("small", "", i < 3 ? "必須" : "任意")) }, i);
     })),
-    el("p", "plan-help", game.chosen.length ? "選んだ枠をタップで、方法・順番の変更や取り消し" : "図か一覧でツボを3〜5点選び、鍼か灸を決めよう。"),
+    school && el("p","art-hint",school.name,"・",school.art,"　",ready?"◆ 発動可能":school.rule),
+    el("p", "plan-help", game.chosen.length ? "選んだ枠で方法・順番を変更、取り消し" : "図か下の一覧から3〜5点。枠をタップで編集。"),
     game.caseDef.companion && el("div", "pair-flow", ["main", "support"].map((role, i) =>
       el("span", role, game.chosen.some(name => find(game, name).role === role) ? "◆ " : "◇ ",
         i ? "兼証 " + game.caseDef.companion : "主証 " + game.accepted))),
@@ -244,22 +263,51 @@ export function PointPlan({ game }) {
     game.skill("keiraku") > 0 && el("p", "equipment", "経絡 Lv." + game.skill("keiraku") + "　図に経絡のラインを表示中"));
 }
 
+// Newly opened confirmation buttons must not inherit the second tap from
+// the map or the footer, even if they occupy the same screen position.
+function useTapGuard() {
+  const [locked, lock] = useState(true);
+  useEffect(() => {
+    const id = setTimeout(()=>lock(false),280);
+    return ()=>clearTimeout(id);
+  },[]);
+  return locked;
+}
+
+export function ConfirmPlan({ game }) {
+  const locked = useTapGuard();
+  const cancel = () => game.setReviewPlan(false);
+  const {school,ready} = game.techniqueResult;
+  return jsx(Modal,{className:"method-modal",label:"配穴の最終確認",onCancel:cancel,
+    children:el("section","method-panel plan-review",
+      el("h2","","配穴の確認"),
+      el("p","",game.caseDef.patternLabel ?? game.accepted),
+      el("ol","",game.chosen.map((name,i)=>el("li","",el("b","",i+1,"　",name),methodName(game.methods[name])))),
+      school && el("p","art-hint",school.name,"・",school.art,"　",ready?game.techniqueResult.reward.label:school.rule+"。全点の相性と方法も確認しよう。"),
+      ready && jsx("button",{type:"button",className:"primary",disabled:locked,onClick:()=>game.treat(true),children:"奥義「"+school.art+"」を発動"}),
+      jsx("button",{type:"button",className:ready?"secondary":"primary",disabled:locked,onClick:()=>game.treat(false),children:ready?"通常の施術にする":"施術を確定する"}),
+      jsx("button",{type:"button",className:"secondary",onClick:cancel,children:"戻って選び直す"}))});
+}
+
 export function MethodPicker({ game }) {
+  const locked = useTapGuard();
   const name = game.pendingPoint;
   const index = game.chosen.indexOf(name);
   const editing = index >= 0;
   const cancel = () => game.setPendingPoint(null);
   const options = game.nearby;
+  if (options.length > 1) return jsx(Modal, {
+    className:"method-modal", label:"近くのツボから選ぶ", onCancel:cancel,
+    children:el("section","method-panel",el("h2","","どのツボ？"),
+      el("p","","近い候補があります。名前で選んでください。"),
+      el("div","nearby",options.map(option=>jsx("button",{
+        type:"button",disabled:locked,onClick:()=>game.pickPoint(find(game,option)),children:option},option))),
+      jsx("button",{type:"button",className:"cancel-method",onClick:cancel,children:"戻る"}))});
   const slot = editing ? index + 1 : game.chosen.length + 1;
   return jsx(Modal, {
     className: "method-modal", label: name + "の方法を選ぶ", onCancel: cancel,
     children: el("section", "method-panel",
       el("span", "cut-label", "配穴　" + slot + "点目　／　" + sideName(game.view)),
-      options.length > 1 && el("div", "nearby", el("p", "", "近くにツボがあります。選ぶ場所を確認しよう。"),
-        options.map(option => jsx("button", {
-          type: "button", "aria-pressed": option === name,
-          onClick: () => game.pickPoint(find(game, option), options), children: option,
-        }, option))),
       el("h2", "", name),
       find(game, name).code && el("p", "point-code", find(game, name).meridian, "　", find(game, name).code,
         "　／　", regionFor(find(game, name))),
@@ -268,14 +316,14 @@ export function MethodPicker({ game }) {
           : game.caseDef.companion ? "兼証のカード　" + game.caseDef.companion : "補助のカード"),
       el("p", "", editing ? "方法や順番を変更できます。" : "どちらの方法にする？"),
       el("div", "methods", ["hari", "kyu"].map(method => jsx("button", {
-        type: "button", className: method, onClick: () => game.pickMethod(method),
+        type: "button", disabled:locked, className: method, onClick: () => game.pickMethod(method),
         "aria-pressed": game.methods[name] === method,
         children: [jsx(MethodIcon, { method }), methodName(method) + "をする"],
       }, method))),
       editing && el("div", "reorder",
         jsx("button", { type: "button", disabled: !index, onClick: () => game.reorder(-1), children: "← 前へ" }),
         jsx("button", { type: "button", disabled: index === game.chosen.length - 1, onClick: () => game.reorder(1), children: "後ろへ →" }),
-        jsx("button", { type: "button", onClick: game.removePoint, children: "外す" })),
+        jsx("button", { type: "button", disabled:locked, onClick: game.removePoint, children: "外す" })),
       jsx("button", { type: "button", className: "cancel-method", onClick: cancel, children: editing ? "閉じる" : "キャンセル" })),
   });
 }
@@ -347,7 +395,10 @@ export function TreatmentShow({ game }) {
       el("div", "performance-stage",
         el("div", "show-top", el("span", "cut-label", "施術　" + (step + 1) + " / " + count),
           jsx("button", { type: "button", className: "skip", onClick: done, children: "演出をスキップ ≫" })),
-        el("div", "show-art", el("div", "orbit"),
+        el("div", "show-art", game.techniqueResult.active && jsx("div", {
+          className:"art-flash "+game.techniqueResult.school.id, style:{"--ink":game.techniqueResult.school.color},
+          children: [el("i","",game.techniqueResult.school.mark),el("b","",game.techniqueResult.school.art)] }),
+          el("div", "orbit"),
           jsx(Character, { game, view: point.view, className: "stage-figure",
             children: [
               previous.map(item => jsx("circle", { cx: item.x, cy: item.y, r: 6, stroke: "#ffc669", strokeWidth: 2, fill: "#fffbe0" }, item.name)),

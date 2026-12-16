@@ -39,7 +39,7 @@ function suggestionsFor({ wrongPicks, caseDef, askedQs, pickedExams, evidence, s
 // already calculated score. Saving XP, progress and currency stays in Consultation.
 export function scoreSteps({ caseDef, askedQs, pickedExams, chartFoundIds, pScore, ptScore,
   points, methods, hariBoostName, kyuBoostName, hearts, heartBonus, bedBonus,
-  orderResult, feelResult, hypothesisResult, total }) {
+  orderResult, feelResult, hypothesisResult, techniqueResult, total }) {
   const rows = [];
   const add = (part, title, score) => rows.push({ part, title, score });
   const clues = [...askedQs, ...pickedExams].filter(item => !item.locked
@@ -61,6 +61,7 @@ export function scoreSteps({ caseDef, askedQs, pickedExams, chartFoundIds, pScor
   selected.forEach((item, i) => add("配穴", item.name + "（" + methodName(methods[item.name]) + "）", scores[i]));
   add("ボーナス", "残りハート × " + hearts, heartBonus);
   if (bedBonus) add("ボーナス", "高級治療ベッド", bedBonus);
+  for (const row of techniqueResult?.rows ?? []) add("技", row.label, row.value);
   if (orderResult) add("順番", "ツボの順番", orderResult.bonus);
   if (feelResult) add(caseDef.feel?.prompt ? "振り返り" : "微調整", feelResult.label, feelResult.bonus);
   if (hypothesisResult) add("仮説", hypothesisResult.pattern + (hypothesisResult.matched ? " 的中！" : ""), hypothesisResult.bonus);
@@ -132,7 +133,7 @@ function FinalReport(props) {
   const next = !visit && cases.find(item => item.no === caseDef.no + 1);
   const selected = points.map(name => caseDef.points.find(item => item.name === name)).filter(Boolean);
   const tips = suggestionsFor({ ...props, selected });
-  const bonus = heartBonus + bedBonus + (orderResult?.bonus ?? 0) + (feelResult?.bonus ?? 0) + (hypothesisResult?.bonus ?? 0);
+  const bonus = heartBonus + bedBonus + (orderResult?.bonus ?? 0) + (feelResult?.bonus ?? 0) + (hypothesisResult?.bonus ?? 0) + (props.techniqueResult?.bonus ?? 0);
   const capped = pScore + ptScore + bonus > total;
   const topic = storyDayLabel ?? (tutorial ? "院長との練習" : "カルテ練習");
   const result = interrupted ? "診察中断" : gaveUp ? "見送り" : total >= 60 ? "クリア" : "もう一歩";
@@ -162,6 +163,9 @@ function FinalReport(props) {
         timePassage?.nextDay && el("p", "", "次回予約　", dayLabel(timePassage.nextDay),
           timePassage.bonus > 0 && "　聞き取り成功！ 次回の精神力 ＋" + timePassage.bonus),
         visit.independent && el("p", "", "本日の収入　", (timePassage?.income ?? 0).toLocaleString(), "円")),
+      timePassage?.mastery && el("p","earnings",props.techniqueResult.school.name,"　熟練度 ＋",timePassage.mastery.gain,"印　",
+        timePassage.mastery.promoted && "昇段！ ＋2,000円"),
+      !incomplete && props.techniqueResult?.rows.length > 0 && el("p","earnings",props.techniqueResult.rows.map(row=>row.label+" ＋"+row.value+"点").join("　")),
       !incomplete && el("dl", "summary", term("証立て", pScore + "点"), term("配穴", ptScore + "点"), term("ボーナス", bonus + "点")),
       capped && !incomplete && el("p", "cap", "合計" + (pScore + ptScore + bonus) + "点。上限の100点に合わせて加点を配分しました。"),
       el("p", "earnings", xp && "経験値 +" + xp.total + " XP", !!repDelta && "　評判 " + (repDelta > 0 ? "+" : "") + repDelta,
@@ -212,7 +216,7 @@ function FinalReport(props) {
       confirmKind && el("p", "", "最後の確認　" + ({ match: "一致", near: "一部一致", off: "不一致" })[confirmKind]),
       !!timedPressCount && el("p", "", "合図に合わせた深掘り " + timedPressCount + "回"),
       xp && el("p", "", "経験値　基本 " + xp.base + "、発見 " + xp.hidden + "、証立て " + xp.pattern + "、配穴 " + xp.points
-        + "、脈診 " + xp.pulse + "、参考書 " + xp.book + "、目標 " + xp.mission, tutorial && "（練習では合計の半分を獲得）"),
+        + "、脈診 " + xp.pulse + "、参考書 " + xp.book + "、目標 " + xp.mission + "、上級・流派 " + xp.advanced, tutorial && "（練習では合計の半分を獲得）"),
       daishin && el("p", "", "院長の代診を担当しました。")),
     tips.length > 1 && el("details", "", el("summary", "", "ほかの改善点を見る"),
       tips.slice(1, 5).map((tip, index) => jsx("p", { children: tip }, index))),

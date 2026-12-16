@@ -12,8 +12,11 @@ import { dayLabel } from "./campaign.mjs";
 import { VisitHistory, Mission } from "./journey.js";
 import { sequenceBonus } from "./episodes.js";
 import { checkPair, coversBoth, labelFor, placeCard } from "./reasoning.mjs";
+import { Academy } from "./academy.js";
+import { trainingFor, prepare, technique } from "./mastery.mjs";
+import { ConfirmPlan } from "./treatment.js";
 function useConsultation({
-  caseDef,
+  caseDef: originalCase,
   player,
   level: currentLevel,
   muted,
@@ -34,6 +37,11 @@ function useConsultation({
   const queries = useQueryClient();
   // Awarding XP can unlock points. Grade this visit against the options available at its start.
   const [level] = useState(currentLevel);
+  const [training] = useState(() => trainingFor(player, tutorial ? 1 : level));
+  const [caseDef] = useState(() => prepare(originalCase, training));
+  const [has] = useState(() => id => training.skills.includes(id));
+  const [reviewPlan, setReviewPlan] = useState(false);
+  const [invoke, setInvoke] = useState(false);
   const visitedRef = useRef(new Set(["interview"]));
   const [tutorialReplay] = useState(alreadyFinished);
   const choiceListRef = useRef(null);
@@ -293,7 +301,8 @@ function useConsultation({
   const order = caseDef.order?.lead ? sequenceBonus(caseDef.order, chosen) : orderScore(accessibleCase, chosen);
   const feelBonus = adjustment?.best ? adjustmentBonus : 0;
   const hypothesisBonus = hypothesis && accepted && hypothesis.pattern === accepted ? confidenceBonus[hypothesis.confidence] ?? 0 : 0;
-  const total = Math.min(100, patternScore + pointsScore + heartBonus + bedBonus + order.bonus + feelBonus + hypothesisBonus);
+  const techniqueResult = technique(training, selections, accessibleCase.points, order, adjustment?.best, invoke);
+  const total = Math.min(100, patternScore + pointsScore + heartBonus + bedBonus + order.bonus + feelBonus + hypothesisBonus + techniqueResult.bonus);
   const save = useMutation({
     mutationFn: async () => await store.saveResult({
       caseId: caseDef.id,
@@ -364,6 +373,7 @@ function useConsultation({
       complaint: caseDef.chiefComplaint,
       pattern: accepted ? labelFor(caseDef) : null,
       tracking: adjustment?.best ? adjustment.tracking : undefined,
+      school: training.school?.id, specialty: techniqueResult.specialty, art: techniqueResult.active,
       listened: answers.some(item => !item.locked && (item.id === "course" || item.id === caseDef.visit.question)),
       evidence: clues.filter(item => evidence.includes(item.id)).map(item => item.title),
       selected: chosen.map(name => name + (methods[name] === "hari" ? "（鍼）" : "（灸）")),
@@ -394,11 +404,15 @@ function useConsultation({
     const _ = k.base + k.hidden + k.pattern + k.points + k.pulse;
     const U = player.items.includes("book") ? Math.round(_ * 0.1) : 0;
     const extra = mission ? caseDef.visit.mission.bonus : 0;
-    const B = tutorial ? Math.round((_ + U) * 0.5) : _ + U + extra;
+    const advanced = !gaveUp && !interrupted && total >= 60 ? techniqueResult.xp +
+      (has("trust") && caseDef.visit?.previous && asked.includes("course") ? 12 : 0) +
+      (has("insight") && examined.length >= 2 ? 12 : 0) : 0;
+    const B = tutorial ? Math.round((_ + U) * 0.5) : Math.min(500, _ + U + extra + advanced);
     setXp({
       ...k,
       book: U,
       mission: extra,
+      advanced,
       total: B
     });
     const te = (gaveUp || interrupted ? 0 : total >= 75 ? 15 : total >= 60 ? 10 : total >= 40 ? 3 : -5) + (substitute && total >= 60 ? 5 : 0);
@@ -406,12 +420,12 @@ function useConsultation({
     awardXp.mutate(B);
     if (te !== 0) awardRep.mutate(te);
   }, [phase, awardRep, awardXp, decisiveCount, findings, gaveUp, grades, interrupted, player.items,
-    pointsScore, strength, substitute, total, tutorial, wrong.length, mission, caseDef.visit]);
+    pointsScore, strength, substitute, total, tutorial, wrong.length, mission, caseDef.visit, asked, examined, techniqueResult.xp, has]);
   const leave = () => {
     if (treating || interrupted || cutIn) return;
     if (asked.length || examined.length || viewed.length) setConfirmLeave(true);else onExit();
   };
-  const costOf = c => actionCost + examCost(c, levels);
+  const costOf = c => Math.max(1, actionCost + examCost(c, levels) - (has("focus") ? 3 : 0));
   const beforeExamRef = useRef(null);
   const payForExam = c => {
     if (paid.includes(c.id)) return true;
@@ -643,7 +657,7 @@ function useConsultation({
       });
     }
   };
-  const followupLimit = 2;
+  const followupLimit = has("probe") ? 3 : 2;
   const probe = c => {
     if (!c.press || followups.includes(c.id) || followups.length >= followupLimit) return;
     vibrate();
@@ -904,8 +918,11 @@ function useConsultation({
     if (c) showCutIn("complete", "施術完了", c.resultLine, finishTreatment, c.best ? "joy" : "neutral");
     else finishTreatment();
   };
-  const treat = () => {
-    if (chosen.length < 3 || treating || pendingPoint) return;
+  const treat = activate => {
+    if (!reviewPlan || chosen.length < 3 || treating || pendingPoint) return;
+    setReviewPlan(false);
+    setInvoke(activate && techniqueResult.ready);
+    if (activate && techniqueResult.ready) playBonus();
     vibrate(20);
     spend("施術");
     setTreating(true);
@@ -998,7 +1015,7 @@ function useConsultation({
     }
   };
   return {
-    phase, celebration, player, afterLevel, caseDef, wrong, clues, evidence,
+    phase, celebration, player, afterLevel, caseDef, wrong, clues, evidence, reviewPlan, setReviewPlan, techniqueResult,
     decisiveCount, chosen, methods, answers, findings, patternScore, pointsScore,
     bedBonus, needleBoost, moxaBoost, total, shortage, hearts, heartBonus, losses,
     interrupted, xp, repDelta, gaveUp, missingSkills, found, required, save, order,
@@ -1029,7 +1046,7 @@ export function Consultation(props) {
   useMusic(game.phase, props.music && !game.muted);
   if (game.phase === "result") return jsxs("main", {
     className: "mx-auto w-full max-w-4xl px-4 pb-8",
-    children: [game.celebration !== null && jsx(Skills, {
+    children: [game.celebration !== null && jsx(game.celebration >= 19 ? Academy : Skills, {
       player: game.player,
       level: game.celebration,
       celebration: true,
@@ -1041,6 +1058,7 @@ export function Consultation(props) {
       }
     }), jsx(Report, {
       caseDef: game.caseDef,
+      techniqueResult: game.techniqueResult,
       wrongPicks: game.wrong,
       evidence: game.clues.filter(item => game.evidence.includes(item.id)),
       decisiveCount: game.decisiveCount,
@@ -1179,7 +1197,8 @@ export function Consultation(props) {
           children: "中断して拠点へ"
         })]
       })]
-    }), game.pendingPoint && jsx(MethodPicker, { game }),
+    }), game.pendingPoint && jsx(MethodPicker, { game }, game.nearby.length > 1 ? "near" : "method"),
+    game.reviewPlan && jsx(ConfirmPlan, { game }),
     game.adjustmentStep === "show" && jsx(TreatmentShow, { game }),
     game.adjustmentStep === "choose" && jsx(Adjustment, { game }),
     jsxs("header", {
@@ -1605,9 +1624,9 @@ export function Consultation(props) {
               })), game.phase === "treatment" && jsx("button", {
                 type: "button",
                 disabled: game.chosen.length < 3 || game.treating || !!game.pendingPoint,
-                onClick: game.treat,
+                onClick: () => game.setReviewPlan(true),
                 className: "next-glow w-full rounded-[var(--radius)] bg-[var(--vermillion)] px-4 py-3 font-mincho text-lg font-bold text-white disabled:opacity-40",
-                children: game.treating ? game.adjustmentStep === "choose" ? "微調整を選ぶ" : "施術中…" : game.pendingPoint ? "鍼か灸を選ぶ" : game.chosen.length < 3 ? "あと" + (3 - game.chosen.length) + "点選ぶ" : "施術を確定する"
+                children: game.treating ? game.adjustmentStep === "choose" ? "振り返り" : "施術中…" : game.pendingPoint ? "鍼か灸を選ぶ" : game.chosen.length < 3 ? "あと" + (3 - game.chosen.length) + "点選ぶ" : game.techniqueResult.ready ? "奥義発動可・配穴を確認" : "配穴を確認する"
               })]
             })]
           })]

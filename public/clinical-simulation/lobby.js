@@ -8,6 +8,7 @@ import { Week, JourneyMap, RecordBook, Business, CasePractice } from "./journey.
 import { finalDay, dayLabel } from "./campaign.mjs";
 import { resultLabel } from "./visits.js";
 import { MusicSwitch } from "./music.js";
+import { trainingFor } from "./mastery.mjs";
 
 // The standalone game uses the JSX runtime already bundled with the illustrations.
 const el = (tag, className, ...children) => jsx(tag, { className, children });
@@ -133,6 +134,7 @@ export function Lobby(props) {
   const [panel, setPanel] = useState(null);
   const xp = experience(player.xp);
   const skillPoints = availableSkills(level, player.skillLevels);
+  const training = trainingFor(player, level);
   const upcoming = points.filter(item => item.unlockLevel === level + 1);
   const cleared = completedCases(cases, progress.summary);
   const wallet = player.wallet.toLocaleString() + "円";
@@ -142,7 +144,7 @@ export function Lobby(props) {
     else setPanel(panel === kind ? null : kind);
   };
   const actions = [
-    ["skill", "skills", "スキル", skillPoints ? "あと" + skillPoints + "pt 使えます" : "習得状況を見る"],
+    ["skill", "skills", "スキル", training.remaining ? "上級 " + training.remaining + "pt" : skillPoints ? "あと" + skillPoints + "pt 使えます" : "習得状況を見る"],
     ["zukan", "book", "図鑑", "ツボ " + unlockedCount(level) + " / " + points.length],
     ["chart", "chart", "カルテ", story.outcomes.length ? "経過 " + story.outcomes.length + "件" : cleared ? "基本 " + cleared + " / " + cases.length + "件" : "複合症例も練習"],
     ["items", "items", "道具", "所持 " + player.items.length + "点"],
@@ -165,8 +167,12 @@ export function Lobby(props) {
         ["所持金", wallet],
         ["評判", reputationFor(player.reputation).name + " (" + player.reputation + ")"],
       ].map(([label, value]) => el("div", "", el("dt", "", label), el("dd", "", value)))),
-      el("div", "deck-reward", el("strong", "", upcoming.length ? "Lv." + (level + 1) + " で解放" : "全ツボ解放"),
-        el("span", "", upcoming.length ? upcoming.map(item => item.name).join("・") : points.length + "種類　図鑑で使用記録を確認")),
+      upcoming.length > 0 && el("div", "deck-reward", el("strong", "", "Lv." + (level + 1) + " で解放"),
+        el("span", "", upcoming.map(item => item.name).join("・"))),
+      jsx("button", {type:"button",className:"deck-reward dojo-entry",onClick:()=>navigate("academy"),children:[
+        el("strong","",training.school?.name ?? "上級スキルと流派"),
+        el("span","",training.school ? training.school.art+"　"+training.rank+"段・"+training.marks%10+"/10印" :
+          level<19 ? "Lv.19から　›" : level<31 ? "上級 "+training.remaining+"pt　›" : "流派を選ぶ　›")] }),
       player.respecOpen && el("p", "news", "次の診察が終わるまで、スキルを振り直せます。"),
       jsx("nav", { className: "actions", "aria-label": "拠点メニュー", children: actions.map(([icon, id, label, detail]) =>
         jsx("button", {
@@ -182,6 +188,7 @@ export function Lobby(props) {
           el("p", "", "本編は90日間。卒業後は独立開業し、期限なく続けられます。診察が終わると成績と経験値をこのブラウザに保存します。診察中の操作は保存されません。"),
           el("p", "", "今日の訴えに関わる質問か「前回からの変化」を聞いてクリアすると、その人の次の来院時に精神力が5増えます。"),
           el("p", "", "カルテでは過去の診察に加えて、単独症例と複合症例も練習できます。練習では日付や患者さんの経過は変わりません。"),
+          el("p", "", "Lv.19から上級スキル、Lv.31から流派と奥義を解放。開業後は得意な施術で熟練度を伸ばし、Lv.99になっても昇段を続けられます。"),
           story.tutorialDone && button("院長と練習する", () => start("tutorial")),
         ] }))));
 }

@@ -22,6 +22,16 @@ export const exams = new Set([15, 30, 60, 90]);
 export const levelSteps = [0, 100, 240, 420, 650, 950, 1310, 1730, 2210, 2750, 3350, 4010, 4730, 5510, 6350, 7250, 8210, 9230];
 export const titles = ["見習い","一人前","頼れる先生","熟練","名医","伝説の鍼灸師","指南役","師範","名手","達人","大師範","名匠","師匠","大師匠","大家","巨匠","大名人","生きる伝説"];
 
+// Keep all original XP thresholds, including overflow from old capped saves.
+const honors = [[19,"上級門人"],[23,"上級師範"],[27,"師範代"],[31,"流派の継承者"],
+  [35,"奥義の使い手"],[40,"流派師範"],[45,"免許皆伝"],[50,"宗家"],[51,"百錬の師"],
+  [60,"街の名匠"],[70,"一門の柱"],[80,"無双の師"],[90,"東方の至宝"],[99,"天下の大宗師"]];
+for (let lv = 19; lv <= 99; lv++) {
+  const cost = lv <= 30 ? 320 + 10 * (lv - 19) : lv <= 50 ? 500 + 15 * (lv - 31) : 900 + 20 * (lv - 51);
+  levelSteps.push(levelSteps.at(-1) + cost);
+  titles.push(honors.findLast(([start]) => lv >= start)[1]);
+}
+
 // Name, reading, age, occupation, possible presentations, hair, jacket and routine.
 const roster = [
   ["yama","山田 こりえ","やまだ こりえ",34,"事務職","WWE","bob","#dfe7ee","新人と二人で月末の書類を片づけました。"],
