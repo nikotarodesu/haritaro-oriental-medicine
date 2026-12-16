@@ -85,6 +85,7 @@
 .candidates, .evidence { margin-top: .8rem; }
 .pattern-cards { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: .45rem; margin: .6rem 0; }
 .pattern-cards:has(> :nth-child(5)) { grid-template-columns: repeat(5, minmax(0,1fr)); }
+.pattern-cards:has(> :nth-child(6)) { grid-template-columns: repeat(3, minmax(0,1fr)); }
 .pattern-cards button {
   position: relative; overflow: hidden; flex-direction: column; justify-content: space-between; text-align: center;
   padding: .55rem .12rem .75rem; background: radial-gradient(circle at 50% 90%, #416079, #203548 95%);

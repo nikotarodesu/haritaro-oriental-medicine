@@ -6,6 +6,9 @@ import { scoreSteps } from "../public/clinical-simulation/report.js";
 import { changeOrder, mapLayout, portraitPoint } from "../public/clinical-simulation/treatment.js";
 import { notesAt, startScore, readMusic, saveMusic } from "../public/clinical-simulation/music.js";
 import { completedCases, encounterFor, isTemporary } from "../public/clinical-simulation/progress.mjs";
+import { compareVisit, visitCase, replayFor, metObjective, summaryFor } from "../public/clinical-simulation/visits.js";
+import { chapters, eventFor, dayLabel, people, levelSteps, caseIds } from "../public/clinical-simulation/campaign.mjs";
+import { levelFor, availableSkills } from "../public/clinical-simulation/engine.js";
 import "../public/clinical-simulation/consultation.js";
 import "../public/clinical-simulation/lobby.js";
 
@@ -66,7 +69,7 @@ async function record(patient, score = 80) {
   assert.ok(patient.patternOptions.includes(patient.correctPattern));
   assert.ok(pointScore({ ...patient, points }, selected) >= 0);
   return store.saveResult({
-    caseId: patient.id, patternChosen: patient.correctPattern, patternCorrect: true,
+    caseId: patient.id, visitDay: patient.visit?.day, patternChosen: patient.correctPattern, patternCorrect: true,
     patternScore: 40, pointScore: 25, totalScore: score, selectedPoints: selected.map(point => point.name), questionsAsked: 3,
   });
 }
@@ -74,7 +77,19 @@ async function count() {
   return completedCases(cases, (await store.getProgress({})).summary);
 }
 
-assert.equal(days.length, 5);
+assert.equal(days.length, 90);
+assert.equal(new Set(days.map(d => d.title)).size, 90);
+assert.equal(new Set(days.map(d => d.patientId)).size, 18);
+assert.deepEqual(chapters.map(([start]) => start), [1, 6, 16, 31, 61, 91]);
+assert.deepEqual(days.filter(d => d.trial).map(d => d.day), [15, 30, 60, 90]);
+assert.ok(days.filter(d => eventFor(d.day)).length >= 12);
+for (const { day } of days) {
+  const event = eventFor(day);
+  if (event) assert.ok(event.length === 4 && event[2] !== event[3]);
+}
+assert.equal(levelFor(950), 6);
+assert.equal(levelFor(levelSteps.at(-1)), 18);
+assert.equal(availableSkills(18, {}), 18);
 assert.equal(cases.length, 4);
 for (const caseDef of [tutorialCase, ...cases]) {
   for (const side of ["front", "back"]) {
@@ -132,27 +147,145 @@ await store.finishTutorial({});
 assert.equal((await store.getStory({})).tutorialDone, true);
 assert.equal(await count(), 0, "Tutorial does not count towards the four cases");
 await store.awardXp({ amount: 55 });
+const initialSave = values.get(key);
+const former = { currentDay: 6, tutorialDone: 1, pendingEvening: 0, calMonth: 4, calDay: 17,
+  pendingPayday: 0, monthResults: "[]", eveningChoices: "[]",
+  outcomes: JSON.stringify(days.slice(0, 5).map(({ day, caseId, encounter }) => ({ day, caseId, encounter, score: 62, result: "cleared" }))) };
+values.set(key, JSON.stringify({ ...JSON.parse(initialSave), story: former }));
+const old = await store.getStory({});
+assert.equal(old.currentDay, 6);
+assert.equal(old.calendar.day, 17);
+assert.equal(visitCase(storyFor(8), old).visit.previous.day, 1);
+assert.equal(visitCase(storyFor(6), old).visit.encounter, 1);
+assert.equal(await store.advanceToNextDay({}), false);
+values.set(key, initialSave);
+
+const last = new Map();
+function checkVisit(entry, story) {
+  const patient = visitCase(entry, story);
+  assert.equal(entry.day, story.currentDay);
+  assert.ok(people[entry.patientId].types.includes(entry.focus[0]));
+  assert.equal(patient.id, caseIds[entry.focus[0]]);
+  assert.equal(patient.name, people[entry.patientId].name);
+  assert.equal(patient.visit.previous?.day, last.get(entry.patientId));
+  assert.equal(patient.patternOptions.filter(p => p === patient.correctPattern).length, 1);
+  assert.equal(new Set(patient.patternOptions).size, patient.patternOptions.length);
+  assert.ok(Object.keys(patient.nearMiss).every(p => patient.patternOptions.includes(p)));
+  if (entry.day >= 31) assert.equal(patient.patternOptions.length, 6);
+  assert.ok(!patient.intro.includes("undefined"));
+  if (patient.visit.mission.id === "focus") assert.ok(!patient.questions.find(q => q.id === patient.visit.question).requiresSkill);
+  assert.ok(patient.questions.some(q => q.id === patient.visit.question));
+  assert.ok(patient.questions.length >= patient.questionLimit);
+  assert.equal(new Set(patient.questions.map(q => q.id)).size, patient.questions.length);
+  assert.ok(patient.exams.length >= patient.examLimit);
+  assert.ok(patient.points.filter(p => unlocked(p.name, 1)).length >= 3);
+  if (entry.day > 4) {
+    const keys = patient.questions.filter(q => q.relevance === "key" && !q.requiresSkill && patient.decisiveIds.includes(q.id));
+    const notes = patient.chart.filter(item => item.clueTitle);
+    assert.ok(Math.min(keys.length, patient.questionLimit) + notes.length >= patient.decisiveNeed, "Enough evidence without skill unlocks");
+  }
+  if (entry.trial) {
+    assert.ok(metObjective(patient, { cleared: true, total: 75, decisive: patient.decisiveNeed }));
+    assert.ok(!metObjective(patient, { cleared: true, total: 75, decisive: patient.decisiveNeed - 1 }));
+  }
+  last.set(entry.patientId, entry.day);
+  return patient;
+}
 for (const entry of days) {
-  const { active, storyMode } = lookup("story", entry.day);
+  const { storyMode } = lookup("story", entry.day);
   assert.equal(storyMode, entry);
+  const active = checkVisit(entry, await store.getStory({}));
   assert.equal(active.id, entry.caseId);
+  if (entry.day === 8) {
+    assert.equal(active.visit.previous.day, 1);
+    assert.equal(active.visit.comparison.shift, false);
+    assert.notEqual(active.visit.comparison.line, compareVisit({ ...active.visit.previous, result: "gaveup" }, entry.focus).line);
+  }
+  if (entry.day === 17) assert.equal(active.visit.comparison.shift, true);
   await record(active);
-  await store.completeDay({ ...entry, result: "cleared", score: 80 });
+  const passage = await store.completeDay({ ...entry, result: "cleared", score: 80, pattern: active.correctPattern,
+    complaint: active.chiefComplaint, mission: true, listened: entry.day === 1 });
+  assert.equal(storyFor(passage.nextDay).patientId, entry.patientId);
+  assert.ok(passage.nextDay > entry.day);
+  if (entry.day === 1) {
+    assert.equal(passage.nextDay, 8);
+    assert.equal(passage.bonus, 5);
+  }
+  if (entry.day === 8) assert.equal(active.extraSpirit, 5);
+  if (entry.day === 17) assert.equal(active.extraSpirit, 0);
   const evening = await store.getStory({});
   assert.equal(evening.pendingEvening, true);
-  const replay = lookup(active.id, entry.day);
-  assert.equal(replay.storyMode, null);
-  await record(replay.active, 45);
+  assert.equal(await store.completeDay({ ...entry, result: "cleared", score: 99 }), false);
+  assert.equal(lookup(active.id, entry.day).storyMode, null);
+  const replay = replayFor(evening.outcomes.at(-1), evening);
+  assert.equal(replay.chiefComplaint, active.chiefComplaint);
+  assert.deepEqual(replay.visit.previous, active.visit.previous);
+  await record(replay, 45);
   assert.deepEqual(await store.getStory({}), evening, "Retry leaves today's ending intact");
   await store.advanceToNextDay({});
+  assert.equal(await store.advanceToNextDay({ day: entry.day }), false);
+  assert.equal(evening.calendar.pendingPayday, entry.day % 30 === 0);
+  if (evening.calendar.pendingPayday) await store.claimSalary({});
 }
 const final = await store.getStory({});
-assert.equal(final.currentDay, 6);
-assert.equal(final.outcomes.length, 5);
-assert.equal(lookup("story", final.currentDay).active, undefined);
+assert.equal(final.currentDay, 91);
+assert.equal(final.outcomes.length, 90);
+assert.equal(summaryFor(final).patients, 18);
+assert.equal(final.career.trials.length, 4);
+assert.equal(dayLabel(91), "開業 1日目");
+assert.equal(await store.openClinic(), true);
+assert.equal(await store.openClinic(), false);
+const wallet = (await store.getPlayer({})).wallet;
+const basic = (await store.getProgress({})).summary;
+assert.equal(basic.find(row => row.caseId === caseIds.M).attempts, 2);
+assert.equal(await store.buyRoom("desk"), true);
+assert.equal(await store.buyRoom("desk"), false);
+assert.equal((await store.getPlayer({})).wallet, wallet - 16000);
+let totalIncome = 0;
+const history = new Map();
+let victories = 0;
+for (let n = 91; n <= 455; n++) {
+  const entry = storyFor(n);
+  const visit = checkVisit(entry, await store.getStory({}));
+  assert.notEqual(entry.patientId, storyFor(n - 1).patientId);
+  assert.equal(visit.questionLimit, 4);
+  const result = n % 31 === 0 ? "interrupted" : "cleared";
+  const mission = n % 5 !== 0;
+  if (entry.trial && mission && result === "cleared") victories++;
+  history.set(n, visit.visit.previous);
+  await record(visit);
+  const passage = await store.completeDay({ ...entry, score: mission ? 88 : 65, result, mission,
+    complaint: visit.chiefComplaint, previous: visit.visit.previous, listened: n % 2 === 0 });
+  assert.equal(passage.income, result === "cleared" ? (mission ? 2980 : 2150) : 0);
+  assert.equal(storyFor(passage.nextDay).patientId, entry.patientId);
+  assert.ok(passage.nextDay > n && passage.nextDay <= n + 44);
+  assert.equal(passage.bonus, result === "cleared" && n % 2 === 0 ? 5 : 0);
+  totalIncome += passage.income;
+  await store.advanceToNextDay({});
+}
+const year = await store.getStory({});
+assert.equal(year.currentDay, 456);
+assert.equal(year.career.visits, 365);
+assert.equal(year.career.badges, victories);
+assert.deepEqual((await store.getProgress({})).summary, basic);
+assert.equal(JSON.parse(values.get(key)).caseResults.length, 200);
+for (const row of year.outcomes.slice(90)) {
+  const original = history.get(row.day);
+  assert.deepEqual(replayFor(row, year).visit.previous, original);
+}
+assert.equal(year.outcomes.length, 132);
+assert.equal(year.career.best, 30);
+assert.equal(year.career.profit, totalIncome);
+assert.equal((await store.getPlayer({})).wallet, wallet - 16000 + totalIncome);
+assert.equal(Object.keys(year.career.clients).length, 22);
+assert.ok(storyFor(100000).independent);
+assert.ok(values.get(key).length < 200000);
 assert.equal(await count(), 4, "Repeat visits count once");
 await store.resetStory({});
 assert.equal((await store.getStory({})).currentDay, 1);
+assert.equal((await store.getStory({})).career.run, 2);
+assert.equal((await store.getStory({})).career.best, 30);
+assert.equal(visitCase(storyFor(8), await store.getStory({})).questionLimit, 4);
 assert.equal((await store.getPlayer({})).xp, 55);
 assert.equal(await count(), 4);
 assert.equal(isTemporary(), false);
@@ -160,6 +293,7 @@ assert.equal(isTemporary(), false);
 const lastGoodSave = values.get(key);
 storage.setItem = () => { throw new Error("quota exceeded"); };
 await store.awardXp({ amount: 10 });
+await store.completeDay({ ...storyFor(1), score: 0, result: "gaveup" });
 await store.advanceToNextDay({});
 assert.equal(isTemporary(), true);
 assert.equal((await store.getPlayer({})).xp, 65);
@@ -174,4 +308,4 @@ assert.equal(values.get(key), "{");
 const html = readFileSync(new URL("../public/clinical-simulation/index.html", import.meta.url), "utf8");
 assert.ok(html.includes('lang="ja"') && !html.includes("user-scalable=no"));
 assert.match(readFileSync(new URL("../src/data/searchCatalog.ts", import.meta.url), "utf8"), /"url":"\/clinical\/simulation"/);
-console.log("Simulation passed: treatment order, point labels, BGM, pulse sampling, visual clues, score tally, tutorial, legacy saves, four cases, five days, replay, reset, storage failures and search entry.");
+console.log("Simulation passed: original mechanics, tally, legacy saves, 90 days, follow-ups, 4 trials, salaries, 365 days of independent practice, upgrades, replay, reset, storage failures and search entry.");

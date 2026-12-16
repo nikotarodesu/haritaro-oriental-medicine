@@ -1,4 +1,6 @@
-import { jsx, useEffect, useState, useRef, playSelect, splitScore, Portrait, playResult, vibrate, cases, days, shortLabel, outcomeFor, methodFit, rating } from "./engine.js";
+import { jsx, useEffect, useState, useRef, playSelect, splitScore, Portrait, playResult, vibrate, cases, shortLabel, outcomeFor, methodFit, rating } from "./engine.js";
+import { finalDay, dayLabel } from "./campaign.mjs";
+import { resultLabel } from "./visits.js";
 import { isTemporary } from "./progress.mjs";
 
 const el = (tag, className, ...children) => jsx(tag, { className, children });
@@ -121,8 +123,10 @@ function FinalReport(props) {
     vibrate(30);
   }, []);
   const incomplete = interrupted || gaveUp;
-  const ending = storyResult && outcomeFor(storyResult);
-  const next = cases.find(item => item.no === caseDef.no + 1);
+  const visit = caseDef.visit;
+  const ending = storyResult && (visit.independent && storyResult === "interrupted"
+    ? { title: "今日はここまで", line: "次の来院に向けて、経過を記録しました。" } : outcomeFor(storyResult));
+  const next = !visit && cases.find(item => item.no === caseDef.no + 1);
   const selected = points.map(name => caseDef.points.find(item => item.name === name)).filter(Boolean);
   const tips = suggestionsFor({ ...props, selected });
   const bonus = heartBonus + bedBonus + (orderResult?.bonus ?? 0) + (feelResult?.bonus ?? 0) + (hypothesisResult?.bonus ?? 0);
@@ -133,7 +137,7 @@ function FinalReport(props) {
   const reaction = total >= 75 ? caseDef.reactionHigh : total >= 45 ? caseDef.reactionMid : caseDef.reactionLow;
   const status = isTemporary() ? "このページを閉じるまで有効" : saveFailed ? "成績を保存できませんでした"
     : incomplete ? "クリア記録なし" : saved ? "成績を保存しました" : "保存中…";
-  const primary = storyResult ? button(storyDayLabel === days.length + "日目" ? "5日間を振り返る" : "翌日へ進む", onStoryAdvance, "primary")
+  const primary = storyResult ? button(visit.day === finalDay ? "卒業・独立開業へ" : "翌日へ進む", onStoryAdvance, "primary")
     : tutorial && !tutorialReplay ? button("本編の1日目へ", onTutorialFinish, "primary")
     : next && !tutorial ? button("次の症例を練習する", () => onNext(next.id), "primary")
     : button("拠点へ戻る", onExit, "primary");
@@ -147,6 +151,13 @@ function FinalReport(props) {
           el("h2", "", result, !incomplete && "　" + rating(total))),
         !incomplete && el("p", "score", total, el("small", "", " / 100点"))),
       ending && el("p", "outcome", el("strong", "", ending.title), "　", ending.line),
+      storyResult && el("div", "visit-earnings",
+        el("p", "", xp?.mission ? "★ 達成　" : "◇ 目標　", visit.mission.label,
+          xp?.mission ? "　＋" + xp.mission + " XP" : "　未達成"),
+        visit.previous && el("p", "", "前回 ", resultLabel(visit.previous), "　", visit.comparison.concern, " → 今回 ", visit.subject),
+        timePassage?.nextDay && el("p", "", "次回予約　", dayLabel(timePassage.nextDay),
+          timePassage.bonus > 0 && "　聞き取り成功！ 次回の精神力 ＋" + timePassage.bonus),
+        visit.independent && el("p", "", "本日の収入　", (timePassage?.income ?? 0).toLocaleString(), "円")),
       !incomplete && el("dl", "summary", term("証立て", pScore + "点"), term("配穴", ptScore + "点"), term("ボーナス", bonus + "点")),
       capped && !incomplete && el("p", "cap", "合計" + (pScore + ptScore + bonus) + "点。上限の100点に合わせて加点を配分しました。"),
       el("p", "earnings", xp && "経験値 +" + xp.total + " XP", !!repDelta && "　評判 " + (repDelta > 0 ? "+" : "") + repDelta,
@@ -157,7 +168,7 @@ function FinalReport(props) {
         : "大切な所見を押さえられました。今の見立てを、自分の言葉でも説明してみましょう。"))),
     tutorialFinishFailed && el("p", "angry", "練習の終了を記録できませんでした。もう一度試してください。"),
     el("div", "report-actions", primary, button("もう一度練習する", onReplay), showExit && button("拠点へ戻る", onExit)),
-    storyResult && el("p", "cap", "練習しても今日の結末は変わりません。"),
+    storyResult && el("p", "cap", timePassage?.error ? "本編の記録に失敗しました。拠点に戻って確認してください。" : "練習しても今日の結末は変わりません。"),
     el("section", "reasoning",
       el("h3", "", "この症例の見立て　" + caseDef.correctPattern),
       el("p", "", caseDef.patternWhy),
@@ -192,11 +203,11 @@ function FinalReport(props) {
       confirmKind && el("p", "", "最後の確認　" + ({ match: "一致", near: "一部一致", off: "不一致" })[confirmKind]),
       !!timedPressCount && el("p", "", "合図に合わせた深掘り " + timedPressCount + "回"),
       xp && el("p", "", "経験値　基本 " + xp.base + "、発見 " + xp.hidden + "、証立て " + xp.pattern + "、配穴 " + xp.points
-        + "、脈診 " + xp.pulse + "、参考書 " + xp.book, tutorial && "（練習では合計の半分を獲得）"),
+        + "、脈診 " + xp.pulse + "、参考書 " + xp.book + "、目標 " + xp.mission, tutorial && "（練習では合計の半分を獲得）"),
       daishin && el("p", "", "院長の代診を担当しました。")),
     tips.length > 1 && el("details", "", el("summary", "", "ほかの改善点を見る"),
       tips.slice(1, 5).map((tip, index) => jsx("p", { children: tip }, index))),
-    timePassage && el("p", "news", timePassage.days + "日後　" + timePassage.month + "月" + Math.min(30, timePassage.day) + "日　",
+    timePassage && !timePassage.error && el("p", "news", timePassage.pendingPayday ? "月末　" : "翌日　" + timePassage.month + "月" + timePassage.day + "日　",
       timeEvent, timePassage.pendingPayday && "　給料日です。拠点で明細を確認しましょう。"),
     el("nav", "review-links", review("弁証を練習する", "/simulator"), review("配穴を練習する", "/practice/haiketsu"), review("模擬症例を読む", "/cases#case-catalog")),
     el("p", "cap", "架空の症例を使った学習ゲームです。評価はゲーム内の設定に基づきます。"));

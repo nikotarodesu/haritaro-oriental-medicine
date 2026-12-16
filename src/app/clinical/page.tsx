@@ -116,7 +116,7 @@ export default function ClinicalLandingPage() {
         <span className="case-scene" aria-hidden="true" />
         <span>
           <strong>臨床シミュレーション</strong>
-          <span>鍼灸院の見習いとして過ごす5日間。まずは院長と一緒に、患者さんの話を聞いてみましょう。</span>
+          <span>見習いから独立開業までの90日間。再来院の患者さんの変化を追い、開業後も自分の鍼灸院で診察を続けられます。</span>
         </span>
         <span>ゲームで練習する<ArrowRight size={18} aria-hidden="true" /></span>
       </Link>

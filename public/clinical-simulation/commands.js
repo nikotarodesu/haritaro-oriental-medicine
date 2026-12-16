@@ -96,6 +96,7 @@ export function Interview({ game }) {
 
 export function Candidates({ game }) {
   const keyClues = [...game.collected, ...game.followupClues].filter(item => !item.locked && item.relevance === "key");
+  const hidden = game.caseDef.visit?.rules.blind;
   return el("section", "candidates",
     el("div", "command-heading", el("h3", "", el("span", "step-no", "1"), "証を選ぶ"),
       el("span", "step-value", game.candidate || "未選択")),
@@ -104,17 +105,19 @@ export function Candidates({ game }) {
       const count = Math.min(3, keyClues.filter(item => game.supports(item).includes(name)).length);
       return jsx("button", {
         type: "button", "aria-pressed": game.candidate === name, disabled: wrong || !!game.accepted,
-        "aria-label": name + " 合うカルテ所見 " + count + " 件" + (wrong ? " 違った" : ""),
+        "aria-label": name + (hidden ? "" : " 合うカルテ所見 " + count + " 件") + (wrong ? " 違った" : ""),
         "data-long": name.length > 2,
         onClick: () => { vibrate(12); playSelect(); game.selectCandidate(name); },
         children: [
           el("small", "", wrong ? "外れ" : game.candidate === name ? "選択中" : "候補 " + (i + 1)),
           el("strong", "", name),
-          el("span", "diamonds", [0, 1, 2].map(slot => jsx("i", { className: slot < count ? "filled" : "" }, slot))),
+          hidden ? el("span", "blind-clue", "？") : el("span", "diamonds", [0, 1, 2].map(slot => jsx("i", { className: slot < count ? "filled" : "" }, slot))),
         ],
       }, name);
     })),
-    el("p", "match-legend", "◆ は候補を支える主な所見の数（最大3件）"));
+    el("p", "match-legend", hidden ? "上級課題　所見の数は非表示。重なりマップで比べよう。" : "◆ は候補を支える主な所見の数（最大3件）"),
+    game.caseDef.visit && el("p", "decisive-line", "決め手　", game.decisiveCount, " / ", game.required, "件",
+      game.decisiveCount >= game.required ? "　✓ 達成" : game.caseDef.strictDecisive ? "　不足すると再挑戦。カルテも確認！" : "　不足時は証立て上限25点"));
 }
 
 export function Evidence({ game }) {

@@ -22,7 +22,7 @@
   --ray-pattern: repeating-conic-gradient(from 4deg, #ffffff0e 0deg 5deg, transparent 5deg 11deg);
   --frame: inset 0 0 0 3px #182a39, inset 0 0 0 4px #ffd88a3b, 0 4px 0 #0a1a274d;
 }
-#clinic:is([data-screen=home],[data-screen=playing],[data-screen=skills],[data-screen=book]), .game-modal {
+#clinic:is([data-screen=home],[data-screen=morning],[data-screen=playing],[data-screen=skills],[data-screen=book]), .game-modal {
   --bg: #223d52; --surface: #1c2e3e; --surface-alt: #2c4458; --soft: #263f53;
   --text: #fffaf1; --dim: #c4d4dd; --accent: #a6dceb; --on-accent: #132837;
   --gold: var(--sun); --warm: #ffd588; --vermillion: #ffb088; --moss: #9cdcb6; --border: #516b7d;

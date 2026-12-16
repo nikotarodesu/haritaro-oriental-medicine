@@ -7,6 +7,9 @@ import { CutIn, Intro } from "./interlude.js";
 import { Pulse, Tongue, Abdomen, Inspection, ExamIcon } from "./exams.js";
 import { Report } from "./report.js";
 import { Dialogue } from "./dialogue.js";
+import { metObjective } from "./visits.js";
+import { dayLabel } from "./campaign.mjs";
+import { VisitHistory, Mission } from "./journey.js";
 function useConsultation({
   caseDef,
   player,
@@ -105,8 +108,9 @@ function useConsultation({
   const heartsRef = useRef(3);
   const [grades, setGrades] = useState({});
   const [exam, setExam] = useState(null);
-  const [spirit, setSpirit] = useState(maxSpirit);
-  const spiritRef = useRef(maxSpirit);
+  const spiritLimit = maxSpirit + (caseDef.extraSpirit ?? 0);
+  const [spirit, setSpirit] = useState(spiritLimit);
+  const spiritRef = useRef(spiritLimit);
   const [flashKey, setFlashKey] = useState(0);
   const [flashing, setFlashing] = useState(false);
   const [cost, setCost] = useState(null);
@@ -164,8 +168,10 @@ function useConsultation({
   const reputation = reputationFor(player.reputation);
   const famous = !!caseDef.strictDecisive && reputation.index >= 2;
   const [firstSubstitution] = useState(() => !hasSubstituted());
-  const substitute = !!storyMode && !tutorial && firstSubstitution && (reputation.index >= 2 || storyMode.day >= 5);
-  const reception = reputation.index >= 2 && caseDef.difficulty >= 3 ? "受付メモ：評判を聞いて来院 ― 他院で良くならなかった難症例" : reputation.index >= 1 ? "受付メモ：近所の噂を聞いて来院" : null;
+  const substitute = !!storyMode && !storyMode.independent && !tutorial && firstSubstitution && (reputation.index >= 2 || storyMode.day >= 5);
+  const reception = caseDef.visit?.previous ? null
+    : reputation.index >= 2 && caseDef.difficulty >= 3 ? "受付メモ：評判を聞いて来院 ― 他院で良くならなかった難症例"
+    : reputation.index >= 1 ? "受付メモ：近所の噂を聞いて来院" : null;
   const limit = caseDef.questionLimit;
   const questionFor = c => {
     const k = !!c.requiresSkill && skill("monshin") < 3 && !famous;
@@ -212,7 +218,7 @@ function useConsultation({
   const missing = caseDef.questions.find(c => c.relevance === "key" && !answers.some(k => k.id === c.id && !k.locked)) ?? caseDef.exams.find(c => c.relevance === "key" && !findings.some(k => k.id === c.id && !k.locked)) ?? null;
   const collected = [...answers, ...findings];
   const hiddenCount = collected.filter(c => caseDef.hiddenIds.includes(c.id) && !c.locked).length + chartClues.length;
-  const decisiveCount = collected.filter(c => c.relevance === "key" && caseDef.hiddenIds.includes(c.id) && !c.locked).length + chartClues.length + followupClues.filter(c => c.relevance === "key").length;
+  const decisiveCount = collected.filter(c => c.relevance === "key" && (caseDef.decisiveIds ?? caseDef.hiddenIds).includes(c.id) && !c.locked).length + chartClues.length + followupClues.filter(c => c.relevance === "key").length;
   const required = caseDef.decisiveNeed ?? 3;
   const shortage = decisiveCount < required;
   const missingSkills = (() => {
@@ -249,10 +255,8 @@ function useConsultation({
     return c + (_.relevance === "key" ? 1 : _.relevance === "useful" ? 0.5 : 0);
   }, 0) / evidence.length;
   const mood = phase === "result" ? "neutral" : motion === "bounce" ? "joy" : accepted ? "joy" : phase === "pattern" && wrong.length > 0 ? "angry" : keyCount >= 3 ? "relieved" : keyCount >= 1 ? "hopeful" : "worried";
-  const [daysPassed] = useState(() => 2 + Math.floor(Math.random() * 3));
-  const advancedRef = useRef(false);
   const [passage, setPassage] = useState(null);
-  const eventLine = interludes[(caseDef.no + daysPassed) % interludes.length] ?? "";
+  const eventLine = storyMode && !storyMode.independent ? interludes[storyMode.day % interludes.length] : "";
   const selections = chosen.map(c => ({
     name: c,
     method: methods[c] ?? "hari"
@@ -284,6 +288,7 @@ function useConsultation({
   const save = useMutation({
     mutationFn: async () => await store.saveResult({
       caseId: caseDef.id,
+      visitDay: caseDef.visit?.day,
       patternChosen: accepted ?? "",
       patternCorrect: wrong.length === 0,
       patternScore,
@@ -298,6 +303,11 @@ function useConsultation({
     })
   });
   const outcome = phase !== "result" || !storyMode ? null : interrupted ? "interrupted" : gaveUp ? "gaveup" : total >= 60 ? "cleared" : "struggled";
+  const mission = metObjective(caseDef, {
+    cleared: outcome === "cleared", total, decisive: decisiveCount, asked, probed: !!followups.length,
+    exams: examined.length, evidence: evidence.length, order: order.state, chart: !!found.length,
+    first: !wrong.length, forecast: hypothesis?.pattern === accepted,
+  });
   const [finishError, setFinishError] = useState(false);
   const finish = useMutation({
     mutationFn: async () => await store.finishTutorial({}),
@@ -331,23 +341,6 @@ function useConsultation({
   });
   // Each effect records its part of the result once, even as the query cache updates.
   useEffect(() => {
-    if (phase !== "result" || advancedRef.current) return;
-    advancedRef.current = true;
-    if (tutorial) return;
-    const c = daysPassed;
-    store.advanceCalendar({
-      days: c,
-      score: total
-    }).then(k => setPassage({
-      days: c,
-      month: k.month,
-      day: k.day,
-      pendingPayday: k.pendingPayday
-    })).catch(() => {}).finally(() => queries.invalidateQueries({
-      queryKey: ["story"]
-    }));
-  });
-  useEffect(() => {
     if (phase !== "result" || recordedRef.current || !accepted || interrupted) return;
     recordedRef.current = true;
     save.mutate();
@@ -357,13 +350,18 @@ function useConsultation({
     if (phase !== "result" || !storyMode || !outcome || dayRecordedRef.current) return;
     dayRecordedRef.current = true;
     store.completeDay({
+      day: storyMode.day,
       caseId: caseDef.id,
-      encounter: storyMode.encounter,
+      complaint: caseDef.chiefComplaint,
+      pattern: accepted,
+      listened: answers.some(item => !item.locked && (item.id === "course" || item.id === caseDef.visit.question)),
+      evidence: clues.filter(item => evidence.includes(item.id)).map(item => item.title),
+      selected: chosen.map(name => name + (methods[name] === "hari" ? "（鍼）" : "（灸）")),
+      event: caseDef.visit.event, previous: caseDef.visit.previous, mission,
       result: outcome,
       score: total
-    }).catch(() => {}).finally(() => queries.invalidateQueries({
-      queryKey: ["story"]
-    }));
+    }).then(value => setPassage(value || null)).catch(() => setPassage({ error: true }))
+      .finally(() => queries.invalidateQueries({ queryKey: ["story"] }));
   });
   useEffect(() => {
     if (phase !== "result" || rewardedRef.current) return;
@@ -385,10 +383,12 @@ function useConsultation({
     };
     const _ = k.base + k.hidden + k.pattern + k.points + k.pulse;
     const U = player.items.includes("book") ? Math.round(_ * 0.1) : 0;
-    const B = tutorial ? Math.round((_ + U) * 0.5) : _ + U;
+    const extra = mission ? caseDef.visit.mission.bonus : 0;
+    const B = tutorial ? Math.round((_ + U) * 0.5) : _ + U + extra;
     setXp({
       ...k,
       book: U,
+      mission: extra,
       total: B
     });
     const te = (gaveUp || interrupted ? 0 : total >= 75 ? 15 : total >= 60 ? 10 : total >= 40 ? 3 : -5) + (substitute && total >= 60 ? 5 : 0);
@@ -396,7 +396,7 @@ function useConsultation({
     awardXp.mutate(B);
     if (te !== 0) awardRep.mutate(te);
   }, [phase, awardRep, awardXp, decisiveCount, findings, gaveUp, grades, interrupted, player.items,
-    pointsScore, strength, substitute, total, tutorial, wrong.length]);
+    pointsScore, strength, substitute, total, tutorial, wrong.length, mission, caseDef.visit]);
   const leave = () => {
     if (treating || interrupted || cutIn) return;
     if (asked.length || examined.length || viewed.length) setConfirmLeave(true);else onExit();
@@ -976,7 +976,7 @@ function useConsultation({
     finishError, withLevelUp, finish, cutIn, skipCutIn, leave, referral, flash, exam,
     skill, branch, finishPulse, cancelExam, finishExam, inspection, observed, finishInspection,
     cancelInspection, confirmLeave, recordOpen, treating, calendar, lost, healed,
-    muted, vibe, spirit, flashing, flashKey, cost, stageIndex, accepted, moveTo,
+    muted, vibe, spirit, spiritLimit, flashing, flashKey, cost, stageIndex, accepted, moveTo,
     shake, entered, pickPoint, mood, view, motion, nearby, reorder, removePoint, resolveTreatment,
     pendingPoint, toast, bubble, folded, choiceListRef,
     tips, dismissed, dismiss, limit, asked, ask, followups, followupLimit, cue, probe,
@@ -1064,7 +1064,7 @@ export function Consultation(props) {
       daishin: game.substitute,
       unlockedNames: game.caseDef.points.filter(c => unlocked(c.name, game.level)).map(c => c.name),
       storyResult: game.outcome,
-      storyDayLabel: game.storyMode ? `${game.storyMode.day}日目` : null,
+      storyDayLabel: game.storyMode ? dayLabel(game.storyMode.day) : null,
       timePassage: game.passage,
       timeEvent: game.eventLine,
       tutorial: game.tutorial,
@@ -1169,7 +1169,7 @@ export function Consultation(props) {
             children: [game.calendar.month, "月", Math.min(game.calendar.day, 30), "日"]
           }), jsx("span", {
             className: "min-w-0 truncate text-sm text-[var(--dim)]",
-            children: game.tutorial ? "練習" : game.storyMode ? `${game.storyMode.day}日目${game.storyMode.encounter === 2 ? "・再来院" : ""}` : `練習 ${game.caseDef.title}`
+            children: game.tutorial ? "練習" : game.storyMode ? dayLabel(game.storyMode.day) + (game.storyMode.encounter > 1 ? "・再来院" : "") : `練習 ${game.caseDef.title}`
           })]
         }), jsx(Hearts, {
           hearts: game.hearts,
@@ -1192,7 +1192,7 @@ export function Consultation(props) {
         className: "mt-1.5 flex items-center gap-2",
         children: [jsx(Spirit, {
           spirit: game.spirit,
-          max: maxSpirit,
+          max: game.spiritLimit,
           flashKey: game.flashing ? game.flashKey : 0
         }), game.cost && jsxs("span", {
           className: "clue-pop shrink-0 rounded-full bg-[rgba(224,138,99,0.16)] px-2 py-0.5 text-[11px] font-bold whitespace-nowrap text-[var(--vermillion)]",
@@ -1260,7 +1260,8 @@ export function Consultation(props) {
           children: [jsxs("div", {
             ref: game.choiceListRef,
             className: "choices",
-            children: [game.phase === "interview" && jsx("p", {
+            children: [game.phase === "interview" && game.storyMode && jsx(Mission, { visit: game.caseDef.visit, compact: true }),
+              game.phase === "interview" && jsx("p", {
               className: "complaint",
               children: "主訴　" + game.caseDef.chiefComplaint
             }), game.phase !== "treatment" && game.tips[game.phase] && jsxs("div", {
@@ -1658,7 +1659,9 @@ export function Consultation(props) {
             role: "group",
             "aria-label": "カルテ",
             className: "grid gap-4",
-            children: [jsxs("section", {
+            children: [game.storyMode && jsx(Mission, { visit: game.caseDef.visit }),
+              game.caseDef.visit?.previous && jsx(VisitHistory, { visit: game.caseDef.visit }),
+              jsxs("section", {
               "aria-label": "来院時の様子",
               children: [jsx("h3", {
                 className: "text-sm font-bold text-[var(--gold)]",
