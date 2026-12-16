@@ -87,7 +87,7 @@ export default function TsuboPage() {
         </Link>
       } featuredPoints={
         <nav aria-label="代表的なツボ" className={styles.featured}>
-          <h2>代表的なツボ</h2>
+          <h2 className="topic-heading">代表的なツボ</h2>
           <ul>
             {featuredPoints.map(({ name, kana, code, codeLower }) => (
               <li key={code}>

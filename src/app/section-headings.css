@@ -1,0 +1,25 @@
+/* Mark a change of topic, leaving card titles, disclosure controls and alerts distinct. */
+main :is(
+  h2.topic-heading,
+  section > h2.reader-section-title,
+  section:not(.page-help, .page-link-card, .border-l-4) > h2.page-section-heading,
+  section:not(.atlas-use-card) > h2.atlas-section-title,
+  .atlas-guide-points-heading > h2.atlas-section-title,
+  .prose > h2[id^="article-heading-"],
+  .acupuncture-chapter-heading,
+  h2[id^="point-topic-"],
+  .library-group > header,
+  h2[id^="tools-"],
+  h2:is([id="acupoint-research-title"], [id="acupoint-name-heading"]),
+  :is([id="nearby-comparisons"], [id="case-comparison"], [id="tsubo-symptom-related"], [id="tsubo-symptom-guide-connection"]) > h2
+) {
+  --topic-ink: var(--reading-topic-ink, #163f3c);
+  border-inline-start: 3px solid var(--topic-ink);
+  background-color: color-mix(in srgb, var(--topic-ink) 5%, var(--bg-washi));
+  padding: .58rem clamp(.65rem, 2vw, .9rem);
+  line-height: 1.55;
+  text-wrap: pretty;
+  overflow-wrap: anywhere;
+  break-after: avoid;
+}
+.dark main { --reading-topic-ink: #b9ded3; }

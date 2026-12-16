@@ -20,17 +20,17 @@ export default function EditorialPolicyPage() {
       </nav>
     </PageIntro>
     <p className="leading-relaxed">伝統的な分類、現代医学の研究結果、理解を助ける比喩を区別します。文献が存在することと、教材の説明がその文献で支持されることは別々に確認します。</p>
-    <section id="current-review" className="scroll-mt-28 space-y-3"><h2 className="text-xl font-bold">現在の確認状況</h2>
+    <section id="current-review" className="scroll-mt-28 space-y-3"><h2 className="topic-heading text-xl font-bold">現在の確認状況</h2>
       <p>候補となった論文{PAPERS_DATABASE.length}件を確認し、{VERIFIED_PAPERS.length}件で題名・著者・掲載誌などを確認できました。撤回された論文や、書誌・原典を確認できなかった論文は、文献ライブラリの研究一覧とその検索対象から外しています。</p>
       <p>書誌が一致した論文のうち{checkedPapers.length}件は、抄録または本文の一部も参照しました。研究の対象・比較・結果をまとめ、参照した箇所と日付を論文ごとに示しています。ツボ図鑑や症状別ガイドで直接紹介する研究は、各ページで出典を確認できます。</p>
       <p>古典{CLASSICAL_TEXTS.filter(classic => classic.verifiedQuotation).length}件では、電子本文から確認した箇所を引用し、以前掲載した文章との字句の違いを項目ごとに説明しています。引用の出典は電子本文です。底本の画像を調べる場合は、原典側の資料をご覧ください。</p>
       <Link href="/safety" className="underline">受診の目安・安全性の出典と確認範囲</Link>
     </section>
     <section aria-labelledby="review-inventory" className="space-y-3">
-      <h2 id="review-inventory" className="text-xl font-bold">確認対象の一覧</h2>
+      <h2 id="review-inventory" className="topic-heading text-xl font-bold">確認対象の一覧</h2>
       <p>{summary.generatedAt}に作成した一覧では、記事や講義、ツボ図鑑の文章や図など{summary.statements.toLocaleString('ja-JP')}件を見直しの対象としました。このうち{summary.priorityStatements.toLocaleString('ja-JP')}件は、受診の目安や研究結果の数値など、優先して確認する記述です。</p>
     </section>
-    <section id="review-criteria" className="scroll-mt-28 space-y-3"><h2 className="text-xl font-bold">記述ごとに確認すること</h2><ol className="list-decimal pl-5 space-y-2">
+    <section id="review-criteria" className="scroll-mt-28 space-y-3"><h2 className="topic-heading text-xl font-bold">記述ごとに確認すること</h2><ol className="list-decimal pl-5 space-y-2">
       <li>出典の著者、題名、年、識別子が一致しているか。訂正・撤回がないか。</li>
       <li>原典のどのページ・表・段落が記述を支持するか。</li>
       <li>対象、比較、評価時点、効果量・不確実性を正しく説明しているか。</li>
@@ -38,12 +38,12 @@ export default function EditorialPolicyPage() {
       <li>紹介・受診の判断や施術上の注意を、資格を持つ監修者が確認したか。</li>
     </ol></section>
     <section id="review-record" className="scroll-mt-28 space-y-3">
-      <h2 className="text-xl font-bold">第三者監修の状況</h2>
+      <h2 className="topic-heading text-xl font-bold">第三者監修の状況</h2>
       <p>執筆者が出典を確認しています。第三者の専門家による監修は完了していません。</p>
       <p>監修を実施した項目は、監修者の氏名・資格、対象の版と範囲、確認日、修正内容を記録します。本文を改訂した場合は、変更した箇所を改めて確認します。</p>
     </section>
     <section id="revision-history" className="scroll-mt-28 space-y-6 border-t border-linen pt-6 ">
-      <h2 className="font-serif text-xl font-bold">教材改訂の履歴</h2>
+      <h2 className="topic-heading font-serif text-xl font-bold">教材改訂の履歴</h2>
       <section className="space-y-3">
         <h3 className="font-serif text-lg font-bold">安全性を優先した修正</h3>
         <p>全日本鍼灸学会の2025年版安全対策ガイドラインなどを参照し、経穴教材の一律の安全深度・骨による安全保証を取り下げました。記事の伝統理論と医学的診断の同一視、症状ガイドの受診案内も修正しています。これは該当箇所の確認・修正であり、全件の監修完了を意味しません。</p>

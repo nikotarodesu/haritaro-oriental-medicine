@@ -49,7 +49,7 @@ export default function GlossaryIndex({ terms }: { terms: Array<GlossaryTerm & {
     {categories.map(group => {
       const groupTerms = filtered.filter(term => term.category === group);
       return groupTerms.length > 0 && <section key={group} aria-label={group} className="space-y-3">
-        <h2 className="font-serif text-xl font-bold">{group}</h2>
+        <h2 className="topic-heading font-serif text-xl font-bold">{group}</h2>
         <div className="grid items-start gap-3 md:grid-cols-2">{groupTerms.map(term => <section key={term.term} id={`term-${term.term}`} className="glossary-entry scroll-mt-28 space-y-2 rounded-2xl border border-[#D9E3DD] bg-[#FCFAF6] p-5 dark:border-[#2A3B4A] dark:bg-[#17212A] target:bg-[#EBF3EF] target:ring-2 target:ring-[#74BA9E] dark:target:bg-[#182823]">
           <h3 tabIndex={-1} className="text-lg font-bold">{term.displayTerm ?? term.term}<span className="ml-2 text-sm font-normal">（{term.reading}）</span></h3>
           <p className="text-base leading-[1.75]">{term.oneLiner}</p>

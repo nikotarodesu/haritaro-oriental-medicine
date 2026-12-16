@@ -8,6 +8,7 @@
 @import "./atlas-shared.css";
 @import "./reading-shared.css";
 @import "./study-diagram-shared.css";
+@import "./section-headings.css";
 
 @custom-variant dark (&:where(.dark, .dark *));
 
