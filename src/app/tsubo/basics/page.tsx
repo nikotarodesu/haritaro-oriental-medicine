@@ -44,9 +44,9 @@ const GUIDES = [
   },
   {
     icon: GitFork,
-    href: "/tsubo/pairs",
+    href: "/tsubo/pairs#classical-texts",
     title: "伝統的な配穴例",
-    description: "古典や教材に載るツボの組み合わせの例を一覧で見られます。",
+    description: "古典に出てくるツボの組み合わせと、その出典を読めます。",
   },
 ] as const;
 
