@@ -91,7 +91,7 @@ export default function HomePage() {
               <PlatformSearchForm label="ツボ・症状・東洋医学の用語を探す" placeholder="合谷、肩こり、陰陽など" />
               <div className="cover-direct">
                 <Link className="cover-row" href="/tsubo" data-analytics-action="home_atlas">人体図から探す<ArrowRight aria-hidden="true" /></Link>
-                <Link className="cover-row" href="/symptoms">受診の目安を調べる<ArrowRight aria-hidden="true" /></Link>
+                <Link className="cover-row" href="/symptoms">症状から探す<ArrowRight aria-hidden="true" /></Link>
               </div>
               <nav className="cover-examples" aria-label="気になる症状から探す">
                 <Link href="/symptoms/headache-stiff-neck">頭痛・首肩こり</Link>
