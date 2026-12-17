@@ -37,10 +37,22 @@ type ViewMode = "grid" | "table";
 
 const PAGE_SIZE = 24;
 
+const extraPointKey = (term: string) => normalizeSearchText(term).replace(/[-\s]/g, "");
 const extraPointLookup = new Map(EXTRA_POINTS.flatMap(point =>
   [point.name, point.kana, point.code, point.slug, ...point.alternateCodes]
-    .map(term => [normalizeSearchText(term).replace(/[-\s]/g, ""), point] as const),
+    .map(term => [extraPointKey(term), point] as const),
 ));
+// Keep official names and codes ahead of aliases; never guess on ambiguous aliases.
+const extraPointAliases = new Map<string, (typeof EXTRA_POINTS)[number] | null>();
+for (const point of EXTRA_POINTS) {
+  for (const alias of point.aliases ?? []) {
+    const key = extraPointKey(alias);
+    if (!key || extraPointLookup.has(key)) continue;
+    const previous = extraPointAliases.get(key);
+    if (previous === undefined) extraPointAliases.set(key, point);
+    else if (previous?.code !== point.code) extraPointAliases.set(key, null);
+  }
+}
 const EXAMPLE_SEARCH_TERMS = ["合谷", "手首", "ひざ"];
 const DEFAULT_SELECTION = {
   selectedBodyPart: "すべて",
@@ -347,7 +359,8 @@ export default function TsuboInteractiveClient({ bodyMapChoices, heading, featur
   }
 
   const hasSearchQuery = searchQuery.trim().length > 0;
-  const extraPoint = extraPointLookup.get(searchTopic.replace(/[-\s]/g, ""));
+  const extraKey = searchTopic.replace(/[-\s]/g, "");
+  const extraPoint = extraPointLookup.get(extraKey) ?? extraPointAliases.get(extraKey);
   const selectedFilters = [
     selectedBodyPart !== "すべて" && selectedBodyPart,
     selectedMeridian !== "すべて" && selectedMeridian,
