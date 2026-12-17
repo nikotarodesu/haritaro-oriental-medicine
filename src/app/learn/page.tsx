@@ -79,7 +79,7 @@ export default function LearnGuidePage() {
         <p className={styles.intro}>{introduction}</p>
         <div className={styles.actions}>
           <PublicReadingStart firstHref={readingUnits[0].href} className="reading-start" />
-          <Link href={ACUPUNCTURE_GUIDE.href} className="ui-text-link">初めての方は「{ACUPUNCTURE_GUIDE.label}」から<ArrowRight size={16} aria-hidden="true" /></Link>
+          <Link href="#reading-topics" className="ui-text-link">全{readingUnits.length}講から選ぶ<ArrowRight size={16} aria-hidden="true" /></Link>
         </div>
         <FiveElementsPlate />
       </header>
@@ -89,64 +89,67 @@ export default function LearnGuidePage() {
         <PublicLectureIndex series="reading" showTopics />
       </section>
 
-      <section aria-labelledby="exercise-topics" className={styles.contents}>
-        <h2 id="exercise-topics" className="reader-section-title">演習の目次</h2>
-        <PublicLectureIndex separateChapterAnchors excludeHrefs={readingUnits.map(unit => unit.href)} />
-      </section>
+      <HashTargetDetails className={styles.more} summary={<><span>もっと学ぶ</span><ChevronDown size={18} aria-hidden="true" /></>}>
+        <div className={styles.moreContents}>
+          <section aria-labelledby="oriental-reading" className={styles.contents}>
+            <h2 id="oriental-reading" className="reader-section-title">図解記事</h2>
+            <div>
+              <ul className={styles.articles}>
+                {FEATURED_ARTICLES.map(({ id, summary }) => {
+                  const article = articles.find(candidate => candidate.id === id);
+                  if (!article) return null;
+                  return (
+                    <li key={article.id}>
+                      <Link href={`/articles/${article.id}`} className={styles.article}>
+                        <ArticleCover articleId={id} className={styles.cover} />
+                        <span>
+                          <strong>{article.title}</strong>
+                          <span className="learning-article-summary">{summary}</span>
+                        </span>
+                        <ArrowRight size={17} aria-hidden="true" />
+                      </Link>
+                    </li>
+                  );
+                })}
+              </ul>
+              <nav aria-label="関連する読み物" className={styles.links}>
+                <Link href="/learn/essentials" className="ui-text-link">図で要点を振り返る<ArrowRight size={16} aria-hidden="true" /></Link>
+                <Link href="/articles" className="ui-text-link">図解記事を一覧で見る<ArrowRight size={16} aria-hidden="true" /></Link>
+                <Link href={ACUPUNCTURE_GUIDE.href} className="ui-text-link">{ACUPUNCTURE_GUIDE.label}<ArrowRight size={16} aria-hidden="true" /></Link>
+                <Link href={ACUPUNCTURE_RESEARCH.href} className="ui-text-link">{ACUPUNCTURE_RESEARCH.title}<ArrowRight size={16} aria-hidden="true" /></Link>
+              </nav>
+            </div>
+          </section>
 
-      <section aria-labelledby="mini-case-topics" className={styles.contents}>
-        <h2 id="mini-case-topics" className="reader-section-title">ミニケース</h2>
-        <div className={styles.cases}>
-          {Object.keys(COURSE_MINI_CASES).map(seriesId => (
-            <HashTargetDetails key={seriesId} className="reader-contents"
-              summary={<><span>{COURSE_MINI_CASES[seriesId].title}</span><ChevronDown aria-hidden="true" /></>}>
-              <CourseMiniCase seriesId={seriesId} headingLevel={3} />
-            </HashTargetDetails>
-          ))}
+          <div className={styles.resources}>
+            <nav aria-label="学んだことを確かめる">
+              <Link href="/clinical" className={styles.clinical}>臨床演習へ進む<ArrowRight size={17} aria-hidden="true" /></Link>
+            </nav>
+            <nav aria-label="東洋医学を詳しく調べる" className={styles.links}>
+              <Link href="/diagnosis" className="ui-text-link">気血水の体質チェック（学習用）</Link>
+              <Link href="/glossary" className="ui-text-link">用語集</Link>
+              <Link href="/library" className="ui-text-link">古典・論文</Link>
+              <Link href="/editorial-policy" className="ui-text-link">出典の確認方法と監修状況</Link>
+            </nav>
+          </div>
+          <section aria-labelledby="exercise-topics" className={styles.contents}>
+            <h2 id="exercise-topics" className="reader-section-title">演習の目次</h2>
+            <PublicLectureIndex separateChapterAnchors excludeHrefs={readingUnits.map(unit => unit.href)} />
+          </section>
+
+          <section aria-labelledby="mini-case-topics" className={styles.contents}>
+            <h2 id="mini-case-topics" className="reader-section-title">ミニケース</h2>
+            <div className={styles.cases}>
+              {Object.keys(COURSE_MINI_CASES).map(seriesId => (
+                <HashTargetDetails key={seriesId} className="reader-contents"
+                  summary={<><span>{COURSE_MINI_CASES[seriesId].title}</span><ChevronDown aria-hidden="true" /></>}>
+                  <CourseMiniCase seriesId={seriesId} headingLevel={3} />
+                </HashTargetDetails>
+              ))}
+            </div>
+          </section>
         </div>
-      </section>
-
-      <section aria-labelledby="oriental-reading" className={styles.contents}>
-        <h2 id="oriental-reading" className="reader-section-title">図解記事</h2>
-        <div>
-          <ul className={styles.articles}>
-            {FEATURED_ARTICLES.map(({ id, summary }) => {
-              const article = articles.find(candidate => candidate.id === id);
-              if (!article) return null;
-              return (
-                <li key={article.id}>
-                  <Link href={`/articles/${article.id}`} className={styles.article}>
-                    <ArticleCover articleId={id} className={styles.cover} />
-                    <span>
-                      <strong>{article.title}</strong>
-                      <span className="learning-article-summary">{summary}</span>
-                    </span>
-                    <ArrowRight size={17} aria-hidden="true" />
-                  </Link>
-                </li>
-              );
-            })}
-          </ul>
-          <nav aria-label="関連する読み物" className={styles.links}>
-            <Link href="/articles" className="ui-text-link">図解記事を一覧で見る<ArrowRight size={16} aria-hidden="true" /></Link>
-            <Link href={ACUPUNCTURE_GUIDE.href} className="ui-text-link">{ACUPUNCTURE_GUIDE.label}<ArrowRight size={16} aria-hidden="true" /></Link>
-            <Link href={ACUPUNCTURE_RESEARCH.href} className="ui-text-link">{ACUPUNCTURE_RESEARCH.title}<ArrowRight size={16} aria-hidden="true" /></Link>
-          </nav>
-        </div>
-      </section>
-
-      <div className={styles.resources}>
-        <nav aria-label="学んだことを確かめる">
-          <Link href="/clinical" className={styles.clinical}>臨床演習へ進む<ArrowRight size={17} aria-hidden="true" /></Link>
-        </nav>
-        <nav aria-label="東洋医学を詳しく調べる" className={styles.links}>
-          <Link href="/diagnosis" className="ui-text-link">気血水の体質チェック（学習用）</Link>
-          <Link href="/glossary" className="ui-text-link">用語集</Link>
-          <Link href="/library" className="ui-text-link">古典・論文</Link>
-          <Link href="/research" className="ui-text-link">研究アーカイブ（新しい研究の紹介）</Link>
-          <Link href="/editorial-policy" className="ui-text-link">出典の確認方法と監修状況</Link>
-        </nav>
-      </div>
+      </HashTargetDetails>
     </div>
   );
 }

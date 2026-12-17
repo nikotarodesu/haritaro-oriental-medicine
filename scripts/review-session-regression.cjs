@@ -474,7 +474,19 @@ setLearningStorageAdapter(null);
 
 // Moving through a lecture's radio choices must not grade them or affect review history.
 const ReadingCheck = client('src/components/curriculum/ReadingUnitCheck.tsx');
-const [readingQuestion] = load('src/data/publicLectures/readingUnitQuestions').READING_UNIT_QUESTIONS;
+const { READING_UNIT_QUESTIONS, getReadingUnitQuestions } = load('src/data/publicLectures/readingUnitQuestions');
+for (const { slug } of load('src/data/publicLectures/readingUnits').readingUnits) {
+  const items = getReadingUnitQuestions(slug);
+  const [first, extra] = ReadingCheck({ unitId: slug, questions: items }).props.children;
+  assert.equal(first.props.question.id, items[0].id, slug + ' opens with one matching question');
+  assert.equal(first.props.number, 1);
+  assert.equal(extra.type, 'details');
+  assert(!extra.props.open, slug + ' keeps more questions optional');
+  const others = nodes(extra).filter(node => node.type === first.type);
+  assert.deepEqual(others.map(node => node.props.question.id), Array.from(items.slice(1), item => item.id));
+  assert(others.every((node, index) => node.props.number === index + 2));
+}
+const [readingQuestion] = READING_UNIT_QUESTIONS;
 const readingElement = ReadingCheck({ unitId: 'getting-started', questions: [readingQuestion] }).props.children[0];
 function renderReading() { cursor = 0; tree = readingElement.type(readingElement.props); }
 function choices() { return nodes(tree).filter(node => node.type === 'input' && node.props.type === 'radio'); }

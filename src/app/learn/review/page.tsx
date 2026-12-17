@@ -21,7 +21,8 @@ export const metadata: Metadata = {
 export default function LearningReviewPage() {
   return <div className="page-layout space-y-6">
     <PageIntro title="確認問題と復習" description={description} art="practice">
-      <Link href="/learn" className="page-secondary-action">東洋医学の学習案内へ</Link>
+      <Link href="/tsubo/practice" className="ui-text-link inline-flex min-h-11 items-center">ツボの小テストを始める</Link>
+      <Link href="/learn" className="ui-text-link inline-flex min-h-11 items-center">講義の目次へ</Link>
     </PageIntro>
     <noscript>
       <style>{".learning-review-loading { display: none; }"}</style>
