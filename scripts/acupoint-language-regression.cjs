@@ -417,7 +417,7 @@ function checkBuiltPointPages(buildDir) {
     if (code === 'lu11') {
       assert.match(uses, /data-traditional-stimulation[^>]*>[^<]*刺絡（瀉血）[^<]*灸を用いる別の古典[^<]*現代の治療法の推奨や一律の禁忌を示すものではありません[^<]*刺絡は自分で行わないでください/);
       assert(uses.includes(TRADITIONAL_POINT_USES.lu11.source.url), `${route}: cites the actual historical text`);
-      assert(uses.includes('acupoint-cautions'), `${route}: preserves the current safety section`);
+      assert(markup.includes('id="acupoint-cautions"'), `${route}: preserves the current safety section`);
     } else {
       assert(!uses.includes('data-traditional-stimulation'), `${route}: no unsupported traditional stimulation note`);
     }
