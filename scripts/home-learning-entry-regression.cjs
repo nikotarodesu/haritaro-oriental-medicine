@@ -49,7 +49,7 @@ assert(home.includes('href="/learn#mini-case-topics"') && home.includes('解答�
 assert(!/<details[^>]*\bopen\b/.test(home));
 assert.match(home, /aria-label="気になる症状から探す"[^>]*>.*?href="\/symptoms\/headache-stiff-neck"/);
 assert.doesNotMatch(home, />\s*知\s*</);
-assert.match(home, /<h1 class="sr-only md:not-sr-only cover-site-heading">東洋医学を学ぶ<\/h1>/);
+assert.match(home, /<h1 class="sr-only md:not-sr-only cover-site-heading">はり太郎の東洋医学<\/h1>/);
 for (const heading of ['ツボを図で探す', '東洋医学を学ぶ', '症例で見立てを練習']) assert(home.includes(`<span class="cover-headline-compact">${heading}</span>`));
 assert.match(home, /href="\/clinical"[^>]*><strong>臨床演習の一覧を見る<\/strong>/);
 assert.match(home, /href="\/clinical\/simulation"[^>]*>ゲームで問診・見立てを練習/);
@@ -62,8 +62,14 @@ for (const [code, name, reading] of [['st36', '足三里', 'あしさんり'], [
   const card = home.split('href="/tsubo/' + code + '#acupoint-diagram"')[1]?.split('</a>')[0];
   assert(card?.includes(code + '-ink.webp') && card.includes('<strong>' + name + '</strong>') && card.includes(reading) && card.includes(code.toUpperCase()));
 }
+for (const [code, x, y] of [['li4', '44%', '58.5%'], ['pc6', '51.7%', '34.25%'], ['st36', '46%', '41%'], ['lr3', '36%', '54%']]) {
+  const card = home.split(`href="/tsubo/${code}#acupoint-diagram"`)[1]?.split('</a>')[0];
+  assert(card?.includes(`data-portrait="${code}"`) && card.includes(`style="left:${x};top:${y}"`),
+    code + ': the home marker stays registered to its own drawing');
+}
 const collection = JSON.parse(home.match(/<script type="application\/ld\+json">(.*?)<\/script>/)[1]);
-assert.equal(collection.name, '東洋医学を学ぶ');
+assert.equal(collection.name, 'はり太郎の東洋医学');
+assert.match(load('src/config/seo').SITE_TITLE, /^はり太郎の東洋医学｜/);
 for (const service of ['361のツボ', '講義', '模擬症例']) assert(collection.description.includes(service));
 assert.equal(collection.description, load('src/config/series').PLATFORM_DESCRIPTION, 'The collection keeps the existing site description');
 assert.equal(collection.isPartOf['@id'], 'https://www.haritaro.jp/#website');

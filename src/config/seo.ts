@@ -32,7 +32,7 @@ export const SITE_AUTHOR = {
 } as const;
 export const HOME_HEADING = "東洋医学を学ぶ";
 export const SITE_SECTIONS_LABEL = "ツボ図鑑・東洋医学の講義・臨床演習";
-export const SITE_TITLE = seriesPageTitle(`${HOME_HEADING}｜ツボ図鑑・講義・臨床演習`, "reading");
+export const SITE_TITLE = `${SITE_NAME}の東洋医学｜ツボ図鑑・鍼灸の講義・臨床演習`;
 export const SHARED_OG_IMAGES = [{
   url: SITE_ORIGIN + "/og-image.png?v=20261120",
   width: 1200,
