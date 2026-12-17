@@ -202,11 +202,23 @@ export const NEARBY_COMPARISONS: readonly NearbyComparison[] = [
   },
 ];
 
-export function findNearbyComparison(codes: readonly string[]) {
+export type ComparisonFigure = Pick<NearbyComparison, "id" | "size" | "figureLabel" | "points"> & { isSubset?: boolean };
+
+export function findNearbyComparison(codes: readonly string[]): ComparisonFigure | undefined {
   const selected = new Set(codes.map(code => code.toLowerCase()));
-  return NEARBY_COMPARISONS.find(({ points }) =>
+  if (selected.size < 2 || selected.size !== codes.length) return;
+  const exact = NEARBY_COMPARISONS.find(({ points }) =>
     points.length === codes.length && points.every(({ code }) => selected.has(code)),
   );
+  if (exact) return exact;
+
+  // Only reuse a plate if every selection is a plotted point, not just a reference landmark.
+  for (const group of NEARBY_COMPARISONS) {
+    const points = group.points.filter(({ code }) => selected.has(code));
+    if (points.length === selected.size) {
+      return { id: group.id, size: group.size, figureLabel: group.region, points, isSubset: true };
+    }
+  }
 }
 
 export function getNearbyComparisons(code: string) {

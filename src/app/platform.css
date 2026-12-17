@@ -185,11 +185,10 @@
 .cover .cover-copy .reading-start {
   margin-bottom: 1rem;
   min-height: 3.4rem;
-  background: var(--bg-card);
-  border: 1px solid var(--border-control);
-  color: var(--text-sumi);
+  background: var(--action-bg);
+  color: var(--action-text);
 }
-.cover-copy .reading-start > svg:last-child { color: var(--cover-rust); }
+.cover .cover-copy .reading-start:hover { background: var(--action-hover); }
 .cover-chapters, .cover-case { padding-block: 1.75rem 2rem; min-width: 0; align-self: center; }
 .cover-chapters h2, .cover-case h2 { font: 600 clamp(1.375rem, 3vw, 1.75rem)/1.5 var(--font-serif); }
 .cover-chapters h2 { margin-bottom: 1.2rem; }

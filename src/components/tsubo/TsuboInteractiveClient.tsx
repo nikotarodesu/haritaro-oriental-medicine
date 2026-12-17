@@ -539,7 +539,10 @@ export default function TsuboInteractiveClient({ bodyMapChoices, heading, featur
         </section>
         <div className="atlas-search-options">
           <details className="atlas-other-filters" open={hasOtherFilters || undefined}>
-            <summary>{hasOtherFilters ? [selectedCategory !== "すべて" && selectedCategory, onlyPublished && "主要経穴"].filter(Boolean).join("・") : "要穴・主要経穴で絞る"}</summary>
+            <summary>
+              <strong>絞り込み</strong>
+              {hasOtherFilters ? [selectedCategory !== "すべて" && selectedCategory, onlyPublished && "主要経穴"].filter(Boolean).join("・") : "要穴・主要経穴"}
+            </summary>
             <div className="atlas-filter-list" aria-label="要穴分類" role="group">
               {KEY_POINT_FILTER_LABELS.map(category => (
                 <button key={category} type="button" aria-pressed={selectedCategory === category}

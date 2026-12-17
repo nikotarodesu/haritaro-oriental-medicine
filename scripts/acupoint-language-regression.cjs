@@ -140,6 +140,8 @@ for (const group of NEARBY_COMPARISONS) {
 }
 assert.deepEqual(Array.from(getNearbyComparisons('te21')[0].points, point => point.code), ['te21', 'si19', 'gb2']);
 assert.equal(getNearbyComparisons('li4').length, 0);
+assert.equal(findNearbyComparison(['st35', 'st36']), undefined, 'A landmark is not a selectable marker');
+assert.equal(findNearbyComparison(['pc6', 'pc5', 'st36']), undefined, 'Never drop the third point of a mixed selection');
 const shin = getNearbyComparisons('st35')[0];
 assert.equal(shin.id, 'shin');
 assert.equal(getNearbyComparisons('st41')[0].id, shin.id);
@@ -160,7 +162,16 @@ for (const guide of ATLAS_COMPARISON_GUIDES) {
   const { points } = NEARBY_COMPARISONS.find(({ id }) => id === guide.id);
   const codes = Array.from(points, ({ code }) => code.toUpperCase()).reverse();
   assert.equal(findNearbyComparison(codes)?.id, guide.id, `${guide.id}: all selected points in any order use the dedicated figure`);
-  assert.equal(findNearbyComparison(codes.slice(1))?.id === guide.id, false, `${guide.id}: a partial selection has no unrelated point markers`);
+  for (const omitted of codes) {
+    const subset = codes.filter(code => code !== omitted);
+    const diagram = findNearbyComparison(subset);
+    if (subset.length < 2) assert.equal(diagram, undefined);
+    else {
+      assert.equal(diagram?.id, guide.id);
+      assert.equal(diagram.isSubset, true);
+      assert.deepEqual(Array.from(diagram.points, point => point.code.toUpperCase()).sort(), subset.sort(), 'Only selected markers are present');
+    }
+  }
   assert.equal(findNearbyComparison([...codes, codes[0]]), undefined, `${guide.id}: the comparison must be an exact match`);
 }
 for (const [id, slug, codes, cue, correct] of [
@@ -390,7 +401,14 @@ function checkBuiltPointPages(buildDir) {
         assert(header.indexOf('data-portrait=') > header.indexOf('class="atlas-point-lead"'), `${route}: the portrait complements the location sentence`);
         assert.equal(header.split(`data-portrait="${code}"`).length, 2, `${route}: one portrait of the current point`);
         assert.match(header, /<img\b[^>]*alt="[^"]*朱の丸[^"]+"[^>]*>/, `${route}: the portrait identifies its marker without relying on colour alone`);
-        assert(header.includes(code === 'pc6' ? '手首と腱の目印を見る' : '骨の目印を見る'), `${route}: the link names the landmarks in this drawing`);
+        if (code === 'li4') {
+          const intro = markup.slice(0, locationChapter.index);
+          assert.match(header, /href="#acupoint-diagram"[^>]*>詳しい位置図を見る/);
+          assert.equal(intro.match(/href="#(?:acupoint-diagram|point-topic-location)"/g)?.length, 1, `${route}: one prominent link to the diagram`);
+          assert.match(locationChapter.markup, /data-point-marker[\s\S]*data-atlas-guide-choices=/, `${route}: show the diagram before its controls`);
+        } else {
+          assert(header.includes(code === 'pc6' ? '手首と腱の目印を見る' : '骨の目印を見る'), `${route}: the link names the landmarks in this drawing`);
+        }
       }
       assert.equal(sectionIds.get('acupoint-diagram'), 1, `${route}: one shared diagram and print target`);
       assert.match(locationChapter.markup, /<div\b[^>]*id="acupoint-diagram"[^>]*tabindex="-1"[^>]*>/, `${route}: native fragment navigation can focus the diagram`);

@@ -12,7 +12,7 @@ export default function AcupointAtlasDiagrams({ point }: { point: AcupointMaster
   return (
     <AtlasLocationFigure>
       <figure className="atlas-figure atlas-figure--labelled">
-        <AtlasLandmarkGuide code="li4" controlsFirst>
+        <AtlasLandmarkGuide code="li4">
           <AtlasLocationDiagram pointName={point.name}>
             <HeguHandDiagram />
           </AtlasLocationDiagram>

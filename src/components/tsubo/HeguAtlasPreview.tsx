@@ -39,7 +39,7 @@ export default function HeguAtlasPreview({ point }: { point: AcupointDetail }) {
   return (
     <article data-atlas-point={point.code} className={`page-layout atlas-page atlas-entry ${styles.folio}`}>
       <AcupointArticleHeader point={point} />
-      <AcupointContentsNav hasTraditional hasPairs />
+      <AcupointContentsNav hasTraditional hasPairs showLocation={false} />
       <section className="point-quick-summary" aria-label="まずここだけ">
         <h2 className="point-quick-summary-title">まずここだけ</h2>
         <dl className="point-quick-summary-list">

@@ -502,7 +502,7 @@ assert(declares('.tsubo-compare-page :is(button, input), .anatomy-viewer :is(but
 async function checkComparisonHeader() {
   const emptyComponent = { __esModule: true, default: () => null };
   const DictionaryReturnLink = () => null;
-  const choices = [...TSUBOS, tsubo('LI15', '肩髃'), tsubo('TE14', '肩髎')];
+  const choices = [...TSUBOS, tsubo('LI15', '肩髃'), tsubo('TE14', '肩髎'), tsubo('PC6', '内関'), tsubo('PC5', '間使'), tsubo('ST37', '上巨虚')];
   const page = client('src/app/tsubo/compare/page.tsx', {
     '@/config/seo': { pageSocialMetadata: () => ({}), seriesPageTitle: title => title },
     '@/components/tsubo/AtlasDictionaryReturnLink': { __esModule: true, default: DictionaryReturnLink },
@@ -535,6 +535,12 @@ async function checkComparisonHeader() {
     assert.equal(nodes(header).some(node => node.props?.href === '/tsubo/pairs?return=1#featured-acupoint-pair-four-gates'), params.from === 'pairs', 'Only pair-directory visits receive a return link');
     const links = nodes(header).filter(node => node.props?.['data-analytics-action'] === 'compare_case');
     assert.equal(links.length, 0, 'Case links follow the diagrams rather than appearing in the heading');
+  }
+  for (const [a, b, id] of [['pc6', 'pc5', 'forearm'], ['st37', 'st36', 'shin']]) {
+    const pair = await page.render({ searchParams: Promise.resolve({ a, b }) });
+    const diagram = nodes(pair).find(node => node.props?.sharedDiagram)?.props.sharedDiagram.figure.props.comparison;
+    assert.equal(diagram?.id, id);
+    assert.deepEqual(Array.from(diagram.points, point => point.code).sort(), [a, b].sort());
   }
   const shoulder = await page.render({ searchParams: Promise.resolve({ a: 'te14', b: 'li15' }) });
   const group = nodes(shoulder).find(node => node.props?.sharedDiagram)?.props.sharedDiagram;
