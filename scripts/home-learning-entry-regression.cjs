@@ -47,7 +47,8 @@ assert.equal((home.match(/name="cover-point"/g) ?? []).length, 4);
 assert.equal((home.match(/<details\b/g) ?? []).length, 4);
 assert(!home.includes('cover-case') && !home.includes('解答例を読む'), 'Home does not show the case prompt or its answer');
 assert(!/<details[^>]*\bopen\b/.test(home));
-assert.match(home, /aria-label="気になる症状から探す"[^>]*>.*?href="\/symptoms\/headache-stiff-neck"/);
+assert.match(home, /href="\/symptoms"[^>]*>症状から探す/);
+assert.doesNotMatch(home, /aria-label="気になる症状から探す"/, 'Use one path to the symptoms guide instead of repeated shortcuts');
 assert.doesNotMatch(home, />\s*知\s*</);
 assert.match(home, /<h1 class="sr-only md:not-sr-only cover-site-heading">はり太郎の東洋医学<\/h1>/);
 for (const heading of ['ツボを図で探す', '東洋医学を学ぶ', '症例で見立てを練習']) assert(home.includes(`<span class="cover-headline-compact">${heading}</span>`));
@@ -62,8 +63,8 @@ assert(homePractice.includes(`href="/cases/${firstCase.id}" class="reading-start
 for (const href of ['/clinical/simulation', '/learn/review', '/clinical', '/learn#mini-case-topics']) assert(homePractice.includes(`href="${href}"`));
 assert(!homePractice.includes('href="/cases#case-catalog"'), 'The catalog is not a competing home primary action');
 assert(home.includes('href="/learn/acupuncture"'), 'The acupuncture guide remains available from home');
-assert(home.indexOf('role="search"') < home.indexOf('href="/symptoms/headache-stiff-neck"'));
-assert(home.indexOf('href="/symptoms/headache-stiff-neck"') < home.indexOf('class="platform-series-grid"'), 'The general guide follows search and precedes the learning paths');
+assert(home.indexOf('role="search"') < home.indexOf('href="/symptoms"'));
+assert(home.indexOf('href="/symptoms"') < home.indexOf('class="platform-series-grid"'), 'The general guide follows search and precedes the learning paths');
 const figure = home.match(/<a[^>]+href="\/tsubo\/li4#acupoint-diagram"[^>]*>[\s\S]*?<\/a>/)?.[0];
 assert(figure?.includes('hegu-ink.webp') && figure.includes('platform-hand-point'), 'The cover links the marked hand illustration to the position diagram');
 for (const [code, name, reading] of [['st36', '足三里', 'あしさんり'], ['pc6', '内関', 'ないかん'], ['lr3', '太衝', 'たいしょう']]) {

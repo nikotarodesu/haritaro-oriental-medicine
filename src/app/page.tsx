@@ -93,11 +93,6 @@ export default function HomePage() {
                 <Link className="cover-row" href="/tsubo" data-analytics-action="home_atlas">人体図から探す<ArrowRight aria-hidden="true" /></Link>
                 <Link className="cover-row" href="/symptoms">症状から探す<ArrowRight aria-hidden="true" /></Link>
               </div>
-              <nav className="cover-examples" aria-label="気になる症状から探す">
-                <Link href="/symptoms/headache-stiff-neck">頭痛・首肩こり</Link>
-                <Link href="/symptoms/lower-back-pain-sciatica">腰痛</Link>
-                <Link href="/symptoms/stress-insomnia">不眠・ストレス</Link>
-              </nav>
             </section>
             <section className="cover-action cover-study" aria-labelledby="study-title">
               <h2 id="study-title"><span className="cover-headline-compact">東洋医学を学ぶ</span><span className="cover-headline-wide">東洋医学を、<br />基礎から学ぶ。</span></h2>

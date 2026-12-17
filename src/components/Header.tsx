@@ -73,7 +73,7 @@ function HeaderLinks({ links, pathname, onNavigate, plain = false }: { links: re
   })}</ul>;
 }
 
-function ClinicalMenu({ pathname, onNavigate }: { pathname: string; onNavigate: () => void }) {
+function ClinicalMenu({ pathname, onNavigate, compact = false }: { pathname: string; onNavigate: () => void; compact?: boolean }) {
   const practiceActive = CLINICAL_PRACTICE_ITEMS.some(item => pathname === item.href || pathname.startsWith(item.href + "/"));
   return <div className="clinical-nav-menu">
     <Link href="/clinical" onClick={onNavigate} aria-current={pathname === "/clinical" ? "page" : undefined} className={`clinical-menu-home ${FOCUS_STYLE}`}>
@@ -81,7 +81,7 @@ function ClinicalMenu({ pathname, onNavigate }: { pathname: string; onNavigate: 
     </Link>
     <HeaderLinks links={CLINICAL_PRIMARY_ITEMS} pathname={pathname} onNavigate={onNavigate} plain />
     <details className="clinical-menu-practice" data-active={practiceActive || undefined}>
-      <summary className={FOCUS_STYLE}><span>練習する</span><ChevronDown aria-hidden="true" /></summary>
+      <summary className={FOCUS_STYLE}><span>{compact ? "弁証・配穴・症例" : "練習する"}</span><ChevronDown aria-hidden="true" /></summary>
       <HeaderLinks links={CLINICAL_PRACTICE_ITEMS} pathname={pathname} onNavigate={onNavigate} plain />
     </details>
   </div>;
@@ -311,16 +311,19 @@ export default function Header() {
         <div className="mx-auto w-full max-w-3xl space-y-3">
           <div className="flex items-center justify-between gap-3"><h2 className="text-base font-semibold">メニュー</h2><button type="button" onClick={() => { closeNavigation(); focusNavigationTrigger(); }} aria-label="メニューを閉じる" className={`inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-lg ${FOCUS_STYLE}`}><X aria-hidden="true" className="h-5 w-5" /></button></div>
           <button type="button" onClick={() => openSearch()} aria-haspopup="dialog" className={`site-menu-search ${FOCUS_STYLE}`}><Search aria-hidden="true" className="h-5 w-5" /><span>サイト内検索</span></button>
-          {[
-            { item: ALL_NAV_ITEMS.tsubo, active: dictionaryActive && !symptomsActive },
-            { item: ALL_NAV_ITEMS.symptoms, active: symptomsActive },
-          ].map(({ item, active }) => (
-            <Link key={item.id} href={item.href} onClick={closeNavigation} aria-current={active ? (pathname === item.href ? "page" : "location") : undefined} className={`flex min-h-[44px] items-center justify-between rounded-lg px-3 py-2.5 text-base font-semibold ${FOCUS_STYLE} ${active ? "bg-[var(--accent-soft)]" : ""}`}>
-              {item.label}<ArrowRight aria-hidden="true" className="h-4 w-4 shrink-0" />
-            </Link>
-          ))}
-          <details className="border-b border-[var(--border-subtle)] pb-2"><summary className={`min-h-[44px] cursor-pointer rounded-lg px-3 py-2.5 text-base font-semibold ${FOCUS_STYLE}`}>{SERIES.reading.shortName}{learnActive ? <span className="ml-2 text-sm font-normal">（現在のカテゴリ）</span> : null}</summary><HeaderLinks links={LEARN_LINKS} pathname={pathname} onNavigate={closeNavigation} /></details>
-          <details className="border-b border-[var(--border-subtle)] pb-2"><summary className={`min-h-[44px] cursor-pointer rounded-lg px-3 py-2.5 text-base font-semibold ${FOCUS_STYLE}`}>{SERIES.practice.shortName}{clinicalActive ? <span className="ml-2 text-sm font-normal">（現在のカテゴリ）</span> : null}</summary><ClinicalMenu pathname={pathname} onNavigate={closeNavigation} /></details>
+          <section aria-label="調べる">
+            <h3 className="px-3 pt-1 text-sm font-semibold">調べる</h3>
+            {[
+              { item: ALL_NAV_ITEMS.tsubo, active: dictionaryActive && !symptomsActive },
+              { item: ALL_NAV_ITEMS.symptoms, active: symptomsActive },
+            ].map(({ item, active }) => (
+              <Link key={item.id} href={item.href} onClick={closeNavigation} aria-current={active ? (pathname === item.href ? "page" : "location") : undefined} className={`flex min-h-[44px] items-center justify-between rounded-lg px-3 py-2.5 text-base font-semibold ${FOCUS_STYLE} ${active ? "bg-[var(--accent-soft)]" : ""}`}>
+                {item.label}<ArrowRight aria-hidden="true" className="h-4 w-4 shrink-0" />
+              </Link>
+            ))}
+          </section>
+          <details className="border-b border-[var(--border-subtle)] pb-2"><summary className={`min-h-[44px] cursor-pointer rounded-lg px-3 py-2.5 text-base font-semibold ${FOCUS_STYLE}`}>学ぶ{learnActive ? <span className="ml-2 text-sm font-normal">（現在のカテゴリ）</span> : null}</summary><HeaderLinks links={LEARN_LINKS} pathname={pathname} onNavigate={closeNavigation} /></details>
+          <details className="border-b border-[var(--border-subtle)] pb-2"><summary className={`min-h-[44px] cursor-pointer rounded-lg px-3 py-2.5 text-base font-semibold ${FOCUS_STYLE}`}>練習する{clinicalActive ? <span className="ml-2 text-sm font-normal">（現在のカテゴリ）</span> : null}</summary><ClinicalMenu pathname={pathname} onNavigate={closeNavigation} compact /></details>
           <details className="border-b border-[var(--border-subtle)] pb-2"><summary className={`min-h-[44px] cursor-pointer rounded-lg px-3 py-2.5 text-base font-semibold ${FOCUS_STYLE}`}>その他の教材・ガイド</summary><HeaderLinks links={OTHER_LINKS} pathname={pathname} onNavigate={closeNavigation} /></details>
           <details><summary className={`min-h-[44px] cursor-pointer rounded-lg px-3 py-2.5 text-base font-semibold ${FOCUS_STYLE}`}>メニュー・表示設定</summary><div className="px-3 pb-3"><button type="button" onClick={() => { focusNavigationTrigger(); closeNavigation(); window.dispatchEvent(new Event(NAV_CUSTOMIZE_EVENT)); }} className={`site-menu-customize ${FOCUS_STYLE}`}>下部メニューを編集</button><HeaderLinks links={SITE_LINKS} pathname={pathname} onNavigate={closeNavigation} /><HeaderSettings onOpenInstall={openInstallGuide} /></div></details>
         </div>

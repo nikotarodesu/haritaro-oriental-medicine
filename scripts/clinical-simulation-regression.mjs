@@ -1,5 +1,6 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
+import { normalizePlayerName, readPlayerName, savePlayerName } from "../public/clinical-simulation/player-name.mjs";
 import { cases, days, store, storyFor, tutorialCase, unlocked, pointScore, pulseFor, pulseBand, visualClues } from "../public/clinical-simulation/engine.js";
 import { samplePulse, depths, cameraStops } from "../public/clinical-simulation/exams.js";
 import { scoreSteps } from "../public/clinical-simulation/report.js";
@@ -24,8 +25,15 @@ import "../public/clinical-simulation/lobby.js";
 
 const key = "haritaro-clinical-sim:v1";
 const values = new Map([[key, JSON.stringify({ nextResultId: 6, caseResults: [], story: null, player: null })]]);
-const storage = { getItem: name => values.get(name) ?? null, setItem: (name, value) => values.set(name, value) };
+const storage = { getItem: name => values.get(name) ?? null, setItem: (name, value) => values.set(name, value), removeItem: name => values.delete(name) };
 Object.defineProperty(globalThis, "localStorage", { value: storage, configurable: true });
+assert.equal(readPlayerName(), "");
+assert.deepEqual(savePlayerName("  試験 太郎  "), { name: "試験 太郎", persisted: true });
+assert.equal(readPlayerName(), "試験 太郎");
+assert.equal([...normalizePlayerName("🌱".repeat(25))].length, 24);
+assert.deepEqual(savePlayerName("　"), { name: "", persisted: true });
+assert.equal(readPlayerName(), "");
+
 const lookup = (mode, day) => encounterFor(mode, storyFor(day), cases, tutorialCase);
 const firstLesson = lookup("tutorial", 1).active;
 assert.equal(firstLesson.decisiveNeed, 1);
