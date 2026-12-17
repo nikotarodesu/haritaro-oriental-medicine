@@ -100,7 +100,7 @@
   line-height: 1.65;
 }
 
-/* Both selectors share a single plate, below the search on small screens. */
+/* Keep the map active on first load and subordinate the other browse tools. */
 .index :global(.atlas-search-panel .tsubo-filter-toggles) {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -122,7 +122,7 @@
 .index :global(.atlas-search-panel .tsubo-filter-toggle[aria-expanded="true"]) {
   border-color: var(--atlas-accent);
   color: var(--atlas-accent);
-  background: none;
+  background: var(--atlas-soft);
 }
 .index :global(.atlas-search-panel #tsubo-body-filter),
 .index :global(.atlas-search-panel #tsubo-detail-filters) {
@@ -245,15 +245,28 @@
 }
 .index :global(.dictionary-search-shortcuts) a:hover { text-decoration: underline; text-underline-offset: .2em; }
 .index :global(.dictionary-search-shortcuts) a:only-child { grid-column: 1 / -1; }
-.index :global(.dictionary-search-shortcuts[data-searching]) a {
-  border: 0;
+.index :global(.atlas-search-options) {
+  border-block-start: 1px solid var(--atlas-line);
+}
+.index :global(.atlas-search-options:has(.atlas-other-filters[open])) {
+  border-color: var(--border-control);
+}
+.index :global([data-atlas-browse-tools]) {
+  border-block-start: 1px solid var(--atlas-line);
+}
+.index :global([data-atlas-browse-tools] a) {
+  min-height: 2.85rem;
+  font-weight: 500;
+}
+.index :global([data-atlas-browse-tools] small) {
+  display: inline-block;
+  margin-inline-start: .55em;
   color: var(--atlas-muted);
   font-size: .8125rem;
-  font-weight: 500;
-  min-height: 2.75rem;
 }
-.index :global(.dictionary-search-shortcuts:not([data-searching])) {
-  border-block-start: 1px solid var(--atlas-line);
+.index :global([data-atlas-browse-tools] a:focus-visible) {
+  outline: 2px solid var(--accent-readable);
+  outline-offset: 2px;
 }
 .index :global(.dictionary-index-links) {
   min-width: 0;
@@ -305,22 +318,6 @@
     border-inline-start: 1px solid var(--atlas-line);
     padding-inline-start: clamp(1.4rem, 3.7vw, 3.3rem);
   }
-  .index :global(.atlas-search-panel:not([data-panel]) .atlas-search-options) { align-self: end; }
-  .index :global(.atlas-search-panel:not([data-panel]) .dictionary-search-shortcuts[data-searching]) {
-    grid-template-columns: minmax(0, 1fr);
-    border-block-start: 1px solid var(--atlas-line);
-  }
-  .index :global(.atlas-search-panel:not([data-panel]) .dictionary-search-shortcuts[data-searching]) a {
-    color: var(--atlas-accent);
-    font-size: .95rem;
-    min-height: 3.25rem;
-    border-block-end: 1px solid var(--atlas-line);
-  }
-  .index :global(.atlas-search-panel[data-panel] .dictionary-search-shortcuts:not([data-searching])) {
-    margin-top: .7rem;
-    grid-template-columns: minmax(0, 1fr);
-  }
-  .index :global(.atlas-search-panel[data-panel] .dictionary-search-shortcuts) a { font-size: .95rem; }
   .index :global(.atlas-search-panel[data-panel] .tsubo-body-map .tsubo-map-picker) {
     grid-template-columns: minmax(0, 1fr) minmax(8rem, .72fr);
   }
@@ -330,17 +327,8 @@
   .index .header h1 { font-size: clamp(1.48rem, 8vw, 1.8rem); }
   .index :global(.tsubo-map-choice) { font-size: .875rem; }
   .index :global(.atlas-search-panel .tsubo-filter-toggle) { gap: .32rem; padding-inline: .1rem; }
-  .index :global(.dictionary-search-shortcuts) { column-gap: .65rem; }
-  .index :global(.dictionary-search-shortcuts) a { gap: .15rem; font-size: .8125rem; }
-  .index :global(.dictionary-search-shortcuts) a span { text-decoration: underline; text-underline-offset: .2em; }
-  .index :global(.dictionary-search-shortcuts) svg { display: none; }
-  .index :global(.dictionary-search-shortcuts:not([data-searching])) { grid-template-columns: minmax(0, 1fr); }
-  .index :global(.dictionary-search-shortcuts:not([data-searching])) a {
-    font-size: .9rem;
-    min-height: 2.85rem;
-  }
-  .index :global(.dictionary-search-shortcuts:not([data-searching])) a span { text-decoration: none; }
-  .index :global(.dictionary-search-shortcuts:not([data-searching])) svg { display: block; }
+  .index :global([data-atlas-browse-tools]) { grid-template-columns: minmax(0, 1fr); }
+  .index :global([data-atlas-browse-tools] a) { gap: .5rem; font-size: .9rem; }
   .index :global(.tsubo-results-toolbar) { gap: .55rem; }
   .index :global(.tsubo-map-header) { font-size: .8rem; }
   .index :global(.tsubo-map-views) { gap: .4rem; }

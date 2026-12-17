@@ -108,7 +108,7 @@ export default function TsuboPage() {
         </nav>
       } nearbyComparisons={
         <section id="nearby-comparisons" tabIndex={-1} aria-labelledby="nearby-comparisons-title" className={`atlas-target ${styles.comparisonSection}`}>
-          <h2 id="nearby-comparisons-title">近いツボを比べる</h2>
+          <h2 id="nearby-comparisons-title">部位別の比較図</h2>
           <ul className={styles.comparisonGuides}>
             {ATLAS_COMPARISON_GUIDES.map(({ id, title, href, cardSummary }) => {
               const comparison = NEARBY_COMPARISONS.find(entry => entry.id === id);

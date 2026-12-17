@@ -603,7 +603,18 @@ function checkBuiltTraditionalSymptoms(buildDir) {
   assert(sitemap.includes(`<loc>${origin}${TSUBO_SYMPTOM_INDEX_PATH}</loc>`), 'The reverse index is in the sitemap');
   const shortcuts = atlas.match(/class="dictionary-search-shortcuts"[^>]*>([\s\S]*?)<\/nav>/)?.[1];
   assert(shortcuts?.includes(`href="${TSUBO_SYMPTOM_INDEX_PATH}"`), 'Symptom lookup is visible beside the dictionary search');
-  assert(shortcuts.includes(`<span>${TSUBO_SYMPTOM_INDEX_TITLE}</span>`), 'The primary atlas link identifies the traditional-source index');
+  assert(shortcuts.includes(`<span>${TSUBO_SYMPTOM_INDEX_TITLE}</span>`), 'The atlas link identifies the traditional-source index');
+  const toolsPosition = atlas.indexOf('data-atlas-browse-tools');
+  const searchPosition = atlas.indexOf('id="tsubo-search"');
+  const mapPosition = atlas.indexOf('id="tsubo-body-filter"');
+  const filterPosition = atlas.indexOf('class="atlas-other-filters"');
+  assert(searchPosition > 0 && searchPosition < mapPosition && mapPosition < filterPosition && filterPosition < toolsPosition,
+    'Atlas browse order starts with search and the body map, then advanced controls and secondary links');
+  assert(atlas.includes('人体図から探す') && atlas.includes('aria-expanded="true" aria-controls="tsubo-body-filter"'),
+    'The labeled body map is expanded on initial visit');
+  assert(shortcuts.includes('href="#tsubo-list"') && shortcuts.includes('href="#nearby-comparisons"') &&
+    shortcuts.includes('部位別の比較図') && shortcuts.includes('href="/tsubo/compare?empty=1"') &&
+    shortcuts.includes('自分で選んで比べる<small>最大3穴</small>'), 'All points and both clearly labeled comparison options stay available');
   assert(index.includes(`<h1>${TSUBO_SYMPTOM_INDEX_TITLE}</h1>`), 'The destination heading matches the traditional-source link');
   assert(index.includes('href="/symptoms">今の症状で困っている方は、症状別ガイド（受診の目安）へ</a>'), 'Readers can reach the general symptom guide directly from the historical index');
   assert(atlas.includes('href="/symptoms">受診の目安を調べる</a>'), 'The medical guidance link describes its destination');
