@@ -10,8 +10,10 @@ import PublicReadingStart from "@/components/curriculum/PublicReadingStart";
 import { COURSE_MINI_CASES } from "@/data/courseMiniCases";
 import { readingUnits } from "@/data/publicLectures/readingUnits";
 import { ACUPUNCTURE_GUIDE } from "@/config/acupunctureLearning";
-import { collectionPageJsonLd, HOME_HEADING } from "@/config/seo";
+import { collectionPageJsonLd, SITE_NAME } from "@/config/seo";
 import { PLATFORM_DESCRIPTION, SERIES } from "@/config/series";
+
+const homeBrandHeading = `${SITE_NAME}の東洋医学`;
 
 const POINTS = [
   { code: "li4", label: "合谷", reading: "ごうこく", view: "手の甲" },
@@ -70,11 +72,11 @@ export default function HomePage() {
   const example = COURSE_MINI_CASES.intro;
   return (
     <HomeEntryNavigation>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: collectionPageJsonLd("/", HOME_HEADING, PLATFORM_DESCRIPTION, "目的から探す", Object.values(SERIES)) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: collectionPageJsonLd("/", homeBrandHeading, PLATFORM_DESCRIPTION, "目的から探す", Object.values(SERIES)) }} />
       <div className="cover-spread">
         <div className="platform-container cover">
           <div className="cover-copy">
-            <h1 className="sr-only md:not-sr-only cover-site-heading">{HOME_HEADING}</h1>
+            <h1 className="sr-only md:not-sr-only cover-site-heading">{homeBrandHeading}</h1>
             <fieldset className="cover-modes">
               <legend className="sr-only">目的から探す</legend>
               {modes.map(({ label, icon: Icon }, i) => (

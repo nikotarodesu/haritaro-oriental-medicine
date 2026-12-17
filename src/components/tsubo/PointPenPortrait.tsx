@@ -1,11 +1,16 @@
 import Image from "next/image";
 
-// Percentages refer to the full, uncropped 2:3 drawing, including its transparent margin.
+// Positions are calibrated on each uncropped 768×1152 pen drawing, not the
+// separate atlas close-up. The close-up remains the source for locating a point.
 const portraits = {
-  li4: { file: "hegu-ink.webp", x: "42.5%", y: "59.25%" },
-  st36: { file: "st36-ink.webp", x: "43.6%", y: "39%" },
-  pc6: { file: "pc6-ink.webp", x: "51.7%", y: "33.1%" },
-  lr3: { file: "lr3-ink.webp", x: "35.6%", y: "51.8%" },
+  // Thumb side of the middle of the second metacarpal.
+  li4: { file: "hegu-ink.webp", x: "44%", y: "58.5%" },
+  // Just outside the tibial crest, below the outer hollow next to the patella.
+  st36: { file: "st36-ink.webp", x: "46%", y: "41%" },
+  // Between the two tendon lines, toward the elbow from the wrist crease.
+  pc6: { file: "pc6-ink.webp", x: "51.7%", y: "34.25%" },
+  // In the first intermetatarsal space, on the toe side of the proximal junction.
+  lr3: { file: "lr3-ink.webp", x: "36%", y: "54%" },
 } as const;
 
 type PortraitCode = keyof typeof portraits;
