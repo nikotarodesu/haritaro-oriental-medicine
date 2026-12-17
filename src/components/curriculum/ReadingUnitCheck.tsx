@@ -2,6 +2,7 @@
 
 import { useCurriculumProgress } from "@/contexts/CurriculumProgressContext";
 import type { ReadingUnitQuestion } from "@/data/publicLectures/readingUnitQuestions";
+import { ChevronDown } from "lucide-react";
 import Link from "next/link";
 import { useRef, useState } from "react";
 
@@ -9,9 +10,25 @@ export default function ReadingUnitCheck({ unitId, questions }: {
   unitId: string;
   questions: readonly ReadingUnitQuestion[];
 }) {
+  const [first, ...additional] = questions;
+  if (!first) return null;
   return (
     <div className="lecture-check-questions" data-reading-unit-check={unitId}>
-      {questions.map((question, index) => <ReadingQuestion key={question.id} question={question} number={index + 1} />)}
+      <ReadingQuestion key={first.id} question={first} number={1} />
+      {additional.length > 0 && (
+        <details className="lecture-check">
+          <summary>
+            <span>ほかの確認問題</span>
+            <span className="lecture-check-count">{additional.length}問</span>
+            <ChevronDown aria-hidden="true" />
+          </summary>
+          <div className="lecture-check-questions">
+            {additional.map((question, index) => (
+              <ReadingQuestion key={question.id} question={question} number={index + 2} />
+            ))}
+          </div>
+        </details>
+      )}
     </div>
   );
 }

@@ -7,6 +7,7 @@ import PlatformSearchForm from "@/components/search/PlatformSearchForm";
 import PointPenPortrait from "@/components/tsubo/PointPenPortrait";
 import PublicLectureIndex from "@/components/curriculum/PublicLectureIndex";
 import PublicReadingStart from "@/components/curriculum/PublicReadingStart";
+import { CASE_STUDY_DESCRIPTORS } from "@/data/cases/caseStudyCatalog";
 import { COURSE_MINI_CASES } from "@/data/courseMiniCases";
 import { readingUnits } from "@/data/publicLectures/readingUnits";
 import { ACUPUNCTURE_GUIDE } from "@/config/acupunctureLearning";
@@ -70,6 +71,7 @@ const resources = [
 
 export default function HomePage() {
   const example = COURSE_MINI_CASES.intro;
+  const firstCase = CASE_STUDY_DESCRIPTORS[0];
   return (
     <HomeEntryNavigation>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: collectionPageJsonLd("/", homeBrandHeading, PLATFORM_DESCRIPTION, "目的から探す", Object.values(SERIES)) }} />
@@ -102,15 +104,18 @@ export default function HomePage() {
             <section className="cover-action cover-study" aria-labelledby="study-title">
               <h2 id="study-title"><span className="cover-headline-compact">東洋医学を学ぶ</span><span className="cover-headline-wide">東洋医学を、<br />基礎から学ぶ。</span></h2>
               <PublicReadingStart firstHref={readingUnits[0].href} className="reading-start" />
-              <Link className="cover-row" href="/learn" data-analytics-action="home_reading">講義・演習・ミニケースの一覧<ArrowRight aria-hidden="true" /></Link>
-              <Link className="cover-row" href="/learn/essentials">図で要点を振り返る<ArrowRight aria-hidden="true" /></Link>
+              <nav className="cover-examples" aria-label="講義を選ぶ">
+                <Link href="/learn#reading-topics" data-analytics-action="home_reading">全{readingUnits.length}講から選ぶ<ArrowRight size={15} aria-hidden="true" /></Link>
+              </nav>
             </section>
             <section className="cover-action cover-practice" aria-labelledby="practice-title">
               <h2 id="practice-title"><span className="cover-headline-compact">症例で見立てを練習</span><span className="cover-headline-wide">症例をもとに、<br />見立てを練習。</span></h2>
-              <Link href="/clinical" className="reading-start" data-analytics-action="home_clinical"><strong>臨床演習の一覧を見る</strong><ArrowRight aria-hidden="true" /></Link>
-              <Link className="cover-row" href="/clinical/simulation">ゲームで問診・見立てを練習<ArrowRight aria-hidden="true" /></Link>
-              <Link className="cover-row" href="/cases#case-catalog">模擬症例を選ぶ<ArrowRight aria-hidden="true" /></Link>
-              <Link className="cover-row" href="/tsubo/practice">ツボの位置を復習する<ArrowRight aria-hidden="true" /></Link>
+              <Link href={firstCase ? `/cases/${firstCase.id}` : "/clinical"} className="reading-start" data-analytics-action="home_clinical"><strong>症例を1つ解く</strong><ArrowRight aria-hidden="true" /></Link>
+              <nav className="cover-examples" aria-label="ほかの練習を選ぶ">
+                <Link href="/clinical/simulation">ゲームで練習</Link>
+                <Link href="/learn/review">確認問題・復習</Link>
+                <Link href="/clinical">臨床演習の一覧</Link>
+              </nav>
             </section>
           </div>
           <Portraits />

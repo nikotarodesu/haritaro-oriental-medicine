@@ -291,7 +291,12 @@ async function checkContinuousCase(page) {
   await page.waitForFunction(() => /^第1問、(?:正解|不正解)/.test(document.querySelector('#lecture-quiz .quiz-question [role="status"]')?.textContent ?? ''));
 
   await open(page, '/learn/lectures/yin-yang-basics');
-  assert.equal(await page.locator('details#lecture-check').evaluate(details => details.open), true, 'The public lecture confirmation questions also start open');
+  await page.getByRole('link', { name: '1問解く' }).click();
+  await page.waitForURL('**/learn/lectures/yin-yang-basics#lecture-check');
+  const firstCheck = page.locator('#lecture-check');
+  assert.equal(await firstCheck.locator('.lecture-check-question:visible').count(), 1, 'One matching question is ready without opening a menu');
+  await firstCheck.getByText('ほかの確認問題').click();
+  assert((await firstCheck.locator('.lecture-check-question:visible').count()) > 1, 'The rest of the lecture questions are still available');
 }
 
 async function checkAcupunctureResearch(page) {

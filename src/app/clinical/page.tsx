@@ -104,7 +104,7 @@ export default function ClinicalLandingPage() {
                 頭痛の1例で練習する<ArrowRight size={16} aria-hidden="true" />
               </Link>
             )} />
-            <Link href={`${caseCatalog.href}#case-catalog`} className="page-secondary-action">
+            <Link href={`${caseCatalog.href}#case-catalog`} className="ui-text-link inline-flex min-h-11 items-center gap-2 text-sm">
               {caseCatalog.label}<ArrowRight size={16} aria-hidden="true" />
             </Link>
           </div>
@@ -116,10 +116,28 @@ export default function ClinicalLandingPage() {
         <span className="case-scene" aria-hidden="true" />
         <span>
           <strong>臨床シミュレーション</strong>
-          <span>問診から証立て、配穴までを練習できる鍼灸ゲーム。再来院の変化を追い、18種類の証を見極めよう。見習いの90日間を終えて開業した後も遊べます。</span>
+          <span>問診・見立て・配穴をゲームで練習。再来院での変化も追えます。</span>
         </span>
         <span>ゲームで練習する<ArrowRight size={18} aria-hidden="true" /></span>
       </Link>
+
+      <section id="tools" tabIndex={-1} className="clinical-directory" aria-labelledby="clinical-practice-heading">
+        <h2 id="clinical-practice-heading" className="clinical-title">弁証・配穴の演習</h2>
+        <ul className="clinical-list">
+          {exercises.map(({ icon: Icon, ...tool }) => (
+            <li key={tool.href}>
+              <Link href={tool.href} className="clinical-choice">
+                <span className="clinical-symbol"><Icon aria-hidden="true" /></span>
+                <div className="clinical-copy">
+                  <h3>{tool.label}</h3>
+                  <p>{tool.description}</p>
+                </div>
+                <ArrowRight className="clinical-arrow" aria-hidden="true" />
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </section>
 
       <section id="headache-course" className="case-course" aria-labelledby="headache-course-heading">
         <div className="case-guide">
@@ -142,24 +160,6 @@ export default function ClinicalLandingPage() {
             </li>
           ))}
         </ol>
-      </section>
-
-      <section id="tools" tabIndex={-1} className="clinical-directory" aria-labelledby="clinical-practice-heading">
-        <h2 id="clinical-practice-heading" className="clinical-title">弁証・配穴の演習</h2>
-        <ul className="clinical-list">
-          {exercises.map(({ icon: Icon, ...tool }) => (
-            <li key={tool.href}>
-              <Link href={tool.href} className="clinical-choice">
-                <span className="clinical-symbol"><Icon aria-hidden="true" /></span>
-                <div className="clinical-copy">
-                  <h3>{tool.label}</h3>
-                  <p>{tool.description}</p>
-                </div>
-                <ArrowRight className="clinical-arrow" aria-hidden="true" />
-              </Link>
-            </li>
-          ))}
-        </ul>
       </section>
 
       <section id="quick-checks" tabIndex={-1} className="clinical-directory" aria-labelledby="clinical-checks-heading">

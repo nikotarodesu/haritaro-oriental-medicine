@@ -69,3 +69,16 @@
   .readingTools { grid-template-columns: minmax(0, 1fr); }
   .reviewLink { border-top: 1px solid var(--border-subtle); }
 }
+
+
+.firstCheck:global(.lecture-check) {
+  padding-block-start: .75rem;
+  scroll-margin-block-start: calc(var(--site-header-height, 60px) + .75rem);
+}
+
+.firstCheck > h3 {
+  margin-block-end: .55rem;
+  color: var(--accent-readable);
+  font-size: .875rem;
+  font-weight: 650;
+}

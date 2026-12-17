@@ -3,7 +3,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
-import { ArrowDown, ArrowRight, ChevronDown, ListChecks } from "lucide-react";
+import { ArrowDown, ArrowRight, ListChecks } from "lucide-react";
 import AuthorSupervisorCard from "@/components/common/AuthorSupervisorCard";
 import ContentEndAd from "@/components/ads/ContentEndAd";
 import CaseCourseLectureContext from "@/components/cases/CaseCourseLectureContext";
@@ -182,8 +182,8 @@ export default async function ReadingLecturePage({ params }: Props) {
             diagram: diagram ? { id: `${part.anchor}-diagram`, label: diagram.title } : undefined,
           };
         })} />
-        <a href="#lecture-review" className={styles.reviewLink}>
-          <ListChecks aria-hidden="true" /> 要点と確認問題 <ArrowDown aria-hidden="true" />
+        <a href="#lecture-check" className={styles.reviewLink}>
+          <ListChecks aria-hidden="true" /> 1問解く <ArrowDown aria-hidden="true" />
         </a>
       </div>
 
@@ -284,27 +284,22 @@ export default async function ReadingLecturePage({ params }: Props) {
         <section id="lecture-review" tabIndex={-1} className={`lecture-unit-review ${styles.review}`} aria-labelledby="lecture-takeaways">
           <div className="flex flex-wrap items-center justify-between gap-x-4">
             <h2 id="lecture-takeaways" className="reader-section-title">要点まとめ</h2>
-            <a href="#lecture-contents" className="ui-text-link inline-flex min-h-11 items-center text-sm print:hidden">講義の目次に戻る</a>
+            <Suspense fallback={
+              <ContentNavigationLink href="/learn/review#learning-review" placement="reading_unit_review" className="ui-text-link inline-flex min-h-11 items-center">
+                全講義の復習へ
+              </ContentNavigationLink>
+            }>
+              <ReviewLectureReturnLink />
+            </Suspense>
           </div>
           <ul className="lecture-takeaways">
             {revision.takeaways.map(takeaway => <li key={takeaway}>{takeaway}</li>)}
           </ul>
-          <Suspense fallback={
-            <ContentNavigationLink href="/learn/review#learning-review" placement="reading_unit_review" className="ui-text-link inline-flex min-h-11 items-center">
-              全講義の復習へ
-            </ContentNavigationLink>
-          }>
-            <ReviewLectureReturnLink />
-          </Suspense>
-          <details id="lecture-check" className="lecture-check" open>
-            <summary>
-              <span>この講義の確認問題</span>
-              <span className="lecture-check-count">{questions.length}問</span>
-              <ChevronDown aria-hidden="true" />
-            </summary>
-            <p className="text-sm ui-muted">答えを選び、「回答を確定」を押すと解説を読めます。</p>
+          <section id="lecture-check" tabIndex={-1} className={`lecture-check ${styles.firstCheck}`} aria-labelledby="lecture-check-title">
+            <h3 id="lecture-check-title">この講義の確認問題</h3>
             <ReadingUnitCheck key={unit.slug} unitId={unit.slug} questions={questions} />
-          </details>
+          </section>
+          <a href="#lecture-contents" className="ui-text-link inline-flex min-h-11 items-center text-sm print:hidden">講義の目次に戻る</a>
         </section>
 
         {practice && (
