@@ -50,6 +50,7 @@ export function AcupointTraditionalUses({ code }: { code: string }) {
           </li>
         ))}
       </ul>
+      {traditional.stimulationNote && <p className="atlas-use-status" data-traditional-stimulation>{traditional.stimulationNote}</p>}
       <ul className="atlas-use-sources" aria-label="伝統的な使われ方の出典" role="list">
         {Array.from(sources, ([href, label]) => <li key={href}><a className="atlas-text-action atlas-use-source" href={href}>{label}</a></li>)}
       </ul>

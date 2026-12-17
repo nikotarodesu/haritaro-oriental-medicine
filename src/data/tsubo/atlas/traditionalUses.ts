@@ -1,5 +1,6 @@
 type TraditionalPointUse = {
   labels: readonly string[];
+  stimulationNote?: string;
   source: { label: string; url: string };
   sourcesByLabel?: Readonly<Partial<Record<string, TraditionalPointUse["source"]>>>;
 };
@@ -34,7 +35,11 @@ export const TRADITIONAL_POINT_USES: Readonly<Partial<Record<string, Traditional
   lu8: classicalUse("巻六", "経渠", "◎經渠：", ["せき", "のどの不調"]),
   lu9: classicalUse("巻六", "太淵", "◎太淵（一名太泉", ["せき", "肩・背中の痛み"]),
   lu10: classicalUse("巻六", "魚際", "◎魚際：", ["のどの乾き", "せき"]),
-  lu11: classicalUse("巻六", "少商", "◎少商：", ["のどの不調", "指の痛み"]),
+  lu11: {
+    labels: ["のどの不調", "指の痛み"],
+    source: { label: "『針灸大成』巻六「少商」", url: "https://www.shidianguji.com/zh/book/NA08718/chapter/1l0gx6zw2ksnu" },
+    stimulationNote: "『針灸大成』の本文には少商に刺絡（瀉血）を用い、灸は勧めないとありますが、同じ項の注には灸を用いる別の古典の記載も紹介されています。これは古典の記録で、現代の治療法の推奨や一律の禁忌を示すものではありません。刺絡は自分で行わないでください。",
+  },
   li1: classicalUse("巻六", "商陽", "◎商陽（一名絕陽）", ["歯の痛み", "耳鳴り"]),
   li2: classicalUse("巻六", "二間", "◎二間（一名間谷）", ["歯の痛み", "肩・背中の痛み"]),
   li3: classicalUse("巻六", "三間", "◎三間（一名少谷）", ["下の歯の痛み", "のどのつかえ"]),

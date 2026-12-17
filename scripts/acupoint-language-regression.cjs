@@ -414,6 +414,13 @@ function checkBuiltPointPages(buildDir) {
     const location = topics.get('location').markup;
     assert(!location.includes('図を拡大する'), `${route}: location chapter has no zoom launcher`);
     const uses = topics.get('uses')?.markup ?? '';
+    if (code === 'lu11') {
+      assert.match(uses, /data-traditional-stimulation[^>]*>[^<]*刺絡（瀉血）[^<]*灸を用いる別の古典[^<]*現代の治療法の推奨や一律の禁忌を示すものではありません[^<]*刺絡は自分で行わないでください/);
+      assert(uses.includes(TRADITIONAL_POINT_USES.lu11.source.url), `${route}: cites the actual historical text`);
+      assert(uses.includes('acupoint-cautions'), `${route}: preserves the current safety section`);
+    } else {
+      assert(!uses.includes('data-traditional-stimulation'), `${route}: no unsupported traditional stimulation note`);
+    }
     assert.equal(sectionIds.get('point-topic-uses'), 1, `${route}: the existing uses bookmark has a single destination`);
     const nearby = topics.get('nearby').markup;
     const legacyTargets = extra
