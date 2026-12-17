@@ -18,6 +18,7 @@ import {
 import CrossSectionViewer from "@/components/tsubo/CrossSectionViewer";
 import AcupointAtlasArticle from "@/components/tsubo/AcupointAtlasArticle";
 import { AcupointKeyPointLinks, AcupointReadingLinks } from "@/components/tsubo/AcupointArticleLinks";
+import AcupointQuickContrast from "@/components/tsubo/AcupointQuickContrast";
 import AcupointCautions from "@/components/tsubo/AcupointCautions";
 import AcupointLocationComparison from "@/components/tsubo/AcupointLocationComparison";
 import AcupointNameGuide from "@/components/tsubo/AcupointNameGuide";
@@ -460,6 +461,7 @@ export default async function AcupointDetailPage({ params }: Props) {
             )}
           </div>
 
+          <AcupointQuickContrast code={point.codeLower} />
           <AcupointLocationRows>
             <AcupointLocationDetails>
               <WhoPointLocation code={point.codeLower} pointName={point.name} />

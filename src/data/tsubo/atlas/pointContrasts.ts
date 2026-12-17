@@ -172,6 +172,12 @@ export const POINT_CONTRASTS: Readonly<Partial<Record<string, Contrast>>> = {
   cv22: ["st11", "天突は左右の鎖骨の間に一つ。気舎は鎖骨の胸骨側の端の上で、胸鎖乳突筋の胸骨頭と鎖骨頭の間に左右一つずつあります。"],
 };
 
+// These illustrated pairs benefit from a short comparison next to the main figure.
+export const FIGURE_QUICK_CONTRASTS: Readonly<Partial<Record<string, Contrast>>> = {
+  pc6: ["pc5", "手首のしわと二本の腱が目印です。同じ腱の間で、手首からひじへ2寸が内関、3寸が間使です。"],
+  lr3: ["lr2", "行間は親指と隣の指のまたの近く。太衝はそれより足首寄りで、二本の骨の根元が近づくところの少し指先側です。"],
+};
+
 export function getPointContrast(code: string, neighbor: string): string | undefined {
   const contrast = POINT_CONTRASTS[code.toLowerCase()];
   return contrast?.[0] === neighbor.toLowerCase() ? contrast[1] : undefined;

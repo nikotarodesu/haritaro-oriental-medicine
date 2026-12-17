@@ -6,6 +6,7 @@ import RegionalPointAnatomy from "./RegionalPointAnatomy";
 import { AcupointClassificationLinks, AcupointComparisonLink } from "./AcupointArticleLinks";
 import { atlasLocationWithoutUnitNote } from "@/data/tsubo/friendlyLocations";
 import AcupointArticleHeader from "./AcupointArticleHeader";
+import AcupointQuickContrast from "./AcupointQuickContrast";
 import AcupointCautions from "./AcupointCautions";
 import AcupointLocationComparison from "./AcupointLocationComparison";
 import { AcupointNameComparison, AcupointPairNotes, hasPointPairs } from "./AcupointPairNotes";
@@ -89,6 +90,12 @@ export default function AcupointAtlasArticle({ point, article, marker, meridianP
               <dd>{additionalLocation}</dd>
             </div>
           )}
+          {symptomWarning && symptomWarning !== quickWarning && (
+            <div className="point-warning">
+              <dt>受診を優先する目安</dt>
+              <dd>{symptomWarning}</dd>
+            </div>
+          )}
           {quickWarning && (
             <div className="point-warning">
               <dt>注意</dt>
@@ -108,6 +115,7 @@ export default function AcupointAtlasArticle({ point, article, marker, meridianP
         <div id="acupoint-location" tabIndex={-1} className="atlas-target">
           <PointAtlasLocationFigure point={point} illustration={article.illustration} marker={marker} />
         </div>
+        <AcupointQuickContrast code={point.codeLower} />
         <AcupointLocationRows>
           <AcupointLocationDetails>
             <PointAtlasLocationSupplement point={point} meridianPoints={meridianPoints} illustration={article.illustration} marker={marker} finding={[...article.location, ...locationNotes]}>

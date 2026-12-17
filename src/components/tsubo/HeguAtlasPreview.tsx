@@ -44,6 +44,10 @@ export default function HeguAtlasPreview({ point }: { point: AcupointDetail }) {
         <h2 className="point-quick-summary-title">まずここだけ</h2>
         <dl className="point-quick-summary-list">
           <div className="point-warning">
+            <dt>受診を優先する目安</dt>
+            <dd>{heguAtlasReading.symptomWarning}</dd>
+          </div>
+          <div className="point-warning">
             <dt>注意</dt>
             <dd>{heguAtlasReading.caution}</dd>
           </div>

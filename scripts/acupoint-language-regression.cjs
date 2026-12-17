@@ -334,6 +334,7 @@ function checkBuiltPointPages(buildDir) {
     ...Array.from(EXTRA_POINTS, point => ({ code: point.code.toLowerCase(), name: point.name, route: point.href, positionSource: point.sources[1].href })),
   ];
   let paired = 0;
+  const { FIGURE_QUICK_CONTRASTS, POINT_CONTRASTS } = load('src/data/tsubo/atlas/pointContrasts');
   for (const { code, name: pointName, route, positionSource } of routes) {
     const extra = Boolean(positionSource);
     const extraSchematic = extra && !getRegionalSection(code);
@@ -344,6 +345,13 @@ function checkBuiltPointPages(buildDir) {
     const sectionIds = new Map();
     for (const [, id] of markup.matchAll(/<[^>]*\sid="([^"]+)"/g)) sectionIds.set(id, (sectionIds.get(id) ?? 0) + 1);
     const topics = readContainers(markup, 'section', 'data-point-topic');
+    const contrast = FIGURE_QUICK_CONTRASTS[code] ?? POINT_CONTRASTS[code];
+    if (contrast) {
+      const location = topics.get('location')?.markup;
+      assert(location?.includes('atlas-quick-contrast') && location.includes(contrast[1]), `${route}: the existing landmark contrast is next to the position figure`);
+      assert(location.includes(`/tsubo/compare?a=${code}&amp;b=${contrast[0]}`), `${route}: the link opens the exact pair`);
+      assert.equal(location.split('atlas-quick-contrast').length, 2, `${route}: at most one quick comparison link`);
+    }
     const details = readContainers(markup, 'details', 'id');
     const name = details.get('acupoint-name');
     assert(!sectionIds.has('acupoint-basics'), `${route}: the basic information panel is removed`);
@@ -536,12 +544,9 @@ function checkBuiltPointPages(buildDir) {
         assert(caution.markup.slice(0, foldedContentAt).includes(message), `${route}: priority warning is readable without opening details`);
         assert.equal(caution.markup.split(message).length, 2, `${route}: each warning occurs once in precautions`);
         const quick = markup.match(/<section class="point-quick-summary"[^>]*>([\s\S]*?)<\/section>/)?.[1];
-        const repeated = code === 'li4' ? message === priorityCopy[1] : message === (notices?.pointWarning ?? ATLAS_ARTICLES[code]?.cautions[0]);
-        if (repeated) {
-          assert(quick?.includes(message), `${route}: the point warning is also visible in the summary`);
-          assert(!quick.includes('自分で押すとき') || quick.indexOf(message) < quick.indexOf('自分で押すとき'), `${route}: warning comes first`);
-        }
-        assert.equal(markup.split(message).length, repeated ? 3 : 2, `${route}: no other duplicates`);
+        assert(quick?.includes(message), `${route}: priority warnings are also visible in the summary`);
+        assert(!quick.includes('自分で押すとき') || quick.indexOf(message) < quick.indexOf('自分で押すとき'), `${route}: warning comes first`);
+        assert.equal(markup.split(message).length, 3, `${route}: only the summary and precautions repeat priority warnings`);
       }
     } else {
       assert(appendix.markup.includes(`href="${positionSource}"`), `${route}: extra-point position source inside its location disclosure`);
