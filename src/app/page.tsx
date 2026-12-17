@@ -8,7 +8,6 @@ import PointPenPortrait from "@/components/tsubo/PointPenPortrait";
 import PublicLectureIndex from "@/components/curriculum/PublicLectureIndex";
 import PublicReadingStart from "@/components/curriculum/PublicReadingStart";
 import { CASE_STUDY_DESCRIPTORS } from "@/data/cases/caseStudyCatalog";
-import { COURSE_MINI_CASES } from "@/data/courseMiniCases";
 import { readingUnits } from "@/data/publicLectures/readingUnits";
 import { ACUPUNCTURE_GUIDE } from "@/config/acupunctureLearning";
 import { collectionPageJsonLd, SITE_NAME } from "@/config/seo";
@@ -70,7 +69,6 @@ const resources = [
 ] as const;
 
 export default function HomePage() {
-  const example = COURSE_MINI_CASES.intro;
   const firstCase = CASE_STUDY_DESCRIPTORS[0];
   return (
     <HomeEntryNavigation>
@@ -115,21 +113,11 @@ export default function HomePage() {
                 <Link href="/clinical/simulation">ゲームで練習</Link>
                 <Link href="/learn/review">確認問題・復習</Link>
                 <Link href="/clinical">臨床演習の一覧</Link>
+                <Link href="/learn#mini-case-topics">ミニケースを読む</Link>
               </nav>
             </section>
           </div>
           <Portraits />
-          <section className="cover-case" aria-labelledby="case-title">
-            <p>ミニケース</p>
-            <h2 id="case-title">{example.title}</h2>
-            <p>{example.presentation}</p>
-            <p><strong>{example.question}</strong></p>
-            <details>
-              <summary>解答例を読む</summary>
-              <p>{example.answer}</p>
-            </details>
-            <Link className="cover-row" href="/learn#mini-case-topics">ほかのミニケースを選ぶ<ArrowRight aria-hidden="true" /></Link>
-          </section>
           <section className="cover-chapters" aria-labelledby="cover-contents">
             <h2 id="cover-contents">講義の目次 <small>全{readingUnits.length}講</small></h2>
             <PublicLectureIndex series="reading" />

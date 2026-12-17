@@ -44,8 +44,8 @@ for (const [href, name] of destinationPairs) assert(home.includes(`href="${href}
 for (const label of ['調べる', '学ぶ', '練習する']) assert(home.includes(`value="${label}"`));
 for (const href of ['/learn/acupuncture', '/research', '/library', '/clinical', '/learn/review']) assert(home.includes(`href="${href}"`));
 assert.equal((home.match(/name="cover-point"/g) ?? []).length, 4);
-assert.equal((home.match(/<details\b/g) ?? []).length, 5);
-assert(home.includes('href="/learn#mini-case-topics"') && home.includes('解答例を読む'));
+assert.equal((home.match(/<details\b/g) ?? []).length, 4);
+assert(!home.includes('cover-case') && !home.includes('解答例を読む'), 'Home does not show the case prompt or its answer');
 assert(!/<details[^>]*\bopen\b/.test(home));
 assert.match(home, /aria-label="気になる症状から探す"[^>]*>.*?href="\/symptoms\/headache-stiff-neck"/);
 assert.doesNotMatch(home, />\s*知\s*</);
@@ -59,7 +59,7 @@ assert(homeStudy.includes('href="/learn#reading-topics"') && homeStudy.includes(
 assert(!homeStudy.includes('href="/learn/essentials"'));
 assert.equal((homePractice.match(/class="reading-start"/g) ?? []).length, 1);
 assert(homePractice.includes(`href="/cases/${firstCase.id}" class="reading-start"><strong>症例を1つ解く</strong>`));
-for (const href of ['/clinical/simulation', '/learn/review', '/clinical']) assert(homePractice.includes(`href="${href}"`));
+for (const href of ['/clinical/simulation', '/learn/review', '/clinical', '/learn#mini-case-topics']) assert(homePractice.includes(`href="${href}"`));
 assert(!homePractice.includes('href="/cases#case-catalog"'), 'The catalog is not a competing home primary action');
 assert(home.includes('href="/learn/acupuncture"'), 'The acupuncture guide remains available from home');
 assert(home.indexOf('role="search"') < home.indexOf('href="/symptoms/headache-stiff-neck"'));
@@ -126,6 +126,9 @@ assert(!contents.includes('href="/curriculum/lecture-'), 'The reading index uses
 const exerciseStart = reading.indexOf('aria-labelledby="exercise-topics"', contentsEnd);
 const exerciseEnd = reading.indexOf('aria-labelledby="mini-case-topics"', exerciseStart);
 assert(exerciseStart > contentsEnd && exerciseEnd > exerciseStart, 'The exercise index precedes the mini cases');
+const miniCase = load('src/data/courseMiniCases').COURSE_MINI_CASES.intro;
+assert(reading.includes('id="mini-case-topics"') && reading.includes(miniCase.presentation) && reading.includes(miniCase.answer),
+  'The full mini case remains available in the lecture hub');
 const exercises = reading.slice(exerciseStart, exerciseEnd);
 const exerciseOrder = getLectureIndexGroups().flatMap(group => group.entries).map(entry => entry.href).filter(href => !readingOrder.includes(href));
 assert(exerciseOrder.length > 0);
