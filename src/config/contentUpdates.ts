@@ -198,6 +198,7 @@ export const NATURAL_JAPANESE_EDITORIAL_REVISIONS = [
 ] as const;
 const kneeStudyPoints = ATLAS_STUDIES.find(study => study.id === 'knee-osteoarthritis')?.points ?? [];
 const correctedAtlasStudyPoints = ATLAS_STUDIES.find(study => study.id === 'postherpetic-neuralgia')?.points ?? [];
+const postoperativeFeedingStudy = ATLAS_STUDIES.find(study => study.id === 'postoperative-feeding-yangjiao-comparator');
 
 export const PAGE_REVISIONS: Record<string, string> = {
   '/learn': '2026-11-20', '/learn/essentials': '2026-11-20', '/learn/review': '2026-10-15',
@@ -424,6 +425,9 @@ export const PAGE_REVISIONS: Record<string, string> = {
   '/clinical/simulation': '2026-12-16',
   // 位置と注意事項の整合・比較導線・研究の役割表示を改訂。専門家による一括監修日ではない。
   ...Object.fromEntries(ACUPOINTS_MASTER.map(point => [`/tsubo/${point.codeLower}`, '2026-12-16'])),
+  // 術後栄養の試験について、割り付け人数・解析人数と評価結果を原著に合わせて訂正。
+  ...Object.fromEntries([...(postoperativeFeedingStudy?.points ?? []), ...(postoperativeFeedingStudy?.comparisonPoints ?? [])]
+    .map(code => [`/tsubo/${code}`, '2026-12-17'])),
   '/learn/lectures/meridians-and-points': '2026-12-11',
   // 研究一覧、個別の構造化データ、サイトマップで同じ記事の更新日を使う。
   '/research': RESEARCH_ARTICLES.reduce((latest, article) => {
