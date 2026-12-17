@@ -22,7 +22,7 @@ import { comparisonPairOrigin, resolveComparisonSelection, type ComparisonSearch
 import "./compare-flow.css";
 
 const title = seriesPageTitle("経穴比較ツール｜ツボの位置・経絡・注意点", "dictionary");
-const description = `ツボ図鑑の全${ALL_ACUPOINTS.length}穴から選んだツボを図で見比べ、場所の目印、所属する経絡、分類、安全上の注意を確認できます。各ツボの詳しい図や、掲載している研究の出典にも進めます。`;
+const description = `標準${ALL_ACUPOINTS.length}経穴から選んだツボを図で見比べ、場所の目印、所属する経絡、分類、安全上の注意を確認できます。各ツボの詳しい図や、掲載している研究の出典にも進めます。`;
 
 export const metadata: Metadata = {
   title,
