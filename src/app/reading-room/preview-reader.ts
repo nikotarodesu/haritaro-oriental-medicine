@@ -75,7 +75,19 @@ html.method-reader body { background:radial-gradient(ellipse at 45% -120px,#f1e6
 .method-reader #methodResume { gap:6px; }
 }
 }
-@media print { #methodDialog,#methodRail,#methodResume { display:none!important } }
+
+#studyIntro,#studyHub {font:15px/1.7 system-ui,sans-serif;color:#183e34;padding:16px;background:#e6efe6;border-radius:12px;margin:12px 0}
+#studyIntro b,#studyHub b {display:block;font: bold 20px/1.55 serif;margin:4px 0}
+#studyHub {margin:12px}
+#studyHub button,#studyIntro button {font:inherit;min-height:44px;border:1px solid #99b6a7;border-radius:8px;padding:6px 11px;background:#fffef9;color:#174538;margin:4px 4px 0 0}
+#studyHub button:hover,#studyIntro button,#studyHub button[aria-pressed=true]{background:#20584a;color:white}
+#studyHub .graph {background:#fffef9;border-radius:10px;padding:14px;margin:12px 0;font-size:14px}
+#studyHub .datum {display:grid;grid-template-columns:5em 1fr 4em;gap:8px;align-items:center;margin:6px 0;font-variant-numeric:tabular-nums}
+#studyHub .track{background:#eeeae0;border-radius:4px}
+#studyHub i {display:block;height:12px;background:#35806d;border-radius:4px}
+#studyHub small,#studyIntro small{color:#476359;font-size:13px}
+#studyHub [hidden]{display:none!important}
+@media print { #studyIntro,#methodDialog,#methodRail,#methodResume { display:none!important } }
 `;
 
 export const readerScript = String.raw`
@@ -263,6 +275,85 @@ export const readerScript = String.raw`
   }, true);
   addEventListener('scroll',queue,{passive:true});
   addEventListener('resize',queue);
+
+  const intro=document.createElement('div');
+  intro.id='studyIntro';
+  intro.innerHTML='<small>はり太郎の講義を貫く問い</small><b>点数が下がった。暮らしはどう変わった？</b>まず安全を確かめ、本人が取り戻したい動作を聞く。数字は比較相手と経過を見て読み、続けるか、見直すかを一緒に決める。<br><button type="button">症状・グラフから探す →</button>';
+  resume.after(intro);
+  const hub=document.createElement('div');
+  hub.id='studyHub';
+  hub.innerHTML='<small>はり太郎の学習室 ｜ '+buttons.length+'講</small><b>何から学びますか？</b><div id="studyTabs"></div><div id="studyPanel"></div>';
+  menu.before(hub);
+  id('methodDialogTitle').textContent='学習一覧';
+  index.firstChild.textContent='一覧 ';
+  const panel=id('studyPanel');
+  const actions=(root,text,fn)=>{
+    const el=document.createElement('button');
+    el.type='button'; el.textContent=text; el.onclick=fn; root.append(el);
+    return el;
+  };
+  function jump(root,num,text,anchor){
+    actions(root,text,()=>{
+      id('go'+num).click();
+      priorClose();
+      requestAnimationFrame(()=>{
+        const dest=id(anchor)||tools;
+        dest.tabIndex=-1;
+        dest.focus({preventScroll:true});
+        scrollTo(0,scrollY+dest.getBoundingClientRect().top-(anchor?86:0));
+      });
+    });
+  }
+  const themes=[
+    ['腰痛',33,'痛みと、歩ける距離を分けて追う。'],
+    ['肩こり・首の痛み',34,'どの動きで困るのかを特定する。'],
+    ['頭痛',35,'受診の必要性を先に考え、頭痛日と欠勤日を分ける。'],
+    ['冷え・睡眠',36,'温まった感覚と寝つきは別々に記録する。'],
+    ['美容の相談',40,'どこがいつまで変わってほしいのかを聞く。']
+  ];
+  function graph(title,caption,sets,note,num,anchor){
+    const card=document.createElement('div');
+    card.className='graph';
+    card.innerHTML='<small>'+caption+'</small><b>'+title+'</b>';
+    for(const [label,unit,max,rows] of sets){
+      card.insertAdjacentHTML('beforeend','<small>'+label+'（'+unit+'）</small>');
+      for(const [name,value] of rows){
+        card.insertAdjacentHTML('beforeend','<div class="datum">'+name+'<div class="track"><i style="width:'+value/max*100+'%"></i></div>'+value+unit+'</div>');
+      }
+    }
+    card.append(note,document.createElement('br'));
+    jump(card,num,'第'+num+'講で背景を読む →',anchor);
+    panel.append(card);
+  }
+  function choose(tab){
+    panel.replaceChildren();
+    [...id('studyTabs').children].forEach((b,i)=>b.setAttribute('aria-pressed',String(tab===i)));
+    menu.style.display=tab?'none':'';
+    if(tab===1)for(const [label,num,hint] of themes){
+      const item=document.createElement('div');
+      item.className='graph';
+      jump(item,num,label+'　→ 第'+num+'講');
+      item.append(document.createElement('br'),hint);
+      panel.append(item);
+    }
+    if(tab===2){
+      graph('腰痛｜生活障害の改善幅','研究 ｜ Cherkinら・638人・8週後',[
+        ['改善幅が大きいほど改善。原尺度は0〜23点','点',5,[['個別鍼',4.4],['標準鍼',4.5],['模擬鍼',4.4],['通常ケア',2.1]]]
+      ],'個別鍼と模擬鍼は同じ改善幅。個別にツボを選ぶ利点はこの比較からは明確にできません。',33,'s332');
+      graph('頭痛｜仕事を休む日は減った？','架空例 ｜ 前後の比較',[
+        ['頭痛があった日','日',8,[['前',8],['後',8]]],
+        ['仕事を休んだ日','日',8,[['前',3],['後',1]]]
+      ],'休んだ日は2日減っても頭痛日数は同じ。薬を使う日が増えたことも含めて振り返ります。',35,'s354');
+      graph('冷え｜眠れるようになった？','架空例 ｜ 1週間後',[
+        ['冷えの強さ・10段階','点',10,[['初回',8],['1週後',4]]],
+        ['寝つくまでの自己推定','分',60,[['初回',45],['1週後',50]]]
+      ],'冷えは軽くなりましたが、寝つくまでの時間は5分延びました。睡眠が目標なら、達成とは言えません。',36,'s364');
+    }
+    dialog.scrollTop=0;
+  }
+  ['講義一覧','症状別','数値とグラフ'].forEach((t,i)=>actions(id('studyTabs'),t,()=>choose(i)));
+  choose(0);
+  intro.querySelector('button').onclick=()=>{choose(1);index.click()};
   setup(); paintResume();
 })();
 `;
