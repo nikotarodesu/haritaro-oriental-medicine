@@ -1,4 +1,6 @@
 import { createDecipheriv } from "node:crypto";
+import { gunzipSync } from "node:zlib";
+import preview from "./preview.json";
 import type { NextRequest } from "next/server";
 import envelopes from "./envelope.json";
 import { deviceCookie, headers, unlock } from "./access";
@@ -20,7 +22,7 @@ export async function POST(request: NextRequest) {
   }
   try {
     const access = shortcut ? unlock(request) : null;
-    if (shortcut && !access) return new Response('<!doctype html><html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>はり太郎</title><main style="max-width:30em;margin:15vh auto;padding:24px;line-height:2;color:#16453f"><h1>初回のブラウザ登録</h1>専用入口のファイルをこのブラウザで開き、「このブラウザを30日間登録する」を選んでください。<p><a href="/">トップへ戻る</a></p></main></html>', {status:403,headers});
+    if (shortcut && !access) return new Response(gunzipSync(Buffer.from(preview.gzip,"base64")).toString("utf8"), {headers});
     const role = access?.role || (fields.get("role") === "review" ? "review" : "owner");
     const key = access?.key || fields.get("key");
     const envelope = envelopes[role];
