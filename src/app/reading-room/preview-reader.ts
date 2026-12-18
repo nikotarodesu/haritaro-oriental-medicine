@@ -468,6 +468,8 @@ export const readerScript = String.raw`
   }
   buttons.forEach(b=>b.addEventListener('click',toReader));
   resume.addEventListener('click',toReader,true);
+  // Keep fictional exercise choices only for the life of this page.
+  const caseAnswersInView=new Map();
   let currentCase=0;
   function enterCase(i,initial=false){
     priorClose();
@@ -483,10 +485,15 @@ export const readerScript = String.raw`
       '<div class="methodRows">'+rows.map((content,k)=>'<div class="caseRow"><span>0'+(k+1)+'</span><div><b>'+methodSteps[k]+'</b>'+content+'</div></div>').join('')+'</div>'+
       '<div id="casePractice"><small>条件を変えて考える</small><b>'+item.change+'</b><div id="caseAnswers"></div><div role="status" id="caseFeedback"></div></div>'+
       '<div id="caseSources"><b>この判断の背景を読む</b></div><div id="caseNext"></div><small>鍼灸学生・施術者向けの架空演習です。専門家による査読前の教材で、配穴例は個別の施術指示や効果の保証ではありません。</small>';
-    item.options.forEach((text,j)=>actions(id('caseAnswers'),text,()=>{
+    function showCaseAnswer(j){
       [...id('caseAnswers').children].forEach((b,k)=>b.setAttribute('aria-pressed',String(k===j)));
       id('caseFeedback').innerHTML='<strong>'+(j===item.answer?'この例で選ぶ理由':'もう一度考える手掛かり')+'</strong>'+item.explain;
+    }
+    item.options.forEach((text,j)=>actions(id('caseAnswers'),text,()=>{
+      caseAnswersInView.set(i,j);
+      showCaseAnswer(j);
     }));
+    if(caseAnswersInView.has(i))showCaseAnswer(caseAnswersInView.get(i));
     routeButton(id('caseSources'),item.ref,'症例の詳しい解説 →');
     routeButton(id('caseSources'),item.theory,item.theory[2]+' →');
     const next=(i+1)%cases.length;
