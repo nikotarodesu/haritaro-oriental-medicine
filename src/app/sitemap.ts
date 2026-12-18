@@ -182,7 +182,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
   // 臨床症例演習ページ（全20症例）
   const casePages: MetadataRoute.Sitemap = CLINICAL_CASES.map((c) => ({
     url: `${baseUrl}/cases/${c.id}`,
-    lastModified: new Date(PUBLIC_COPY_REVISED_AT),
+    lastModified: new Date(c.id === "case-02-fatigue-spleen-deficiency"
+      ? PAGE_REVISIONS[`/cases/${c.id}`] ?? PUBLIC_COPY_REVISED_AT
+      : PUBLIC_COPY_REVISED_AT),
   }));
 
   // 鍼灸用品レビュー（全24アイテム）
