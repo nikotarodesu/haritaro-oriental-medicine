@@ -512,19 +512,24 @@ export const readerScript = String.raw`
     const page=box.lastChild;
     page.setAttribute('aria-live','polite');
     const missed=[];
-    function render(n){
+    const focusStep=()=>page.querySelector('[data-transfer-step]')?.focus({preventScroll:true});
+    function render(n, moveFocus=false){
       if(n===0)missed.length=0;
       if(n===questions.length){
-        page.innerHTML='<b>初回正答 '+(6-missed.length)+' / 6</b>'+(missed.length?'復習する項目　'+missed.join('、'):'六段階を一通り確認できました。')+'<p>最後に、選んだ案、外した案、考えを変える条件を自分の言葉で説明してください。得点はこの演習内の理解度です。</p>';
-        actions(page,'もう一度解く',()=>render(0));return;
+        page.innerHTML='<b data-transfer-step tabindex="-1">初回正答 '+(6-missed.length)+' / 6</b>'+(missed.length?'復習する項目　'+missed.join('、'):'六段階を一通り確認できました。')+'<p>最後に、選んだ案、外した案、考えを変える条件を自分の言葉で説明してください。得点はこの演習内の理解度です。</p>';
+        actions(page,'もう一度解く',()=>render(0,true));
+        if(moveFocus)focusStep();
+        return;
       }
       const [q,a,b,key,note]=questions[n];
-      page.innerHTML='<small>問 '+(n+1)+' / 6</small><b>'+q+'</b>';
+      page.innerHTML='<small>問 '+(n+1)+' / 6</small><b data-transfer-step tabindex="-1">'+q+'</b>';
       [a,b].forEach((label,k)=>actions(page,label,()=>{
         if(k!==key)missed.push(methodSteps[n]);
-        page.innerHTML='<b>'+(k===key?'正解':'見直すポイント')+'　'+methodSteps[n]+'</b>'+note+'<br>';
-        actions(page,n===5?'結果を見る':'次の問いへ',()=>render(n+1));
+        page.innerHTML='<b data-transfer-step tabindex="-1">'+(k===key?'正解':'見直すポイント')+'　'+methodSteps[n]+'</b>'+note+'<br>';
+        actions(page,n===5?'結果を見る':'次の問いへ',()=>render(n+1,true));
+        focusStep();
       }));
+      if(moveFocus)focusStep();
     }
     render(0);
   }
