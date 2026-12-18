@@ -1009,13 +1009,18 @@
     "pinyin": "Bāfēng",
     "location": "足の甲で、隣り合う足指の間にある水かきの付け根。片足に4か所、両足で8か所です。",
     "landmark": "親指と第2趾の間から小指側へ順に見ます。足の甲側と足裏側の皮膚の境目を赤白肉際と呼びます。",
-    "distinguish": "第1・2趾間は行間（LR2）、第2・3趾間は内庭（ST44）、第4・5趾間は侠渓（GB43）と重なります。第3・4趾間も八風の一つです。",
+    "distinguish": "中国の規格では、第1・2趾間は行間（LR2）、第2・3趾間は内庭（ST44）、第4・5趾間は侠渓（GB43）と重なります。第3・4趾間も八風の一つです。",
     "caution": "「八衝」と記す古い資料もあります。足指の先にある気端（EX-LE12）とは、目印も点の数も異なります。",
     "sourceUrl": "https://www.ntcamsac.ac.cn/upload/std_info/202306192147233032.pdf#page=11",
     "sourceLabel": "GB/T 40997—2021『经外奇穴名称与定位』7.6.9・付録C 表C.1",
     "history": "足の指の間が片足に四つ、左右で八つあることに対応した名前です。位置の根拠には中国規格を採用しています。",
     "historyUrl": "https://www.ntcamsac.ac.cn/upload/std_info/202306192147233032.pdf#page=11",
     "historyLabel": "中国国家規格 GB/T 40997—2021（名称・付録C）",
+    "nearby": [
+      { "name": "行間", "code": "LR2", "href": "/tsubo/lr2", "distinction": "親指と第2趾の間。" },
+      { "name": "内庭", "code": "ST44", "href": "/tsubo/st44", "distinction": "第2趾と第3趾の間。" },
+      { "name": "侠渓", "code": "GB43", "href": "/tsubo/gb43", "distinction": "第4趾と第5趾の間。" }
+    ],
     "aliases": [
       "八衝"
     ]

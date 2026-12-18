@@ -143,7 +143,7 @@ const CASE_MODELS: ClinicalCase[] = [
       inspection: "顔色はつやのない黄色（萎黄）。座ると背中が丸くなる。",
       tongueDiagnosis: {
         body: "淡白（全体に色が薄い）",
-        coating: "白滑苔（水分過多で潤っている）",
+        coating: "白滑苔（白い舌苔が湿って見える）",
         shape: "胖大舌・歯痕舌（舌の縁に歯型がくっきり付いている）",
         sublingualVeins: "淡薄（怒張なし）",
       },

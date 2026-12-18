@@ -297,7 +297,6 @@ export const PAGE_REVISIONS: Record<string, string> = {
   '/tsubo/st37': '2026-11-25',
   '/tsubo/lu7': '2026-11-25',
   [KEY_POINT_TYPES_GUIDE]: '2026-12-02',
-  '/learn/lectures/reading-evidence': '2026-11-25',
   [MIGRAINE_RESEARCH_HREF]: '2026-11-25',
   [acupunctureResearchHref('postoperative-nausea')]: '2026-11-25',
   '/symptoms/constipation-ibs': '2026-11-25',
@@ -438,6 +437,8 @@ export const PAGE_REVISIONS: Record<string, string> = {
   ...Object.fromEntries(['/learn', '/library'].map(route => [route, '2026-12-15'])),
   ...Object.fromEntries(TRADITIONAL_SYMPTOMS.filter(({ points }) => points.length > 1).map(({ href }) => [href, '2026-12-15'])),
   ...Object.fromEntries(SYMPTOMS.map(({ id }) => ['/symptoms/' + id, '2026-12-14'])),
+  '/learn/lectures/reading-evidence': '2026-12-19',
+  '/cases/case-02-fatigue-spleen-deficiency': '2026-12-19',
 };
 export const SITE_UPDATES: readonly {
   date: string;
