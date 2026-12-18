@@ -102,7 +102,7 @@ export default async function Page({ params }: Props) {
       <nav aria-label="候補に関連する講義" className="flex flex-wrap gap-x-4 border-t border-divider pt-1">
         {[...patternLectures].map(([href, names]) => (
           <Link key={href} href={href} className="ui-text-link inline-flex min-h-11 min-w-0 items-center gap-2 text-sm">
-            {names.join('・')}の講義へ<ArrowRight aria-hidden="true" className="h-4 w-4 shrink-0" />
+            {href === readingPartHref('lecture-diagnosis-9') ? '臓腑と経絡の見立て方を学ぶ' : `${names.join('・')}の講義へ`}<ArrowRight aria-hidden="true" className="h-4 w-4 shrink-0" />
           </Link>
         ))}
       </nav>
