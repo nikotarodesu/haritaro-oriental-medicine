@@ -15,6 +15,7 @@ html.method-reader body { background:radial-gradient(ellipse at 45% -120px,#f1e6
 .method-reader #roomTools #roomIndex { flex:none; padding:6px 8px; gap:6px; border:1px solid #b3c5b9; background:#edf4e9; border-radius:6px; white-space:nowrap; }
 .method-reader #roomTools #roomIndex:before { width:13px; height:12px; flex:none; }
 .method-reader #roomCount { font-size:11px; color:#405b51; }
+.method-reader #methodMobileCode { display:none; padding-inline:4px; background:#dceadb; border-radius:4px; color:#214d3e; font-size:11px; font-weight:700; font-variant-numeric:tabular-nums; }
 .method-reader #methodTitle { flex:1; min-width:0; font-size:13px; font-weight:650; padding-inline:6px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
 .method-reader #methodSection { margin-inline-start:auto; background:transparent; border-color:transparent; }
 .method-reader #methodMeter { position:absolute; inset:auto 10px 0; height:2px; background:#e4ebde; overflow:hidden; pointer-events:none; }
@@ -61,7 +62,8 @@ html.method-reader body { background:radial-gradient(ellipse at 45% -120px,#f1e6
 @media(max-width:620px){
 .method-reader main,.method-reader #top,.method-reader footer { width:calc(100% - 24px); }
 .method-reader #top { padding:16px 0 10px; }
-.method-reader #methodTitle { display:none; }
+.method-reader #methodTitle,.method-reader #roomTools #roomCount { display:none; }
+.method-reader #roomTools #methodMobileCode { display:inline-block; }
 .method-reader #roomTools { padding-inline:4px; gap:2px; min-height:57px; margin-bottom:12px; }
 .method-reader #roomTools #roomIndex { padding-inline:5px; font-size:12px; gap:4px; }
 .method-reader #roomTools #roomIndex:before { display:none; }
@@ -72,7 +74,6 @@ html.method-reader body { background:radial-gradient(ellipse at 45% -120px,#f1e6
 .method-reader main nav a { line-height:1.45; font-size:12px; }
 .method-reader #methodResume { gap:6px; }
 }
-@media(max-width:350px){.method-reader #roomTools #roomCount{display:none}}
 }
 @media print { #methodDialog,#methodRail,#methodResume { display:none!important } }
 `;
@@ -95,6 +96,10 @@ export const readerScript = String.raw`
   dialog.append(menu);
   index.setAttribute('aria-haspopup','dialog');
   index.setAttribute('aria-controls',dialog.id);
+  const mobileCode = document.createElement('span');
+  mobileCode.id = 'methodMobileCode';
+  mobileCode.setAttribute('aria-hidden','true');
+  index.append(mobileCode);
   const priorClose = () => { if (!menu.hidden) index.click(); };
   id('methodClose').onclick = priorClose;
   id('roomAll').onclick = () => index.click();
@@ -196,7 +201,10 @@ export const readerScript = String.raw`
       }
     }
     title.textContent = chapterLabel(active);
-    index.setAttribute('aria-label','講義目次 '+String(active+1).padStart(2,'0')+' / '+buttons.length);
+    const label = chapterLabel(active);
+    const lessonCode = label.match(/^\d+[A-Z]?(?=\s|$)/)?.[0];
+    mobileCode.textContent = lessonCode || String(active+1);
+    index.setAttribute('aria-label','講義目次。現在：'+label+'。全'+buttons.length+'項目中'+(active+1)+'番目');
     rail.querySelector('b').textContent = chapterLabel(active);
     rail.lastElementChild.replaceChildren();
     points = [];
