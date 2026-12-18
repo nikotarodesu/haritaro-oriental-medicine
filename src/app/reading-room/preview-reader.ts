@@ -93,6 +93,39 @@ html.method-reader body { background:radial-gradient(ellipse at 45% -120px,#f1e6
 #studyPanel .trialPlot {margin:12px -6px;padding:11px}
 #studyHub small,#studyIntro small{color:#476359;font-size:13px}
 #studyHub [hidden]{display:none!important}
+@media screen {
+.caseMode main > :not(#roomTools,#studyIntro,#methodResume,details),.caseMode #methodRail,.caseMode #roomTools :is(#roomSize,#roomPrev,#roomNext,#methodTitle,#methodSection,#methodMobileCode,#roomCount,#methodMeter),html:not(.caseMode) #studyIntro {display:none!important}
+html.method-reader.caseMode body main,html.method-reader.caseMode #top,html.method-reader.caseMode footer{margin-inline:auto!important;max-width:none;width:min(940px,calc(100% - 24px))}
+.caseMode #roomTools:after{content:"症例演習　／　全7例";font-size:13px;margin-left:auto;color:#45655a}
+#caseReturn>div{width:100%;font:16px/1.7 system-ui,sans-serif}#caseReturn small{color:#426758;font-weight:bold}#caseReturn{padding:14px;background:#e4eee6;border-radius:12px;display:flex;gap:6px;flex-wrap:wrap;margin:10px 0}
+#caseReturn button,#studyIntro button{border:1px solid #b1cabb;color:#225548;background:#fffdf8;border-radius:8px;font:600 14px/1.5 system-ui,sans-serif;min-height:44px;padding:8px 12px;cursor:pointer}
+#studyIntro button:hover,#caseReturn button:hover,#studyIntro button[aria-pressed=true],#caseNext button:last-child{color:white;background:#20584a}
+#studyIntro {background:transparent;padding:0;font:16px/1.85 system-ui,sans-serif}
+#studyIntro p{margin:8px 0;font:inherit;color:inherit}
+#studyIntro #methodLead{background:#163f36;color:#fffaf0;padding:clamp(18px,4vw,38px);border-radius:18px}
+#studyIntro #methodLead small{color:#d4e7da;letter-spacing:.12em}
+#studyIntro h1,#studyIntro h2{font:bold clamp(24px,3.5vw,34px)/1.5 "Yu Mincho",serif;color:inherit;letter-spacing:.015em;margin:8px 0}
+#methodLead p{max-width:43em}
+#methodFlow{display:grid;grid-template-columns:repeat(3,1fr);gap:8px 16px;margin:20px 0}
+#methodFlow span{display:flex;align-items:center;gap:9px;border-top:1px solid #ffffff45;padding-top:6px;font-size:14px}
+#methodFlow strong{font:20px Georgia,serif;color:#f6ce8d}
+#methodPicker{padding:20px 0 14px;scroll-margin-top:86px}
+#studyIntro .caseStory{padding:18px 22px;background:#e3ede3;border-radius:14px 14px 0 0;border-top:4px solid #377961}
+#studyIntro .caseStory h2{font-size:clamp(21px,3vw,27px)}
+.methodRows{background:#fffef9;border:1px solid #d5dfd6;padding:0 clamp(12px,3vw,30px);border-radius:0 0 14px 14px}
+.caseRow{display:grid;grid-template-columns:36px 1fr;gap:10px;padding:17px 0}
+.caseRow+.caseRow{border-top:1px solid #dce7dd}
+.caseRow span{display:grid;place-items:center;background:#e2ede3;color:#235949;width:34px;height:34px;border-radius:50%;font:17px Georgia,serif}
+#studyIntro .caseRow b{font:700 16px/1.6 system-ui,sans-serif;color:#276253;margin:2px 0 4px}
+#studyIntro .caseRow strong,#caseFeedback strong{display:block;font-size:18px;margin-bottom:6px}
+#casePractice{background:#f3e9d7;border-radius:14px;padding:18px;margin:20px 0}
+#caseFeedback:not(:empty){padding:14px 0 0}
+#caseNext{border-top:1px solid #bfcdbf;padding:12px 0;margin-top:18px}
+#studyHub .graph b{font-size:17px}
+@media(max-width:650px){#methodFlow{grid-template-columns:1fr 1fr;gap:7px}#methodFlow span{font-size:12px;gap:4px;line-height:1.5}#methodFlow strong{font-size:15px}.caseRow{grid-template-columns:28px 1fr;gap:7px}.caseRow span{width:27px;height:27px;font-size:14px}#studyIntro .caseStory{padding:14px}}
+}
+@media print{#caseReturn{display:none!important}}
+
 @media print { #studyIntro,#methodDialog,#methodRail,#methodResume { display:none!important } }
 `;
 
@@ -131,7 +164,7 @@ export const readerScript = String.raw`
       document.documentElement.style.overflow = 'hidden';
       locked = true;
       const input = menu.querySelector('input');
-      if (matchMedia('(pointer:fine)').matches) input?.focus();
+      if (menu.style.display!=='none' && matchMedia('(pointer:fine)').matches) input?.focus();
       else id('methodClose').focus();
     } else if (menu.hidden && dialog.open) {
       dialog.close();
@@ -220,8 +253,9 @@ export const readerScript = String.raw`
     }
     title.textContent = chapterLabel(active);
     const label = chapterLabel(active);
-    document.title = "はり太郎｜臨床を考える " + label;
+    document.title = "はり太郎メソッド｜" + label;
     const lessonCode = label.match(/^\d+[A-Z]?(?=\s|$)/)?.[0];
+    frameLesson(lessonCode);
     mobileCode.textContent = lessonCode || String(active+1);
     index.setAttribute('aria-label','講義目次。現在：'+label+'。全'+buttons.length+'項目中'+(active+1)+'番目');
     rail.querySelector('b').textContent = chapterLabel(active);
@@ -249,7 +283,7 @@ export const readerScript = String.raw`
     chapterNav?.focus({preventScroll:true});
   };
   function sync() {
-    if (active<0) return;
+    if (active<0 || document.documentElement.classList.contains('caseMode')) return;
     const c = currentChapter.getBoundingClientRect();
     const scrollable = Math.max(1,c.height-innerHeight+110);
     meter.firstElementChild.style.transform='scaleX('+Math.max(0,Math.min(1,-c.top/scrollable))+')';
@@ -284,11 +318,10 @@ export const readerScript = String.raw`
 
   const intro=document.createElement('div');
   intro.id='studyIntro';
-  intro.innerHTML='<small>はり太郎の講義を貫く問い</small><b>点数が下がった。暮らしはどう変わった？</b>まず安全を確かめ、本人が取り戻したい動作を聞く。数字は比較相手と経過を見て読み、続けるか、見直すかを一緒に決める。<br><button type="button">症状・グラフから探す →</button>';
   resume.after(intro);
   const hub=document.createElement('div');
   hub.id='studyHub';
-  hub.innerHTML='<small>はり太郎の学習室 ｜ '+buttons.length+'講</small><b>何から学びますか？</b><div id="studyTabs"></div><div id="studyPanel"></div>';
+  hub.innerHTML='<small>はり太郎メソッド ｜ '+buttons.length+'講</small><b>何から学びますか？</b><div id="studyTabs"></div><div id="studyPanel"></div>';
   menu.before(hub);
   id('methodDialogTitle').textContent='学習一覧';
   index.firstChild.textContent='一覧 ';
@@ -310,13 +343,211 @@ export const readerScript = String.raw`
       });
     });
   }
-  const themes=[
-    ['腰痛',33,'痛みと、歩ける距離を分けて追う。'],
-    ['肩こり・首の痛み',34,'どの動きで困るのかを特定する。'],
-    ['頭痛',35,'受診の必要性を先に考え、頭痛日と欠勤日を分ける。'],
-    ['冷え・睡眠',36,'温まった感覚と寝つきは別々に記録する。'],
-    ['美容の相談',40,'どこがいつまで変わってほしいのかを聞く。']
+  // Case-first route through the original lecture library. Section references
+  // point to the source reasoning, not a fixed protocol for a diagnosis.
+  const cases=[
+    {
+      label:'腰痛',kind:'局所取穴',ref:[33,'s333'],theory:[26,'s262','本治と標治'],
+      title:'朝食を作る途中で、腰を休めたくなる。',
+      story:'右腰が重く、台所に立つと10分で座りたくなる。医療機関で評価を受けた慢性腰痛。本人は腰への穏やかな刺激を希望している。',
+      safety:'前回の医療評価から変化がないか、脚の症状や排尿の異常などを確認する。新しい異常があれば施術の判断を止める。',
+      goal:'朝食を作る20分間、途中で座らずに済むこと。',
+      reason:'本人が示す右腰の一点が、立っているときのつらさと重なる。局所が関わる可能性と、長く立ち続ける作業の負担を分けて考える。',
+      plan:'右腰の阿是穴を一つの候補にする',
+      why:'阿是穴は、本人の訴えと重なる反応点を手掛かりにする選び方。今回は目の前のつらさを和らげる「標治」として考える。腎兪と位置が重なっても二重に数えず、訴えのない正中の腰陽関は保留する。',
+      agree:'作業を分ける案も示す。局所への刺激を希望し適応が確認できれば、合意した範囲と実際に試した内容を分けて記録する。',
+      review:'翌朝、同じ朝食の準備で最初に座るまでの時間を聞く。直後の痛みが軽くても10分のままなら、作業条件と見立てを見直す。',
+      change:'腰に触られるのは不安だと言われたら？',options:['腰の刺激を弱くして続ける','局所案を外して相談する'],answer:1,
+      explain:'本人が避けたいのは腰に触れること。刺激の強さを変えても解決しない。椅子を使う案や今回は見送る案を相談する。'
+    },
+    {
+      label:'肩の痛み',kind:'配穴の組み立て',ref:[26,'s263'],theory:[26,'s261','治則・治法・配穴'],
+      title:'袖は通せる。布を広げると肩が痛い。',
+      story:'仕立職人。朝の着替えは楽になったが、仕事で大きな生地を広げると肩がつらい。手のツボを加える意味を聞かれた。',
+      safety:'新しく指が動かしにくくなったなどの変化を確認する。変化があれば配穴の検討を中断し、医療評価を優先する。',
+      goal:'作業台で生地を広げる動作を、途中でやめずに済むこと。',
+      reason:'局所の負担に注目する見方と、手陽明大腸経のつながりから肩と手を関連づける伝統的な見方を比べる。',
+      plan:'肩髃と合谷に、それぞれの役割を持たせる',
+      why:'仕事の動作を優先するのが治則。滞りを仮定し、経絡の通りをよくして痛みを和らげる「通絡止痛」が治法の例。配穴では肩髃を局所、同じ経の合谷を遠隔の候補とする。経が共通することだけで併用は決めない。',
+      agree:'本人が局所を希望する場合は、まず局所案について相談する。手の候補を足す前に、何がまだ困るのか、追加をやめる条件は何かを決める。',
+      review:'同じ広さの生地で同じ動作を比べる。着替えの変化は別に聞く。',
+      change:'肩には触れず、手なら相談したいと言われたら？',options:['合谷だけを候補に戻す','肩髃と合谷を組み合わせる'],answer:0,
+      explain:'肩髃は本人の希望に合わない。合谷は手陽明のつながりを根拠とする仮説。遠隔でも目的が今の痛みなら標治と考えられる。'
+    },
+    {
+      label:'首・肩こり',kind:'遠隔取穴',ref:[34,'s342'],theory:[276,'s2761','遠隔を選ぶ理由'],
+      title:'首には触れずに、振り向きやすくしたい。',
+      story:'午後の伝票入力で肩が重い。腕を机で支えると楽になる。右を向くと首の後ろが痛いが、首への直接刺激は避けたい。',
+      safety:'手先が急に使いづらくなったり、歩行が変わったりしていないかを確認。新しい異常があれば施術を見合わせる。',
+      goal:'仕事中に後ろを振り向けること。入力を続けられる時間も別に聞く。',
+      reason:'作業姿勢による負担と、首の後面を手太陽小腸経の走行から読む仮説を置く。腕を支えたとき、どちらの訴えが残るかを聞く。',
+      plan:'後面の動作痛が残るなら後谿を遠隔候補に',
+      why:'首を避けたい希望があり、手への刺激なら検討できる場合の例。後谿は手太陽のつながりを手掛かりに選ぶ。側頸部を手少陽で考える外関や、局所の肩井を一律に加えない。',
+      agree:'最初に腕の支え方を相談する。遠隔の提案にも本人の同意を得て、仕事環境の変更と施術を別々に記録する。',
+      review:'直後は無理なく右を向けるか。翌週は同じ時間帯に入力を続けられたか。片方だけ変わったときも区別する。',
+      change:'腕を支えるだけで、二つの困りごとが消えたら？',options:['予定通り後谿を使う','支え方を続けて様子を見る'],answer:1,
+      explain:'すでに目標を満たすなら、追加で施術する目的を再確認する。残る課題がなければ終了も選べる。'
+    },
+    {
+      label:'膝の痛み',kind:'手技鍼と鍼通電',ref:[275,'s2750'],theory:[275,'s2754','通院負担と刺激方法'],
+      title:'階段を下りるとき、電気を加えたらもっと楽？',
+      story:'変形性膝関節症で手技鍼を受け、少し楽になった。鍼通電への切り替えを考えているが、通えるのは月2回。',
+      safety:'膝の状態の変化と医療機関での方針を確認。通電の適否を判断できない段階では切り替えない。',
+      goal:'通勤で使う階段を下りるときのつらさを減らす。',
+      reason:'手技鍼で目的に近づいているのか、負担に見合う変化が足りないのか。平地の歩きやすさと下り階段を分けて聞く。',
+      plan:'手技鍼を続ける案と通電に替える案を比べる',
+      why:'手技鍼では施術者が鍼を操作し、鍼通電では電気刺激を反復する。刺激を規則的に加えられることと、手技鍼から替えてさらに楽になることは別の問い。手技鍼との差を確かめる。',
+      agree:'通院時間、費用、刺激の好みを確認。今の方法に満足しているなら通電の追加を急がず、見直す日を決める。',
+      review:'普段の階段で感じる負担と、日常でできることを聞く。通う負担が利益を上回れば継続を再検討する。',
+      change:'週3回の試験の結果を、月2回で約束できる？',options:['条件の違いを説明する','同じ通電なら同じと伝える'],answer:0,
+      explain:'回数と間隔が違う。試験の条件を説明し、本人が無理なく通える範囲で選び直す。'
+    },
+    {
+      label:'片頭痛',kind:'予防と医療連携',ref:[35,'s351'],theory:[35,'s352','局所と遠隔の組み合わせ'],
+      title:'頭には触れず、片頭痛の予防を相談したい。',
+      story:'医療機関で片頭痛の診断を受け、発作のない日に相談に来た。頭部への刺激に抵抗があり、手足なら検討したい。',
+      safety:'いつもと違う経過を先に確認する。突然で数分以内に最悪となる頭痛なら、施術を止め、日本では119番で救急対応を求める。',
+      goal:'4週間のうち、片頭痛で予定を変える日を減らす。',
+      reason:'発作の回数が負担なのか、一回の発作が長く続くことが負担なのか。頭痛日誌で分ける。',
+      plan:'担当医と予防方針を確認し、手足の候補を検討する',
+      why:'第35講の試験では手の合谷と足の太衝を遠隔として、頭部や後頸部の点と組み合わせている。手足だけの案は本人の希望に沿う一方、試験の配穴とは異なる。',
+      agree:'自己判断で薬を中止せず、担当医と相談する。希望と通院負担を確認し、鍼を追加しない案も残す。',
+      review:'同じ4週間で頭痛日、予定を変えた日、薬を使った日を比べる。',
+      change:'発作が月4回から2回に減ったら、頭痛の日数も半分？',options:['半分と記録する','一回何日続いたかを聞く'],answer:1,
+      explain:'前月は各1日、今月は各3日なら、重なりがなければ4日から6日。何を数えたかで評価が変わる。'
+    },
+    {
+      label:'冷え・睡眠',kind:'症状の順序',ref:[36,'s363'],theory:[24,'s243','四診と問診の順番'],
+      title:'足が冷えて眠れない。先に起きたのはどちら？',
+      story:'布団に入ると足の冷たさが気になり、寝つけない。本人は鍼を希望しているが、電気刺激は望んでいない。',
+      safety:'強い痛み、新たな色の変化や急な左右差があれば医療評価を優先。続く不眠で日中も困る場合は医療相談を勧める。',
+      goal:'布団に入ってから眠るまでの時間を短くしたい。',
+      reason:'冷えが寝つきを妨げるのか、眠れずにいる間に足の冷たさに気づくのか。室温や寝具と一緒に、気づいた順を聞く。',
+      plan:'寝具を見直し、三陰交を検討する理由を絞る',
+      why:'三陰交は冷えを扱った試験で使われた候補。次髎への通電を含む試験でも十分な利益は確認されず、三陰交単独で睡眠が変わるとも言えない。',
+      agree:'本人が望まない通電は外す。まず寝具の工夫を相談し、冷えと寝つきを分けて記録する。',
+      review:'1週間後、足の冷たさと入眠時間を照合。寝つきが変わらなければ睡眠についての仮説を立て直す。',
+      change:'明け方に目覚めて、初めて冷えに気づいたら？',options:['中途覚醒について聞く','冷えが原因と決める'],answer:0,
+      explain:'冷えを自覚したのは覚醒後。目が覚める状況と翌日の生活への影響を先に確かめる。'
+    },
+    {
+      label:'美容鍼',kind:'見送りの判断',ref:[47,'s472'],theory:[40,'s404','本人が選ぶ評価方法'],
+      title:'撮影は来週。ほうれい線が気になる。',
+      story:'一度で目立たなくしたい。顔写真を保管されることには抵抗がある。撮影が一番大切な予定だという。',
+      safety:'小さな出血やあざが撮影日まで残る可能性を伝え、受け入れられる負担を確認する。',
+      goal:'撮影当日、口元を気にせず話せること。',
+      reason:'見た目の変化を求めているのか、人前での気がかりを減らしたいのか。変化をどう確かめたいかも聞く。',
+      plan:'撮影を優先し、今回は顔への施術を見送る',
+      why:'眉間を複数回で評価した研究から、ほうれい線が一回で消えるとは言えない。今回の期限と、あざを避けたい希望が判断を左右する。',
+      agree:'写真を断れることを伝え、撮影後に改めて相談するか本人に選んでもらう。',
+      review:'本人が望めば、話すことに集中できた場面を一つ聞く。形の評価とは分けて扱う。',
+      change:'写真がなければ振り返れない？',options:['撮影への同意を求め続ける','会話中の気がかりを本人に聞く'],answer:1,
+      explain:'目標は話すことへの集中。本人の経験を聞けば目標に沿った評価ができる。形の変化までは判断しない。'
+    }
   ];
+
+  const root=document.documentElement;
+  const brand='はり太郎メソッド';
+  const methodSteps=['安全を確認する','生活の目標を決める','二つの見方を比べる','施術と見送りを比べる','合意して記録する','再診で見直す'];
+  const routeButton=(rootNode,ref,text)=>jump(rootNode,ref[0],text,ref[1]);
+  id('top').innerHTML='<b>はり太郎メソッド</b><span>鍼灸の臨床判断を学ぶ　／　試読版</span>';
+  intro.innerHTML='<div id="methodLead"><small>はり太郎メソッド　／　症例演習</small><h1>この人に、なぜこの施術を選ぶのか。</h1><p>本人が取り戻したい動作を一つ決める。二つの見方を比べて施術を選び、次の来院で何を確かめるかまで考えます。</p><div id="methodFlow"></div><div id="principles"></div></div><div id="methodPicker"><b>症例から学ぶ</b><div id="caseChoices"></div></div><div id="workedCase"></div>';
+  id('methodFlow').innerHTML=methodSteps.map((label,i)=>'<span><strong>0'+(i+1)+'</strong>'+label+'</span>').join('');
+  routeButton(id('principles'),[45,'s451'],'六段階の考え方を読む →');
+  actions(id('principles'),'理論から学ぶ',()=>{choose(3);index.click()});
+  const homeShortcut=document.createElement('div');
+  homeShortcut.id='caseReturn';
+  intro.after(homeShortcut);
+  const readerLabel=()=>brand+'｜'+chapterLabel(active);
+  function toReader(){
+    root.classList.remove('caseMode');
+    document.title=readerLabel();
+    frameLesson(chapterLabel(active).split(/\s/)[0]);
+    index.setAttribute('aria-label','一覧を開く。現在：'+chapterLabel(active));
+    queue();
+  }
+  buttons.forEach(b=>b.addEventListener('click',toReader));
+  resume.addEventListener('click',toReader,true);
+  let currentCase=0;
+  function enterCase(i,initial=false){
+    priorClose();
+    currentCase=i;
+    root.classList.add('caseMode');
+    const item=cases[i];
+    document.title=brand+'｜'+item.label+'の症例';
+    index.setAttribute('aria-label','症例と講義の一覧を開く');
+    [...id('caseChoices').children].forEach((b,j)=>b.setAttribute('aria-pressed',String(i===j)));
+    const area=id('workedCase');
+    const rows=[item.safety,item.goal,item.reason,'<strong>'+item.plan+'</strong>'+item.why,item.agree,item.review];
+    area.innerHTML='<div class="caseStory"><small>架空症例 0'+(i+1)+'　／　'+item.kind+'</small><h2>'+item.title+'</h2><p>'+item.story+'</p></div>'+
+      '<div class="methodRows">'+rows.map((content,k)=>'<div class="caseRow"><span>0'+(k+1)+'</span><div><b>'+methodSteps[k]+'</b>'+content+'</div></div>').join('')+'</div>'+
+      '<div id="casePractice"><small>条件を変えて考える</small><b>'+item.change+'</b><div id="caseAnswers"></div><div role="status" id="caseFeedback"></div></div>'+
+      '<div id="caseSources"><b>この判断の背景を読む</b></div><div id="caseNext"></div><small>鍼灸学生・施術者向けの架空演習です。専門家による査読前の教材で、配穴例は個別の施術指示や効果の保証ではありません。</small>';
+    item.options.forEach((text,j)=>actions(id('caseAnswers'),text,()=>{
+      [...id('caseAnswers').children].forEach((b,k)=>b.setAttribute('aria-pressed',String(k===j)));
+      id('caseFeedback').innerHTML='<strong>'+(j===item.answer?'この例で選ぶ理由':'もう一度考える手掛かり')+'</strong>'+item.explain;
+    }));
+    routeButton(id('caseSources'),item.ref,'症例の詳しい解説 →');
+    routeButton(id('caseSources'),item.theory,item.theory[2]+' →');
+    const next=(i+1)%cases.length;
+    actions(id('caseNext'),'症例一覧',()=>{choose(1);index.click()});
+    actions(id('caseNext'),'次の症例　'+cases[next].label+' →',()=>enterCase(next));
+    if(!initial)requestAnimationFrame(()=>{
+      const picker=id('methodPicker');
+      picker.tabIndex=-1;picker.focus({preventScroll:true});
+      scrollTo(0,scrollY+picker.getBoundingClientRect().top-80);
+    });
+  }
+  cases.forEach((item,i)=>actions(id('caseChoices'),item.label,()=>enterCase(i)));
+  // Give each reference lesson a concrete task in the case curriculum.
+  function frameLesson(code){
+    const n=Number.parseInt(code,10);
+    const prompts=[
+      [1,0,'痛みが軽くなっても、朝食の途中で座る時間が変わらなかったら、どこまで改善と伝えますか。'],
+      [3,2,'肩に硬いところがあっても、施術を見合わせるのはどんなときですか。'],
+      [8,3,'手技鍼から鍼通電に替える相談です。どの二群を比較すれば、本人の質問に答えられますか。'],
+      [11,1,'生地を広げるとき、腕のどの動きで困るのか。解剖の知識から次に聞くことを一つ選びましょう。'],
+      [18,0,'刺激した場所で起こり得る反応と、台所に立ち続けられることの間に、まだ確かめていないことはありますか。'],
+      [20,5,'足の冷たさと寝つきを別々に聞くと、どの説明を見直す必要がありますか。'],
+      [22,5,'「冷え」という一語から見立てを決める前に、どの所見を追加で確かめますか。'],
+      [23,2,'首の後面と側面で、候補にする経と穴をどう変えますか。'],
+      [25,5,'夜に目が覚めた後で冷えを感じる場合、最初の仮説をどう書き直しますか。'],
+      [26,1,'肩髃を選ぶ理由と合谷を加える理由を、一つずつ分けて説明できますか。'],
+      [27,0,'本人がつらいと指した場所と、触れて気づいた硬さがずれたとき、どちらを手掛かりにしますか。'],
+      [32,0,'この人に提案する案と、見送る案を一つずつ挙げ、いつ判断を変えるか決めましょう。'],
+      [33,0,'正中の腰陽関を加えず、右腰の阿是穴に絞る判断を、本人の言葉から説明できますか。'],
+      [34,2,'腕を支えても振り向くときの痛みが残ったら、遠隔を選ぶ理由は何ですか。'],
+      [35,4,'予防の相談を続けてよい経過と、施術を止める変化を分けてください。'],
+      [36,5,'冷えは軽くなり、寝つきは変わらない。次回は何を聞き直しますか。'],
+      [41,6,'次の撮影までに本人が望む変化と、こちらが引き受けられる範囲を分けて伝えてください。'],
+      [42,5,'「自律神経が整った」という説明を、本人が確かめられる生活場面に言い換えてください。'],
+      [44,6,'一度で変わると期待している人に、約束できる範囲をどう伝えますか。'],
+      [46,0,'仮説を二つ残し、再診でどの情報が加われば提案を変えるかを決めましょう。'],
+      [47,6,'撮影の予定と本人の希望を踏まえて、見送る理由を説明してみましょう。'],
+      [48,4,'発作の回数と頭痛の日数で判断が変わる例を考えてください。']
+    ];
+    const supplements={
+      '27D':[5,'証を立てる前に、本人に聞いた事実と、まだ確認していない所見を分けてみましょう。'],
+      '27E':[3,'手技鍼から替える利点を説明するには、何と何を比べる必要がありますか。'],
+      '27F':[2,'本人の希望と経の走行は、それぞれ遠隔を選ぶ理由にどう関わりますか。'],
+      '27G':[0,'研究で扱った痛みの変化から、朝食の準備時間についてどこまで言えますか。'],
+      '27H':[2,'新しい神経症状が出たとき、どこで施術の検討を止めるか考えてください。'],
+      '27I':[6,'眉間のしわを調べた研究は、ほうれい線の相談にそのまま使えますか。'],
+      '27J':[6,'複数回の施術後の変化から、一度の施術について何を伝えられますか。']
+    };
+    const [i,question]=supplements[code]||prompts.find(row=>n<=row[0])?.slice(1)||[0,'本人の目標にどう結びつきますか。'];
+    homeShortcut.innerHTML='<div><small>症例に当てはめる　／　'+cases[i].label+'</small><br>'+question+'</div>';
+    actions(homeShortcut,cases[i].label+'の演習へ',()=>enterCase(i));
+    if(i!==currentCase)actions(homeShortcut,'前の症例に戻る',()=>enterCase(currentCase));
+    actions(homeShortcut,'六段階の全体像',()=>{enterCase(currentCase,true);scrollTo(0,0)});
+  }
+
+  const paths=[
+    ['見立てをつくる','問診から得た事実と、それを説明する仮説を分ける。',[[24,'s241','四診'],[25,'s250','八綱と弁証'],[274,'s2741','経絡治療']]],
+    ['施術を組み立てる','何を優先し、局所と遠隔にどんな役割を持たせるか。',[[26,'s261','治則・治法・配穴'],[26,'s262','本治と標治'],[276,'s2761','遠隔取穴']]],
+    ['判断を振り返る','追加の情報で施術を変える理由と、終了する条件を決める。',[[45,'s451','六段階'],[46,'s464','反対の情報'],[48,'s480','修了課題']]]
+  ];
+
   // Inline and index views share a single chart. Match the source paragraph
   // before rendering so a missing section never attaches to another lesson.
   const figures=[];
@@ -388,14 +619,21 @@ export const readerScript = String.raw`
 
   function choose(tab){
     panel.replaceChildren();
-    [...id('studyTabs').children].forEach((b,i)=>b.setAttribute('aria-pressed',String(tab===i)));
+    [...id('studyTabs').children].forEach((b,i)=>b.setAttribute('aria-pressed',String(tab===[1,3,0,2][i])));
     menu.style.display=tab?'none':'';
-    if(tab===1)for(const [label,num,hint] of themes){
-      const item=document.createElement('div');
-      item.className='graph';
-      jump(item,num,label+'　→ 第'+num+'講');
-      item.append(document.createElement('br'),hint);
-      panel.append(item);
+    if(tab===1)cases.forEach((item,i)=>{
+      const row=document.createElement('div');
+      row.className='graph';
+      row.innerHTML='<small>0'+(i+1)+'　'+item.kind+'</small><b>'+item.title+'</b>';
+      actions(row,item.label+'の症例を開く →',()=>enterCase(i));
+      panel.append(row);
+    });
+    if(tab===3)for(const [heading,summary,refs] of paths){
+      const row=document.createElement('div');
+      row.className='graph';
+      row.innerHTML='<b>'+heading+'</b>'+summary+'<br>';
+      refs.forEach(ref=>routeButton(row,ref,ref[2]));
+      panel.append(row);
     }
     if(tab===2)for(const {card,num} of figures){
       const copy=card.cloneNode(true);
@@ -405,10 +643,10 @@ export const readerScript = String.raw`
     }
     dialog.scrollTop=0;
   }
-  ['講義一覧','症状別','数値とグラフ'].forEach((t,i)=>actions(id('studyTabs'),t,()=>choose(i)));
-  choose(0);
-  intro.querySelector('button').onclick=()=>{choose(1);index.click()};
+  ['症例演習','理論体系','全講義','数値とグラフ'].forEach((t,i)=>actions(id('studyTabs'),t,()=>choose([1,3,0,2][i])));
+  choose(1);
   setup(); paintResume();
+  enterCase(0,true);
 })();
 `;
 
