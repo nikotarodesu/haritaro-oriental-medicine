@@ -59,7 +59,7 @@ function digitArticle(code: DigitCode, copy: DigitCopy): AcupointAtlasArticle {
   const tip = position === "tip";
   const standard = tip
     ? "WHO標準の主たる位置は、中指の先端の中央です。"
-    : `WHO標準では、${direction}の爪の角から根元寄りに0.1指寸（しすん）です。指寸は本人の指を基準にした単位です。図では爪の側縁を延ばした線と、爪の根元を通る横線が交わる位置を示します。`;
+    : `WHO標準では、${direction}の爪の角から${code === "lu11" ? "付け根側と外側へ" : "根元寄りに"}0.1指寸（しすん）です。指寸は本人の指を基準にした単位です。図では爪の側縁を延ばした線と、爪の根元を通る横線が交わる位置を示します。`;
   return {
     titleTopic: copy.titleTopic ?? (tip ? "指先での場所と注意点" : "爪を目印にした探し方と注意点"),
     description: copy.lead,
