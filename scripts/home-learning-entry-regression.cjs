@@ -57,6 +57,10 @@ const homeStudy = home.split('aria-labelledby="study-title"')[1].split('</sectio
 const homePractice = home.split('aria-labelledby="practice-title"')[1].split('</section>')[0];
 assert.equal((homeStudy.match(/class="reading-start"/g) ?? []).length, 1);
 assert(homeStudy.includes('href="/learn#reading-topics"') && homeStudy.includes('全16講から選ぶ'));
+assert.match(homeStudy, /<a(?=[^>]*href="\/learn#reading-topics")(?=[^>]*data-home-scroll-target="cover-contents")[^>]*>/,
+  'Study uses its in-page index and preserves the dedicated index as a fallback');
+assert.match(home, /<h2(?=[^>]*id="cover-contents")(?=[^>]*tabindex="-1")[^>]*>/i,
+  'Keyboard navigation can focus the index heading');
 assert(!homeStudy.includes('href="/learn/essentials"'));
 assert.equal((homePractice.match(/class="reading-start"/g) ?? []).length, 1);
 assert(homePractice.includes(`href="/cases/${firstCase.id}" class="reading-start"><strong>症例を1つ解く</strong>`));

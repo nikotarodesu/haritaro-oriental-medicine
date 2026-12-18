@@ -99,7 +99,7 @@ export default function HomePage() {
               <h2 id="study-title"><span className="cover-headline-compact">東洋医学を学ぶ</span><span className="cover-headline-wide">東洋医学を、<br />基礎から学ぶ。</span></h2>
               <PublicReadingStart firstHref={readingUnits[0].href} className="reading-start" />
               <nav className="cover-examples" aria-label="講義を選ぶ">
-                <Link href="/learn#reading-topics" data-analytics-action="home_reading">全{readingUnits.length}講から選ぶ<ArrowRight size={15} aria-hidden="true" /></Link>
+                <a href="/learn#reading-topics" data-home-scroll-target="cover-contents" data-analytics-action="home_reading">全{readingUnits.length}講から選ぶ<ArrowRight size={15} aria-hidden="true" /></a>
               </nav>
             </section>
             <section className="cover-action cover-practice" aria-labelledby="practice-title">
@@ -130,7 +130,7 @@ export default function HomePage() {
             </Link>
           </div>
           <section className="cover-chapters" aria-labelledby="cover-contents">
-            <h2 id="cover-contents">講義の目次 <small>全{readingUnits.length}講</small></h2>
+            <h2 id="cover-contents" tabIndex={-1}>講義の目次 <small>全{readingUnits.length}講</small></h2>
             <PublicLectureIndex series="reading" />
           </section>
         </div>

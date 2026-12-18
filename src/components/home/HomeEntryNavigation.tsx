@@ -26,6 +26,14 @@ export default function HomeEntryNavigation({ children }: { children: ReactNode 
     if (event.button !== 0 || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
     const link = event.target instanceof Element ? event.target.closest<HTMLAnchorElement>("a[href]") : null;
     if (link && link.origin === window.location.origin) {
+      const targetId = link.dataset.homeScrollTarget;
+      const target = targetId && document.getElementById(targetId);
+      if (target && event.currentTarget.contains(target) && target.getClientRects().length > 0) {
+        event.preventDefault();
+        target.focus({ preventScroll: true });
+        target.scrollIntoView({ block: "start" });
+        return;
+      }
       const index = Array.from(event.currentTarget.querySelectorAll("a[href]")).indexOf(link);
       const mode = event.currentTarget.querySelector<HTMLInputElement>('input[name="cover-mode"]:checked')?.value;
       const point = event.currentTarget.querySelector<HTMLInputElement>('input[name="cover-point"]:checked')?.value;
