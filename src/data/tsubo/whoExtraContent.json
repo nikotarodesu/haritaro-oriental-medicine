@@ -428,6 +428,7 @@
     "historyUrl": "https://www.ntcamsac.ac.cn/upload/std_info/202306192147233032.pdf#page=20",
     "historyLabel": "中国国家規格 GB/T 40997—2021 付録C 表C.1",
     "nearby": [
+      { "name": "腰眼", "code": "EX-B7", "href": "/tsubo/extra-points/yaoyan", "distinction": "同じ高さで、正中線から約3.5寸外側のくぼみ。" },
       {
         "name": "大腸兪",
         "code": "BL25",
@@ -461,6 +462,7 @@
     "historyUrl": "https://www.ntcamsac.ac.cn/upload/std_info/202306192147233032.pdf#page=20",
     "historyLabel": "中国国家規格 GB/T 40997—2021 付録C 表C.1",
     "nearby": [
+      { "name": "腰宜", "code": "EX-B6", "href": "/tsubo/extra-points/yaoyi", "distinction": "同じ高さで、正中線から3寸。腰眼より背骨寄り。" },
       {
         "name": "腰陽関",
         "code": "GV3",
