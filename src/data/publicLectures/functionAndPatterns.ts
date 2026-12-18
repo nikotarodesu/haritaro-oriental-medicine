@@ -178,7 +178,7 @@ export const functionAndPatternsArticles: Record<string, PublicLectureArticle> =
     ],
     links: [
       { href: "/articles/science-of-meridians-network", label: "経絡の説明と研究の読み方" },
-      { href: "/learn/lectures/meridians-and-points", label: "十二経脈の名前と図の読み方を順に学ぶ" },
+      { href: "/curriculum/lecture-meridians-2", label: "十二経脈の名前と略号を見る" },
     ],
   },
   "lecture-meridians-2": {
