@@ -202,6 +202,7 @@ export const readerScript = String.raw`
     }
     title.textContent = chapterLabel(active);
     const label = chapterLabel(active);
+    document.title = "はり太郎｜臨床を考える " + label;
     const lessonCode = label.match(/^\d+[A-Z]?(?=\s|$)/)?.[0];
     mobileCode.textContent = lessonCode || String(active+1);
     index.setAttribute('aria-label','講義目次。現在：'+label+'。全'+buttons.length+'項目中'+(active+1)+'番目');
@@ -277,8 +278,18 @@ function addTrialEvidenceNote(html: string) {
   });
 }
 
+// The studies in supplement 27E use different responder definitions.
+const pilotTrialEnd = "小さな試験で有意差がないことを、どちらでも同じという保証には使えません。</p>";
+const pilotOutcomeNote = "なお、予備試験は8週でWOMAC合計点が50％以上改善した人を数えています。前の多施設試験とは改善の判定が違うため、割合を横並びにして比べることはできません。";
+function clarifyKneeTrialOutcome(html: string) {
+  return html.replace(/<section id="s2753"[^>]*>[\s\S]*?<\/section>/, section => {
+    if (!section.includes("0.593〜5.162") || section.includes("WOMAC") || !section.includes(pilotTrialEnd)) return section;
+    return section.replace(pilotTrialEnd, pilotTrialEnd.replace("</p>", " " + pilotOutcomeNote + "</p>"));
+  });
+}
+
 export function enhancePreviewReader(html: string) {
-  html = addTrialEvidenceNote(html);
+  html = clarifyKneeTrialOutcome(addTrialEvidenceNote(html));
   const additions = "<style>" + readerStyle + "</style><script>" + readerScript + "</script>";
   return /<\/body>/i.test(html) ? html.replace(/<\/body>/i, () => additions + "</body>") : html + additions;
 }
