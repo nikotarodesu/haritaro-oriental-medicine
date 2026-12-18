@@ -4,9 +4,9 @@ import { useRef, useState, type ReactNode } from "react";
 import Link from "next/link";
 import { ArrowRight, ChevronRight } from "lucide-react";
 import type { BodyPart } from "@/data/tsubo/types";
+import type { AtlasBodyMapView } from "@/utils/atlasDictionaryPosition";
 import { bodyPlateRegions } from "./bodyPlateRegions";
 
-type View = "front" | "back";
 const trunk = { front: "胸・腹", back: "背中・腰" } as const;
 export type BodyMapChoice = {
   id: string;
@@ -15,21 +15,22 @@ export type BodyMapChoice = {
   examples: { slug: string; name: string; kana: string; code: string; art: ReactNode }[];
 };
 
-export default function BodyMapSvg({ choices, selectedBodyPart, showCounts, emptyResults, onSelectBodyPart }: {
+export default function BodyMapSvg({ choices, selectedBodyPart, showCounts, emptyResults, onSelectBodyPart, view, onViewChange }: {
   choices: BodyMapChoice[];
   selectedBodyPart: string;
+  view: AtlasBodyMapView;
+  onViewChange: (view: AtlasBodyMapView) => void;
   showCounts: boolean;
   emptyResults?: ReactNode;
   onSelectBodyPart: (part: string) => void;
 }) {
   const results = useRef<HTMLElement>(null);
-  const [view, setView] = useState<View>("front");
   const [notice, setNotice] = useState("");
   const visibleView = selectedBodyPart === trunk.back ? "back" : selectedBodyPart === trunk.front ? "front" : view;
   const visibleTrunk = trunk[visibleView];
 
   function selectRegion(name: string) {
-    setView(name === trunk.back ? "back" : name === trunk.front ? "front" : visibleView);
+    onViewChange(name === trunk.back ? "back" : name === trunk.front ? "front" : visibleView);
     setNotice("");
     onSelectBodyPart(name);
     requestAnimationFrame(() => {
@@ -40,8 +41,8 @@ export default function BodyMapSvg({ choices, selectedBodyPart, showCounts, empt
     });
   }
 
-  function changeView(next: View) {
-    setView(next);
+  function changeView(next: AtlasBodyMapView) {
+    onViewChange(next);
     if (selectedBodyPart === visibleTrunk && selectedBodyPart !== trunk[next]) {
       onSelectBodyPart("すべて");
       setNotice(`「${selectedBodyPart}」の絞り込みを解除しました。`);
@@ -84,7 +85,7 @@ export default function BodyMapSvg({ choices, selectedBodyPart, showCounts, empt
             <button key={id} type="button" aria-pressed={selectedBodyPart === name} className="tsubo-map-choice"
               onClick={() => {
                 if (selectedBodyPart !== name) return selectRegion(name);
-                setView(visibleView);
+                onViewChange(visibleView);
                 setNotice("");
                 onSelectBodyPart("すべて");
               }}>

@@ -28,7 +28,7 @@ import { belongsToAtlasClassification, getAtlasClassification } from "@/utils/at
 import { prepareAcupointSearch, getAcupointMatchReason, acupointLocationPriority } from "@/utils/acupointSearch";
 import { getKeyPointFilterLabel, isAcupointInKeyPointType, KEY_POINT_FILTER_LABELS } from "@/data/tsubo/keyPointTypes";
 import { setAnalyticsDisabled, trackAtlasIndexAction } from "@/utils/analytics";
-import { atlasDictionaryHref, readAtlasIndexPosition, restoreAtlasIndexGroups, focusAtlasIndexPoint, revealAtlasIndexFragment, rememberAtlasDictionaryPosition, takeAtlasDictionaryRestore, type AtlasDictionaryPosition } from "@/utils/atlasDictionaryPosition";
+import { readAtlasBodyMapView, atlasDictionaryHref, readAtlasIndexPosition, restoreAtlasIndexGroups, focusAtlasIndexPoint, revealAtlasIndexFragment, rememberAtlasDictionaryPosition, takeAtlasDictionaryRestore, type AtlasDictionaryPosition, type AtlasBodyMapView } from "@/utils/atlasDictionaryPosition";
 import { EXTRA_POINTS } from "@/data/tsubo/extraPoints";
 import { atlasLocationWithoutUnitNote } from "@/data/tsubo/friendlyLocations";
 
@@ -105,6 +105,7 @@ export default function TsuboInteractiveClient({ bodyMapChoices, heading, featur
   const { searchQuery, selectedBodyPart, selectedMeridian, selectedCategory, onlyPublished, sortOption, viewMode } = filters;
   const [selectedTsubo, setSelectedTsubo] = useState<AtlasSearchPoint | null>(null);
   const [showBodyMap, setShowBodyMap] = useState(true);
+  const [bodyMapView, setBodyMapView] = useState<AtlasBodyMapView>("front");
   const [showFilters, setShowFilters] = useState(false);
   const [allPointsOpen, setAllPointsOpen] = useState(false);
   const [returnPosition, setReturnPosition] = useState<AtlasDictionaryPosition | null>(null);
@@ -132,6 +133,7 @@ export default function TsuboInteractiveClient({ bodyMapChoices, heading, featur
       currentPage: Math.max(1, Number.parseInt(params.get("page") || "1", 10) || 1),
     };
     setFilters(restored);
+    if (position?.bodyMapView) setBodyMapView(position.bodyMapView);
     const openMeridians = position?.filtersOpen ?? (restored.selectedMeridian !== DEFAULT_SELECTION.selectedMeridian);
     setShowFilters(openMeridians);
     const enteringRegion = restored.selectedBodyPart !== DEFAULT_SELECTION.selectedBodyPart;
@@ -177,6 +179,7 @@ export default function TsuboInteractiveClient({ bodyMapChoices, heading, featur
         bodyMapOpen: document.getElementById("tsubo-body-filter")?.hidden === false,
         filtersOpen: document.getElementById("tsubo-detail-filters")?.hidden === false,
         resultsOpen: results?.open ?? false,
+        bodyMapView: readAtlasBodyMapView(),
         ...readAtlasIndexPosition(departingPoint ?? document.activeElement),
       });
     }
@@ -351,6 +354,7 @@ export default function TsuboInteractiveClient({ bodyMapChoices, heading, featur
       rememberAtlasDictionaryPosition(window, {
         href: atlasDictionaryHref(window.location), scrollY: window.scrollY,
         bodyMapOpen: false, filtersOpen: false, resultsOpen: true,
+        bodyMapView: readAtlasBodyMapView(),
         ...readAtlasIndexPosition(null), pointLinkId: `tsubo-card-${singleRecovery.codeLower}`,
       });
     } else {
@@ -528,6 +532,7 @@ export default function TsuboInteractiveClient({ bodyMapChoices, heading, featur
         <section id="tsubo-body-filter" hidden={!showBodyMap} aria-label="部位を選択">
           <BodyMapSvg choices={bodyMapChoices} selectedBodyPart={selectedBodyPart} showCounts={regionalBrowse}
             emptyResults={showBodyMap && emptyResults}
+            view={bodyMapView} onViewChange={setBodyMapView}
             onSelectBodyPart={part => updateFilters({ selectedBodyPart: part, currentPage: 1 })} />
           <div className="atlas-filter-destinations">
             {totalItems > 0 && hasRegion && !regionalBrowse && <a href="#tsubo-list" className="tsubo-result-jump">{resultsLinkText}<ArrowRight aria-hidden="true" size={16} /></a>}

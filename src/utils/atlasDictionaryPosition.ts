@@ -3,8 +3,11 @@ import { normalizeAtlasReturnPosition, type AtlasReturnPosition } from "./atlasR
 const storageKey = "haritaro_atlas_dictionary_v1";
 const historyKey = "haritaroAtlasDictionary";
 
+export type AtlasBodyMapView = "front" | "back";
+
 export type AtlasDictionaryPosition = AtlasReturnPosition & {
   bodyMapOpen: boolean;
+  bodyMapView?: AtlasBodyMapView;
   filtersOpen: boolean;
   resultsOpen: boolean;
   openIndexGroups?: string[];
@@ -18,6 +21,14 @@ export function atlasDictionaryHref({ pathname, search, hash }: Location) {
   return pathname + search + hash;
 }
 
+function parseBodyMapView(value: unknown): AtlasBodyMapView | undefined {
+  return value === "front" || value === "back" ? value : undefined;
+}
+
+export function readAtlasBodyMapView() {
+  return parseBodyMapView(document.querySelector("#tsubo-body-filter .tsubo-map-figure")?.getAttribute("data-view"));
+}
+
 function parsePosition(value: Partial<AtlasDictionaryPosition> | null): AtlasDictionaryPosition | null {
   const position = normalizeAtlasReturnPosition(value);
   if (!position || !value || position.href.split(/[?#]/, 1)[0] !== "/tsubo" ||
@@ -28,7 +39,9 @@ function parsePosition(value: Partial<AtlasDictionaryPosition> | null): AtlasDic
     : undefined;
   const pointLinkId = typeof value.pointLinkId === "string" && /^(?:atlas-(?:region|meridian|similar|map)|tsubo-card)-[a-z]{2}\d{1,2}$/.test(value.pointLinkId)
     ? value.pointLinkId : undefined;
+  const bodyMapView = parseBodyMapView(value.bodyMapView);
   return {
+    ...(bodyMapView && { bodyMapView }),
     ...position, bodyMapOpen: value.bodyMapOpen, filtersOpen: value.filtersOpen, resultsOpen: value.resultsOpen,
     ...(openIndexGroups && { openIndexGroups }), ...(pointLinkId && { pointLinkId }),
   };
