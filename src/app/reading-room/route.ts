@@ -22,7 +22,9 @@ export async function POST(request: NextRequest) {
   }
   try {
     const access = shortcut ? unlock(request) : null;
-    if (shortcut && !access) return new Response(gunzipSync(Buffer.from(preview.gzip,"base64")).toString("utf8"), {headers});
+    const out = new Headers(headers);
+    out.set("Content-Security-Policy", "default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; frame-ancestors 'none'; base-uri 'none'; form-action 'self'");
+    if (shortcut && !access) return new Response(gunzipSync(Buffer.from(preview.gzip,"base64")).toString("utf8"), {headers:out});
     const role = access?.role || (fields.get("role") === "review" ? "review" : "owner");
     const key = access?.key || fields.get("key");
     const envelope = envelopes[role];
@@ -30,8 +32,7 @@ export async function POST(request: NextRequest) {
     const cipher = createDecipheriv("aes-256-gcm", Buffer.from(key,"hex"), Buffer.from(envelope.iv,"hex"));
     cipher.setAuthTag(Buffer.from(envelope.tag,"hex"));
     const page = Buffer.concat([cipher.update(Buffer.from(envelope.data,"base64")), cipher.final()]);
-    const out = new Headers(headers);
-    out.set("Content-Security-Policy", "default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; frame-ancestors 'none'; base-uri 'none'; form-action 'self'");
+
     const enroll = !shortcut && fields.get("remember") === "1";
     if (enroll) out.set("Set-Cookie", deviceCookie(role,key));
     const exit = '<form method="post" action="/reading-room"><button name="forget" value="1">このブラウザの登録を解除して閉じる</button></form>';
@@ -41,3 +42,4 @@ export async function POST(request: NextRequest) {
     return missing();
   }
 }
+
