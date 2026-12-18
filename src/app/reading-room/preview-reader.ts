@@ -258,7 +258,19 @@ export const readerScript = String.raw`
 })();
 `;
 
+// Supplement 27J teaches the difference between scheduled follow-ups and
+// observed values. Match the old wording only, so future author edits take precedence.
+const abstractOnly = "測定予定と、その時点の実測値を区別しましょう。</p></section>";
+const fullTextNote = '<aside data-method-source-note="nasolabial-fig2"><p><strong>本文の図2で実測値を確かめる。</strong> 鼻唇溝の平均の長さは施術前36.47 mm、全6回終了時22.82 mm、終了2週後24.40 mm、終了4週後22.84 mmでした。4週後の測定値はありますが、比較群がないので、鍼による効果が4週間続いたとは言えません。単回施術を調べた研究でもありません。</p><a href="https://doi.org/10.1089/acu.2023.0125">原著本文の図2を見る</a></aside>';
+function addTrialEvidenceNote(html: string) {
+  return html.replace(/<section id="s2802">[\s\S]*?<\/section>/, section => {
+    if (section.includes("22.84") || !section.includes("37.34％") || !section.includes(abstractOnly)) return section;
+    return section.replace(abstractOnly, "測定予定と、その時点の実測値を区別しましょう。</p>" + fullTextNote + "</section>");
+  });
+}
+
 export function enhancePreviewReader(html: string) {
+  html = addTrialEvidenceNote(html);
   const additions = "<style>" + readerStyle + "</style><script>" + readerScript + "</script>";
   return /<\/body>/i.test(html) ? html.replace(/<\/body>/i, () => additions + "</body>") : html + additions;
 }
