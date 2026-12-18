@@ -26,18 +26,32 @@ const initialExample = {
   reason: "合谷と太衝を組み合わせた教材例です。伝統的な分類と、各穴を選ぶ理由を確認します。",
 };
 
-export default function HaiketsuPracticePage() {
+type ExerciseDraft = {
+  selectedPointIds: string[];
+  example: typeof initialExample | null;
+  writtenTitle?: string;
+  writtenReason?: string;
+};
 
-  const [selectedPointIds, setSelectedPointIds] = useState(INITIAL_EXAMPLE_POINT_IDS);
-  const [example, setExample] = useState<typeof initialExample | null>(initialExample);
-  const [writtenTitle, setWrittenTitle] = useState<string>();
-  const [writtenReason, setWrittenReason] = useState<string>();
+const INITIAL_DRAFT_KEY = "initial";
+const initialDraft: ExerciseDraft = { selectedPointIds: INITIAL_EXAMPLE_POINT_IDS, example: initialExample };
+
+export default function HaiketsuPracticePage() {
+  const [activeDraftKey, setActiveDraftKey] = useState(INITIAL_DRAFT_KEY);
+  const [drafts, setDrafts] = useState<Record<string, ExerciseDraft>>({ [INITIAL_DRAFT_KEY]: initialDraft });
+  const { selectedPointIds, example, writtenTitle, writtenReason } = drafts[activeDraftKey];
+
+  const openDraft = useCallback((key: string, defaults: ExerciseDraft) => {
+    setDrafts(current => current[key] ? current : { ...current, [key]: defaults });
+    setActiveDraftKey(key);
+  }, []);
+  const updateDraft = (update: Partial<ExerciseDraft>) => {
+    setDrafts(current => ({ ...current, [activeDraftKey]: { ...current[activeDraftKey], ...update } }));
+  };
   const selectIncomingPoint = useCallback((id: string) => {
     const point = ACUPOINT_ROLES[id];
-    if (!point) return;
-    setExample(null);
-    setSelectedPointIds([point.id]);
-  }, []);
+    if (point) openDraft(`point:${point.id}`, { selectedPointIds: [point.id], example: null });
+  }, [openDraft]);
 
   // 選択中ツボの分析結果
   const analysis = useMemo(() => {
@@ -57,28 +71,25 @@ export default function HaiketsuPracticePage() {
   // ツボの追加・削除
   const togglePoint = (id: string) => {
     if (selectedPointIds.includes(id)) {
-      setSelectedPointIds(selectedPointIds.filter(p => p !== id));
+      updateDraft({ selectedPointIds: selectedPointIds.filter(p => p !== id), example: null });
     } else {
       if (selectedPointIds.length >= 8) {
         alert("演習で選択できる経穴は最大8穴までです。");
         return;
       }
-      setSelectedPointIds([...selectedPointIds, id]);
+      updateDraft({ selectedPointIds: [...selectedPointIds, id], example: null });
     }
-    setExample(null);
   };
 
   function clearPointSelection() {
-    setSelectedPointIds([]);
-    setExample(null);
+    updateDraft({ selectedPointIds: [], example: null });
   }
 
   // 教材例の読み込み
   const handleLoadPreset = (presetId: string) => {
     const p = OVERDOSE_PRESETS.find(caseItem => caseItem.id === presetId);
     if (p) {
-      setSelectedPointIds(p.initialPointIds);
-      setExample({ title: p.name, reason: `【症候】${p.symptomSummary}\n【課題】${p.mistakePattern}` });
+      openDraft(`preset:${p.id}`, { selectedPointIds: p.initialPointIds, example: { title: p.name, reason: `【症候】${p.symptomSummary}\n【課題】${p.mistakePattern}` } });
     }
   };
 
@@ -96,12 +107,21 @@ export default function HaiketsuPracticePage() {
         <details className="reader-contents">
           <summary>教材の例から始める<ChevronDown aria-hidden="true" /></summary>
           <div className="grid gap-2 px-3 pb-3 sm:grid-cols-2">
+            <button
+              type="button"
+              aria-pressed={activeDraftKey === INITIAL_DRAFT_KEY}
+              onClick={() => openDraft(INITIAL_DRAFT_KEY, initialDraft)}
+              className="min-h-11 cursor-pointer rounded-lg border border-frame bg-panel px-3 py-2 text-left text-sm text-accent hover:border-accent aria-pressed:border-accent"
+            >
+              {initialExample.title}
+            </button>
             {OVERDOSE_PRESETS.map(preset => (
               <button
                 key={preset.id}
                 type="button"
                 onClick={() => handleLoadPreset(preset.id)}
-                className="min-h-11 cursor-pointer rounded-lg border border-frame bg-panel px-3 py-2 text-left text-sm text-accent hover:border-accent"
+                aria-pressed={activeDraftKey === `preset:${preset.id}`}
+                className="min-h-11 cursor-pointer rounded-lg border border-frame bg-panel px-3 py-2 text-left text-sm text-accent hover:border-accent aria-pressed:border-accent"
               >
                 <span>{preset.name}</span>
               </button>
@@ -265,7 +285,7 @@ export default function HaiketsuPracticePage() {
                     </h3>
                   </div>
                   <p className="text-sm text-muted">
-                    このページを開いている間、教材例と自分の考えを比べられます。
+                    入力した名前と理由は、ページを開いている間、教材例ごとに残ります。
                   </p>
                 </div>
               </div>
@@ -279,7 +299,7 @@ export default function HaiketsuPracticePage() {
                     id="haiketsu-title"
                     type="text"
                     value={writtenTitle ?? suggestedTitle}
-                    onChange={event => setWrittenTitle(event.target.value)}
+                    onChange={event => updateDraft({ writtenTitle: event.target.value })}
                     placeholder="例　合谷と太衝の組み合わせ"
                     className="min-h-11 w-full rounded-lg border border-field bg-page px-3 py-2 text-base"
                   />
@@ -292,7 +312,7 @@ export default function HaiketsuPracticePage() {
                   <textarea
                     id="haiketsu-rationale"
                     value={writtenReason ?? suggestedReason}
-                    onChange={event => setWrittenReason(event.target.value)}
+                    onChange={event => updateDraft({ writtenReason: event.target.value })}
                     placeholder="主穴にしたツボと、ほかのツボを加えた理由を書きます。"
                     rows={4}
                     className="w-full rounded-lg border border-field bg-page px-3 py-2 text-base leading-[1.8]"
