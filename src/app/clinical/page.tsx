@@ -142,8 +142,8 @@ export default function ClinicalLandingPage() {
       <section id="headache-course" className="case-course" aria-labelledby="headache-course-heading">
         <div className="case-guide">
           <div>
-            <h2 id="headache-course-heading" className="clinical-title">頭痛の別症例を7日後まで追う連続演習</h2>
-            <p>夕方の頭痛で仕事や家事に支障がある人の事例です。初回相談から7日後まで6段階の記録を読み、痛みと普段の生活の変化を比べます。</p>
+            <h2 id="headache-course-heading" className="clinical-title">頭痛の連続演習：初回から7日後まで</h2>
+            <p>夕方の頭痛で仕事や家事に支障がある人の記録を6段階で読み、痛みと普段の生活の変化を比べます。</p>
           </div>
           <Link href={headacheCourseIntroHref} className="case-guide-link">
             連続演習の進め方を読む<ArrowRight size={16} aria-hidden="true" />
