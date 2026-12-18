@@ -115,6 +115,14 @@ html.method-reader.caseMode body main,html.method-reader.caseMode #top,html.meth
 #studyIntro .theoryNodes button{margin:1px;padding:6px 2px;font-size:13px;line-height:1.4}
 #studyIntro .theoryNodes svg{display:block;width:100%;max-width:68px;margin:auto;background:none;height:auto}
 #studyIntro .mapDetail p{background:#e6f0e8;padding:12px;border-left:3px solid #397460}
+#studyIntro #bodyGuide,#studyIntro .fieldLab{background:#fffef9;padding:clamp(14px,3vw,26px);border:1px solid #c9d8cb;border-radius:14px;margin:16px 0;scroll-margin-top:86px}
+#studyIntro #bodyGuide svg{display:block;width:100%;height:auto;max-width:460px;margin:12px auto}
+#bodyGuide summary{cursor:pointer;font-weight:bold;color:#215e4b;padding:12px 0;border-top:1px solid #cbd9cb}
+#bodyGuide li{margin:10px 0}
+#studyIntro .fieldLab .exercise{background:#e6efe7;padding:14px;border-radius:10px;margin:10px 0}
+#studyIntro .fieldLab .guard{font-size:14px;border-left:3px solid #90693d;padding-left:10px}
+#studyIntro .fieldLab .record{font-size:13px;color:#416252}
+#studyIntro .levels button{font-size:13px;padding:6px}
 #methodPicker{padding:20px 0 14px;scroll-margin-top:86px}
 #studyIntro .caseStory{padding:18px 22px;background:#e3ede3;border-radius:14px 14px 0 0;border-top:4px solid #377961}
 #studyIntro .caseStory h2{font-size:clamp(21px,3vw,27px)}
@@ -526,12 +534,93 @@ export const readerScript = String.raw`
   const methodSteps=['安全を確認する','生活の目標を決める','二つの見方を比べる','施術と見送りを比べる','合意して記録する','再診で見直す'];
   const routeButton=(rootNode,ref,text)=>jump(rootNode,ref[0],text,ref[1]);
   id('top').innerHTML='<b>はり太郎メソッド</b><span>鍼灸の臨床判断を学ぶ　／　試読版</span>';
-  intro.innerHTML='<div id="methodLead"><small>はり太郎メソッド　／　症例演習</small><h1>この人に、なぜこの施術を選ぶのか。</h1><p>本人が取り戻したい動作を一つ決める。二つの見方を比べて施術を選び、次の来院で何を確かめるかまで考えます。</p><div id="methodFlow"></div><div id="principles"></div></div><div id="methodPicker"><b>症例から学ぶ</b><div id="caseChoices"></div></div><div id="workedCase"></div>';
+  intro.innerHTML='<div id="methodLead"><small>はり太郎メソッド　／　症例演習</small><h1>同じ痛みでも、選ぶ施術は変わる。</h1><p>一つの場面を選び、条件を変えて反応を読む。一穴ごとに理由を持ち、その場と暮らしの二度、確かめる。</p><div id="methodFlow"></div><div id="principles"></div></div><div id="methodPicker"><b>症例から学ぶ</b><div id="caseChoices"></div></div><div id="workedCase"></div>';
   id('methodFlow').innerHTML=methodSteps.map((label,i)=>'<span><strong>0'+(i+1)+'</strong>'+label+'</span>').join('');
+  actions(id('principles'),'身体観と施術原則',()=>id('bodyGuide').scrollIntoView());
+  actions(id('principles'),'症例で練習',()=>id('methodPicker').scrollIntoView());
   routeButton(id('principles'),[45,'s451'],'六段階の考え方を読む →');
   actions(id('principles'),'理論から学ぶ',()=>{choose(3);index.click()});
   actions(id('principles'),'症例の理論地図',()=>intro.querySelector('.reasonMap').scrollIntoView());
   actions(id('principles'),'修了演習',()=>{const box=intro.querySelector('details.reasonMap');box.open=true;box.scrollIntoView()});
+  // Teaching model, not a diagnostic classification. Each pair changes one
+  // condition of the same fictional case. Keep the reasoning with the choice.
+  const comparisons=[
+    ['立つ時間','いつもの朝食を用意する','右腰の重さ','最初に座るまでの時間',
+      ['右腰に普段のつらさと重なる場所があり、本人も局所を希望。','局所を検討','右腰の阿是穴を標治の候補に絞る。','本人が示す場所と訴えが重なる。正中に訴えがないので腰陽関は保留。'],
+      ['同じ場所を示すが、腰には触れてほしくない。','作業を調整','腰への刺激を外し、座って下ごしらえをする案を相談。','局所の所見は同じでも同意の範囲が違う。遠隔を自動で代用せず、立ち続けることと朝食を完成することのどちらを優先するか聞く。'],
+      '直後は軽い。翌朝も10分で座った。','局所の感覚だけが変化。立ち仕事の時間は変わらない。作業を分ける案を再検討する。'],
+    ['触れてよい場所','作業台で生地を広げる','広げる途中のつらさ','同じ幅の布を扱えるか',
+      ['肩周囲だけがつらく、本人は肩への施術を希望。','局所を検討','肩髃を局所の候補とし、合谷は保留。','治則は仕事の支障を減らすこと。局所に絞ると、何を試したかが明確になる。'],
+      ['同じ動作がつらい。肩を避け、手なら検討したい。','遠隔を検討','手陽明大腸経のつながりから合谷を候補にする。','通絡止痛という伝統的な治法から立てる仮説。肩髃との併用が必要とまでは言えない。'],
+      '上着は着られたが、布を広げる作業は中断した。','改善した動作と仕事の目標が違う。作業台の高さや布の幅を確かめ、同じ仕事で再評価する。'],
+    ['腕の支え','伝票入力中に右を振り向く','振り向くときの痛み','次の勤務で休憩までの時間',
+      ['腕を支えると重さは消えたが、首の後ろはまだ痛い。首への刺激は避けたい。','遠隔を検討','手への刺激を希望するなら、後谿を候補に残す。','首の後面と手太陽のつながりを仮定。側面を想定した外関を足す根拠は乏しい。'],
+      ['同じ姿勢で腕を支えると、重さも後ろの痛みも消えた。','環境を調整','腕の支持を続け、追加施術を見送る案を相談。','仕事の条件を変えるだけで目的を満たせるか確かめる。'],
+      '振り向きやすいが、翌日の入力は25分で休憩した。','回旋の変化を勤務全体へ広げて解釈しない。入力時間が課題なら環境と休憩を再検討する。'],
+    ['通院の負担','通勤で階段を下りる','下り始めのつらさ','いつもの階段で休む回数',
+      ['手技鍼での変化に満足し、通院を増やしたくない。','変更を保留','通電を加えず、今の方法の終了時期も相談。','目的を満たすなら刺激を増やす理由を改めて問う。'],
+      ['手技鍼では階段がつらいまま。ほかの方法を比較したい。','方法を再検討','手技鍼と鍼通電を直接比べた資料と、通える頻度を照合。','偽鍼との差だけでは切り替えの利益は分からない。適否と費用、希望を確かめるまで変更しない。'],
+      '院内では楽だったが、翌週はエレベーターだけを利用した。','階段を試す機会がなかった。改善も無効も決めず、普段の機会に確認する。'],
+    ['発作の長さ','予定を変えずに過ごす','日誌で確認した発作数','4週間の頭痛日と予定変更日',
+      ['前月は1日ずつ4回。今月は1日ずつ2回。','日数の減少を記録','頭痛日は4日から2日。予定の変更と服薬日も聞く。','発作の日が重ならない設定。頭痛日数は減ったが予防方針は担当医と確認。'],
+      ['前月は同じ。今月は3日ずつ2回。','負担を再評価','頭痛日は4日から6日。日誌を担当医と共有する。','回数は半減しても日数は増加。薬を自己判断で変えず、鍼の追加も改めて相談。'],
+      '頭痛の日数は同じで、欠勤は減り、薬を使う日は増えた。','三つの経過を別々に記録。欠勤の変化だけで薬を減らせるとは判断しない。'],
+    ['気づいた順序','布団に入ってから眠る','足先の冷たさ','寝つくまでの時間と翌日の眠気',
+      ['入床直後から足の冷えが気になり寝つけない。','就床条件を確認','室温や寝具と冷たさの関係を聞く。','冷えが先でも原因とは限らない。三陰交を睡眠の定型配穴にしない。'],
+      ['寝ついた後で目が覚め、その時初めて冷たさに気づいた。','覚醒を評価','中途覚醒と日中の困りごとを優先して聞く。','覚醒より先に冷えが生じた証拠がない。冷えへの刺激を増やす根拠にはならない。'],
+      '冷たさは軽くなったが入眠には前より5分長くかかった。','睡眠の目標を再確認。生活への影響が続くなら医療相談も選択肢にする。'],
+    ['大切な予定','撮影で話すことに集中する','本人が気にする口元','会話に集中できた場面',
+      ['大切な撮影は来週。あざが残るのは避けたい。','延期を相談','撮影を優先して、今回は見送る。','あざが残らない保証はできない。写真も同意なく残さない。'],
+      ['撮影は終了。写真を残さず、今後の方針を考えたい。','希望を再確認','外見の変化と会話中の気がかりのどちらが目標か確認。','期限の制約が消えても同意は別。一度の施術で形が変わると約束しない。'],
+      '形の変化は分からないが、会話に集中できた。','本人の生活上の変化として記録する。しわの変化や施術の因果関係は推定しない。']
+  ];
+  const guide=document.createElement('div');
+  guide.id='bodyGuide';
+  id('methodLead').after(guide);
+  guide.innerHTML='<small>はり太郎の身体観　／　試読稿</small><b>身体は、場面と条件の中で変わる。</b>同じ肩でも、腕を机に置くだけで重さが消える人がいます。はり太郎は「どこがつらいか」に「何をしているときか」「何を変えると違うか」を重ねて、その人の身体を読みます。'+
+  '<svg role="img" aria-label="場面を決め、条件を一つ変え、反応を見て場面に戻る" viewBox="0 0 320 105"><defs><marker id="bodyTip" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto"><path d="M0 0L6 3L0 6Z" fill="#966431"/></marker></defs><path d="M91 32H112 M206 32H226 M274 58V82H47V59" stroke="#966431" stroke-width="2" fill="none" marker-mid="url(#bodyTip)" marker-end="url(#bodyTip)"/>'+
+  [['場面','伝票入力'],['条件','腕を支える'],['反応','重さが消える']].map(([a,b],i)=>'<g transform="translate('+(2+i*113)+' 6)"><rect width="90" height="52" rx="9" fill="#dfede1"/><text x="45" y="21" text-anchor="middle" font-weight="bold" fill="#143f35">'+a+'</text><text x="45" y="40" text-anchor="middle" font-size="12" fill="#204f41">'+b+'</text></g>').join('')+'<rect x="74" y="70" width="172" height="25" fill="#fffef9"/><text x="160" y="86" font-size="13" text-anchor="middle" fill="#825525">次の勤務でも確かめる</text></svg>'+
+  '<details><summary>三つの視点で、同じ訴えを読む</summary><p><strong>構造</strong>　腕をどこで支え、どの動作で肩に負担がかかるか。体の位置と動きを観察します。</p><p><strong>機能と時間</strong>　仕事の開始から何分で重くなり、休むとどう変わるか。疲れ方や回復の経過を追います。</p><p><strong>東洋医学</strong>　四診の情報から証を考え、経の走行から配穴候補を挙げます。経絡と神経は区別し、観察と理論が合わないときは仮説を保留します。</p></details>'+
+  '<details><summary>施術を決める五つの原則</summary><ol><li><strong>安全と同意が先。</strong> 新しい危険な変化や拒否があれば、どの段階でも立ち止まる。</li><li><strong>一場面に絞る。</strong> 困る動作と本人が取り戻したいことを一文にする。</li><li><strong>変える条件は一つずつ。</strong> 局所の所見と環境の影響を比較する。反応だけで原因を断定しない。</li><li><strong>一穴ごとに役割を書く。</strong> 局所は訴えとの一致、遠隔は選ぶ理論と希望、全身への提案は複数の所見を根拠にする。理由が重なる穴は増やさない。</li><li><strong>二つの時点で確かめる。</strong> その場の反応と後日の生活を分ける。変わらなければ強さや本数を増やす前に見立てを戻す。</li></ol></details>'+
+  '<details><summary>この教材の成り立ちと限界</summary>整動鍼の動きへの着眼、マッケンジー法の反応に基づく再評価、公文式の小さな段階で学ぶ考え方を参考に編集しました。三者の公式講座・認定ではありません。この身体観は臨床判断を練習するための教育仮説です。独自の治療効果や診断精度は未検証です。</details>';
+  const progress=cases.map(()=>[0,0,0]);
+  function workshop(area,i){
+    const [condition,task,now,later,a,b,result,review]=comparisons[i];
+    const card=document.createElement('div');
+    card.className='fieldLab';
+    area.querySelector('.caseStory').after(card);
+    card.innerHTML='<small>判断の練習　／　架空例</small><b>「'+condition+'」が変わると、選択はどう変わる？</b><p class="guard"></p><div class="levels"></div><div class="exercise" aria-live="polite"></div><div class="record"></div>';
+    card.querySelector('.guard').textContent=cases[i].safety;
+    const nav=card.querySelector('.levels'),out=card.querySelector('.exercise'),record=card.querySelector('.record');
+    function paint(){
+      [...nav.children].forEach((btn,n)=>btn.textContent=(progress[i][n]?'✓ ':'')+['1 観察','2 選択','3 再評価'][n]);
+      record.textContent='この画面での達成　'+progress[i].filter(Boolean).length+' / 3　・　全症例 '+progress.flat().filter(Boolean).length+' / 21';
+    }
+    function lesson(n){
+      [...nav.children].forEach((btn,k)=>btn.setAttribute('aria-pressed',String(k===n)));
+      out.replaceChildren();
+      const scenarios=[
+        ['目標は「'+task+'」。後日の生活で何を記録する？',[later,now],0,'その場の所見は「'+now+'」。生活での変化は「'+later+'」で確かめる。'],
+        [b[0],[a[1],b[1]],1,b[2]+b[3]],
+        [result,['結果が出たので同じ方針を続ける','条件と目標を照合し直す'],1,review]
+      ];
+      const [q,opts,correct,why]=scenarios[n];
+      out.innerHTML=(n===1?'<p><strong>条件Ａ</strong>　'+a[0]+'<br>'+a[2]+a[3]+'</p>':'')+'<b>'+['観察する指標','条件Ｂならどうする？','再診の記録'][n]+'</b>'+q+'<br>';
+      const feedback=document.createElement('div');
+      for(const k of (i+n)%2?[1,0]:[0,1])actions(out,opts[k],()=>{
+        feedback.replaceChildren();
+        if(k!==correct){feedback.textContent=['その場の反応と翌日の生活を分けてみましょう。','条件Ａから変わった言葉を探してください。','目標を確かめる機会があったかも確認します。'][n];return}
+        progress[i][n]=1;paint();
+        feedback.innerHTML='<p><strong>判断の根拠</strong>　'+why+'</p>';
+        if(n<2)actions(feedback,'次の練習 →',()=>lesson(n+1));
+        else feedback.insertAdjacentHTML('beforeend','<strong>引き継ぎの例</strong><br>目標　'+task+'<br>条件Ｂでの提案　'+b[2]+'<br>見直す指標　'+later+'<br><small>実施の有無と同意は別に記録します。</small>');
+      });
+      out.append(feedback);paint();
+    }
+    for(let n=0;n<3;n++)actions(nav,'',()=>lesson(n));
+    lesson(0);
+  }
+
   const homeShortcut=document.createElement('div');
   homeShortcut.id='caseReturn';
   intro.after(homeShortcut);
@@ -566,6 +655,7 @@ export const readerScript = String.raw`
     }));
     routeButton(id('caseSources'),item.ref,'症例の詳しい解説 →');
     routeButton(id('caseSources'),item.theory,item.theory[2]+' →');
+    workshop(area,i);
     theoryMap(area,i);
     id('casePractice').before(area.lastChild);
     transfer(area);
