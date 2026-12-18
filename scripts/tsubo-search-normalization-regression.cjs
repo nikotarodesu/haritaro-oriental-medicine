@@ -327,4 +327,17 @@ for (const [query, slug, name] of [['印堂', 'yintang', '印堂'], ['EX-HN5', '
   assert(text(extra.emptyPanel()).includes(name + 'は奇穴です'));
   assert(nodes(extra.emptyPanel()).some(node => node.props?.href === '/tsubo/extra-points/' + slug + '#extra-point-location'));
 }
+const { EXTRA_POINTS } = load('src/data/tsubo/extraPoints');
+for (const [query, code] of [
+  ['球後', 'EX-HN7'], ['球后', 'EX-HN7'], ['ＥＸ－ＨＮ７', 'EX-HN7'],
+  ['EX-B2', 'EX-B2'], ['華佗夾脊', 'EX-B2'], ['鼻通', 'EX-HN8'],
+]) {
+  const match = EXTRA_POINTS.find(point => point.code === code);
+  assert(match, code + ': canonical point exists');
+  const extra = dictionary('q=' + encodeURIComponent(query));
+  assert.deepEqual(extra.resultCodes(), [], query + ': not a standard acupoint');
+  assert(nodes(extra.emptyPanel()).some(node => node.props?.href === match.href + '#extra-point-location'), query + ': link to canonical extra-point diagram');
+}
+const crossStandardTerm = dictionary('q=' + encodeURIComponent('百虫窩'));
+assert(!nodes(crossStandardTerm.emptyPanel()).some(node => node.props?.href?.endsWith('#extra-point-location')), 'Cross-standard term remains scoped to the extra-point directory');
 console.log('Dictionary search passed: 361 names/codes/readings, width and kana variants, match reasons, real inputs, bookmarked searches and retained filters.');

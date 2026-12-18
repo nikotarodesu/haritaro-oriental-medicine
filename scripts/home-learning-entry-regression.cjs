@@ -44,10 +44,11 @@ for (const [href, name] of destinationPairs) assert(home.includes(`href="${href}
 for (const label of ['調べる', '学ぶ', '練習する']) assert(home.includes(`value="${label}"`));
 for (const href of ['/learn/acupuncture', '/research', '/library', '/clinical', '/learn/review']) assert(home.includes(`href="${href}"`));
 assert.equal((home.match(/name="cover-point"/g) ?? []).length, 4);
-assert.equal((home.match(/<details\b/g) ?? []).length, 5);
-assert(home.includes('href="/learn#mini-case-topics"') && home.includes('解答例を読む'));
+assert.equal((home.match(/<details\b/g) ?? []).length, 4);
+assert(!home.includes('cover-case') && !home.includes('解答例を読む'), 'Home does not show the case prompt or its answer');
 assert(!/<details[^>]*\bopen\b/.test(home));
-assert.match(home, /aria-label="気になる症状から探す"[^>]*>.*?href="\/symptoms\/headache-stiff-neck"/);
+assert.match(home, /href="\/symptoms"[^>]*>症状から探す/);
+assert.doesNotMatch(home, /aria-label="気になる症状から探す"/, 'Use one path to the symptoms guide instead of repeated shortcuts');
 assert.doesNotMatch(home, />\s*知\s*</);
 assert.match(home, /<h1 class="sr-only md:not-sr-only cover-site-heading">はり太郎の東洋医学<\/h1>/);
 for (const heading of ['ツボを図で探す', '東洋医学を学ぶ', '症例で見立てを練習']) assert(home.includes(`<span class="cover-headline-compact">${heading}</span>`));
@@ -59,11 +60,13 @@ assert(homeStudy.includes('href="/learn#reading-topics"') && homeStudy.includes(
 assert(!homeStudy.includes('href="/learn/essentials"'));
 assert.equal((homePractice.match(/class="reading-start"/g) ?? []).length, 1);
 assert(homePractice.includes(`href="/cases/${firstCase.id}" class="reading-start"><strong>症例を1つ解く</strong>`));
-for (const href of ['/clinical/simulation', '/learn/review', '/clinical']) assert(homePractice.includes(`href="${href}"`));
+for (const href of ['/learn/review', '/clinical', '/learn#mini-case-topics']) assert(homePractice.includes(`href="${href}"`));
+assert(!homePractice.includes('href="/clinical/simulation"'), 'The game has a separate practice panel');
+assert.match(home, /class="cover-game"><a href="\/clinical\/simulation" class="cover-game-link"/);
 assert(!homePractice.includes('href="/cases#case-catalog"'), 'The catalog is not a competing home primary action');
 assert(home.includes('href="/learn/acupuncture"'), 'The acupuncture guide remains available from home');
-assert(home.indexOf('role="search"') < home.indexOf('href="/symptoms/headache-stiff-neck"'));
-assert(home.indexOf('href="/symptoms/headache-stiff-neck"') < home.indexOf('class="platform-series-grid"'), 'The general guide follows search and precedes the learning paths');
+assert(home.indexOf('role="search"') < home.indexOf('href="/symptoms"'));
+assert(home.indexOf('href="/symptoms"') < home.indexOf('class="platform-series-grid"'), 'The general guide follows search and precedes the learning paths');
 const figure = home.match(/<a[^>]+href="\/tsubo\/li4#acupoint-diagram"[^>]*>[\s\S]*?<\/a>/)?.[0];
 assert(figure?.includes('hegu-ink.webp') && figure.includes('platform-hand-point'), 'The cover links the marked hand illustration to the position diagram');
 for (const [code, name, reading] of [['st36', '足三里', 'あしさんり'], ['pc6', '内関', 'ないかん'], ['lr3', '太衝', 'たいしょう']]) {
@@ -126,6 +129,9 @@ assert(!contents.includes('href="/curriculum/lecture-'), 'The reading index uses
 const exerciseStart = reading.indexOf('aria-labelledby="exercise-topics"', contentsEnd);
 const exerciseEnd = reading.indexOf('aria-labelledby="mini-case-topics"', exerciseStart);
 assert(exerciseStart > contentsEnd && exerciseEnd > exerciseStart, 'The exercise index precedes the mini cases');
+const miniCase = load('src/data/courseMiniCases').COURSE_MINI_CASES.intro;
+assert(reading.includes('id="mini-case-topics"') && reading.includes(miniCase.presentation) && reading.includes(miniCase.answer),
+  'The full mini case remains available in the lecture hub');
 const exercises = reading.slice(exerciseStart, exerciseEnd);
 const exerciseOrder = getLectureIndexGroups().flatMap(group => group.entries).map(entry => entry.href).filter(href => !readingOrder.includes(href));
 assert(exerciseOrder.length > 0);

@@ -37,18 +37,16 @@ const guidance = {
   },
 } as const;
 
-export default function AtlasLandmarkGuide({ code, children, controlsFirst = false }: {
+export default function AtlasLandmarkGuide({ code, children }: {
   code: keyof typeof guidance;
   children: ReactNode;
-  controlsFirst?: boolean;
 }) {
   const id = useId();
   const descriptions = { all: "「目印→ツボ」を選ぶと、図に矢印が出ます。", ...guidance[code] };
-  const diagram = <div id={`${id}-diagram`}>{children}</div>;
 
   return (
     <div className={styles.guide} data-atlas-landmark-guide="">
-      {!controlsFirst && diagram}
+      <div id={`${id}-diagram`}>{children}</div>
       <fieldset className={styles.controls}>
         <legend className="sr-only">ツボの探し方</legend>
         <div className={styles.choices} data-atlas-guide-choices="">
@@ -77,7 +75,6 @@ export default function AtlasLandmarkGuide({ code, children, controlsFirst = fal
           ))}
         </div>
       </fieldset>
-      {controlsFirst && diagram}
     </div>
   );
 }

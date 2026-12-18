@@ -105,7 +105,33 @@ function RecordList({ progress, start, story }) {
     button("院長ともう一度練習する", () => start("tutorial")));
 }
 
-function ToolPanel({ panel, close, progress, story, player, start, navigate, muted, music, vibe, onToggleMute, onToggleMusic, onToggleVibe }) {
+function PlayerProfile({ playerName, onSavePlayerName }) {
+  const [value, setValue] = useState(playerName);
+  const [message, setMessage] = useState("");
+  return jsx("form", {
+    className: "player-profile",
+    onSubmit(event) {
+      event.preventDefault();
+      const { name, persisted } = onSavePlayerName(value);
+      setValue(name);
+      setMessage(!persisted ? "ブラウザに保存できないため、このプレイ中だけ反映します。"
+        : name ? "名前を保存しました。" : "初期の名前に戻しました。");
+    },
+    children: [
+      el("h3", "", "院長プロフィール"),
+      jsx("label", { htmlFor: "sim-player-name", children: "主人公の名前（任意）" }),
+      jsx("input", { id: "sim-player-name", type: "text", value, maxLength: 48,
+        autoComplete: "off", spellCheck: false, placeholder: protagonist.name,
+        "aria-describedby": "sim-player-name-help",
+        onChange(event) { setValue(event.currentTarget.value); setMessage(""); } }),
+      jsx("p", { id: "sim-player-name-help", children: "24文字まで。このブラウザにだけ保存します。空欄で初期の名前に戻せます。" }),
+      jsx("button", { type: "submit", className: "secondary", children: "名前を保存" }),
+      jsx("span", { role: "status", children: message }),
+    ],
+  });
+}
+
+function ToolPanel({ panel, close, progress, story, player, start, navigate, muted, music, vibe, onToggleMute, onToggleMusic, onToggleVibe, playerName, onSavePlayerName }) {
   const items = goods.filter(item => player.items.includes(item.id));
   useEffect(() => {
     // The parent expands the frame after measuring the updated lobby.
@@ -118,7 +144,7 @@ function ToolPanel({ panel, close, progress, story, player, start, navigate, mut
   }, [panel]);
   return el("section", "tool-panel",
     el("div", "tool-title", el("h2", "", { chart: "カルテから練習する", items: "持っている道具", settings: "設定" }[panel]), button("閉じる", close)),
-    panel === "chart" && jsx(RecordList, { progress, start, story }),
+    panel === "chart" && el("div", "", playerName && el("p", "", "担当：", playerName), jsx(RecordList, { progress, start, story })),
     panel === "items" && el("div", "items",
       items.length ? items.map(item => jsx("p", { children: [el("strong", "", item.name), item.desc] }, item.id))
         : el("p", "", "まだ道具を持っていません。給料日を迎えると道具屋で買い物ができます。"),
@@ -126,11 +152,12 @@ function ToolPanel({ panel, close, progress, story, player, start, navigate, mut
     panel === "settings" && el("div", "settings",
       el("div", "", "ゲーム音全体", jsx(Toggle, { kind: "sound", on: !muted, onToggle: onToggleMute, ariaLabel: "ゲーム音全体のオン・オフ" })),
       el("div", "", "診察中のBGM", jsx(MusicSwitch, { muted, music, onToggleMusic })),
-      el("div", "", "振動", jsx(Toggle, { kind: "vibe", on: vibe, onToggle: onToggleVibe, ariaLabel: "振動のオン・オフ" }))));
+      el("div", "", "振動", jsx(Toggle, { kind: "vibe", on: vibe, onToggle: onToggleVibe, ariaLabel: "振動のオン・オフ" })),
+      jsx(PlayerProfile, { playerName, onSavePlayerName })));
 }
 
 export function Lobby(props) {
-  const { player, story, level, progress, navigate, muted, vibe, start } = props;
+  const { player, story, level, progress, navigate, muted, vibe, start, playerName } = props;
   const [panel, setPanel] = useState(null);
   const xp = experience(player.xp);
   const skillPoints = availableSkills(level, player.skillLevels);
@@ -159,7 +186,7 @@ export function Lobby(props) {
       el("section", "profile",
         el("div", "portrait", jsx(Avatar, { level })),
         el("div", "stats",
-          el("div", "identity", el("h2", "", protagonist.name), el("span", "", "Lv." + level + "　" + rank(level))),
+          el("div", "identity", el("h2", "", playerName || protagonist.name), el("span", "", "Lv." + level + "　" + rank(level))),
           jsx("progress", { value: xp.nextAt ? xp.into : 1, max: xp.nextAt ? xp.span : 1, "aria-label": "経験値" }),
           el("div", "xp", "XP " + player.xp, el("span", "", xp.nextAt ? "次のレベルまで " + (xp.nextAt - player.xp) : "最高レベル")))),
       el("dl", "summary", ...[

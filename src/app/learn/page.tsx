@@ -9,7 +9,7 @@ import CourseMiniCase from "@/components/learning/CourseMiniCase";
 import { COURSE_MINI_CASES } from "@/data/courseMiniCases";
 import { collectionPageJsonLd, pageSocialMetadata, seriesPageTitle } from "@/config/seo";
 import { getArticlePreviews } from "@/data/articleData";
-import { readingUnits } from "@/data/publicLectures/readingUnits";
+import { readingPartHref, readingUnits } from "@/data/publicLectures/readingUnits";
 import { ACUPUNCTURE_GUIDE, ACUPUNCTURE_RESEARCH } from "@/config/acupunctureLearning";
 import styles from "./learning-entry.module.css";
 
@@ -35,7 +35,7 @@ const FEATURED_ARTICLES = [
 function FiveElementsPlate() {
   const elements = ["木", "火", "土", "金", "水"];
   return (
-    <Link className={styles.plate} href="/learn/lectures/five-elements" aria-label="五行の相生を読む。木・火・土・金・水の順に巡って木に戻る">
+    <Link className={styles.plate} href={readingPartHref("lecture-wuxing-3")} aria-label="五行の相生を読む。木・火・土・金・水の順に巡って木に戻る">
       <svg viewBox="-140 -140 280 280" width="280" height="280" aria-hidden="true" fill="none" stroke="currentColor">
         <circle r="130" strokeWidth=".65" opacity=".3" />
         <circle r="125" strokeDasharray="1 4" opacity=".3" />

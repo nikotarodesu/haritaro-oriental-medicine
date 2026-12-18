@@ -44,8 +44,19 @@
   line-height: 1;
   padding-inline-start: .8em;
 }
+.header p a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-inline-size: 2.75rem;
+  min-block-size: 2.75rem;
+}
+.header p a:first-of-type { margin-inline-start: auto; }
+@media (max-width: 26rem) {
+  .header p { gap: .55em; letter-spacing: .025em; }
+  .header p::before { display: none; }
+}
 .header h1 {
-  margin-top: .2em;
   color: var(--atlas-accent);
   font: 600 clamp(1.52rem, 8.2vw, 2.55rem)/1.35 var(--font-serif);
   letter-spacing: .025em;
@@ -247,6 +258,15 @@
 .index :global(.dictionary-search-shortcuts) a:only-child { grid-column: 1 / -1; }
 .index :global(.atlas-search-options) {
   border-block-start: 1px solid var(--atlas-line);
+}
+.index :global(.atlas-other-filters) summary strong {
+  margin-inline-end: .75em;
+  color: var(--atlas-accent);
+  font-weight: 600;
+}
+.index :global(.atlas-other-filters) summary:focus-visible {
+  outline: 2px solid var(--accent-readable);
+  outline-offset: 2px;
 }
 .index :global(.atlas-search-options:has(.atlas-other-filters[open])) {
   border-color: var(--border-control);

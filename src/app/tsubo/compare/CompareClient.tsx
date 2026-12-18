@@ -253,18 +253,21 @@ export default function CompareClient({ choices, selectedTsubos, showFacts = fal
                 type="search"
                 autoComplete="off"
                 aria-label="比較するツボを検索"
-                aria-describedby={targetReplaceIndex === null ? undefined : "tsubo-compare-replacement-hint"}
+                aria-describedby={targetReplaceIndex === null ? "tsubo-compare-scope" : "tsubo-compare-replacement-hint tsubo-compare-scope"}
                 value={searchQuery}
                 onChange={e => updateSearch(e.target.value)}
                 onKeyDown={handleSearchKey}
                 placeholder="例：合谷、ごうこく、LI4"
               />
             </div>
+            <p id="tsubo-compare-scope" className="text-sm ui-muted">
+              比較の対象は標準{choices.length}経穴です。<a href="/tsubo/extra-points" className="font-semibold underline underline-offset-4">奇穴の図鑑を見る</a>
+            </p>
             {searchQuery.trim() && searchResults.length === 0 && (
               <div className="text-sm">
-                <p role="status">一致するツボが見つかりません。名前・読み・経穴コードで探せます。</p>
+                <p role="status">標準経穴に一致する候補がありません。名前・読み・経穴コードで探せます。</p>
                 <a href={`/tsubo?q=${encodeURIComponent(searchQuery.trim())}`} className="inline-flex min-h-11 items-center font-semibold underline underline-offset-4">
-                  全361穴の図鑑で探す
+                  ツボ図鑑の検索で探す
                 </a>
               </div>
             )}

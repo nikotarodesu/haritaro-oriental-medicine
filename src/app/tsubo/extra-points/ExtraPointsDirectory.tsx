@@ -40,6 +40,7 @@ export default function ExtraPointsDirectory({ regions, scope }: { regions: read
   const { term, code } = searchFor(query);
   const indexedRegions = useMemo(() => regions.map(region => ({
     ...region,
+    normalizedLabel: normalize(region.label),
     entries: region.entries.map(entry => ({
       ...entry,
       normalizedTerms: entry.terms.map(normalize),
@@ -50,7 +51,7 @@ export default function ExtraPointsDirectory({ regions, scope }: { regions: read
     ...region,
     entries: region.entries.filter(entry => code
       ? entry.normalizedCodes.includes(code)
-      : entry.normalizedTerms.some(text => text.includes(term))),
+      : region.normalizedLabel === term || entry.normalizedTerms.some(text => text.includes(term))),
   })).filter(region => region.entries.length > 0) : indexedRegions;
   const count = shown.reduce((sum, region) => sum + region.entries.length, 0);
 
@@ -73,7 +74,7 @@ export default function ExtraPointsDirectory({ regions, scope }: { regions: read
           <Search className={directory.searchIcon} size={18} aria-hidden="true" />
           <input
             id={searchId} type="search" ref={searchInput} value={value} className={`atlas-target ${directory.searchInput}`}
-            placeholder="例：印堂、いんどう、EX-HN3" aria-controls={resultsId} autoComplete="off"
+            placeholder="例：印堂、EX-HN3、脚・足" aria-controls={resultsId} autoComplete="off"
             onCompositionStart={() => { composing.current = true; }}
             onCompositionEnd={(event) => { composing.current = false; setQuery(event.currentTarget.value); }}
             onChange={(event) => {
@@ -94,7 +95,7 @@ export default function ExtraPointsDirectory({ regions, scope }: { regions: read
       )}
       {scope}
       <div id={resultsId} className={directory.results}>
-        {term && count === 0 && <p className={directory.empty}>該当する奇穴はありません。名前、読み方、別名、EXコードでお試しください。</p>}
+        {term && count === 0 && <p className={directory.empty}>該当する奇穴はありません。名前、読み方、別名、EXコード、部位名（例：脚・足）でお試しください。</p>}
         {shown.map(({ id: regionId, label, entries }) => (
           <section key={regionId} id={regionId} tabIndex={-1} className="atlas-target" aria-labelledby={`${regionId}-heading`}>
             <div className={styles.regionHeading}>

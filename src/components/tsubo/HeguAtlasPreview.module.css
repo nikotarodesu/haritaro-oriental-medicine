@@ -9,6 +9,38 @@
   gap: .375rem;
 }
 
+.folio :global(.atlas-point-header) a[href="#acupoint-diagram"] {
+  justify-content: center;
+  max-width: 100%;
+  padding: .375rem .875rem;
+  border-radius: .5rem;
+  background: var(--atlas-accent);
+  color: var(--atlas-paper);
+  text-decoration: none;
+  line-height: 1.5;
+  text-align: center;
+  text-wrap: balance;
+}
+
+.folio :global(.atlas-point-header) a[href="#acupoint-diagram"]:hover {
+  text-decoration: underline;
+}
+
+@media (max-width: 24rem) {
+  .folio :global(.atlas-point-header) a[href="#acupoint-diagram"] {
+    padding-inline: .375rem;
+  }
+  .folio :global(.atlas-point-header) a[href="#acupoint-diagram"] > svg { display: none; }
+}
+
+@media (width < 45rem) {
+  .folio :global(.point-toc) {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+  .folio :global(.point-toc) a { grid-column: span 2; }
+  .folio :global(.point-toc) a:nth-child(n + 4) { grid-column: span 3; }
+}
+
 .folio :global(.atlas-point-meta) {
   font-size: .875rem;
 }

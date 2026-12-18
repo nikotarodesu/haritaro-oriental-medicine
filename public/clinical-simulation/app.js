@@ -6,6 +6,7 @@ import {
 import { Consultation } from "./consultation.js";
 import { Lobby } from "./lobby.js";
 import { readMusic, saveMusic } from "./music.js";
+import { readPlayerName, savePlayerName } from "./player-name.mjs";
 import { encounterFor } from "./progress.mjs";
 import { visitCase } from "./visits.js";
 import { Morning, Opening } from "./journey.js";
@@ -30,6 +31,7 @@ function Game() {
   const [muted, changeSound] = useState(readMute);
   const [music, changeMusic] = useState(readMusic);
   const [vibe, changeVibe] = useState(readVibration);
+  const [playerName, changePlayerName] = useState(readPlayerName);
   const { data: progress } = useQuery({ queryKey: ["progress"], queryFn: () => store.getProgress({}) });
   const { data: player } = useQuery({ queryKey: ["player"], queryFn: () => store.getPlayer({}) });
   const { data: story } = useQuery({ queryKey: ["story"], queryFn: () => store.getStory({}) });
@@ -125,7 +127,12 @@ function Game() {
     },
   });
   return jsx(Lobby, {
-    ...options, progress, player, story, day, patient, level, navigate, start, nextDay,
+    ...options, progress, player, story, day, patient, level, navigate, start, nextDay, playerName,
+    onSavePlayerName(value) {
+      const saved = savePlayerName(value);
+      changePlayerName(saved.name);
+      return saved;
+    },
   });
 }
 

@@ -185,23 +185,50 @@
 .cover .cover-copy .reading-start {
   margin-bottom: 1rem;
   min-height: 3.4rem;
-  background: var(--bg-card);
-  border: 1px solid var(--border-control);
-  color: var(--text-sumi);
+  background: var(--action-bg);
+  color: var(--action-text);
 }
-.cover-copy .reading-start > svg:last-child { color: var(--cover-rust); }
-.cover-chapters, .cover-case { padding-block: 1.75rem 2rem; min-width: 0; align-self: center; }
-.cover-chapters h2, .cover-case h2 { font: 600 clamp(1.375rem, 3vw, 1.75rem)/1.5 var(--font-serif); }
+.cover .cover-copy .reading-start:hover { background: var(--action-hover); }
+.cover-chapters { padding-block: 1.75rem 2rem; min-width: 0; align-self: center; }
+.cover-chapters h2 { font: 600 clamp(1.375rem, 3vw, 1.75rem)/1.5 var(--font-serif); }
 .cover-chapters h2 { margin-bottom: 1.2rem; }
 .cover-chapters h2 small { margin-inline-start: .65rem; font: 500 .875rem/1.5 var(--font-japanese-sans); color: var(--cover-rust); }
-.cover-case { line-height: 1.85; }
-.cover-case p:first-child { color: var(--cover-rust); font-size: .875rem; font-weight: 650; }
-.cover-case h2 { margin-block: .25rem 1rem; }
-.cover-case p + p { margin-top: .8rem; }
-.cover-case details { border-inline-start: 3px solid var(--cover-rust); padding: .3rem 1rem; margin-top: 1rem; background: var(--bg-card); }
-.cover-case summary { min-height: 2.75rem; align-content: center; cursor: pointer; font-weight: 600; }
-.cover-case details p { padding-block: .25rem .75rem; }
-.cover-case .cover-row { border-bottom: 0; }
+
+.cover-game {
+  min-width: 0;
+  align-self: center;
+  padding-block: .45rem 1rem;
+}
+.cover-game-link {
+  display: grid;
+  grid-template-columns: clamp(64px, 25vw, 104px) minmax(0, 1fr) auto;
+  align-items: center;
+  gap: .7rem;
+  padding: .65rem;
+  border: 1px solid var(--border-washi);
+  border-radius: var(--radius-control);
+  background: var(--bg-card);
+}
+.cover-game-link:is(:hover, :focus-visible) strong {
+  text-decoration: underline;
+  text-underline-offset: .25em;
+}
+.cover-game-link img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: var(--radius-tag);
+}
+.cover-game-copy { display: grid; gap: .2rem; min-width: 0; }
+.cover-game-copy strong { font: 650 clamp(1rem, 2.3vw, 1.6rem)/1.45 var(--font-serif); }
+.cover-game-copy > span { font-size: .8125rem; line-height: 1.5; color: var(--text-secondary); }
+.cover-game-link > svg { color: var(--cover-rust); }
+@media (min-width: 48rem) {
+  .cover-game { margin-inline-start: var(--cover-pad); max-width: 28rem; padding-block: 1.75rem 2rem; }
+  .cover-game-link { grid-template-columns: minmax(0, 1fr) auto; gap: .85rem; padding: .95rem; }
+  .cover-game-link img { grid-column: 1 / -1; }
+  .cover-game-copy > span { font-size: .875rem; }
+}
 
 .cover-portraits {
   display: grid;
@@ -257,18 +284,18 @@
 .cover-picker label:hover span, .cover-picker :checked + span { color: var(--cover-rust); }
 .cover-picker :checked + span { border-color: currentColor; font-weight: 700; }
 
-.cover-study, .cover-practice, .cover-case, .cover-chapters, .cover-portrait:not([data-point="li4"]) { display: none; }
+.cover-study, .cover-practice, .cover-chapters, .cover-game, .cover-portrait:not([data-point="li4"]) { display: none; }
 .cover:has([value="学ぶ"]:checked) :is(.cover-find, .cover-portraits),
 .cover:has([value="練習する"]:checked) :is(.cover-find, .cover-portraits),
 .cover-portraits:has(input:not([value="li4"]):checked) [data-point="li4"] { display: none; }
 .cover:has([value="学ぶ"]:checked) :is(.cover-study, .cover-chapters),
-.cover:has([value="練習する"]:checked) :is(.cover-practice, .cover-case) { display: block; }
+.cover:has([value="練習する"]:checked) :is(.cover-practice, .cover-game) { display: block; }
 .cover-portraits:has([value="pc6"]:checked) [data-point="pc6"],
 .cover-portraits:has([value="st36"]:checked) [data-point="st36"],
 .cover-portraits:has([value="lr3"]:checked) [data-point="lr3"] { display: grid; }
 
 @media (prefers-reduced-motion: no-preference) {
-  .cover-study, .cover-practice, .cover-case, .cover-chapters, .cover-find, .cover-caption {
+  .cover-study, .cover-practice, .cover-chapters, .cover-game, .cover-find, .cover-caption {
     animation: coverEntry .25s ease-out;
   }
   .cover-caption svg, .platform-series-action > svg:last-child { transition: transform .2s; }
@@ -305,7 +332,7 @@
   .cover-direct { gap: .2rem clamp(.75rem, 2.5vw, 2.3rem); margin-top: .75rem; }
   .cover-direct .cover-row { font-size: 1rem; min-height: 3.35rem; }
   .cover-examples { padding-top: .4rem; }
-  .cover-portraits, .cover-case, .cover-chapters { margin: 0; padding-inline-start: var(--cover-pad); width: 100%; }
+  .cover-portraits, .cover-chapters { margin: 0; padding-inline-start: var(--cover-pad); width: 100%; }
   .cover-portraits { padding-block: 1.1rem 1.5rem; }
   .cover-portrait { grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); }
   .cover-caption { gap: .7rem; }

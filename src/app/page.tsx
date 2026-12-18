@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, BookOpen, ClipboardList, MapPin } from "lucide-react";
 import ResourceDrawing from "@/components/home/ResourceDrawing";
@@ -8,7 +9,6 @@ import PointPenPortrait from "@/components/tsubo/PointPenPortrait";
 import PublicLectureIndex from "@/components/curriculum/PublicLectureIndex";
 import PublicReadingStart from "@/components/curriculum/PublicReadingStart";
 import { CASE_STUDY_DESCRIPTORS } from "@/data/cases/caseStudyCatalog";
-import { COURSE_MINI_CASES } from "@/data/courseMiniCases";
 import { readingUnits } from "@/data/publicLectures/readingUnits";
 import { ACUPUNCTURE_GUIDE } from "@/config/acupunctureLearning";
 import { collectionPageJsonLd, SITE_NAME } from "@/config/seo";
@@ -70,7 +70,6 @@ const resources = [
 ] as const;
 
 export default function HomePage() {
-  const example = COURSE_MINI_CASES.intro;
   const firstCase = CASE_STUDY_DESCRIPTORS[0];
   return (
     <HomeEntryNavigation>
@@ -93,13 +92,8 @@ export default function HomePage() {
               <PlatformSearchForm label="ツボ・症状・東洋医学の用語を探す" placeholder="合谷、肩こり、陰陽など" />
               <div className="cover-direct">
                 <Link className="cover-row" href="/tsubo" data-analytics-action="home_atlas">人体図から探す<ArrowRight aria-hidden="true" /></Link>
-                <Link className="cover-row" href="/symptoms">受診の目安を調べる<ArrowRight aria-hidden="true" /></Link>
+                <Link className="cover-row" href="/symptoms">症状から探す<ArrowRight aria-hidden="true" /></Link>
               </div>
-              <nav className="cover-examples" aria-label="気になる症状から探す">
-                <Link href="/symptoms/headache-stiff-neck">頭痛・首肩こり</Link>
-                <Link href="/symptoms/lower-back-pain-sciatica">腰痛</Link>
-                <Link href="/symptoms/stress-insomnia">不眠・ストレス</Link>
-              </nav>
             </section>
             <section className="cover-action cover-study" aria-labelledby="study-title">
               <h2 id="study-title"><span className="cover-headline-compact">東洋医学を学ぶ</span><span className="cover-headline-wide">東洋医学を、<br />基礎から学ぶ。</span></h2>
@@ -112,24 +106,29 @@ export default function HomePage() {
               <h2 id="practice-title"><span className="cover-headline-compact">症例で見立てを練習</span><span className="cover-headline-wide">症例をもとに、<br />見立てを練習。</span></h2>
               <Link href={firstCase ? `/cases/${firstCase.id}` : "/clinical"} className="reading-start" data-analytics-action="home_clinical"><strong>症例を1つ解く</strong><ArrowRight aria-hidden="true" /></Link>
               <nav className="cover-examples" aria-label="ほかの練習を選ぶ">
-                <Link href="/clinical/simulation">ゲームで練習</Link>
                 <Link href="/learn/review">確認問題・復習</Link>
                 <Link href="/clinical">臨床演習の一覧</Link>
+                <Link href="/learn#mini-case-topics">ミニケースを読む</Link>
               </nav>
             </section>
           </div>
           <Portraits />
-          <section className="cover-case" aria-labelledby="case-title">
-            <p>ミニケース</p>
-            <h2 id="case-title">{example.title}</h2>
-            <p>{example.presentation}</p>
-            <p><strong>{example.question}</strong></p>
-            <details>
-              <summary>解答例を読む</summary>
-              <p>{example.answer}</p>
-            </details>
-            <Link className="cover-row" href="/learn#mini-case-topics">ほかのミニケースを選ぶ<ArrowRight aria-hidden="true" /></Link>
-          </section>
+          <div className="cover-game">
+            <Link href="/clinical/simulation" className="cover-game-link">
+              <Image
+                src="/clinical-simulation/assets/home-clinic.webp"
+                alt=""
+                width={640}
+                height={320}
+                unoptimized
+              />
+              <span className="cover-game-copy">
+                <strong>ゲームで練習</strong>
+                <span>架空の患者さんを診る臨床シミュレーション</span>
+              </span>
+              <ArrowRight size={20} aria-hidden="true" />
+            </Link>
+          </div>
           <section className="cover-chapters" aria-labelledby="cover-contents">
             <h2 id="cover-contents">講義の目次 <small>全{readingUnits.length}講</small></h2>
             <PublicLectureIndex series="reading" />

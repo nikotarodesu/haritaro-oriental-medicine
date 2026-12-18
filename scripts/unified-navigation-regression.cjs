@@ -170,6 +170,9 @@ assert(nodes(byId(menu.SITE_MENU_ID)).some(node => node.type === Link && node.pr
 for (const href of ['/glossary', '/tsubo/practice', '/kikei', '/diagnosis', '/diagnosis?tab=gorou', '/symptoms', '/safety']) assert(menuDestinations.includes(href), 'Existing secondary destination remains discoverable: ' + href);
 assert(!menuDestinations.includes('/diagnosis?tab=clinical'), 'The hidden interview stays out of the public menu');
 assert(!menuDestinations.includes('/simulator/compare') && !menuDestinations.includes('/simulator#comparison-examples'), 'Fixed comparison examples have no competing standalone menu entry');
+const compactNodes = nodes(byId(menu.SITE_MENU_ID));
+assert(compactNodes.some(node => node.type === 'h3' && text(node) === '調べる'));
+assert.deepEqual(compactNodes.filter(node => node.type === 'summary').slice(0, 2).map(node => text(node).replace('（現在のカテゴリ）', '')), ['学ぶ', '練習する']);
 const clinicalMenuNode = nodes(byId(menu.SITE_MENU_ID)).find(node => node.type?.name === 'ClinicalMenu');
 assert(clinicalMenuNode);
 const clinicalTree = clinicalMenuNode.type(clinicalMenuNode.props);
@@ -184,7 +187,7 @@ assert(!nodes(primary.type(primary.props)).some(node => node.props?.className ==
 assert(primaryRows.every(node => !text(node).includes(nav.ALL_NAV_ITEMS[primary.props.links.find(item => item.href === node.props.href).id].description)), 'Rows remain concise without repeated explanations');
 const practice = nodes(clinicalTree).find(node => node.type === 'details');
 assert.equal(practice.props.open, undefined, 'Practice stays collapsed until requested');
-assert.equal(text(nodes(practice).find(node => node.type === 'summary')), '練習する');
+assert.equal(text(nodes(practice).find(node => node.type === 'summary')), '弁証・配穴・症例');
 const practiceLinks = nodes(practice).find(node => node.type?.name === 'HeaderLinks');
 assert.equal(JSON.stringify(practiceLinks.props.links.map(item => item.href)), '["/simulator","/practice/haiketsu","/cases"]');
 assert.equal(nav.ALL_NAV_ITEMS.simulator_compare.href, '/simulator#comparison-examples', 'Existing custom comparison shortcuts still lead to their section');

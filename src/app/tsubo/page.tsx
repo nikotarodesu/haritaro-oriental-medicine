@@ -78,7 +78,11 @@ export default function TsuboPage() {
       ) }} />
       <TsuboInteractiveClient bodyMapChoices={bodyMapChoices} indexLinks={indexLinks} heading={
         <header className={styles.header}>
-          <p className="flex-wrap">{MERIDIANS.length}経脈<span>全{ALL_ACUPOINTS.length}穴</span><Link href={EXTRA_POINTS_PATH} prefetch={false} className="atlas-source-link">奇穴{EXTRA_POINTS.length}項目</Link></p>
+          <p className="flex-wrap">
+            {MERIDIANS.length}経脈<span>全{ALL_ACUPOINTS.length}穴</span>
+            <Link href={EXTRA_POINTS_PATH} prefetch={false} className="atlas-source-link">奇穴{EXTRA_POINTS.length}項目</Link>
+            <Link href="/tsubo/compare?empty=1" prefetch={false} className="atlas-source-link" aria-label="ツボを比較する">比較</Link>
+          </p>
           <h1>{SERIES.dictionary.name}</h1>
         </header>
       } symptomSearch={

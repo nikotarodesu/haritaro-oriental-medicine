@@ -280,3 +280,12 @@ button, a, summary { -webkit-tap-highlight-color: transparent; }
   .consultation > header > div:first-child p span:first-child { display: none; }
   .consultation > header > div:first-child p span:last-child { display: block; font-size: .75rem; }
 }
+
+/* Optional display name belongs to settings, never to the first-play flow. */
+.player-profile { display: grid; gap: .5rem; min-width: 0; margin-top: .9rem; }
+.player-profile h3 { margin: 0; font-size: 1rem; }
+.player-profile input { width: 100%; min-width: 0; min-height: 44px; border: 1px solid currentColor; border-radius: 6px; padding: .45rem .6rem; color: inherit; background: transparent; font-size: 1rem; }
+.player-profile input:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
+.player-profile p { margin-bottom: 0; }
+.player-profile [role="status"]:empty { display: none; }
+.identity h2 { overflow-wrap: anywhere; min-width: 0; }

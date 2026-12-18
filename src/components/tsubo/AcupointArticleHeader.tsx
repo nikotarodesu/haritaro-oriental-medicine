@@ -6,7 +6,7 @@ import PointPenPortrait, { hasPointPenPortrait } from "./PointPenPortrait";
 import styles from "./AcupointArticleHeader.module.css";
 
 const portraitGuide = {
-  li4: { view: "手の甲", link: "骨の目印を見る" },
+  li4: { view: "手の甲", link: "詳しい位置図を見る" },
   st36: { view: "ひざからすね", link: "骨の目印を見る" },
   pc6: { view: "手のひら側の前腕", link: "手首と腱の目印を見る" },
   lr3: { view: "足の甲", link: "骨の目印を見る" },
@@ -16,6 +16,12 @@ export default function AcupointArticleHeader({ point }: {
   point: AcupointDetail;
 }) {
   const portraitCode = hasPointPenPortrait(point.codeLower) ? point.codeLower : undefined;
+
+  const portrait = portraitCode && (
+    <PointPenPortrait code={portraitCode} className={styles.drawing} cover
+      sizes="(max-width: 520px) 46vw, (max-width: 768px) 40vw, 268px"
+      alt={`${portraitGuide[portraitCode].view}のペン画。朱の丸が${point.name}です。`} />
+  );
 
   return (
     <header className={`atlas-point-header ${styles.header}`}>
@@ -38,11 +44,11 @@ export default function AcupointArticleHeader({ point }: {
             </a>
           )}
         </div>
-        {portraitCode && (
+        {portraitCode === "li4" ? (
+          <div className={styles.plate}>{portrait}</div>
+        ) : portrait && (
           <a href="#acupoint-diagram" aria-label={`${point.name}の詳しい位置図へ`} className={styles.plate}>
-            <PointPenPortrait code={portraitCode} className={styles.drawing} cover
-              sizes="(max-width: 520px) 46vw, (max-width: 768px) 40vw, 268px"
-              alt={`${portraitGuide[portraitCode].view}のペン画。朱の丸が${point.name}です。`} />
+            {portrait}
           </a>
         )}
       </div>
