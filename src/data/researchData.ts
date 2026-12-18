@@ -55,6 +55,14 @@ export interface ResearchDoseFigure {
   note: string;
 }
 
+/** メタアナリシスの統合結果（静止図）のデータ。抄録に報告された統合値だけを示す。 */
+export interface ResearchMetaFigure {
+  /** 図の見出し（例: 16の試験・1,369人をまとめた統合結果）。 */
+  caption: string;
+  estimates: readonly { label: string; value: string; interval: string }[];
+  note: string;
+}
+
 export interface ResearchPointLink {
   /** ツボページのコード（小文字）。/tsubo/<code> へリンクする。 */
   code: string;
@@ -99,6 +107,8 @@ export interface ResearchArticle {
   depthFigure?: ResearchDepthFigure;
   /** 用量反応の推定値。「結果」に表示する。用量と効果の関係が主題の記事だけに持たせる。 */
   doseFigure?: ResearchDoseFigure;
+  /** メタアナリシスの統合結果（静止図）。「結果」に表示する。メタアナリシスの記事だけに持たせる。 */
+  metaFigure?: ResearchMetaFigure;
   /** ①どんな研究か */
   about: readonly string[];
   /** ②結果 */
@@ -112,6 +122,94 @@ export interface ResearchArticle {
 export const RESEARCH_DESCRIPTION = "鍼灸の研究を症状別に探せます。論文の抄録から、何を比べたか、結果とその限界を解説します。";
 
 export const RESEARCH_ARTICLES: readonly ResearchArticle[] = [
+  {
+    slug: "post-stroke-depression-acupuncture-adjunct",
+    title: "脳卒中のあとのうつに、薬＋鍼は薬だけよりよいか｜高齢者114人の試験",
+    summary:
+      "脳卒中のあとにうつ症状が出た高齢者114人を、抗うつ薬だけの群と、抗うつ薬に「調神」の鍼を加えた群に分けて比べたランダム化試験です。うつの指標は4週目から24週目まで鍼を加えた群が低い値でしたが、ニセ鍼の対照はなく、鍼そのものの効果と、通院や期待による分は切り分けられていません。",
+    publishedAt: "2026-12-18",
+    abstractCheckedAt: "2026-12-18",
+    symptomTags: ["脳卒中後のうつ"],
+    design: "ランダム化比較試験",
+    population: "脳卒中後のうつがある高齢患者114人",
+    journal: "Frontiers in Immunology",
+    paperPublishedAt: "2026-12-16",
+    paperTitle:
+      "\"Mind-regulating acupuncture\" ameliorates post-stroke depression and neurological deficits in elderly patients via regulating gut microbiota-mediated neuroimmune homeostasis: a randomized controlled trial",
+    authors: "Xie J, Li J, Sun Q, Kan T（中国）",
+    pmid: "43202109",
+    doi: "10.3389/fimmu.2026.1990117",
+    points: [],
+    about: [
+      "中国・湖州の1施設で行われたランダム化比較試験です。脳卒中後のうつ（脳卒中のあとにうつ症状が出た状態）がある高齢患者114人を、抗うつ薬だけの群と、抗うつ薬に鍼を加えた群に1対1で無作為に分けました。結果を評価する人は、どちらの群か分からないようにする盲検が取られています。",
+      "両群とも、抗うつ薬のベンラファキシン徐放剤150mgを1日1回、12週間続けました。鍼を加えた群はこれに加えて、「調神」と呼ばれる考え方に基づく鍼を週3回、12週間受けました。",
+      "評価には、うつの重さを点数化したHAMDと、脳卒中の神経症状を点数化したNIHSSを使い、開始前と4週・8週・12週（治療の終了時）・16週・24週に測りました。便を集めて腸内細菌の構成も、開始前と12週に調べています。",
+    ],
+    results: [
+      "両群とも、時間がたつにつれてHAMDとNIHSSの点数は下がりました。そのうえで鍼を加えた群の方が、HAMDは4週目から24週目まで低い値で（すべてP<0.05）、NIHSSも8週目から24週目まで低い値でした。",
+      "腸内細菌では、鍼を加えた群で多様性を示す指標が上がり、菌の構成比にも変化が見られました。重い有害事象は、どちらの群にも報告されませんでした。",
+    ],
+    limitations: [
+      "ニセ鍼（シャム）の対照群がありません。薬だけの群と比べる「上乗せ型」の試験なので、見られた差が鍼そのものの効果なのか、週3回の通院や、治療を受けていることへの期待による分も混ざっているのかは切り分けられません。患者本人への盲検はなく、中国の1施設で、高齢者だけが対象です。最後まで残った人数は、論文の要旨では公表されていません。",
+      "腸内細菌と症状の関係は、著者ら自身が仮説の段階と書いています。細菌の変化と症状の改善が並んで起きたことは観察されましたが、細菌を介して症状が良くなったという因果や仲介の仕組みは、この試験では証明されていません。",
+    ],
+    comment: [
+      "薬に鍼を「足すかどうか」で比べた試験として読むのが正確です。薬を鍼に置き換える話ではありません。腸内細菌の話は興味深い観察ですが、仕組みが分かったという段階ではないので、そういう観察があった、という範囲で読むのが妥当だと思います。",
+    ],
+    flow: {
+      population: "脳卒中後のうつがある高齢者 114人",
+      splitLabel: "くじ引きのように2群に分ける",
+      groups: [
+        { name: "薬のみ群", detail: "抗うつ薬のみ・57人", schedule: "毎日 × 12週間", completed: "未公表", completedNote: "完走した人数" },
+        { name: "薬＋鍼群", detail: "抗うつ薬＋鍼・57人", schedule: "週3回 × 12週間", completed: "未公表", completedNote: "完走した人数" },
+      ],
+      schedule: "12週間の治療",
+      measureLabel: "うつの重さと神経症状を測る",
+      measurePoints: ["開始前", "4週", "8週", "12週", "16週", "24週"],
+    },
+  },
+  {
+    slug: "alzheimer-acupuncture-meta-analysis",
+    title: "アルツハイマー病への鍼＋薬、16の試験をまとめた分析",
+    summary:
+      "アルツハイマー病の患者を対象にしたランダム化試験16本・1,369人をまとめたメタアナリシスです。認知機能と日常生活動作は、薬に鍼を加えた側が良い値でした。ただし効果の大きさを示す統合値はかなり大きく、含まれた試験の偏りが入り込んだ可能性を確かめる材料は、要旨にはそろっていません。",
+    publishedAt: "2026-12-18",
+    abstractCheckedAt: "2026-12-18",
+    symptomTags: ["アルツハイマー病"],
+    design: "システマティックレビュー・メタアナリシス",
+    population: "アルツハイマー病を対象にした16試験（1,369人）",
+    journal: "Frontiers in Neurology",
+    paperPublishedAt: "2026-12-02",
+    paperTitle:
+      "Systematic review and meta-analysis of acupuncture on cognitive function, activities of daily living and adverse reactions in patients with Alzheimer's disease",
+    authors: "Fan Y, Song A, Dong H, Guo D（中国）",
+    pmid: "43202038",
+    doi: "10.3389/fneur.2026.1914268",
+    points: [],
+    about: [
+      "アルツハイマー病の患者を対象に、通常の薬へ鍼を加える方法を調べたランダム化比較試験16本を集めて統合した、システマティックレビューとメタアナリシスです。対象は合わせて1,369人で、文献の検索は2025年11月5日までに行われました。レビューは事前にPROSPERO（CRD420251149685）へ登録されています。",
+      "統合では、鍼と通常の薬を組み合わせた群と、薬のみの群を比べ、認知機能の全体評価、日常生活動作（ADL）の点数、血液中のホモシステインとβアミロイドの値などをまとめています。試験ごとにものさしが違うため、結果は標準化平均差（SMD）という、尺度をそろえるための値で統合されています。",
+    ],
+    results: [
+      "認知機能の全体評価は、鍼を加えた側が良い値でした（標準化平均差 SMD 1.44、95%信頼区間 1.19–1.69、p<0.00001）。日常生活動作の点数でも、鍼を加えた側が良い方向の値でした（SMD -1.40、95%信頼区間 -2.02〜-0.78）。",
+      "血液中のホモシステインとβアミロイドの値も、鍼を加えた側で低くなっていました。有害事象は軽いもので、回復するものだったと報告されています。",
+    ],
+    limitations: [
+      "統合された効果の大きさ（SMD 1.44）は、かなり大きな値です。含まれた試験が小規模だったり、盲検が弱かったりすると、統合した値は実際より大きく出ることがあります。論文の要旨からは、試験ごとの質の評価の結果や、研究のあいだのばらつき（異質性）の程度は読み取れません。",
+      "良い結果の試験ほど公表されやすい「出版バイアス」が入り込んでいる可能性も残ります。16本の試験の内訳や、どの薬と比べたかといった詳しい条件も、要旨だけでは確かめられません。",
+    ],
+    comment: [
+      "16本をまとめた結果として、値の方向は鍼を加えた側に寄っています。ただ、大きさの読み方が難しい分析です。SMD 1.44をそのまま大きな効果と読むのではなく、小さな試験を集めた統合では値が膨らむことがある、という留保つきで読むのが妥当だと思います。",
+    ],
+    metaFigure: {
+      caption: "16の試験・1,369人をまとめた統合結果",
+      estimates: [
+        { label: "認知機能（全体）", value: "1.44", interval: "1.19 〜 1.69" },
+        { label: "日常生活動作", value: "−1.40", interval: "−2.02 〜 −0.78" },
+      ],
+      note: "数値は標準化平均差（SMD）と95%信頼区間です。SMDは、ものさしの違う試験どうしをそろえて比べるための値で、検査の点数そのものの差ではありません。プラスとマイナスの向きは、使う尺度によって逆になります。",
+    },
+  },
   {
     slug: "low-back-pain-trigger-point-electroacupuncture",
     title: "慢性腰痛への電気鍼、刺す場所で差は出るか｜トリガーポイントと通常のツボを比べた試験",
