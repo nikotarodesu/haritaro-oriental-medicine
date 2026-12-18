@@ -68,7 +68,7 @@ export default function HaiketsuPracticePage() {
     setExample(null);
   };
 
-  function startFromScratch() {
+  function clearPointSelection() {
     setSelectedPointIds([]);
     setExample(null);
   }
@@ -117,7 +117,7 @@ export default function HaiketsuPracticePage() {
                 {example === initialExample ? `例として${selectedPointIds.length}穴を選択済み（合谷・太衝）` : `選択中 ${selectedPointIds.length} / 8穴`}
               </p>
             </div>
-            <button type="button" className="ui-text-link min-h-11 text-sm" onClick={startFromScratch} aria-describedby="haiketsu-selection-status">最初から選ぶ</button>
+            <button type="button" className="ui-text-link min-h-11 text-sm" onClick={clearPointSelection} aria-describedby="haiketsu-selection-status">選んだツボをすべて外す</button>
             <div role="region" aria-label="経穴一覧" tabIndex={0} className="clinical-haiketsu-point-list grid gap-1.5 pe-1">
               {allPoints.map(point => {
                 const isSelected = selectedPointIds.includes(point.id);
