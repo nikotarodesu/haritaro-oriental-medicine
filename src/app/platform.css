@@ -194,6 +194,42 @@
 .cover-chapters h2 { margin-bottom: 1.2rem; }
 .cover-chapters h2 small { margin-inline-start: .65rem; font: 500 .875rem/1.5 var(--font-japanese-sans); color: var(--cover-rust); }
 
+.cover-game {
+  min-width: 0;
+  align-self: center;
+  padding-block: .45rem 1rem;
+}
+.cover-game-link {
+  display: grid;
+  grid-template-columns: clamp(64px, 25vw, 104px) minmax(0, 1fr) auto;
+  align-items: center;
+  gap: .7rem;
+  padding: .65rem;
+  border: 1px solid var(--border-washi);
+  border-radius: var(--radius-control);
+  background: var(--bg-card);
+}
+.cover-game-link:is(:hover, :focus-visible) strong {
+  text-decoration: underline;
+  text-underline-offset: .25em;
+}
+.cover-game-link img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: var(--radius-tag);
+}
+.cover-game-copy { display: grid; gap: .2rem; min-width: 0; }
+.cover-game-copy strong { font: 650 clamp(1rem, 2.3vw, 1.6rem)/1.45 var(--font-serif); }
+.cover-game-copy > span { font-size: .8125rem; line-height: 1.5; color: var(--text-secondary); }
+.cover-game-link > svg { color: var(--cover-rust); }
+@media (min-width: 48rem) {
+  .cover-game { margin-inline-start: var(--cover-pad); max-width: 28rem; padding-block: 1.75rem 2rem; }
+  .cover-game-link { grid-template-columns: minmax(0, 1fr) auto; gap: .85rem; padding: .95rem; }
+  .cover-game-link img { grid-column: 1 / -1; }
+  .cover-game-copy > span { font-size: .875rem; }
+}
+
 .cover-portraits {
   display: grid;
   grid-template-rows: 1fr auto;
@@ -248,18 +284,18 @@
 .cover-picker label:hover span, .cover-picker :checked + span { color: var(--cover-rust); }
 .cover-picker :checked + span { border-color: currentColor; font-weight: 700; }
 
-.cover-study, .cover-practice, .cover-chapters, .cover-portrait:not([data-point="li4"]) { display: none; }
+.cover-study, .cover-practice, .cover-chapters, .cover-game, .cover-portrait:not([data-point="li4"]) { display: none; }
 .cover:has([value="学ぶ"]:checked) :is(.cover-find, .cover-portraits),
 .cover:has([value="練習する"]:checked) :is(.cover-find, .cover-portraits),
 .cover-portraits:has(input:not([value="li4"]):checked) [data-point="li4"] { display: none; }
 .cover:has([value="学ぶ"]:checked) :is(.cover-study, .cover-chapters),
-.cover:has([value="練習する"]:checked) .cover-practice { display: block; }
+.cover:has([value="練習する"]:checked) :is(.cover-practice, .cover-game) { display: block; }
 .cover-portraits:has([value="pc6"]:checked) [data-point="pc6"],
 .cover-portraits:has([value="st36"]:checked) [data-point="st36"],
 .cover-portraits:has([value="lr3"]:checked) [data-point="lr3"] { display: grid; }
 
 @media (prefers-reduced-motion: no-preference) {
-  .cover-study, .cover-practice, .cover-chapters, .cover-find, .cover-caption {
+  .cover-study, .cover-practice, .cover-chapters, .cover-game, .cover-find, .cover-caption {
     animation: coverEntry .25s ease-out;
   }
   .cover-caption svg, .platform-series-action > svg:last-child { transition: transform .2s; }
@@ -281,14 +317,6 @@
     padding: clamp(1.65rem, 3vw, 2.8rem) var(--cover-pad) clamp(1.875rem, 3.85vw, 3.25rem) 0;
     min-height: clamp(28rem, 44vw, 36.2rem);
   }
-  .cover:has([value="練習する"]:checked) .cover-copy {
-    grid-column: 1 / -1;
-    min-height: 0;
-    padding-inline-end: 0;
-  }
-  .cover:has([value="練習する"]:checked) .cover-modes { max-width: calc(50% - var(--cover-pad)); }
-  .cover-practice .cover-headline-compact { display: inline; }
-  .cover-practice .cover-headline-wide { display: none; }
   .cover-modes label span { min-height: 3.35rem; font-size: 1rem; }
   .cover-site-heading {
     margin: .3rem 0 .55rem;

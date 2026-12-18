@@ -60,7 +60,9 @@ assert(homeStudy.includes('href="/learn#reading-topics"') && homeStudy.includes(
 assert(!homeStudy.includes('href="/learn/essentials"'));
 assert.equal((homePractice.match(/class="reading-start"/g) ?? []).length, 1);
 assert(homePractice.includes(`href="/cases/${firstCase.id}" class="reading-start"><strong>症例を1つ解く</strong>`));
-for (const href of ['/clinical/simulation', '/learn/review', '/clinical', '/learn#mini-case-topics']) assert(homePractice.includes(`href="${href}"`));
+for (const href of ['/learn/review', '/clinical', '/learn#mini-case-topics']) assert(homePractice.includes(`href="${href}"`));
+assert(!homePractice.includes('href="/clinical/simulation"'), 'The game has a separate practice panel');
+assert.match(home, /class="cover-game"><a href="\/clinical\/simulation" class="cover-game-link"/);
 assert(!homePractice.includes('href="/cases#case-catalog"'), 'The catalog is not a competing home primary action');
 assert(home.includes('href="/learn/acupuncture"'), 'The acupuncture guide remains available from home');
 assert(home.indexOf('role="search"') < home.indexOf('href="/symptoms"'));

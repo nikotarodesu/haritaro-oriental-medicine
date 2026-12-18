@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, BookOpen, ClipboardList, MapPin } from "lucide-react";
 import ResourceDrawing from "@/components/home/ResourceDrawing";
@@ -105,7 +106,6 @@ export default function HomePage() {
               <h2 id="practice-title"><span className="cover-headline-compact">症例で見立てを練習</span><span className="cover-headline-wide">症例をもとに、<br />見立てを練習。</span></h2>
               <Link href={firstCase ? `/cases/${firstCase.id}` : "/clinical"} className="reading-start" data-analytics-action="home_clinical"><strong>症例を1つ解く</strong><ArrowRight aria-hidden="true" /></Link>
               <nav className="cover-examples" aria-label="ほかの練習を選ぶ">
-                <Link href="/clinical/simulation">ゲームで練習</Link>
                 <Link href="/learn/review">確認問題・復習</Link>
                 <Link href="/clinical">臨床演習の一覧</Link>
                 <Link href="/learn#mini-case-topics">ミニケースを読む</Link>
@@ -113,6 +113,22 @@ export default function HomePage() {
             </section>
           </div>
           <Portraits />
+          <div className="cover-game">
+            <Link href="/clinical/simulation" className="cover-game-link">
+              <Image
+                src="/clinical-simulation/assets/home-clinic.webp"
+                alt=""
+                width={640}
+                height={320}
+                unoptimized
+              />
+              <span className="cover-game-copy">
+                <strong>ゲームで練習</strong>
+                <span>架空の患者さんを診る臨床シミュレーション</span>
+              </span>
+              <ArrowRight size={20} aria-hidden="true" />
+            </Link>
+          </div>
           <section className="cover-chapters" aria-labelledby="cover-contents">
             <h2 id="cover-contents">講義の目次 <small>全{readingUnits.length}講</small></h2>
             <PublicLectureIndex series="reading" />
