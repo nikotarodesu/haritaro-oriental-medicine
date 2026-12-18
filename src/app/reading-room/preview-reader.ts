@@ -109,6 +109,12 @@ html.method-reader.caseMode body main,html.method-reader.caseMode #top,html.meth
 #methodFlow{display:grid;grid-template-columns:repeat(3,1fr);gap:8px 16px;margin:20px 0}
 #methodFlow span{display:flex;align-items:center;gap:9px;border-top:1px solid #ffffff45;padding-top:6px;font-size:14px}
 #methodFlow strong{font:20px Georgia,serif;color:#f6ce8d}
+#studyIntro .reasonMap{padding:14px;margin:18px 0;border:1px solid #becfc3;background:#fffefa;border-radius:12px;scroll-margin-top:86px;font-size:15px}
+.reasonMap summary{cursor:pointer;font-weight:bold;color:#184f44}
+.theoryNodes{display:grid;grid-template-columns:repeat(5,1fr);margin:12px 0}
+#studyIntro .theoryNodes button{margin:1px;padding:6px 2px;font-size:13px;line-height:1.4}
+#studyIntro .theoryNodes svg{display:block;width:100%;max-width:68px;margin:auto;background:none;height:auto}
+#studyIntro .mapDetail p{background:#e6f0e8;padding:12px;border-left:3px solid #397460}
 #methodPicker{padding:20px 0 14px;scroll-margin-top:86px}
 #studyIntro .caseStory{padding:18px 22px;background:#e3ede3;border-radius:14px 14px 0 0;border-top:4px solid #377961}
 #studyIntro .caseStory h2{font-size:clamp(21px,3vw,27px)}
@@ -446,6 +452,75 @@ export const readerScript = String.raw`
     }
   ];
 
+  const principles=[
+    ['身体の見方','何を見ているか','体の動きや感覚は観察できる事実。経絡や証は、所見を整理する伝統的な枠組み。経の走行と神経の分布を同一視せず、どの見方を使ったかを書く。',[24,'s241','四診に戻る']],
+    ['病態の仮説','別の説明はあるか','筋・筋膜への負荷、神経症状、温度や睡眠などを分ける。冷えだけで循環不全や気血の不足を決めず、時間の順序と別の説明を残す。',[24,'s242','病因と病機']],
+    ['評価と弁証','何が違えば判断が変わるか','本人の訴え、動作で再現すること、触れて分かったことを分ける。伝統的な見立てには整合する所見と矛盾する所見を両方書く。安全上の疑問が残れば施術を保留する。',[25,'s250','八綱と弁証']],
+    ['施術の設計','なぜその方法か','治則は優先する課題、治法は働きかけ方、配穴は各穴の役割。本治・標治は目的の違い、局所・遠隔は位置の違い。刺激方法はさらに別に選び、追加する理由がなければ増やさない。',[26,'s261','治則・治法・配穴']],
+    ['再評価','何をもって考え直すか','初回に決めた生活場面を同じ条件で比べる。目標達成なら終了を相談。変化がなければ仮説を改め、条件が違えば判断を保留。新たな異常はどの段階でも安全確認に戻す。',[45,'s454','判断を変える条件']]
+  ];
+  // Each row follows the same five questions as the theory map.
+  const bridges=[
+    ['朝食の準備で10分立つと右腰が重い。','局所の反応か、立ち続ける負担か。','椅子を使うと作業は続くか。座った時間と自力で作れた範囲を分ける。','右腰の反応点を標治の候補に。正中に訴えがないため腰陽関を加えない。','20分作業できても家族が準備を代行したら、自立の達成とは分ける。'],
+    ['上着の袖は通せるが、生地を広げると痛い。','肩の局所負担と、手陽明の経に沿った見方を並べる。','腕を上げる検査と布を横に広げる仕事で、同じ困難が出るか。','肩髃は局所、合谷は同経の遠隔。局所を断られたら肩髃を外す。','同じ布で確認。残る課題がなければ配穴を増やさない。'],
+    ['入力中の重さと振り向いたときの痛み。','腕の支持不足か、後面に残る動作痛か。','腕を支えた状態で二つの訴えを別々に聞く。','後面が残り遠隔を望む場合に後谿を検討。側面を想定した外関は保留。','支持だけで解消すれば追加施術を見送る。'],
+    ['平地は歩けても階段の下りがつらい。','現行の方法で生活目標に近づいているか、負担だけが増えているか。','普段の下り階段と通院の負担を聞く。','手技鍼から鍼通電への変更に必要なのは両者の直接比較。刺激の強さから選ばない。','階段の変化と費用を比較し、変更を続ける意味を相談する。'],
+    ['診断済みの片頭痛で予定を変える。','発作が多いのか、一回が長いのか。','同じ4週間で発作数、頭痛日、服薬日を照合する。','担当医と予防方針を確認。手足だけの配穴は試験の組み合わせと区別する。','予定の変更が減っても服薬が増えたら両方を共有する。'],
+    ['就床時に足が冷たく感じる。','冷えが先か、眠れない時間が先か。','冷えを自覚した時刻と就床・覚醒の順を聞く。','寝具の調整から相談。冷えの研究だけで三陰交を不眠の処方にしない。','温かくても眠れなければ睡眠の評価へ戻る。'],
+    ['撮影が迫り口元が気になる。','形を変えたいのか、会話に集中したいのか。','撮影までの期限と許容できない不利益を確認。','あざを避ける希望を優先し施術を延期。眉間の研究は転用しない。','会話への集中は自己評価できる。形の変化を推定しない。']
+  ];
+  function theoryMap(host,i){
+    const wrap=document.createElement('div');
+    wrap.className='reasonMap';
+    wrap.innerHTML='<b>はり太郎メソッドの理論地図</b>五つの視点で考え、六段階で実践します。数字を選ぶと、この症例での使い方が分かります。<div class="theoryNodes"></div><div class="mapDetail" aria-live="polite"></div>';
+    host.append(wrap);
+    const nav=wrap.children[1],out=wrap.children[2];
+    function select(j){
+      const [title,q,why,ref]=principles[j];
+      [...nav.children].forEach((el,k)=>el.setAttribute('aria-pressed',String(j===k)));
+      out.innerHTML='<small>理論 '+(j+1)+'　／　実践 '+['①安全・②目標','③仮説','①安全・③仮説','④比較・⑤合意','⑥再診'][j]+'</small><b>'+q+'</b>'+why+'<p><strong>'+cases[i].label+'の例</strong>　'+bridges[i][j]+'</p>';
+      routeButton(out,ref,ref[2]+' →');
+      if(j<4)actions(out,'次の視点 →',()=>select(j+1));
+    }
+    principles.forEach(([name],j)=>{
+      actions(nav,'',()=>select(j));
+      nav.lastChild.innerHTML='<svg aria-hidden="true" viewBox="0 0 60 36"><path d="M0 18H60" stroke="currentColor"/><circle cx="30" cy="18" r="15" stroke="currentColor" fill="white"/><text x="30" y="23" text-anchor="middle" fill="#164e42" font-size="15">'+(j+1)+'</text></svg>'+name;
+    });
+    select(0);
+  }
+  function transfer(host){
+    const box=document.createElement('details');
+    box.className='reasonMap';
+    box.innerHTML='<summary>修了演習 ｜ 初めての症例で判断する</summary><p>架空例。花屋で花束を包むと肩が重い。首には触れてほしくない。今日は「腕を台に置けば仕事ができる」と話す。</p><div></div>';
+    host.append(box);
+    const questions=[
+      ['施術の候補を出す前に？','新たな手の使いづらさや歩行の変化を聞く','肩の硬さから使う穴を決める',0,'新しい異常があれば施術を見合わせ、医療評価を優先する。'],
+      ['新しい異常はない設定。何を目標にする？','肩の硬さをなくす','いつもの花束を途中で休まず包む',1,'本人が取り戻したい仕事を比較の単位にする。'],
+      ['二つの見方をどう分ける？','腕の支持で変わる重さと、振り向くと残る痛みを分ける','どちらも同じ経の問題と決める',0,'仕事の負担と首の動作痛を別々に確かめる。'],
+      ['腕を支えると症状が消えた。次の提案は？','後谿を必ず追加','支持を続け、追加施術は見送る案を相談',1,'遠隔を選べることと、今その施術が必要なことは別。'],
+      ['本人は支持だけを希望。記録は？','提案した遠隔案も施術済みとする','提案と実際に合意した工夫を分ける',1,'実施したことを明確に残す。'],
+      ['翌週は仕事量が半分。楽だったら？','同じ仕事量で確認するまで判断を保留','施術効果が続いたと判定',0,'仕事量が異なるうえ、この例では鍼を実施していない。']
+    ];
+    const page=box.lastChild;
+    page.setAttribute('aria-live','polite');
+    const missed=[];
+    function render(n){
+      if(n===0)missed.length=0;
+      if(n===questions.length){
+        page.innerHTML='<b>初回正答 '+(6-missed.length)+' / 6</b>'+(missed.length?'復習する項目　'+missed.join('、'):'六段階を一通り確認できました。')+'<p>最後に、選んだ案、外した案、考えを変える条件を自分の言葉で説明してください。得点はこの演習内の理解度です。</p>';
+        actions(page,'もう一度解く',()=>render(0));return;
+      }
+      const [q,a,b,key,note]=questions[n];
+      page.innerHTML='<small>問 '+(n+1)+' / 6</small><b>'+q+'</b>';
+      [a,b].forEach((label,k)=>actions(page,label,()=>{
+        if(k!==key)missed.push(methodSteps[n]);
+        page.innerHTML='<b>'+(k===key?'正解':'見直すポイント')+'　'+methodSteps[n]+'</b>'+note+'<br>';
+        actions(page,n===5?'結果を見る':'次の問いへ',()=>render(n+1));
+      }));
+    }
+    render(0);
+  }
+
   const root=document.documentElement;
   const brand='はり太郎メソッド';
   const methodSteps=['安全を確認する','生活の目標を決める','二つの見方を比べる','施術と見送りを比べる','合意して記録する','再診で見直す'];
@@ -455,6 +530,8 @@ export const readerScript = String.raw`
   id('methodFlow').innerHTML=methodSteps.map((label,i)=>'<span><strong>0'+(i+1)+'</strong>'+label+'</span>').join('');
   routeButton(id('principles'),[45,'s451'],'六段階の考え方を読む →');
   actions(id('principles'),'理論から学ぶ',()=>{choose(3);index.click()});
+  actions(id('principles'),'症例の理論地図',()=>intro.querySelector('.reasonMap').scrollIntoView());
+  actions(id('principles'),'修了演習',()=>{const box=intro.querySelector('details.reasonMap');box.open=true;box.scrollIntoView()});
   const homeShortcut=document.createElement('div');
   homeShortcut.id='caseReturn';
   intro.after(homeShortcut);
@@ -489,6 +566,10 @@ export const readerScript = String.raw`
     }));
     routeButton(id('caseSources'),item.ref,'症例の詳しい解説 →');
     routeButton(id('caseSources'),item.theory,item.theory[2]+' →');
+    theoryMap(area,i);
+    id('casePractice').before(area.lastChild);
+    transfer(area);
+    id('caseNext').before(area.lastChild);
     const next=(i+1)%cases.length;
     actions(id('caseNext'),'症例一覧',()=>{choose(1);index.click()});
     actions(id('caseNext'),'次の症例　'+cases[next].label+' →',()=>enterCase(next));
