@@ -273,7 +273,7 @@ export default async function ReadingLecturePage({ params }: Props) {
               )}
               {article.links?.length ? <PublicLectureLinks links={article.links} unitHref={unit.href} /> : null}
               {unit.parts.length >= 6 && index + 1 === Math.floor(unit.parts.length / 2) && (
-                <a href="#lecture-contents" className="ui-text-link inline-flex min-h-11 items-center text-sm print:hidden">講義の目次に戻る</a>
+                <a href="#lecture-contents" className="ui-text-link inline-flex min-h-11 items-center text-sm print:hidden">この講の目次に戻る</a>
               )}
             </section>
           );
@@ -299,7 +299,7 @@ export default async function ReadingLecturePage({ params }: Props) {
             <h3 id="lecture-check-title">この講義の確認問題</h3>
             <ReadingUnitCheck key={unit.slug} unitId={unit.slug} questions={questions} />
           </section>
-          <a href="#lecture-contents" className="ui-text-link inline-flex min-h-11 items-center text-sm print:hidden">講義の目次に戻る</a>
+          <a href="#lecture-contents" className="ui-text-link inline-flex min-h-11 items-center text-sm print:hidden">この講の目次に戻る</a>
         </section>
 
         {practice && (
@@ -318,7 +318,7 @@ export default async function ReadingLecturePage({ params }: Props) {
           label="講義"
           previous={readingUnits[index - 1]}
           next={readingUnits[index + 1]}
-          index={{ href: lectureIndexHref, title: "講義一覧" }}
+          index={{ href: lectureIndexHref, title: "全講義の一覧へ" }}
         />
       </div>
 
