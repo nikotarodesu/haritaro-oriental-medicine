@@ -50,6 +50,7 @@ html.method-reader body { background:radial-gradient(ellipse at 45% -120px,#f1e6
 .method-reader :where(a,button,input):focus-visible { outline:2px solid #9a5c2d!important; outline-offset:2px; }
 @media(min-width:1120px){
 .method-reader :is(main,#top,footer) { width:746px; margin-left:max(32px,calc((100% - 1080px)/2)); }
+.method-reader #methodSection,.method-reader main nav[aria-label="この講の中の目次"] { display:none; }
 .method-reader #methodRail { display:block; position:fixed; top:118px; left:max(810px,calc((100% - 1080px)/2 + 784px)); width:268px; max-height:calc(100dvh - 150px); overflow:auto; padding:18px; border:1px solid #c4d1c2; border-radius:11px; background:#f1f5eb; overscroll-behavior:contain; }
 .method-reader #methodRail small { display:block; color:#6b502f; font-size:11px; letter-spacing:.08em; }
 .method-reader #methodRail b { display:block; margin:2px 0 9px; color:#234b3d; line-height:1.55; }
@@ -183,6 +184,7 @@ export const readerScript = String.raw`
       }
     }
     title.textContent = chapterLabel(active);
+    index.setAttribute('aria-label','講義目次 '+String(active+1).padStart(2,'0')+' / '+chapters.length);
     rail.querySelector('b').textContent = chapterLabel(active);
     rail.lastElementChild.replaceChildren();
     points = [];
