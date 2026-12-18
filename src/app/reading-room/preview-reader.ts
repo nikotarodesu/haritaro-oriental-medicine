@@ -82,9 +82,15 @@ html.method-reader body { background:radial-gradient(ellipse at 45% -120px,#f1e6
 #studyHub button,#studyIntro button {font:inherit;min-height:44px;border:1px solid #99b6a7;border-radius:8px;padding:6px 11px;background:#fffef9;color:#174538;margin:4px 4px 0 0}
 #studyHub button:hover,#studyIntro button,#studyHub button[aria-pressed=true]{background:#20584a;color:white}
 #studyHub .graph {background:#fffef9;border-radius:10px;padding:14px;margin:12px 0;font-size:14px}
-#studyHub .datum {display:grid;grid-template-columns:5em 1fr 4em;gap:8px;align-items:center;margin:6px 0;font-variant-numeric:tabular-nums}
-#studyHub .track{background:#eeeae0;border-radius:4px}
-#studyHub i {display:block;height:12px;background:#35806d;border-radius:4px}
+
+.method-reader .trialPlot {background:#fffef9;color:#183e34;border:1px solid #c7d8cd;border-radius:14px;padding:clamp(10px,3vw,22px);margin:18px 0;font:15px/1.65 system-ui,sans-serif;break-inside:avoid;scroll-margin-top:86px}
+.method-reader .trialPlot small {color:#506e63;font-size:13px}
+.method-reader .trialPlot b {display:block;font:bold 19px/1.55 serif;margin:5px 0 12px}
+.method-reader .trialPlot .scaleTitle {font-size:14px;font-weight:650;margin:10px 0 2px}
+.method-reader .trialPlot svg {display:block;width:100%;height:auto;max-width:490px;margin:0 auto;background:transparent}
+.method-reader .trialPlot svg text {font:15px system-ui,sans-serif;fill:#193c33;font-variant-numeric:tabular-nums}
+.method-reader .trialPlot .reading {background:#edf4ee;padding:10px 12px;border-left:3px solid #307864;font-size:14px}
+#studyPanel .trialPlot {margin:12px -6px;padding:11px}
 #studyHub small,#studyIntro small{color:#476359;font-size:13px}
 #studyHub [hidden]{display:none!important}
 @media print { #studyIntro,#methodDialog,#methodRail,#methodResume { display:none!important } }
@@ -311,20 +317,75 @@ export const readerScript = String.raw`
     ['冷え・睡眠',36,'温まった感覚と寝つきは別々に記録する。'],
     ['美容の相談',40,'どこがいつまで変わってほしいのかを聞く。']
   ];
-  function graph(title,caption,sets,note,num,anchor){
-    const card=document.createElement('div');
-    card.className='graph';
-    card.innerHTML='<small>'+caption+'</small><b>'+title+'</b>';
-    for(const [label,unit,max,rows] of sets){
-      card.insertAdjacentHTML('beforeend','<small>'+label+'（'+unit+'）</small>');
-      for(const [name,value] of rows){
-        card.insertAdjacentHTML('beforeend','<div class="datum">'+name+'<div class="track"><i style="width:'+value/max*100+'%"></i></div>'+value+unit+'</div>');
-      }
+  // Inline and index views share a single chart. Match the source paragraph
+  // before rendering so a missing section never attaches to another lesson.
+  const figures=[];
+  function plot([heading,unit,max,rows]){
+    const height=rows.length*35+30;
+    const x=v=>84+172*v/max;
+    const summary=rows.map(([name,v,lo,hi])=>name+' '+v+unit+(lo==null?'':'（'+lo+'〜'+hi+'）')).join('、');
+    let svg='<svg role="img" aria-label="'+heading+'。'+summary+'" viewBox="0 0 332 '+height+'">';
+    for(const v of [0,max/2,max]){
+      svg+='<path stroke="#d3dfd8" stroke-dasharray="'+(v?'3 3':'0')+'" d="M'+x(v)+' 4V'+(height-26)+'"/><text x="'+x(v)+'" y="'+(height-8)+'" text-anchor="middle">'+v+'</text>';
     }
-    card.append(note,document.createElement('br'));
-    jump(card,num,'第'+num+'講で背景を読む →',anchor);
-    panel.append(card);
+    rows.forEach(([name,v,lo,hi],i)=>{
+      const y=19+i*35;
+      svg+='<text x="0" y="'+(y+5)+'">'+name+'</text><text font-weight="700" x="330" text-anchor="end" y="'+(y+5)+'">'+v+unit+'</text>';
+      if(lo==null){
+        svg+='<rect x="84" y="'+(y-7)+'" width="'+(x(v)-84)+'" height="14" rx="3" fill="'+(/通常ケア|偽鍼|模擬鍼|初回|前月|先週|^前$/.test(name)?'#947040':'#217667')+'"/>';
+      }else{
+        svg+='<path stroke="#27675b" stroke-width="2" d="M'+x(lo)+' '+y+'H'+x(hi)+'M'+x(lo)+' '+(y-5)+'v10M'+x(hi)+' '+(y-5)+'v10"/><circle cx="'+x(v)+'" cy="'+y+'" r="6" fill="#17594e"/>';
+      }
+    });
+    return '<div class="scaleTitle">'+heading+'</div>'+svg+'</svg>';
   }
+  function figure(anchor,match,caption,title,sets,note){
+    const p=[...(id(anchor)?.querySelectorAll('p')||[])].find(el=>el.textContent.includes(match));
+    if(!p)return;
+    const card=document.createElement('div');
+    card.className='trialPlot';
+    card.id='plot-'+anchor;
+    card.innerHTML='<small>'+caption+'</small><b>'+title+'</b>'+sets.map(plot).join('')+'<div class="reading">'+note+'</div>';
+    p.before(card);
+    figures.push({card,num:anchor.slice(1,-1)});
+  }
+  figure('s332','個別鍼4.4点','第33講　研究｜Cherkinら・638人','腰痛で難しかった動作は、どれだけ楽になった？',[
+    ['8週後の生活障害スコアの改善幅（原尺度 0〜23点）','点',5,[['個別鍼',4.4],['標準鍼',4.5],['模擬鍼',4.4],['通常ケア',2.1]]]
+  ],'棒が長いほど改善幅が大きい。個別鍼と模擬鍼はともに4.4点。個別にツボを選ぶ利点は、この比較では明確になりませんでした。');
+  figure('s354','頭痛日数は8日','第35講　架空例','頭痛の日数と欠勤日数を分ける',[
+    ['頭痛があった日','日',8,[['前',8],['後',8]]],['仕事を休んだ日','日',8,[['前',3],['後',1]]]
+  ],'欠勤は2日減りました。頭痛は同じ日数で、薬を使う日は増えています。');
+  figure('s364','45分から50分','第36講　架空例','冷えが軽くなれば、早く眠れる？',[
+    ['冷えの強さ（10段階）','点',10,[['初回',8],['1週後',4]]],['寝つくまでの自己推定','分',60,[['初回',45],['1週後',50]]]
+  ],'寝つくまでの時間は5分延びています。本人が望んだ睡眠の改善は確認できません。');
+  figure('s331','20.32点','第33講　研究｜Cochraneレビュー','腰痛の差は、何と比べるかで変わる',[
+    ['治療直後に鍼群の痛みが低かった幅（100点換算）','点',24,[['無治療比',20.32],['偽鍼比',9.22]]]
+  ],'偽鍼との差は9.22点（95％信頼区間 4.61〜13.82点）。このレビューの重要差の目安は15点です。');
+  figure('s353','2.1日大きい','第35講　研究｜17〜20週','片頭痛の日数はどれだけ多く減った？',[
+    ['手技鍼と模擬鍼の調整後平均差・線は95％信頼区間','日',4,[['手技鍼',2.1,1.2,2.9]]]
+  ],'4週間の減少幅の差は2.1日（1.2〜2.9日）。発作が治まるまでの時間は分かりません。');
+  figure('s2744','83.0％','第27D講　研究｜278人','食後愁訴症候群の4週後の反応',[
+    ['全体として治療に反応した推定割合','％',100,[['鍼','83.0'],['偽鍼',51.6]]]
+  ],'推定割合の差は31.4ポイント（95％信頼区間 20.3〜42.5ポイント）。');
+  figure('s2752','91/151','第27E講　研究｜8週後','膝の試験で反応した人の割合',[
+    ['反応者数を各群の人数で割った概算','％',100,[['鍼通電',60.3],['手技鍼',58.6],['偽鍼',47.3]]]
+  ],'鍼通電91/151人、手技鍼85/145人、偽鍼69/146人。手技鍼と偽鍼の差の97.5％信頼区間はゼロを含みます。');
+  figure('s2753','鍼通電43％','第27E講　予備試験｜60人','別の試験でみた8週後の反応',[
+    ['反応割合','％',100,[['鍼通電',43],['手技鍼',30]]]
+  ],'この試験のオッズ比の95％信頼区間は1を含みます。他の試験とは反応の定義が違います。');
+  figure('s2771','1.6点（97.5','第27G講　研究｜12週後','通常ケアより多く軽減した痛み',[
+    ['平均の低下幅の差・線は97.5％信頼区間','点',3,[['耳鍼',1.6,1,2.1],['鍼通電',1.9,1.4,2.4]]]
+  ],'耳鍼は1.0〜2.1点、鍼通電は1.4〜2.4点の区間です。終了時の痛みそのものはこの図から求められません。');
+  figure('s2792','安静時で約64','第27I講　研究｜鍼群のみ','眉間のしわの評価と表情',[
+    ['安静時の改善割合（概算）','％',100,[['7週',64],['12週',69]]],['眉を最大限寄せたとき（概算）','％',100,[['7週',72],['12週',57]]]
+  ],'7週は36人、12週は35人。各時点の割合から、同じ人に改善が続いたかは分かりません。');
+  figure('s461','1/5、今週','第46講　架空例','一人で朝食を用意できた日',[
+    ['各週5日間の記録','日',5,[['先週',1],['今週',4]]]
+  ],'椅子を使う工夫も始めています。鍼だけの効果とは判断できません。');
+  figure('s481','発作4回','第48講　架空例','発作は減っても、頭痛の日は増えた',[
+    ['発作の回数','回',6,[['前月',4],['今月',2]]],['片頭痛の日数','日',6,[['前月',4],['今月',6]]]
+  ],'今月の発作は1回につき3日続く設定です。休んだ日はどちらの月も1日でした。');
+
   function choose(tab){
     panel.replaceChildren();
     [...id('studyTabs').children].forEach((b,i)=>b.setAttribute('aria-pressed',String(tab===i)));
@@ -336,18 +397,11 @@ export const readerScript = String.raw`
       item.append(document.createElement('br'),hint);
       panel.append(item);
     }
-    if(tab===2){
-      graph('腰痛｜生活障害の改善幅','研究 ｜ Cherkinら・638人・8週後',[
-        ['改善幅が大きいほど改善。原尺度は0〜23点','点',5,[['個別鍼',4.4],['標準鍼',4.5],['模擬鍼',4.4],['通常ケア',2.1]]]
-      ],'個別鍼と模擬鍼は同じ改善幅。個別にツボを選ぶ利点はこの比較からは明確にできません。',33,'s332');
-      graph('頭痛｜仕事を休む日は減った？','架空例 ｜ 前後の比較',[
-        ['頭痛があった日','日',8,[['前',8],['後',8]]],
-        ['仕事を休んだ日','日',8,[['前',3],['後',1]]]
-      ],'休んだ日は2日減っても頭痛日数は同じ。薬を使う日が増えたことも含めて振り返ります。',35,'s354');
-      graph('冷え｜眠れるようになった？','架空例 ｜ 1週間後',[
-        ['冷えの強さ・10段階','点',10,[['初回',8],['1週後',4]]],
-        ['寝つくまでの自己推定','分',60,[['初回',45],['1週後',50]]]
-      ],'冷えは軽くなりましたが、寝つくまでの時間は5分延びました。睡眠が目標なら、達成とは言えません。',36,'s364');
+    if(tab===2)for(const {card,num} of figures){
+      const copy=card.cloneNode(true);
+      copy.removeAttribute('id');
+      panel.append(copy);
+      jump(copy,num,'本文で読む →',card.id);
     }
     dialog.scrollTop=0;
   }
