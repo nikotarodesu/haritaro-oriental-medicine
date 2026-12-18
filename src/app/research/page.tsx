@@ -29,7 +29,7 @@ export default function ResearchIndexPage() {
       />
 
       <aside aria-label="研究記事の読み方" className="border-l-2 border-[var(--tokiwa-green)] pl-4 text-sm leading-relaxed text-muted">
-        研究結果は個人への効果を保証するものではありません。各記事の「この研究の限界」と原著の抄録もあわせてご確認ください。
+        研究結果は個人への効果を保証するものではありません。各記事の「この研究の限界」と原著の抄録や本文もあわせてご確認ください。
       </aside>
 
       <nav aria-label="関連する読み物" className="flex flex-wrap gap-x-6 gap-y-1">

@@ -193,7 +193,7 @@ export default async function ResearchDetailPage({ params }: Props) {
         <section aria-labelledby={`${article.slug}-source`}>
           <h2 id={`${article.slug}-source`} className="page-section-heading">出典</h2>
           <p className="mt-3 text-sm leading-relaxed text-muted">
-            <time dateTime={article.abstractCheckedAt}>{article.abstractCheckedAt}</time> にPubMedの原著抄録を確認しました。記事の解説は抄録の記載に基づきます。
+            <time dateTime={article.abstractCheckedAt}>{article.abstractCheckedAt}</time> に{article.fullTextChecked ? "原著の抄録を確認し、本文の表・図と照合しました。" : "PubMedの原著抄録を確認しました。記事の解説は抄録の記載に基づきます。"}
           </p>
           <p className="mt-3 leading-[1.9] [overflow-wrap:anywhere]">
             {article.authors}. “{article.paperTitle}” {article.journal}, {(article.paperIssueMonth ?? article.paperPublishedAt).slice(0, 4)}.
