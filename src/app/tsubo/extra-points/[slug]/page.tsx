@@ -42,7 +42,6 @@ const editionLeads: Record<string, string> = {
   "EX-B9": "腰奇はWHO名称案に載っています。図の位置は中国の旧規格に基づきます。",
   "EX-UE5": "大骨空は規格の版によって位置が異なります。この図は中国の2021年版規格を採用しています。",
   "EX-LE3": "WHO名称案の「膝内」に対し、中国の2021年版規格は同じ EX-LE3 を「百虫窩」とします。図は中国規格の位置です。",
-  "EX-LE5": "WHO名称案では膝眼が独立項目です。この図は内・外の二つを示し、中国規格では付録の内膝眼の欄で確認できます。",
 };
 
 const positionLandmarks: Record<string, [string, string]> = {
@@ -212,7 +211,7 @@ export default async function ExtraPointPage({ params }: Props) {
 
       {point.caution && <section className={styles.section} aria-labelledby="extra-point-safety-heading">
         <h2 id="extra-point-safety-heading" className={styles.sectionTitle}>図を読むときの注意</h2>
-        {!figureCaution && <p>{point.caution}</p>}
+        {!figureCaution && point.code !== "EX-LE5" && <p>{point.caution}</p>}
         <p>この図鑑は位置を学ぶための資料です。自己流の刺鍼や施術の手順には使わないでください。</p>
         <p><Link href="/safety" className="atlas-source-link">鍼灸の安全性と受診の目安</Link></p>
       </section>}
