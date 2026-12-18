@@ -203,7 +203,7 @@ export default function ClinicalLandingPage() {
 
       <div className="clinical-reading">
         <section className="clinical-extra" aria-labelledby="clinical-study-exercises">
-          <h2 id="clinical-study-exercises" className="clinical-title">研究を使った演習</h2>
+          <h2 id="clinical-study-exercises" className="clinical-title">研究と安全対応の演習</h2>
           <ul className="clinical-papers">
             {researchExercises.map(({ href, label, icon: Icon }) => (
               <li key={href}>

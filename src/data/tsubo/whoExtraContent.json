@@ -35,6 +35,20 @@
       "當陽",
       "当阳",
       "當陽穴"
+    ],
+    "nearby": [
+      {
+        "name": "頭臨泣",
+        "code": "GB15",
+        "href": "/tsubo/gb15",
+        "distinction": "同じ瞳の線上で、当陽より額の生え際側へ0.5寸。"
+      },
+      {
+        "name": "上星",
+        "code": "GV23",
+        "href": "/tsubo/gv23",
+        "distinction": "当陽と同じ高さで、頭の正中線上。"
+      }
     ]
   },
   {
