@@ -1,6 +1,7 @@
 import { createDecipheriv } from "node:crypto";
 import { gunzipSync } from "node:zlib";
 import preview from "./preview.json";
+import { enhancePreviewReader } from "./preview-reader";
 import type { NextRequest } from "next/server";
 import envelopes from "./envelope.json";
 import { deviceCookie, headers, unlock } from "./access";
@@ -24,7 +25,7 @@ export async function POST(request: NextRequest) {
     const access = shortcut ? unlock(request) : null;
     const out = new Headers(headers);
     out.set("Content-Security-Policy", "default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; frame-ancestors 'none'; base-uri 'none'; form-action 'self'");
-    if (shortcut && !access) return new Response(gunzipSync(Buffer.from(preview.gzip,"base64")).toString("utf8"), {headers:out});
+    if (shortcut && !access) return new Response(enhancePreviewReader(gunzipSync(Buffer.from(preview.gzip,"base64")).toString("utf8")), {headers:out});
     const role = access?.role || (fields.get("role") === "review" ? "review" : "owner");
     const key = access?.key || fields.get("key");
     const envelope = envelopes[role];
