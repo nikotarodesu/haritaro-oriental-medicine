@@ -341,6 +341,7 @@ export default function ClinicalRecordsPage() {
           <li>カルテは個人情報です。保管場所を決め、持ち出さず、本人からの開示の求めには個人情報保護法に沿って対応します。</li>
         </ul>
         <p className="text-sm leading-relaxed">根拠とした資料：厚生労働省「はり師、きゆう師及びあん摩マッサージ指圧師の施術に係る療養費に関する受領委任の取扱いについて」（受領委任の取扱規程・施術録の様式参考例）。処方の記法は、中国の鍼灸教科書に記載された処方の原則と記号によります。</p>
+        <p className="page-muted text-sm">更新日 <time dateTime={jsonLd.dateModified}>{jsonLd.dateModified}</time></p>
       </section>
 
       <section id="faq" className="page-section space-y-3">
