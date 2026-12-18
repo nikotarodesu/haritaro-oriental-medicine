@@ -439,6 +439,7 @@ export const PAGE_REVISIONS: Record<string, string> = {
   ...Object.fromEntries(SYMPTOMS.map(({ id }) => ['/symptoms/' + id, '2026-12-14'])),
   '/learn/lectures/reading-evidence': '2026-12-19',
   '/cases/case-02-fatigue-spleen-deficiency': '2026-12-19',
+  '/clinical/records': '2026-12-19',
 };
 export const SITE_UPDATES: readonly {
   date: string;
