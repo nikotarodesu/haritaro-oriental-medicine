@@ -252,7 +252,8 @@ export default function HaiketsuPracticePage() {
                                 });
                               }}
                               className="text-sm text-accent hover:underline inline-flex items-center gap-0.5 font-semibold shrink-0"
-                                  title={`${role.name}（${role.code}）の位置と注意事項を別タブで確認`}
+                              aria-label={`図鑑で位置を見る：${role.name}（${role.code}・別タブ）`}
+                              title={`${role.name}（${role.code}）の位置と注意事項を別タブで確認`}
                             >
                               <span>図鑑で位置を見る</span>
                               <ExternalLink aria-hidden="true" className="w-2.5 h-2.5" />

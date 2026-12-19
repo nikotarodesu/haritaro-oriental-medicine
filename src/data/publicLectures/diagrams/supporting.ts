@@ -17,7 +17,7 @@ export const supportingLectureDiagrams: Readonly<Partial<Record<string, readonly
         ["虚実", "働きの不足と、過剰や滞りのどちらが強いかを置く。"],
         ["陰陽", "ここまでの特徴をまとめて捉える。"],
       ],
-      note: "分からないところは空欄にせず、「まだ情報がない」と書いておきます。次に何を聞くかが、空欄の場所から決まります。",
+      note: "分からない項目には「まだ情報がない」と書き、次に聞くことを考えます。",
     },
   ],
   "lecture-meridians-1": [

@@ -120,6 +120,20 @@
     "aliases": [
       "鼻通",
       "鼻穿"
+    ],
+    "nearby": [
+      {
+        "name": "内迎香",
+        "code": "EX-HN9",
+        "href": "/tsubo/extra-points/neiyingxiang",
+        "distinction": "上迎香と向かい合う、鼻の内側の粘膜。"
+      },
+      {
+        "name": "迎香",
+        "code": "LI20",
+        "href": "/tsubo/li20",
+        "distinction": "小鼻外側の溝で、小鼻の外縁の中ほどの高さにある。"
+      }
     ]
   },
   {
@@ -136,7 +150,21 @@
     "history": "元代の『竇太師針経』には「迎香」として載っています。手の陽明大腸経の迎香（LI20）と区別するため、「内」を付けた呼び名が使われました。",
     "historyUrl": "https://www.ntcamsac.ac.cn/upload/std_info/202306192147233032.pdf#page=19",
     "historyLabel": "中国国家規格 GB/T 40997—2021 附録C 表C.1「内迎香」",
-    "aliases": []
+    "aliases": [],
+    "nearby": [
+      {
+        "name": "上迎香",
+        "code": "EX-HN8",
+        "href": "/tsubo/extra-points/shangyingxiang",
+        "distinction": "内迎香と向かい合う、鼻の外側。小鼻の溝の上端付近。"
+      },
+      {
+        "name": "迎香",
+        "code": "LI20",
+        "href": "/tsubo/li20",
+        "distinction": "鼻の穴の中ではなく、小鼻の外側にある。"
+      }
+    ]
   },
   {
     "code": "EX-HN10",
