@@ -195,7 +195,7 @@ export function getAnnotatedCloseUp(code: string, marker: AtlasMarker, region: A
     const midline = drawingMarker.expanded && midlines[drawingMarker.expanded.view];
     const copy = index < main.length ? location : note ?? "";
     const nailCorner = drawingMarker.digit && copy.match(/爪の([^。]+?)の角から/)?.[1].replace(/（[^）]*）/g, "");
-    const originLabel = nailCorner ? `爪の${nailCorner}の角`
+    const originLabel = nailCorner ? (code === "lu11" ? "爪の根元・人差し指と反対側の角" : `爪の${nailCorner}の角`)
       : measure.start === "正中線" && midline ? midline : (namedOrigins[measure.start] ?? measure.start);
     return [{
       measure,

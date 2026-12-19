@@ -27,7 +27,7 @@ const NCCIH_TCM_REFERENCE: ReferenceItem = {
   source: 'National Center for Complementary and Integrative Health (NIH)', year: 2019,
   url: 'https://www.nccih.nih.gov/health/traditional-chinese-medicine-what-you-need-to-know',
   bibliographyStatus: 'matched', claimsStatus: 'source-checked', sourceCheckedAt: CHECKED_AT,
-  note: '伝統中国医学に含まれる方法と、必要な受診を遅らせずに利用するための注意を参照しました。',
+  note: '伝統中国医学に含まれる方法と、併用を医療者に相談し、通常の医療に代えたり受診を遅らせたりしないための注意を参照しました。',
 };
 
 const RESEARCH_REFERENCE: ReferenceItem = {

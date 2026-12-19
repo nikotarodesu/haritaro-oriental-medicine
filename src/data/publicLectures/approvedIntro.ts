@@ -9,8 +9,8 @@ export const approvedIntroReferences = [
   { name: "厚生労働省 e-ヘルスネット「Hb／血色素量」", url: "https://kennet.mhlw.go.jp/information/information/dictionary/metabolic/ym-074.html", scope: "ヘモグロビンの働きと、貧血を調べるときに見る値" },
   { name: "厚生労働省 eJIM「統合医療とは？」", url: "https://www.ejim.mhlw.go.jp/public/about/", scope: "現代医学の診療に伝統医学が組み合わされる例" },
   { name: "WHO International Standard Terminologies on Traditional Chinese Medicine（2022年）", url: "https://www.who.int/publications/b/55892", scope: "伝統医学の用語と定義の範囲" },
-  { name: "米国国立補完統合衛生センター Traditional Chinese Medicine", url: "https://www.nccih.nih.gov/health/traditional-chinese-medicine-what-you-need-to-know", scope: "伝統中国医学の範囲と医療機関への相談" },
-  { name: "WHO Benchmarks for the Training of Acupuncture（2021年）", url: "https://www.who.int/publications/i/item/9789240017962", scope: "鍼灸の学習・研修の背景" },
+  { name: "米国国立補完統合衛生センター Traditional Chinese Medicine", url: "https://www.nccih.nih.gov/health/traditional-chinese-medicine-what-you-need-to-know", scope: "伝統中国医学に含まれる方法と、併用を医療者に相談し、通常の医療に代えたり受診を遅らせたりしないための注意を参照しました。" },
+  { name: "WHO Benchmarks for the Training of Acupuncture（2021年）", url: "https://www.who.int/publications/i/item/9789240017962", scope: "WHOの紹介ページで、鍼灸研修の対象と学ぶ内容の概要を参照しました。" },
   { name: "ISO/TS 16277-1:2015", url: "https://www.iso.org/standard/56044.html?browse=tc", scope: "伝統医学で観察した内容を整理する用語規格" },
 ];
 
