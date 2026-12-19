@@ -1,3 +1,4 @@
+import { PAGE_REVISIONS } from "@/config/contentUpdates";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -91,6 +92,7 @@ export default async function ExtraPointPage({ params }: Props) {
   const point = await pointFromParams(params);
   const code = point.code.toLowerCase();
   const anatomySection = getRegionalSection(code);
+  const revisedAt = PAGE_REVISIONS[point.href] ?? EXTRA_POINTS_REVISED_AT;
   const [nameSource, positionSource] = point.sources;
   const url = SITE_ORIGIN + point.href;
   const image = getExtraPointLocationImage(point);
@@ -117,7 +119,7 @@ export default async function ExtraPointPage({ params }: Props) {
     description: point.description,
     inLanguage: "ja",
     learningResourceType: "奇穴の位置",
-    dateModified: EXTRA_POINTS_REVISED_AT,
+    dateModified: revisedAt,
     isPartOf: { "@id": SITE_ORIGIN + EXTRA_POINTS_PATH },
     author: SITE_AUTHOR,
     primaryImageOfPage: {
@@ -168,7 +170,7 @@ export default async function ExtraPointPage({ params }: Props) {
             </div>
             <figure id="extra-point-location-heading" className={`atlas-target ${styles.figure}`}>
               <ExtraPointDiagram point={point} annotated />
-              <figcaption>{point.figureCaption}{figure && <>。橙色の丸がツボ{(figure.anchors?.length ?? 0) > 0 ? "、白い丸が位置の基準" : ""}です。</>}</figcaption>
+              <figcaption>{point.figureCaption}{figure && <>。橙色の丸がツボ{(figure.anchors?.length ?? 0) > 0 ? point.code === "EX-HN15" ? "、白い丸は比較用の大椎" : "、白い丸が位置の基準" : ""}です。</>}</figcaption>
             </figure>
           </div>
         </AtlasLandmarkInteraction>
@@ -241,7 +243,7 @@ export default async function ExtraPointPage({ params }: Props) {
         </ul>
       </section>
 
-      <AuthorSupervisorCard revisedAt={EXTRA_POINTS_REVISED_AT} />
+      <AuthorSupervisorCard revisedAt={revisedAt} />
       <Link href={EXTRA_POINTS_PATH} className="atlas-text-action">奇穴の一覧へ<ArrowRight size={16} aria-hidden="true" /></Link>
     </article>
   );

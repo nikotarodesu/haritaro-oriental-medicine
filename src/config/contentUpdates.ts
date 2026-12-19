@@ -418,6 +418,8 @@ export const PAGE_REVISIONS: Record<string, string> = {
     '/learn/lectures/pathomechanism-basics', '/learn/lectures/qi-blood-fluids',
     '/learn/lectures/how-patterns-change',
   ].map(route => [route, '2026-12-09'])),
+  '/learn/lectures/pathomechanism-basics': '2026-12-19',
+  '/tsubo/extra-points/jingbailao': '2026-12-19',
   '/updates': '2026-12-15',
   '/clinical': '2026-12-16',
   // 2026-12-16: 臨床シミュレーション（学習ゲーム）を /clinical/simulation に新設。
