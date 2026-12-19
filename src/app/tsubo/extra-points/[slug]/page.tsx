@@ -92,7 +92,9 @@ export default async function ExtraPointPage({ params }: Props) {
   const point = await pointFromParams(params);
   const code = point.code.toLowerCase();
   const anatomySection = getRegionalSection(code);
-  const revisedAt = PAGE_REVISIONS[point.href] ?? EXTRA_POINTS_REVISED_AT;
+  const revisedAt = point.code === "EX-HN15"
+    ? PAGE_REVISIONS[point.href] ?? EXTRA_POINTS_REVISED_AT
+    : EXTRA_POINTS_REVISED_AT;
   const [nameSource, positionSource] = point.sources;
   const url = SITE_ORIGIN + point.href;
   const image = getExtraPointLocationImage(point);
