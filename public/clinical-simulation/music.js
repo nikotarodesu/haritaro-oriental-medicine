@@ -68,6 +68,26 @@ function voice(ctx, output, start, note, duration, volume, type = "sine", attack
   osc.stop(start + duration + .02);
 }
 
+// Keep the last note ringing over the open screen, without holding up input.
+export function playReward(kind) {
+  const ctx = getAudioContext();
+  if (!ctx) return;
+  const notes = {
+    high: [60, 67, 76, 79],
+    perfect: [60, 64, 67, 72, 79, 84],
+    level: [55, 62, 67, 71, 74, 79],
+    skill: [72, 79, 83],
+    mastery: [67, 72, 76, 84],
+  }[kind];
+  const now = ctx.currentTime;
+  notes.forEach((note, i) => {
+    const end = i === notes.length - 1;
+    const time = now + i * .075;
+    voice(ctx, ctx.destination, time, note, end ? .72 : .35, note >= 80 ? .042 : .067);
+    if (end) voice(ctx, ctx.destination, time, note - 12, .65, .045, "triangle", .025);
+  });
+}
+
 export function playInsight(kind) {
   const ctx = getAudioContext();
   if (!ctx) return;

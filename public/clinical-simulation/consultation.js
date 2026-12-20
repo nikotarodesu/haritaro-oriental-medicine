@@ -1,5 +1,5 @@
 // This standalone player uses the JSX runtime from the original game bundle.
-import { useQueryClient, useEffect, useState, useRef, messageId, maxSpirit, skillLevel, skillBranch, reputationFor, hasSubstituted, shortLabel, skills, store, interludes, unlocked, pointScore, orderScore, adjustmentBonus, confidenceBonus, useMutation, levelFor, markSubstitution, actionCost, examCost, minimumSpirit, playLow, vibrate, playMiss, playClue, playSelect, playBonus, examKind, visualClues, playOpen, patternBase, playCorrect, playBell, stages, jsxs, jsx, Skills, Hearts, Toggle, Spirit, Scene, Portrait, Fragment, shorten, areaOf, director } from "./engine.js";
+import { useQueryClient, useEffect, useState, useRef, messageId, maxSpirit, skillLevel, skillBranch, reputationFor, hasSubstituted, shortLabel, skills, store, interludes, unlocked, pointScore, orderScore, adjustmentBonus, confidenceBonus, useMutation, levelFor, markSubstitution, actionCost, examCost, minimumSpirit, playLow, vibrate, playMiss, playClue, playSelect, playBonus, examKind, visualClues, playOpen, patternBase, playCorrect, playBell, stages, jsxs, jsx, Hearts, Toggle, Spirit, Scene, Portrait, Fragment, shorten, areaOf, director } from "./engine.js";
 import { MusicSwitch, useMusic } from "./music.js";
 import { Interview, FollowupChance, Candidates, Evidence } from "./commands.js";
 import { PointMap, PointPlan, MethodPicker, TreatmentShow, Adjustment, changeOrder, pageForPoint } from "./treatment.js";
@@ -13,7 +13,7 @@ import { dayLabel } from "./campaign.mjs";
 import { VisitHistory, Mission } from "./journey.js";
 import { sequenceBonus } from "./episodes.js";
 import { checkPair, coversBoth, decisiveKeys, labelFor, placeCard } from "./reasoning.mjs";
-import { Academy } from "./academy.js";
+import { Academy, BasicSkills } from "./academy.js";
 import { trainingFor, prepare, technique } from "./mastery.mjs";
 import { ConfirmPlan } from "./treatment.js";
 function useConsultation({
@@ -1020,7 +1020,7 @@ function useConsultation({
     }
   };
   return {
-    phase, celebration, player, afterLevel, caseDef, wrong, clues, evidence, reviewPlan, setReviewPlan, techniqueResult,
+    phase, celebration, levelUp, player, afterLevel, caseDef, wrong, clues, evidence, reviewPlan, setReviewPlan, techniqueResult,
     decisiveCount, discovery, chosen, methods, answers, findings, patternScore, pointsScore,
     bedBonus, needleBoost, moxaBoost, total, shortage, hearts, heartBonus, losses,
     interrupted, xp, repDelta, gaveUp, missingSkills, found, required, save, order,
@@ -1051,7 +1051,7 @@ export function Consultation(props) {
   useMusic(game.phase, props.music && !game.muted);
   if (game.phase === "result") return jsxs("main", {
     className: "mx-auto w-full max-w-4xl px-4 pb-8",
-    children: [game.celebration !== null && jsx(game.celebration >= 19 ? Academy : Skills, {
+    children: [game.celebration !== null && jsx(game.celebration >= 19 ? Academy : BasicSkills, {
       player: game.player,
       level: game.celebration,
       celebration: true,
@@ -1062,6 +1062,8 @@ export function Consultation(props) {
         c?.();
       }
     }), jsx(Report, {
+      oldLevel: game.level,
+      newLevel: game.levelUp ?? game.celebration,
       caseDef: game.caseDef,
       techniqueResult: game.techniqueResult,
       wrongPicks: game.wrong,

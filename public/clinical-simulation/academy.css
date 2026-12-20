@@ -62,3 +62,81 @@
   .point-plan .point-grid button { min-height:48px; }
 }
 @media (max-height:570px) { .point-plan .slots { position:static; } }
+
+/* Rewards decorate the existing screens. They never delay the next action. */
+.rewarded {
+  overflow: clip;
+  --prize: #ffda86;
+  background: radial-gradient(ellipse at 85% 0%, #80572588, transparent 62%), var(--surface);
+  border-color: var(--prize);
+}
+.rewarded.perfect {
+  --prize: #fff2ab;
+  background: radial-gradient(ellipse at 85% 0%, #975b298a, transparent 46%),
+    radial-gradient(ellipse at 10% 0%, #20736588, transparent 56%), var(--surface);
+  box-shadow: var(--frame), 0 0 1rem #ffd67c38;
+}
+.rewarded .score, .dojo .level-burst, .rising-level p.cutin-zoom.font-game {
+  position: relative; color: var(--prize, #ffe29e);
+  text-shadow: 0 3px #865022, 0 5px #142436, 0 0 18px #ffd57655;
+}
+.score-ribbon, .earned-level {
+  text-align: center; margin-block: .65rem; padding: .3rem;
+  color: var(--prize, #ffdf92); font: 700 1rem/1.5 var(--font-mincho);
+  background: linear-gradient(90deg,transparent,#152639 25% 75%,transparent);
+}
+.score-ribbon { letter-spacing: .15em; position: relative; overflow: hidden; }
+.perfect .score-ribbon {
+  color: #472706; font-size: 1.16rem;
+  background: linear-gradient(100deg,transparent,#ffc477 18%,#fff4bf,#ffc477 82%,transparent);
+}
+.earned-level { color: #a8f7df; font-family: var(--heading); }
+.skill-notice {
+  position: fixed; top: max(1rem,env(safe-area-inset-top)); left: 50%; translate: -50% 0;
+  width: max-content; max-width: min(90vw,26rem); z-index: 80; pointer-events: none;
+  display: grid; gap: .15rem; text-align: center; padding: .6rem 1rem;
+  background: linear-gradient(135deg,#1e524f,#122438 85%); color: #b9ffec;
+  border-radius: .85rem; border: 1px solid currentColor; box-shadow: var(--frame),0 6px 20px #07172899;
+}
+.skill-notice.mastered { color: #ffe499; background: linear-gradient(135deg,#774821,#152a40); }
+.skill-notice b { font: 700 1.16rem/1.4 var(--font-mincho); }
+.skill-notice > span:last-child { color: #fff; font-size: .85rem; }
+.reward-dust { display: none; }
+@media (prefers-reduced-motion:no-preference) {
+  .reward-dust {
+    display: block; position: absolute; pointer-events: none; z-index: 2;
+    width: min(17rem,80vw); height: 8rem; left: 50%; top: 50%; translate: -50% -50%;
+    overflow: clip; animation: dust-end 1s forwards;
+  }
+  .rising-level > .reward-dust { position: fixed; top: 6.5rem; z-index: 70; width: min(100vw,30rem); }
+  .rewarded .score .reward-dust { width: min(62vw,13rem); }
+  .reward-dust i {
+    display: grid; place-items: center; position: absolute; inset: 0; color: #ffe697;
+    font: 1.12rem/1 serif; text-shadow: 0 0 6px #ffbb44; animation: reward-flight .76s ease-out both;
+  }
+  .reward-dust i:nth-child(3n) { color: #aeffee; font-size: .68rem; }
+  .rewarded .score { animation: reward-impact .48s ease-out both; }
+  .score-ribbon, .earned-level, .dojo .level-burst { animation: reward-impact .42s .12s ease-out both; }
+  .score-ribbon::after {
+    content: ""; position: absolute; inset: 0; pointer-events: none;
+    background: linear-gradient(110deg,transparent 40%,#fff9 50%,transparent 60%);
+    animation: reward-sheen .62s .29s both;
+  }
+  .skill-notice { animation: reward-impact .25s ease-out both, reward-out .28s 1.36s ease-in forwards; }
+  .branch button.new-skill { animation: node-lit .42s ease-out; }
+  @keyframes dust-end { to { visibility:hidden; } }
+  @keyframes reward-flight {
+    from { opacity: 0; transform: scale(.12); }
+    22% { opacity: 1; }
+    62% { opacity: .95; }
+    to { opacity: 0; transform: translate(var(--x),var(--y)) scale(.53) rotate(60deg); }
+  }
+  @keyframes reward-impact {
+    from { opacity: .2; scale: .8; }
+    58% { opacity: 1; scale: 1.08; }
+    to { scale: 1; }
+  }
+  @keyframes node-lit { from { box-shadow: inset 0 0 22px var(--ink),0 0 10px var(--ink); } }
+  @keyframes reward-sheen { from { translate: -65% 0; } to { translate: 65% 0; } }
+  @keyframes reward-out { to { opacity:0; transform:translateY(-.6rem); } }
+}

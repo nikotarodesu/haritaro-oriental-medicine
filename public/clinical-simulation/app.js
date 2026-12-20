@@ -1,7 +1,7 @@
 import {
   useState, useEffect, useQuery, QueryProvider, QueryClient, createRoot, jsx,
   readMute, readVibration, setMuted, setVibration, vibrate, store, levelFor, storyFor, cases, getAudioContext,
-  tutorialCase, referrals, Salary, Shop, Skills, Encyclopedia,
+  tutorialCase, referrals, Salary, Shop, Encyclopedia,
 } from "./engine.js";
 import { Consultation } from "./consultation.js";
 import { Lobby } from "./lobby.js";
@@ -11,7 +11,7 @@ import { encounterFor } from "./progress.mjs";
 import { visitCase } from "./visits.js";
 import { Morning, Opening } from "./journey.js";
 import { finalDay } from "./campaign.mjs";
-import { Academy } from "./academy.js";
+import { Academy, BasicSkills } from "./academy.js";
 import { trainingFor, prepare } from "./mastery.mjs";
 
 const clinic = document.getElementById("clinic");
@@ -116,7 +116,7 @@ function Game() {
     onClaimed: () => navigate("shop"), onBack: home,
   });
   if (screen === "shop") return jsx(Shop, { wallet: player.wallet, items: player.items, onClose: home });
-  if (screen === "skills") return jsx(level >= 19 ? Academy : Skills, { player, level, onClose: home });
+  if (screen === "skills") return jsx(level >= 19 ? Academy : BasicSkills, { player, level, onClose: home });
   if (screen === "academy") return jsx(Academy, { player, level, onClose: home });
   if (screen === "book") return jsx(Encyclopedia, { player, progress, onClose: home });
   if (day.day > finalDay && !story.career.opened) return jsx(Opening, {

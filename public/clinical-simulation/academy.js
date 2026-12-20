@@ -1,27 +1,37 @@
 import { jsx, useState, useEffect, useQueryClient, playBonus, playSelect, rank, availableSkills, Skills } from "./engine.js";
 import { Modal } from "./interlude.js";
+import { playReward } from "./music.js";
+import { SkillFeedback, Stardust } from "./rewards.js";
 import { paths, schools, train, trainingFor, masteryTitle, masteryRank, artReward } from "./mastery.mjs";
 
 const el = (tag,className,...children) => jsx(tag,{className,children});
 const button = (label, click, style="secondary") => jsx("button",{type:"button",className:style,onClick:click,children:label});
+
+export function BasicSkills(props) {
+  return el("div", props.celebration ? "basic-tree rising-level" : "basic-tree",
+    jsx(Skills, props), props.celebration && jsx(Stardust, { wide: true }),
+    jsx(SkillFeedback, { player: props.player }));
+}
 
 export function Academy({ player, level, onClose, celebration }) {
   const query = useQueryClient();
   const current = trainingFor(player,level);
   const [page, setPage] = useState(level >= 31 && !current.remaining ? "school" : "advanced");
   const [message, say] = useState("");
+  const [latest, markLatest] = useState(null);
   const [reset, confirm] = useState(false);
-  useEffect(() => { if (celebration) playBonus(); },[celebration]);
+  useEffect(() => { if (celebration) playReward("level"); },[celebration]);
   const spend = (action,id,text) => {
     if (!train(action,id)) return;
-    playBonus();
-    say(text);
+    markLatest(action === "learn" ? id : null);
+    if (action !== "learn") playBonus();
+    say(action === "learn" ? "" : text);
     confirm(false);
     query.invalidateQueries({queryKey:["player"]});
   };
-  if (page === "basic") return jsx(Skills,{player,level,onClose});
+  if (page === "basic") return jsx(BasicSkills,{player,level,onClose});
   const nav = (key,label) => jsx("button",{type:"button","aria-pressed":key===page,
-    onClick:()=>{setPage(key); say(""); confirm(false); playSelect();},children:label});
+    onClick:()=>{setPage(key); markLatest(null); say(""); confirm(false); playSelect();},children:label});
   const advanced = el("section","",
     el("div","dojo-head",el("h2","","上級スキル"),el("b","","残り ",current.remaining," pt")),
     el("p","","Lv.19〜30で毎回1pt。好きな列を上から習得できます。"),
@@ -31,8 +41,8 @@ export function Academy({ player, level, onClose, celebration }) {
         const learned = current.skills.includes(id);
         const open = !i || current.skills.includes(branch[i-1][0]);
         return jsx("button",{ type:"button", disabled:learned || !open || !current.remaining,
-          className:learned?"learned":open && current.remaining?"learnable":"",
-          onClick:()=>spend("learn",id,label+"を習得しました"),
+          className:learned ? (latest === id ? "learned new-skill" : "learned") : open && current.remaining?"learnable":"",
+          onClick:()=>spend("learn",id),
           children:[el("b","",label),el("small","",effect),
             el("span","",learned?"◆ 習得済":!open?"◇ 前段が必要":current.remaining?"＋ 習得 1pt":level<19?"Lv.19〜":"未習得")]},id);
       })))),
@@ -61,7 +71,8 @@ export function Academy({ player, level, onClose, celebration }) {
   return jsx(Modal,{className:"academy",label:"上級スキルと流派",onCancel:onClose,
     children:el("main","dojo",
       el("header","dojo-top",button(celebration?"閉じる":"← 拠点",onClose),el("b","","Lv.",level,"　",rank(level))),
-      celebration && el("h1","", "LEVEL UP !"),
+      celebration && el("h1","level-burst", jsx(Stardust,{wide:true}), "LEVEL UP !"),
+      jsx(SkillFeedback, { player }),
       el("nav","",nav("basic","基本 "+availableSkills(level,player.skillLevels)+"pt"),nav("advanced","上級 "+current.remaining+"pt"),nav("school","流派・奥義")),
       jsx("div",{role:"status",className:"dojo-message",children:message}),
       page==="school"?styles:advanced)});

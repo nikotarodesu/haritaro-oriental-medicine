@@ -4,6 +4,7 @@ import { normalizePlayerName, readPlayerName, savePlayerName } from "../public/c
 import { cases, days, store, storyFor, tutorialCase, unlocked, pointScore, pulseFor, pulseBand, visualClues } from "../public/clinical-simulation/engine.js";
 import { samplePulse, depths, cameraStops } from "../public/clinical-simulation/exams.js";
 import { scoreSteps } from "../public/clinical-simulation/report.js";
+import { learnedSkill, scoreAward } from "../public/clinical-simulation/rewards.js";
 import { changeOrder, mapLayout, portraitPoint, regionFor, mapPages, pageForPoint, beatDuration } from "../public/clinical-simulation/treatment.js";
 import { trainingFor, paths, train, prepare, technique, schools, rewardMastery } from "../public/clinical-simulation/mastery.mjs";
 import "../public/clinical-simulation/academy.js";
@@ -41,6 +42,14 @@ assert.ok(firstLesson.decisiveIds.includes(firstLesson.questions[0].id));
 assert.equal(firstLesson.points.filter(p => p.effectiveness === 3 && unlocked(p.name, 1)).length, 3);
 
 const plan = ["足三里", "気海", "脾兪"];
+assert.deepEqual([89,90,99,100].map(total=>scoreAward({total})), [null,"high","high","perfect"]);
+assert.equal(scoreAward({total:100,interrupted:true}),null);
+assert.equal(scoreAward({total:100,gaveUp:true}),null);
+const trainedEye = {skillLevels:{shishin:3}};
+assert.ok(learnedSkill({},trainedEye).mastery);
+assert.equal(learnedSkill(trainedEye,{}),null);
+assert.equal(learnedSkill(trainedEye,trainedEye),null);
+assert.equal(learnedSkill({}, {training:{skills:["probe"]}}).name,"聞き上手");
 const clue = id => ({ id, relevance: "key" });
 assert.deepEqual(decisiveKeys({ hiddenIds: ["a"], decisiveIds: ["b","c","d"] },
   [clue("a"), clue("b"), { ...clue("c"), locked: true }, { id: "d", relevance: "low" }],

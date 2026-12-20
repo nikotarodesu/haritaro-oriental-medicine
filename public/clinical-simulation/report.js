@@ -3,6 +3,8 @@ import { finalDay, dayLabel } from "./campaign.mjs";
 import { resultLabel } from "./visits.js";
 import { labelFor } from "./reasoning.mjs";
 import { isTemporary } from "./progress.mjs";
+import { scoreAward, Stardust } from "./rewards.js";
+import { playReward } from "./music.js";
 
 const el = (tag, className, ...children) => jsx(tag, { className, children });
 const button = (label, onClick, className = "secondary") =>
@@ -120,12 +122,14 @@ function FinalReport(props) {
     tutorialFinishFailed, onTutorialFinish,
   } = props;
   const playedRef = useRef(false);
+  const award = scoreAward(props);
   useEffect(() => {
     if (playedRef.current) return;
     playedRef.current = true;
-    playResult();
-    vibrate(30);
-  }, []);
+    if (award) playReward(award);
+    else playResult();
+    vibrate(award === "perfect" ? 45 : 30);
+  }, [award]);
   const incomplete = interrupted || gaveUp;
   const visit = caseDef.visit;
   const ending = storyResult && (visit.independent && storyResult === "interrupted"
@@ -147,13 +151,15 @@ function FinalReport(props) {
     : button("拠点へ戻る", onExit, "primary");
   const showExit = storyResult || (tutorial ? !tutorialReplay : next);
   return el("div", "report",
-    el("section", "result-card",
+    el("section", "result-card" + (award ? " rewarded " + award : ""),
       el("div", "result-head",
         jsx(Portrait, { figure: caseDef.figure, tone: caseDef.face, sex: caseDef.sex,
           mood: interrupted ? "anxiety" : total >= 60 ? "joy" : "neutral", bust: true, still: true, className: "result-face" }),
         el("div", "", el("p", "eyebrow", topic, "　", caseDef.name, "さん"),
           el("h2", "", result, !incomplete && "　" + rating(total))),
-        !incomplete && el("p", "score", total, el("small", "", " / 100点"))),
+        !incomplete && el("p", "score", award && jsx(Stardust, { wide: award === "perfect" }),
+          total, el("small", "", " / 100点"))),
+      award && el("p", "score-ribbon", award === "perfect" ? "✦　満点達成　✦" : "✦　名医の腕前　✦"),
       ending && el("p", "outcome", el("strong", "", ending.title), "　", ending.line),
       storyResult && el("div", "visit-earnings",
         el("p", "", xp?.mission ? "★ 達成　" : "◇ 目標　", visit.mission.label,
@@ -168,6 +174,7 @@ function FinalReport(props) {
       !incomplete && props.techniqueResult?.rows.length > 0 && el("p","earnings",props.techniqueResult.rows.map(row=>row.label+" ＋"+row.value+"点").join("　")),
       !incomplete && el("dl", "summary", term("証立て", pScore + "点"), term("配穴", ptScore + "点"), term("ボーナス", bonus + "点")),
       capped && !incomplete && el("p", "cap", "合計" + (pScore + ptScore + bonus) + "点。上限の100点に合わせて加点を配分しました。"),
+      props.newLevel && el("p", "earned-level", "▲ LEVEL UP　Lv.", props.oldLevel, " → Lv.", props.newLevel),
       el("p", "earnings", xp && "経験値 +" + xp.total + " XP", !!repDelta && "　評判 " + (repDelta > 0 ? "+" : "") + repDelta,
         jsx("span", { role: "status", children: status }))),
     el("section", "next-tip",
