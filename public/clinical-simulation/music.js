@@ -78,11 +78,14 @@ export function playReward(kind) {
     level: [55, 62, 67, 71, 74, 79],
     skill: [72, 79, 83],
     mastery: [67, 72, 76, 84],
+    trial: [60, 67, 72, 76, 79, 84],
+    graduation: [55, 62, 67, 69, 71, 74, 72, 79],
+    opening: [60, 64, 67, 72, 74, 79, 81, 84],
   }[kind];
   const now = ctx.currentTime;
   notes.forEach((note, i) => {
     const end = i === notes.length - 1;
-    const time = now + i * .075;
+    const time = now + i * (kind === "graduation" ? .15 : kind === "opening" ? .11 : .075);
     voice(ctx, ctx.destination, time, note, end ? .72 : .35, note >= 80 ? .042 : .067);
     if (end) voice(ctx, ctx.destination, time, note - 12, .65, .045, "triangle", .025);
   });

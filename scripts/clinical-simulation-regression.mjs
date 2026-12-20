@@ -4,6 +4,7 @@ import { normalizePlayerName, readPlayerName, savePlayerName } from "../public/c
 import { cases, days, store, storyFor, tutorialCase, unlocked, pointScore, pulseFor, pulseBand, visualClues } from "../public/clinical-simulation/engine.js";
 import { samplePulse, depths, cameraStops } from "../public/clinical-simulation/exams.js";
 import { scoreSteps } from "../public/clinical-simulation/report.js";
+import { passedTrial, graduationMemories } from "../public/clinical-simulation/milestones.js";
 import { learnedSkill, scoreAward } from "../public/clinical-simulation/rewards.js";
 import { changeOrder, mapLayout, portraitPoint, regionFor, mapPages, pageForPoint, beatDuration } from "../public/clinical-simulation/treatment.js";
 import { trainingFor, paths, train, prepare, technique, schools, rewardMastery } from "../public/clinical-simulation/mastery.mjs";
@@ -430,6 +431,21 @@ assert.equal(final.currentDay, 91);
 assert.equal(final.outcomes.length, 90);
 assert.equal(summaryFor(final).patients, 18);
 assert.equal(final.career.trials.length, 4);
+const examResult = { caseDef: { visit: storyFor(90) }, storyResult: "cleared", mission: true };
+assert.ok(passedTrial(examResult));
+assert.ok(!passedTrial({ ...examResult, mission: false }));
+assert.ok(!passedTrial({ ...examResult, caseDef: { visit: storyFor(89) } }));
+for (const storyResult of [null, "interrupted", "gaveup", "struggled"]) {
+  assert.ok(!passedTrial({ ...examResult, storyResult }));
+}
+const memories = graduationMemories({ career: { trials: [15, 60] }, outcomes: [
+  { day: 1, result: "cleared", score: 82 }, { day: 90, result: "gaveup", score: 99 },
+  { day: 91, result: "cleared", score: 100 },
+] });
+assert.deepEqual(memories.seals.map(s => s.passed), [true, false, true, false]);
+assert.equal(memories.best.day, 1);
+assert.equal(memories.completed, 2);
+assert.equal(graduationMemories(final).seals.filter(s => s.passed).length, 4);
 assert.equal(dayLabel(91), "開業 1日目");
 assert.equal(await store.openClinic(), true);
 assert.equal(await store.openClinic(), false);

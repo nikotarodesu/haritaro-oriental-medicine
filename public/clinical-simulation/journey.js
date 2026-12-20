@@ -1,9 +1,10 @@
-import { jsx, useState, useQueryClient, store, Portrait, Director, clinicImage, playSelect, playBell, storyFor, days } from "./engine.js";
+import { jsx, useState, useQueryClient, store, Portrait, clinicImage, playSelect, playBell, storyFor, days } from "./engine.js";
 import { chapters, finalDay, dayLabel, eventFor, eventOptions, people } from "./campaign.mjs";
 import { chief, patientName, replayFor, resultLabel, summaryFor, visitCase } from "./visits.js";
 import { profiles } from "./patterns.mjs";
 import { singleRounds, doubleRounds } from "./rounds.mjs";
 import { upgrades } from "./career.mjs";
+import { GraduationRecord } from "./milestones.js";
 
 const el = (tag, className, ...children) => jsx(tag, { className, children });
 const button = (label, onClick, className = "secondary") => jsx("button", { type: "button", onClick, className, children: label });
@@ -119,21 +120,6 @@ export function Morning({ patient, story, onStart, onBack }) {
         story.career.run > 1 && el("small", "", story.career.run, "周目　難度アップ"))));
 }
 
-export function Opening({ story, onOpen }) {
-  const stats = summaryFor(story);
-  const payday = story.calendar.pendingPayday;
-  return el("main", "opening",
-    el("div", "diploma",
-      el("div", "laurels", "◆　修業修了　◆"),
-      jsx(Director, { mood: "smile", bust: true, className: "mentor" }),
-      el("h2", "", "暖簾を分ける日"),
-      el("p", "", "「初めて白衣を着た朝を覚えとるか。明日からは、お前が自分の院の院長だ」"),
-      el("dl", "", ...[["修業", stats.completed + "日"], ["患者", stats.patients + "人"], ["クリア", stats.cleared + "日"], ["試験", story.career.trials.length + " / 4"]]
-        .map(([label, value]) => el("div", "", el("dt", "", label), el("dd", "", value)))),
-      el("h3", "", "田中鍼灸院"),
-      el("p", "", "カルテも道具も、新しい院へ。明日からは診察の収入で設備を整えよう。毎週の腕試しと再来院が、期限なく続きます。"),
-      button(payday ? "最後の給料を受け取る" : "独立開業する　→", () => { playBell(); onOpen(); }, "primary")));
-}
 
 // Use real case material without future story dialogue or fictitious history.
 export function trainingCase(focus, story) {
@@ -223,6 +209,7 @@ export function Business({ story, player }) {
             el("strong", "", owned ? "設置済" : money(item.cost) + "で設置"),
           ] }, item.id);
       })),
+    el("details", "", el("summary", "", "修業90日間の記録を見る"), jsx(GraduationRecord, { story })),
     el("details", "", el("summary", "", "物語をもう一度"),
       el("p", "", "今の経過カルテと連続記録をリセットし、難度を上げて1日目に戻ります。経験値・スキル・所持金・道具・設備・自己ベストは残ります。"),
       confirm ? el("div", "", button("やめる", () => setConfirm(false)),

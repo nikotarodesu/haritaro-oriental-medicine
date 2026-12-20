@@ -106,18 +106,73 @@
 .morning-start { text-align: center; margin-top: .85rem; padding-bottom: 1rem; }
 .morning-start > div { justify-content: space-evenly; margin-bottom: .6rem; font: 700 .9rem var(--heading); }
 .morning-start small { display: block; margin-top: .6rem; color: var(--dim); }
-.opening { border-radius: 14px; text-align: center; }
+.opening { min-height: 100dvh; display: grid; place-items: center; text-align: center; }
 .diploma {
-  max-width: 38rem; margin: auto; padding: clamp(1rem,4vw,2rem); box-shadow: var(--frame); border-radius: 12px;
-  border: 1px solid var(--sun); background: radial-gradient(ellipse at top,#76533270,#142535df 65%);
+  width: min(100%, 35rem); min-width: 0; padding: clamp(.8rem,3vw,1.4rem); box-shadow: var(--frame);
+  border: 3px double var(--sun); background: linear-gradient(#433037,#15283b 54%); border-radius: 12px;
 }
-.mentor { height: 8.8rem; margin: .85rem auto 0; filter: drop-shadow(0 0 12px #f9cd7f44); }
-.laurels { font: 700 1rem var(--heading); color: var(--sun); letter-spacing: .15em; }
-.diploma h2, .diploma h3 { font: 700 clamp(1.4rem,5vw,2.1rem) var(--font-mincho); color: var(--glint); margin-bottom: .75rem; }
-.diploma p { margin-bottom: 1rem; line-height: 1.8; text-wrap: balance; }
-.diploma dl { display: grid; grid-template-columns: repeat(4,1fr); background: #102236a6; border-block: 1px solid #ffe2a452; padding-block: .75rem; margin-bottom: 1.15rem; }
-.diploma dt { font-size: .78rem; color: var(--dim); }
-.diploma dd { font: 700 1.1rem var(--font-game); color: var(--glint); }
+.dawn .diploma { background: linear-gradient(#285460,#15283b 54%); }
+.doorway {
+  isolation: isolate; position: relative; overflow: hidden; height: clamp(8rem,24vh,13rem);
+  display: grid; align-items: center; border-block: 1px solid var(--sun); background: #23152c;
+}
+.doorway > img { position: absolute; z-index: -2; width: 100%; height: 100%; object-fit: cover; }
+.doorway::before { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg,#200f21ee,#401824ac 53%,#fa823524); z-index: -1; }
+.dawn .doorway::before { background: linear-gradient(90deg,#0c283afb,#173850a8 55%,#fff6b655); }
+.doorway .mentor, .new-chief { position: absolute; bottom: 0; right: 1%; height: 94%; width: 36%; }
+.new-chief svg { height: 155%; width: 100%; }
+.inscription { width: 64%; position: relative; color: #ffeaba; text-shadow: 0 2px 4px #191022; letter-spacing: .12em; }
+.inscription h2 { font: 800 clamp(1.5rem,6.9vw,2.7rem) var(--font-mincho); margin-top: .3rem; }
+.recipient { font: 700 1.35rem var(--font-mincho); margin-top: .8rem; overflow-wrap: anywhere; }
+.standing, .first-booking strong { color: var(--sun); }
+.diploma p { margin: .8rem auto; line-height: 1.7; text-wrap: pretty; max-width: 27em; }
+.farewell { font-family: var(--font-mincho); }
+.first-booking { border-top: 1px solid #ffe2a452; padding-top: .8rem; font-size: .92rem; }
+.first-booking summary { cursor: pointer; padding: .6rem; color: var(--accent); }
+.diploma .primary { margin-top: 1rem; width: 100%; }
+.last-pay:has(> button) main { min-height: calc(100dvh - 5rem); }
+.last-pay > button { display: block; width: min(34rem, 100% - 2rem); margin: 0 auto 1rem; }
+.record-book { text-align: center; }
+.record-book dl, .seal-row { display: grid; grid-template-columns: repeat(4,1fr); padding-block: .6rem; }
+.record-book dl { background: #102236a6; border-block: 1px solid #ffe2a452; }
+.record-book dt, .seal-row small { font-size: .78rem; color: var(--dim); }
+.record-book dd { font: 700 1.1rem var(--font-game); color: var(--glint); }
+.seal-row small { display: block; margin-bottom: .32rem; }
+.red-seal, .unsealed {
+  display: inline-grid; place-items: center; width: 2.7em; aspect-ratio: 1; flex: none; border-radius: 12%;
+  font: 900 1rem var(--font-mincho); border: 3px double currentColor;
+}
+.red-seal { color: #fff4d2; background: #ad3424; transform: rotate(-9deg); box-shadow: 0 2px 7px #12091945; }
+.unsealed { color: #a9b6bf; border-style: dotted; border-width: 1px; }
+.best-visit { font-size: .84rem; color: var(--glint); }
+.trial-award {
+  display: flex; align-items: center; gap: .8rem; padding: .75rem; margin: .7rem 0;
+  border: 3px double #bd8843; background: linear-gradient(110deg,#ffe3a6,#fff6dd,#f8dda0);
+  color: #48281b; font: 700 .98rem/1.5 var(--font-mincho); text-align: left;
+}
+.trial-award p { font-size: .9rem; margin-top: .2rem; }
+.trial-award .red-seal { font-size: 1.18rem; }
+@media (prefers-reduced-motion: no-preference) {
+  .red-seal { animation: stamp-in .36s .14s both; }
+  .seal-row > :nth-child(2) b { animation-delay: .32s; }
+  .seal-row > :nth-child(3) b { animation-delay: .5s; }
+  .seal-row > :nth-child(4) b { animation-delay: .68s; }
+  .inscription, .chapter .inauguration { animation: gold-rise .8s both; }
+  .dawn .doorway::after {
+    content: ""; position: absolute; inset: 0; pointer-events: none;
+    background: repeating-linear-gradient(90deg,#163c57,#1b4867 24%,#dfbf76 24.5%,#14283a 25%);
+    border-block: 5px double #f6d98d; animation: lift-noren .78s cubic-bezier(.55,0,.18,1) both;
+  }
+}
+@keyframes stamp-in {
+  from { opacity: 0; transform: scale(1.85) rotate(-22deg); }
+  65% { opacity: 1; transform: scale(.9) rotate(-8deg); }
+}
+@keyframes gold-rise {
+  from { opacity: 0; transform: translateY(.65rem); }
+  65% { text-shadow: 0 0 14px #ffdc8b; }
+}
+@keyframes lift-noren { to { transform: translateY(-102%); } }
 @media (max-width: 24rem) {
   .week-path small { font-size: .66rem; }
   .roadmap { padding-inline: .65rem; }

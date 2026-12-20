@@ -15,7 +15,7 @@ const el = (tag, className, ...children) => jsx(tag, { className, children });
 const button = (label, onClick, className = "secondary") =>
   jsx("button", { type: "button", className, onClick, children: label });
 
-function Today({ story, patient, day, navigate, start, nextDay }) {
+function Today({ story, patient, day, navigate, start, nextDay, justOpened }) {
   const first = !story.tutorialDone;
   const evening = story.pendingEvening;
   const payday = story.calendar.pendingPayday && !evening;
@@ -38,7 +38,7 @@ function Today({ story, patient, day, navigate, start, nextDay }) {
       first || !patient ? jsx(Director, { mood: "smile", bust: true, className: "scene-character" })
         : jsx(Portrait, { figure: patient.figure, tone: patient.face, sex: patient.sex, bust: true, still: true, className: "scene-character" }),
       el("div", "chapter",
-        el("span", "", first ? "チュートリアル" : day.independent ? "独立開業　" + (day.day - finalDay) + "日目" : day.chapter + "　" + dayLabel(day.day),
+        el("span", justOpened ? "inauguration" : "", justOpened ? "✦ 祝　田中鍼灸院 開業 ✦" : first ? "チュートリアル" : day.independent ? "独立開業　" + (day.day - finalDay) + "日目" : day.chapter + "　" + dayLabel(day.day),
           !first && day.companion && "　◆ 複合"),
         el("h2", "", title))),
     el("div", "invitation",

@@ -5,11 +5,12 @@ import {
 } from "./engine.js";
 import { Consultation } from "./consultation.js";
 import { Lobby } from "./lobby.js";
-import { readMusic, saveMusic } from "./music.js";
+import { readMusic, saveMusic, playReward } from "./music.js";
 import { readPlayerName, savePlayerName } from "./player-name.mjs";
 import { encounterFor } from "./progress.mjs";
 import { visitCase } from "./visits.js";
-import { Morning, Opening } from "./journey.js";
+import { Morning } from "./journey.js";
+import { Opening } from "./milestones.js";
 import { finalDay } from "./campaign.mjs";
 import { Academy, BasicSkills } from "./academy.js";
 import { trainingFor, prepare } from "./mastery.mjs";
@@ -19,13 +20,19 @@ const queries = new QueryClient();
 const refresh = key => queries.invalidateQueries({ queryKey: [key] });
 
 // Collecting a pay slip advances the calendar while the slip is still on screen.
-function PaySlip({ calendar, ...actions }) {
+function PaySlip({ calendar, last, ...actions }) {
   const [issued] = useState(calendar);
-  return jsx(Salary, { month: issued.month, monthResults: issued.monthResults, ...actions });
+  const slip = jsx(Salary, { month: issued.month, monthResults: issued.monthResults, ...actions });
+  if (!last) return slip;
+  return jsx("div", { className: "last-pay", children: [slip,
+    !calendar.pendingPayday && jsx("button", { type: "button", className: "primary",
+      onClick: actions.onBack, children: "独立開業の朝へ　→" }),
+  ] });
 }
 
 function Game() {
   const [screen, navigate] = useState("home");
+  const [justOpened, setJustOpened] = useState(false);
   const [attempt, setAttempt] = useState(0);
   const [session, setSession] = useState(null);
   const [muted, changeSound] = useState(readMute);
@@ -36,10 +43,16 @@ function Game() {
   const { data: player } = useQuery({ queryKey: ["player"], queryFn: () => store.getPlayer({}) });
   const { data: story } = useQuery({ queryKey: ["story"], queryFn: () => store.getStory({}) });
 
+  const displayScreen = screen === "home" && story?.currentDay > finalDay && !story.career.opened ? "graduation" : screen;
   useEffect(() => {
-    clinic.dataset.screen = screen;
+    clinic.dataset.screen = displayScreen;
     window.scrollTo(0, 0);
-  }, [screen, attempt]);
+  }, [displayScreen, attempt]);
+  useEffect(() => {
+    if (!justOpened || !story.career.opened) return;
+    const timer = setTimeout(() => setJustOpened(false), 2600);
+    return () => clearTimeout(timer);
+  }, [justOpened, story]);
 
   if (!player || !story || !progress) return jsx("p", { className: "loading", children: "診察室を準備しています…" });
   const options = {
@@ -112,7 +125,7 @@ function Game() {
     story, patient, onStart: prep => start("story", prep), onBack: home,
   });
   if (screen === "salary") return jsx(PaySlip, {
-    calendar: story.calendar,
+    calendar: story.calendar, last: story.currentDay > finalDay && !story.career.opened,
     onClaimed: () => navigate("shop"), onBack: home,
   });
   if (screen === "shop") return jsx(Shop, { wallet: player.wallet, items: player.items, onClose: home });
@@ -120,14 +133,18 @@ function Game() {
   if (screen === "academy") return jsx(Academy, { player, level, onClose: home });
   if (screen === "book") return jsx(Encyclopedia, { player, progress, onClose: home });
   if (day.day > finalDay && !story.career.opened) return jsx(Opening, {
-    story, onOpen: async () => {
+    story, playerName, level, school: training.school?.name, patient, onOpen: async () => {
       if (story.calendar.pendingPayday) return navigate("salary");
-      await store.openClinic();
+      if (await store.openClinic()) {
+        setJustOpened(true);
+        playReward("opening");
+        vibrate(40);
+      }
       await refresh("story");
     },
   });
   return jsx(Lobby, {
-    ...options, progress, player, story, day, patient, level, navigate, start, nextDay, playerName,
+    ...options, progress, player, story, day, patient, level, navigate, start, nextDay, playerName, justOpened,
     onSavePlayerName(value) {
       const saved = savePlayerName(value);
       changePlayerName(saved.name);

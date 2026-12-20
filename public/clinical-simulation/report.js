@@ -5,6 +5,7 @@ import { labelFor } from "./reasoning.mjs";
 import { isTemporary } from "./progress.mjs";
 import { scoreAward, Stardust } from "./rewards.js";
 import { playReward } from "./music.js";
+import { passedTrial, TrialAward } from "./milestones.js";
 
 const el = (tag, className, ...children) => jsx(tag, { className, children });
 const button = (label, onClick, className = "secondary") =>
@@ -123,13 +124,15 @@ function FinalReport(props) {
   } = props;
   const playedRef = useRef(false);
   const award = scoreAward(props);
+  const passed = passedTrial(props);
   useEffect(() => {
     if (playedRef.current) return;
     playedRef.current = true;
-    if (award) playReward(award);
+    if (passed) playReward("trial");
+    else if (award) playReward(award);
     else playResult();
     vibrate(award === "perfect" ? 45 : 30);
-  }, [award]);
+  }, [award, passed]);
   const incomplete = interrupted || gaveUp;
   const visit = caseDef.visit;
   const ending = storyResult && (visit.independent && storyResult === "interrupted"
@@ -160,10 +163,10 @@ function FinalReport(props) {
         !incomplete && el("p", "score", award && jsx(Stardust, { wide: award === "perfect" }),
           total, el("small", "", " / 100点"))),
       award && el("p", "score-ribbon", award === "perfect" ? "✦　満点達成　✦" : "✦　名医の腕前　✦"),
-      ending && el("p", "outcome", el("strong", "", ending.title), "　", ending.line),
+      passed ? jsx(TrialAward, { visit }) : ending && el("p", "outcome", el("strong", "", ending.title), "　", ending.line),
       storyResult && el("div", "visit-earnings",
-        el("p", "", xp?.mission ? "★ 達成　" : "◇ 目標　", visit.mission.label,
-          xp?.mission ? "　＋" + xp.mission + " XP" : "　未達成"),
+        el("p", "", props.mission ? "★ 達成　" : "◇ 目標　", visit.mission.label,
+          props.mission ? "　＋" + visit.mission.bonus + " XP" : "　未達成"),
         visit.previous && el("p", "", "前回 ", resultLabel(visit.previous), "　", visit.comparison.concern, " → 今回 ", visit.subject),
         caseDef.feel?.prompt && feelResult?.best && el("p", "", "次回のカルテに記録　", caseDef.memoTopic),
         timePassage?.nextDay && el("p", "", "次回予約　", dayLabel(timePassage.nextDay),
