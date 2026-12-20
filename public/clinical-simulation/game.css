@@ -158,6 +158,68 @@ body:has(.game-modal[open], .fixed[role=dialog]) { overflow: hidden; }
   .cut-title { font-size: clamp(1.65rem, 7.6vw, 2.75rem); }
 }
 
+/* A discovery belongs to the current action. It never takes focus or a tap. */
+.insight-anchor { position: relative; }
+.discovery {
+  display: inline-flex; gap: .55em; align-items: center; white-space: nowrap;
+  padding: .25em .8em; border-radius: 2em; border: 1px solid currentColor;
+  font: 700 .92rem/1.45 var(--heading); color: #a2ffec; background: #103743;
+  box-shadow: 0 2px 6px #00142299, 0 0 14px #5be2ce44; pointer-events: none;
+}
+.discovery.reached { background: #493218; color: #ffe19a; box-shadow: 0 0 16px #ffce6866; }
+.discovery b { font-family: var(--font-game); color: white; }
+.discovery i { font-style: normal; text-shadow: 0 0 .55em currentColor; }
+.insight-anchor .discovery {
+  position: absolute; top: 50%; left: 50%; translate: -50% -50%; z-index: 3;
+  font-size: clamp(.76rem,3.4vw,.9rem);
+}
+@media (max-width: 44rem) {
+  .insight-anchor .discovery { left: 0; translate: 0 -50%; padding-inline: .6em; gap: .35em; }
+  .insight-anchor:has(.discovery) > div[role=status] > span:not(:last-child) { visibility: hidden; }
+}
+.cut-scene.cut-correct { background: radial-gradient(ellipse at center, #396e75, #11283f 78%); }
+.cut-scene.paired-hit { background: radial-gradient(ellipse at 38% 40%,#805e30,transparent 60%),radial-gradient(ellipse at 73% 55%,#356675,#101e35 74%); }
+.cut-correct .cut-copy { min-width: 0; }
+.paired-hit .cut-title { font-size: clamp(1.22rem,6vw,2.9rem); }
+.pattern-seals { display: flex; align-items: center; justify-content: center; gap: .45rem; margin-block: .35rem; }
+.pattern-seal {
+  --edge: #ffda86; --wash: #755426;
+  position: relative; display: grid; place-items: center; gap: .15rem; overflow: hidden;
+  min-width: clamp(6.4rem,31vw,10rem); padding: .45rem .55rem .6rem;
+  border: 1px solid var(--edge); border-radius: .65rem;
+  color: var(--edge); background: linear-gradient(150deg,var(--wash),#142436 78%);
+  box-shadow: inset 0 0 0 3px #0a182992,0 4px 0 #07182b,0 0 16px #ffdb8d33;
+}
+.second-seal { --edge: #98f5e6; --wash: #236462; }
+.pattern-seal small { font: 700 .85rem var(--heading); letter-spacing: .2em; }
+.pattern-seal b { font: 700 clamp(1.15rem,5.3vw,1.85rem)/1.3 var(--font-mincho); color: #fff; white-space: nowrap; }
+.seal-link { font: 1.7rem/1 serif; color: #fff3be; text-shadow: 0 0 .5em #ffcf6d; }
+@media (prefers-reduced-motion: no-preference) {
+  .discovery { animation: clue-rise .23s ease-out both; }
+  .insight-anchor .discovery { animation: clue-rise .22s ease-out both, clue-leave .2s 1s forwards; }
+  .discovery i { animation: insight-star .38s ease-out both; }
+  .pattern-seal { animation: seal-lock .28s .06s cubic-bezier(.19,.85,.39,1.32) both; }
+  .second-seal { animation-delay: .17s; }
+  .pattern-seal::after {
+    content: ""; position: absolute; inset: 0;
+    background: linear-gradient(115deg,transparent 28%,#fff9,transparent 68%);
+    animation: insight-shine .38s .33s ease-out both;
+  }
+  .seal-link { animation: insight-star .32s .31s ease-out both; }
+  @keyframes seal-lock { from { opacity: 0; transform: translateY(.5rem) scale(.72); } }
+  @keyframes insight-shine { from { translate: -110% 0; } to { translate: 110% 0; } }
+  @keyframes insight-star { from { opacity: 0; rotate: -90deg; scale: .2; } 60% { scale: 1.45; } }
+  @keyframes clue-rise { from { opacity: 0; scale: .78; } 70% { scale: 1.08; } }
+  @keyframes clue-leave { to { opacity: 0; transform: translateY(-.35rem); } }
+}
+@media (max-height: 36rem) {
+  .cut-correct .cut-face { display: none; }
+  .cut-correct .cut-strip { padding: .65rem; }
+  .cut-correct .cut-copy { gap: .25rem; }
+  .cut-correct .cut-title { font-size: 1.35rem; }
+  .cut-correct .cut-trigger { padding-block: .5rem; }
+}
+
 /* Exams share a single play area, with the illustration always next to its controls. */
 .exam-page {
   max-width: 66rem; margin: 0 auto; padding: clamp(.75rem, 2.5vw, 1.5rem); min-height: 100%;

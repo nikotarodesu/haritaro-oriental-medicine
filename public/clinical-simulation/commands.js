@@ -148,7 +148,8 @@ export function Candidates({ game }) {
     (game.caseDef.visit || game.tutorial) && el("details", "pattern-guide",
       el("summary", "", "証の手引き　候補を見比べる"),
       game.caseDef.patternOptions.map(name => el("p", "", el("b", "", name), profiles[name]?.contrast ?? basics[name]))),
-    el("p", "decisive-line", "決め手　", game.decisiveCount, " / ", game.required, "件",
+    el("p", "decisive-line", "決め手　", game.decisiveCount,
+      game.decisiveCount > game.required ? "件（目標" + game.required + "件）" : " / " + game.required + "件",
       game.decisiveCount >= game.required ? "　✓ 達成" : game.tutorial ? "　問診で「疲れの様子」を聞こう（不足時は上限25点）"
         : game.caseDef.strictDecisive ? "　不足すると再挑戦。カルテも確認！" : "　不足時は証立て上限25点"));
 }

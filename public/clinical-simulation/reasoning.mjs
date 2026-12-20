@@ -29,3 +29,13 @@ export function coversBoth(clues, main, other) {
 }
 
 export const labelFor = patient => patient.patternLabel ?? patient.correctPattern;
+
+// Use the same findings for both the score and the discovery cue.
+export function decisiveKeys(patient, collected, chart, followups) {
+  const eligible = patient.decisiveIds ?? patient.hiddenIds;
+  return [
+    ...collected.filter(c => !c.locked && c.relevance === "key" && eligible.includes(c.id)).map(c => c.id),
+    ...chart.map(c => "chart:" + c.id),
+    ...followups.filter(c => c.relevance === "key").map(c => c.id),
+  ];
+}

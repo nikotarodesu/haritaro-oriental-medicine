@@ -3,7 +3,8 @@ import { useQueryClient, useEffect, useState, useRef, messageId, maxSpirit, skil
 import { MusicSwitch, useMusic } from "./music.js";
 import { Interview, FollowupChance, Candidates, Evidence } from "./commands.js";
 import { PointMap, PointPlan, MethodPicker, TreatmentShow, Adjustment, changeOrder, pageForPoint } from "./treatment.js";
-import { CutIn, Intro } from "./interlude.js";
+import { CutIn, Intro, Discovery, useDiscovery } from "./interlude.js";
+import { playInsight } from "./music.js";
 import { Pulse, Tongue, Abdomen, Inspection, ExamIcon } from "./exams.js";
 import { Report } from "./report.js";
 import { Dialogue } from "./dialogue.js";
@@ -11,7 +12,7 @@ import { metObjective } from "./visits.js";
 import { dayLabel } from "./campaign.mjs";
 import { VisitHistory, Mission } from "./journey.js";
 import { sequenceBonus } from "./episodes.js";
-import { checkPair, coversBoth, labelFor, placeCard } from "./reasoning.mjs";
+import { checkPair, coversBoth, decisiveKeys, labelFor, placeCard } from "./reasoning.mjs";
 import { Academy } from "./academy.js";
 import { trainingFor, prepare, technique } from "./mastery.mjs";
 import { ConfirmPlan } from "./treatment.js";
@@ -234,8 +235,10 @@ function useConsultation({
   const missing = caseDef.questions.find(c => c.relevance === "key" && !answers.some(k => k.id === c.id && !k.locked)) ?? caseDef.exams.find(c => c.relevance === "key" && !findings.some(k => k.id === c.id && !k.locked)) ?? null;
   const collected = [...answers, ...findings];
   const hiddenCount = collected.filter(c => caseDef.hiddenIds.includes(c.id) && !c.locked).length + chartClues.length;
-  const decisiveCount = collected.filter(c => c.relevance === "key" && (caseDef.decisiveIds ?? caseDef.hiddenIds).includes(c.id) && !c.locked).length + chartClues.length + followupClues.filter(c => c.relevance === "key").length;
+  const keys = decisiveKeys(caseDef, collected, chartClues, followupClues);
+  const decisiveCount = keys.length;
   const required = caseDef.decisiveNeed ?? 3;
+  const discovery = useDiscovery(keys, required, cutIn, phase);
   const shortage = decisiveCount < required;
   const missingSkills = (() => {
     const c = [];
@@ -832,8 +835,9 @@ function useConsultation({
       if (!linked) k = Math.min(k, 30);
       setPatternScore(k);
       setAccepted(candidate);
-      playCorrect();
-      vibrate(30);
+      if (pair) playInsight("pair");
+      else playCorrect();
+      vibrate(pair ? 42 : 30);
       setShake({
         id: messageId(),
         size: "sm"
@@ -841,7 +845,7 @@ function useConsultation({
       patientSays(`「${caseDef.patternRightLine}」`);
       animate("bounce");
       const _ = shortage ? "決め手が不足（証立て上限25点）" : !linked ? "片方の根拠が不足（証立て上限30点）" : strength < 0.99 ? "補助の所見も含まれていました。" : "根拠も完璧！";
-      showCutIn("correct", pair ? "二つの証を見抜いた！" : "見抜いた！", "「" + labelFor(caseDef) + "」　" + _, () => notify({
+      showCutIn("correct", pair ? "二つの証を見抜いた！" : "見抜いた！", _, () => notify({
         key: messageId(),
         kind: "useful",
         text: _
@@ -1017,7 +1021,7 @@ function useConsultation({
   };
   return {
     phase, celebration, player, afterLevel, caseDef, wrong, clues, evidence, reviewPlan, setReviewPlan, techniqueResult,
-    decisiveCount, chosen, methods, answers, findings, patternScore, pointsScore,
+    decisiveCount, discovery, chosen, methods, answers, findings, patternScore, pointsScore,
     bedBonus, needleBoost, moxaBoost, total, shortage, hearts, heartBonus, losses,
     interrupted, xp, repDelta, gaveUp, missingSkills, found, required, save, order,
     adjustment, feelBonus, skippedAdjustment, hypothesis, hypothesisBonus, confirmation,
@@ -1137,6 +1141,7 @@ export function Consultation(props) {
     "data-phase": game.phase,
     children: [game.cutIn && jsx(CutIn, {
       cutin: game.cutIn,
+      discovery: game.discovery?.cutId === game.cutIn.id ? game.discovery : null,
       caseDef: game.caseDef,
       onDone: game.skipCutIn
     }, game.cutIn.id), game.phase === "intro" && jsx(Intro, {
@@ -1241,12 +1246,13 @@ export function Consultation(props) {
           caption: "振動"
         })]
       }), jsxs("div", {
-        className: "mt-1.5 flex items-center gap-2",
+        className: "mt-1.5 flex items-center gap-2 insight-anchor",
         children: [jsx(Spirit, {
           spirit: game.spirit,
           max: game.spiritLimit,
           flashKey: game.flashing ? game.flashKey : 0
-        }), game.cost && jsxs("span", {
+        }), game.discovery && !game.discovery.modal && !game.cutIn && jsx(Discovery, { cue: game.discovery }, game.discovery.key),
+        game.cost && jsxs("span", {
           className: "clue-pop shrink-0 rounded-full bg-[rgba(224,138,99,0.16)] px-2 py-0.5 text-[11px] font-bold whitespace-nowrap text-[var(--vermillion)]",
           role: "status",
           "aria-label": `精神力 ${game.cost.amount} 消費（${game.cost.label}）`,

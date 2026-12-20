@@ -19,7 +19,7 @@ import { singleRounds, doubleRounds } from "../public/clinical-simulation/rounds
 import { profiles } from "../public/clinical-simulation/patterns.mjs";
 import { trainingCase } from "../public/clinical-simulation/journey.js";
 import { sequenceBonus } from "../public/clinical-simulation/episodes.js";
-import { checkPair, placeCard, coversBoth, labelFor } from "../public/clinical-simulation/reasoning.mjs";
+import { checkPair, placeCard, coversBoth, labelFor, decisiveKeys } from "../public/clinical-simulation/reasoning.mjs";
 import "../public/clinical-simulation/consultation.js";
 import "../public/clinical-simulation/lobby.js";
 
@@ -41,6 +41,12 @@ assert.ok(firstLesson.decisiveIds.includes(firstLesson.questions[0].id));
 assert.equal(firstLesson.points.filter(p => p.effectiveness === 3 && unlocked(p.name, 1)).length, 3);
 
 const plan = ["足三里", "気海", "脾兪"];
+const clue = id => ({ id, relevance: "key" });
+assert.deepEqual(decisiveKeys({ hiddenIds: ["a"], decisiveIds: ["b","c","d"] },
+  [clue("a"), clue("b"), { ...clue("c"), locked: true }, { id: "d", relevance: "low" }],
+  [{ id: "memo" }], [clue("press:a"), { id: "press:b", relevance: "useful" }]),
+  ["b", "chart:memo", "press:a"]);
+assert.deepEqual(decisiveKeys({ hiddenIds: ["a"] }, [clue("a")], [], []), ["a"]);
 for (const count of [3, 4, 5]) {
   const duration = (art, reduced = false) => Array.from({ length: count }, (_, i) =>
     beatDuration(i, count, art, reduced)).reduce((sum, ms) => sum + ms, 220);

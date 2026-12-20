@@ -1,4 +1,5 @@
 import { jsx, useEffect, useRef, useState, Portrait, Director, director } from "./engine.js";
+import { playInsight } from "./music.js";
 
 const el = (tag, className, ...children) => jsx(tag, { className, children });
 
@@ -24,7 +25,43 @@ export function Modal({ label, className, onCancel, children }) {
 
 const banners = { hidden: "新しい手がかり", wrong: "ピンチ", correct: "証立て成功", arrival: "患者さんが来院", complete: "患者さんの反応" };
 
-export function CutIn({ caseDef, cutin, onDone }) {
+export function useDiscovery(keys, required, cutin, phase) {
+  const [history, setHistory] = useState(() => ({ seen: new Set(), cue: null }));
+  const fresh = keys.filter(key => !history.seen.has(key));
+  if (fresh.length) {
+    const ready = keys.length >= required && !history.reached;
+    setHistory({ seen: new Set([...history.seen, ...fresh]), reached: history.reached || ready, cue: {
+      key: fresh[0], phase, count: keys.length, required, ready,
+      modal: !!cutin, cutId: cutin?.id,
+    } });
+  }
+  const cue = history.cue;
+  useEffect(() => {
+    if (!cue || cue.modal) return;
+    playInsight(cue.ready ? "ready" : "found");
+    const timer = setTimeout(() => setHistory(prev => ({ ...prev, cue: null })), 1200);
+    return () => clearTimeout(timer);
+  }, [cue]);
+  return cue?.phase === phase && keys.includes(cue.key) ? cue : null;
+}
+
+export function Discovery({ cue }) {
+  const extra = cue.count > cue.required;
+  return jsx("span", { className: "discovery" + (cue.ready ? " reached" : ""), role: "status",
+    children: [el("i", "", "◆"), cue.ready ? "決め手達成" : extra ? "決め手追加" : "決め手発見",
+      el("b", "", extra ? "計" + cue.count + "件" : cue.count + " / " + cue.required)] });
+}
+
+function PatternSeals({ patient }) {
+  const seal = (label, name, side) => el("span", "pattern-seal " + side,
+    el("small", "", label), el("b", "", name));
+  return el("span", "pattern-seals",
+    seal(patient.companion ? "主証" : "証", patient.correctPattern, "lead-seal"),
+    patient.companion && el("i", "seal-link", "✦"),
+    patient.companion && seal("兼証", patient.companion, "second-seal"));
+}
+
+export function CutIn({ caseDef, cutin, onDone, discovery }) {
   const { kind, title, sub } = cutin;
   const [closing, setClosing] = useState(false);
   const dismiss = () => setClosing(true);
@@ -36,8 +73,10 @@ export function CutIn({ caseDef, cutin, onDone }) {
     return () => clearTimeout(timer);
   }, [closing]);
   const mood = cutin.mood ?? (kind === "correct" ? "joy" : kind === "wrong" ? "anxiety" : "neutral");
+  const correct = kind === "correct";
+  const paired = correct && !!caseDef.companion;
   return jsx(Modal, {
-    label: banners[kind], className: "cut-scene cut-" + kind + (closing ? " closing" : ""), onCancel: dismiss,
+    label: banners[kind], className: "cut-scene cut-" + kind + (paired ? " paired-hit" : "") + (closing ? " closing" : ""), onCancel: dismiss,
     children: jsx("button", {
       type: "button", className: "cut-trigger",
       onClick: event => {
@@ -52,8 +91,9 @@ export function CutIn({ caseDef, cutin, onDone }) {
             figure: caseDef.figure, tone: caseDef.face, sex: caseDef.sex, mood, bust: true, still: true,
           })),
           el("span", "cut-copy",
-            el("span", "cut-label", banners[kind]),
+            discovery ? jsx(Discovery, { cue: discovery }) : el("span", "cut-label", banners[kind]),
             el("strong", "cut-title", title),
+            correct && jsx(PatternSeals, { patient: caseDef }),
             el("span", "cut-sub", sub))),
         el("span", "cut-next", "タップで進む　▶"),
       ],

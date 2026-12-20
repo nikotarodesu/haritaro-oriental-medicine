@@ -68,6 +68,17 @@ function voice(ctx, output, start, note, duration, volume, type = "sine", attack
   osc.stop(start + duration + .02);
 }
 
+export function playInsight(kind) {
+  const ctx = getAudioContext();
+  if (!ctx) return;
+  const now = ctx.currentTime;
+  // Two answering bells resolve together when the two cards meet.
+  const notes = kind === "pair" ? [[0, 64], [.08, 76], [.17, 67], [.24, 79], [.33, 60], [.33, 72], [.37, 84]]
+    : kind === "ready" ? [[0, 72], [.075, 76], [.15, 84]] : [[0, 72], [.075, 79]];
+  for (const [delay, pitch] of notes) voice(ctx, ctx.destination, now + delay, pitch,
+    kind === "pair" ? .64 : .33, pitch > 80 ? .026 : .049);
+}
+
 export function playPoint(method, index, school, last) {
   const ctx = getAudioContext();
   if (!ctx) return;
