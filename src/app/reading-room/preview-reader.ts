@@ -138,6 +138,37 @@ html.method-reader.caseMode body main,html.method-reader.caseMode #top,html.meth
 #studyHub .graph b{font-size:17px}
 @media(max-width:650px){#methodFlow{grid-template-columns:1fr 1fr;gap:7px}#methodFlow span{font-size:12px;gap:4px;line-height:1.5}#methodFlow strong{font-size:15px}.caseRow{grid-template-columns:28px 1fr;gap:7px}.caseRow span{width:27px;height:27px;font-size:14px}#studyIntro .caseStory{padding:14px}}
 }
+#beautyLab{width:min(750px,96vw);height:92dvh;max-height:96dvh;padding:0;margin:auto;background:#fbfaf5;color:#193e38;border:0;border-radius:18px;overscroll-behavior:contain;font:16px/1.8 system-ui,sans-serif}
+#beautyLab::backdrop{background:#0c2e2ad9}
+#beautyLab header{position:sticky;top:0;background:#1c4941;color:white;display:flex;justify-content:space-between;align-items:center;padding:9px 14px;z-index:1}
+#beautyLab .beautyWrap{padding:clamp(13px,4vw,32px)}
+#beautyLab button,#beautyLab label{font:600 14px/1.55 system-ui,sans-serif;padding:10px;border-radius:9px;color:#224d43;background:#fff;border:1px solid #bfcfc5;min-height:44px;margin:3px;cursor:pointer}
+#beautyLab button:disabled{opacity:.45;cursor:default}
+#beautyLab label{display:flex;align-items:center;gap:9px;margin:10px 0}
+#beautyLab input{width:20px;height:20px;flex:none;accent-color:#286554}
+#beautyLab .beautyMenu{display:grid;grid-template-columns:repeat(3,1fr);margin:10px 0 20px}
+#beautyLab .beautyMenu button{padding:5px}
+#beautyLab button[aria-pressed=true],#beautyLab button:hover{background:#215f52!important;color:white!important}
+#beautyLab header{width:100%;max-width:none;margin:0;box-sizing:border-box}
+#beautyLab small{color:#416659;letter-spacing:0;font-size:13px}
+#studyIntro #beautyEntry{background:#f4d8ae;color:#403018}
+#beautyLab .beautyHero,#beautyLab blockquote,#beautyReport{padding:18px;background:#e3eee6;border-radius:14px;margin:14px 0}
+#beautyLab h2{font:bold 24px/1.55 serif;margin:10px 0;color:#183f37}
+#beautyLab h3{font-size:18px;color:#235549;margin:18px 0 6px}
+#beautyLab summary{cursor:pointer;color:#20564b;font-weight:bold;padding:10px 0}
+#beautyLab details{border-bottom:1px solid #d3dcd1;padding:6px}
+#beautyLab svg{width:100%;height:auto;display:block;margin:12px auto;max-width:430px;background:none;font:13px system-ui;fill:#17392f}
+#beautyLab svg.face{max-width:195px}
+#beautyLab hr{margin:24px 0;border:0;border-top:1px solid #c4d4c8}
+@media print{
+body:has(#beautyLab[open])>*:not(#beautyLab),#beautyLab[open] header,#beautyLab[open] .beautyWrap>*:not(.beautyContent),#beautyLab[open] .beautyContent>*:not(#beautyReport){display:none!important}
+#beautyLab[open]{position:static!important;display:block!important;height:auto;max-height:none;overflow:visible;width:100%}
+#beautyLab[open]::backdrop{background:white}
+#beautyLab[open] .beautyContent{font-size:0}
+#beautyReport:not(.approved){display:none!important}
+#beautyReport{font-size:16px;print-color-adjust:exact}
+}
+
 @media print{#caseReturn{display:none!important}}
 
 @media print { #studyIntro,#methodDialog,#methodRail,#methodResume { display:none!important } }
@@ -824,6 +855,124 @@ export const readerScript = String.raw`
   ['症例演習','理論体系','全講義','数値とグラフ'].forEach((t,i)=>actions(id('studyTabs'),t,()=>choose([1,3,0,2][i])));
   choose(1);
   setup(); paintResume();
+  // Trial only. Fixed fictional visits, no patient input, persistence or network.
+  const beauty=document.createElement('dialog');
+  beauty.id='beautyLab';
+  beauty.setAttribute('aria-label','はり太郎 美容鍼メソッド');
+  document.body.append(beauty);
+  beauty.innerHTML='<header><strong>美容鍼メソッド</strong><button type="button">一覧に戻る ×</button></header><div class="beautyWrap"><small>SOLO 連携を想定した架空演習　／　試読 0.1</small><div class="beautyMenu"></div><div class="beautyContent"></div></div>';
+  const page=beauty.querySelector('.beautyContent'),tabs=beauty.querySelector('.beautyMenu');
+  const zones=['額','眉間','目周囲','頬','口周囲','顎・輪郭'];
+  const examples=[
+    {title:'会議で眉間が気になる',zone:1,side:'中央',wish:'オンライン会議で、眉間を気にせず相手の話を聞きたい。',seen:'安静時と眉を寄せた時で線の見え方が違う。',ask:'画面に自分が映らないときも気になりますか？',alt:'自分の映像を隠すと集中できた。表示条件と表情の影響を分ける。',goal:'会議で相手の話に集中できたか',scores:[8,6,5],after:4,voice:'今日は少し気にならない。',later:'前回より会議に集中できた。今回は自分の映像を隠した。',note:'表示条件が変わったため、次は同じ設定で聞く。',flag:'本人は変化を感じても、眉間の形が変わったとは判定できません。'},
+    {title:'撮影前に口元が気になる',zone:4,side:'両側',wish:'来週の撮影までにほうれい線を消したい。写真を残すのは嫌です。',seen:'口元を両側とも気にしている。形の比較は行わない。',ask:'撮影までにあざが残る可能性をどう感じますか？',alt:'撮影を最優先。今回は相談のみとし、再相談するかは撮影後に決める。',goal:'撮影で口元を気にせず話せたか',scores:[7,null,6],after:null,voice:'相談だけで安心した。',later:'撮影中は会話に集中できた。',note:'施術は行っていない。撮影後の希望を確認する。',flag:'施術のない期間にも気がかりは変わります。未測定をゼロに置き換えません。'},
+    {title:'夕方の輪郭が気になる',zone:5,side:'右',wish:'夕方、鏡を見ると右の輪郭ばかり気になってしまう。',seen:'本人が示すのは右の顎周囲。左右差の原因は未評価。',ask:'朝と夕方、照明と顔の向きが同じ時にも気になりますか？',alt:'来院直後と自宅では時刻も照明も異なる。本人の評価を同じ夕方にそろえる。',goal:'夕方に鏡を見た後、気持ちを切り替えられたか',scores:[6,5,7],after:3,voice:'今は気がかりが軽くなった。',later:'夕方には前より気になる日があった。',note:'継続をいったん保留し、新しい変化と負担を聞き直す。',flag:'直後と後日の評価が逆向きです。刺激を増やす根拠にはなりません。'}
+  ];
+  const lessons=['考え方','相談','部位評価','来院記録','経過','患者説明'];
+  const dates=['11/06','11/20','12/04'];
+  const states=examples.map(x=>({region:x.zone,side:x.side,checks:[],fields:[true,false,false],confirmed:false}));
+  let selected=0,stage=0;
+  const scale='本人の気がかり　0＝全く気にならない、10＝最も気になる';
+  const val=v=>v==null?'未測定':v+'点';
+  function trend(x){
+    return '<svg class="beautyGraph" role="img" aria-label="来院時の気がかり。'+x.scores.map(val).join('、')+'" viewBox="0 0 320 174">'+[0,5,10].map(n=>'<path stroke="#d4dfd6" d="M29 '+(128-n*10)+'h280"/><text x="3" y="'+(133-n*10)+'">'+n+'</text>').join('')+x.scores.map((v,j)=>{
+      const cx=74+94*j;
+      return '<g text-anchor="middle" transform="translate('+cx+' 0)">'+(v==null?'': '<rect width="36" x="-18" y="'+(128-v*10)+'" height="'+v*10+'" rx="4" fill="'+(j===2?'#206455':'#79a298')+'"/>')+'<text y="'+(v==null?90:119-v*10)+'">'+val(v)+'</text><text y="148">'+['初回','前回','今回'][j]+'</text><text y="166">'+dates[j]+'</text></g>';
+    }).join('')+'</svg>';
+  }
+  const face='<svg viewBox="0 0 200 206" class="face" role="img" aria-label="顔の評価範囲の模式図。刺鍼位置ではありません"><path d="M30 79Q25 7 100 7T170 79Q165 171 100 197Q35 171 30 79" fill="#f6ede0" stroke="#87694e" stroke-width="2"/>'+
+    ['M49 48Q100 2 151 48L145 57H55Z','M87 58H113L109 83H91Z','M44 69H84V95H44Z M116 69H156V95H116Z','M43 99H82V125H54Z M118 99H157L146 125H118Z','M69 128H131V157H69Z','M59 146Q100 184 141 146Q100 220 59 146'].map((d,j)=>'<path data-zone="'+j+'" fill="#dfd6c9" d="'+d+'"/>').join('')+
+    '<path d="M49 66Q66 59 84 66M116 66Q134 59 151 66M50 80Q66 87 81 80M119 80Q134 87 150 80M99 91L94 114L104 114M80 141Q100 147 120 141" fill="none" stroke="#624d3f" stroke-width="2"/></svg>';
+  function tick(parent,text,on,fn){
+    const label=document.createElement('label'),input=document.createElement('input');
+    input.type='checkbox';input.checked=!!on;input.onchange=()=>fn(input.checked);
+    label.append(input,text);parent.append(label);return input;
+  }
+  function openBeauty(n=0){if(!beauty.open)beauty.showModal();renderBeauty(n)}
+  function renderBeauty(n){
+    stage=n;
+    const x=examples[selected],s=states[selected],skip=selected===1;
+    [...tabs.children].forEach((b,i)=>b.setAttribute('aria-pressed',String(n===i)));
+    page.replaceChildren();
+    const add=html=>page.insertAdjacentHTML('beforeend',html);
+    const group=()=>{const el=document.createElement('div');page.append(el);return el};
+    const source=(num,anchor,title)=>{
+      actions(page,title+' ↗',()=>{beauty.close();id('go'+num).click();requestAnimationFrame(()=>id(anchor)?.scrollIntoView())});
+    };
+    if(!n){
+      add('<div class="beautyHero"><small>はり太郎の美容鍼　／　基礎</small><h2>鏡に映る顔と、<br>人と話すときの気持ち。</h2>形、表情、本人の気がかりを分けて聞く。変えたい場面を一つ選び、次の生活で確かめます。</div><p>わたから鍼灸院の30分枠を想定。美顔器・電気鍼を使わない構想です。実患者の入力や写真の保存はできません。施術手順は未承認のため収録していません。</p><h3>一人の相談を三つの角度から読む</h3>');
+      for(const [title,body] of [
+        ['形と表情を分ける','安静時にも見えるのか、眉を寄せた時にだけ目立つのか。同じ部位でも表情が違えば比較条件は変わる。顔の層や筋の働きは観察の手掛かり。見た目だけで原因や施術部位は決めない。'],
+        ['本人の言葉と見立てを分ける','「疲れて見える」は本人の表現。生活時間や体調を問診し、東洋医学の証を考えるときも、顔の一所見から決めず、根拠と未確認事項を分ける。'],
+        ['直後と生活を分ける','直後の感想はその場の記録。次回は同じ時間帯・表情・場面で聞き直す。形の評価、満足度、気がかりを一つの点数にまとめない。']
+      ])add('<details><summary>'+title+'</summary>'+body+'</details>');
+      add('<h3>架空の相談を選ぶ</h3>');
+      examples.forEach((e,i)=>actions(page,'0'+(i+1)+'　'+e.title+' →',()=>{selected=i;renderBeauty(1)}));
+      add('<h3>よくある質問</h3><details><summary>写真がなくても評価できる？</summary>会話への集中など本人の目標を追えます。形の変化を証明する資料にはなりません。</details><details><summary>一回で変わると言える？</summary>部位・回数・期間の違う研究から、個人の一回の結果は約束できません。</details>');
+      source(40,'s400','第40講　美容相談');source(47,'s472','第47講　撮影前の判断');
+    }else{
+      add('<small>架空例 0'+(selected+1)+'　／　2026年・同じ患者の来院記録</small><h2>'+x.title+'</h2>');
+      if(n===1){
+        add('<blockquote>「'+x.wish+'」</blockquote><h3>最初に聞く一問</h3><p>'+x.ask+'</p><details open><summary>返答から変わる方針</summary>'+x.alt+'</details><h3>本人と共有する目標</h3>'+x.goal+'<p>説明例　「希望する変化や期限を確認し、施術をしない案も一緒に考えます。小さな出血やあざの可能性もあります。写真は撮りません。」</p>');
+        const quiz=group();
+        quiz.innerHTML='<h3>この人にどう説明しますか？</h3>';
+        const response=group();response.setAttribute('role','status');
+        const [left,right,key,reason]=[
+          ['眉間の線が変われば会議にも集中できます','自分の映像を隠した場合も比べましょう',1,'気がかりと眉間の形は別の評価です。画面の設定を記録すると、会議での変化を解釈しやすくなります。'],
+          ['撮影後に改めて相談できます','来週までにあざは消えます',0,'予定を優先するなら見送りも選べます。写真を断っても、会話への集中という目標を本人の言葉で振り返れます。'],
+          ['直後の点数だけで継続を決めましょう','同じ時間帯の困りごとを聞き直しましょう',1,'照明や向きが違うと比較できません。新しい異常や体調変化があれば美容の判断を止め、必要な医療評価を優先します。']
+        ][selected];
+        [left,right].forEach((t,i)=>actions(quiz,t,()=>{response.textContent=(key===i?'この例で選ぶ理由　':'考え直すポイント　')+reason}));
+        source(47,'s473','写真を使わない評価');
+      }
+      if(n===2){
+        add('<p>「'+x.wish+'」</p>本人が気にする範囲を選びます。色は記録範囲だけを示します。'+face);
+        const map=group(),side=group(),output=group();
+        function mark(){
+          page.querySelectorAll('[data-zone]').forEach((e,i)=>e.setAttribute('fill',i===s.region?'#77b8a3':'#dfd6c9'));
+          [...map.children].forEach((el,i)=>el.setAttribute('aria-pressed',String(i===s.region)));
+          [...side.children].forEach(el=>el.setAttribute('aria-pressed',String(el.textContent===s.side)));
+          output.innerHTML='<p>選択　'+zones[s.region]+'・'+s.side+'</p><strong>カルテの記載例</strong>　'+zones[x.zone]+'・'+x.side+'　'+x.seen+'<p>左右は本人から見た側。図は左右を合わせた概略です。練習の選択は記載例を変更しません。</p>';
+        }
+        zones.forEach((z,i)=>actions(map,z,()=>{s.region=i;mark()}));
+        ['中央','右','左','両側'].forEach(z=>actions(side,z,()=>{s.side=z;mark()}));mark();
+      }
+      if(n===3){
+        add('<strong>今回 12/04　記載の確認練習</strong><p>提案と実施を分けます。チェックは記録を読んだ印です。施術の可否を判定する機能はありません。</p>');
+        const status=group();
+        const items=['主訴と所見　'+x.seen,'注意事項と同意　予定、体調変化、説明の理解、断れることを確認。'+(skip?'相談のみ希望。':'実施への同意ありという設定。'),'実施記録　'+(skip?'見送り。施術時間・鍼種・本数・手技・部位は該当なし。':'実施ありの架空例。時間・鍼種・本数・手技・部位は例示せず、院長が実施事実を記入する項目。'),'本人の声　「'+x.voice+'」','安全と対応　'+(skip?'施術なし。':'直後に新しい訴えなし。後日の状況は未確認。')+' 異常時は記録より安全確保と必要な医療対応を優先し、発生時刻・対応・連絡を残す。','次回方針　'+x.note];
+        const update=()=>status.textContent='確認した記載　'+s.checks.filter(Boolean).length+' / '+items.length;
+        items.forEach((t,k)=>tick(page,t,s.checks[k],v=>{s.checks[k]=v;update()}));update();
+        add('<p>来院枠と実施時間は別項目です。この演習は実カルテの確定・保存を行いません。</p>');
+      }
+      if(n===4){
+        add('<h3>初回・前回・今回の来院時</h3>'+scale+trend(x)+'<p>2026年、各来院時に本人が回答。低いほど気がかりが軽い。欠測は未測定のまま残します。</p><h3>今回の中での比較</h3>来院時 '+val(x.scores[2])+'　→　'+(skip?'施術なし・終了時未測定':'直後 '+val(x.after))+'<blockquote>'+x.later+'</blockquote><strong>どう読む？</strong><p>'+x.flag+'</p>'+x.note);
+      }
+      if(n===5){
+        add('説明に使う項目を選び、内容を確認します。院内のメモや安全確認の詳細は含みません。');
+        const opts=group(),report=group(),approve=group();
+        report.id='beautyReport';
+        const review=tick(approve,'院長役として選択内容を確認した',false,()=>refresh());
+        const print=actions(page,'印刷・PDF保存',()=>{if(!print.disabled)window.print()});
+        function refresh(){
+          const any=s.fields.some(Boolean);
+          report.classList.toggle('approved',any && review.checked);review.disabled=!any;print.disabled=!any||!review.checked;
+          report.innerHTML=any?'<small>架空デモ　／　2026年12月4日</small><h2>ご相談の振り返り</h2>'+(s.fields[0]?'<p>次に確かめたいこと　'+x.goal+'</p>':'')+(s.fields[1]?'<p>'+scale+'（各来院時・本人）</p>'+trend(x)+'未測定の日は数値がありません。変化の原因はこの図だけでは分かりません。':'')+(s.fields[2]?'<p>今回のお話　'+x.later+'</p>':''):'項目を選択してください。';
+        }
+        ['目標','来院時の経過','本人の振り返り'].forEach((t,k)=>tick(opts,t,s.fields[k],v=>{s.fields[k]=v;review.checked=false;refresh()}));refresh();
+      }
+    }
+    add('<hr>');
+    if(n)actions(page,'← 前へ',()=>renderBeauty(n-1));
+    actions(page,n===5?'別の相談を選ぶ':'次へ　'+lessons[n+1]+' →',()=>renderBeauty((n+1)%6));
+    beauty.scrollTop=0;
+  }
+  lessons.forEach((t,i)=>actions(tabs,t,()=>renderBeauty(i)));
+  beauty.querySelector('header button').onclick=()=>beauty.close();
+  const beautyEntry=actions(id('principles'),'美容鍼メソッドを学ぶ →',()=>openBeauty(stage));
+  beautyEntry.id='beautyEntry';id('principles').prepend(beautyEntry);
+  actions(id('studyTabs'),'美容鍼メソッド',()=>{priorClose();requestAnimationFrame(()=>openBeauty(stage))});
+
   enterCase(0,true);
 })();
 `;
