@@ -5,11 +5,11 @@ export default function MetaAnalysisFigure({ figure }: { figure: ResearchMetaFig
     <figure className="border-y border-frame py-4">
       <figcaption className="font-semibold text-ink">{figure.caption}</figcaption>
       <dl className="mt-3 divide-y divide-frame">
-        {figure.estimates.map(({ label, value, interval }) => (
+        {figure.estimates.map(({ label, value, interval, measure }) => (
           <div key={label} className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 py-2 text-sm">
             <dt>{label}</dt>
             <dd className="flex flex-wrap items-baseline gap-x-3 tabular-nums">
-              <span>標準化平均差 {value}</span>
+              <span>{measure ?? "標準化平均差"} {value}</span>
               <span className="text-muted">95%信頼区間 {interval}</span>
             </dd>
           </div>
