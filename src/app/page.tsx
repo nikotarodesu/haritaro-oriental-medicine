@@ -74,6 +74,28 @@ export default function HomePage() {
   return (
     <HomeEntryNavigation>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: collectionPageJsonLd("/", homeBrandHeading, PLATFORM_DESCRIPTION, "目的から探す", Object.values(SERIES)) }} />
+      <a
+        href="https://camp-fire.jp/projects/1005798/view"
+        target="_blank"
+        rel="noopener noreferrer"
+        style={{
+          display: "flex",
+          flexWrap: "wrap",
+          alignItems: "center",
+          justifyContent: "center",
+          gap: "0.35rem 0.9rem",
+          padding: "0.55rem 1rem",
+          backgroundColor: "#1f4d3a",
+          color: "#ffffff",
+          fontSize: "0.875rem",
+          lineHeight: 1.5,
+          textAlign: "center",
+          textDecoration: "none",
+        }}
+      >
+        <span>CAMPFIREで挑戦中｜一人院長のための電子カルテ「はり太郎SOLO」（2027/2/28まで）</span>
+        <span style={{ textDecoration: "underline", textUnderlineOffset: "0.2em", fontWeight: 700 }}>プロジェクトを見る</span>
+      </a>
       <div className="cover-spread">
         <div className="platform-container cover">
           <div className="cover-copy">
