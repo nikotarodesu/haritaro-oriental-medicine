@@ -1,4 +1,4 @@
-import { getPointSearchTopic, normalizeSearchText, prepareSearchItem, prepareSearchQuery, scoreSearchItem, searchMatchHint, type SearchableItem, type SearchItemType } from "./search";
+import { publicationIdentifier, getPointSearchTopic, normalizeSearchText, prepareSearchItem, prepareSearchQuery, scoreSearchItem, searchMatchHint, type SearchableItem, type SearchItemType } from "./search";
 
 import { normalizeSearchAliases } from "./searchAliases";
 import { getAtlasClassification } from "./atlasClassificationSearch";
@@ -41,12 +41,6 @@ const POINT_LOCATION_END = /\s*(?:の\s*)?(?:(?:(?:つぼ|経穴)\s*の\s*)?(?:�
 const POINT_COMPARISON_END = /\s*(?:の\s*)?(?:(?:場所|位置)\s*の\s*)?(?:違い|ちがい|比較|見分け方)\s*$/u;
 const POINT_SEPARATORS = /[\s・、,/]+/u;
 const MAX_COMPARISON_POINTS = 4;
-
-function publicationIdentifier(query: string) {
-  const pmid = /^(?:pmid\s*:?\s*|https?:\/\/pubmed\.ncbi\.nlm\.nih\.gov\/)(\d{1,9})\/?$/u.exec(query);
-  const doi = /^(?:doi\s*:?\s*|https?:\/\/(?:dx\.)?doi\.org\/)(10\.\d{4,9}\/\S+)$/u.exec(query);
-  return pmid?.[1] ?? doi?.[1];
-}
 
 function joinedPointCodes(term: string, pointCode: (name: string) => string | undefined, limit: number): string[] | null {
   const exact = pointCode(term);
@@ -134,6 +128,7 @@ export function rankPurposeSearchResults<T extends PurposeSearchItem>(
 ) {
   const { classification } = context;
   const pointLookup = classification || context.purpose === "research" ? undefined : pointLookupResult(indexes, context.query.normalized);
+  const cautionPoint = context.query.normalized.replace(/妊娠中?|妊婦|注意事項|注意点?|禁忌|強く押す|押し方/gu, "").replace(/\s+/g, "");
   const compactQuery = context.query.normalized.replace(/\s+/gu, "");
   const matches = indexes
     .filter(index => index.item.reviewStatus !== "do-not-use")
@@ -142,6 +137,10 @@ export function rankPurposeSearchResults<T extends PurposeSearchItem>(
       if (item.searchRole === "symptom-safety") {
         const matchesPhrase = index.exactTerms.some(term => term.replace(/\s+/gu, "") === compactQuery);
         return { index, item, score: matchesPhrase ? 150 : 0, hint: null };
+      }
+      if (item.type === "acupoint" && cautionPoint && cautionPoint !== compactQuery &&
+        (index.code === cautionPoint || index.exactTerms.includes(cautionPoint))) {
+        return { index, item, score: 250, hint: "位置を調べる前に注意事項を確認してください。" };
       }
       if (classification && item.type === "acupoint") {
         const belongs = classification.type === "region" ? item.bodyPart === classification.name

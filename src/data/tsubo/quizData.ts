@@ -381,7 +381,7 @@ export const COURSE_UNITS: CourseUnitDefinition[] = [
     courseId: "meridian_lu",
     courseTitle: "手の太陰肺経",
     unitTitle: "肺経 要穴・手部（LU7〜LU11）",
-    description: "四総穴の列欠、原穴の太淵から指先の少商まで",
+    description: "四総穴の列缺、原穴の太淵から指先の少商まで",
     targetPointCodes: ["LU7", "LU8", "LU9", "LU10", "LU11"],
   },
 

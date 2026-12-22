@@ -113,6 +113,10 @@ export default async function ResearchDetailPage({ params }: Props) {
       <ArticleByline className="mt-4" />
       <dl className="mt-5 grid gap-2 border-y border-frame py-4 text-sm leading-relaxed text-muted [&_dt]:shrink-0 [&_dt]:w-24">
         <div className="flex gap-2">
+          <dt className="font-semibold">確認範囲</dt>
+          <dd><a className="ui-text-link" href={"#" + article.slug + "-source"}>{article.fullTextChecked ? "抄録と本文の表・図を照合" : "原著の抄録を確認"}</a></dd>
+        </div>
+        <div className="flex gap-2">
           <dt className="font-semibold">研究の種類</dt>
           <dd>{article.design}</dd>
         </div>
@@ -192,6 +196,10 @@ export default async function ResearchDetailPage({ params }: Props) {
 
         <section aria-labelledby={`${article.slug}-source`}>
           <h2 id={`${article.slug}-source`} className="page-section-heading">出典</h2>
+          <nav className="flex flex-wrap gap-x-5 text-sm" aria-label="出典の照会">
+            <Link className="ui-text-link inline-flex min-h-11 items-center" href={"/library#pmid-" + article.pmid}>文献ライブラリでこのPMIDを探す</Link>
+            <Link className="ui-text-link inline-flex min-h-11 items-center" prefetch={false} href={"/contact?source=" + encodeURIComponent(path)}>この記事の掲載内容・出典の訂正を依頼する</Link>
+          </nav>
           <p className="mt-3 text-sm leading-relaxed text-muted">
             <time dateTime={article.abstractCheckedAt}>{article.abstractCheckedAt}</time> に{article.fullTextChecked ? "原著の抄録を確認し、本文の表・図と照合しました。" : "PubMedの原著抄録を確認しました。記事の解説は抄録の記載に基づきます。"}
           </p>

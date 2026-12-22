@@ -109,3 +109,8 @@
   .heading button { padding-inline: .35rem; gap: .3rem; }
   .player:modal h1 { font-size: .875rem; }
 }
+
+.player:not(:modal) iframe:not([data-home="false"]) { min-height: 100dvh; }
+.saveNote { margin: 0 0 .5rem; font-size: .875rem; line-height: 1.55; }
+.saveNote a { text-decoration: underline; text-underline-offset: .18em; }
+.player:modal .saveNote, .player:has(iframe[data-home="false"]) .saveNote { display: none; }

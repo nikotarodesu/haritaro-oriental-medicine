@@ -45,6 +45,10 @@ export default function AcupunctureResearchIndexPage() {
       }} />
       <PageBreadcrumb items={[{ href: "/learn", name: "東洋医学" }, { href: ACUPUNCTURE_GUIDE.href, name: ACUPUNCTURE_GUIDE.label }, { href, name: title }]} />
       <PageIntro title={title} description="痛み、治療に伴う症状、施術の安全性など、テーマ別に研究を探せます。各記事では、誰を対象に、何と比べ、何を測ったかを紹介します。" art="reading" compact className={styles.hero} />
+      <nav aria-label="ほかの研究資料" className="flex flex-wrap gap-x-5 text-sm">
+        <Link href="/library" className="ui-text-link inline-flex min-h-11 items-center">文献・PMIDから探す</Link>
+        <Link href="/research" className="ui-text-link inline-flex min-h-11 items-center">新着の研究記事を読む</Link>
+      </nav>
       <nav aria-labelledby="research-topics-heading" className={styles.topicNavigation}>
         <h2 id="research-topics-heading">研究のテーマ</h2>
         <ul>

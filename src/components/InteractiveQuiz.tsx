@@ -179,6 +179,7 @@ export const InteractiveQuiz: React.FC<InteractiveQuizProps> = ({ quiz, nextLect
       measuredAttempt.current.answers.set(question.id, optionIndex);
       if (!measuredAttempt.current.started) {
         measuredAttempt.current.started = true;
+        trackEvent('first_question_complete', { placement: 'lecture_quiz' });
         trackEvent('quiz_start', { tool_id: 'curriculum_quiz', lecture_id: quiz.lectureId, total: quiz.questions.length });
       }
 
@@ -552,7 +553,7 @@ export const InteractiveQuiz: React.FC<InteractiveQuizProps> = ({ quiz, nextLect
                       第 {qIndex + 1} 問
                     </span>
                     {isActive && (
-                      <span className="text-[11px] font-bold text-emerald-600 dark:text-emerald-400 bg-emerald-50 dark:bg-emerald-950/60 px-2 py-0.5 rounded-full border border-emerald-200 dark:border-emerald-800">
+                      <span className="text-[11px] font-bold text-emerald-800 dark:text-emerald-400 bg-emerald-50 dark:bg-emerald-950/60 px-2 py-0.5 rounded-full border border-emerald-200 dark:border-emerald-800">
                         回答中
                       </span>
                     )}

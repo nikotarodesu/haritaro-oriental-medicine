@@ -166,6 +166,7 @@ export default async function AcupunctureResearchPage({ params }: Props) {
           ))}
           <section id="sources" className={`${styles.studySection} ${styles.sourceSection}`} aria-labelledby="research-sources-title">
             <h2 id="research-sources-title"><BookOpen size={20} aria-hidden="true" />出典と確認した範囲</h2>
+            <Link href={"/contact?source=" + encodeURIComponent(path)} className="ui-text-link inline-flex min-h-11 items-center">掲載内容・出典の訂正を依頼する</Link>
             <ol className={styles.sources}>
               {article.sources.map((source, index) => (
                 <li id={`source-${source.id}`} key={source.id} tabIndex={-1}>

@@ -1,5 +1,7 @@
 "use client";
 
+import SearchGuidance from "./SearchGuidance";
+import { showUrgentGuidance } from "@/utils/searchGuidance";
 import React, { useState, useEffect, useMemo, useRef, useCallback, useId } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
@@ -220,6 +222,12 @@ export default function GlobalSearchModal({
         if (next !== selectedIndex) { shouldScrollSelection.current = true; setSelectedIndex(next); }
       }
     } else if (event.key === "Enter") {
+      if (!selectedResult && showUrgentGuidance(query)) {
+        event.preventDefault();
+        onClose();
+        router.push("/safety#emergency");
+        return;
+      }
       const target = selectedResult || visibleResults[0];
       if (target) {
         event.preventDefault();
@@ -327,6 +335,7 @@ export default function GlobalSearchModal({
 
         {/* 検索結果・サジェスト一覧（スクロールエリア） */}
         <div ref={scrollRef} className="search-results-scroll flex-1 min-h-0 overflow-y-auto overscroll-contain p-2 sm:p-3 space-y-1">
+          {hasQuery && <SearchGuidance query={query} onFollow={type => { trackSearchAction("global_search", type); onClose(); }} />}
           {hasQuery && <div className="space-y-2 border-b border-[var(--border-subtle)] px-3 pt-2 pb-3">
             <div role="group" aria-label="検索の目的に合わせて表示順を変える" className="flex flex-wrap gap-2">
               {SEARCH_PURPOSES.map(purpose => <button key={purpose.id} type="button" aria-pressed={searchPurpose === purpose.id} onClick={() => {

@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
+import { getResearchArticlesNewestFirst } from "@/data/researchData";
 import { SITE_UPDATES } from '@/config/contentUpdates';
 import { pageSocialMetadata, seriesPageTitle } from '@/config/seo';
 import PageIntro from '@/components/design/PageIntro';
@@ -39,6 +40,17 @@ export default function UpdatesPage() {
       <a href="#membership-ended" className="ui-text-link inline-flex min-h-11 items-center">会員サービスの終了</a>
       <a href="#notes-ended" className="ui-text-link inline-flex min-h-11 items-center">マイノートの終了</a>
     </nav>
+    <section aria-labelledby="new-research" className="space-y-3">
+      <h2 className="page-section-heading" id="new-research">新着の研究記事</h2>
+      <p className="page-muted text-sm">日付はこのサイトでの記事公開日です。訂正は下の更新履歴に掲載します。</p>
+      <ul>{getResearchArticlesNewestFirst().slice(0, 6).map(article =>
+        <li key={article.slug} className="border-b border-frame">
+          <Link href={"/research/" + article.slug} className="ui-text-link flex flex-wrap gap-x-4 py-3">
+            <time dateTime={article.publishedAt}>{article.publishedAt}</time>{article.title}
+          </Link>
+        </li>)}</ul>
+      <Link href="/research" className="ui-text-link">研究記事をすべて見る</Link>
+    </section>
     <section className="space-y-4">
       <h2 className="page-section-heading">最近の更新</h2>
       <UpdateList updates={SITE_UPDATES.filter(update => update.date.startsWith(latest))} />

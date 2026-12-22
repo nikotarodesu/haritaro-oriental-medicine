@@ -20,10 +20,7 @@ export const metadata: Metadata = {
 
 export default function LearningReviewPage() {
   return <div className="page-layout space-y-6">
-    <PageIntro title="確認問題と復習" description={description} art="practice">
-      <Link href="/tsubo/practice" className="ui-text-link inline-flex min-h-11 items-center">ツボの小テストを始める</Link>
-      <Link href="/learn" className="ui-text-link inline-flex min-h-11 items-center">講義の目次へ</Link>
-    </PageIntro>
+    <PageIntro title="確認問題と復習" description={description} art="practice" compact />
     <noscript>
       <style>{".learning-review-loading { display: none; }"}</style>
       <section className="space-y-2 border-y border-frame py-4">
@@ -34,6 +31,13 @@ export default function LearningReviewPage() {
     <Suspense fallback={<p role="status" className="learning-review-loading">復習の準備をしています。</p>}>
       <LearningReviewPanel readingQuestions={READING_UNIT_QUESTIONS} practiceQuestions={PRACTICE_REVIEW_QUESTIONS} />
     </Suspense>
-    <p className="text-sm text-muted">旧マイノートの保存データについては、<Link href="/updates#notes-ended" className="ui-text-link min-h-11">提供終了のお知らせ</Link>をご覧ください。</p>
+    <nav aria-label="ほかの学習" className="flex flex-col items-start border-t border-frame">
+      <Link href="/tsubo/practice" className="ui-text-link inline-flex min-h-11 items-center">ツボの小テストを始める</Link>
+      <Link href="/learn" className="ui-text-link inline-flex min-h-11 items-center">講義の目次へ</Link>
+    </nav>
+    <details className="text-sm text-muted">
+      <summary className="min-h-11 cursor-pointer py-3">旧マイノートをご利用の方へ</summary>
+      <Link href="/updates#notes-ended" className="ui-text-link min-h-11">提供終了のお知らせ・保存データについて</Link>
+    </details>
   </div>;
 }

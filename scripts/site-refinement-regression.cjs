@@ -281,7 +281,7 @@ for (const vessel of KIKEI_VESSELS) {
 
 const prescription = renderToStaticMarkup(React.createElement(component('src/app/practice/haiketsu/page.tsx')));
 assert(prescription.includes('id="haiketsu-palette"') && prescription.includes('例として2穴を選択済み（合谷・太衝）'));
-assert(prescription.includes('最初から選ぶ'));
+assert(prescription.includes('選んだツボをすべて外す'));
 assert(prescription.includes('href="#haiketsu-review"') && prescription.includes('id="haiketsu-review"'));
 assert.equal(prescription.split('href="#haiketsu-review"').length - 1, 1);
 assert(!prescription.includes('class="clinical-role-points"'), 'The role figure shows counts while the selected list shows point names');

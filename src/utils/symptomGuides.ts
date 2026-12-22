@@ -59,9 +59,21 @@ export function getAcupointGuideLinks(code: string, editorialLinks: readonly { h
   return [...links.values()];
 }
 
-// 検索で探されるのは「どのツボをどう押すか」なので、タイトルと説明文では
-// おすすめツボの名前・場所・押し方を前に置く。ツボ名は図鑑データから解決し、
-// 効能の断定（効く・治る等）は入れない。
+const GUIDE_PREVIEWS: Record<string, readonly [string, string]> = {
+  'headache-stiff-neck': ['頭痛・首肩こりの受診の目安と記録例','頭痛と首・肩のこわばりが始まった時刻を分けて記録する例を紹介します。'],
+  'stress-insomnia': ['寝つけない・夜中に目が覚めるときの受診の目安','寝つくまでの時間や夜中に目覚めた回数、翌日の眠気を記録する例です。'],
+  'stomach-fatigue': ['胃もたれ・食欲不振・軟便の受診の目安','食べた量と、食後に胃が重くなった時刻、便の状態を記録する例です。'],
+  'menstrual-pain-chill': ['月経痛・冷え・脚のむくみの受診の目安','月経開始日と痛みが出た日、むくみの左右差を記録する例を紹介します。'],
+  'chronic-fatigue-lethargy': ['疲れが続く・朝起きられないときの受診の目安','疲れが強まる時間帯や、着替えや家事などで負担を感じた場面を記録する例です。'],
+  'lower-back-pain-sciatica': ['腰痛・ぎっくり腰・坐骨神経痛の受診の目安','腰だけが痛む場合と脚まで痛む場合を比べ、しびれの範囲を記録する例を紹介します。'],
+  'eye-strain-fatigue': ['目の疲れ・乾き・かすみの受診の目安','目が乾くまでの時間や、かすみが左右どちらに出たかを記録する例です。'],
+  'constipation-ibs': ['便秘・おなかの張り・便通の変化と受診の目安','排便の前後で張りがどう変わったか、便の回数や硬さと一緒に記録する例です。'],
+  'dizziness-tinnitus': ['めまい・耳鳴り・ふらつきの受診の目安','めまいの感じ方や、耳の症状が始まった時刻と左右の違いを記録する例です。'],
+  'climacteric-hot-flash': ['更年期のほてり・冷えのぼせの受診の目安','ほてりが続いた時間や、寝汗で目を覚ました時刻を記録する例を紹介します。'],
+  'allergic-rhinitis-hayfever': ['花粉症・アレルギー性鼻炎・鼻づまりの受診の目安','外出中と帰宅後の鼻水や目のかゆみ、睡眠への影響を記録する例です。'],
+  'knee-joint-pain': ['ひざの痛み・階段での違和感と受診の目安','階段を上るときと下りるときの違いや、ひざのどこが痛むかを記録する例です。']
+};
+
 export function symptomGuideTsuboNames(guide: SymptomGuide) {
   return guide.recommendedTsuboIds.slice(0, 3).flatMap(code => {
     const point = getAcupointByCode(code);
@@ -71,8 +83,8 @@ export function symptomGuideTsuboNames(guide: SymptomGuide) {
 
 export function symptomGuideTitle(guide: SymptomGuide) {
   const names = symptomGuideTsuboNames(guide);
-  if (names.length === 0) return seriesPageTitle(`${guide.title}｜受診の目安と記録例`, "dictionary");
-  return seriesPageTitle(`${guide.title}のツボ｜${names.join('・')}の場所と押し方、受診の目安`, "dictionary");
+  const heading = GUIDE_PREVIEWS[guide.id]?.[0] ?? guide.title + 'の受診の目安';
+  return seriesPageTitle(heading + (names.length ? '｜' + names.join('・') + 'の位置図' : ''), "dictionary");
 }
 
 export function symptomGuideSummary(guide: SymptomGuide) {
@@ -81,9 +93,8 @@ export function symptomGuideSummary(guide: SymptomGuide) {
 
 export function symptomGuideDescription(guide: SymptomGuide) {
   const names = symptomGuideTsuboNames(guide);
-  const summary = symptomGuideSummary(guide);
-  if (names.length === 0) return `受診の目安と症状の記録例。${summary}`;
-  return `${guide.title}で紹介するツボ、${names.join('・')}の場所と押し方を図で解説します。受診の目安と、症状の記録の付け方もあわせて確認できます。${summary}`;
+  const example = GUIDE_PREVIEWS[guide.id]?.[1] ?? symptomGuideSummary(guide);
+  return example + (names.length ? '受診の目安と、' + names.join('・') + 'の位置図・注意事項へのリンクをまとめました。' : '受診の目安を紹介します。');
 }
 
 export function getSymptomGuideSources(guide: SymptomGuide) {

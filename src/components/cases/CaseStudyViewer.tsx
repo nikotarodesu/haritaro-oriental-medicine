@@ -174,7 +174,10 @@ export default function CaseStudyViewer({ clinicalCase, reviewResources, caseOrd
     setEntry(key, answer);
     const after = getCaseStudyProgress(adapter?.values() ?? { ...values, [key]: answer }, clinicalCase);
     if (after.attempt !== before.attempt) return;
-    if (before.answered === 0 && after.answered > 0) trackEvent("case_study_start", { placement: "case_study" });
+    if (before.answered === 0 && after.answered > 0) {
+      trackEvent("case_study_start", { placement: "case_study" });
+      trackEvent("first_question_complete", { placement: "case_study" });
+    }
     if (!before.complete && after.complete) {
       setCompletionLocation({ caseId: clinicalCase.id, attempt: after.attempt, stepNumber });
       trackEvent("case_study_complete", { placement: "case_study" });

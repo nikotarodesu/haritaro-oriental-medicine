@@ -44,7 +44,7 @@ const caseCatalog = { ...ALL_NAV_ITEMS.cases, label: `全${CASE_STUDY_DESCRIPTOR
 const simulation = ALL_NAV_ITEMS.clinical_simulation;
 
 const exercises = [
-  { ...ALL_NAV_ITEMS.simulator, label: '弁証（所見から見立てる）', description: '3つの模擬症例を6段階で検討します。条件を変え、見立てを見直します。' },
+  { ...ALL_NAV_ITEMS.simulator, label: '所見を変えて見立てを練習', description: '3つの模擬症例を6段階で検討します。条件を変え、見立てを見直します。' },
   { ...ALL_NAV_ITEMS.haiketsu, label: '配穴を練習する', description: 'ツボを組み合わせ、選んだ理由を書きます。' },
 ];
 
@@ -101,7 +101,7 @@ export default function ClinicalLandingPage() {
           <div className="case-start print:hidden">
             <CaseStudyResume studies={CASE_STUDY_DESCRIPTORS} className="case-resume" fallback={firstCaseHref && (
               <Link href={firstCaseHref} className="page-primary-action">
-                頭痛の1例で練習する<ArrowRight size={16} aria-hidden="true" />
+                頭痛の初級5問を解く<ArrowRight size={16} aria-hidden="true" />
               </Link>
             )} />
             <Link href={`${caseCatalog.href}#case-catalog`} className="ui-text-link inline-flex min-h-11 items-center gap-2 text-sm">
@@ -118,7 +118,7 @@ export default function ClinicalLandingPage() {
           <strong>臨床シミュレーション</strong>
           <span>問診・見立て・配穴をゲームで練習。再来院での変化も追えます。</span>
         </span>
-        <span>ゲームで練習する<ArrowRight size={18} aria-hidden="true" /></span>
+        <span>ゲームで問診を体験<ArrowRight size={18} aria-hidden="true" /></span>
       </Link>
 
       <section id="tools" tabIndex={-1} className="clinical-directory" aria-labelledby="clinical-practice-heading">
@@ -230,7 +230,7 @@ export default function ClinicalLandingPage() {
         </details>
       </section>
       <LearningCredits revisedAt={revisedAt} />
-      <nav aria-label="関連する案内" className="clinical-related-links"><Link href="/learn"><GraduationCap aria-hidden="true" />はり太郎の東洋医学</Link></nav>
+      <nav aria-label="関連する案内" className="clinical-related-links"><Link href="/learn"><GraduationCap aria-hidden="true" />はり太郎の東洋医学</Link><Link href="/note"><NotebookPen aria-hidden="true" />はり太郎のnote記事</Link></nav>
     </div>
   );
 }

@@ -98,7 +98,7 @@ export default async function SymptomGuidePage({ params }: Props) {
         <section className="symptoms-first-point" aria-label="教材に出てくるツボへの案内">
           <p>この教材に出てくる{acupoints.length}つのツボを、図鑑で確認できます。</p>
           <div className="symptoms-first-point-actions">
-            <Link href={`/tsubo/${acupoints[0].codeLower}#acupoint-diagram`} className="symptoms-first-point-link">{acupoints[0].name}の位置図を見る</Link>
+            <Link href={`/tsubo/${acupoints[0].codeLower}`} className="symptoms-first-point-link">{acupoints[0].name}の注意と位置図を見る</Link>
             <a href="#acupoints" className="symptoms-first-point-sub">教材のツボ一覧へ</a>
           </div>
         </section>
@@ -160,7 +160,7 @@ export default async function SymptomGuidePage({ params }: Props) {
         {pointStudies.some(study => study.id === 'functional-constipation') && (
           <p className="text-sm atlas-muted">
             <a href="#functional-constipation" className={linkClass}>慢性便秘の試験</a>で使われた
-            <Link href="/tsubo/sp14#acupoint-location" prefetch={false} className={linkClass}>腹結の位置図</Link>
+            <Link href="/tsubo/sp14" prefetch={false} className={linkClass}>腹結の位置図</Link>
             と
             <Link href="/tsubo/st37#acupoint-nearby" prefetch={false} className={linkClass}>上巨虚と近くのツボの比較図</Link>
             を図鑑で確認できます。

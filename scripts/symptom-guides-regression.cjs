@@ -213,7 +213,9 @@ async function main() {
     assert.equal(metadata.openGraph.url, `https://www.haritaro.jp${pathname}`, `${guide.id}: share URL`);
     assert.equal(metadata.title, schema['@graph'][0].name, `${guide.id}: metadata agrees with schema`);
     assert.equal(metadata.description, schema['@graph'][0].description, `${guide.id}: description agrees with schema`);
-    assert(metadata.description.includes(content.summary), `${guide.id}: metadata reflects the rewritten summary`);
+    assert(metadata.description.includes('記録') && metadata.description.includes('受診の目安'), guide.id + ': explains recording and safety');
+    assert(!/押し方/.test(metadata.title + metadata.description), guide.id + ': no promise of pressing instructions');
+    assert(!html.includes('#acupoint-diagram'), guide.id + ': related links preserve the point safety summary');
     assert.equal(schema['@graph'][1].itemListElement[2].item, metadata.openGraph.url, `${guide.id}: breadcrumb URL`);
     assert(!JSON.stringify(schema).match(/possibleTreatment|MedicalCondition|MedicalTherapy|鍼灸師監修/), `${guide.id}: no treatment or completed review claim`);
     assert(!html.match(/セルフ診断で原因|原因タイプを調べる/), `${guide.id}: no diagnostic CTA`);

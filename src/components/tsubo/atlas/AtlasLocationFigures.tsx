@@ -40,9 +40,15 @@ export function MeridianSequence({ point, points, caption }: {
   );
 }
 
-export function AtlasLocationFigure({ children }: { children: ReactNode }) {
+export function AtlasLocationFigure({ children, code }: { children: ReactNode; code: string }) {
   return (
     <AtlasLandmarkInteraction id="acupoint-diagram" role="group" aria-label="経穴の位置図" tabIndex={-1} className={`atlas-target atlas-location-figure ${styles.mainFigure}`}>
+      <p className="mb-2 text-sm leading-relaxed">
+        <a href="#acupoint-cautions" className="atlas-source-link font-semibold">先に注意事項を確認</a>{"　"}
+        {code === "li4" || code === "sp6" ? "妊娠中は強い刺激を避け、事前に産科に相談してください。"
+          : code === "lu1" || code === "lu2" ? "胸の強い痛みや急な息苦しさがあるときは、すぐに119番へ。"
+          : "位置の学習用です。痛みを目印に強く押さないでください。"}
+      </p>
       {children}
     </AtlasLandmarkInteraction>
   );

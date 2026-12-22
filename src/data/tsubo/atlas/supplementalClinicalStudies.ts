@@ -659,7 +659,7 @@ export const SUPPLEMENTAL_ATLAS_STUDIES: readonly AtlasStudy[] = [
     kind: "combination",
     points: ["lu2", "pc6", "lu7"],
     result: "術後の複数時点で、電気鍼の群は対照群より、心筋の損傷に関わる血液検査の値（トロポニンI）が低かったと報告されました。",
-    design: "心臓弁の置換手術を受ける60人を、手術前に雲門・内関・列欠への電気鍼を行う群と、対照群に分けた無作為化試験です。",
+    design: "心臓弁の置換手術を受ける60人を、手術前に雲門・内関・列缺への電気鍼を行う群と、対照群に分けた無作為化試験です。",
     limits: "手術前後の医療管理下の結果です。主に短期の検査値を調べた少人数の試験で、雲門だけの効果や長期の経過は分かりません。",
     sources: [{ label: "Yang ほか · Annals of Thoracic Surgery（2010）", url: "https://pubmed.ncbi.nlm.nih.gov/20172127/" }],
   },
@@ -1014,7 +1014,7 @@ export const SUPPLEMENTAL_ATLAS_STUDIES: readonly AtlasStudy[] = [
     result: "気管の管を抜いた後、電気刺激を加えた群の方が、血圧・心拍数の上昇が小さく、気道の反応も軽かったと報告されました。",
     design: "乳がんの乳房切除術を受けた60人を、共通の麻酔に経穴への経皮的電気刺激を加える群と、麻酔のみの群に入院順の偶数・奇数で振り分けた比較試験です。",
     limits: "割り付けを予測できる方法による少人数の比較です。手術中の麻酔管理下での結果で、各経穴の寄与は分かりません。",
-    sources: [{ label: "乳がん手術時の気管チューブ抜去の比較試験 · 中国中西医結合雑誌（2010）", url: "https://pubmed.ncbi.nlm.nih.gov/20329608/" }],
+    sources: [{ label: "乳がん手術時の気管チューブ抜去の比較試験 · 中国中西医結合雑誌（2009）", url: "https://pubmed.ncbi.nlm.nih.gov/20329608/" }],
   },
   {
     id: "ventilation-associated-diaphragm-dabao",

@@ -7,6 +7,7 @@ export const symptomLookupTerms: Readonly<Partial<Record<string, readonly string
     '寝付けない', '寝つけない', 'ねつけない', '夜中に目が覚める', 'よなかにめがさめる',
   ],
   'stomach-fatigue': [
+    'お腹が痛い', '腹痛',
     '胃もたれ', 'いもたれ', '胃が重い', 'いがおもい', '食欲がない', 'しょくよくがない', '便が柔らかい',
   ],
   'menstrual-pain-chill': [
@@ -22,6 +23,7 @@ export const symptomLookupTerms: Readonly<Partial<Record<string, readonly string
     '目の疲れ', 'めのつかれ', '疲れ目', 'つかれめ', '目が疲れる', 'めがつかれる', '目が乾く', 'めがかわく', '目がかすむ', 'めがかすむ',
   ],
   'constipation-ibs': [
+    'お腹が痛い', '腹痛',
     '腹部膨満', '過敏性腸症候群', 'IBS', '便秘', 'べんぴ', 'お腹が張る', 'おなかが張る', 'おなかがはる', '便が出ない', 'べんがでない',
   ],
   'dizziness-tinnitus': [

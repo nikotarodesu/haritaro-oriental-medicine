@@ -435,6 +435,20 @@ ${DIAGNOSIS_QUESTIONS.map(question => `${question.text}：${statusLabels[questio
           : DIAGNOSIS_GUIDANCE_SCOPE}
         summary={activeTab === "self" ? DIAGNOSIS_GUIDANCE_SUMMARY : undefined}
       />
+      {activeTab === "self" && <div className="space-y-3">
+        {/* 免責事項バナー */}
+        <div className="p-3.5 sm:p-4 rounded-2xl bg-[#FAF8F5] dark:bg-[#152028] border border-linen  flex items-start gap-2.5 text-xs text-[#59615D] dark:text-[#96A6B2] shadow-2xs">
+          <AlertCircle className="w-4 h-4 text-ochre  shrink-0 mt-0.5" />
+          <p className="leading-relaxed">
+            急に体調が悪くなったときは、チェックを中断して医療機関を受診してください。急な息苦しさや意識の異常などがあるときは、すぐに119番へ連絡してください。
+          </p>
+        </div>
+
+        <nav className="flex flex-wrap items-center gap-x-5 gap-y-2" aria-label="体質チェックを始める">
+          <a href="#self-questions" className="page-primary-action">12項目をチェックする</a>
+          <Link href="/safety#emergency" className="ui-text-link min-h-11 inline-flex items-center">受診を急ぐ症状</Link>
+        </nav>
+      </div>}
       <Link href="/symptoms" className="ui-text-link inline-flex min-h-11 items-center">症状から受診の目安を探す（一般向け）</Link>
       <Link href="/diagnosis/guide" className="ui-text-link inline-flex min-h-11 items-center">結果別の養生ガイド（気虚・気滞・血虚・瘀血・水滞・痰湿・陽虚）</Link>
       <nav aria-label="東洋医学の学習用チェック" className="grid gap-2 sm:grid-cols-2">
@@ -453,17 +467,9 @@ ${DIAGNOSIS_QUESTIONS.map(question => `${question.text}：${statusLabels[questio
       {/* ============================================================== */}
       {activeTab === "self" && (
         <div className="space-y-8 sm:space-y-12 animate-fadeIn max-w-4xl mx-auto">
-          {/* 免責事項バナー */}
-          <div className="p-3.5 sm:p-4 rounded-2xl bg-[#FAF8F5] dark:bg-[#152028] border border-linen  flex items-start gap-2.5 text-xs text-[#59615D] dark:text-[#96A6B2] shadow-2xs">
-            <AlertCircle className="w-4 h-4 text-ochre  shrink-0 mt-0.5" />
-            <p className="leading-relaxed">
-              急に体調が悪くなったときは、チェックを中断して医療機関を受診してください。急な息苦しさや意識の異常などがあるときは、すぐに119番へ連絡してください。
-            </p>
-          </div>
-
           {/* 6つの分類のことば（初出の用語をその場で引けるように） */}
-          <div className="rounded-2xl border border-linen bg-snow p-4   sm:p-5">
-            <h2 className="text-sm font-bold">6つの分類</h2>
+          <details id="six-types" className="scroll-mt-28 rounded-2xl border border-linen bg-snow p-4 sm:p-5">
+            <summary className="cursor-pointer text-sm font-bold">6つの分類と用語の意味</summary>
             <dl className="mt-2.5 grid gap-x-6 gap-y-2 sm:grid-cols-2 lg:grid-cols-3">
               {SELF_CHECK_GLOSSES.map(({ type, gloss }) => {
                 const result = DIAGNOSIS_RESULTS[type];
@@ -479,12 +485,11 @@ ${DIAGNOSIS_QUESTIONS.map(question => `${question.text}：${statusLabels[questio
                 );
               })}
             </dl>
-          </div>
-
-          <DiagramPlayer><DiagnosisTallyAnimation /></DiagramPlayer>
+            <DiagramPlayer><DiagnosisTallyAnimation /></DiagramPlayer>
+          </details>
 
           {/* 設問一覧 */}
-          <div className="bg-snow  p-3.5 sm:p-9 rounded-2xl sm:rounded-3xl border border-linen  shadow-sm space-y-4 sm:space-y-6 transition-colors">
+          <div id="self-questions" tabIndex={-1} className="scroll-mt-28 bg-snow  p-3.5 sm:p-9 rounded-2xl sm:rounded-3xl border border-linen  shadow-sm space-y-4 sm:space-y-6 transition-colors">
             <div className="flex items-center justify-between border-b border-linen-pale  pb-3 text-xs text-[#59615D] dark:text-[#96A6B2]">
               <span>直近1〜2週間に当てはまった項目を選んでください。1行につき1項目として数えます。</span>
               <span role="status">
@@ -567,6 +572,7 @@ ${DIAGNOSIS_QUESTIONS.map(question => `${question.text}：${statusLabels[questio
             </section>
           )}
 
+          <a href="#six-types" className="ui-text-link inline-flex min-h-11 items-center" onClick={() => document.getElementById("six-types")?.setAttribute("open", "")}>6つの分類の意味を確認する</a>
           {/* 診断結果表示 */}
           {selfResult && (
             <div ref={resultRef} role="region" aria-labelledby="self-check-result-heading" tabIndex={-1} className="space-y-6 animate-fadeIn">

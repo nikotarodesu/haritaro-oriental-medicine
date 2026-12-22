@@ -216,6 +216,12 @@ assert(!showsCaseReview(), 'An obsolete case record does not trigger advanced su
 sync.values = {};
 mount();
 button('最初の確認問題を解く').props.onClick(); render();
+assert.equal(JSON.parse(storage.getItem(session.REVIEW_SESSION_KEY)).questions.length, 1);
+storage.removeItem(session.REVIEW_SESSION_KEY);
+progress.lastVisitedLectureId = 'lecture-intro-1';
+mount();
+button('未回答の確認問題を解く').props.onClick(); render();
+progress.lastVisitedLectureId = null;
 const started = JSON.parse(storage.getItem(session.REVIEW_SESSION_KEY));
 button(questions[0].options[questions[0].correctIndex]).props.onClick(); render();
 const grade = button('回答を確定').props.onClick;

@@ -8,6 +8,7 @@ const root = path.resolve(__dirname, '..');
 const cache = new Map();
 function load(relative) {
   let file = path.resolve(root, relative);
+  if (file.endsWith('.json')) return { default: JSON.parse(fs.readFileSync(file, 'utf8')) };
   if (!file.endsWith('.ts')) file += '.ts';
   if (cache.has(file)) return cache.get(file);
   const exports = {}; cache.set(file, exports);

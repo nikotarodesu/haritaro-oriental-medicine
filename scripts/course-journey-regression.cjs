@@ -12,6 +12,7 @@ const cache = new Map();
 function load(relative) {
   let file = path.resolve(root, relative);
   if (!path.extname(file)) file += fs.existsSync(file + '.tsx') ? '.tsx' : '.ts';
+  if (file.endsWith(".json")) return JSON.parse(fs.readFileSync(file, "utf8"));
   if (cache.has(file)) return cache.get(file);
   const exports = {};
   cache.set(file, exports);

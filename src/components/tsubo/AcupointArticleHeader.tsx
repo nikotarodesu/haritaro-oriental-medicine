@@ -32,9 +32,9 @@ export default function AcupointArticleHeader({ point }: {
       </nav>
       <div className={portraitCode ? styles.spread : styles.plain}>
         <div className={`atlas-point-identity ${styles.identity}`}>
-          <h1>{point.name}</h1>
+          <h1>{point.codeLower === "lu7" ? "列缺（列欠・LU7）" : point.name}</h1>
           <span className="atlas-point-kana">{point.kana}</span>
-          <span className="atlas-code">{point.code}</span>
+          {point.codeLower !== "lu7" && <span className="atlas-code">{point.code}</span>}
         </div>
         <div className={styles.location}>
           <p className="atlas-point-lead">{atlasLocationWithoutUnitNote(point.locationSimple)}</p>

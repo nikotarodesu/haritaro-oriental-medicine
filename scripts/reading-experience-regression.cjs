@@ -14,6 +14,7 @@ function load(relative) {
   if (!path.extname(file)) {
     file = [file + '.tsx', file + '.ts', path.join(file, 'index.ts')].find(candidate => fs.existsSync(candidate)) ?? file + '.ts';
   }
+  if (file.endsWith(".json")) return JSON.parse(fs.readFileSync(file, "utf8"));
   if (cache.has(file)) return cache.get(file);
   const exports = {};
   cache.set(file, exports);

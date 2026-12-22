@@ -405,6 +405,17 @@ async function checkSearchPage() {
   assert.match(result, /href="\/tsubo\/li4#acupoint-diagram"[^>]+data-result-type="acupoint"/);
   assert.match(result, /name="category" value="atlas"/);
   assert.match(result, /name="purpose" value="guide"/);
+  for (const q of ['胸痛', '胸が痛い', '息苦しい', 'ろれつが回らない', '突然の激しい頭痛']) {
+    const urgent = await page({ q });
+    assert(urgent.includes('119番') && urgent.includes('href="/safety#emergency"'));
+    assert(!urgent.includes('#acupoint-diagram'));
+  }
+  const pregnancy = await page({ q: '妊娠中 合谷' });
+  assert(pregnancy.includes('href="/tsubo/li4"') && !pregnancy.includes('#acupoint-diagram'));
+  for (const q of ['寝れない', '寝つきが悪い']) assert((await page({ q })).includes('/symptoms/stress-insomnia'));
+  for (const q of ['列欠', '列缺']) assert((await page({ q })).includes('/tsubo/lu7#acupoint-diagram'));
+  assert((await page({ q: 'PC6' })).includes('href="/tsubo/compare/pc6-pc5-pc4"'));
+  assert((await page({ q: 'はり太郎SOLO' })).includes('href="/note#'));
   const fewer = await page({ q: 'お問い合わせ', category: 'atlas' });
   assert(fewer.includes('この種類には該当するページがありません。') && fewer.includes('「お問い合わせ」の全1件を見る'));
   const none = await page({ q: 'zzzz-not-found-2026' });

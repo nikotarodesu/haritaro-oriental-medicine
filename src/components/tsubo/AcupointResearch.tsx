@@ -145,6 +145,8 @@ export default function AcupointResearch({ point, context, anchorId }: {
       summary={<h2 id="acupoint-research-title">{studies.length ? `研究（${studies.length}件）｜${title}` : title}</h2>}
     >
     <section id="acupoint-research" className="atlas-evidence atlas-target" aria-labelledby="acupoint-research-title">
+      <Link className="atlas-source-link inline-flex min-h-11 items-center" prefetch={false}
+        href={"/contact?source=" + encodeURIComponent("/tsubo/" + point.codeLower)}>このツボの掲載内容・出典の訂正を依頼する</Link>
       {scopeNote && <p className="atlas-evidence-empty">{scopeNote}</p>}
       {studies.length ? (
         <AtlasStudyList studies={firstStudies} code={point.codeLower} />

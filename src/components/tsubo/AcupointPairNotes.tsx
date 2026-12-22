@@ -1,3 +1,4 @@
+import HashTargetDetails from "@/components/common/HashTargetDetails";
 import Link from "next/link";
 import { getAcupointByCode } from "@/data/tsubo";
 import { getAcupointStudies, getClassicalCombinations } from "@/data/tsubo/atlas/evidence";
@@ -47,17 +48,21 @@ export function AcupointPairNotes({ point }: { point: AcupointMaster }) {
   const studies = combinationStudies(code);
   const match = (entry: ClassicalCombination, ids: readonly string[]) =>
     entry.points.length === ids.length && ids.every(id => entry.points.includes(id));
+  const pairCard = (pair: (typeof featured)[number], index: number) => (
+    <PairCard key={pair.id} pair={pair} compact initiallyOpen={index === 0}>
+      {classical.filter(entry => match(entry, pair.pointIds)).map(entry => <ClassicalRecord key={entry.source.url} entry={entry} />)}
+    </PairCard>
+  );
   const classicalOnly = classical.filter(entry => !featured.some(pair => match(entry, pair.pointIds)));
 
   return (
     <div id={FEATURED_ACUPOINT_PAIRS_ANCHOR} className={`${styles.notes} atlas-target`}>
       {featured.length > 0 && (
         <div id={`${FEATURED_ACUPOINT_PAIRS_ANCHOR}-combinations`} className="atlas-target">
-          {featured.map(pair => (
-            <PairCard key={pair.id} pair={pair} compact initiallyOpen>
-              {classical.filter(entry => match(entry, pair.pointIds)).map(entry => <ClassicalRecord key={entry.source.url} entry={entry} />)}
-            </PairCard>
-          ))}
+          {pairCard(featured[0], 0)}
+          {featured.length > 1 && <HashTargetDetails className="atlas-disclosure" summary={<>ほかの組み合わせ（{featured.length - 1}件）</>}>
+            {featured.slice(1).map((pair, index) => pairCard(pair, index + 1))}
+          </HashTargetDetails>}
         </div>
       )}
       {classicalOnly.length > 0 && (
@@ -78,7 +83,7 @@ export function AcupointPairNotes({ point }: { point: AcupointMaster }) {
         </div>
       )}
       {studies.length > 0 && (
-        <details className={`atlas-disclosure ${styles.pointRow}`} open>
+        <details className={`atlas-disclosure ${styles.pointRow}`}>
           <summary>複数のツボを扱った研究（{studies.length}件）</summary>
           <ul className={styles.studyRows}>
             {studies.map(study => (

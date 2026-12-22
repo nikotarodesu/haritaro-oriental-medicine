@@ -139,7 +139,7 @@ export function PointAtlasLocationFigure({ point, illustration, marker }: PointL
   const caption = guidedPoint ? undefined : illustration.closeUpCaption;
 
   return (
-    <AtlasLocationFigure>
+    <AtlasLocationFigure code={point.codeLower}>
       <figure className={`${figureClass} ${measured ? "atlas-figure--measured" : "atlas-figure--labelled"}`}>
         {guidedPoint ? <AtlasLandmarkGuide code={guidedPoint}>{locationDiagram}</AtlasLandmarkGuide> : locationDiagram}
         {(surfaceCaption || caption || measured) && (

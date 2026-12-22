@@ -1,5 +1,6 @@
 'use client';
 
+import SearchGuidance from "@/components/search/SearchGuidance";
 import { useEffect, useMemo, useRef, useState } from 'react';
 import Link from 'next/link';
 import { ArrowRight, Search, X } from 'lucide-react';
@@ -82,6 +83,7 @@ export default function SymptomsIndexClient({ guides }: { guides: GuidePreview[]
           {query && <button type="button" aria-label="検索語を消す" onClick={() => clearFilters(selectedCategory)}><X size={18} aria-hidden="true" /></button>}
         </div>
       </div>
+      <SearchGuidance query={query} guidesOnly />
       <div className="symptoms-filter-bar">
         <div role="group" className="directory-filters" aria-label="部位・分野で絞り込む">
           {categories.map(category => <button key={category} type="button" aria-pressed={selectedCategory === category} onClick={() => updateFilters(query, category)}>{categoryLabel(category)}</button>)}

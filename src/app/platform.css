@@ -467,3 +467,10 @@
 .search-dialog :is(a, button, input):focus-visible {
   outline-color: var(--accent-readable);
 }
+
+.home-solo {
+  display: flex; flex-wrap: wrap; gap: .1rem .8rem; align-items: center; justify-content: center;
+  background: #1f4d3a; color: #fff; font-weight: 600; padding: .45rem .4rem;
+  min-height: 2.75rem; line-height: 1.5; font-size: clamp(.8125rem, 3.6vw, .9375rem);
+}
+.home-solo:hover { text-decoration: underline; text-underline-offset: .22em; }

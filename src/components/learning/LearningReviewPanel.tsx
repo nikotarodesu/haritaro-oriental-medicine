@@ -113,13 +113,13 @@ function ReviewWorkspace({ owner, compact, readingQuestions, practiceQuestions }
   const weakCount = weak.length + weakPractice.length;
   const firstPractice = !lastVisitedLectureId && !lastVisitedExerciseId && !session && !hasCaseHistory && !practice.length
     && !quizHistory.length && !revisedQuestionCount && !Object.keys(quizResults).length && !Object.values(completedLectures).some(Boolean);
-  const reviewHeading = session ? '進行中の復習' : firstPractice ? '確認問題' : dueCount ? '今日の復習' : weakCount ? '間違えた問題を見直す' : '次に解く問題';
+  const reviewHeading = session ? '進行中の復習' : firstPractice ? '確認問題' : weakCount ? '間違えた問題を見直す' : dueCount ? '今日の復習' : '次に解く問題';
   const dailyLabel = dueCount ? `今日の復習：${dueCount}問`
     : firstPractice ? '最初の確認問題を解く' : '未回答の確認問題を解く';
   const reviewDescription = firstPractice
     ? '回答履歴はまだありません。まずは講義の確認問題を解いてみましょう。'
-    : dueCount ? '復習日を迎えた問題から解き直せます。'
     : weakCount ? '間違えた問題は、復習日を待たずに解き直せます。'
+    : dueCount ? '復習日を迎えた問題から解き直せます。'
     : '復習日を迎えた問題はありません。';
   const q = queue[index];
   const readingUnitHref = q?.href.startsWith('/learn/lectures/') ? q.href.split('#', 1)[0] : undefined;
@@ -177,7 +177,7 @@ function ReviewWorkspace({ owner, compact, readingQuestions, practiceQuestions }
       setPracticeFilter('due');
       focusPracticeReviewList();
     } else {
-      start(due.length ? due.slice(0, 10) : unlearned.slice(0, 3));
+      start(due.length ? due.slice(0, 10) : unlearned.slice(0, firstPractice ? 1 : 3));
     }
   };
   const startWeakReview = () => {
@@ -197,6 +197,7 @@ function ReviewWorkspace({ owner, compact, readingQuestions, practiceQuestions }
     const current = currentSession();
     const next = current && submitReviewAnswer(current, bank);
     if (!next || next.choice === null) return;
+    if (next.index === 0) trackEvent('first_question_complete', { placement: 'learning_review' });
     const question = bank.find(item => item.id === next.questions[next.index].id)!;
     // Update the ref synchronously: rapid clicks and restoring a submitted question cannot grade twice.
     focusTarget.current = 'learning-review-feedback';
@@ -244,14 +245,14 @@ function ReviewWorkspace({ owner, compact, readingQuestions, practiceQuestions }
   };
   const similar = q && !session?.returnTo && lectureQuestions.find(other => other.id !== q.id && other.lectureId === q.lectureId);
   const questionsForFilter = practiceFilter === 'weak' ? weak : due.slice(0, 10);
-  const mainAction = 'min-h-11 rounded-lg border border-field bg-panel p-3 text-left font-semibold text-accent hover:border-accent';
+  const mainAction = 'min-h-11 rounded-lg bg-[#1E3D34] dark:bg-[#9AD6BD] text-white dark:text-[#10221c] p-3 text-left font-semibold hover:underline';
   const secondaryAction = 'min-h-11 rounded-xl bg-white p-3 text-left text-[#1E3D34] dark:bg-[#17212A] dark:text-[#83BEA8]';
   const lectureLink = !compact && <Link href={lastVisitedLectureId ? `/curriculum/${lastVisitedLectureId}` : '/learn/lectures/getting-started'}
     className="ui-text-link inline-flex min-h-11 items-center text-sm">{lastVisitedLectureId ? '前回の講義を読む' : '第1講を読む'}</Link>;
   const startChoices = (
       <div className={`grid grid-cols-1 ${compact ? 'sm:grid-cols-2' : 'sm:grid-cols-3'} gap-3 text-sm`}>
-        {dueCount > 0 && <button type="button" onClick={startDailyReview} className={mainAction}>{dailyLabel}</button>}
-        {weakCount > 0 && <button type="button" onClick={startWeakReview} className={dueCount ? secondaryAction : mainAction}>間違えた問題：{weakCount}問</button>}
+        {weakCount > 0 && <button type="button" onClick={startWeakReview} className={mainAction}>間違えた問題：{weakCount}問</button>}
+        {dueCount > 0 && <button type="button" onClick={startDailyReview} className={weakCount ? secondaryAction : mainAction}>{dailyLabel}</button>}
         {dueCount === 0 && unlearned.length > 0 && (
           <button type="button" onClick={startDailyReview} className={weakCount ? secondaryAction : mainAction}>{dailyLabel}</button>
         )}
@@ -263,6 +264,7 @@ function ReviewWorkspace({ owner, compact, readingQuestions, practiceQuestions }
     <Link href="#learning-review-practice" prefetch={false} onNavigate={event => {
       const question = document.getElementById('learning-review-practice');
       if (!question) return;
+      trackEvent('review_resume', { placement: 'learning_review' });
       event.preventDefault();
       if (window.location.hash !== '#learning-review-practice') window.history.pushState(null, '', '#learning-review-practice');
       question.scrollIntoView({ block: 'start', behavior: 'instant' });
@@ -289,7 +291,7 @@ function ReviewWorkspace({ owner, compact, readingQuestions, practiceQuestions }
   return (
     <section id="learning-review" className={compact ? 'curriculum-review-compact scroll-mt-24 print:hidden' : 'scroll-mt-24 border-y border-frame py-5 space-y-4 print:hidden'}>
       {compact ? <details className="curriculum-review-disclosure">
-        <summary><span>{reviewHeading}</span>{dueCount > 0 && <span className="curriculum-review-due">{dueCount}問</span>}</summary>
+        <summary><span>{dueCount && !session ? "今日の復習" : reviewHeading}</span>{dueCount > 0 && <span className="curriculum-review-due">{dueCount}問</span>}</summary>
         <div className="space-y-4 pb-4 pt-2">{reviewControls}{!showSyncAttention && <LearningSyncStatus compact />}{reviewSupport}</div>
       </details> : <><h2 className="font-serif text-lg font-bold text-[#1E3D34] dark:text-[#83BEA8]">{reviewHeading}</h2>{reviewControls}<LearningSyncStatus compact /></>}
       {practice.length > 0 && (

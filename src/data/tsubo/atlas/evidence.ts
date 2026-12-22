@@ -220,7 +220,7 @@ const classicalCombinations: readonly ClassicalCombination[] = [
   { points: ["sp4", "pc6"], source: eightVessels, explanation: "足の公孫を衝脈、腕の内関を陰維脈に通じる穴とし、心・胸・胃の領域を一緒に考える配穴です。" },
   { points: ["si3", "bl62"], source: eightVessels, explanation: "手の後渓を督脈、足の申脈を陽蹺脈に通じる穴とし、首すじや肩などの領域と関連づけています。" },
   { points: ["te5", "gb41"], source: eightVessels, explanation: "腕の外関と足臨泣を、それぞれ陽維脈と帯脈に通じる穴として組み合わせ、耳の後ろや首・肩などと関連づけています。" },
-  { points: ["lu7", "ki6"], source: eightVessels, explanation: "腕の列欠を任脈、足の照海を陰蹺脈に通じる穴とし、のどや胸の領域を一緒に考える配穴です。" },
+  { points: ["lu7", "ki6"], source: eightVessels, explanation: "腕の列缺を任脈、足の照海を陰蹺脈に通じる穴とし、のどや胸の領域を一緒に考える配穴です。" },
   { points: ["ki6", "te6"], source: jadeDragon, explanation: "足首付近の照海と前腕の支溝を、便通の滞りに関連づけた記述です。手足の離れた部位を組み合わせる古典の例です。" },
   { points: ["gb29", "gb30", "bl40"], source: jadeDragon, explanation: "股関節周辺の居髎・環跳と、ひざ裏の委中を、脚の痛みに関連づけた記述です。同じ下肢の離れた場所を組み合わせています。" },
   { points: ["sp9", "gb34"], source: jadeDragon, explanation: "ひざ下の内側にある陰陵泉と、外側にある陽陵泉を、ひざの腫れに関連づけた記述です。ひざを内外からみる伝統的な配穴です。" },

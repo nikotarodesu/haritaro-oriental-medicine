@@ -34,6 +34,7 @@ export default function ResearchIndexPage() {
 
       <nav aria-label="関連する読み物" className="flex flex-wrap gap-x-6 gap-y-1">
         <Link href="/learn" className="inline-flex min-h-11 items-center underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-4">東洋医学の講義へ</Link>
+        <Link href="/learn/acupuncture/research" className="ui-text-link inline-flex min-h-11 items-center">テーマ別の研究解説を読む</Link>
         <Link href="/library" className="inline-flex min-h-11 items-center underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-4">文献・古典・症例教材へ</Link>
       </nav>
       <ContentEndAd />

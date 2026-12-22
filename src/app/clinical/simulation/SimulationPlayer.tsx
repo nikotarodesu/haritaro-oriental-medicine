@@ -46,7 +46,8 @@ export default function SimulationPlayer() {
 
       const measure = () => {
         if (root.dataset.screen === "home") {
-          iframe.style.setProperty("--lobby-height", Math.ceil(root.getBoundingClientRect().height) + "px");
+          const height = Math.ceil(root.getBoundingClientRect().height);
+          if (height >= 320) iframe.style.setProperty("--lobby-height", height + "px");
         }
       };
       const size = new ResizeObserver(measure);
@@ -88,6 +89,10 @@ export default function SimulationPlayer() {
           {expanded ? "元の大きさ" : "拡大"}
         </button>
       </header>
+      <p className={styles.saveNote}>
+        架空症例の学習用です。記録はこのブラウザに保存され、診察中に閉じるとその日の最初から再開します。{" "}
+        <a href="#game-save" onClick={() => document.getElementById("game-save")?.setAttribute("open", "")}>保存の注意</a>
+      </p>
       {failed && <p role="alert">読み込みに失敗しました。<a href={gamePath}>ゲームを直接開く</a></p>}
       <iframe ref={frame} src={gamePath} title="臨床シミュレーションのゲーム画面" />
     </dialog>

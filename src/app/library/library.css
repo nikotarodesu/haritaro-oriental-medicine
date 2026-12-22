@@ -83,3 +83,8 @@
   .library-category-button { justify-content: center; padding-inline: .25rem; gap: .25rem; }
   .library-category-button svg { display: none; }
 }
+
+/* Keep the heading face, avoid fetching every Japanese webfont subset for long records. */
+.library-page, .library-page :where(*):not(h1,h2,h3,h1 *,h2 *,h3 *) {
+  font-family: system-ui, sans-serif;
+}

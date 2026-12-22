@@ -1,3 +1,5 @@
+import Link from "next/link";
+import { ATLAS_COMPARISON_GUIDES } from "@/data/tsubo/atlas/nearbyComparisonGuides";
 import type { ReactNode } from "react";
 import HashTargetDetails from "@/components/common/HashTargetDetails";
 import styles from "./AcupointTopics.module.css";
@@ -47,7 +49,7 @@ export function AcupointContentsNav({ hasTraditional = true, hasPairs = false, n
     <nav id="point-contents" tabIndex={-1} className="point-toc atlas-target" aria-label="このページの内容">
       {showLocation && <a href="#point-topic-location">位置図</a>}
       <a href="#acupoint-cautions">注意事項</a>
-      <a href="#acupoint-research">研究</a>
+      <a href="#acupoint-research">研究・出典</a>
       {hasTraditional && <a href="#point-topic-uses">伝統的な用途</a>}
       <a href={`#${nearbyAnchor ?? "point-topic-nearby"}`}>{nearbyAnchor ? "近くのツボを比較" : "近くのツボ"}</a>
       {hasPairs && <a href="#point-topic-pairs">組み合わせ</a>}
@@ -55,12 +57,19 @@ export function AcupointContentsNav({ hasTraditional = true, hasPairs = false, n
   );
 }
 
-export function AcupointTopic({ topic, children }: { topic: Topic; children: ReactNode }) {
+export function AcupointTopic({ topic, children, code, extra = false }: { topic: Topic; children: ReactNode; code?: string; extra?: boolean }) {
+  const guide = code && ATLAS_COMPARISON_GUIDES.find(group => group.slug.split("-").includes(code));
   const id = `point-topic-${topic}`;
   return (
     <section id={id} data-point-topic={topic} className={`atlas-target ${styles.chapter}`} tabIndex={-1} aria-labelledby={`${id}-title`}>
       <h2 id={`${id}-title`} className={styles.title}>{topics[topic]}</h2>
+      {guide && <Link href={guide.href} prefetch={false} className="atlas-text-action">{guide.title}を同じ図で見る</Link>}
       {children}
+      {(topic === "pairs" || topic === "nearby") && <nav className="flex flex-wrap gap-x-5 text-sm print:hidden" aria-label={topics[topic] + "から移動"}>
+        <a className="atlas-text-action" href={extra ? "#extra-point-location" : "#acupoint-location"}>位置図に戻る</a>
+        <a className="atlas-text-action" href={extra ? "#extra-point-safety-heading" : "#acupoint-cautions"}>注意事項</a>
+        <a className="atlas-text-action" href={extra ? "#extra-point-sources" : "#acupoint-research"}>{extra ? "出典" : "研究・出典"}</a>
+      </nav>}
     </section>
   );
 }

@@ -10,7 +10,7 @@ export default function AcupointAtlasDiagrams({ point }: { point: AcupointMaster
   if (point.codeLower !== "li4") return null;
 
   return (
-    <AtlasLocationFigure>
+    <AtlasLocationFigure code={point.codeLower}>
       <figure className="atlas-figure atlas-figure--labelled">
         <AtlasLandmarkGuide code="li4">
           <AtlasLocationDiagram pointName={point.name}>

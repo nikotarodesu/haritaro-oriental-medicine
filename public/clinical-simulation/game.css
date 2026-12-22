@@ -31,6 +31,11 @@
 #clinic:is([data-screen=playing],[data-screen=skills],[data-screen=book]) {
   min-height: 100dvh; background: var(--ray-pattern) center / 100vw 100dvh fixed, linear-gradient(var(--sky), #1b3246);
 }
+/* The lobby needs the pixel face only. Load the two game title faces when play starts. */
+#clinic[data-screen=home] {
+  --font-mincho: "Yu Mincho", "Hiragino Mincho ProN", "Noto Serif JP", serif;
+  --heading: var(--font-round);
+}
 #clinic[data-screen=home] { border-radius: 16px; background: radial-gradient(ellipse at 25% 0, #46677c, var(--sky) 40%, #203a50); }
 #game button:not(.font-mincho, .font-game), .route, .summary dd, .profile, .score, .report h3 {
   font-family: var(--heading);

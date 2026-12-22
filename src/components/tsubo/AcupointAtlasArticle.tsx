@@ -111,7 +111,7 @@ export default function AcupointAtlasArticle({ point, article, marker, meridianP
         </dl>
         {!isMidline && <p className="point-quick-summary-note">図は片側で示しています。反対側も同じ位置です。</p>}
       </section>
-      <AcupointTopic topic="location">
+      <AcupointTopic topic="location" code={point.codeLower}>
         <div id="acupoint-location" tabIndex={-1} className="atlas-target">
           <PointAtlasLocationFigure point={point} illustration={article.illustration} marker={marker} />
         </div>

@@ -18,6 +18,7 @@ declare global {
 }
 
 export type AnalyticsEventName =
+  | "campaign_open" | "first_question_complete" | "review_resume"
   | "search_submit"
   | "search_results_view"
   | "search_zero_results"
@@ -139,6 +140,7 @@ const NAVIGATION_ACTIONS: Readonly<Partial<Record<string, {
   placement: string;
   allowedOn: (path: string) => boolean;
 }>>> = {
+  home_solo: { event: "campaign_open", placement: "home_solo", allowedOn: path => path === "/" },
   home_atlas: { event: "home_series_open", placement: "atlas", allowedOn: path => path === "/" },
   home_reading: { event: "home_series_open", placement: "reading", allowedOn: path => path === "/" },
   home_clinical: { event: "home_series_open", placement: "clinical", allowedOn: path => path === "/" },

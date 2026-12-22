@@ -67,7 +67,7 @@ const practiceSkillLabels: Partial<Record<StudySkillType, string>> = {
 export default function PracticeClient() {
   const { ready } = useLearningSync();
   return (
-    <Suspense fallback={<div className="min-h-screen py-16 text-center text-xs text-[#737C77]">学習システムを読み込み中...</div>}>
+    <Suspense fallback={<div className="min-h-screen py-16 text-center text-xs text-fog">学習システムを読み込み中...</div>}>
       {ready ? <PracticePageContent /> : <p role="status" className="p-8 text-center">このブラウザーの学習記録を読み込んでいます。</p>}
     </Suspense>
   );
@@ -548,7 +548,7 @@ function PracticePageContent() {
           {/* セッションヘッダー */}
           <div className="bg-white dark:bg-[#17212A] p-4 sm:p-5 rounded-2xl border border-linen  shadow-xs flex flex-wrap items-center justify-between gap-3 sticky top-[calc(var(--site-header-height)+12px)] z-20 backdrop-blur-md bg-white/90">
             <div className="min-w-0">
-              <span className="text-[10px] text-[#B86924] font-bold block uppercase tracking-wider">
+              <span className="text-[10px] text-ochre font-bold block uppercase tracking-wider">
                 まとめ表示モード
               </span>
               <h2 className="font-serif text-sm sm:text-base font-bold text-coal ">
@@ -557,7 +557,7 @@ function PracticePageContent() {
             </div>
 
             <div className="flex min-w-0 flex-wrap items-center gap-3">
-              <span className="text-xs text-[#737C77] font-mono">
+              <span className="text-xs text-fog font-mono">
                 回答済: <strong className="text-pine  text-sm">{answeredCount}</strong> / {totalQ}
               </span>
               <button
@@ -571,7 +571,7 @@ function PracticePageContent() {
               <button
                 type="button"
                 onClick={handleExitSession}
-                className="min-h-11 min-w-11 p-2 rounded-xl text-[#737C77] hover:bg-gray-100 dark:hover:bg-gray-800 flex items-center justify-center"
+                className="min-h-11 min-w-11 p-2 rounded-xl text-fog hover:bg-gray-100 dark:hover:bg-gray-800 flex items-center justify-center"
                 title="セッションを中断して保存"
                 aria-label="セッションを中断して保存"
               >
@@ -593,7 +593,7 @@ function PracticePageContent() {
                     selectedAns ? "border-[#1E3D34]/40" : "border-linen "
                   }`}
                 >
-                  <div className="flex items-center justify-between text-xs text-[#737C77] mb-2 border-b border-linen-pale  pb-2">
+                  <div className="flex items-center justify-between text-xs text-fog mb-2 border-b border-linen-pale  pb-2">
                     <div className="flex items-center gap-2">
                       <span className="font-bold text-pine ">
                         第 {idx + 1} 問 / {totalQ}
@@ -631,7 +631,7 @@ function PracticePageContent() {
                           <div>
                             <span className="block">{opt.text}</span>
                             {opt.subtext && (
-                              <span className={`text-[10px] ${isSelected ? "text-[#E6C387]" : "text-[#737C77]"}`}>
+                              <span className={`text-[10px] ${isSelected ? "text-[#E6C387]" : "text-fog"}`}>
                                 {opt.subtext}
                               </span>
                             )}
@@ -674,7 +674,7 @@ function PracticePageContent() {
       return (
         <div data-practice-question className="min-h-screen py-6 sm:py-12 px-3 sm:px-6 lg:px-8 max-w-2xl mx-auto space-y-6">
           {/* 上部進捗ヘッダー */}
-          <div className="flex items-center justify-between text-xs text-[#737C77]">
+          <div className="flex items-center justify-between text-xs text-fog">
             <div className="flex items-center gap-2">
               <span className="font-bold text-pine ">
                 第 {activeSession.currentIndex + 1} 問 / {totalQ}
@@ -741,7 +741,7 @@ function PracticePageContent() {
                       </span>
                       <div>
                         <span>{opt.text}</span>
-                        {opt.subtext && <span className="text-xs text-[#737C77] ml-2">{opt.subtext}</span>}
+                        {opt.subtext && <span className="text-xs text-fog ml-2">{opt.subtext}</span>}
                       </div>
                     </div>
                     {isCurrentAnswered && isCorrectOption && <CheckCircle2 className="w-5 h-5 text-[#1E3D34]" />}
@@ -877,7 +877,7 @@ function PracticePageContent() {
               {resumeSession && (
                 <div className="min-w-0 rounded-2xl border border-[#D8CFC0] bg-white p-4 space-y-3 dark:border-[#2A3B4A] dark:bg-[#17212A]">
                   <p className="text-sm font-bold text-coal ">{getPracticeSessionTitle(resumeSession)}</p>
-                  <p className="text-xs text-[#737C77] dark:text-[#A0B0BC]">{Object.keys(resumeSession.answers).length} / {resumeSession.questions.length} 問回答済み</p>
+                  <p className="text-xs text-fog dark:text-[#A0B0BC]">{Object.keys(resumeSession.answers).length} / {resumeSession.questions.length} 問回答済み</p>
                   <button type="button" onClick={() => handleResumeSession(resumeSession)} className="min-h-11 min-w-0 w-full rounded-xl bg-[#184F49] px-4 py-3 text-sm font-bold text-white hover:bg-[#123D38] transition-colors">途中の学習を再開</button>
                 </div>
               )}
@@ -891,12 +891,12 @@ function PracticePageContent() {
         {resumableSessions.some(session => session.sessionId !== resumeSession?.sessionId) && (
           <section aria-labelledby="paused-practice-heading" className="space-y-3">
             <h2 id="paused-practice-heading" className="font-serif text-lg font-bold text-coal ">中断した学習から続ける</h2>
-            <p className="text-xs leading-relaxed text-[#737C77] dark:text-[#A0B0BC]">回答と現在位置をこの端末に保存しています。</p>
+            <p className="text-xs leading-relaxed text-fog dark:text-[#A0B0BC]">回答と現在位置をこの端末に保存しています。</p>
             <div className="grid min-w-0 gap-3 sm:grid-cols-2">
               {resumableSessions.filter(session => session.sessionId !== resumeSession?.sessionId).map(session => (
                 <div key={session.sessionId} className="min-w-0 rounded-2xl border border-linen bg-white p-4 space-y-3  dark:bg-[#17212A]">
                   <h3 className="text-sm font-bold text-coal ">{getPracticeSessionTitle(session)}</h3>
-                  <p className="text-xs text-[#737C77] dark:text-[#A0B0BC]">{Object.keys(session.answers).length} / {session.questions.length} 問回答済み</p>
+                  <p className="text-xs text-fog dark:text-[#A0B0BC]">{Object.keys(session.answers).length} / {session.questions.length} 問回答済み</p>
                   <button type="button" onClick={() => handleResumeSession(session)} className="min-h-11 min-w-0 w-full rounded-xl bg-[#184F49] px-4 py-3 text-sm font-bold text-white hover:bg-[#123D38] transition-colors">この学習を再開</button>
                 </div>
               ))}
@@ -955,7 +955,7 @@ function PracticePageContent() {
                 const isSelected = selectedSkill === sk.id;
                 return <button key={sk.id} type="button" aria-pressed={isSelected} onClick={() => setSelectedSkill(sk.id as StudySkillType | "mixed")} className={`min-h-11 p-3 rounded-xl border text-left flex flex-col ${isSelected ? "bg-[#1E3D34] text-white border-[#1E3D34]" : "bg-[#FAF8F5] dark:bg-[#10171F] border-linen  text-coal "}`}>
                   <span className="text-sm font-semibold">{sk.label}</span>
-                  <span className={`text-xs mt-1 leading-relaxed ${isSelected ? "text-white/80" : "text-[#737C77] dark:text-[#A0B0BC]"}`}>{sk.desc}</span>
+                  <span className={`text-xs mt-1 leading-relaxed ${isSelected ? "text-white/80" : "text-fog dark:text-[#A0B0BC]"}`}>{sk.desc}</span>
                 </button>;
               })}
             </div>
@@ -982,7 +982,7 @@ function PracticePageContent() {
                 className="p-4 sm:p-5 rounded-2xl bg-white dark:bg-[#17212A] border border-linen  hover:border-[#1E3D34] dark:hover:border-[#74BA9E] transition-all flex flex-col justify-between space-y-3"
               >
                 <div>
-                  <div className="flex items-center justify-between text-xs text-[#737C77] mb-1">
+                  <div className="flex items-center justify-between text-xs text-fog mb-1">
                     <span className="font-bold text-pine ">{unit.courseTitle}</span>
                     <span className="font-mono">{unit.targetPointCodes.length} 穴</span>
                   </div>
@@ -1026,8 +1026,8 @@ function PracticePageContent() {
               onClick={() => startCourseSession("five_shu")}
               className="p-4 rounded-2xl bg-white dark:bg-[#17212A] border border-linen  hover:border-[#B86924] text-left transition-all space-y-1"
             >
-              <strong className="text-sm font-bold text-[#B86924] block">五輸穴と五行</strong>
-              <p className="text-xs text-[#737C77]">井・滎・兪・経・合と、木・火・土・金・水の対応</p>
+              <strong className="text-sm font-bold text-ochre block">五輸穴と五行</strong>
+              <p className="text-xs text-fog">井・滎・兪・経・合と、木・火・土・金・水の対応</p>
             </button>
 
             <button
@@ -1036,7 +1036,7 @@ function PracticePageContent() {
               className="p-4 rounded-2xl bg-white dark:bg-[#17212A] border border-linen  hover:border-[#1E3D34] text-left transition-all space-y-1"
             >
               <strong className="text-sm font-bold text-pine  block">施術前の安全確認</strong>
-              <p className="text-xs text-[#737C77]">ツボの周囲の組織と、施術を控える条件</p>
+              <p className="text-xs text-fog">ツボの周囲の組織と、施術を控える条件</p>
             </button>
 
             <button
@@ -1045,7 +1045,7 @@ function PracticePageContent() {
               className="p-4 rounded-2xl bg-white dark:bg-[#17212A] border border-linen  hover:border-[#1E3D34] text-left transition-all space-y-1"
             >
               <strong className="text-sm font-bold text-pine  block">伝統的なツボの組み合わせ</strong>
-              <p className="text-xs text-[#737C77]">四関穴などの配穴に使うツボ</p>
+              <p className="text-xs text-fog">四関穴などの配穴に使うツボ</p>
             </button>
           </div>
         </div>

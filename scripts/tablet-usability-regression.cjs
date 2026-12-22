@@ -384,7 +384,7 @@ compareInput().props.onChange({ target: { value: '肺経' } }); renderCatalogPic
 assert(text(compare.tree()).includes('候補11件中10件を表示'), 'A new search starts with the first batch');
 compareInput().props.onChange({ target: { value: '一致しない語' } }); renderCatalogPicker();
 assert.equal(visibleChoices().length, 0);
-assert(text(compare.tree()).includes('一致するツボが見つかりません'));
+assert(text(compare.tree()).includes('標準経穴に一致する候補がありません'));
 const gorou = client('src/components/GorouWorkstyleChecker.tsx', {
   'next/link': { __esModule: true, default: Link },
   '@/data/acupointLookup': publicAtlas,

@@ -36,12 +36,12 @@ export default function KikeiDetailClient({ vessel }: Props) {
               <div className="bg-white dark:bg-[#17212A] p-3 rounded-lg border border-linen ">
                 <span className="text-xs text-muted block">{vessel.name}に対応するツボ</span>
                 <Link className="text-base font-bold text-pine underline " href={"/tsubo/" + vessel.masterPoint.code.toLowerCase() + "#acupoint-location"}>{vessel.masterPoint.name}</Link>
-                <span className="text-xs text-[#737C77] ml-1">({vessel.masterPoint.meridian} / {vessel.masterPoint.code})</span>
+                <span className="text-xs text-fog ml-1">({vessel.masterPoint.meridian} / {vessel.masterPoint.code})</span>
               </div>
               <div className="bg-white dark:bg-[#17212A] p-3 rounded-lg border border-linen ">
-                <span className="text-xs text-[#737C77] block">組み合わせるツボ</span>
+                <span className="text-xs text-fog block">組み合わせるツボ</span>
                 <Link className="text-base font-bold text-ochre underline " href={"/tsubo/" + vessel.couplePoint.code.toLowerCase() + "#acupoint-location"}>{vessel.couplePoint.name}</Link>
-                <span className="text-xs text-[#737C77] ml-1">({vessel.couplePoint.meridian} / {vessel.couplePoint.code})</span>
+                <span className="text-xs text-fog ml-1">({vessel.couplePoint.meridian} / {vessel.couplePoint.code})</span>
               </div>
             </div>
             <p className="text-xs text-[#59615D] dark:text-[#96A6B2] mt-3">

@@ -21,6 +21,7 @@ const nextConfig: NextConfig = {
   // 恒久リダイレクト設定（旧URL・誤リンクの救済）
   async redirects() {
     return [
+      { source: "/tools/:path*", destination: "/note", permanent: true },
       {
         source: "/review",
         destination: "/kokushi",

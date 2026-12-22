@@ -26,7 +26,7 @@ import { TSUBO_SYMPTOM_INDEX_PATH, TSUBO_SYMPTOM_INDEX_TITLE } from "@/data/tsub
 import { NEARBY_COMPARISON_LINKS } from "@/data/tsubo/atlas/nearbyComparisonLinks";
 import { ATLAS_LEARNING_PAIRS, atlasLearningPairHref } from "@/data/tsubo/atlas/learningPairs";
 import { ACUPOINT_PAIRS_PATH } from "@/data/tsubo/atlas/featuredPairs";
-import { TOOL_ITEMS } from "@/data/toolsReviewData";
+import { NOTE_POSTS } from "@/data/notePosts";
 import { RESEARCH_ARTICLES } from "@/data/researchData";
 import { COURSE_MINI_CASES } from "@/data/courseMiniCases";
 import { atlasLocationWithoutUnitNote } from "@/data/tsubo/friendlyLocations";
@@ -113,7 +113,7 @@ const STATIC_TOOLS: SearchResultItem[] = [
   {
     id: "safety-guide", type: "tool", title: "受診の目安と鍼灸の安全性", badge: "一般向けガイド",
     subtitle: "受診を急ぐときの目安と、鍼灸を受ける前後に確かめることを調べられます。", url: "/safety",
-    exactTerms: ["受診の目安", "鍼灸の安全性", "安全性", "救急受診"], tags: ["受診目安", "救急受診", "安全性"],
+    exactTerms: ["受診の目安", "鍼灸の安全性", "安全性", "救急受診"], tags: ["受診目安", "救急受診", "安全性", "胸痛", "胸が痛い", "息苦しい", "ろれつが回らない", "突然の激しい頭痛", "妊娠中", "ツボの押し方", "腹痛", "お腹が痛い"],
   },
   {
     id: "updates", type: "tool", title: "更新情報", badge: "サイト案内",
@@ -128,10 +128,10 @@ const STATIC_TOOLS: SearchResultItem[] = [
   { id: "tool-learning-essentials", type: "tool", title: "東洋医学の要点", subtitle: "陰陽・気血津液・経絡などの基本を一問ずつ確認する", badge: "学習ガイド", url: "/learn/essentials", tags: ["東洋医学", "要点", "まとめ", "基礎", "陰陽", "気血津液", "経絡"] },
   { id: 'clinical-home', type: 'tool', title: '臨床演習', subtitle: '体質チェック、模擬症例、主訴別の確認ガイドを選ぶ', badge: '臨床', url: '/clinical', tags: ['主訴','問診','臨床','鍼灸師'] },
   { id: 'clinical-simulation', type: 'tool', title: '臨床シミュレーション（ゲーム）', subtitle: '見習いから独立開業までの90日間。架空の患者さんの経過を追い、18種類の証と複合症例で問診・観察・証立て・配穴を練習できます。開業後も期限なく遊べます。', badge: '学習ゲーム', url: '/clinical/simulation', tags: ['ゲーム','臨床ゲーム','学習ゲーム','シミュレーション','シミュレーター','シュミレーション','鍼灸','問診','四診','弁証','証立て','配穴','模擬症例','主証','兼証','複合症例','再来院','独立開業','エンドレス'] },
-  { id: 'tools-home', type: 'tool', title: '鍼灸用品レビュー', subtitle: '臨床で実際に買って使った鍼灸の道具20点の記録', badge: '鍼灸用品', url: '/tools', tags: ['道具','鍼','灸','用品','レビュー','鍼灸師'] },
+  { id: 'note-index', type: 'article', title: 'はり太郎のnote記事', subtitle: 'ツボの話、日々の臨床、実践論と治法論の連載', badge: 'note', url: '/note', tags: ['はり太郎','note','ノート','実践論','治法論'] },
   { id: 'research-home', type: 'paper', title: '研究アーカイブ', subtitle: '鍼灸に関する新しい研究を、結果と限界をセットで紹介する記録', badge: '研究', url: '/research', tags: ['研究','論文','エビデンス','ランダム化比較試験','新しい研究'] },
   ...researchEntries,
-  ...TOOL_ITEMS.map(item => ({ id: `tool-${item.id}`, type: 'tool' as const, title: item.name, subtitle: item.summary, badge: '鍼灸用品', url: `/tools/${item.id}`, tags: [item.name, item.category, item.maker, '道具', '使用感'].filter(Boolean) })),
+  ...NOTE_POSTS.map(post => ({ id: 'note-' + post.id, type: 'article' as const, title: post.title, subtitle: 'はり太郎のnote記事一覧で見る', badge: 'note', url: '/note#' + post.id, tags: ['note', post.topic, ...(post.topic === 'お知らせ' ? ['はり太郎SOLO','SOLO','CAMPFIRE','電子カルテ'] : [])] })),
   ...CLINICAL_COMPLAINTS.map(item => ({ id: `clinical-${item.slug}`, type: 'tool' as const, searchRole: 'professional-guide' as const, title: `${item.title}の問診・再評価`, subtitle: item.summary, badge: '臨床演習ガイド', url: `/clinical/symptoms/${item.slug}`, tags: [item.title,'主訴','問診','四診','再評価','鍼灸師の確認ガイド'] })),
   { id: 'clinical-records', type: 'tool' as const, searchRole: 'professional-guide' as const, title: '鍼灸のカルテ（施術録）の書き方', subtitle: '書く項目の型とSOAPの記入例・見本、処方の記法、保存期間をまとめた鍼灸師向けガイド', badge: '臨床演習ガイド', url: '/clinical/records', tags: ['カルテ','施術録','書き方','SOAP','記入例','記録','処方','配穴','保存期間','鍼灸師の確認ガイド'] },
   { id: 'yosei-guide-index', type: 'tool', title: '結果別の養生ガイド', subtitle: '気血水チェックの6分類ごとに、起居・食・運動・気持ちの養生をまとめたガイド', badge: '養生', url: '/diagnosis/guide', tags: ['養生','気血水','体質','気虚','気滞','血虚','瘀血','痰湿','陽虚'] },

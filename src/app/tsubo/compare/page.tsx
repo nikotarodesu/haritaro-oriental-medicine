@@ -1,4 +1,5 @@
 import { pageSocialMetadata, seriesPageTitle } from "@/config/seo";
+import Link from "next/link";
 import AtlasDictionaryReturnLink from "@/components/tsubo/AtlasDictionaryReturnLink";
 import { heguAtlasReading } from "@/components/tsubo/HeguAtlasPreview";
 import { ComparisonGuideFigure } from "@/components/tsubo/atlas/ComparisonGuideFigure";
@@ -11,7 +12,7 @@ import { atlasLocationWithoutUnitNote } from "@/data/tsubo/friendlyLocations";
 import { getAcupointStudies } from "@/data/tsubo/atlas/evidence";
 import { ACUPOINT_PAIRS_PATH, featuredPairAnchor, featuredPairs } from "@/data/tsubo/atlas/featuredPairs";
 import { ATLAS_POINT_MARKERS } from "@/data/tsubo/atlas/markers";
-import { getAtlasComparisonGuide } from "@/data/tsubo/atlas/nearbyComparisonGuides";
+import { ATLAS_COMPARISON_GUIDES, getAtlasComparisonGuide } from "@/data/tsubo/atlas/nearbyComparisonGuides";
 import { findNearbyComparison, nearbyComparisonAnchor } from "@/data/tsubo/atlas/nearbyComparisons";
 import { TRADITIONAL_POINT_USES } from "@/data/tsubo/atlas/traditionalUses";
 import { getAtlasSafetyNotices } from "@/data/tsubo/atlas/safetyNotices";
@@ -110,6 +111,15 @@ export default async function TsuboComparePage({ searchParams }: { searchParams:
             {origin && <a href={`${ACUPOINT_PAIRS_PATH}?return=1#${featuredPairAnchor(origin.pairId)}`} className="atlas-source-link inline-flex min-h-11 items-center">組み合わせ一覧へ</a>}
           </nav>
           <h1>ツボを比べる</h1>
+          <nav aria-label="比較の方法" className="space-y-2 text-sm print:hidden">
+            <Link className="atlas-text-action" prefetch={false} href="/tsubo/compare?empty=1#compare-search-input">自分で2〜3穴を並べる</Link>
+            <details className="atlas-disclosure">
+              <summary>近くのツボを同じ図で見る（{ATLAS_COMPARISON_GUIDES.length}組）</summary>
+              <ul className="grid gap-x-5 sm:grid-cols-2">
+                {ATLAS_COMPARISON_GUIDES.map(({ title, href }) => <li key={href}><Link className="atlas-text-action" prefetch={false} href={href}>{title}</Link></li>)}
+              </ul>
+            </details>
+          </nav>
         </header>
       </div>
       <CompareClient

@@ -59,7 +59,7 @@ export default function ClinicalSimulationPage() {
         <h2 id="play-guide">鍼灸の臨床シミュレーションの遊び方</h2>
         <p>鍼灸学生・鍼灸師が、架空の患者さんを通して東洋医学の考え方を練習できるブラウザゲームです。18種類の証と60のツボが登場します。拠点の「カルテ」では、日付を進めずに復習できます。</p>
         {guide.map(([question, answer]) => (
-          <details key={question}>
+          <details key={question} id={question === "途中で閉じても続けられますか？" ? "game-save" : undefined} className="scroll-mt-28">
             <summary>{question}</summary>
             <p>{answer}</p>
           </details>

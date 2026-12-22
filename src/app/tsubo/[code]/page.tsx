@@ -426,7 +426,7 @@ export default async function AcupointDetailPage({ params }: Props) {
 
         </div>
 
-        <AcupointTopic topic="location">
+        <AcupointTopic topic="location" code={point.codeLower}>
           <div id="acupoint-location" tabIndex={-1} className="atlas-target space-y-4">
             {illustration && atlasMarker && (
               <PointAtlasLocationFigure point={point} illustration={illustration} marker={atlasMarker} />
@@ -596,7 +596,7 @@ export default async function AcupointDetailPage({ params }: Props) {
           <AcupointTopic topic="pairs">
             {hasPairs && <AcupointPairNotes point={point} />}
             {otherTraditionalPairs.length > 0 && (
-              <details className="atlas-disclosure atlas-reading-details dictionary-golden-pairs" open>
+              <details className="atlas-disclosure atlas-reading-details dictionary-golden-pairs">
                 <summary>伝統的な配穴例</summary>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
                   {otherTraditionalPairs.map((pair, idx) => {

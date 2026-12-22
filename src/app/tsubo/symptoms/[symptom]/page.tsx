@@ -112,8 +112,8 @@ export default async function TsuboSymptomPage({ params }: Props) {
         </aside>
       )}
       <SymptomIndexNotice
-        href={guide ? symptomGuidePath(guide) : "/symptoms"}
-        linkText={guide ? `「${guide.title}」のガイドで受診の目安を調べる` : "症状別ガイド（受診の目安）を見る"}
+        href={guide ? symptomGuidePath(guide) + "#safety" : "/safety#emergency"}
+        linkText={guide ? `「${guide.title}」のガイドで受診の目安を調べる` : "受診を急ぐ症状と相談先を見る"}
       />
       {points.length > 4 && (
         <details className={styles.group}>
@@ -156,6 +156,7 @@ export default async function TsuboSymptomPage({ params }: Props) {
         </section>
       )}
       <section aria-labelledby="tsubo-symptom-guide-connection">
+        <Link href="/safety#emergency" className="atlas-text-action">突然の強い症状と救急の相談先</Link>
         <h2 id="tsubo-symptom-guide-connection">今の症状が気になるときは</h2>
         {guide
           ? <p><Link href={symptomGuidePath(guide)} className="atlas-text-action">「{guide.title}」のガイドで受診の目安を調べる</Link></p>

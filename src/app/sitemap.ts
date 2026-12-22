@@ -19,7 +19,6 @@ import { getAcupointLocationImage } from "@/data/tsubo/atlas/locationImages";
 import { ACUPOINT_PAIRS_PATH } from "@/data/tsubo/atlas/featuredPairs";
 import { ATLAS_COMPARISON_GUIDES } from "@/data/tsubo/atlas/nearbyComparisonGuides";
 import { TRADITIONAL_SYMPTOM_PAGES, TSUBO_SYMPTOM_INDEX_PATH } from "@/data/tsubo/atlas/traditionalSymptomIndex";
-import { TOOL_ITEMS } from "@/data/toolsReviewData";
 import { RESEARCH_ARTICLES } from "@/data/researchData";
 
 export default function sitemap(): MetadataRoute.Sitemap {
@@ -122,8 +121,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
       lastModified: new Date("2026-09-15"),
     },
     {
-      url: `${baseUrl}/tools`,
-      lastModified: new Date(PAGE_REVISIONS["/tools"]),
+      url: `${baseUrl}/note`,
+      lastModified: new Date(PAGE_REVISIONS["/note"]),
     },
     {
       url: `${baseUrl}/research`,
@@ -189,12 +188,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
       : PUBLIC_COPY_REVISED_AT),
   }));
 
-  // 鍼灸用品レビュー（全24アイテム）
-  const toolPages: MetadataRoute.Sitemap = TOOL_ITEMS.map((item) => ({
-    url: `${baseUrl}/tools/${item.id}`,
-    lastModified: new Date(PAGE_REVISIONS[`/tools/${item.id}`]),
-  }));
-
   // 研究アーカイブ（研究紹介）
   const researchPages: MetadataRoute.Sitemap = RESEARCH_ARTICLES.map((article) => ({
     url: `${baseUrl}/research/${article.slug}`,
@@ -225,7 +218,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...curriculumLessonPages,
     ...articlePages,
     ...casePages,
-    ...toolPages,
     ...researchPages,
     ...kikeiPages,
     ...acupointPages,

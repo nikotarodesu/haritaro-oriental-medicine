@@ -14,7 +14,6 @@ import { CLINICAL_CASES } from '@/data/clinicalCasesData';
 import { POINT_GUIDES } from '@/data/tsubo/pointGuides';
 import { ACUPOINTS_MASTER } from '@/data/tsubo/acupointsMaster';
 import { TRADITIONAL_SYMPTOMS } from '@/data/tsubo/atlas/traditionalSymptomIndex';
-import { TOOL_ITEMS } from '@/data/toolsReviewData';
 
 export const EXPANDED_ATLAS_REVISED_AT = '2026-11-19';
 
@@ -377,12 +376,6 @@ export const PAGE_REVISIONS: Record<string, string> = {
     ...SYMPTOMS.map(guide => `/symptoms/${guide.id}`),
     ...ACUPOINTS_MASTER.map(point => `/tsubo/${point.codeLower}`),
   ].map(route => [route, '2026-12-07'])),
-  // 2026-12-08: 新コーナー「鍼灸用品レビュー」（/tools と全24アイテム）を公開し、
-  // 臨床演習ハブに導線カードを追加した。
-  ...Object.fromEntries([
-    '/clinical', '/tools',
-    ...TOOL_ITEMS.map(item => `/tools/${item.id}`),
-  ].map(route => [route, '2026-12-08'])),
   // 2026-12-08: /learn の講義に note「東洋医学の基礎理論」の背骨（原理→構造→実体→
   // 仕組み→伝達→進み方→読み方→方向）を移植し、全体の地図と段ラベルを追加した。
   ...Object.fromEntries([
@@ -396,15 +389,13 @@ export const PAGE_REVISIONS: Record<string, string> = {
     '/learn/lectures/how-patterns-change', '/learn/lectures/assessment-basics',
     '/learn/lectures/assessment-frameworks', '/learn/lectures/principles-and-goals',
   ].map(route => [route, '2026-12-08'])),
-  // 2026-12-08: お問い合わせに事業者向け種別（鍼灸用品のレビュー・広告掲載）を追加し、
-  // 鍼灸用品に相談の導線を置いた。
   ...Object.fromEntries([
-    '/contact', '/tools',
+    '/contact',
   ].map(route => [route, '2026-12-08'])),
   // 2026-12-09: 初見向けの案内を整理（/learn の見出しに役割と初心者導線、トップの症状ラベル、
   // /cases の呼称を模擬症例に統一、五労チェッカーの表記統一、/learn の説明文の重複解消）。
   ...Object.fromEntries([
-    '/', '/learn', '/cases', '/clinical', '/clinical/records', '/tools', '/diagnosis', '/tsubo/symptoms',
+    '/', '/learn', '/cases', '/clinical', '/clinical/records', '/diagnosis', '/tsubo/symptoms',
     '/diagnosis/guide', '/diagnosis/guide/kikyo', '/diagnosis/guide/kitai', '/diagnosis/guide/kekkyo',
     '/diagnosis/guide/oketsu', '/diagnosis/guide/suitai', '/diagnosis/guide/yokyo',
   ].map(route => [route, '2026-12-09'])),
@@ -442,6 +433,12 @@ export const PAGE_REVISIONS: Record<string, string> = {
   '/learn/lectures/reading-evidence': '2026-12-19',
   '/cases/case-02-fatigue-spleen-deficiency': '2026-12-19',
   '/clinical/records': '2026-12-19',
+  ...Object.fromEntries([
+    '/', '/clinical', '/clinical/simulation', '/diagnosis', '/tsubo', '/tsubo/compare', '/learn/review', '/contact',
+    '/library', '/updates', '/note', '/learn/acupuncture/research', '/symptoms', ...SYMPTOMS.map(({ id }) => '/symptoms/' + id),
+    ...TRADITIONAL_SYMPTOMS.map(({ href }) => href),
+    ...['li4', 'lu5', 'lu7', 'pc6', 'st10', 'st11'].map(code => '/tsubo/' + code),
+  ].map(route => [route, '2026-12-22'])),
 };
 export const SITE_UPDATES: readonly {
   date: string;
@@ -451,6 +448,16 @@ export const SITE_UPDATES: readonly {
   href?: string;
   links?: readonly { href: string; label: string }[];
 }[] = [
+  {
+    date: '2026-12-22', label: '研究の書誌情報を修正',
+    text: '合谷・尺沢・列缺・内関・水突・気舎に掲載した、手術時の気管チューブ抜去の比較試験（PMID 20329608）の掲載年を2010年から2009年に訂正しました。',
+    href: '/tsubo/li4#acupoint-research',
+  },
+  {
+    date: '2026-12-22', label: '症状検索と受診の案内を見直し、note記事の一覧を公開',
+    text: '症状から探すときの注意事項を読みやすくし、文献から研究記事を探せるようにしました。用品の使用記録は公開を終了しました。',
+    links: [{ href: '/symptoms', label: '症状別ガイド' }, { href: '/library', label: '文献ライブラリ' }, { href: '/note', label: 'はり太郎のnote記事' }],
+  },
   {
     date: '2026-12-15', label: '研究記事の図と解説を原著の抄録に合わせて修正',
     text: '不眠の研究では推定値と通院回数の違いを、急性胆嚢炎の研究では痛みが軽くなる速さと累積量の違いを説明しました。慢性のせきの比較図からは、抄録にない通常鍼群の深さの数値を削除しました。',

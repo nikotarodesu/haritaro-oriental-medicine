@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { BookOpen, FileText, GraduationCap, Search, X } from "lucide-react";
-import { prepareSearchQuery } from "@/utils/search";
+import { prepareSearchQuery, publicationIdentifier, normalizeSearchText } from "@/utils/search";
 import Link from "next/link";
 
 export type LibraryGroup = {
@@ -16,7 +16,10 @@ export type LibraryGroup = {
 type Category = "all" | LibraryGroup["id"];
 const icons = { all: Search, papers: GraduationCap, classics: BookOpen, cases: FileText, archives: FileText };
 
-export default function LibraryClient({ groups, children }: { groups: LibraryGroup[]; children: ReactNode }) {
+export default function LibraryClient({ groups, archive = [], themes = [], children }: {
+  themes?: { title: string; href: string; search: string }[];
+  groups: LibraryGroup[]; archive?: { title: string; pmid: string; href: string; search: string }[]; children: ReactNode;
+}) {
   const [category, setCategory] = useState<Category>("all");
   const [query, setQuery] = useState("");
   const input = useRef<HTMLInputElement>(null);
@@ -26,7 +29,15 @@ export default function LibraryClient({ groups, children }: { groups: LibraryGro
     function reveal() {
       cancelAnimationFrame(frame);
       const record = document.getElementById(window.location.hash.slice(1))?.closest("article.library-record");
-      if (!record) return;
+      if (!record) {
+        const match = /^#pmid-(\d{1,9})$/.exec(window.location.hash);
+        if (match && archive.some(item => item.pmid === match[1])) {
+          setQuery(match[1]);
+          setCategory("all");
+          document.getElementById("library-search-panel")?.scrollIntoView();
+        }
+        return;
+      }
       if (record.closest("[hidden]")) {
         setCategory("all");
         setQuery("");
@@ -45,7 +56,7 @@ export default function LibraryClient({ groups, children }: { groups: LibraryGro
       cancelAnimationFrame(frame);
       window.removeEventListener("hashchange", reveal);
     };
-  }, []);
+  }, [archive]);
 
   function filter(next: Category, value: string) {
     if (window.location.hash) window.history.replaceState(null, "", window.location.pathname + window.location.search);
@@ -53,7 +64,12 @@ export default function LibraryClient({ groups, children }: { groups: LibraryGro
     setCategory(next);
   }
 
-  const { tokens } = prepareSearchQuery(query);
+  const { tokens } = prepareSearchQuery(publicationIdentifier(normalizeSearchText(query)) ?? query);
+  const articles = tokens.length && (category === "all" || category === "papers")
+    ? archive.filter(article => tokens.every(token => article.search.includes(token))) : [];
+  const explanations = tokens.length && (category === "all" || category === "papers")
+    ? themes.filter(article => tokens.every(token => article.search.includes(token))) : [];
+  const additionalCount = articles.length + explanations.length;
   const results = groups.map(group => {
     const matches = new Set(group.records.filter(item => tokens.every(token => item.search.includes(token))).map(item => item.id));
     return { ...group, matches, count: matches.size };
@@ -91,12 +107,36 @@ export default function LibraryClient({ groups, children }: { groups: LibraryGro
         })}
       </div>
       <div className="library-result-summary">
-        <h2 aria-live="polite" aria-atomic="true" className="font-serif text-base font-bold text-coal">検索結果：{count}件</h2>
+        <h2 aria-live="polite" aria-atomic="true" className="font-serif text-base font-bold text-coal">
+          {additionalCount ? <>資料{count}件・別枠の研究記事{additionalCount}件</> : <>検索結果：{count}件</>}
+        </h2>
         {children}
       </div>
     </section>
 
-    {count === 0 && <section aria-labelledby="library-empty-title" className="rounded-xl bg-panel p-5 sm:p-6 space-y-3">
+    {!tokens.length && category === "all" && archive.length > 0 && <details className="reference-disclosure">
+      <summary>研究アーカイブをPMIDから選ぶ（{archive.length}件）</summary>
+      <ul className="reference-disclosure-body">{archive.map(article => (
+        <li key={article.href} id={"pmid-" + article.pmid} className="scroll-mt-28">
+          <Link href={article.href} prefetch={false} className="ui-text-link inline-flex min-h-11 items-center py-2">PMID {article.pmid}　{article.title}</Link>
+        </li>
+      ))}</ul>
+    </details>}
+    {articles.length > 0 && <section className="rounded-xl border border-frame p-4 space-y-2" aria-label="研究アーカイブの検索結果">
+      <h2 className="font-serif text-lg font-bold" aria-live="polite">研究アーカイブに{articles.length}件</h2>
+      <p className="text-sm ui-muted">上の資料数には含まれない、はり太郎の研究紹介記事です。</p>
+      <ul>{articles.map(article => <li key={article.href} id={"pmid-" + article.pmid} className="scroll-mt-28">
+        <Link href={article.href} className="ui-text-link inline-flex min-h-11 flex-wrap items-center gap-x-3 py-2">{article.title}<span className="text-sm">PMID {article.pmid}</span></Link>
+      </li>)}</ul>
+      <Link href="/learn/acupuncture/research" className="ui-text-link">テーマ別の研究解説を読む</Link>
+    </section>}
+    {explanations.length > 0 && <section className="rounded-xl border border-frame p-4 space-y-2" aria-label="テーマ別の研究解説">
+      <h2 className="font-serif text-lg font-bold" aria-live="polite">テーマ別の研究解説に{explanations.length}件</h2>
+      <ul>{explanations.map(article => <li key={article.href}>
+        <Link href={article.href} className="ui-text-link inline-flex min-h-11 items-center">{article.title}</Link>
+      </li>)}</ul>
+    </section>}
+    {count === 0 && !explanations.length && !articles.length && <section aria-labelledby="library-empty-title" className="rounded-xl bg-panel p-5 sm:p-6 space-y-3">
       <h2 id="library-empty-title" className="font-serif text-xl font-bold">該当する資料がありません</h2>
       <p>{total ? "ほかの分類に一致する資料があります。" : "語句を短くするか、検索をクリアしてお試しください。"}</p>
       <button type="button" className="page-secondary-action" onClick={() => { filter("all", total ? query : ""); input.current?.focus(); }}>

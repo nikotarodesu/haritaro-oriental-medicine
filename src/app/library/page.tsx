@@ -1,11 +1,14 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import PageIntro from "@/components/design/PageIntro";
-import { ACUPUNCTURE_RESEARCH } from "@/config/acupunctureLearning";
+import { ACUPUNCTURE_RESEARCH_ARTICLES } from "@/data/acupunctureResearch";
+import { acupunctureResearchHref, ACUPUNCTURE_RESEARCH } from "@/config/acupunctureLearning";
 import { pageSocialMetadata, seriesPageTitle } from "@/config/seo";
 import { VERIFIED_PAPERS } from "@/data/references/papersData";
 import { CLASSICAL_TEXTS } from "@/data/classicalTextsData";
 import { CLINICAL_CASES } from "@/data/clinicalCasesData";
+import { RESEARCH_ARTICLES } from "@/data/researchData";
+import { normalizeSearchText } from "@/utils/search";
 import LibraryClient from "./LibraryClient";
 import { getLibraryGroups } from "./LibraryRecords";
 
@@ -24,14 +27,21 @@ export default function LibraryPage() {
   const fullTexts = VERIFIED_PAPERS.filter(paper => paper.verificationScope === "selected_full_text").length;
   const bibliography = VERIFIED_PAPERS.length - abstracts - fullTexts;
 
-  return <div className="page-layout text-base leading-relaxed">
+  return <div className="library-page page-layout text-base leading-relaxed">
     <PageIntro title="文献・古典・症例教材" description="研究の結果と限界、古典の引用と現代語解説、学習用の模擬症例を探せます。" art="reading" compact>
       <span className="flex flex-wrap gap-x-6 gap-y-1 text-sm">
         <Link href={ACUPUNCTURE_RESEARCH.href} className="ui-text-link min-h-11">{ACUPUNCTURE_RESEARCH.title}</Link>
         <Link href="/research" className="ui-text-link min-h-11">新しい研究の紹介</Link>
       </span>
     </PageIntro>
-    <LibraryClient groups={getLibraryGroups()}>
+    <LibraryClient groups={getLibraryGroups()} archive={RESEARCH_ARTICLES.map(article => ({
+      title: article.title, pmid: article.pmid, href: "/research/" + article.slug,
+      search: normalizeSearchText([article.title, article.summary, article.paperTitle, article.authors, article.journal,
+        article.pmid, article.doi, article.paperPublishedAt, ...article.symptomTags, ...article.points.map(point => point.name)].join(" ")),
+    }))} themes={ACUPUNCTURE_RESEARCH_ARTICLES.map(article => ({
+      title: article.title, href: acupunctureResearchHref(article.slug),
+      search: normalizeSearchText([article.title, article.description, ...article.tags, ...article.sources.flatMap(source => [source.label, source.url])].join(" ")),
+    }))}>
       <details className="reference-disclosure library-source-disclosure">
         <summary>引用元と確認した箇所</summary>
         <div className="reference-disclosure-body">

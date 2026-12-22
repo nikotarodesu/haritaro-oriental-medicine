@@ -3,6 +3,7 @@ import Link from "next/link";
 import { ArrowRight, BookOpen, ClipboardList, MapPin } from "lucide-react";
 import ResourceDrawing from "@/components/home/ResourceDrawing";
 import { ACUPOINT_LOOKUP } from "@/data/acupointLookup";
+import { HomeResume, SoloCampaign } from "@/components/home/HomeShortcuts";
 import HomeEntryNavigation from "@/components/home/HomeEntryNavigation";
 import PlatformSearchForm from "@/components/search/PlatformSearchForm";
 import PointPenPortrait from "@/components/tsubo/PointPenPortrait";
@@ -74,28 +75,7 @@ export default function HomePage() {
   return (
     <HomeEntryNavigation>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: collectionPageJsonLd("/", homeBrandHeading, PLATFORM_DESCRIPTION, "目的から探す", Object.values(SERIES)) }} />
-      <a
-        href="https://camp-fire.jp/projects/1005798/view"
-        target="_blank"
-        rel="noopener noreferrer"
-        style={{
-          display: "flex",
-          flexWrap: "wrap",
-          alignItems: "center",
-          justifyContent: "center",
-          gap: "0.35rem 0.9rem",
-          padding: "0.55rem 1rem",
-          backgroundColor: "#1f4d3a",
-          color: "#ffffff",
-          fontSize: "0.875rem",
-          lineHeight: 1.5,
-          textAlign: "center",
-          textDecoration: "none",
-        }}
-      >
-        <span>CAMPFIREで挑戦中｜一人院長のための電子カルテ「はり太郎SOLO」（2027/2/28まで）</span>
-        <span style={{ textDecoration: "underline", textUnderlineOffset: "0.2em", fontWeight: 700 }}>プロジェクトを見る</span>
-      </a>
+      <SoloCampaign />
       <div className="cover-spread">
         <div className="platform-container cover">
           <div className="cover-copy">
@@ -112,6 +92,7 @@ export default function HomePage() {
             <section className="cover-action cover-find" aria-labelledby="find-title">
               <h2 id="find-title"><span className="cover-headline-compact">ツボを図で探す</span><span className="cover-headline-wide">ツボの位置を、<br />図で確かめる。</span></h2>
               <PlatformSearchForm label="ツボ・症状・東洋医学の用語を探す" placeholder="合谷、肩こり、陰陽など" />
+              <HomeResume />
               <div className="cover-direct">
                 <Link className="cover-row" href="/tsubo" data-analytics-action="home_atlas">人体図から探す<ArrowRight aria-hidden="true" /></Link>
                 <Link className="cover-row" href="/symptoms">症状から探す<ArrowRight aria-hidden="true" /></Link>
@@ -126,9 +107,10 @@ export default function HomePage() {
             </section>
             <section className="cover-action cover-practice" aria-labelledby="practice-title">
               <h2 id="practice-title"><span className="cover-headline-compact">症例で見立てを練習</span><span className="cover-headline-wide">症例をもとに、<br />見立てを練習。</span></h2>
-              <Link href={firstCase ? `/cases/${firstCase.id}` : "/clinical"} className="reading-start" data-analytics-action="home_clinical"><strong>症例を1つ解く</strong><ArrowRight aria-hidden="true" /></Link>
+              <Link href={firstCase ? `/cases/${firstCase.id}` : "/clinical"} className="reading-start" data-analytics-action="home_clinical"><strong>頭痛の初級5問を解く</strong><ArrowRight aria-hidden="true" /></Link>
               <nav className="cover-examples" aria-label="ほかの練習を選ぶ">
                 <Link href="/learn/review">確認問題・復習</Link>
+                <Link href="/simulator">所見を変えて見立てを練習</Link>
                 <Link href="/clinical">臨床演習の一覧</Link>
                 <Link href="/learn#mini-case-topics">ミニケースを読む</Link>
               </nav>
@@ -145,7 +127,7 @@ export default function HomePage() {
                 unoptimized
               />
               <span className="cover-game-copy">
-                <strong>ゲームで練習</strong>
+                <strong>ゲームで問診を体験</strong>
                 <span>架空の患者さんを診る臨床シミュレーション</span>
               </span>
               <ArrowRight size={20} aria-hidden="true" />
@@ -174,6 +156,7 @@ export default function HomePage() {
               </li>
             ))}
           </ul>
+          <Link href="/note" className="ui-text-link mt-3 inline-flex min-h-11 items-center gap-2">はり太郎のnote記事を読む<ArrowRight size={16} aria-hidden="true" /></Link>
         </div>
       </nav>
     </HomeEntryNavigation>

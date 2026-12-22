@@ -54,6 +54,8 @@ assert.match(home, /<h1 class="sr-only md:not-sr-only cover-site-heading">はり
 for (const heading of ['ツボを図で探す', '東洋医学を学ぶ', '症例で見立てを練習']) assert(home.includes(`<span class="cover-headline-compact">${heading}</span>`));
 const firstCase = load('src/data/cases/caseStudyCatalog').CASE_STUDY_DESCRIPTORS[0];
 const homeStudy = home.split('aria-labelledby="study-title"')[1].split('</section>')[0];
+assert(home.includes('href="/note"') && home.includes('data-analytics-action="home_solo"'));
+assert(!home.includes('無料・登録不要'));
 const homePractice = home.split('aria-labelledby="practice-title"')[1].split('</section>')[0];
 assert.equal((homeStudy.match(/class="reading-start"/g) ?? []).length, 1);
 assert(homeStudy.includes('href="/learn#reading-topics"') && homeStudy.includes('全16講から選ぶ'));
@@ -63,7 +65,7 @@ assert.match(home, /<h2(?=[^>]*id="cover-contents")(?=[^>]*tabindex="-1")[^>]*>/
   'Keyboard navigation can focus the index heading');
 assert(!homeStudy.includes('href="/learn/essentials"'));
 assert.equal((homePractice.match(/class="reading-start"/g) ?? []).length, 1);
-assert(homePractice.includes(`href="/cases/${firstCase.id}" class="reading-start"><strong>症例を1つ解く</strong>`));
+assert(homePractice.includes(`href="/cases/${firstCase.id}" class="reading-start"><strong>頭痛の初級5問を解く</strong>`));
 for (const href of ['/learn/review', '/clinical', '/learn#mini-case-topics']) assert(homePractice.includes(`href="${href}"`));
 assert(!homePractice.includes('href="/clinical/simulation"'), 'The game has a separate practice panel');
 assert.match(home, /class="cover-game"><a href="\/clinical\/simulation" class="cover-game-link"/);

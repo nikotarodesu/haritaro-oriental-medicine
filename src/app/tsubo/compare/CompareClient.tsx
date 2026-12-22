@@ -250,6 +250,7 @@ export default function CompareClient({ choices, selectedTsubos, showFacts = fal
               <Search aria-hidden="true" size={18} />
               <input
                 id="compare-search-input"
+                style={{ scrollMarginTop: "8rem" }}
                 type="search"
                 autoComplete="off"
                 aria-label="比較するツボを検索"
@@ -261,7 +262,7 @@ export default function CompareClient({ choices, selectedTsubos, showFacts = fal
               />
             </div>
             <p id="tsubo-compare-scope" className="text-sm ui-muted">
-              比較の対象は標準{choices.length}経穴です。<a href="/tsubo/extra-points" className="font-semibold underline underline-offset-4">奇穴の図鑑を見る</a>
+              比較の対象は標準{choices.length}経穴です。<Link href="/tsubo/extra-points" className="font-semibold underline underline-offset-4">奇穴の図鑑を見る</Link>
             </p>
             {searchQuery.trim() && searchResults.length === 0 && (
               <div className="text-sm">

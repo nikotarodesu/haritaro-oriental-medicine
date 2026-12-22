@@ -29,6 +29,7 @@ const atlasLearningEvents = [
   'compare_case_open', 'case_study_start', 'case_study_complete',
 ];
 const eventNames = [
+  'campaign_open', 'first_question_complete', 'review_resume',
   'article_view', 'lecture_view', 'quiz_start', 'quiz_answer', 'quiz_complete', 'review_start', 'review_complete',
   'case_training_start', 'case_training_complete', 'context_link_click', 'learning_activity', 'learning_return_7d',
   'search_submit', 'search_results_view', 'search_zero_results', 'search_result_click', 'home_series_open', 'compare_atlas_open', 'research_source_open', 'gorou_examples_open',

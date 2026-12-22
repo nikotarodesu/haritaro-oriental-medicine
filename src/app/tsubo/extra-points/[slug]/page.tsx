@@ -213,14 +213,14 @@ export default async function ExtraPointPage({ params }: Props) {
         </HashTargetDetails>
       )}
 
-      {point.caution && <section className={styles.section} aria-labelledby="extra-point-safety-heading">
-        <h2 id="extra-point-safety-heading" className={styles.sectionTitle}>図を読むときの注意</h2>
-        {!figureCaution && point.code !== "EX-LE5" && <p>{point.caution}</p>}
+      <section className={styles.section} aria-labelledby="extra-point-safety-heading">
+        <h2 id="extra-point-safety-heading" className={`atlas-target ${styles.sectionTitle}`}>図を読むときの注意</h2>
+        {point.caution && !figureCaution && point.code !== "EX-LE5" && <p>{point.caution}</p>}
         <p>この図鑑は位置を学ぶための資料です。自己流の刺鍼や施術の手順には使わないでください。</p>
         <p><Link href="/safety" className="atlas-source-link">鍼灸の安全性と受診の目安</Link></p>
-      </section>}
+      </section>
 
-      <AcupointTopic topic="nearby">
+      <AcupointTopic topic="nearby" extra>
         {point.distinction && <p id={point.nearby.length ? undefined : "extra-point-nearby-heading"} className={styles.revision}>{point.distinction}</p>}
         {point.nearby.length > 0 && <ul id="extra-point-nearby-heading" className={`atlas-target ${styles.nearby}`}>
           {point.nearby.map(nearby => (
@@ -236,6 +236,7 @@ export default async function ExtraPointPage({ params }: Props) {
 
       <section id="extra-point-sources" className={`atlas-target ${styles.section}`} aria-labelledby="extra-point-sources-heading">
         <h2 id="extra-point-sources-heading" className={styles.sectionTitle}>名称と分類の出典</h2>
+        <Link href={"/contact?source=" + encodeURIComponent(point.href)} className="atlas-source-link">この奇穴の掲載内容・出典の訂正を依頼する</Link>
         {point.classification && <p>{point.classification}</p>}
         <ul className={styles.sources}>
           <li>

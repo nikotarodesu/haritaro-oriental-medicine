@@ -131,3 +131,9 @@ export function searchMatchHint(index: ReturnType<typeof prepareSearchItem>, que
   }).filter(Boolean))];
   return terms.length ? '索引語「' + terms.join('」「') + '」に一致' : null;
 }
+
+export function publicationIdentifier(query: string) {
+  const pmid = /^(?:pmid\s*:?\s*|https?:\/\/pubmed\.ncbi\.nlm\.nih\.gov\/)(\d{1,9})\/?$/u.exec(query);
+  const doi = /^(?:doi\s*:?\s*|https?:\/\/(?:dx\.)?doi\.org\/)(10\.\d{4,9}\/\S+)$/u.exec(query);
+  return pmid?.[1] ?? doi?.[1];
+}

@@ -1,3 +1,4 @@
+import SearchGuidance from "@/components/search/SearchGuidance";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ChevronDown, SlidersHorizontal } from "lucide-react";
@@ -46,6 +47,7 @@ export default async function SearchPage({ searchParams }: {
       <PlatformSearchForm key={query} query={query} category={category} purpose={requestedPurpose} />
       {query && <section className="space-y-4" aria-labelledby="search-results-title">
         <h2 id="search-results-title" className="sr-only">「{query}」の検索結果</h2>
+        <SearchGuidance query={query} />
         <details className="platform-search-filters">
           <summary>
             <SlidersHorizontal aria-hidden="true" size={16} />
@@ -86,7 +88,7 @@ export default async function SearchPage({ searchParams }: {
           <ul className="platform-result-list">
             {results.slice((page - 1) * PAGE_SIZE, page * PAGE_SIZE).map(({ item, hint, href }) => (
               <li key={item.id}>
-                <PlatformSearchResultCard item={item} href={href} hint={hint} />
+                <PlatformSearchResultCard query={query} item={item} href={href} hint={hint} />
               </li>
             ))}
           </ul>
