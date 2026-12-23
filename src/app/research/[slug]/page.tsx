@@ -142,9 +142,9 @@ export default async function ResearchDetailPage({ params }: Props) {
         )}
       </dl>
 
-      <nav className="flex flex-wrap gap-x-5 border-b border-frame text-sm font-semibold" aria-label="研究記事の目次">
+      <nav className="flex flex-wrap gap-2" aria-label="研究記事の目次">
         {[...sections, { id: "source", heading: "出典" }].map(({ id, heading }) => (
-          <a key={id} className="ui-text-link inline-flex min-h-11 items-center" href={`#${article.slug}-${id}`}>{heading}</a>
+          <a key={id} className="flex min-h-11 items-center rounded-lg border border-frame bg-panel px-3 py-2 text-sm font-semibold text-accent hover:border-accent focus-visible:outline-2 focus-visible:outline-offset-2" href={`#${article.slug}-${id}`}>{heading}</a>
         ))}
       </nav>
 

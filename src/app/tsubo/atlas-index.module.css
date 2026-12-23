@@ -57,7 +57,7 @@
   .header p::before { display: none; }
 }
 .header h1 {
-  color: var(--atlas-accent);
+  color: var(--text-sumi);
   font: 600 clamp(1.52rem, 8.2vw, 2.55rem)/1.35 var(--font-serif);
   letter-spacing: .025em;
 }
@@ -145,7 +145,7 @@
 .index :global(.tsubo-map-header h2),
 .index :global(#tsubo-detail-filters h2) {
   font: 600 clamp(1rem, 4.8vw, 1.3rem)/1.5 var(--font-serif);
-  color: var(--atlas-accent);
+  color: var(--text-sumi);
 }
 .index :global(#tsubo-detail-filters h2) { padding-block: .6rem; }
 .index :global(.tsubo-map-views) {
@@ -230,7 +230,7 @@
 .index :global(.dictionary-search-shortcuts) a span { text-wrap: balance; }
 .index :global(.atlas-result-title h3) {
   font-family: var(--font-serif);
-  font-size: 1.2rem;
+  font-size: 1.0625rem;
   color: var(--atlas-accent);
   line-height: 1.5;
 }
@@ -325,7 +325,40 @@
   .index :global(.tsubo-map-picker:has(.tsubo-map-examples) .tsubo-map-choice) { min-height: 2.75rem; }
 }
 
+/* 補助導線カードはPCの左カラム専用（デザイン案9）。スマホでは従来の下部リンク行を使う */
+.index :global(.dictionary-browse-cards) { display: none; }
+
 @media (min-width: 55rem) {
+  .index :global(.dictionary-browse-cards) {
+    display: grid;
+    gap: .6rem;
+    margin-top: 1.1rem;
+  }
+  .index :global(.dictionary-browse-cards) a {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: .5rem;
+    min-height: 3.25rem;
+    padding: .7rem .9rem;
+    border: 1px solid var(--atlas-line);
+    border-radius: .65rem;
+    background: var(--atlas-paper);
+    color: var(--atlas-accent);
+    font-weight: 600;
+    font-size: .9375rem;
+    line-height: 1.55;
+  }
+  .index :global(.dictionary-browse-cards) a:hover { border-color: var(--atlas-accent); background: var(--atlas-soft); }
+  .index :global(.dictionary-browse-cards) a svg { flex: none; }
+  .index :global(.dictionary-browse-cards) small {
+    display: inline-block;
+    margin-inline-start: .55em;
+    color: var(--atlas-muted);
+    font-size: .8125rem;
+  }
+  /* PCでは全面幅の補助リンク行を左カラムのカードに吸収する */
+  .index :global(.atlas-search-layout > form + [data-atlas-browse-tools]) { display: none; }
   .index :global(.atlas-search-panel) {
     grid-template-columns: minmax(0, 45fr) minmax(0, 55fr);
     gap: .55rem clamp(2rem, 5vw, 4.5rem);

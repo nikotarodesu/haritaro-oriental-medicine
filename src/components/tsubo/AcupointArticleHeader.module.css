@@ -52,18 +52,27 @@
   border-width: 1.5px;
 }
 
+/* ヒーローの主CTAは全穴で塗りボタンに統一（デザイン案8。従来は合谷のみ塗りボタンだった） */
 .landmarks {
   display: inline-flex;
   align-items: center;
+  justify-content: center;
   gap: .5rem;
-  min-height: 2.75rem;
+  min-height: 3rem;
+  max-width: 100%;
   margin-block-start: .55rem;
-  color: var(--atlas-accent);
+  padding: .375rem .875rem;
+  border-radius: .5rem;
+  background: var(--action-bg);
+  color: var(--action-text);
   font-size: .9375rem;
   font-weight: 600;
-  text-decoration: underline;
-  text-underline-offset: .3em;
+  line-height: 1.5;
+  text-align: center;
+  text-wrap: balance;
 }
+
+.landmarks:hover { background: var(--action-hover); text-decoration: underline; text-underline-offset: .3em; }
 
 .landmarks > svg { flex: none; }
 
@@ -75,6 +84,11 @@
   }
   .spread .location { align-self: center; }
   .landmarks { font-size: .875rem; gap: .2rem; }
+}
+
+@media (max-width: 24rem) {
+  .landmarks { padding-inline: .375rem; }
+  .landmarks > svg { display: none; }
 }
 
 @media print {

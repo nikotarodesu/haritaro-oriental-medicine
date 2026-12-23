@@ -1,3 +1,9 @@
+/* 見出しトークン（デザイン案2で統一）:
+   h1 = 明朝600・28〜34px・墨色（--text-sumi）
+   h2 = 明朝600・20〜22px＋左バー帯（このファイルの帯様式）
+   h3 = ゴシック700・16〜17px・墨色
+   ページ種別CSSの見出し上書きは、この3段に寄せる。 */
+
 /* Mark a change of topic, leaving card titles, disclosure controls and alerts distinct. */
 main :is(
   h2.topic-heading,

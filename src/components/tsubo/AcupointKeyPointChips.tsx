@@ -26,7 +26,7 @@ export default function AcupointKeyPointChips({ types }: { types: KeyPointChipTy
               onClick={() => setOpenId(current => (current === type.id ? null : type.id))}
               className="atlas-source-link inline-flex min-h-11 min-w-11 items-center justify-center text-sm whitespace-nowrap"
             >
-              <span className="rounded-md bg-panel-selected px-1.5 py-1">{type.label}</span>
+              <span className="inline-flex min-h-8 items-center rounded-md bg-panel-selected px-3 py-1">{type.label}</span>
             </button>
           </li>
         ))}

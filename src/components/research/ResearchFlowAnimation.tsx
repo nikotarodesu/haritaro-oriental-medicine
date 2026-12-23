@@ -1,14 +1,84 @@
-import type { ResearchFlow } from "@/data/researchData";
+import type { ResearchFlow, ResearchFlowGroup } from "@/data/researchData";
 
 /**
  * 試験の流れ図（研究アーカイブ用アニメーション）。
  * 1 対象 → 2 割り付け → 3 群ごとの治療 → 4 測定 の順に枠が灯り、
  * 揃った状態を保ってから一斉に色なしへ戻るループ。
  * 数値・群名・頻度・測定時点は記事データ（researchData.ts）から渡す。
+ *
+ * レーン内は「群ボックス／8px以上の間隔／頻度ピル／完了人数」のフレックス配置。
+ * 群ボックスの幅は内容に合わせて最大55%まで広げ、群名が収まらない場合は
+ * ボックスの中で2行に折り返す（長い群名が人数やピルに重ならないように）。
  */
+
+/** 全角1文字を fontSize px として文字幅を概算する（半角は約0.55倍）。 */
+function textWidth(text: string, fontSize: number): number {
+  let width = 0;
+  for (const ch of text) {
+    width += /[ -~]/.test(ch) ? fontSize * 0.55 : fontSize;
+  }
+  return width;
+}
+
+/** 群名を maxWidth に収まるよう最大2行に折る。空白があればそこで優先的に折る。 */
+function wrapGroupName(name: string, maxWidth: number): string[] {
+  if (textWidth(name, 13) <= maxWidth) return [name];
+  const spaceIndex = Math.max(name.lastIndexOf(" "), name.lastIndexOf("　"));
+  if (spaceIndex > 0) {
+    const head = name.slice(0, spaceIndex);
+    const tail = name.slice(spaceIndex + 1);
+    if (textWidth(head, 13) <= maxWidth && textWidth(tail, 13) <= maxWidth) return [head, tail];
+  }
+  let line = "";
+  let rest = name;
+  for (const ch of name) {
+    if (textWidth(line + ch, 13) > maxWidth) break;
+    line += ch;
+    rest = name.slice(line.length);
+  }
+  return rest ? [line, rest] : [line];
+}
+
+interface LaneLayout {
+  group: ResearchFlowGroup;
+  top: number;
+  height: number;
+  boxWidth: number;
+  nameLines: string[];
+  pillX: number;
+  pillWidth: number;
+  pillLabel: string;
+}
+
+const LANE_X = 40;
+const LANE_RIGHT = 352;
+const BOX_MAX_WIDTH = (LANE_RIGHT - LANE_X) * 0.55; // レーン幅の55%
+const DONE_X = 284;
+
+function layoutLane(group: ResearchFlowGroup, fallbackSchedule: string, top: number): LaneLayout {
+  const pillLabel = group.schedule ?? fallbackSchedule;
+  // 完了人数の表示領域（DONE_X以降）を確保したうえで、ピルとボックスに残りを配分する
+  const pillWidth = Math.min(Math.max(textWidth(pillLabel, 12) + 22, 72), 128);
+  const boxLimit = Math.min(BOX_MAX_WIDTH, DONE_X - 8 - pillWidth - 8 - LANE_X);
+  const nameLines = wrapGroupName(group.name, boxLimit - 18);
+  const contentWidth = Math.max(
+    ...nameLines.map((line) => textWidth(line, 13)),
+    textWidth(group.detail, 11),
+  );
+  const boxWidth = Math.max(118, Math.min(contentWidth + 18, boxLimit));
+  const pillX = LANE_X + boxWidth + 8;
+  const height = nameLines.length > 1 ? 52 : 38;
+  return { group, top, height, boxWidth, nameLines, pillX, pillWidth, pillLabel };
+}
+
 export default function ResearchFlowAnimation({ flow }: { flow: ResearchFlow }) {
-  const laneTop = (index: number) => 88 + index * 46;
-  const lanesEnd = 88 + flow.groups.length * 46 - 8;
+  let nextTop = 88;
+  const lanes = flow.groups.map((group) => {
+    const lane = layoutLane(group, flow.schedule, nextTop);
+    nextTop += lane.height + 8;
+    return lane;
+  });
+  const lanesEnd = nextTop - 8;
   const measureLabelY = lanesEnd + 24;
   const lineY = lanesEnd + 50;
   const height = lineY + 34;
@@ -42,18 +112,21 @@ export default function ResearchFlowAnimation({ flow }: { flow: ResearchFlow }) 
         <line x1="180" y1="76" x2="180" y2="86" className="rf-ln" />
 
         {/* 3: 群のレーン */}
-        <text x="18" y={laneTop(0) + 24} className="rf-num rf-t3">3</text>
-        {flow.groups.map((group, index) => {
-          const top = laneTop(index);
+        <text x="18" y={lanes[0].top + 24} className="rf-num rf-t3">3</text>
+        {lanes.map((lane) => {
+          const { group, top, height: laneHeight, boxWidth, nameLines, pillX, pillWidth, pillLabel } = lane;
+          const detailY = top + 17 + nameLines.length * 13;
           return (
             <g key={group.name}>
-              <rect x="40" y={top} width="118" height="38" rx="6" className="rf-box rf-s3" />
-              <text x="50" y={top + 17} className="rf-lbl-l">{group.name}</text>
-              <text x="50" y={top + 30} className="rf-sub-l">{group.detail}</text>
-              <rect x="168" y={top + 9} width="106" height="20" rx="10" className="rf-bar" />
-              <text x="221" y={top + 22} className="rf-bar-label">{group.schedule ?? flow.schedule}</text>
-              <text x="284" y={top + 17} className="rf-done">{group.completed}</text>
-              <text x="284" y={top + 30} className="rf-sub-l">{group.completedNote}</text>
+              <rect x={LANE_X} y={top} width={boxWidth} height={laneHeight} rx="6" className="rf-box rf-s3" />
+              {nameLines.map((line, lineIndex) => (
+                <text key={lineIndex} x={LANE_X + 10} y={top + 17 + lineIndex * 13} className="rf-lbl-l">{line}</text>
+              ))}
+              <text x={LANE_X + 10} y={detailY} className="rf-sub-l">{group.detail}</text>
+              <rect x={pillX} y={top + (laneHeight - 20) / 2} width={pillWidth} height="20" rx="10" className="rf-bar" />
+              <text x={pillX + pillWidth / 2} y={top + laneHeight / 2 + 4} className="rf-bar-label">{pillLabel}</text>
+              <text x={DONE_X} y={top + laneHeight / 2 - 2} className="rf-done">{group.completed}</text>
+              <text x={DONE_X} y={top + laneHeight / 2 + 11} className="rf-sub-l">{group.completedNote}</text>
             </g>
           );
         })}

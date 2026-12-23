@@ -9,29 +9,7 @@
   gap: .375rem;
 }
 
-.folio :global(.atlas-point-header) a[href="#acupoint-diagram"] {
-  justify-content: center;
-  max-width: 100%;
-  padding: .375rem .875rem;
-  border-radius: .5rem;
-  background: var(--atlas-accent);
-  color: var(--atlas-paper);
-  text-decoration: none;
-  line-height: 1.5;
-  text-align: center;
-  text-wrap: balance;
-}
-
-.folio :global(.atlas-point-header) a[href="#acupoint-diagram"]:hover {
-  text-decoration: underline;
-}
-
-@media (max-width: 24rem) {
-  .folio :global(.atlas-point-header) a[href="#acupoint-diagram"] {
-    padding-inline: .375rem;
-  }
-  .folio :global(.atlas-point-header) a[href="#acupoint-diagram"] > svg { display: none; }
-}
+/* ヒーローCTAの塗りボタン様式は AcupointArticleHeader の .landmarks に統一済み（デザイン案8） */
 
 @media (width < 45rem) {
   .folio :global(.point-toc) {

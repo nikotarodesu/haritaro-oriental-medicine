@@ -9,8 +9,8 @@ export default function ProcedureFigure({ figure }: { figure: ResearchProcedureF
           <li key={step.label} className="flex items-baseline gap-3 text-sm leading-relaxed">
             <span className="font-semibold text-[var(--accent-readable)] tabular-nums">{index + 1}.</span>
             <span>
-              <strong className="text-ink">{step.label}</strong>
-              <span className="text-muted"> ― {step.detail}</span>
+              <strong className="block text-ink">{step.label}</strong>
+              <span className="block text-muted">{step.detail}</span>
             </span>
           </li>
         ))}

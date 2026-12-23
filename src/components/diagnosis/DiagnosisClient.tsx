@@ -434,10 +434,11 @@ ${DIAGNOSIS_QUESTIONS.map(question => `${question.text}：${statusLabels[questio
           ? "五労は生活動作を振り返るための伝統的な分類です。臓器の状態や病気の有無を調べる検査ではありません。"
           : DIAGNOSIS_GUIDANCE_SCOPE}
         summary={activeTab === "self" ? DIAGNOSIS_GUIDANCE_SUMMARY : undefined}
+        safetyLinkInDetails={activeTab === "self"}
       />
       {activeTab === "self" && <div className="space-y-3">
-        {/* 免責事項バナー */}
-        <div className="p-3.5 sm:p-4 rounded-2xl bg-[#FAF8F5] dark:bg-[#152028] border border-linen  flex items-start gap-2.5 text-xs text-[#59615D] dark:text-[#96A6B2] shadow-2xs">
+        {/* 緊急時の案内は帯状に圧縮し、開始ボタンをファーストビュー内へ上げる */}
+        <div className="flex items-start gap-2 border-y border-linen py-2 text-xs text-[#59615D] dark:text-[#96A6B2]">
           <AlertCircle className="w-4 h-4 text-ochre  shrink-0 mt-0.5" />
           <p className="leading-relaxed">
             急に体調が悪くなったときは、チェックを中断して医療機関を受診してください。急な息苦しさや意識の異常などがあるときは、すぐに119番へ連絡してください。

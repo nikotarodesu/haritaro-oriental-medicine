@@ -35,8 +35,8 @@ export default function AdSenseSlot({
       <p className="mb-2 text-center text-xs text-[#59615D] dark:text-[#A0B0BC]">広告</p>
       <ins
         ref={ad}
-        className="adsbygoogle block max-w-full"
-        style={{ display: "block", maxWidth: "100%" }}
+        className="adsbygoogle block max-h-[280px] max-w-full overflow-hidden"
+        style={{ display: "block", maxWidth: "100%", maxHeight: "280px" }}
         data-ad-client={publisherId}
         data-ad-slot={slotId}
         data-ad-format="auto"

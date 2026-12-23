@@ -30,6 +30,7 @@ import { getKeyPointFilterLabel, isAcupointInKeyPointType, KEY_POINT_FILTER_LABE
 import { setAnalyticsDisabled, trackAtlasIndexAction } from "@/utils/analytics";
 import { readAtlasBodyMapView, atlasDictionaryHref, readAtlasIndexPosition, restoreAtlasIndexGroups, focusAtlasIndexPoint, revealAtlasIndexFragment, rememberAtlasDictionaryPosition, takeAtlasDictionaryRestore, type AtlasDictionaryPosition, type AtlasBodyMapView } from "@/utils/atlasDictionaryPosition";
 import { EXTRA_POINTS } from "@/data/tsubo/extraPoints";
+import { TSUBO_SYMPTOM_INDEX_PATH, TSUBO_SYMPTOM_INDEX_TITLE } from "@/data/tsubo/atlas/traditionalSymptomIndex";
 import { atlasLocationWithoutUnitNote } from "@/data/tsubo/friendlyLocations";
 
 type SortOption = "meridian" | "kana" | "detailed";
@@ -578,6 +579,27 @@ export default function TsuboInteractiveClient({ bodyMapChoices, heading, featur
             !(showBodyMap && hasRegion || showFilters && hasMeridian) && (
               <a href="#tsubo-list" className="tsubo-result-jump">{resultsLinkText}<ArrowRight size={16} aria-hidden="true" /></a>
             )}
+          {/* PCでは下部の全面幅リンク行の代わりに、左カラムへ補助導線カードを積む（デザイン案9） */}
+          {!hasSearchQuery && (
+            <nav aria-label="ツボ図鑑のほかの探し方（左カラム）" className="dictionary-browse-cards">
+              {browsingWithoutFilters && totalItems > 0 && (
+                <a href="#tsubo-list">
+                  <span>全{allPoints.length}穴を見る</span><ArrowRight size={16} aria-hidden="true" />
+                </a>
+              )}
+              <Link href={TSUBO_SYMPTOM_INDEX_PATH}>
+                <span>{TSUBO_SYMPTOM_INDEX_TITLE}</span><ArrowRight size={16} aria-hidden="true" />
+              </Link>
+              {nearbyComparisons && (
+                <a href="#nearby-comparisons">
+                  <span>部位別の比較図</span><ArrowRight size={16} aria-hidden="true" />
+                </a>
+              )}
+              <Link href="/tsubo/compare?empty=1">
+                <span>自分で選んで比べる<small>最大3穴</small></span><ArrowRight size={16} aria-hidden="true" />
+              </Link>
+            </nav>
+          )}
         </div>
       </form>
       {!hasSearchQuery && <>{browseTools}{indexLinks}</>}

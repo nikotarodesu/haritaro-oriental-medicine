@@ -33,7 +33,24 @@
 @keyframes rfFill3 { 0%, 38% { fill: var(--text-secondary); } 46%, 86% { fill: var(--rf-accent); } 93%, 100% { fill: var(--text-secondary); } }
 @keyframes rfFill4 { 0%, 58% { fill: var(--text-secondary); } 66%, 86% { fill: var(--rf-accent); } 93%, 100% { fill: var(--text-secondary); } }
 @media (prefers-reduced-motion: reduce) {
-  .rf-s1, .rf-s2, .rf-s3, .rf-s4, .rf-t1, .rf-t2, .rf-t3, .rf-t4 { animation: none; }
+  .rf-s1, .rf-s2, .rf-s3, .rf-t4, .rf-t1, .rf-t2, .rf-t3, .rf-t4 { animation: none; }
+}
+
+/* 研究アーカイブ一覧の絞り込みチップ（デザイン案6）: 素のテキストからピル型へ統一 */
+.research-index .directory-filters { gap: .45rem; }
+.research-index .directory-filters button {
+  min-height: 2.25rem;
+  padding: .3rem .875rem;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  background: var(--accent-soft);
+  color: var(--text-sumi);
+}
+.research-index .directory-filters button:hover { border-color: var(--border-control); color: var(--text-sumi); }
+.research-index .directory-filters button[aria-pressed="true"] {
+  background: var(--action-bg);
+  color: var(--action-text);
+  border-color: transparent;
 }
 
 .rd-anim { margin-inline: auto; max-width: 30rem; }

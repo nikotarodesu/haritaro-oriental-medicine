@@ -73,7 +73,7 @@
 .atlas-directory-guides .atlas-text-action { gap: .35rem; }
 /* 見出しの色のルール（B-11で明文化）: 差し色（--atlas-accent）にするのは資料・研究・ガイド系の見出し
    （名前の由来、研究で調べたこと、研究から探す、掲載範囲と参照資料など）だけ。本文系の見出しは本文色にする。 */
-.atlas-section-title { margin-bottom: .625rem; font-size: clamp(1.25rem, 3vw, 1.6rem); font-weight: 700; line-height: 1.45; }
+.atlas-section-title { margin-bottom: .625rem; font-size: clamp(1.25rem, 3vw, 1.375rem); font-weight: 700; line-height: 1.45; }
 .atlas-who-location { margin-top: 1.125rem; padding: .75rem 1rem .25rem; border: 1px solid var(--atlas-line); border-radius: .65rem; background: var(--atlas-paper); }
 .atlas-who-location h3 { display: flex; flex-wrap: wrap; align-items: baseline; gap: .125rem .65rem; margin-bottom: .35rem; font-weight: 700; }
 .atlas-who-location h3 span { color: var(--atlas-muted); font-size: .8125rem; font-weight: 400; }
@@ -312,7 +312,7 @@
   line-height: 1.7;
 }
 
-.atlas-safety h2 { display: flex; align-items: center; gap: .5rem; font-size: .9375rem; font-weight: 700; }
+.atlas-safety h2 { display: flex; align-items: center; gap: .5rem; font-size: 1rem; font-weight: 700; }
 .atlas-guide-points-heading { margin-bottom: .625rem; }
 .atlas-guide-points-heading .atlas-section-title { margin-bottom: .25rem; }
 .atlas-related-points { display: grid; gap: .625rem; }
@@ -336,9 +336,9 @@
 .atlas-guide-section > .atlas-section-title { margin-bottom: 0; }
 .atlas-observations { padding: .85rem 1rem; border-radius: .65rem; background: var(--atlas-soft); }
 .atlas-observations ul { margin-top: .375rem; }
-.atlas-section-nav { display: flex; flex-wrap: wrap; gap: 0 1.25rem; border-block: 1px solid var(--atlas-line); }
-.atlas-section-nav a { display: inline-flex; min-height: 2.75rem; align-items: center; color: var(--atlas-accent); font-size: .875rem; font-weight: 600; }
-.atlas-section-nav a:hover { text-decoration: underline; text-underline-offset: .23em; }
+.atlas-section-nav { display: flex; flex-wrap: wrap; gap: .5rem; }
+.atlas-section-nav a { display: inline-flex; min-height: 2.75rem; align-items: center; gap: .35rem; padding: .5rem .75rem; border: 1px solid var(--atlas-line); border-radius: .5rem; background: var(--atlas-paper); color: var(--atlas-accent); font-size: .875rem; font-weight: 600; }
+.atlas-section-nav a:hover { border-color: var(--atlas-accent); background: var(--atlas-soft); text-decoration: underline; text-underline-offset: .23em; }
 
 .atlas-point-header { display: grid; gap: .6rem; }
 .atlas-point-identity { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 .65rem; }
@@ -738,7 +738,7 @@
 .atlas-dimension-key li { display: grid; grid-template-columns: 1.5rem minmax(0, 1fr) auto; gap: .45rem; align-items: start; padding: .5rem .6rem; border-radius: .5rem; color: var(--atlas-ink); background: var(--atlas-soft); }
 .atlas-dimension-key li:only-child { grid-template-columns: minmax(0, 1fr) auto; }
 .atlas-dimension-key-letter { display: grid; place-items: center; width: 1.5rem; height: 1.5rem; border: 1px solid var(--atlas-accent); border-radius: 50%; color: var(--atlas-accent); font-size: .8125rem; font-weight: 700; }
-.atlas-dimension-key-location { min-width: 0; }
+.atlas-dimension-key-location { min-width: 0; min-height: 2rem; display: grid; align-content: center; }
 .atlas-dimension-key-location > span { display: block; color: var(--atlas-muted); font-size: .8125rem; }
 .atlas-dimension-key-value { text-align: end; font-size: .8125rem; }
 .atlas-dimension-key-value strong { color: var(--atlas-accent); font-size: 1rem; white-space: nowrap; }
@@ -1108,29 +1108,29 @@
   .atlas-page :is(.atlas-result-card, .atlas-guide-card, .atlas-related-point) { transition: none; }
 }
 
-/* Acupoint page contents nav: small anchor chips under the article header. */
+/* Acupoint page contents nav: anchor chips under the article header.
+   ページ内目次は全ページ種別でチップ様式（44px・罫あり）に統一（デザイン案7）。 */
 .point-toc {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  border-block: 1px solid var(--atlas-line);
+  display: flex;
+  flex-wrap: wrap;
+  gap: .5rem;
 }
 .point-toc a {
-  display: grid;
-  place-items: center;
-  min-height: 2.85rem;
-  padding: .25rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 2.75rem;
+  padding: .5rem .75rem;
+  border: 1px solid var(--atlas-line);
+  border-radius: .5rem;
+  background: var(--atlas-paper);
   color: var(--atlas-accent);
   text-align: center;
   line-height: 1.4;
   font-size: .875rem;
   font-weight: 600;
 }
-.point-toc a:hover { background: var(--atlas-soft); text-decoration: underline; text-underline-offset: .2em; }
-.point-toc a:nth-child(n + 4) { border-top: 1px solid var(--atlas-line); }
-@media (min-width: 45rem) {
-  .point-toc { grid-template-columns: repeat(auto-fit, minmax(6rem, 1fr)); }
-  .point-toc a:nth-child(n + 4) { border: 0; }
-}
+.point-toc a:hover { border-color: var(--atlas-accent); background: var(--atlas-soft); text-decoration: underline; text-underline-offset: .2em; }
 
 .point-quick-summary {
   padding: clamp(.875rem, 2.5vw, 1.25rem);
@@ -1145,7 +1145,7 @@
   .atlas-entry .point-quick-summary-list > div { grid-template-columns: 1fr; gap: .1rem; }
 }
 .point-quick-summary-title {
-  font-size: 1.0625rem;
+  font-size: 1.25rem;
   font-weight: 700;
   line-height: 1.55;
   margin-bottom: .5rem;

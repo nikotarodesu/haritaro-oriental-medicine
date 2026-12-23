@@ -570,7 +570,7 @@ export const RESEARCH_ARTICLES: readonly ResearchArticle[] = [
     publishedAt: "2026-12-13",
     updatedAt: "2026-12-15",
     abstractCheckedAt: "2026-12-15",
-    symptomTags: ["せき", "慢性咳嗽"],
+    symptomTags: ["せき"],
     design: "ランダム化比較試験",
     population: "慢性咳嗽の患者68人",
     journal: "中国鍼灸（Zhongguo Zhen Jiu）",
@@ -653,6 +653,7 @@ export function getResearchArticlesByPointCode(code: string): ResearchArticle[] 
  */
 const SYMPTOM_TAG_ALIASES: Record<string, readonly string[]> = {
   不眠: ["不眠", "睡眠", "寝つけない"],
+  せき: ["せき", "慢性咳嗽", "咳"],
 };
 
 export function getResearchArticlesMatchingSymptom(texts: readonly string[]): ResearchArticle[] {

@@ -17,8 +17,8 @@ export default function ResearchIndexClient({ articles, tags }: Props) {
     : articles.filter((article) => article.symptomTags.includes(activeTag));
 
   return (
-    <section aria-label="研究紹介の一覧" className="space-y-4">
-      <h2 className="flex items-baseline justify-between gap-2 font-semibold text-ink" aria-live="polite" aria-atomic="true">
+    <section aria-label="研究紹介の一覧" className="research-index space-y-4">
+      <h2 className="flex items-baseline justify-between gap-2 text-xl font-semibold text-ink" aria-live="polite" aria-atomic="true">
         <span>{activeTag === "すべて" ? "研究記事" : activeTag}（{visible.length}件）</span>
         <span className="text-sm font-normal text-muted">公開日の新しい順</span>
       </h2>
@@ -37,13 +37,13 @@ export default function ResearchIndexClient({ articles, tags }: Props) {
         </div>
       )}
 
-      <ul role="list" className="grid">
+      <ul role="list" className="grid gap-3">
         {visible.map((article) => (
           <li key={article.slug}>
             <Link
               href={`/research/${article.slug}`}
               aria-labelledby={`research-title-${article.slug}`}
-              className="group flex h-full items-start justify-between gap-3 border-t border-frame py-5 hover:border-[var(--accent-readable)] sm:p-6 focus-visible:outline-2 focus-visible:outline-offset-2"
+              className="group flex h-full items-start justify-between gap-3 rounded-xl border border-frame bg-panel p-4 hover:border-[var(--accent-readable)] focus-visible:outline-2 focus-visible:outline-offset-2"
             >
               <div className="min-w-0">
                 <span className="flex flex-wrap items-baseline gap-x-3 gap-y-1 text-xs text-muted">
@@ -52,7 +52,7 @@ export default function ResearchIndexClient({ articles, tags }: Props) {
                   <span>{article.symptomTags.join("・")}</span>
                 </span>
                 <h3 id={`research-title-${article.slug}`} className="mt-2 font-serif text-lg font-semibold leading-relaxed text-ink group-hover:underline sm:text-xl">{article.title}</h3>
-                <span className="mt-2 block text-sm leading-[1.85] sm:text-base text-muted">{article.summary}</span>
+                <span className="mt-2 line-clamp-3 text-sm leading-[1.85] sm:text-base text-muted">{article.summary}</span>
               </div>
               <ArrowRight size={16} aria-hidden="true" className="mt-1 shrink-0 text-muted" />
             </Link>

@@ -148,6 +148,12 @@
   color: inherit;
 }
 .cover-headline-wide { display: none; }
+/* スマホでもPCと同じ大見出しを出す（案3）: 既存見出しの格上げのみで要素は増やさない */
+@media (max-width: 47.999rem) {
+  .cover-headline-compact { display: none; }
+  .cover-headline-wide { display: inline; }
+  .cover-action h2 { font-size: 1.75rem; line-height: 1.45; }
+}
 .cover-action .platform-search { gap: .4rem; max-width: none; }
 .cover .platform-search label { font-size: .875rem; font-weight: 500; color: var(--text-secondary); }
 .cover .platform-search input { min-height: 2.75rem; font-size: 1rem; }
@@ -470,7 +476,8 @@
 
 .home-solo {
   display: flex; flex-wrap: wrap; gap: .1rem .8rem; align-items: center; justify-content: center;
-  background: #1f4d3a; color: #fff; font-weight: 600; padding: .45rem .4rem;
-  min-height: 2.75rem; line-height: 1.5; font-size: clamp(.8125rem, 3.6vw, .9375rem);
+  background: var(--bg-washi); color: var(--accent-readable); font-weight: 600; padding: .2rem .4rem;
+  min-height: 2rem; line-height: 1.5; font-size: clamp(.8125rem, 3.6vw, .875rem);
+  border-bottom: 1px solid var(--border-subtle);
 }
 .home-solo:hover { text-decoration: underline; text-underline-offset: .22em; }
