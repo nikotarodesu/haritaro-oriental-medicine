@@ -72,12 +72,10 @@ function layoutLane(group: ResearchFlowGroup, fallbackSchedule: string, top: num
 }
 
 export default function ResearchFlowAnimation({ flow }: { flow: ResearchFlow }) {
-  let nextTop = 88;
-  const lanes = flow.groups.map((group) => {
-    const lane = layoutLane(group, flow.schedule, nextTop);
-    nextTop += lane.height + 8;
-    return lane;
-  });
+  const { lanes, nextTop } = flow.groups.reduce<{ lanes: LaneLayout[]; nextTop: number }>((layout, group) => {
+    const lane = layoutLane(group, flow.schedule, layout.nextTop);
+    return { lanes: [...layout.lanes, lane], nextTop: layout.nextTop + lane.height + 8 };
+  }, { lanes: [], nextTop: 88 });
   const lanesEnd = nextTop - 8;
   const measureLabelY = lanesEnd + 24;
   const lineY = lanesEnd + 50;
