@@ -30,7 +30,7 @@ for(const article of ARTICLES) {
  assert(lectureIds.has(guide.lectureId),article.id+' lecture'); assert(CURRICULUM_QUIZZES[guide.lectureId],article.id+' quiz');
  assert(PROGRESSIVE_CASES.some(c=>c.id===guide.caseId),article.id+' case');
  assert.equal(article.summary,guide.summary);
- assert.equal(article.updatedAt, '2026-12-02', article.id);
+ assert.equal(article.updatedAt, article.id === 'east-west-integrative-gerd-gastric' ? '2026-12-24' : '2026-12-02', article.id);
 }
 const { GLOSSARY_TERMS } = load('src/data/glossaryData');
 const terms=Object.values(GLOSSARY_TERMS); assert.equal(new Set(terms.map(term=>term.term)).size,terms.length);

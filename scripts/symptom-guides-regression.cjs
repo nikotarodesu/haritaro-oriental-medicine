@@ -224,14 +224,16 @@ async function main() {
     assert(content.dailyLife.length > 0 && content.dailyLife.every(({ title, body }) => html.includes(title) && html.includes(body)), `${guide.id}: daily advice appears in initial HTML`);
     assert(content.observations.length >= 3 && content.observations.every(item => html.includes(item)), `${guide.id}: practical details for the visit appear in initial HTML`);
     assert(safety && html.includes(safety.message), `${guide.id}: safety message appears before any interaction`);
-    assert(html.indexOf('id="safety"') < html.indexOf('aria-label="教材に出てくるツボへの案内"'), `${guide.id}: visit guidance precedes the first atlas shortcut`);
+    assert(html.indexOf('id="safety"') < html.indexOf('aria-label="受診時の記録と教材への案内"'), `${guide.id}: visit guidance precedes recording and study navigation`);
     const guideOrder = [safety.message, '受診時に伝えることへ', 'id="recording"', 'id="daily-life"', 'id="traditional"', 'id="acupoints"'].map(marker => html.indexOf(marker));
     assert(guideOrder.every((position, index) => position >= 0 && (index === 0 || position > guideOrder[index - 1])), `${guide.id}: triage and recording precede daily advice and study examples`);
     assert(html.includes('id="guide-points-heading" class="atlas-section-title">教材に出てくるツボ') && html.includes('図鑑で位置と安全上の注意を確認できます。'), `${guide.id}: readers see the educational context and can find safety information before choosing a point`);
     assert(html.includes(`aria-current="page">${guide.title}</span>`), `${guide.id}: breadcrumb identifies the current guide`);
     const recording = html.slice(html.indexOf('id="recording"'), html.indexOf('id="daily-life"'));
     checkRecordingFigure(recording, guide.id, SYMPTOM_RECORDING_EXAMPLES[guide.id]);
-    assert.equal((html.match(/href="#recording"/g) ?? []).length, 1, `${guide.id}: the recording section has one link in the table of contents`);
+    assert.equal((html.match(/href="#recording"/g) ?? []).length, 1, `${guide.id}: the recording section has one prominent link`);
+    assert.equal((html.match(/href="#acupoints"/g) ?? []).length, 1, `${guide.id}: preserve one secondary atlas-list link`);
+    assert(!html.includes('symptoms-first-badge') && !html.includes('まずここから'), `${guide.id}: no first-point treatment priority implication`);
     for (const study of getSymptomStudies(guide.id)) {
       assert(html.includes(study.result) && html.includes(study.limits), `${guide.id}: evidence appears alongside its limits`);
       assert(study.sources.every(source => schema['@graph'][0].citation.includes(source.url)), `${guide.id}: cited clinical studies are in the page schema`);

@@ -144,6 +144,7 @@ export default function RootLayout({
                   "@id": SITE_ORIGIN + "/#website",
                   "url": SITE_ORIGIN,
                   "name": SITE_NAME,
+                  "alternateName": "haritaro.jp",
                   "description": siteDescription,
                   "inLanguage": "ja",
                   "publisher": {

@@ -238,6 +238,11 @@ export default async function ArticleDetailPage({ params }: Props) {
           />
           </div>
 
+          {learningGuide && <section aria-labelledby="article-learning-next-title" className="space-y-4 border-t border-divider pt-6">
+            <h2 id="article-learning-next-title" className="reader-section-title">順に学ぶ</h2>
+            <LearningPathLinks lectureId={learningGuide.lectureId} lectureHref={readingPartHref(learningGuide.lectureId)} caseId={learningGuide.caseId} lectureTitle={learningLectureTitle} caseTitle={learningCaseTitle} />
+          </section>}
+
           <ReadingSequence
             id="article-next-reading"
             label="記事"
@@ -251,14 +256,10 @@ export default async function ArticleDetailPage({ params }: Props) {
             <div className="grid gap-3 md:grid-cols-3">{relatedArticles.map(({ article: next, reason }) => <ContentNavigationLink key={next.id} href={`/articles/${next.id}`} placement="article_next" articleId={next.id} className="flex min-w-0 flex-col gap-2 rounded-xl border border-frame bg-page p-4 hover:bg-panel-selected">
               <p className="text-sm font-semibold text-accent">{reason}</p>
               <h3 className="font-serif text-base font-semibold leading-relaxed">{next.title}</h3>
-              <span className="mt-auto inline-flex items-center justify-between gap-2 text-sm text-muted"><span>読了約 {next.readTime}</span><ArrowRight aria-hidden="true" className="h-4 w-4 shrink-0" /></span>
+              <span className="mt-auto inline-flex items-center justify-between gap-2 text-sm text-muted"><span>読了目安：約{next.readTime}</span><ArrowRight aria-hidden="true" className="h-4 w-4 shrink-0" /></span>
             </ContentNavigationLink>)}</div>
           </section>}
 
-          {learningGuide && <section aria-labelledby="article-learning-next-title" className="space-y-4 border-t border-divider pt-6">
-            <h2 id="article-learning-next-title" className="reader-section-title">順に学ぶ</h2>
-            <LearningPathLinks lectureId={learningGuide.lectureId} lectureHref={readingPartHref(learningGuide.lectureId)} caseId={learningGuide.caseId} lectureTitle={learningLectureTitle} caseTitle={learningCaseTitle} />
-          </section>}
           {/* 参考文献・学術エビデンス（PubMed・DOI・古典原典） */}
           <ArticleReferences references={resolvedReferences} />
 

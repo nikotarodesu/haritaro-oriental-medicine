@@ -89,13 +89,19 @@ async function checkGuideAndPractice(page) {
   await page.waitForURL('**/cases/case-01-headache-liver-fire#case-reasoning');
   await checkCaseAnchor(page, 'case-reasoning');
   await page.getByText('頭痛と目の充血があるとき、最初に何を聞きますか。', { exact: true }).waitFor();
-  const safety = page.locator('details#case-safety');
-  assert.equal(await safety.evaluate(details => details.open), false, 'Case safety details start folded when opening a question');
-  await page.getByRole('complementary', { name: '症例演習の注意' }).getByRole('link', { name: '受診の目安と鍼灸の安全性' }).waitFor();
+  const safety = page.locator('section#case-safety');
+  await safety.locator('p').first().waitFor({ state: 'visible' });
+  const sources = safety.locator('details');
+  assert.equal(await sources.evaluate(details => details.open), false, 'Case safety message is visible while source details start folded');
+  await page.getByRole('complementary', { name: '模擬症例の注意' }).getByRole('link', { name: '受診の目安と鍼灸の安全性' }).waitFor();
   await activateLinkWithKeyboard(page.getByRole('link', { name: '受診・安全上の注意を読む', exact: true }));
   await page.waitForURL('**/cases/case-01-headache-liver-fire#case-safety');
-  await page.locator('details#case-safety[open]').waitFor();
+  await safety.locator('p').first().waitFor({ state: 'visible' });
   await checkCaseAnchor(page, 'case-safety');
+  await sources.locator('summary').click();
+  assert.equal(await sources.evaluate(details => details.open), true, 'Source details remain independently available');
+  await sources.locator('summary').click();
+  await safety.locator('p').first().waitFor({ state: 'visible' });
   await activateLinkWithKeyboard(page.getByRole('link', { name: '安全上の注意から設問に戻る', exact: true }));
   await checkCaseAnchor(page, 'case-reasoning');
   await activateLinkWithKeyboard(page.getByRole('link', { name: '症状の経過を読む', exact: true }));
@@ -121,6 +127,10 @@ async function checkGuideAndPractice(page) {
   await activateLinkWithKeyboard(page.locator('#case-question-1').getByRole('link', { name: '第2問へ', exact: true }));
   await page.waitForURL('**/cases/case-01-headache-liver-fire#case-question-2');
   await checkCaseAnchor(page, 'case-question-2');
+  await activateLinkWithKeyboard(page.getByRole('link', { name: '受診・安全上の注意を読む', exact: true }));
+  await checkCaseAnchor(page, 'case-safety');
+  await activateLinkWithKeyboard(page.getByRole('link', { name: '安全上の注意から設問に戻る', exact: true }));
+  await checkCaseAnchor(page, 'case-question-2');
   for (const step of introductoryCase.reasoningSteps.slice(1).reverse()) {
     const correctAnswer = step.options.find(option => option.isCorrect);
     await page.getByRole('button', { name: correctAnswer.label, exact: true }).click();
@@ -130,6 +140,10 @@ async function checkGuideAndPractice(page) {
   assert.equal(await result.evaluate(panel => panel.previousElementSibling?.id), 'case-question-2', 'The result follows the question that completed the case');
   await result.getByRole('link', { name: '次の症例へ（症例2）', exact: true }).waitFor();
   await result.getByRole('link', { name: '症例一覧に戻る', exact: true }).waitFor();
+  await activateLinkWithKeyboard(page.getByRole('link', { name: '受診・安全上の注意を読む', exact: true }));
+  await checkCaseAnchor(page, 'case-safety');
+  await activateLinkWithKeyboard(page.getByRole('link', { name: '安全上の注意から振り返りに戻る', exact: true }));
+  await checkCaseAnchor(page, CASE_REVIEW_ANCHOR);
   await result.getByText('解答例と異なる1問を見直す', { exact: true }).click();
   await activateLinkWithKeyboard(result.getByRole('link', { name: /^第1問.*解説に戻る$/ }));
   await checkCaseAnchor(page, 'case-question-1');
@@ -185,7 +199,7 @@ async function checkGuideAndPractice(page) {
   await open(page, '/cases/case-11-cervicobrachial-syndrome');
   await caseNavigation.getByRole('link', { name: '次の症例へ（症例12）', exact: true }).waitFor();
   await open(page, '/cases/case-01-headache-liver-fire#case-safety');
-  await page.locator('details#case-safety[open]').waitFor();
+  await page.locator('section#case-safety > div > p').first().waitFor({ state: 'visible' });
   await checkCaseAnchor(page, 'case-safety');
 
   await open(page, '/symptoms/headache-stiff-neck');

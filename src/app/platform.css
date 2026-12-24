@@ -147,11 +147,8 @@
   letter-spacing: .06em;
   color: inherit;
 }
-.cover-headline-wide { display: none; }
 /* 小さい画面では目的と主要操作を一画面に。検索は全モード共通。 */
 @media (max-width: 47.999rem) {
-  .cover-headline-compact { display: inline; }
-  .cover-headline-wide { display: none; }
   .cover-action h2 { font-size: clamp(1.25rem, 5vw, 1.55rem); line-height: 1.35; }
 }
 .cover-copy > .platform-search { gap: .4rem; max-width: none; margin-block: .45rem .65rem; }
@@ -330,8 +327,6 @@
     font: 650 1rem/1.5 var(--font-serif);
     letter-spacing: .065em;
   }
-  .cover-headline-compact { display: none; }
-  .cover-headline-wide { display: inline; }
   .cover-action h2 { margin-block: clamp(.9rem, 1.8vw, 1.5rem); font-size: clamp(1.8rem, 3vw, 2.6rem); line-height: 1.42; }
   .cover .platform-search input { min-height: 3.05rem; }
   .cover .platform-search button { padding-inline: 1.55rem; }

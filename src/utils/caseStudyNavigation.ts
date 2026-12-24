@@ -1,3 +1,5 @@
+import type { CaseDifficulty } from "@/types/clinicalCase";
+
 export const CASE_REASONING_ANCHOR = "case-reasoning";
 export const CASE_REVIEW_ANCHOR = "case-practice-review";
 export const CASE_REVIEW_LECTURE_ID = "lecture-diagnosis-1";
@@ -22,21 +24,38 @@ export const CASE_CATALOG_FILTERS = [
 ];
 const groupedCaseNumbers = new Set(CASE_SYMPTOM_GROUPS.flatMap(group => group.caseNumbers));
 
-export type CaseCatalogPosition = { id: string; caseNumber: number };
+export const CASE_DIFFICULTY_FILTERS = [
+  { id: "all", label: "全難易度", difficulty: null },
+  { id: "beginner", label: "初級", difficulty: "初級" },
+  { id: "intermediate", label: "中級", difficulty: "中級" },
+  { id: "advanced", label: "上級", difficulty: "上級" },
+] as const satisfies readonly { id: string; label: string; difficulty: CaseDifficulty | null }[];
+
+export type CaseCatalogPosition = { id: string; caseNumber: number; difficulty: CaseDifficulty };
 
 export function caseCatalogFilter(symptom: string | null) {
   return CASE_CATALOG_FILTERS.find(({ id }) => id === symptom)?.id ?? "all";
 }
 
-export function filterCaseCatalog<T extends { caseNumber: number }>(entries: readonly T[], filter: string) {
-  const group = CASE_SYMPTOM_GROUPS.find(({ id }) => id === filter);
-  if (group) return entries.filter(({ caseNumber }) => group.caseNumbers.includes(caseNumber));
-  if (filter === "other") return entries.filter(({ caseNumber }) => !groupedCaseNumbers.has(caseNumber));
-  return entries;
+export function caseCatalogDifficulty(difficulty: string | null) {
+  return CASE_DIFFICULTY_FILTERS.find(({ id }) => id === difficulty)?.id ?? "all";
 }
 
-export function nextCaseInCatalog(cases: readonly CaseCatalogPosition[], caseId: string, filter: string) {
-  const visible = filterCaseCatalog(cases, filter);
+export function filterCaseCatalog<T extends { caseNumber: number; difficulty?: CaseDifficulty }>(
+  entries: readonly T[],
+  filter: string,
+  difficulty: string | null = null,
+) {
+  const group = CASE_SYMPTOM_GROUPS.find(({ id }) => id === filter);
+  const selectedDifficulty = CASE_DIFFICULTY_FILTERS.find(({ id }) => id === caseCatalogDifficulty(difficulty))?.difficulty;
+  return entries.filter(entry => {
+    const matchesSymptom = group ? group.caseNumbers.includes(entry.caseNumber) : filter !== "other" || !groupedCaseNumbers.has(entry.caseNumber);
+    return matchesSymptom && (!selectedDifficulty || entry.difficulty === selectedDifficulty);
+  });
+}
+
+export function nextCaseInCatalog(cases: readonly CaseCatalogPosition[], caseId: string, filter: string, difficulty: string | null = null) {
+  const visible = filterCaseCatalog(cases, filter, difficulty);
   const at = visible.findIndex(({ id }) => id === caseId);
   return at < 0 ? undefined : visible[at + 1];
 }
@@ -52,6 +71,17 @@ export function isReadingFromCaseCourse(params: Pick<URLSearchParams, "getAll"> 
 
 export function caseQuestionAnchor(stepNumber: number) {
   return `case-question-${stepNumber}`;
+}
+
+export function caseHrefWithFilters(href: string, symptom: string | null, difficulty: string | null = null) {
+  const filter = caseCatalogFilter(symptom);
+  const level = caseCatalogDifficulty(difficulty);
+  const url = new URL(href, "https://www.haritaro.jp");
+  if (filter === "all") url.searchParams.delete("symptom");
+  else url.searchParams.set("symptom", filter);
+  if (level === "all") url.searchParams.delete("difficulty");
+  else url.searchParams.set("difficulty", level);
+  return url.pathname + url.search + url.hash;
 }
 
 export function caseHrefWithSymptom(href: string, symptom: string | null) {

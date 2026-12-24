@@ -21,7 +21,7 @@ const study = load('src/data/tsubo/studyStorage');
 const entry = load('src/data/tsubo/practiceEntry');
 const { getPracticeContinuation, practiceDateLabel } = load('src/data/tsubo/continuation');
 const { isValidStudySession } = load('src/data/tsubo/studySessionValidation');
-const { MERIDIANS, getAllAcupoints, generateQuestionsForPoints } = load('src/data/tsubo/index');
+const { MERIDIANS, COURSE_UNITS, getAllAcupoints, generateQuestionsForPoints } = load('src/data/tsubo/index');
 const points = getAllAcupoints();
 const adapter = owner => ({ owner, values: () => ({}), set() {} });
 bridge.setLearningStorageAdapter(adapter('account-a'));
@@ -296,8 +296,27 @@ assert.equal(study.loadActiveSession(), null);
 
 // Condensed progress and optional settings must not move ahead of the main
 // learning action, or disconnect the selected skill from the next real set.
-harness = createHarness(''); harness.render();
+harness = createHarness('');
+const homeTree = harness.render();
 const homeText = harness.text();
+function collectElements(node, predicate, output = []) {
+  if (Array.isArray(node)) node.forEach(child => collectElements(child, predicate, output));
+  else if (node && typeof node === 'object') {
+    if (predicate(node)) output.push(node);
+    collectElements(node.props?.children, predicate, output);
+  }
+  return output;
+}
+const groups = collectElements(homeTree, node => node.type === 'details' && COURSE_UNITS.some(unit => unit.courseTitle === node.key));
+assert.equal(groups.length, new Set(COURSE_UNITS.map(unit => unit.courseTitle)).size, 'Every course has one collapsible group');
+assert.equal(groups.length, 14, 'The fourteen meridian groups replace the continuous list');
+assert(groups.every(group => !group.props.open), 'Groups are folded by default');
+const unitCards = collectElements(groups, node => node.type === 'div' && COURSE_UNITS.some(unit => unit.id === node.key));
+assert.deepEqual(unitCards.map(card => card.key), COURSE_UNITS.map(unit => unit.id), 'Unit identities and original menu order remain stable');
+assert(unitCards.every(card => {
+  const actions = collectElements(card, node => node.type === 'button');
+  return actions.length === 2 && actions.every(action => action.props.className.includes('min-h-[44px]'));
+}), 'Both study modes remain available for every unit with 44px controls');
 assert(homeText.indexOf('十四経脈の小テストを始める') < homeText.indexOf('今日の目標'), 'A learning action precedes the supplementary statistics');
 assert(homeText.indexOf('肺経の基礎から始める') < homeText.indexOf('出題：いろいろな問題'), 'The main start action precedes optional skill controls');
 harness.click('施術前の安全確認鍼を使う前に、体のつくりや避ける条件を確認');

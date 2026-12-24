@@ -91,7 +91,7 @@ export default function HomePage() {
               ))}
             </fieldset>
             <section className="cover-action cover-find" aria-labelledby="find-title">
-              <h2 id="find-title"><span className="cover-headline-compact">ツボを図で探す</span><span className="cover-headline-wide">ツボの位置を、<br />図で確かめる。</span></h2>
+              <h2 id="find-title">ツボを図で探す</h2>
               <Link className="reading-start" href="/tsubo" data-analytics-action="home_atlas"><strong>ツボ図鑑へ</strong><ArrowRight aria-hidden="true" /></Link>
               <HomeResume />
               <nav className="cover-examples" aria-label="ほかの調べ方">
@@ -99,14 +99,14 @@ export default function HomePage() {
               </nav>
             </section>
             <section className="cover-action cover-study" aria-labelledby="study-title">
-              <h2 id="study-title"><span className="cover-headline-compact">東洋医学を学ぶ</span><span className="cover-headline-wide">東洋医学を、<br />基礎から学ぶ。</span></h2>
+              <h2 id="study-title">東洋医学を学ぶ</h2>
               <PublicReadingStart firstHref={readingUnits[0].href} className="reading-start" />
               <nav className="cover-examples" aria-label="講義を選ぶ">
                 <a href="/learn#reading-topics" data-home-scroll-target="cover-contents" data-analytics-action="home_reading">全{readingUnits.length}講から選ぶ<ArrowRight size={15} aria-hidden="true" /></a>
               </nav>
             </section>
             <section className="cover-action cover-practice" aria-labelledby="practice-title">
-              <h2 id="practice-title"><span className="cover-headline-compact">症例で見立てを練習</span><span className="cover-headline-wide">症例をもとに、<br />見立てを練習。</span></h2>
+              <h2 id="practice-title">症例で見立てを練習</h2>
               <Link href={firstCase ? `/cases/${firstCase.id}` : "/clinical"} className="reading-start" data-analytics-action="home_clinical"><strong>頭痛の初級5問を解く</strong><ArrowRight aria-hidden="true" /></Link>
               <nav className="cover-examples" aria-label="ほかの練習を選ぶ">
                 <Link href="/clinical">臨床演習の一覧<ArrowRight size={15} aria-hidden="true" /></Link>

@@ -93,6 +93,14 @@ const fatigueIndex = renderToStaticMarkup(React.createElement(component('src/app
 assert(fatigueIndex.includes('aria-pressed="true"') && fatigueIndex.includes('2件の症例'));
 assert(fatigueIndex.includes('href="/cases/case-02-fatigue-spleen-deficiency?symptom=fatigue"'));
 assert(!fatigueIndex.includes('href="/cases/case-20-bells-palsy"'));
+caseCatalogSearch = 'symptom=fatigue&difficulty=beginner';
+const beginnerFatigue = renderToStaticMarkup(React.createElement(component('src/app/cases/page.tsx')));
+assert(beginnerFatigue.includes('1件の症例'));
+assert(beginnerFatigue.includes('href="/cases/case-02-fatigue-spleen-deficiency?symptom=fatigue&amp;difficulty=beginner"'));
+assert(!beginnerFatigue.includes('href="/cases/case-12-orthostatic-hypotension'));
+caseCatalogSearch = 'symptom=fatigue&difficulty=advanced';
+const noCases = renderToStaticMarkup(React.createElement(component('src/app/cases/page.tsx')));
+assert(noCases.includes('0件の症例') && noCases.includes('一致する症例がありません') && noCases.includes('絞り込みを解除'));
 caseCatalogSearch = '';
 const CaseViewer = component('src/components/cases/CaseStudyViewer.tsx');
 const CaseCatalogNavigation = component('src/components/cases/CaseCatalogNavigation.tsx');
@@ -100,7 +108,7 @@ const CaseObservationFigure = component('src/components/cases/CaseObservationFig
 assert.equal(CLINICAL_CASES.length, 20);
 assert.equal(CASE_STUDY_DESCRIPTORS.length, CLINICAL_CASES.length);
 assert.equal(CASE_STUDY_ORDER.length, CLINICAL_CASES.length);
-assert(CASE_STUDY_ORDER.every(item => Object.keys(item).length === 2 && item.id && item.caseNumber), 'Navigation gets ids and numbers only');
+assert(CASE_STUDY_ORDER.every(item => Object.keys(item).length === 3 && item.id && item.caseNumber && item.difficulty), 'Navigation gets ids, numbers and difficulty only');
 const navigationFor = (caseNumber) => renderToStaticMarkup(React.createElement(CaseCatalogNavigation, {
   caseId: CASE_STUDY_ORDER.find(item => item.caseNumber === caseNumber).id,
   caseOrder: CASE_STUDY_ORDER,
@@ -111,6 +119,10 @@ assert.match(navigationFor(11), /case-14-knee-osteoarthritis\?symptom=movement"[
 assert.match(navigationFor(14), /case-18-severe-eyestrain\?symptom=movement"/);
 assert.doesNotMatch(navigationFor(18), /次の症例へ/);
 assert.match(navigationFor(18), /href="\/cases\?symptom=movement#case-catalog"/);
+caseCatalogSearch = 'symptom=movement&difficulty=beginner';
+assert.match(navigationFor(14), /case-18-severe-eyestrain\?symptom=movement&amp;difficulty=beginner/);
+assert.match(navigationFor(18), /href="\/cases\?symptom=movement&amp;difficulty=beginner#case-catalog"/);
+assert.doesNotMatch(navigationFor(18), /次の症例へ/);
 caseCatalogSearch = '';
 const histories = CLINICAL_CASES.map(({ patient }) => patient.historyOfPresentIllness);
 assert.equal(histories.filter(history => typeof history !== 'string' && !('kind' in history)).length, 13);
@@ -142,6 +154,12 @@ for (const clinicalCase of CLINICAL_CASES) {
   assert(html.includes('href="#case-reasoning"') && html.includes('id="case-reasoning"'), clinicalCase.id);
   assert(html.includes('aria-label="表示する所見"') && html.includes('aria-pressed="true"'), clinicalCase.id);
   assert(html.includes('id="case-history"'), clinicalCase.id + ': stable link to symptom history');
+  const safetyHtml = html.match(/<section id="case-safety"[^>]*>(.*?)<\/section>/)?.[1];
+  assert(safetyHtml, clinicalCase.id + ': case safety section exists without opening a disclosure');
+  assert(safetyHtml.indexOf(CLINICAL_CASE_SAFETY_GUIDANCE[clinicalCase.id].message) >= 0 &&
+    safetyHtml.indexOf(CLINICAL_CASE_SAFETY_GUIDANCE[clinicalCase.id].message) < safetyHtml.indexOf('<details'), clinicalCase.id + ': safety message precedes the folded sources');
+  assert.match(safetyHtml, /<details><summary[^>]*>出典とこの演習で扱う範囲/);
+  assert(safetyHtml.includes('href="#case-reasoning"'), clinicalCase.id + ': before answering, return to reasoning start');
   for (const label of ['症状の経過を見返す', '診察の記録を見返す']) {
     assert.equal(html.split(label).length - 1, clinicalCase.reasoningSteps.length, clinicalCase.id + ': references are available at every question');
   }
@@ -199,6 +217,7 @@ for (const clinicalCase of CLINICAL_CASES) {
   const partialHtml = renderToStaticMarkup(viewer);
   assert.match(partialHtml, /href="#case-question-1"[^>]*>第1問へ/, clinicalCase.id + ': answering out of order offers the first unanswered question');
   assert(!partialHtml.includes('id="case-practice-review"'), clinicalCase.id);
+  assert.match(partialHtml, /href="#case-question-1"[^>]*aria-label="安全上の注意から設問に戻る"/, clinicalCase.id + ': return to the unfinished question from safety');
   for (const [index, step] of steps.entries()) {
     const option = step.options.find(item => item.isCorrect === (index !== 0));
     values[caseStudyAnswerKey(clinicalCase.id, step.stepNumber)] = { attempt: 'initial', optionId: option.id, answeredAt: 30 };
@@ -207,6 +226,7 @@ for (const clinicalCase of CLINICAL_CASES) {
   learningValues = values;
   const completedHtml = renderToStaticMarkup(viewer);
   assert(completedHtml.includes('id="case-practice-review"') && completedHtml.includes('href="#case-question-1"'), clinicalCase.id);
+  assert.match(completedHtml, /href="#case-practice-review"[^>]*aria-label="安全上の注意から振り返りに戻る"/, clinicalCase.id + ': completed cases return to review from safety');
   assert(completedHtml.includes(`全${steps.length}問の回答が完了しました`), clinicalCase.id);
   assert(completedHtml.includes('解答例と異なる1問を見直す'), clinicalCase.id);
   assert.match(completedHtml, /id="case-practice-review"[^>]*>.*?href="\/cases#case-catalog".*?<\/section>/, clinicalCase.id + ': catalog navigation is available in the completion panel');

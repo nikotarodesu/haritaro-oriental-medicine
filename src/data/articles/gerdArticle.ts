@@ -12,7 +12,7 @@ export const GERD_ARTICLE: Article = {
   tags: ["東西統合医療", "逆流性食道炎", "GERD", "胃痛", "半夏瀉心湯", "受診の目安"],
   author: { name: "はり太郎", role: "鍼灸師／鍼灸院院長" },
   keyPoints: [
-    "胸痛、吐血・黒色便、飲み込みづらさ、意図しない体重減少などでは、医療機関での評価を優先します。",
+    "突然の激しい胸痛、急な呼吸困難、吐血、真っ黒な便などではすぐに119番へ。飲み込みづらさや意図しない体重減少なども医療機関で評価を受けます。",
     "内視鏡でびらんがなくても症状の原因は一つとは限りません。治療しても続く症状は医師と再評価します。",
     "伝統理論の見立てと現代医学の診断を区別します。鍼灸・漢方によるGERDの治癒や服薬中止は保証できません。",
   ],
@@ -21,6 +21,7 @@ export const GERD_ARTICLE: Article = {
     { id: "jsg-gerd-patient-guide-2023", type: "guideline", title: "患者さんとご家族のための胃食道逆流症（GERD）ガイド2023", source: "日本消化器病学会", year: 2023, url: "https://www.jsge.or.jp/committees/guideline/disease/pdf/gerd_2023.pdf", note: "Q6の薬による治療と、日常生活についての案内を参照しています。" },
     { id: "jsg-gerd-2026-announcement", type: "guideline", title: "胃食道逆流症（GERD）診療ガイドライン2026（改訂第4版）の公開案内", source: "日本消化器病学会", year: 2026, url: "https://www.jsge.or.jp/committees/guideline/guideline/gerd.html", note: "公開案内で改訂版の書誌と閲覧方法を確認しました。本文は会員専用ページで案内されています。" },
     { id: "niddk-gerd-symptoms", type: "review", title: "Symptoms & Causes of GER & GERD", source: "NIDDK / NIH", url: "https://www.niddk.nih.gov/health-information/digestive-diseases/acid-reflux-ger-gerd-adults/symptoms-causes", note: "症状と医療機関への相談が必要な徴候についての患者向け情報。" },
+    { id: "mhlw-emergency", type: "guideline", title: "こんな時は迷わず119へ", source: "厚生労働省", url: "https://kakarikata.mhlw.go.jp/kakaritsuke/urgency.html", note: "成人の胸・背中や腹部の緊急症状についての救急車利用案内。" },
     { id: "nccih-acupuncture", type: "review", title: "Acupuncture: Effectiveness and Safety", source: "NCCIH / NIH", url: "https://www.nccih.nih.gov/health/acupuncture-effectiveness-and-safety", note: "鍼治療全般の研究と安全性。GERDへの効果を直接示す資料ではありません。" },
     { id: "shokanron-149", type: "classic", title: "『傷寒論』第149条（半夏瀉心湯）", source: "張仲景に帰される古典", note: "心下痞の伝統的記述。GERDの臨床効果の証明とは区別します。" },
   ],
@@ -32,7 +33,7 @@ export const GERD_ARTICLE: Article = {
 
 ## 2. 受診を優先する徴候
 
-吐血、黒くタール状の便、飲み込みづらさ、持続する嘔吐、原因不明の体重減少は医療機関に相談すべき徴候です。胸痛を胸やけと自己判断しないでください。急な強い胸痛や息苦しさなどは救急受診を検討してください。[^niddk-gerd-symptoms]
+胸痛を胸やけと自己判断しないでください。突然の激しい胸痛、急な呼吸困難、胸の中央を押さえつけられるような痛みが2〜3分続くとき、吐血や真っ黒な便が出たときなどは、すぐに119番へ連絡してください。[^mhlw-emergency] 上の緊急症状に当てはまらない胸痛でも自己判断せず、飲み込みづらさ、持続する嘔吐、原因不明の体重減少などと同様に、医療機関で評価を受けてください。[^niddk-gerd-symptoms]
 
 検査で異常が見つからなくても、危険な疾患を完全に否定できるとは限りません。症状の変化、服薬、既往歴も含めて医師が判断します。
 

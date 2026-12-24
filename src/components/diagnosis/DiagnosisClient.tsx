@@ -424,7 +424,7 @@ ${DIAGNOSIS_QUESTIONS.map(question => `${question.text}：${statusLabels[questio
     <div className="page-layout space-y-6">
       <PageIntro compact art="care"
         title={activeTab === "self" ? SELF_CHECK_LABEL : activeTab === "clinical" ? "対面問診メモ" : "五労チェッカー"}
-        description={activeTab === "self" ? "直近1〜2週間を振り返る12問で、気虚・気滞・血虚・瘀血・水滞・陽虚の6つの伝統的な分類を学びます。" : activeTab === "clinical" ? "会話に出た話題から、自由な順番で。回答とメモを手元に残し、聞き漏れを確認できます。" : "見る・横になる・座る・立つ・歩くのうち、長く続けることが多い動作を選び、『素問』の五労の記述と休憩や動き方の例を確認できます。"}
+        description={activeTab === "self" ? "直近1〜2週間を振り返る12問で、気虚、気滞、血虚、瘀血、水滞・痰湿、陽虚の6つの伝統的な分類を学びます。" : activeTab === "clinical" ? "会話に出た話題から、自由な順番で。回答とメモを手元に残し、聞き漏れを確認できます。" : "見る・横になる・座る・立つ・歩くのうち、長く続けることが多い動作を選び、『素問』の五労の記述と休憩や動き方の例を確認できます。"}
       >
         {activeTab === "clinical" && <a href="#clinical-interview-board" className="mt-3 inline-flex min-h-12 items-center gap-2 rounded-xl bg-[#1E3D34] px-5 py-3 text-sm font-bold text-white dark:bg-[#74BA9E] dark:text-[#121920]">問診票へ<ArrowRight className="h-4 w-4" aria-hidden="true" /></a>}
       </PageIntro>
@@ -451,7 +451,7 @@ ${DIAGNOSIS_QUESTIONS.map(question => `${question.text}：${statusLabels[questio
         </nav>
       </div>}
       <Link href="/symptoms" className="ui-text-link inline-flex min-h-11 items-center">症状から受診の目安を探す（一般向け）</Link>
-      <Link href="/diagnosis/guide" className="ui-text-link inline-flex min-h-11 items-center">結果別の養生ガイド（気虚・気滞・血虚・瘀血・水滞・痰湿・陽虚）</Link>
+      <Link href="/diagnosis/guide" className="ui-text-link inline-flex min-h-11 items-center">結果別の養生ガイド（気虚、気滞、血虚、瘀血、水滞・痰湿、陽虚）</Link>
       <nav aria-label="東洋医学の学習用チェック" className="grid gap-2 sm:grid-cols-2">
         <Link href="/diagnosis" scroll={false} aria-current={activeTab === "self" ? "page" : undefined} className={checkLinkClass}>
           <Stethoscope className="size-4 shrink-0" aria-hidden="true" />

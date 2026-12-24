@@ -59,6 +59,13 @@ const PRACTICE_SKILLS = [
   { id: "category_of_point", label: "ツボの分類（要穴）", desc: "原穴や郄穴など、ツボが属する分類を確認" },
 ] as const;
 
+const courseGroups = Array.from(COURSE_UNITS.reduce((groups, unit) => {
+  const group = groups.get(unit.courseTitle) ?? [];
+  group.push(unit);
+  groups.set(unit.courseTitle, group);
+  return groups;
+}, new Map<string, (typeof COURSE_UNITS)[number][]>()), ([title, units]) => ({ title, units }));
+
 const practiceSkillLabels: Partial<Record<StudySkillType, string>> = {
   ...Object.fromEntries(PRACTICE_SKILLS.map(({ id, label }) => [id, label])),
   meridian_of_point: "ツボが属する経脈",
@@ -975,42 +982,48 @@ function PracticePageContent() {
             </div>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
-            {COURSE_UNITS.map((unit) => (
-              <div
-                key={unit.id}
-                className="p-4 sm:p-5 rounded-2xl bg-white dark:bg-[#17212A] border border-linen  hover:border-[#1E3D34] dark:hover:border-[#74BA9E] transition-all flex flex-col justify-between space-y-3"
-              >
-                <div>
-                  <div className="flex items-center justify-between text-xs text-fog mb-1">
-                    <span className="font-bold text-pine ">{unit.courseTitle}</span>
-                    <span className="font-mono">{unit.targetPointCodes.length} 穴</span>
-                  </div>
-                  <h4 className="font-serif text-base font-bold text-coal ">
-                    {unit.unitTitle}
-                  </h4>
-                  <p className="text-xs text-[#59615D] dark:text-[#A0B0BC] mt-1 leading-relaxed">
-                    {unit.description}
-                  </p>
-                </div>
+          <div className="space-y-2">
+            {courseGroups.map(({ title, units }) => (
+              <details key={title} className="rounded-2xl border border-linen bg-white dark:bg-[#17212A]">
+                <summary className="min-h-[44px] cursor-pointer rounded-xl px-4 py-3 font-semibold focus-visible:outline-2 focus-visible:outline-offset-2">
+                  {title} <span className="ml-2 text-sm font-normal text-muted">（{units.length}範囲）</span>
+                </summary>
+                <div className="grid min-w-0 grid-cols-1 gap-3.5 px-3 pb-3 sm:grid-cols-2">
+                  {units.map((unit) => (
+                    <div
+                      key={unit.id}
+                      className="min-w-0 rounded-xl border border-linen p-3 sm:p-4 flex flex-col justify-between space-y-3"
+                    >
+                      <div>
+                        <p className="text-xs text-fog mb-1">{unit.targetPointCodes.length}穴</p>
+                        <h4 className="font-serif text-base font-bold text-coal ">
+                          {unit.unitTitle}
+                        </h4>
+                        <p className="text-xs text-[#59615D] dark:text-[#A0B0BC] mt-1 leading-relaxed">
+                          {unit.description}
+                        </p>
+                      </div>
 
-                <div className="flex items-center gap-2 pt-2 border-t border-linen-pale ">
-                  <button
-                    type="button"
-                    onClick={() => startUnitSession(unit, "batch")}
-                    className="flex-1 py-2 rounded-xl bg-[#1E3D34] text-white text-xs font-bold hover:bg-[#162E27] transition-all flex items-center justify-center gap-1"
-                  >
-                    <span>まとめて解く</span>
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => startUnitSession(unit, "one_by_one")}
-                    className="flex-1 py-2 rounded-xl border border-[#D8CFC0] dark:border-[#2A3B4A] text-xs font-semibold hover:bg-[#FAF8F5] transition-all"
-                  >
-                    <span>1問ずつ</span>
-                  </button>
+                      <div className="flex items-center gap-2 pt-2 border-t border-linen-pale ">
+                        <button
+                          type="button"
+                          onClick={() => startUnitSession(unit, "batch")}
+                          className="min-h-[44px] min-w-0 flex-1 py-2 rounded-xl bg-[#1E3D34] text-white text-xs font-bold hover:bg-[#162E27] transition-colors motion-reduce:transition-none flex items-center justify-center gap-1"
+                        >
+                          <span>まとめて解く</span>
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => startUnitSession(unit, "one_by_one")}
+                          className="min-h-[44px] min-w-0 flex-1 py-2 rounded-xl border border-[#D8CFC0] dark:border-[#2A3B4A] text-xs font-semibold hover:bg-[#FAF8F5] transition-colors motion-reduce:transition-none"
+                        >
+                          <span>1問ずつ</span>
+                        </button>
+                      </div>
+                    </div>
+                  ))}
                 </div>
-              </div>
+              </details>
             ))}
           </div>
         </div>

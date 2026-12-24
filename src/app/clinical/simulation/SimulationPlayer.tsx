@@ -86,7 +86,7 @@ export default function SimulationPlayer() {
         <h1 id="game-title">臨床シミュレーション</h1>
         <button type="button" aria-pressed={expanded} onClick={() => resize(!expanded)}>
           {expanded ? <Minimize2 size={16} aria-hidden /> : <Maximize2 size={16} aria-hidden />}
-          {expanded ? "元の大きさ" : "拡大"}
+          {expanded ? "通常表示" : "拡大表示"}
         </button>
       </header>
       <p className={styles.saveNote}>

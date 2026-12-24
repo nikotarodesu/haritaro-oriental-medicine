@@ -93,7 +93,7 @@ export default function ExtraPointsDirectory({ regions, scope }: { regions: read
           ))}
         </nav>
       )}
-      {scope}
+      {!term && scope}
       <div id={resultsId} className={directory.results}>
         {term && count === 0 && <p className={directory.empty}>該当する奇穴はありません。名前、読み方、別名、EXコード、部位名（例：脚・足）でお試しください。</p>}
         {shown.map(({ id: regionId, label, entries }) => (
@@ -110,6 +110,7 @@ export default function ExtraPointsDirectory({ regions, scope }: { regions: read
           </section>
         ))}
       </div>
+      {term && scope}
     </div>
   );
 }

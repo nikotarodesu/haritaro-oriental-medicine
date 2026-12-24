@@ -16,7 +16,7 @@ const evidenceGroups = [
   { id: "clinical-studies", label: "臨床試験で使われた組み合わせ", shortLabel: "臨床試験", countUnit: "組", kind: "research" },
   { id: "practice-records", label: "診療録で確認できた組み合わせ", shortLabel: "診療録", countUnit: "組", kind: "observational" },
   { id: "classical-texts", label: "古典に出てくる組み合わせ", shortLabel: "古典", countUnit: "組", kind: "classic" },
-  { id: "similar-names", label: "名前が似ているツボ", shortLabel: "似た名前", countUnit: "件", kind: "name" },
+  { id: "similar-names", label: "名前が似ているツボ（配穴ではなく名称の比較）", shortLabel: "名称比較", countUnit: "件", kind: "name" },
 ] as const;
 function pairPointData(point: AcupointMaster, withFigure = true): PairCardPointData {
   const marker = ATLAS_POINT_MARKERS[point.codeLower];

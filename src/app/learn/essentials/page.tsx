@@ -99,7 +99,7 @@ const groups: readonly { id: string; title: string; topics: readonly Topic[] }[]
       {
         term: "五臓と六腑",
         question: "五臓と六腑はどう違う？",
-        answer: "伝統理論では、蓄えて働きを支える役割を五臓、受け入れて通す役割を六腑と呼びます。",
+        answer: "伝統理論では、主に精気を蓄える働きを五臓、受け入れて通す働きを六腑として整理します。ただし、六腑の胆も胆汁を蓄えるとされ、蓄えるかどうかだけでは区別できません。",
         example: "伝統理論では、胃が飲食物を受け入れ、脾がそこから得たものを変えて運ぶと考えます。",
         lectureId: "lecture-zangfu-1",
         diagram: {

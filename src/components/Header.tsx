@@ -115,6 +115,7 @@ export default function Header() {
   const dropdownButtons = useRef<Record<Dropdown, HTMLButtonElement | null>>({ dictionary: null, learn: null, clinical: null, settings: null });
   const searchReturnFocus = useRef<HTMLElement | null>(null);
   const menuReturnFocus = useRef<HTMLElement | null>(null);
+  const lastNavigationFocus = useRef<HTMLElement | null>(null);
   const id = useId();
   const dropdownId = (dropdown: Dropdown) => `${id}-${dropdown}`;
   const navigationSection = getNavigationSection(pathname);
@@ -251,16 +252,46 @@ export default function Header() {
   }, [mobileMenuOpen, openDropdown, isSearchOpen, closeNavigation, focusNavigationTrigger, id]);
 
   useEffect(() => {
+    // CSS can hide the focused header control before resize/transitionend fires.
+    // Keep its identity, but forget it whenever the reader actually moves outside the header.
+    const rememberNavigationFocus = (event: Event) => {
+      const target = event.target;
+      if (!(target instanceof HTMLElement)) return;
+      if (headerRef.current?.contains(target) || target.id === "mobile-more-trigger") {
+        lastNavigationFocus.current = target;
+      } else if (target !== document.body && target !== document.documentElement) {
+        lastNavigationFocus.current = null;
+      }
+    };
+    const clearNavigationFocusOnOutsidePointer = (event: Event) => {
+      if (event.target instanceof Node &&
+          !headerRef.current?.contains(event.target) &&
+          !document.getElementById("mobile-more-trigger")?.contains(event.target)) {
+        lastNavigationFocus.current = null;
+      }
+    };
+    document.addEventListener("focusin", rememberNavigationFocus);
+    document.addEventListener("pointerdown", clearNavigationFocusOnOutsidePointer);
     let frame = 0;
     const checkLayout = () => {
       cancelAnimationFrame(frame);
       frame = requestAnimationFrame(() => {
         syncNavigationLayout();
-        if (!menuButtonRef.current?.getClientRects().length) {
-          if (document.getElementById(SITE_MENU_ID)?.contains(document.activeElement)) focusNavigationTrigger();
-          setMobileMenuOpen(false);
+        const compact = Boolean(menuButtonRef.current?.getClientRects().length);
+        const active = document.activeElement;
+        const activeIsNeutral = !(active instanceof HTMLElement) || active === document.body || active === document.documentElement;
+        const previous = activeIsNeutral ? lastNavigationFocus.current : active;
+        const wasNavigation = previous && (headerRef.current?.contains(previous) || previous.id === "mobile-more-trigger" ||
+          (activeIsNeutral && previous === lastNavigationFocus.current));
+        if (wasNavigation && !previous.getClientRects().length) {
+          // Move only a displaced navigation focus, never a focus already in the page or a dialog.
+          const trigger = previous === desktopSearchRef.current || previous === compactSearchRef.current
+            ? (compact ? compactSearchRef.current : desktopSearchRef.current)
+            : compact ? menuButtonRef.current : dropdownButtons.current.settings;
+          if (trigger?.getClientRects().length) trigger.focus({ preventScroll: true });
         }
-        if (!desktopSearchRef.current?.getClientRects().length) setOpenDropdown(null);
+        if (!compact) setMobileMenuOpen(false);
+        if (compact) setOpenDropdown(null);
       });
     };
     const onFontTransitionEnd = (event: TransitionEvent) => {
@@ -272,8 +303,15 @@ export default function Header() {
     observer.observe(document.documentElement, { attributes: true, attributeFilter: ["data-font-size"] });
     window.addEventListener("resize", checkLayout);
     document.addEventListener("transitionend", onFontTransitionEnd);
-    return () => { cancelAnimationFrame(frame); observer.disconnect(); window.removeEventListener("resize", checkLayout); document.removeEventListener("transitionend", onFontTransitionEnd); };
-  }, [focusNavigationTrigger, syncNavigationLayout]);
+    return () => {
+      cancelAnimationFrame(frame);
+      observer.disconnect();
+      window.removeEventListener("resize", checkLayout);
+      document.removeEventListener("transitionend", onFontTransitionEnd);
+      document.removeEventListener("focusin", rememberNavigationFocus);
+      document.removeEventListener("pointerdown", clearNavigationFocusOnOutsidePointer);
+    };
+  }, [syncNavigationLayout]);
 
   const toggleDropdown = (dropdown: Dropdown, focusFirst = false) => {
     setMobileMenuOpen(false);

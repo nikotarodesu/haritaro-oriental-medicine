@@ -31,7 +31,7 @@ export default function AcupointPairsPage() {
         <div>
           <PageBreadcrumb items={[{ href: "/tsubo", name: "はり太郎のツボ図鑑" }, { href: ACUPOINT_PAIRS_PATH, name: title }]} />
           <h1>{title}</h1>
-          <p>ツボの位置は図の茶色い丸で示しています。組み合わせごとに、古典での使われ方や臨床試験で分かったことを紹介します。</p>
+          <p>ツボの位置は図の茶色い丸で示しています。配穴ごとに、古典での使われ方や臨床試験で分かったことを紹介します。似た名前のツボは、配穴ではなく名称・位置の比較として掲載しています。</p>
         </div>
       </header>
       <FeaturedAcupointPairs directory />

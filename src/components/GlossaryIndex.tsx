@@ -46,9 +46,15 @@ export default function GlossaryIndex({ terms }: { terms: Array<GlossaryTerm & {
     </div>
     <div className="flex flex-wrap items-center gap-x-5"><p role="status" className="text-sm ui-muted">{filtered.length}語／全{terms.length}語</p>{(query || category !== 'all') && <button type="button" onClick={() => updateFilters({ query: '', category: 'all' })} className={`inline-flex min-h-11 items-center text-sm font-semibold underline ${focusClass}`}>条件を解除</button>}</div>
     {filtered.length === 0 && <p className="rounded-xl bg-[#F6F4EE] p-5 leading-relaxed dark:bg-[#1E2B36]">該当する用語がありません。読み方で検索するか、分野を「すべて」に戻してください。</p>}
-    {categories.map(group => {
+    {category === 'all' && filtered.length > 0 && <nav aria-label="用語を分野別に見る" className="flex flex-wrap gap-2">
+      {categories.map((group, index) => {
+        const count = filtered.filter(term => term.category === group).length;
+        return count > 0 && <a key={group} href={`#glossary-group-${index+1}`} className="inline-flex min-h-11 items-center gap-1.5 rounded-lg border border-frame bg-panel px-3 text-sm font-semibold text-accent focus-visible:outline-2 focus-visible:outline-offset-2">{group}<span className="font-normal text-muted">（{count}語）</span></a>;
+      })}
+    </nav>}
+    {categories.map((group, index) => {
       const groupTerms = filtered.filter(term => term.category === group);
-      return groupTerms.length > 0 && <section key={group} aria-label={group} className="space-y-3">
+      return groupTerms.length > 0 && <section key={group} id={`glossary-group-${index+1}`} aria-label={group} className="scroll-mt-28 space-y-3">
         <h2 className="topic-heading font-serif text-xl font-bold">{group}</h2>
         <div className="grid items-start gap-3 md:grid-cols-2">{groupTerms.map(term => <section key={term.term} id={`term-${term.term}`} className="glossary-entry scroll-mt-28 space-y-2 rounded-2xl border border-[#D9E3DD] bg-[#FCFAF6] p-5 dark:border-[#2A3B4A] dark:bg-[#17212A] target:bg-[#EBF3EF] target:ring-2 target:ring-[#74BA9E] dark:target:bg-[#182823]">
           <h3 tabIndex={-1} className="text-lg font-bold">{term.displayTerm ?? term.term}<span className="ml-2 text-sm font-normal">（{term.reading}）</span></h3>

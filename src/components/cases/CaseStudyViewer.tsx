@@ -47,11 +47,6 @@ const CASE_SAFETY_ANCHOR = "case-safety";
 const CASE_HISTORY_ANCHOR = "case-history";
 const caseContextAnchors = new Set([CASE_SAFETY_ANCHOR, CASE_HISTORY_ANCHOR, CASE_REASONING_ANCHOR]);
 
-function openCaseSafety() {
-  const safety = document.getElementById(CASE_SAFETY_ANCHOR);
-  if (safety instanceof HTMLDetailsElement) safety.open = true;
-}
-
 function focusCaseAnchor(anchor: string) {
   const target = document.getElementById(anchor);
   target?.scrollIntoView({ block: "start", behavior: "instant" });
@@ -81,12 +76,17 @@ export default function CaseStudyViewer({ clinicalCase, reviewResources, caseOrd
   const [retry, setRetry] = useState<{ stepNumber: number; optionId?: string } | null>(null);
   const [completionLocation, setCompletionLocation] = useState<{ caseId: string; attempt: string; stepNumber: number } | null>(null);
   const retryStep = retry?.stepNumber;
-  const returnToQuestionsHref = `#${retryStep === undefined ? CASE_REASONING_ANCHOR : caseQuestionAnchor(retryStep)}`;
   const showReview = !retry && progress.complete;
   const reviewAfterStep = completionLocation?.caseId === clinicalCase.id && completionLocation.attempt === progress.attempt
     ? completionLocation.stepNumber
     : clinicalCase.reasoningSteps.at(-1)?.stepNumber;
   const unansweredSteps = clinicalCase.reasoningSteps.filter(step => !progress.answers[step.stepNumber]);
+  const returnAnchor = retryStep !== undefined ? caseQuestionAnchor(retryStep)
+    : showReview ? CASE_REVIEW_ANCHOR
+    : ready && progress.answered > 0 && unansweredSteps[0] ? caseQuestionAnchor(unansweredSteps[0].stepNumber)
+    : CASE_REASONING_ANCHOR;
+  const returnToQuestionsHref = `#${returnAnchor}`;
+  const returnLabel = showReview ? "振り返りに戻る" : "設問に戻る";
   const catalogNavigation = <CaseCatalogNavigation caseId={clinicalCase.id} caseOrder={caseOrder} />;
   const history = clinicalCase.patient.historyOfPresentIllness;
   const observations = clinicalCase.clinicalExplanation.observations;
@@ -97,7 +97,6 @@ export default function CaseStudyViewer({ clinicalCase, reviewResources, caseOrd
       cancelAnimationFrame(frame);
       const anchor = window.location.hash.slice(1);
       if (!caseContextAnchors.has(anchor)) return;
-      if (anchor === CASE_SAFETY_ANCHOR) openCaseSafety();
       frame = requestAnimationFrame(() => focusCaseAnchor(anchor));
     }
     syncContextAnchor();
@@ -119,6 +118,8 @@ export default function CaseStudyViewer({ clinicalCase, reviewResources, caseOrd
       frame = requestAnimationFrame(() => {
         if (anchor === CASE_REVIEW_ANCHOR) {
           focusCaseAnchor(progress.complete ? CASE_REVIEW_ANCHOR : CASE_REASONING_ANCHOR);
+        } else if (clinicalCase.reasoningSteps.some(step => caseQuestionAnchor(step.stepNumber) === anchor)) {
+          focusCaseAnchor(anchor);
         }
       });
     }
@@ -130,7 +131,7 @@ export default function CaseStudyViewer({ clinicalCase, reviewResources, caseOrd
       window.removeEventListener("hashchange", syncCaseAnchor);
       window.removeEventListener("popstate", syncCaseAnchor);
     };
-  }, [ready, progress.complete, clinicalCase.id]);
+  }, [ready, progress.complete, clinicalCase.reasoningSteps]);
 
   useEffect(() => {
     if (!ready) return;
@@ -211,22 +212,25 @@ export default function CaseStudyViewer({ clinicalCase, reviewResources, caseOrd
           <p className="py-2 font-medium">架空の症例です。受診を急ぐ所見を先に確認します。</p>
           <Link href="/safety" className="ui-text-link inline-flex min-h-11 items-center">受診の目安と鍼灸の安全性</Link>
         </div>
-        <details id={CASE_SAFETY_ANCHOR} tabIndex={-1} aria-labelledby="case-safety-title" className="scroll-mt-3 border-t border-divider">
-          <summary id="case-safety-title" className="min-h-11 cursor-pointer content-center py-2 font-semibold">この症例の受診・安全上の注意</summary>
+        <section id={CASE_SAFETY_ANCHOR} tabIndex={-1} aria-labelledby="case-safety-title" className="scroll-mt-3 border-t border-divider">
+          <h2 id="case-safety-title" className="py-2 font-semibold">この症例の受診・安全上の注意</h2>
           <div className="space-y-3 pb-3 leading-relaxed">
             <p>{safety.message}</p>
-            <ul className="list-disc space-y-1 pl-5">
-              {safety.sources.map(source => (
-                <li key={source.url}><a href={source.url} target="_blank" rel="noopener noreferrer" className="underline">{source.title}</a>（{source.section}）</li>
-              ))}
-            </ul>
-            <div className="border-t border-divider pt-3 text-muted">
-              <p className="font-semibold text-ink">この演習で扱う範囲</p>
-              <p>{safety.scope}</p>
-            </div>
-            <a href={returnToQuestionsHref} aria-label="安全上の注意から設問に戻る" className="ui-text-link inline-flex min-h-11 items-center font-semibold">設問に戻る</a>
+            <details>
+              <summary className="min-h-11 cursor-pointer content-center font-semibold">出典とこの演習で扱う範囲</summary>
+              <ul className="list-disc space-y-1 pl-5">
+                {safety.sources.map(source => (
+                  <li key={source.url}><a href={source.url} target="_blank" rel="noopener noreferrer" className="underline">{source.title}</a>（{source.section}）</li>
+                ))}
+              </ul>
+              <div className="border-t border-divider pt-3 text-muted">
+                <p className="font-semibold text-ink">この演習で扱う範囲</p>
+                <p>{safety.scope}</p>
+              </div>
+            </details>
+            <a href={returnToQuestionsHref} onClick={() => requestAnimationFrame(() => focusCaseAnchor(returnAnchor))} aria-label={`安全上の注意から${returnLabel}`} className="ui-text-link inline-flex min-h-11 items-center font-semibold">{returnLabel}</a>
           </div>
-        </details>
+        </section>
       </aside>
 
       {/* ステップ 1: 患者基本情報 ＆ 主訴・現病歴 */}
@@ -265,7 +269,7 @@ export default function CaseStudyViewer({ clinicalCase, reviewResources, caseOrd
           <section id={CASE_HISTORY_ANCHOR} tabIndex={-1} aria-labelledby="case-history-title" className="space-y-2">
             <h3 id="case-history-title" className="font-bold text-ink">症状の経過と背景</h3>
             <CaseHistoryContent history={history} labelledBy="case-history-title" />
-            <a href={returnToQuestionsHref} aria-label="症状の経過から設問に戻る" className="ui-text-link inline-flex min-h-11 items-center text-sm font-semibold">設問に戻る</a>
+            <a href={returnToQuestionsHref} onClick={() => requestAnimationFrame(() => focusCaseAnchor(returnAnchor))} aria-label={`症状の経過から${returnLabel}`} className="ui-text-link inline-flex min-h-11 items-center text-sm font-semibold">{returnLabel}</a>
           </section>
           {clinicalCase.patient.lifestyle && <div className="space-y-1">
             <span className="font-bold text-ink">仕事や日ごろの習慣</span>
@@ -388,7 +392,7 @@ export default function CaseStudyViewer({ clinicalCase, reviewResources, caseOrd
           <Activity aria-hidden="true" className="h-5 w-5 shrink-0 text-accent" />{retry ? "症例の復習" : "症例を読んで判断する"}
         </h2>
         <nav aria-label="設問の前に見返す資料" className="flex flex-wrap gap-x-4">
-          <a href={`#${CASE_SAFETY_ANCHOR}`} onClick={openCaseSafety} className="ui-text-link inline-flex min-h-11 items-center text-sm">受診・安全上の注意を読む</a>
+          <a href={`#${CASE_SAFETY_ANCHOR}`} onClick={() => requestAnimationFrame(() => focusCaseAnchor(CASE_SAFETY_ANCHOR))} className="ui-text-link inline-flex min-h-11 items-center text-sm">受診・安全上の注意を読む</a>
           <a href={`#${CASE_HISTORY_ANCHOR}`} className="ui-text-link inline-flex min-h-11 items-center text-sm">症状の経過を読む</a>
         </nav>
 
@@ -655,7 +659,7 @@ export default function CaseStudyViewer({ clinicalCase, reviewResources, caseOrd
               <p className="text-sm sm:text-base text-amber-900/90 dark:text-amber-200/90 leading-relaxed">
                 前回の記録と比べ、症状の続き方や新しく出た変化を確かめます。読んだ注意を、次に聞くことに結びつけてください。
               </p>
-              <a href={`#${CASE_SAFETY_ANCHOR}`} onClick={openCaseSafety} className="ui-text-link inline-flex min-h-11 items-center text-sm">この症例の受診・安全上の注意を見返す</a>
+              <a href={`#${CASE_SAFETY_ANCHOR}`} onClick={() => requestAnimationFrame(() => focusCaseAnchor(CASE_SAFETY_ANCHOR))} className="ui-text-link inline-flex min-h-11 items-center text-sm">この症例の受診・安全上の注意を見返す</a>
             </div>
 
             {clinicalCase.clinicalExplanation.classicCitation && (

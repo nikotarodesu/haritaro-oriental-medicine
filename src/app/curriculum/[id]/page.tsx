@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { notFound, permanentRedirect } from "next/navigation";
 import PublicLectureReader from "@/components/curriculum/PublicLectureReader";
 import { PAGE_REVISIONS } from "@/config/contentUpdates";
-import { SITE_AUTHOR, SITE_NAME } from "@/config/seo";
+import { SITE_AUTHOR, SITE_NAME, SITE_ORIGIN } from "@/config/seo";
 import { SERIES } from "@/config/series";
 import { getArticlePreviews } from "@/data/articleData";
 import { createCurriculumReadingLinks, getCurriculumRelatedArticleIds } from "@/data/curriculumReadingGuides";
@@ -32,15 +32,19 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { id, article, series } = findLecture((await params).id);
   const title = `${article.title}｜${SERIES[series].name}`;
   const { description } = article;
-  const url = `https://www.haritaro.jp/curriculum/${id}`;
   const unit = getReadingUnitForLecture(id);
+  const canonical = unit?.href ?? `/curriculum/${id}`;
+  // Share the complete reading unit when this legacy exercise is canonicalized.
+  // The section title and its own questions remain visible on the legacy route.
+  const socialTitle = unit ? `${unit.title}｜${SERIES.reading.name}` : title;
+  const socialDescription = unit?.description ?? description;
 
   return {
     title: { absolute: title },
     description,
-    alternates: { canonical: unit?.href ?? url },
-    openGraph: { siteName: SITE_NAME, title, description, url, type: "article" },
-    twitter: { card: "summary_large_image", title, description },
+    alternates: { canonical: SITE_ORIGIN + canonical },
+    openGraph: { siteName: SITE_NAME, title: socialTitle, description: socialDescription, url: SITE_ORIGIN + canonical, type: "article" },
+    twitter: { card: "summary_large_image", title: socialTitle, description: socialDescription },
   };
 }
 
@@ -50,7 +54,8 @@ export default async function CurriculumDetailPage({ params }: Props) {
   if (rawId !== id) permanentRedirect(`/curriculum/${id}`);
 
   const section = SERIES[series];
-  const origin = "https://www.haritaro.jp";
+  const origin = SITE_ORIGIN;
+  const unit = getReadingUnitForLecture(id);
   const path = `/curriculum/${id}`;
   const url = origin + path;
   const references = getPublicLectureReferences(original);
@@ -89,7 +94,9 @@ export default async function CurriculumDetailPage({ params }: Props) {
 
   return (
     <>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema).replace(/</g, "\\u003c") }} />
+      {/* The canonical reading unit describes the full article. Do not publish
+          a competing Article or BreadcrumbList for its legacy section. */}
+      {!unit && <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema).replace(/</g, "\\u003c") }} />}
       <PublicLectureReader id={id} revisedAt={PAGE_REVISIONS[path]} article={article} series={series} references={references} related={related} />
     </>
   );

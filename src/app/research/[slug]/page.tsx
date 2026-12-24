@@ -230,7 +230,7 @@ export default async function ResearchDetailPage({ params }: Props) {
       <nav aria-label="ほかの研究紹介" className="reader-navigation mt-10">
         {olderArticle ? (
           <Link href={`/research/${olderArticle.slug}`} className="page-secondary-action">
-            <ArrowLeft size={16} aria-hidden="true" />次の記事　{olderArticle.title}
+            <ArrowLeft size={16} aria-hidden="true" />古い記事（{olderArticle.publishedAt}）　{olderArticle.title}
           </Link>
         ) : (
           <Link href="/research" className="page-secondary-action">
@@ -239,7 +239,7 @@ export default async function ResearchDetailPage({ params }: Props) {
         )}
         {newerArticle ? (
           <Link href={`/research/${newerArticle.slug}`} className="page-secondary-action">
-            前の記事　{newerArticle.title}<ArrowRight size={16} aria-hidden="true" />
+            新しい記事（{newerArticle.publishedAt}）　{newerArticle.title}<ArrowRight size={16} aria-hidden="true" />
           </Link>
         ) : olderArticle ? (
           <Link href="/research" className="page-secondary-action">

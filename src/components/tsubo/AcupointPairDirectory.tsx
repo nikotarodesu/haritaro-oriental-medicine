@@ -99,6 +99,41 @@ export default function AcupointPairDirectory({ sections }: {
     )),
   })).filter(section => section.entries.length > 0);
   const count = filteredSections.reduce((total, section) => total + section.entries.length, 0);
+  const nameCount = filteredSections.find(section => section.countUnit === "件")?.entries.length ?? 0;
+  const pairCount = count - nameCount;
+  const searching = terms.length > 0;
+  const resultLabel = [pairCount > 0 ? `配穴${pairCount}組` : "", nameCount > 0 ? `名称比較${nameCount}件` : ""].filter(Boolean).join("・");
+
+  const navigation = count > 0 && (
+    <div className={styles.navigation}>
+      <nav aria-label="分類から探す">
+        <ul className={styles.groupLinks} role="list">
+          {filteredSections.map(({ id, label, shortLabel, countUnit, entries }) => (
+            <li key={id}>
+              <a href={`#${id}`} className={styles.groupLink} aria-label={`${label} ${entries.length}${countUnit}`}>
+                <span>{shortLabel}</span>
+                <span className={styles.groupCount}>{entries.length}{countUnit}</span>
+                <ArrowRight size={15} aria-hidden="true" />
+              </a>
+            </li>
+          ))}
+        </ul>
+      </nav>
+      <details className={`${styles.directoryIndex} atlas-disclosure`}>
+        <summary>名前から探す索引</summary>
+        <nav className={styles.directory} aria-label="名前から探す索引">
+          {filteredSections.map(({ id, label, entries }) => (
+            <div key={id}>
+              <p>{label}</p>
+              <ul role="list">
+                {entries.map(entry => <li key={entry.anchor}><a href={`#${entry.anchor}`}>{entry.name}</a></li>)}
+              </ul>
+            </div>
+          ))}
+        </nav>
+      </details>
+    </div>
+  );
 
   return (
     <PairDirectoryContext.Provider value>
@@ -122,45 +157,16 @@ export default function AcupointPairDirectory({ sections }: {
             <button type="button" onClick={() => {
               updateQuery("");
               searchInput.current?.focus();
-            }}>絞り込みを解除</button>
+            }} aria-label="絞り込みを解除">クリア</button>
           )}
         </div>
         <p role="status">
-          {count === 0 ? "一致する組み合わせがありません。ツボ名やコード（例：LI4）でも探せます。"
-            : terms.length > 0 ? `${count}件の組み合わせ` : `全${count}件`}
+          {count === 0 ? "一致する項目がありません。ツボ名やコード（例：LI4）でも探せます。"
+            : `${searching ? "検索結果：" : "全"}${count}件（${resultLabel}）`}
         </p>
       </div>
 
-      {count > 0 && (
-        <div className={styles.navigation}>
-          <nav aria-label="分類から探す">
-            <ul className={styles.groupLinks} role="list">
-              {filteredSections.map(({ id, label, shortLabel, countUnit, entries }) => (
-                <li key={id}>
-                  <a href={`#${id}`} className={styles.groupLink} aria-label={`${label} ${entries.length}${countUnit}`}>
-                    <span>{shortLabel}</span>
-                    <span className={styles.groupCount}>{entries.length}{countUnit}</span>
-                    <ArrowRight size={15} aria-hidden="true" />
-                  </a>
-                </li>
-              ))}
-            </ul>
-          </nav>
-          <details className={`${styles.directoryIndex} atlas-disclosure`}>
-            <summary>名前から探す索引</summary>
-            <nav className={styles.directory} aria-label="名前から探す索引">
-              {filteredSections.map(({ id, label, entries }) => (
-                <div key={id}>
-                  <p>{label}</p>
-                  <ul role="list">
-                    {entries.map(entry => <li key={entry.anchor}><a href={`#${entry.anchor}`}>{entry.name}</a></li>)}
-                  </ul>
-                </div>
-              ))}
-            </nav>
-          </details>
-        </div>
-      )}
+      {!searching && navigation}
 
       {filteredSections.map(({ id, label, entries }) => (
         <section key={id} aria-labelledby={id}>
@@ -170,6 +176,7 @@ export default function AcupointPairDirectory({ sections }: {
           </div>
         </section>
       ))}
+      {searching && navigation}
     </PairDirectoryContext.Provider>
   );
 }

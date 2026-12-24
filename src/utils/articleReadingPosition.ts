@@ -21,7 +21,7 @@ const compatibleRevisions: ReadonlyMap<string, { current: string; previous: read
   ['science-of-meridians-network', { current: 'fb409aae', previous: ['0a1b6846', '1f65844e'] }],
   ['science-of-qi-blood-fluid', { current: 'ac8de3f6', previous: ['ab46bfd6', '7b115f29'] }],
   ['science-of-yinyang-gogyo', { current: '5a9674cb', previous: ['9315f92e'] }],
-  ['east-west-integrative-gerd-gastric', { current: 'a26ee6e3', previous: ['49b7c9e3', '2fa667c0'] }],
+  ['east-west-integrative-gerd-gastric', { current: 'ecdd8e7c', previous: ['49b7c9e3', '2fa667c0', 'a26ee6e3'] }],
   ['science-of-abdominal-diagnosis', { current: '9083fe3e', previous: ['2e1f70e6'] }],
   ['science-of-oriental-medicine-history', { current: '3dc35e22', previous: ['4a9426c3'] }],
   ['science-of-pulse-diagnosis', { current: '13eb8df2', previous: ['090fd1cc'] }],

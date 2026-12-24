@@ -18,6 +18,10 @@
   font-size: .9375rem;
 }
 
+.tsubo-compare-current { min-width: 0; padding: .625rem .25rem; }
+.tsubo-compare-current .tsubo-compare-selection { margin-block: .5rem; }
+.tsubo-compare-current .tsubo-compare-selection li { min-width: 0; }
+.tsubo-compare-current .tsubo-compare-selection button { min-height: 44px; }
 .tsubo-compare-page .tsubo-compare-picker { padding: 0 .25rem .75rem; border: 0; background: transparent; }
 .tsubo-compare-page .tsubo-compare-presets { border: 0; border-top: 1px solid var(--atlas-line); border-radius: 0; background: transparent; }
 .tsubo-compare-page .tsubo-compare-presets > summary { padding: 0 .25rem; }
@@ -136,7 +140,7 @@
 }
 
 @media (min-width: 680px) {
-  .tsubo-compare-page .tsubo-compare-notices { grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; }
+  .tsubo-compare-page .tsubo-compare-notices { grid-template-columns: minmax(0, 1fr); align-items: start; }
 }
 
 @media print {

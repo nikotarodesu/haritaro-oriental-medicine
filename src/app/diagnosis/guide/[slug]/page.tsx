@@ -20,12 +20,16 @@ function pagePath(slug: string) {
   return `/diagnosis/guide/${slug}`;
 }
 
-function titleFor(name: string) {
-  return seriesPageTitle(`${name}の養生ガイド｜起居・食・運動・気持ちの工夫`, "reading");
+function headingFor(name: string, reading: string) {
+  return `${name}（${reading}）とは？ 東洋医学の養生と関連するツボ`;
+}
+
+function titleFor(name: string, reading: string) {
+  return seriesPageTitle(headingFor(name, reading), "reading");
 }
 
 function descriptionFor(name: string, reading: string) {
-  return `気血水チェックで「${name}（${reading}）」に当てはまった人向けの養生ガイドです。起居・食・運動・気持ちの4つから日常でできる工夫、食べ物の例、関連するツボをまとめました。`;
+  return `東洋医学でいう${name}（${reading}）の考え方とサイン、起居・食・運動・気持ちの養生、学習用の関連ツボをまとめました。病気の診断や治療のためのものではありません。`;
 }
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
@@ -33,7 +37,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const guide = getYoseiGuide(slug);
   if (!guide) return {};
   const result = DIAGNOSIS_RESULTS[guide.type];
-  const title = titleFor(result.name);
+  const title = titleFor(result.name, result.reading);
   const description = descriptionFor(result.name, result.reading);
   const path = pagePath(slug);
   return {
@@ -50,7 +54,7 @@ export default async function YoseiGuidePage({ params }: { params: Promise<{ slu
   if (!guide) notFound();
   const result = DIAGNOSIS_RESULTS[guide.type];
   const path = pagePath(slug);
-  const title = titleFor(result.name);
+  const title = titleFor(result.name, result.reading);
   const description = descriptionFor(result.name, result.reading);
   const studyLinks = getDiagnosisStudyLinks()[guide.type];
   const others = YOSEI_GUIDES.filter(other => other.slug !== slug);
@@ -81,12 +85,22 @@ export default async function YoseiGuidePage({ params }: { params: Promise<{ slu
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }} />
       <PageBreadcrumb items={[{ href: "/diagnosis", name: "気血水チェック" }, { href: "/diagnosis/guide", name: "結果別の養生ガイド" }, { href: path, name: `${result.name}の養生` }]} />
       <Link className="inline-flex min-h-11 items-center gap-2 text-sm page-muted" href="/diagnosis/guide"><ArrowLeft aria-hidden="true" className="h-4 w-4" />養生ガイドの一覧に戻る</Link>
-      <PageIntro compact art="care" eyebrow="気血水チェック結果別の養生ガイド" title={`${result.name}（${result.reading}）の養生`} description={description} />
+      <PageIntro compact art="care" eyebrow="気血水チェック結果別の養生ガイド" title={headingFor(result.name, result.reading)} description={description} />
 
-      <section className="page-section space-y-3">
+      <nav aria-label="養生ガイドの項目" className="flex flex-wrap gap-x-4 gap-y-1 text-sm">
+        <a className="ui-text-link inline-flex min-h-11 items-center" href="#guide-features">特徴</a>
+        <a className="ui-text-link inline-flex min-h-11 items-center" href="#guide-safety">受診の目安</a>
+        <a className="ui-text-link inline-flex min-h-11 items-center" href="#guide-lifestyle">養生</a>
+        {studyLinks && studyLinks.points.length > 0 && (
+          <a className="ui-text-link inline-flex min-h-11 items-center" href="#guide-points">関連するツボ</a>
+        )}
+      </nav>
+
+      <section id="guide-features" className="page-section space-y-3">
         <h2 className="page-section-heading">1. このタイプについて</h2>
-        <p className="leading-relaxed">{guide.about}</p>
         <p className="leading-relaxed">{result.summary}</p>
+        <p className="leading-relaxed">{guide.about}</p>
+        <p className="text-sm leading-relaxed">分類や養生の工夫だけでは病気の診断・治療はできません。<a href="#guide-safety" className="ui-text-link">受診の目安</a>も確認してください。</p>
       </section>
 
       <section className="page-section space-y-3">
@@ -97,9 +111,9 @@ export default async function YoseiGuidePage({ params }: { params: Promise<{ slu
         <p className="text-sm leading-relaxed">チェックをまだしていない人は、<Link href="/diagnosis" className="ui-text-link">気血水チェック</Link>で当てはまる項目を数えられます。</p>
       </section>
 
-      <section className="page-section space-y-3">
+      <section id="guide-lifestyle" className="page-section space-y-3">
         <h2 className="page-section-heading">3. 養生の4つ</h2>
-        <p className="leading-relaxed">養生は、偏りを作らない生活の設計です。起居・食・運動・気持ちの4つから、続けられるものを選びます。</p>
+        <p className="leading-relaxed">養生は日々の暮らしを振り返り、体調を整える工夫です。起居・食・運動・気持ちの4つから、続けられるものを選びます。</p>
         <ul className="space-y-2.5">
           {pillars.map(({ label, body, Icon }) => (
             <li key={label} className="rounded-xl border border-frame bg-panel p-3.5 sm:p-4">
@@ -117,7 +131,7 @@ export default async function YoseiGuidePage({ params }: { params: Promise<{ slu
       </section>
 
       {studyLinks && studyLinks.points.length > 0 && (
-        <section className="page-section space-y-3">
+        <section id="guide-points" className="page-section space-y-3">
           <h2 className="page-section-heading">5. 関連するツボ</h2>
           <ul className="flex flex-wrap gap-2">
             {studyLinks.points.map(point => (
@@ -128,12 +142,12 @@ export default async function YoseiGuidePage({ params }: { params: Promise<{ slu
               </li>
             ))}
           </ul>
-          <p className="text-sm leading-relaxed">ツボの場所と注意点は、図鑑のページで確認できます。自分で押すときの目安は、各ページの案内に沿ってください。</p>
+          <p className="text-sm leading-relaxed">伝統医学の分類と関連する学習例であり、このチェックで治療に使うツボを決めたり、効果を保証したりするものではありません。場所と注意点は図鑑で確認できます。</p>
         </section>
       )}
 
-      <section className="page-section space-y-3">
-        <h2 className="page-section-heading">6. 気をつけること</h2>
+      <section id="guide-safety" className="page-section space-y-3">
+        <h2 className="page-section-heading">6. 気をつけること・受診の目安</h2>
         <p className="leading-relaxed">{result.cause}</p>
         <p className="leading-relaxed">このガイドは、伝統医学の分類にもとづく生活の工夫をまとめたものです。病気の診断や治療のためのものではありません。症状が続くとき、強くなるときは、養生で様子を見続けず、医療機関に相談してください。</p>
         <p><Link href="/symptoms" className="ui-text-link inline-flex min-h-11 items-center">症状から受診の目安を探す（一般向け）</Link></p>

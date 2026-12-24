@@ -440,6 +440,12 @@ export const PAGE_REVISIONS: Record<string, string> = {
     ...TRADITIONAL_SYMPTOMS.map(({ href }) => href),
     ...['li4', 'lu5', 'lu7', 'pc6', 'st10', 'st11'].map(code => '/tsubo/' + code),
   ].map(route => [route, '2026-12-22'])),
+  // 養生ガイド、施術録の制度範囲、五臓六腑、GERDの受診案内を実質改訂。
+  ...Object.fromEntries([
+    '/diagnosis', '/diagnosis/guide', '/diagnosis/guide/kikyo', '/diagnosis/guide/kitai',
+    '/diagnosis/guide/kekkyo', '/diagnosis/guide/oketsu', '/diagnosis/guide/suitai', '/diagnosis/guide/yokyo',
+    '/clinical/records', '/learn/essentials', '/articles/east-west-integrative-gerd-gastric', '/updates',
+  ].map(route => [route, '2026-12-24'])),
   // 正中の詳細穴の片側表示、機能性ディスペプシア・頸性頭痛の研究カード本文を改訂。
   ...Object.fromEntries(["cv4","gv20","cv12","st42","st40","st36","st34","st38","st35","st33","st32","bl21","gb40","gb37","gb36","gb34","te16","bl10","gb20","gb12","li4","lr3","gb41"].map(code => [`/tsubo/${code}`, '2026-12-24'])),
 };
@@ -451,6 +457,11 @@ export const SITE_UPDATES: readonly {
   href?: string;
   links?: readonly { href: string; label: string }[];
 }[] = [
+  {
+    date: '2026-12-24', label: '図鑑・講義・臨床演習の導線と解説を見直し',
+    text: '図鑑の検索と比較、講義・症例の復習導線を整理し、受診の目安を読みやすくしました。養生ガイド、施術録の解説、研究記事も出典と照合し、記述や図を修正しました。',
+    links: [{ href: '/tsubo', label: 'ツボ図鑑' }, { href: '/learn', label: '講義' }, { href: '/cases', label: '模擬症例' }, { href: '/research', label: '研究アーカイブ' }],
+  },
   {
     date: '2026-12-22', label: '研究の書誌情報を修正',
     text: '合谷・尺沢・列缺・内関・水突・気舎に掲載した、手術時の気管チューブ抜去の比較試験（PMID 20329608）の掲載年を2010年から2009年に訂正しました。',

@@ -65,18 +65,39 @@ export default function LibraryClient({ groups, archive = [], themes = [], child
   }
 
   const { tokens } = prepareSearchQuery(publicationIdentifier(normalizeSearchText(query)) ?? query);
-  const articles = tokens.length && (category === "all" || category === "papers")
+  // Match articles independently of the selected category. They are separate
+  // results, not additional papers in the underlying literature collection.
+  const articleMatches = tokens.length
     ? archive.filter(article => tokens.every(token => article.search.includes(token))) : [];
-  const explanations = tokens.length && (category === "all" || category === "papers")
+  const explanationMatches = tokens.length
     ? themes.filter(article => tokens.every(token => article.search.includes(token))) : [];
+  const allAdditionalCount = articleMatches.length + explanationMatches.length;
+  const showArticles = category === "all" || category === "papers";
+  const articles = showArticles ? articleMatches : [];
+  const explanations = showArticles ? explanationMatches : [];
   const additionalCount = articles.length + explanations.length;
   const results = groups.map(group => {
     const matches = new Set(group.records.filter(item => tokens.every(token => item.search.includes(token))).map(item => item.id));
     return { ...group, matches, count: matches.size };
   });
   const total = results.reduce((sum, group) => sum + group.count, 0);
-  const tabs = [{ id: "all" as const, count: total, label: "すべて" }, ...results];
-  const count = tabs.find(tab => tab.id === category)?.count ?? 0;
+  const allMatchCount = total + allAdditionalCount;
+  const tabs = [
+    { id: "all" as const, count: allMatchCount, label: "すべて" },
+    ...results.map(group => ({
+      ...group,
+      label: group.id === "papers" && allAdditionalCount > 0 ? "論文・研究" : group.label,
+      count: group.count + (group.id === "papers" ? allAdditionalCount : 0),
+    })),
+  ];
+  const count = category === "all" ? total : results.find(group => group.id === category)?.count ?? 0;
+  const selectedMatchCount = count + additionalCount;
+  const hasOtherMatches = category !== "all" && allMatchCount > selectedMatchCount;
+
+  function showAllMatches() {
+    filter("all", query);
+    input.current?.focus();
+  }
 
   return <>
     <section id="library-search-panel" tabIndex={-1} aria-label="資料を探す" className="library-discovery scroll-mt-28">
@@ -112,6 +133,11 @@ export default function LibraryClient({ groups, archive = [], themes = [], child
         </h2>
         {children}
       </div>
+      {tokens.length > 0 && selectedMatchCount > 0 && hasOtherMatches && (
+        <button type="button" className="ui-text-link inline-flex min-h-11 items-center text-sm" onClick={showAllMatches}>
+          全分類の{allMatchCount}件を見る
+        </button>
+      )}
     </section>
 
     {!tokens.length && category === "all" && archive.length > 0 && <details className="reference-disclosure">
@@ -138,9 +164,12 @@ export default function LibraryClient({ groups, archive = [], themes = [], child
     </section>}
     {count === 0 && !explanations.length && !articles.length && <section aria-labelledby="library-empty-title" className="rounded-xl bg-panel p-5 sm:p-6 space-y-3">
       <h2 id="library-empty-title" className="font-serif text-xl font-bold">該当する資料がありません</h2>
-      <p>{total ? "ほかの分類に一致する資料があります。" : "語句を短くするか、検索をクリアしてお試しください。"}</p>
-      <button type="button" className="page-secondary-action" onClick={() => { filter("all", total ? query : ""); input.current?.focus(); }}>
-        {total ? `全分類の${total}件を見る` : "検索をクリア"}
+      <p>{hasOtherMatches ? "ほかの分類に一致する資料や研究記事があります。" : "語句を短くするか、検索をクリアしてお試しください。"}</p>
+      <button type="button" className="page-secondary-action" onClick={() => {
+        if (hasOtherMatches) showAllMatches();
+        else { filter("all", ""); input.current?.focus(); }
+      }}>
+        {hasOtherMatches ? `全分類の${allMatchCount}件を見る` : "検索をクリア"}
       </button>
     </section>}
 

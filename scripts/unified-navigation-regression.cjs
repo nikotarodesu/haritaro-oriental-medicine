@@ -36,6 +36,7 @@ class Element {
 function flatten(element) { return element.children.flatMap(child => [child, ...flatten(child)]); }
 const document = {
   activeElement: null,
+  body: new Element(),
   documentElement: { dataset: {}, style: { setProperty() {} } },
   getElementById(id) { return [...instances.values()].find(element => element.isConnected && element.props.id === id) ?? null; },
   querySelector() { return null; },
@@ -252,7 +253,13 @@ emit(documentEvents, { type: 'keydown', key: 'Escape', preventDefault() {} }); r
 assert(!nodes(owners[0].tree).some(node => node.props?.id?.endsWith('-dictionary')), 'Escape closes the dictionary disclosure');
 assert(document.activeElement.props['aria-controls']?.endsWith('-dictionary'));
 
+// Simulate the real browser moving focus to body when a desktop settings
+// control disappears at the compact breakpoint.
+const desktopControl = document.activeElement;
+emit(documentEvents, { type: 'focusin', target: desktopControl });
+document.activeElement = document.body;
 desktop = false; window.dispatchEvent(new BrowserEvent('resize')); flushFrames();
+assert.equal(document.activeElement, topTrigger().props.ref.current, 'Lost desktop navigation focus returns to visible compact menu control');
 assert.equal(document.documentElement.dataset.navigationLayout, 'compact', 'Returning to a compact layout restores tablet shortcuts without replacing the saved configuration');
 assert.deepEqual(nodes(owners[1].tree).filter(node => node.type === Link).map(node => node.props.href), ['/clinical', '/practice/haiketsu', '/tsubo', '/library']);
 openFromTop();
@@ -273,6 +280,13 @@ emit(documentEvents, { type: 'transitionend', target: new Element(), propertyNam
 assert.equal(document.documentElement.dataset.navigationLayout, 'wide', 'Descendant font transitions are ignored');
 emit(documentEvents, { type: 'transitionend', target: document.documentElement, propertyName: 'font-size' }); flushFrames();
 assert.equal(document.documentElement.dataset.navigationLayout, 'compact', 'Larger-text compact layouts restore their lower-navigation decision after transition');
+// Reader focus must not be stolen when a layout changes while reading the page.
+const pageInput = new Element();
+pageInput.focus();
+emit(documentEvents, { type: 'focusin', target: pageInput });
+desktop = true; window.dispatchEvent(new BrowserEvent('resize')); flushFrames();
+assert.equal(document.activeElement, pageInput, 'Layout changes preserve focus outside navigation');
+desktop = false; window.dispatchEvent(new BrowserEvent('resize')); flushFrames();
 
 function tapAtlasShortcut() {
   const atlas = nodes(owners[1].tree).find(node => node.type === Link && node.props.href === '/tsubo');

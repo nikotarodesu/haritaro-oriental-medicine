@@ -71,7 +71,6 @@ export default async function SymptomGuidePage({ params }: Props) {
   const sections = [
     { id: 'daily-life', label: '日常の工夫' },
     { id: 'traditional', label: '東洋医学で学ぶ例' },
-    { id: 'acupoints', label: '教材に出てくるツボ' },
     ...(hasResearch ? [{ id: 'guide-studies', label: 'ツボを使った研究' }] : []),
     { id: 'learning', label: '関連記事・教材' },
     ...(faqs.length > 0 ? [{ id: 'faq', label: 'よくある質問' }] : []),
@@ -94,19 +93,16 @@ export default async function SymptomGuidePage({ params }: Props) {
         {safety && <p>{safety.message}</p>}
         {content.safetyNote && <p>{content.safetyNote}</p>}
       </section>
-      {acupoints.length > 0 && (
-        <section className="symptoms-first-point" aria-label="教材に出てくるツボへの案内">
-          <p>この教材に出てくる{acupoints.length}つのツボを、図鑑で確認できます。</p>
-          <div className="symptoms-first-point-actions">
-            <Link href={`/tsubo/${acupoints[0].codeLower}`} className="symptoms-first-point-link">{acupoints[0].name}の注意と位置図を見る</Link>
-            <a href="#acupoints" className="symptoms-first-point-sub">教材のツボ一覧へ</a>
-          </div>
-        </section>
-      )}
+      <section className="symptoms-first-point" aria-label="受診時の記録と教材への案内">
+        <p>受診時に伝えることを整理し、東洋医学の教材は区別して読めます。</p>
+        <div className="symptoms-first-point-actions">
+          <a href="#recording" className="symptoms-first-point-link">受診時に伝えることへ</a>
+          {acupoints.length > 0 && <a href="#acupoints" className="symptoms-first-point-sub">教材のツボ一覧へ（{acupoints.length}穴）</a>}
+        </div>
+      </section>
       <nav aria-labelledby="symptoms-contents-heading" className="symptoms-contents">
         <h2 id="symptoms-contents-heading">目次</h2>
         <ul className="atlas-section-nav">
-          <li className="symptoms-contents-primary"><a href="#recording"><ClipboardList size={17} aria-hidden="true" /><span>受診時に伝えることへ</span><ArrowDown size={14} aria-hidden="true" /></a></li>
           {sections.map(({ id, label }) => <li key={id}><a href={`#${id}`}>{label}<ArrowDown size={14} aria-hidden="true" /></a></li>)}
         </ul>
       </nav>
@@ -141,12 +137,12 @@ export default async function SymptomGuidePage({ params }: Props) {
           <h2 id="guide-points-heading" className="atlas-section-title">教材に出てくるツボ</h2>
           <p>図鑑で位置と安全上の注意を確認できます。</p>
         </div>
-        <ul className="atlas-related-points">{acupoints.map((point, index) => (
+        <ul className="atlas-related-points">{acupoints.map(point => (
           <li key={point.codeLower}>
             <Link href={`/tsubo/${point.codeLower}`} className="atlas-related-point">
               <span className="atlas-related-pin"><MapPin size={20} strokeWidth={1.65} aria-hidden="true" /></span>
               <div>
-                <h3>{point.name} <span>{point.kana}</span>{index === 0 && <span className="symptoms-first-badge">まずここから</span>}</h3>
+                <h3>{point.name} <span>{point.kana}</span></h3>
                 <p>{point.locationSimple}</p>
               </div>
               <span className="atlas-code">{point.code}</span>

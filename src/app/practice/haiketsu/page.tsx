@@ -265,7 +265,7 @@ export default function HaiketsuPracticePage() {
                           onClick={() => togglePoint(role.id)}
                           className="min-h-11 min-w-11 shrink-0 inline-flex items-center justify-center rounded text-muted hover:text-red-600 transition-colors"
                           aria-label={`${role.name}を配穴から外す`}
-                          title="このツボを処方から外す"
+                          title="このツボを配穴から外す"
                         >
                           <X className="w-3.5 h-3.5" />
                         </button>

@@ -219,6 +219,7 @@ export default function CompareClient({ choices, selectedTsubos, showFacts = fal
   const beginReplacement = (index: number) => {
     setTargetReplaceIndex(index);
     updateSearch("");
+    if (picker.current) picker.current.open = true;
     document.getElementById("compare-search-input")?.focus();
   };
 
@@ -228,12 +229,34 @@ export default function CompareClient({ choices, selectedTsubos, showFacts = fal
         {unavailableCount > 0 && (
           <p className="tsubo-compare-empty" role="status">URLで指定されたツボのうち{unavailableCount}穴が見つかりませんでした。名前や経穴コードで探し直せます。</p>
         )}
+        <section className="tsubo-compare-current print:hidden" aria-label="現在選んでいるツボ">
+          <div className="tsubo-compare-picker-heading">
+            <h2>比較するツボ</h2>
+            <p role="status">{isPending ? "比較を更新しています。" : `${selectedTsubos.length} / 3穴`}</p>
+          </div>
+          {selectedTsubos.length > 0 && (
+            <ul className="tsubo-compare-selection" aria-label="選んだツボ">
+              {selectedTsubos.map((point, index) => (
+                <li key={point.id} data-editing={targetReplaceIndex === index || undefined}>
+                  <button type="button" disabled={isPending} onClick={() => beginReplacement(index)} aria-label={`${point.name}を変更`} title={`${point.name}を変更`}>
+                    <strong>{point.name}</strong>
+                    <span>{point.code}</span>
+                    <Pencil aria-hidden="true" size={14} />
+                  </button>
+                  <button type="button" disabled={isPending} onClick={() => changeSelection(selectedCodes.filter(code => code !== point.code))} aria-label={`${point.name}を比較から外す`} title="比較から外す">
+                    <X aria-hidden="true" size={16} />
+                  </button>
+                </li>
+              ))}
+            </ul>
+          )}
+          {selectedTsubos.length === 1 && <p className="text-sm ui-muted">あと1穴選ぶと、2つの位置を見比べられます。</p>}
+        </section>
         <details className="tsubo-compare-controls atlas-disclosure print:hidden" ref={picker} open={selectedTsubos.length < 2}>
           <summary>{pickerLabel}</summary>
           <section className="tsubo-compare-picker" aria-labelledby="tsubo-compare-picker-title">
             <div className="tsubo-compare-picker-heading">
-              <h2 id="tsubo-compare-picker-title">比較するツボ</h2>
-              <p role="status">{isPending ? "比較を更新しています。" : `${selectedTsubos.length} / 3穴`}</p>
+              <h2 id="tsubo-compare-picker-title">名前・経穴コードで探す</h2>
             </div>
 
             {targetReplaceIndex !== null && selectedTsubos[targetReplaceIndex] && (
@@ -306,22 +329,7 @@ export default function CompareClient({ choices, selectedTsubos, showFacts = fal
               </>
             )}
 
-            {selectedTsubos.length > 0 && (
-              <ul className="tsubo-compare-selection" aria-label="選んだツボ">
-                {selectedTsubos.map((point, index) => (
-                  <li key={point.id} data-editing={targetReplaceIndex === index || undefined}>
-                    <button type="button" disabled={isPending} onClick={() => beginReplacement(index)} aria-label={`${point.name}を変更`} title={`${point.name}を変更`}>
-                      <strong>{point.name}</strong>
-                      <span>{point.code}</span>
-                      <Pencil aria-hidden="true" size={14} />
-                    </button>
-                    <button type="button" disabled={isPending} onClick={() => changeSelection(selectedCodes.filter(code => code !== point.code))} aria-label={`${point.name}を比較から外す`} title="比較から外す">
-                      <X aria-hidden="true" size={16} />
-                    </button>
-                  </li>
-                ))}
-              </ul>
-            )}
+
           </section>
 
           <details className="tsubo-compare-presets atlas-disclosure">
@@ -346,6 +354,13 @@ export default function CompareClient({ choices, selectedTsubos, showFacts = fal
             </div>
             {!sharedDiagram && <p className="tsubo-compare-position-key">図の丸印がツボの位置です。</p>}
             {learningPair && <p className="tsubo-compare-position-key">{learningPair.comparisonPrompt}</p>}
+            <div className="tsubo-compare-notices tsubo-compare-notices--primary">
+              <section aria-labelledby="tsubo-compare-triage-title">
+                <h3 id="tsubo-compare-triage-title">受診の目安</h3>
+                {renderNotices(selectedTsubos, "symptomWarning", sharedForearmNotices)}
+                <Link href="/safety" className="tsubo-compare-detail-link">受診の目安を詳しく読む</Link>
+              </section>
+            </div>
             {sharedDiagram?.figure}
             <ul className="tsubo-compare-position-grid" data-points={selectedTsubos.length}
               data-shared={sharedDiagram ? "" : undefined} role="list" aria-label="ツボの位置を見比べる">
@@ -373,13 +388,8 @@ export default function CompareClient({ choices, selectedTsubos, showFacts = fal
             </ul>
             {sharedDiagram && <Link href={sharedDiagram.guideHref} className="tsubo-compare-guide-link atlas-text-action">{sharedDiagram.guideLabel}<ArrowRight aria-hidden="true" size={15} /></Link>}
             <details className="tsubo-compare-facts atlas-disclosure" open={showFacts}>
-              <summary id="tsubo-compare-facts-title" className="atlas-target">注意点・経絡・出典を比べる</summary>
+              <summary id="tsubo-compare-facts-title" className="atlas-target">ツボごとの注意・経絡・出典を比べる</summary>
               <div className="tsubo-compare-notices">
-                <section aria-labelledby="tsubo-compare-triage-title">
-                  <h3 id="tsubo-compare-triage-title">受診の目安</h3>
-                  {renderNotices(selectedTsubos, "symptomWarning", sharedForearmNotices)}
-                  <Link href="/safety" className="tsubo-compare-detail-link">受診の目安を詳しく読む</Link>
-                </section>
                 <section aria-labelledby="tsubo-compare-caution-title">
                   <h3 id="tsubo-compare-caution-title">ツボごとの注意</h3>
                   {renderNotices(selectedTsubos, "caution", sharedForearmNotices)}

@@ -716,7 +716,7 @@ export default function TsuboInteractiveClient({ bodyMapChoices, heading, featur
                   <Link href="/tsubo/basics/bone-cun" className="atlas-source-link">寸の測り方</Link>
                 </caption>
               )}
-              <thead className="bg-paper  border-b border-linen  text-[#737C77]">
+              <thead className="bg-paper  border-b border-linen  text-[var(--text-secondary)]">
                 <tr>
                   <th scope="col" className="tsubo-table-wide p-3">コード</th>
                   <th scope="col" className="tsubo-table-identity p-3">経穴名</th>

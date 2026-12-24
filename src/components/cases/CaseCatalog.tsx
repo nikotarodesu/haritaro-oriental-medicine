@@ -5,19 +5,23 @@ import { useSearchParams } from "next/navigation";
 import { ArrowRight } from "lucide-react";
 import { Suspense } from "react";
 import type { CasePatientProfile, ClinicalCase } from "@/types/clinicalCase";
-import { CASE_CATALOG_FILTERS, caseCatalogFilter, caseHrefWithSymptom, filterCaseCatalog } from "@/utils/caseStudyNavigation";
+import { CASE_CATALOG_FILTERS, CASE_DIFFICULTY_FILTERS, caseCatalogDifficulty, caseCatalogFilter, caseHrefWithFilters, filterCaseCatalog } from "@/utils/caseStudyNavigation";
 
 type CatalogEntry = Pick<ClinicalCase, "id" | "caseNumber" | "title" | "difficulty">
   & Pick<CasePatientProfile, "age" | "gender" | "chiefComplaint">;
 
-function CaseGrid({ entries, symptom = null }: { entries: readonly CatalogEntry[]; symptom?: string | null }) {
+function CaseGrid({ entries, symptom = null, difficulty: level = null }: {
+  entries: readonly CatalogEntry[];
+  symptom?: string | null;
+  difficulty?: string | null;
+}) {
   return (
     <div className="grid grid-cols-1 gap-x-7 md:grid-cols-2 lg:grid-cols-3">
       {entries.map(({ id, caseNumber, title, difficulty, age, gender, chiefComplaint }) => (
         <Link
           key={id}
           className="page-link-card page-link-card--stack clinical-case-catalog-card"
-          href={caseHrefWithSymptom(`/cases/${id}`, symptom)}
+          href={caseHrefWithFilters(`/cases/${id}`, symptom, level)}
           aria-labelledby={`${id}-title`}
         >
           <div className="flex w-full items-start justify-between gap-2">
@@ -37,16 +41,16 @@ function CaseGrid({ entries, symptom = null }: { entries: readonly CatalogEntry[
 }
 
 function FilteredCatalog({ entries }: { entries: readonly CatalogEntry[] }) {
-  const symptom = useSearchParams().get("symptom");
-  const selectedFilter = caseCatalogFilter(symptom);
-  const visibleEntries = filterCaseCatalog(entries, selectedFilter);
+  const searchParams = useSearchParams();
+  const selectedFilter = caseCatalogFilter(searchParams.get("symptom"));
+  const selectedDifficulty = caseCatalogDifficulty(searchParams.get("difficulty"));
+  const visibleEntries = filterCaseCatalog(entries, selectedFilter, selectedDifficulty);
+  const isFiltered = selectedFilter !== "all" || selectedDifficulty !== "all";
 
-  function selectFilter(id: string) {
-    if (id === selectedFilter) return;
-    const url = new URL(window.location.href);
-    if (id === "all") url.searchParams.delete("symptom");
-    else url.searchParams.set("symptom", id);
-    window.history.pushState(null, "", url);
+  function selectFilters(symptom: string, difficulty: string) {
+    if (symptom === selectedFilter && difficulty === selectedDifficulty) return;
+    const href = caseHrefWithFilters(window.location.href, symptom, difficulty);
+    window.history.pushState(null, "", href);
   }
 
   return (
@@ -59,15 +63,35 @@ function FilteredCatalog({ entries }: { entries: readonly CatalogEntry[] }) {
               key={id}
               type="button"
               aria-pressed={selectedFilter === id}
-              onClick={() => selectFilter(id)}
+              onClick={() => selectFilters(id, selectedDifficulty)}
             >
               {label}
             </button>
           ))}
         </div>
       </fieldset>
-      <p role="status" className="text-sm text-muted">{visibleEntries.length}件の症例</p>
-      <CaseGrid entries={visibleEntries} symptom={selectedFilter} />
+      <fieldset className="space-y-2 print:hidden">
+        <legend className="text-sm font-semibold text-ink">難易度で絞り込む</legend>
+        <div className="directory-filters">
+          {CASE_DIFFICULTY_FILTERS.map(({ id, label }) => (
+            <button
+              key={id}
+              type="button"
+              aria-pressed={selectedDifficulty === id}
+              onClick={() => selectFilters(selectedFilter, id)}
+            >
+              {label}
+            </button>
+          ))}
+        </div>
+      </fieldset>
+      <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1">
+        <p role="status" className="text-sm text-muted">{visibleEntries.length}件の症例</p>
+        {isFiltered && <button type="button" onClick={() => selectFilters("all", "all")} className="ui-text-link min-h-11 text-sm print:hidden">絞り込みを解除</button>}
+      </div>
+      {visibleEntries.length > 0
+        ? <CaseGrid entries={visibleEntries} symptom={selectedFilter} difficulty={selectedDifficulty} />
+        : <p className="text-sm text-muted">この症状・難易度に一致する症例がありません。条件を変更してください。</p>}
     </div>
   );
 }

@@ -53,7 +53,7 @@ assert.match(home, /href="\/symptoms"[^>]*>症状から探す/);
 assert.doesNotMatch(home, /aria-label="気になる症状から探す"/, 'Use one path to the symptoms guide instead of repeated shortcuts');
 assert.doesNotMatch(home, />\s*知\s*</);
 assert.match(home, /<h1 class="sr-only md:not-sr-only cover-site-heading">はり太郎の東洋医学<\/h1>/);
-for (const heading of ['ツボを図で探す', '東洋医学を学ぶ', '症例で見立てを練習']) assert(home.includes(`<span class="cover-headline-compact">${heading}</span>`));
+for (const heading of ['ツボを図で探す', '東洋医学を学ぶ', '症例で見立てを練習']) assert(home.includes(`>${heading}</h2>`));
 const firstCase = load('src/data/cases/caseStudyCatalog').CASE_STUDY_DESCRIPTORS[0];
 const homeFind = home.split('aria-labelledby="find-title"')[1].split('</section>')[0];
 assert(homeFind.includes('href="/tsubo" class="reading-start"'));
