@@ -144,9 +144,9 @@ export default function AcupointAtlasArticle({ point, article, marker, meridianP
       )}
 
       <AcupointCareAndResearch preserveUsesAnchor={!hasTraditional}>
-        <AcupointCautions priority={(symptomWarning || pointWarning) && <>
+        <AcupointCautions priority={(symptomWarning || quickWarning) && <>
           {symptomWarning && <p>{symptomWarning}</p>}
-          {pointWarning && <p>{pointWarning}</p>}
+          {quickWarning && quickWarning !== symptomWarning && <p>{quickWarning}</p>}
         </>}>
           {otherCautions.length > 0 && <Paragraphs paragraphs={otherCautions} />}
         </AcupointCautions>

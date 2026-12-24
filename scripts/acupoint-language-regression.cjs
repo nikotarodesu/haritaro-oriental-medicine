@@ -560,7 +560,7 @@ function checkBuiltPointPages(buildDir) {
       const notices = ATLAS_ARTICLES[code] && getAtlasSafetyNotices(ATLAS_ARTICLES[code]);
       const priorityCopy = code === 'li4'
         ? ['突然の激しい頭痛や、急に言葉が出にくくなった場合は、すぐに119番へ連絡してください。', '妊娠中は合谷の指圧を控え、産科の担当者にご相談ください。']
-        : [notices?.symptomWarning, notices?.pointWarning].filter(Boolean);
+        : Array.from(new Set([notices?.symptomWarning, notices?.pointWarning ?? ATLAS_ARTICLES[code]?.cautions[0]].filter(Boolean)));
       if (priorityCopy.length) {
         assert.match(caution.markup.slice(0, foldedContentAt), /<h2 id="acupoint-safety-warning"[^>]*>注意事項<\/h2>/, `${route}: visible warnings live under the caution heading`);
         assert(caution.markup.includes('<summary>そのほかの注意を読む</summary>'), `${route}: additional advice opens separately within the block`);
