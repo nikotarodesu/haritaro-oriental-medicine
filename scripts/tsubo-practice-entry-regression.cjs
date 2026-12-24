@@ -312,7 +312,7 @@ assert.equal(groups.length, new Set(COURSE_UNITS.map(unit => unit.courseTitle)).
 assert.equal(groups.length, 14, 'The fourteen meridian groups replace the continuous list');
 assert(groups.every(group => !group.props.open), 'Groups are folded by default');
 const unitCards = collectElements(groups, node => node.type === 'div' && COURSE_UNITS.some(unit => unit.id === node.key));
-assert.deepEqual(unitCards.map(card => card.key), COURSE_UNITS.map(unit => unit.id), 'Unit identities and original menu order remain stable');
+assert.deepEqual(unitCards.map(card => card.key), Array.from(COURSE_UNITS, unit => unit.id), 'Unit identities and original menu order remain stable');
 assert(unitCards.every(card => {
   const actions = collectElements(card, node => node.type === 'button');
   return actions.length === 2 && actions.every(action => action.props.className.includes('min-h-[44px]'));
