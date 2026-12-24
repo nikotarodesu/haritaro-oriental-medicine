@@ -69,6 +69,10 @@ async function run() {
     assert(full.includes(article.summary) && full.includes(data.citation.url));
     rendered.set(article.pmid, html);
   }
+  const cancerPain = rendered.get('43217484');
+  assert.match(cancerPain, /抄録と本文の表・図を照合/);
+  assert.match(cancerPain, /抄録では標準化平均差とも表記/);
+  assert.match(cancerPain, /図4の平均差の表記/);
   const insomnia = rendered.get('43162217');
   assert.match(insomnia, /20回.*週5回.*29分/);
   assert.match(insomnia, /95%信頼区間/);
