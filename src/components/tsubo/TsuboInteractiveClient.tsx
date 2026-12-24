@@ -137,9 +137,8 @@ export default function TsuboInteractiveClient({ bodyMapChoices, heading, featur
     if (position?.bodyMapView) setBodyMapView(position.bodyMapView);
     const openMeridians = position?.filtersOpen ?? (restored.selectedMeridian !== DEFAULT_SELECTION.selectedMeridian);
     setShowFilters(openMeridians);
-    const enteringRegion = restored.selectedBodyPart !== DEFAULT_SELECTION.selectedBodyPart;
-    const enteringAtlas = !["q", "meridian", "category", "published", "page", "sort", "view", "id", "highlight"].some(key => params.has(key));
-    setShowBodyMap(!openMeridians && (position?.bodyMapOpen ?? (enteringAtlas || (enteringRegion && !restored.searchQuery))));
+    const enteringAtlas = !["q", "bodyPart", "meridian", "category", "published", "page", "sort", "view", "id", "highlight"].some(key => params.has(key));
+    setShowBodyMap(!openMeridians && (position?.bodyMapOpen ?? enteringAtlas));
     setReturnPosition(position);
 
     const id = (params.get("id") || params.get("highlight") || "").replace(/^tsubo-/i, "").toLowerCase();
@@ -314,6 +313,7 @@ export default function TsuboInteractiveClient({ bodyMapChoices, heading, featur
 
   // 検索語を保って、部位・経脈などの条件だけを解除する。
   const resetSelectionFilters = () => {
+    if (!hasSearchQuery) { setShowBodyMap(true); setShowFilters(false); }
     updateFilters({ ...DEFAULT_SELECTION, currentPage: 1 });
     searchInputRef.current?.focus();
   };
@@ -328,6 +328,7 @@ export default function TsuboInteractiveClient({ bodyMapChoices, heading, featur
     focusResults();
   };
   const resetAllFilters = () => {
+    setShowBodyMap(true); setShowFilters(false);
     updateFilters({ ...DEFAULT_SELECTION, searchQuery: "", currentPage: 1 });
     searchInputRef.current?.focus();
   };
@@ -534,7 +535,10 @@ export default function TsuboInteractiveClient({ bodyMapChoices, heading, featur
           <BodyMapSvg choices={bodyMapChoices} selectedBodyPart={selectedBodyPart} showCounts={regionalBrowse}
             emptyResults={showBodyMap && emptyResults}
             view={bodyMapView} onViewChange={setBodyMapView}
-            onSelectBodyPart={part => updateFilters({ selectedBodyPart: part, currentPage: 1 })} />
+            onSelectBodyPart={part => {
+              updateFilters({ selectedBodyPart: part, currentPage: 1 });
+              if (part !== "すべて") { setShowBodyMap(false); focusResults(); }
+            }} />
           <div className="atlas-filter-destinations">
             {totalItems > 0 && hasRegion && !regionalBrowse && <a href="#tsubo-list" className="tsubo-result-jump">{resultsLinkText}<ArrowRight aria-hidden="true" size={16} /></a>}
             {!hasRegion && <a href="#illustrated-points" className="atlas-search-index-link">部位別の索引</a>}
@@ -580,7 +584,7 @@ export default function TsuboInteractiveClient({ bodyMapChoices, heading, featur
               <a href="#tsubo-list" className="tsubo-result-jump">{resultsLinkText}<ArrowRight size={16} aria-hidden="true" /></a>
             )}
           {/* PCでは下部の全面幅リンク行の代わりに、左カラムへ補助導線カードを積む（デザイン案9） */}
-          {!hasSearchQuery && (
+          {browsingWithoutFilters && (
             <nav aria-label="ツボ図鑑のほかの探し方（左カラム）" className="dictionary-browse-cards">
               {browsingWithoutFilters && totalItems > 0 && (
                 <a href="#tsubo-list">
@@ -602,7 +606,7 @@ export default function TsuboInteractiveClient({ bodyMapChoices, heading, featur
           )}
         </div>
       </form>
-      {!hasSearchQuery && <>{browseTools}{indexLinks}</>}
+      {browsingWithoutFilters && <>{browseTools}{indexLinks}</>}
 
       {browsingWithoutFilters && <>{featuredPoints}{nearbyComparisons}</>}
 
@@ -809,7 +813,7 @@ export default function TsuboInteractiveClient({ bodyMapChoices, heading, featur
       </section>
       </HashTargetDetails>}
 
-      {hasSearchQuery && <>
+      {!browsingWithoutFilters && <>
         {browseTools}
         {indexLinks}
       </>}

@@ -358,7 +358,7 @@
     font-size: .8125rem;
   }
   /* PCでは全面幅の補助リンク行を左カラムのカードに吸収する */
-  .index :global(.atlas-search-layout > form + [data-atlas-browse-tools]) { display: none; }
+  .index :global(.atlas-search-layout > form:has(.dictionary-browse-cards) + [data-atlas-browse-tools]) { display: none; }
   .index :global(.atlas-search-panel) {
     grid-template-columns: minmax(0, 45fr) minmax(0, 55fr);
     gap: .55rem clamp(2rem, 5vw, 4.5rem);

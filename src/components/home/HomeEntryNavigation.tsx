@@ -9,14 +9,16 @@ export default function HomeEntryNavigation({ children }: { children: ReactNode 
     const state = window.history.state;
     const saved = state?.homeEntry;
     if (!saved || !Number.isInteger(saved.index)) return;
-    const link = home.current?.querySelectorAll<HTMLAnchorElement>("a[href]")[saved.index];
+    const links = Array.from(home.current?.querySelectorAll<HTMLAnchorElement>("a[href]") ?? []);
+    const link = saved.index < 0 ? undefined : links[saved.index]?.getAttribute("href") === saved.href
+      ? links[saved.index] : links.find(item => item.getAttribute("href") === saved.href);
     const nextState = { ...state };
     delete nextState.homeEntry;
     window.history.replaceState(nextState, "");
-    if (!link || link.getAttribute("href") !== saved.href) return;
     home.current?.querySelectorAll<HTMLInputElement>('input[type="radio"]').forEach(input => {
       if (saved.mode === input.value || saved.point === input.value) input.checked = true;
     });
+    if (!link) return;
     const chapter = link.closest("details");
     if (chapter) chapter.open = true;
     if (saved.keyboard && document.activeElement === document.body) link.focus({ preventScroll: true });
@@ -42,5 +44,11 @@ export default function HomeEntryNavigation({ children }: { children: ReactNode 
     }
   }
 
-  return <div ref={home} className="platform-home" onClickCapture={rememberLink}>{children}</div>;
+  return <div ref={home} className="platform-home" onClickCapture={rememberLink}
+    onSubmitCapture={event => {
+      if (!(event.target instanceof HTMLFormElement) || !event.target.classList.contains("platform-search")) return;
+      const mode = event.currentTarget.querySelector<HTMLInputElement>('input[name="cover-mode"]:checked')?.value;
+      const point = event.currentTarget.querySelector<HTMLInputElement>('input[name="cover-point"]:checked')?.value;
+      window.history.replaceState({ ...window.history.state, homeEntry: { index: -1, href: "/search", mode, point, keyboard: false } }, "");
+    }}>{children}</div>;
 }

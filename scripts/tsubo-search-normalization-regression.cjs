@@ -116,6 +116,8 @@ function dictionary(params = '') {
     change(value) { const input = nodes(tree).find(node => node.props?.id === 'tsubo-search'); input.props.onChange({ target: { value } }); render(); },
     click(label) { nodes(tree).find(node => node.type === 'button' && text(node) === label).props.onClick(); render(); },
     selectPage(page) { nodes(tree).find(node => node.props?.['aria-label'] === 'ページを選ぶ').props.onChange({ target: { value: String(page) } }); render(); },
+    bodyMapOpen: () => !nodes(tree).find(node => node.props?.id === 'tsubo-body-filter').props.hidden,
+    selectRegion(part) { nodes(tree).find(node => typeof node.props?.onSelectBodyPart === 'function').props.onSelectBodyPart(part); render(); },
     resultsOpen() { return nodes(tree).find(node => String(node.props?.className || '').includes('dictionary-result-disclosure')).props.open; },
     resultCodes() { return nodes(tree).filter(node => String(node.props?.id || '').startsWith('tsubo-card-')).map(node => node.props.id.slice('tsubo-card-'.length).toUpperCase()); },
     similarCodes() {
@@ -156,6 +158,14 @@ function dictionary(params = '') {
   };
 }
 
+const bodySelection = dictionary();
+assert(bodySelection.bodyMapOpen());
+bodySelection.selectRegion('手・腕');
+assert(!bodySelection.bodyMapOpen());
+assert(bodySelection.resultsOpen());
+assert(bodySelection.browseToolsFollowResults());
+bodySelection.click('条件を解除');
+assert(bodySelection.bodyMapOpen());
 const initial = dictionary();
 assert(!initial.resultsOpen(), 'The full directory starts folded before a reader asks to see it');
 const locationResults = dictionary();
@@ -180,6 +190,8 @@ assert(pagedDirectory.text().includes('1〜24穴目'));
 assert.equal(new URL(pagedDirectory.url()).search, '', 'Page one retains the canonical dictionary URL');
 assert.deepEqual(pagedDirectory.resultCodes(), points.slice(0, 24).map(point => point.code));
 const pagedRegion = dictionary('bodyPart=' + encodeURIComponent('手・腕'));
+assert(!pagedRegion.bodyMapOpen());
+assert(pagedRegion.browseToolsFollowResults());
 pagedRegion.selectPage(3);
 assert.equal(new URL(pagedRegion.url()).searchParams.get('bodyPart'), '手・腕');
 assert(pagedRegion.text().includes('49〜61穴目'));
@@ -209,7 +221,7 @@ assert.equal(initial.resultCodes().length, 24, 'The initial card list renders in
 assert(initial.hasSearchForm(), 'Native search remains available before JavaScript starts');
 for (const href of ['#tsubo-list', '#nearby-comparisons', '/tsubo/compare?empty=1']) {
   assert(initial.browseLinks().includes(href), href);
-  assert(!initial.searchLinks().includes(href), href + ' is secondary to search');
+  assert(initial.searchLinks().includes(href), href + ' retains the desktop browsing shortcut');
 }
 assert(!initial.browseToolsFollowResults(), 'Browsing shortcuts are available before the unopened directory');
 assert(initial.indexLinks().includes('/symptoms') && !initial.searchLinks().includes('/symptoms'), 'Symptom guides have one entry in the secondary index navigation');

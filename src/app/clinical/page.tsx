@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import { ArrowRight, BookOpen, GitCompareArrows, GraduationCap, Info, NotebookPen, ShieldCheck } from 'lucide-react';
+import { ArrowRight, BookOpen, ChevronDown, GitCompareArrows, GraduationCap, Info, NotebookPen, ShieldCheck } from 'lucide-react';
 import { PAGE_REVISIONS } from '@/config/contentUpdates';
 import { ALL_NAV_ITEMS } from '@/config/navigationItems';
 import { KNEE_RESEARCH_HREF, PATTERN_AGREEMENT_HREF } from '@/config/acupunctureLearning';
@@ -11,6 +11,7 @@ import { ClinicalCheckArtwork } from '@/components/clinical/ClinicalArtwork';
 import ClinicalDashboard from '@/components/clinical/ClinicalDashboard';
 import CaseNotebook from './CaseNotebook';
 import LearningCredits from '@/components/common/LearningCredits';
+import HashTargetDetails from '@/components/common/HashTargetDetails';
 import PublicLectureIndex from '@/components/curriculum/PublicLectureIndex';
 
 const path = '/clinical';
@@ -93,11 +94,19 @@ export default function ClinicalLandingPage() {
       <header className="case-intro">
         <div className="case-heading">
           <span className="case-audience">臨床演習 · 鍼灸学生・鍼灸師向け</span>
-          <h1 id="clinical-series-heading">症例で練習する</h1>
+          <h1 id="clinical-series-heading">症例・ゲームで練習する</h1>
         </div>
         <CaseNotebook />
         <div className="case-summary">
           <p>登録なしで架空の症例を読み、所見から見立てとツボの組み合わせを考えます。</p>
+          <Link href="/symptoms" className="ui-text-link mt-2 inline-flex min-h-11 items-center text-sm">症状から受診の目安を探す（一般向け）</Link>
+        </div>
+      </header>
+
+      <div className="clinical-entry-choices print:hidden">
+        <section aria-labelledby="case-entry-title" className="clinical-case-entry">
+          <h2 id="case-entry-title">症例で練習する</h2>
+          <p>所見を読み、5問から見立てを考えます。</p>
           <div className="case-start print:hidden">
             <CaseStudyResume studies={CASE_STUDY_DESCRIPTORS} className="case-resume" fallback={firstCaseHref && (
               <Link href={firstCaseHref} className="page-primary-action">
@@ -108,18 +117,16 @@ export default function ClinicalLandingPage() {
               {caseCatalog.label}<ArrowRight size={16} aria-hidden="true" />
             </Link>
           </div>
-          <Link href="/symptoms" className="ui-text-link mt-2 inline-flex min-h-11 items-center text-sm">症状から受診の目安を探す（一般向け）</Link>
-        </div>
-      </header>
-
+        </section>
       <Link className="case-simulation print:hidden" href={simulation.href}>
         <span className="case-scene" aria-hidden="true" />
         <span>
-          <strong>臨床シミュレーション</strong>
-          <span>問診・見立て・配穴をゲームで練習。再来院での変化も追えます。</span>
+          <strong>ゲームで練習する</strong>
+          <span>臨床シミュレーションで問診・見立て・配穴。再来院での変化も追えます。</span>
         </span>
-        <span>ゲームで問診を体験<ArrowRight size={18} aria-hidden="true" /></span>
+        <span>ゲームを始める<ArrowRight size={18} aria-hidden="true" /></span>
       </Link>
+      </div>
 
       <section id="tools" tabIndex={-1} className="clinical-directory" aria-labelledby="clinical-practice-heading">
         <h2 id="clinical-practice-heading" className="clinical-title">弁証・配穴の演習</h2>
@@ -219,7 +226,9 @@ export default function ClinicalLandingPage() {
 
         <section className="clinical-extra" aria-labelledby="practice-reading">
           <h2 id="practice-reading" className="clinical-title">問診・四診・配穴の講義</h2>
-          <PublicLectureIndex series="practice" excludeHrefs={headacheCourseHrefs} />
+          <HashTargetDetails className="clinical-course-disclosure" summary={<><span>関連する実践講義を選ぶ</span><ChevronDown size={16} aria-hidden="true" /></>}>
+            <PublicLectureIndex series="practice" excludeHrefs={headacheCourseHrefs} />
+          </HashTargetDetails>
         </section>
       </div>
       <section aria-labelledby="clinical-help-heading" className="clinical-help">

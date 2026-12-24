@@ -89,7 +89,11 @@ export default function LearnGuidePage() {
         <PublicLectureIndex series="reading" showTopics />
       </section>
 
-      <HashTargetDetails className={styles.more} summary={<><span>もっと学ぶ</span><ChevronDown size={18} aria-hidden="true" /></>}>
+      <nav aria-label="学んだことを確かめる" className={styles.next}>
+        <Link href="/learn/review" className={styles.clinical}>確認問題・復習<ArrowRight size={17} aria-hidden="true" /></Link>
+        <Link href="/clinical" className={styles.clinical}>症例・ゲームで練習<ArrowRight size={17} aria-hidden="true" /></Link>
+      </nav>
+      <HashTargetDetails className={styles.more} summary={<><span>図解記事・文献・関連演習</span><ChevronDown size={18} aria-hidden="true" /></>}>
         <div className={styles.moreContents}>
           <section aria-labelledby="oriental-reading" className={styles.contents}>
             <h2 id="oriental-reading" className="reader-section-title">図解記事</h2>
@@ -122,9 +126,6 @@ export default function LearnGuidePage() {
           </section>
 
           <div className={styles.resources}>
-            <nav aria-label="学んだことを確かめる">
-              <Link href="/clinical" className={styles.clinical}>臨床演習へ進む<ArrowRight size={17} aria-hidden="true" /></Link>
-            </nav>
             <nav aria-label="東洋医学を詳しく調べる" className={styles.links}>
               <Link href="/diagnosis" className="ui-text-link">気血水の体質チェック（学習用）</Link>
               <Link href="/glossary" className="ui-text-link">用語集</Link>
@@ -133,7 +134,7 @@ export default function LearnGuidePage() {
             </nav>
           </div>
           <section aria-labelledby="exercise-topics" className={styles.contents}>
-            <h2 id="exercise-topics" className="reader-section-title">演習の目次</h2>
+            <h2 id="exercise-topics" className="reader-section-title">講義別の関連演習</h2>
             <PublicLectureIndex separateChapterAnchors excludeHrefs={readingUnits.map(unit => unit.href)} />
           </section>
 

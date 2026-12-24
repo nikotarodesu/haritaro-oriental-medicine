@@ -242,6 +242,16 @@ assert.equal(byId(menu.SITE_MENU_ID), undefined, 'The compact menu closes when i
 assert.equal(byId('mobile-more-trigger').props['aria-expanded'], false);
 assert(document.activeElement.getClientRects().length, 'Resize moves focus out of hidden menu contents to a visible desktop control');
 assert(document.activeElement.props['aria-controls']?.endsWith('-settings'));
+const findButton = button('調べる');
+findButton.props.onClick(); render();
+const findMenu = nodes(owners[0].tree).find(node => node.props?.id?.endsWith('-dictionary'));
+assert(findMenu, 'Desktop uses the same dictionary intent label as mobile');
+const findLinks = nodes(findMenu).find(node => node.type?.name === 'HeaderLinks');
+assert(findLinks.props.links.some(item => item.href === '/tsubo') && findLinks.props.links.some(item => item.href === '/symptoms'), 'Both primary dictionary destinations remain reachable');
+emit(documentEvents, { type: 'keydown', key: 'Escape', preventDefault() {} }); render();
+assert(!nodes(owners[0].tree).some(node => node.props?.id?.endsWith('-dictionary')), 'Escape closes the dictionary disclosure');
+assert(document.activeElement.props['aria-controls']?.endsWith('-dictionary'));
+
 desktop = false; window.dispatchEvent(new BrowserEvent('resize')); flushFrames();
 assert.equal(document.documentElement.dataset.navigationLayout, 'compact', 'Returning to a compact layout restores tablet shortcuts without replacing the saved configuration');
 assert.deepEqual(nodes(owners[1].tree).filter(node => node.type === Link).map(node => node.props.href), ['/clinical', '/practice/haiketsu', '/tsubo', '/library']);

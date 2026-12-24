@@ -75,3 +75,23 @@
   padding-inline: 0;
   background: transparent;
 }
+
+
+.tocGroup {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .25rem .4rem;
+  min-width: 0;
+  flex: 1 1 12rem;
+}
+.tocLabel {
+  flex: 0 0 100%;
+  font-size: .78rem;
+  font-weight: 700;
+  color: var(--atlas-ink);
+}
+@media (max-width: 40rem) {
+  .tocGroup { flex-basis: 100%; }
+  .tocLabel { flex: 0 0 4.75rem; }
+}

@@ -404,7 +404,7 @@ function checkBuiltPointPages(buildDir) {
         if (code === 'li4') {
           const intro = markup.slice(0, locationChapter.index);
           assert.match(header, /href="#acupoint-diagram"[^>]*>詳しい位置図を見る/);
-          assert.equal(intro.match(/href="#(?:acupoint-diagram|point-topic-location)"/g)?.length, 1, `${route}: one prominent link to the diagram`);
+          assert.equal(intro.match(/href="#(?:acupoint-diagram|point-topic-location)"/g)?.length, 2, `${route}: direct hero link and one contents-navigation link to the diagram`);
           assert.match(locationChapter.markup, /data-point-marker[\s\S]*data-atlas-guide-choices=/, `${route}: show the diagram before its controls`);
         } else {
           assert(header.includes(code === 'pc6' ? '手首と腱の目印を見る' : '骨の目印を見る'), `${route}: the link names the landmarks in this drawing`);
@@ -568,10 +568,10 @@ function checkBuiltPointPages(buildDir) {
       for (const message of priorityCopy) {
         assert(caution.markup.slice(0, foldedContentAt).includes(message), `${route}: priority warning is readable without opening details`);
         assert.equal(caution.markup.split(message).length, 2, `${route}: each warning occurs once in precautions`);
-        const quick = markup.match(/<section class="point-quick-summary"[^>]*>([\s\S]*?)<\/section>/)?.[1];
-        assert(quick?.includes(message), `${route}: priority warnings are also visible in the summary`);
-        assert(!quick.includes('自分で押すとき') || quick.indexOf(message) < quick.indexOf('自分で押すとき'), `${route}: warning comes first`);
-        assert.equal(markup.split(message).length, 3, `${route}: only the summary and precautions repeat priority warnings`);
+        const priority = markup.match(/<aside[^>]*aria-label="先に確認する注意事項"[^>]*>([\s\S]*?)<\/aside>/)?.[1];
+        assert(priority?.includes(message), `${route}: priority warnings are visible above the position controls`);
+        assert(markup.indexOf('aria-label="先に確認する注意事項"') < markup.indexOf('id="point-contents"'), `${route}: warning precedes the contents navigation`);
+        assert.equal(markup.split(message).length, 3, `${route}: only the header and precautions repeat priority warnings`);
       }
     } else {
       assert(appendix.markup.includes(`href="${positionSource}"`), `${route}: extra-point position source inside its location disclosure`);
@@ -587,10 +587,13 @@ function checkBuiltPointPages(buildDir) {
       assert(pairs.includes('id="featured-acupoint-pairs"'), `${route}: existing combination fragment`);
       assert(pairs.includes('href="/tsubo/pairs"'), `${route}: combination directory remains reachable`);
       const pairStudies = publishedPairStudies(code);
-      if (pairStudies.length) assert.match(pairs, /<details[^>]*\sopen(?:=""|\s|>)[^>]*><summary>複数のツボを扱った研究/, `${route}: study combinations are visible on arrival`);
-      for (const { id } of getFeaturedPairs(code).filter(pair => pair.kind !== 'name')) {
+      if (pairStudies.length) {
+        assert.match(pairs, /<details[^>]*><summary>複数のツボを扱った研究/, `${route}: study combinations retain a discoverable count and disclosure`);
+        assert.doesNotMatch(pairs, /<details[^>]*\sopen(?:=""|\s|>)[^>]*><summary>複数のツボを扱った研究/, `${route}: the research list remains collapsed by default`);
+      }
+      for (const [index, { id }] of getFeaturedPairs(code).filter(pair => pair.kind !== 'name').entries()) {
         const pair = details.get(featuredPairAnchor(id));
-        assert(pair && /\sopen(?:=|\s|>)/.test(pair.opening), `${route}: the ${id} combination starts open`);
+        assert(pair && /\sopen(?:=|\s|>)/.test(pair.opening) === (index === 0), `${route}: only the first featured combination starts open`);
       }
       for (const { id } of pairStudies) {
         assert(pairs.includes(`href="#${id}"`), `${route}: pair study links back to its evidence`);

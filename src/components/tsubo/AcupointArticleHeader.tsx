@@ -1,3 +1,4 @@
+import type { ReactNode } from "react";
 import type { AcupointDetail } from "@/data/tsubo/types";
 import { atlasLocationWithoutUnitNote } from "@/data/tsubo/friendlyLocations";
 import { ArrowDown } from "lucide-react";
@@ -12,8 +13,9 @@ const portraitGuide = {
   lr3: { view: "足の甲", link: "骨の目印を見る" },
 } as const;
 
-export default function AcupointArticleHeader({ point }: {
+export default function AcupointArticleHeader({ point, priorityNotice }: {
   point: AcupointDetail;
+  priorityNotice?: ReactNode;
 }) {
   const portraitCode = hasPointPenPortrait(point.codeLower) ? point.codeLower : undefined;
 
@@ -30,12 +32,13 @@ export default function AcupointArticleHeader({ point }: {
         <span aria-hidden="true">/</span>
         <span aria-current="page">{point.name}</span>
       </nav>
-      <div className={portraitCode ? styles.spread : styles.plain}>
+      <div className={[portraitCode ? styles.spread : styles.plain, priorityNotice ? styles.withPriority : ""].filter(Boolean).join(" ")}>
         <div className={`atlas-point-identity ${styles.identity}`}>
           <h1>{point.codeLower === "lu7" ? "列缺（列欠・LU7）" : point.name}</h1>
           <span className="atlas-point-kana">{point.kana}</span>
           {point.codeLower !== "lu7" && <span className="atlas-code">{point.code}</span>}
         </div>
+        {priorityNotice && <aside aria-label="先に確認する注意事項" className={styles.priority}>{priorityNotice}</aside>}
         <div className={styles.location}>
           <p className="atlas-point-lead">{atlasLocationWithoutUnitNote(point.locationSimple)}</p>
           {portraitCode && (

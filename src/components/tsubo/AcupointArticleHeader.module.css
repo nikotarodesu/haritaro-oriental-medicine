@@ -37,7 +37,7 @@
   content: "";
   position: absolute;
   z-index: -1;
-  width: min(100%, 17rem);
+  width: min(100%, 13rem);
   aspect-ratio: 1;
   border-radius: 50%;
   background: #eee7d5;
@@ -45,7 +45,7 @@
 
 :global(.dark) .plate::before { background: #645e4c; }
 
-.plate .drawing { width: min(100%, 16.75rem); }
+.plate .drawing { width: min(100%, 12.75rem); }
 
 .drawing:global(.point-pen-portrait) :global(.platform-hand-point) {
   width: clamp(.5rem, 5%, .8rem);
@@ -76,7 +76,27 @@
 
 .landmarks > svg { flex: none; }
 
+/* Critical notices precede the location controls, even on narrow screens. */
+.spread.withPriority { grid-template-areas: "identity plate" "priority plate" "location plate"; }
+.plain.withPriority { grid-template-areas: "identity" "priority" "location"; }
+.plain.withPriority .identity { grid-area: identity; }
+.plain.withPriority .location { grid-area: location; }
+.priority {
+  grid-area: priority;
+  min-width: 0;
+  border-inline-start: 3px solid var(--atlas-accent);
+  padding: .5rem .75rem;
+  background: var(--atlas-paper);
+  color: var(--text-sumi);
+  font-size: .875rem;
+  line-height: 1.65;
+}
+.priority p { margin: 0; }
+.priority p + p { margin-block-start: .35rem; }
+.priority strong { color: var(--warm-readable); }
 @media (max-width: 32rem) {
+  .spread.withPriority { grid-template-areas: "identity identity" "priority priority" "location plate"; }
+
   .spread {
     grid-template-columns: minmax(0, 1fr) minmax(0, 46%);
     grid-template-areas: "identity identity" "location plate";

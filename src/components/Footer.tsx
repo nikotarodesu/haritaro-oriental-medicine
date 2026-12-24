@@ -8,9 +8,9 @@ import { ChevronDown } from "lucide-react";
 import BrandLogo from "@/components/brand/BrandLogo";
 
 const groups = [
-  { title: "図鑑で調べる", links: [[ALL_NAV_ITEMS.tsubo_compare.href, ALL_NAV_ITEMS.tsubo_compare.label], ["/tsubo/pairs", "ツボの組み合わせを見る"], ["/tsubo/basics", "ツボ図鑑の読み方"], ["/tsubo/practice", "ツボの復習"]] },
+  { title: "調べる", links: [[ALL_NAV_ITEMS.tsubo_compare.href, ALL_NAV_ITEMS.tsubo_compare.label], ["/tsubo/pairs", "ツボの組み合わせを見る"], ["/tsubo/basics", "ツボ図鑑の読み方"], ["/tsubo/practice", "ツボの復習"]] },
   { title: "学ぶ", links: [[ACUPUNCTURE_GUIDE.href, ACUPUNCTURE_GUIDE.label], ["/learn/essentials", "学習の要点"], ["/articles", "解説記事"], ["/research", "研究アーカイブ"], [ALL_NAV_ITEMS.kokushi.href, ALL_NAV_ITEMS.kokushi.label], ["/glossary", "用語集"], ["/library", "古典・論文"], ["/note", "はり太郎のnote記事"]] },
-  { title: "演習", links: [ALL_NAV_ITEMS.clinical_simulation, ALL_NAV_ITEMS.diagnosis, ALL_NAV_ITEMS.gorou, ALL_NAV_ITEMS.cases, ALL_NAV_ITEMS.simulator, ALL_NAV_ITEMS.haiketsu].map(({ href, label }) => [href, label]) },
+  { title: "練習する", links: [ALL_NAV_ITEMS.clinical_simulation, ALL_NAV_ITEMS.diagnosis, ALL_NAV_ITEMS.gorou, ALL_NAV_ITEMS.cases, ALL_NAV_ITEMS.simulator, ALL_NAV_ITEMS.haiketsu].map(({ href, label }) => [href, label]) },
   { title: "運営・出典", links: [["/about", "執筆・運営者"], ["/editorial-policy", "出典・専門確認の状況"], ["/safety", "受診の目安・安全性"], ["/updates", "更新情報"], ["/contact", "お問い合わせ"]] },
 ];
 
@@ -20,7 +20,7 @@ export default function Footer() {
       <div className="site-footer-inner">
         <Link href="/" aria-label={SITE_NAME} className="site-footer-brand"><BrandLogo symbolClassName="h-8 w-8" wordmarkClassName="font-serif text-lg font-bold" /></Link>
         <nav aria-label="主な入口" className="site-footer-primary">
-          {Object.values(SERIES).map(series => <Link key={series.href} href={series.href}>{series.shortName}</Link>)}
+          {[{ href: SERIES.dictionary.href, label: "調べる" }, { href: SERIES.reading.href, label: "学ぶ" }, { href: SERIES.practice.href, label: "練習する" }].map(({ href, label }) => <Link key={href} href={href}>{label}</Link>)}
           <Link href={ALL_NAV_ITEMS.symptoms.href}>{ALL_NAV_ITEMS.symptoms.label}</Link>
         </nav>
         <div className="site-footer-groups site-footer-groups--compact">

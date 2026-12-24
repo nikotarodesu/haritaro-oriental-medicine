@@ -72,34 +72,25 @@ export default function AcupointAtlasArticle({ point, article, marker, meridianP
   const quickWarning = pointWarning ?? article.cautions[0];
   const otherCautions = Array.from(new Set([...article.cautions, ...article.selfCare]))
     .filter(text => text !== quickCare && text !== quickWarning && text !== symptomWarning);
-  const isMidline = point.meridianId === "governor-vessel" || point.meridianId === "conception-vessel";
+  const isMidline = ["governor-vessel", "conception-vessel", "governor", "conception"].includes(point.meridianId);
   const hasPairs = hasPointPairs(point);
   const hasSymptomTiles = Boolean(TRADITIONAL_POINT_USES[point.codeLower]);
   const hasTraditional = hasSymptomTiles || article.traditional.length > 0;
 
   return (
     <article data-atlas-point={point.code} className="page-layout atlas-page atlas-entry">
-      <AcupointArticleHeader point={point} />
+      <AcupointArticleHeader point={point} priorityNotice={(symptomWarning || quickWarning) && <>
+        {symptomWarning && symptomWarning !== quickWarning && <p><strong>受診を優先する目安：</strong>{symptomWarning}</p>}
+        {quickWarning && <p><strong>{symptomWarning === quickWarning ? "受診を優先する目安：" : "注意："}</strong>{quickWarning}</p>}
+      </>} />
       <AcupointContentsNav hasTraditional={hasTraditional} hasPairs={hasPairs} nearbyAnchor={nearbyAnchor} />
-      <section className="point-quick-summary" aria-label="まずここだけ">
+      {(additionalLocation || quickCare || !isMidline) && <section className="point-quick-summary" aria-label="まずここだけ">
         <h2 className="point-quick-summary-title">まずここだけ</h2>
         <dl className="point-quick-summary-list">
           {additionalLocation && (
             <div>
               <dt>場所の補足</dt>
               <dd>{additionalLocation}</dd>
-            </div>
-          )}
-          {symptomWarning && symptomWarning !== quickWarning && (
-            <div className="point-warning">
-              <dt>受診を優先する目安</dt>
-              <dd>{symptomWarning}</dd>
-            </div>
-          )}
-          {quickWarning && (
-            <div className="point-warning">
-              <dt>注意</dt>
-              <dd>{quickWarning}</dd>
             </div>
           )}
           {quickCare && (
@@ -110,7 +101,7 @@ export default function AcupointAtlasArticle({ point, article, marker, meridianP
           )}
         </dl>
         {!isMidline && <p className="point-quick-summary-note">図は片側で示しています。反対側も同じ位置です。</p>}
-      </section>
+      </section>}
       <AcupointTopic topic="location" code={point.codeLower}>
         <div id="acupoint-location" tabIndex={-1} className="atlas-target">
           <PointAtlasLocationFigure point={point} illustration={article.illustration} marker={marker} />

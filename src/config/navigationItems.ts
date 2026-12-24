@@ -201,7 +201,7 @@ export function getNavigationSection(pathname: string): "learn" | "clinical" | "
   const within = (path: string) => pathname === path || pathname.startsWith(path + "/");
   if (["/clinical", "/simulator", "/practice", "/cases", "/kikei"].some(within)) return "clinical";
   if (within("/tsubo") || within("/symptoms")) return "dictionary";
-  if (["/learn", "/curriculum", "/library", "/articles", "/diagnosis"].some(within)) return "learn";
+  if (["/learn", "/curriculum", "/library", "/articles", "/diagnosis", "/research", "/glossary", "/note"].some(within)) return "learn";
   return null;
 }
 

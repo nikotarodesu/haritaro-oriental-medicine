@@ -5,7 +5,7 @@
   --learn-tint: color-mix(in srgb, var(--learn-ink) 5%, var(--bg-washi));
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  gap: clamp(2rem, 5vw, 3.6rem);
+  gap: clamp(1.4rem, 3.3vw, 2.4rem);
 }
 
 :global(.dark) .entry {
@@ -69,14 +69,15 @@
 .actions :global(.reading-start) {
   max-width: 28rem;
   border-radius: .35rem;
-  background: var(--bg-card);
-  color: var(--learn-ink);
-  border: 1px solid var(--border-control);
+  background: var(--action-bg);
+  color: var(--action-text);
+  border: 1px solid var(--action-bg);
   padding: .8rem 1rem;
+  min-height: 3.25rem;
 }
 
 .actions :global(.reading-start) strong { font-size: 1.0625rem; }
-.actions :global(.reading-start):hover { border-color: var(--learn-ink); }
+.actions :global(.reading-start):hover { background: var(--action-hover); }
 .actions :global(.ui-text-link) { justify-self: start; font-size: .9rem; }
 
 .actions :global(.ui-text-link),
@@ -308,3 +309,8 @@
 .more > summary::-webkit-details-marker { display: none; }
 .more[open] > summary svg { transform: rotate(180deg); }
 .moreContents { display: grid; gap: 2rem; padding-block: 1rem 1.5rem; min-width: 0; }
+
+
+.next { display: flex; flex-wrap: wrap; gap: .25rem 1.5rem; border-block: 1px solid var(--learn-rule); padding-block: .25rem; }
+.next a { min-height: 2.75rem; display: inline-flex; align-items: center; gap: .5rem; color: var(--learn-ink); font-size: .9375rem; }
+.resources > nav:only-child { grid-column: 1 / -1; }

@@ -47,12 +47,22 @@ export function AcupointContentsNav({ hasTraditional = true, hasPairs = false, n
 }) {
   return (
     <nav id="point-contents" tabIndex={-1} className="point-toc atlas-target" aria-label="このページの内容">
-      {showLocation && <a href="#point-topic-location">位置図</a>}
-      <a href="#acupoint-cautions">注意事項</a>
-      <a href="#acupoint-research">研究・出典</a>
-      {hasTraditional && <a href="#point-topic-uses">伝統的な用途</a>}
-      <a href={`#${nearbyAnchor ?? "point-topic-nearby"}`}>{nearbyAnchor ? "近くのツボを比較" : "近くのツボ"}</a>
-      {hasPairs && <a href="#point-topic-pairs">組み合わせ</a>}
+      <div className={styles.tocGroup}>
+        <span className={styles.tocLabel}>位置・解剖</span>
+        {showLocation && <a href="#point-topic-location">位置図</a>}
+        <a href="#acupoint-cautions">注意事項</a>
+      </div>
+      <div className={styles.tocGroup}>
+        <span className={styles.tocLabel}>伝統・研究</span>
+        {hasTraditional && <a href="#point-topic-uses">伝統的な用途</a>}
+        <a href="#acupoint-research">研究・出典</a>
+      </div>
+      <div className={styles.tocGroup}>
+        <span className={styles.tocLabel}>比較・復習</span>
+        <a href={`#${nearbyAnchor ?? "point-topic-nearby"}`}>{nearbyAnchor ? "近くのツボを比較" : "近くのツボ"}</a>
+        {hasPairs && <a href="#point-topic-pairs">組み合わせ</a>}
+        <a href="#acupoint-related-reading">講義・症例</a>
+      </div>
     </nav>
   );
 }

@@ -38,19 +38,14 @@ export default function HeguAtlasPreview({ point }: { point: AcupointDetail }) {
   const heguPress = ATLAS_SELF_CARE[point.codeLower]?.[0]?.instructions;
   return (
     <article data-atlas-point={point.code} className={`page-layout atlas-page atlas-entry ${styles.folio}`}>
-      <AcupointArticleHeader point={point} />
+      <AcupointArticleHeader point={point} priorityNotice={<>
+        <p><strong>受診を優先する目安：</strong>{heguAtlasReading.symptomWarning}</p>
+        <p><strong>注意：</strong>{heguAtlasReading.caution}</p>
+      </>} />
       <AcupointContentsNav hasTraditional hasPairs />
       <section className="point-quick-summary" aria-label="まずここだけ">
         <h2 className="point-quick-summary-title">まずここだけ</h2>
         <dl className="point-quick-summary-list">
-          <div className="point-warning">
-            <dt>受診を優先する目安</dt>
-            <dd>{heguAtlasReading.symptomWarning}</dd>
-          </div>
-          <div className="point-warning">
-            <dt>注意</dt>
-            <dd>{heguAtlasReading.caution}</dd>
-          </div>
           {heguPress && (
             <div>
               <dt>自分で押すとき</dt>

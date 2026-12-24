@@ -148,13 +148,13 @@
   color: inherit;
 }
 .cover-headline-wide { display: none; }
-/* スマホでもPCと同じ大見出しを出す（案3）: 既存見出しの格上げのみで要素は増やさない */
+/* 小さい画面では目的と主要操作を一画面に。検索は全モード共通。 */
 @media (max-width: 47.999rem) {
-  .cover-headline-compact { display: none; }
-  .cover-headline-wide { display: inline; }
-  .cover-action h2 { font-size: 1.75rem; line-height: 1.45; }
+  .cover-headline-compact { display: inline; }
+  .cover-headline-wide { display: none; }
+  .cover-action h2 { font-size: clamp(1.25rem, 5vw, 1.55rem); line-height: 1.35; }
 }
-.cover-action .platform-search { gap: .4rem; max-width: none; }
+.cover-copy > .platform-search { gap: .4rem; max-width: none; margin-block: .45rem .65rem; }
 .cover .platform-search label { font-size: .875rem; font-weight: 500; color: var(--text-secondary); }
 .cover .platform-search input { min-height: 2.75rem; font-size: 1rem; }
 .cover .platform-search button {
@@ -189,7 +189,7 @@
 .cover-row:hover, .cover-examples a:hover, .cover-portrait:hover .cover-point-link,
 .platform-series-action:hover .platform-series-label { text-decoration: underline; text-underline-offset: .27em; }
 .cover .cover-copy .reading-start {
-  margin-bottom: 1rem;
+  margin-bottom: .55rem;
   min-height: 3.4rem;
   background: var(--action-bg);
   color: var(--action-text);
@@ -320,8 +320,8 @@
 @media (min-width: 48rem) {
   .cover { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .cover-copy {
-    padding: clamp(1.65rem, 3vw, 2.8rem) var(--cover-pad) clamp(1.875rem, 3.85vw, 3.25rem) 0;
-    min-height: clamp(28rem, 44vw, 36.2rem);
+    padding: clamp(1.2rem, 2.2vw, 2rem) var(--cover-pad) clamp(1.25rem, 2vw, 2rem) 0;
+    min-height: clamp(22rem, 36vw, 28rem);
   }
   .cover-modes label span { min-height: 3.35rem; font-size: 1rem; }
   .cover-site-heading {
@@ -332,14 +332,15 @@
   }
   .cover-headline-compact { display: none; }
   .cover-headline-wide { display: inline; }
-  .cover-action h2 { margin-block: clamp(1.35rem, 2.7vw, 2.5rem); font-size: clamp(2.1rem, 4.05vw, 3.5rem); line-height: 1.42; }
+  .cover-action h2 { margin-block: clamp(.9rem, 1.8vw, 1.5rem); font-size: clamp(1.8rem, 3vw, 2.6rem); line-height: 1.42; }
   .cover .platform-search input { min-height: 3.05rem; }
   .cover .platform-search button { padding-inline: 1.55rem; }
   .cover-direct { gap: .2rem clamp(.75rem, 2.5vw, 2.3rem); margin-top: .75rem; }
   .cover-direct .cover-row { font-size: 1rem; min-height: 3.35rem; }
   .cover-examples { padding-top: .4rem; }
   .cover-portraits, .cover-chapters { margin: 0; padding-inline-start: var(--cover-pad); width: 100%; }
-  .cover-portraits { padding-block: 1.1rem 1.5rem; }
+  .cover-portraits { padding-block: .75rem 1rem; align-self: center; }
+  .cover-art .point-pen-portrait { max-width: 15rem; }
   .cover-portrait { grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); }
   .cover-caption { gap: .7rem; }
   .cover-point-name { flex-direction: column; }

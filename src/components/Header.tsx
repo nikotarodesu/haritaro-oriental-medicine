@@ -17,15 +17,23 @@ import { SITE_MENU_ID, SITE_MENU_STATE_EVENT, SITE_MENU_TOGGLE_EVENT, NAV_CUSTOM
 
 const GlobalSearchModal = dynamic(() => import("./search/GlobalSearchModal"), { ssr: false });
 
-type Dropdown = "learn" | "clinical" | "settings";
+type Dropdown = "dictionary" | "learn" | "clinical" | "settings";
 interface HeaderLink { id?: NavItemId; href: string; label: string; description?: string; icon?: LucideIcon; }
 
+const DICTIONARY_LINKS: readonly HeaderLink[] = [
+  { href: "/tsubo", label: ALL_NAV_ITEMS.tsubo.label, icon: ALL_NAV_ITEMS.tsubo.icon },
+  ALL_NAV_ITEMS.symptoms,
+  { href: "/tsubo/compare", label: ALL_NAV_ITEMS.tsubo_compare.label, icon: ALL_NAV_ITEMS.tsubo_compare.icon },
+  { href: "/tsubo/extra-points", label: "奇穴の図鑑" },
+  { href: "/tsubo/pairs", label: "ツボの組み合わせ" },
+];
 const LEARN_LINKS: readonly HeaderLink[] = [
   { href: "/learn", label: SERIES.reading.name, description: "講義を順番に学ぶ" },
   { href: ACUPUNCTURE_GUIDE.href, label: "はじめての鍼灸", description: "はり・お灸・ツボ押しの違い", icon: BookOpen },
   { href: "/learn/essentials", label: "東洋医学の要点", description: "知りたい言葉を1ページで確認", icon: Layers3 },
   { ...ALL_NAV_ITEMS.diagnosis, label: ALL_NAV_ITEMS.diagnosis.label },
   { href: "/learn/review#learning-review", label: "確認問題と復習" },
+  { href: "/research", label: "研究アーカイブ" },
   { href: "/library", label: "古典・医学論文" },
   { href: "/articles", label: "解説記事" },
 ];
@@ -104,7 +112,7 @@ export default function Header() {
   const menuButtonRef = useRef<HTMLButtonElement>(null);
   const compactSearchRef = useRef<HTMLButtonElement>(null);
   const desktopSearchRef = useRef<HTMLButtonElement>(null);
-  const dropdownButtons = useRef<Record<Dropdown, HTMLButtonElement | null>>({ learn: null, clinical: null, settings: null });
+  const dropdownButtons = useRef<Record<Dropdown, HTMLButtonElement | null>>({ dictionary: null, learn: null, clinical: null, settings: null });
   const searchReturnFocus = useRef<HTMLElement | null>(null);
   const menuReturnFocus = useRef<HTMLElement | null>(null);
   const id = useId();
@@ -283,14 +291,16 @@ export default function Header() {
             <BrandLogo className="gap-2.5" symbolClassName="h-[34px]! w-[34px]! shrink-0" wordmarkClassName="header-wordmark text-xl! font-semibold tracking-[0.025em]!" />
           </Link>
           <nav aria-label="主要ナビゲーション" className={`${DESKTOP_LAYOUT} shrink-0 items-center gap-2 whitespace-nowrap`}>
-            <Link href={SERIES.dictionary.href} onClick={closeNavigation} aria-current={dictionaryActive && !symptomsActive ? pathname === "/tsubo" ? "page" : "true" : undefined} className={NAV_CONTROL}>{SERIES.dictionary.shortName}</Link>
-            <Link href={ALL_NAV_ITEMS.symptoms.href} onClick={closeNavigation} aria-current={symptomsActive ? pathname === ALL_NAV_ITEMS.symptoms.href ? "page" : "true" : undefined} className={NAV_CONTROL}>症状別ガイド</Link>
             <div className="relative">
-              {dropdownButton("learn", SERIES.reading.shortName, learnActive)}
+              {dropdownButton("dictionary", "調べる", dictionaryActive)}
+              {openDropdown === "dictionary" ? <div id={dropdownId("dictionary")} className={`absolute left-0 top-full mt-2 max-h-[70vh] w-80 overflow-y-auto whitespace-normal rounded-xl border p-2 shadow-lg ${HEADER_PANEL}`}><HeaderLinks links={DICTIONARY_LINKS} pathname={pathname} onNavigate={closeNavigation} /></div> : null}
+            </div>
+            <div className="relative">
+              {dropdownButton("learn", "学ぶ", learnActive)}
               {openDropdown === "learn" ? <div id={dropdownId("learn")} className={`absolute left-0 top-full mt-2 max-h-[70vh] w-80 overflow-y-auto whitespace-normal rounded-xl border p-2 shadow-lg ${HEADER_PANEL}`}><HeaderLinks links={LEARN_LINKS} pathname={pathname} onNavigate={closeNavigation} /></div> : null}
             </div>
             <div className="relative">
-              {dropdownButton("clinical", SERIES.practice.shortName, clinicalActive)}
+              {dropdownButton("clinical", "練習する", clinicalActive)}
               {openDropdown === "clinical" ? <div id={dropdownId("clinical")} className={`clinical-header-menu absolute left-0 top-full mt-2 max-h-[75vh] overflow-y-auto whitespace-normal rounded-xl border p-2 shadow-lg ${HEADER_PANEL}`}><ClinicalMenu pathname={pathname} onNavigate={closeNavigation} /></div> : null}
             </div>
             <button ref={desktopSearchRef} type="button" onClick={() => openSearch()} aria-label="サイト内検索を開く" aria-haspopup="dialog" title="サイト内検索（Ctrl+K / ⌘K）" className={`${NAV_CONTROL} border border-[var(--border-washi)]`}><Search aria-hidden="true" className="h-[18px] w-[18px] shrink-0" /><span>検索</span></button>

@@ -317,3 +317,32 @@
 @media print {
   .clinical-page--focused .case-start { display: none; }
 }
+
+
+/* Two peer entry points, using the existing case-resume and game links. */
+.clinical-page--focused .clinical-entry-choices { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1rem; margin-block: .25rem 1.5rem; align-items: stretch; }
+.clinical-page--focused .clinical-case-entry,
+.clinical-page--focused .clinical-entry-choices .case-simulation { min-width: 0; border: 1px solid var(--case-rule); border-radius: .45rem; background: var(--case-paper); padding: clamp(.8rem, 2vw, 1.2rem); }
+.clinical-page--focused .clinical-case-entry h2 { font: 700 clamp(1.1rem, 2vw, 1.4rem)/1.55 var(--font-serif); color: var(--case-ink); }
+.clinical-page--focused .clinical-case-entry > p { color: var(--text-secondary); font-size: .92rem; line-height: 1.7; margin-top: .3rem; }
+.clinical-page--focused .clinical-case-entry .case-start { margin-top: .65rem; }
+.clinical-page--focused .clinical-case-entry .case-start > a { flex: none; }
+.clinical-page--focused .case-start .page-primary-action,
+.clinical-page--focused .case-resume .page-secondary-action { background: var(--action-bg); color: var(--action-text); border-color: var(--action-bg); }
+.clinical-page--focused .case-start .page-primary-action:hover,
+.clinical-page--focused .case-resume .page-secondary-action:hover { background: var(--action-hover); color: var(--action-text); }
+.clinical-page--focused .clinical-entry-choices .case-simulation { grid-template-columns: minmax(0, 1fr) minmax(5.5rem, 32%); gap: .45rem .8rem; }
+.clinical-page--focused .clinical-entry-choices .case-simulation .case-scene { grid-area: 1 / 2; aspect-ratio: 1.75; }
+.clinical-page--focused .clinical-entry-choices .case-simulation > span:last-child { grid-column: 1 / -1; min-height: 2.75rem; }
+.clinical-page--focused .clinical-entry-choices .case-simulation:hover { border-color: var(--case-ink); }
+.clinical-page--focused .clinical-course-disclosure > summary { display: flex; align-items: center; justify-content: space-between; min-height: 2.75rem; gap: .5rem; cursor: pointer; font-weight: 600; color: var(--case-ink); }
+.clinical-page--focused .clinical-course-disclosure[open] > summary svg { transform: rotate(180deg); }
+@media (min-width: 48rem) {
+  .clinical-page--focused .clinical-entry-choices { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .clinical-page--focused .case-notebook { max-width: 15rem; }
+  .clinical-page--focused .case-intro { padding-bottom: .5rem; }
+}
+@media print {
+  .clinical-page--focused .clinical-entry-choices { display: none; }
+  .clinical-page--focused .clinical-course-disclosure > summary { display: none; }
+}

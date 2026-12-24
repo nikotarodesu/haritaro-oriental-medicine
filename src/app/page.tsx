@@ -80,6 +80,7 @@ export default function HomePage() {
         <div className="platform-container cover">
           <div className="cover-copy">
             <h1 className="sr-only md:not-sr-only cover-site-heading">{homeBrandHeading}</h1>
+            <PlatformSearchForm label="ツボ・症状・東洋医学の用語を探す" placeholder="合谷、肩こり、陰陽など" />
             <fieldset className="cover-modes">
               <legend className="sr-only">目的から探す</legend>
               {modes.map(({ label, icon: Icon }, i) => (
@@ -91,12 +92,11 @@ export default function HomePage() {
             </fieldset>
             <section className="cover-action cover-find" aria-labelledby="find-title">
               <h2 id="find-title"><span className="cover-headline-compact">ツボを図で探す</span><span className="cover-headline-wide">ツボの位置を、<br />図で確かめる。</span></h2>
-              <PlatformSearchForm label="ツボ・症状・東洋医学の用語を探す" placeholder="合谷、肩こり、陰陽など" />
+              <Link className="reading-start" href="/tsubo" data-analytics-action="home_atlas"><strong>ツボ図鑑へ</strong><ArrowRight aria-hidden="true" /></Link>
               <HomeResume />
-              <div className="cover-direct">
-                <Link className="cover-row" href="/tsubo" data-analytics-action="home_atlas">人体図から探す<ArrowRight aria-hidden="true" /></Link>
-                <Link className="cover-row" href="/symptoms">症状から探す<ArrowRight aria-hidden="true" /></Link>
-              </div>
+              <nav className="cover-examples" aria-label="ほかの調べ方">
+                <Link href="/symptoms">症状から探す<ArrowRight size={15} aria-hidden="true" /></Link>
+              </nav>
             </section>
             <section className="cover-action cover-study" aria-labelledby="study-title">
               <h2 id="study-title"><span className="cover-headline-compact">東洋医学を学ぶ</span><span className="cover-headline-wide">東洋医学を、<br />基礎から学ぶ。</span></h2>
@@ -109,10 +109,7 @@ export default function HomePage() {
               <h2 id="practice-title"><span className="cover-headline-compact">症例で見立てを練習</span><span className="cover-headline-wide">症例をもとに、<br />見立てを練習。</span></h2>
               <Link href={firstCase ? `/cases/${firstCase.id}` : "/clinical"} className="reading-start" data-analytics-action="home_clinical"><strong>頭痛の初級5問を解く</strong><ArrowRight aria-hidden="true" /></Link>
               <nav className="cover-examples" aria-label="ほかの練習を選ぶ">
-                <Link href="/learn/review">確認問題・復習</Link>
-                <Link href="/simulator">所見を変えて見立てを練習</Link>
-                <Link href="/clinical">臨床演習の一覧</Link>
-                <Link href="/learn#mini-case-topics">ミニケースを読む</Link>
+                <Link href="/clinical">臨床演習の一覧<ArrowRight size={15} aria-hidden="true" /></Link>
               </nav>
             </section>
           </div>
