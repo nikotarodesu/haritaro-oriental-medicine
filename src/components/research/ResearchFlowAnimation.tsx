@@ -65,7 +65,7 @@ function layoutLane(group: ResearchFlowGroup, fallbackSchedule: string, top: num
     ...nameLines.map((line) => textWidth(line, 13)),
     textWidth(group.detail, 11),
   );
-  const boxWidth = Math.max(118, Math.min(contentWidth + 18, boxLimit));
+  const boxWidth = Math.min(boxLimit, Math.max(118, contentWidth + 18));
   const pillX = LANE_X + boxWidth + 8;
   const height = nameLines.length > 1 ? 52 : 38;
   return { group, top, height, boxWidth, nameLines, pillX, pillWidth, pillLabel };
@@ -96,8 +96,12 @@ export default function ResearchFlowAnimation({ flow }: { flow: ResearchFlow }) 
       >
         <title id="rf-svg-title">試験の流れ</title>
         <desc id="rf-svg-desc">
-          {`${flow.population}。${flow.splitLabel}。${flow.groups.map((group) => `${group.name}（${group.detail}）`).join("、")}。` +
-            `${flow.schedule}。${flow.measurePoints.join("、")}に${flow.measureLabel}。`}
+          {[
+            flow.population,
+            flow.splitLabel,
+            ...flow.groups.map((group) => `${group.name}：${group.detail}、${group.schedule ?? flow.schedule}、${group.completedNote}：${group.completed}`),
+            `${flow.measurePoints.join("、")}に${flow.measureLabel}`,
+          ].join("。") + "。"}
         </desc>
 
         {/* 1: 対象 */}
