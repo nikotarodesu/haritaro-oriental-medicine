@@ -1,4 +1,5 @@
 import Link from "next/link";
+import HashTargetDetails from "@/components/common/HashTargetDetails";
 import { getCaseStudyUsingAcupoint } from "@/data/cases/caseStudyCatalog";
 import { getDiagnosisStudyLinks } from "@/utils/diagnosisStudyLinks";
 import { getAcupointGuideLinks } from "@/utils/symptomGuides";
@@ -105,13 +106,12 @@ export function AcupointReadingLinks({ code, editorialLinks }: {
   if (diagnosisPointPaths.has(`/tsubo/${code.toLowerCase()}`)) links.set("/diagnosis", "気血水の体質チェックで学ぶ");
 
   return (
-    <details id="acupoint-related-reading" className="atlas-disclosure atlas-reference-row atlas-target">
-      <summary>講義・模擬症例・症状ガイド</summary>
+    <HashTargetDetails id="acupoint-related-reading" className="atlas-disclosure atlas-reference-row atlas-target" summary="講義・模擬症例・症状ガイド">
       <div className="atlas-reference-content">
         <ul className="text-sm">
           {Array.from(links, ([href, label]) => <li key={href}><Link href={href} className={linkClass} prefetch={false}>{label}</Link></li>)}
         </ul>
       </div>
-    </details>
+    </HashTargetDetails>
   );
 }

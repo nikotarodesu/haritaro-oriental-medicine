@@ -27,6 +27,8 @@ const { findSymptomsInDirectory, groupSymptomDirectory } = load('src/app/tsubo/s
 const { EXTRA_POINTS } = load('src/data/tsubo/extraPoints');
 const { getAcupointKeyPointTypes, KEY_POINT_TYPES_GUIDE } = load('src/data/tsubo/keyPointTypes');
 const { regionalSectionGroups, getRegionalSection, createRegionalSectionModel } = load('src/data/tsubo/regionalSections/index');
+const readingLinkSource = fs.readFileSync(path.join(__dirname, '../src/components/tsubo/AcupointArticleLinks.tsx'), 'utf8');
+assert(readingLinkSource.includes('<HashTargetDetails id="acupoint-related-reading"'), 'Related lecture and case hash opens its disclosure');
 const dimensions = text => Array.from(text.matchAll(/\d+(?:\.\d+)?寸/g), match => match[0]);
 
 assert.equal(points.ALL_ACUPOINTS.length, 361);
