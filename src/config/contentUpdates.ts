@@ -432,6 +432,7 @@ export const PAGE_REVISIONS: Record<string, string> = {
   ...Object.fromEntries(SYMPTOMS.map(({ id }) => ['/symptoms/' + id, '2026-12-14'])),
   '/learn/lectures/reading-evidence': '2026-12-19',
   '/cases/case-02-fatigue-spleen-deficiency': '2026-12-19',
+  '/cases/case-06-gerd-liver-stomach': '2026-12-24',
   '/clinical/records': '2026-12-19',
   ...Object.fromEntries([
     '/', '/clinical', '/clinical/simulation', '/diagnosis', '/tsubo', '/tsubo/compare', '/learn/review', '/contact',
