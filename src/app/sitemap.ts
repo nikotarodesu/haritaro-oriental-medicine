@@ -169,7 +169,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     const image = getAcupointLocationImage(point);
     return {
       url: `${baseUrl}/tsubo/${point.codeLower}`,
-      lastModified: new Date(ATLAS_READABILITY_REVISED_AT),
+      lastModified: new Date((PAGE_REVISIONS[`/tsubo/${point.codeLower}`] ?? '') > ATLAS_READABILITY_REVISED_AT
+        ? PAGE_REVISIONS[`/tsubo/${point.codeLower}`] : ATLAS_READABILITY_REVISED_AT),
       ...(image && { images: [baseUrl + image.src] }),
     };
   });

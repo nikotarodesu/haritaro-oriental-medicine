@@ -9,7 +9,7 @@ export default function MetaAnalysisFigure({ figure }: { figure: ResearchMetaFig
           <div key={label} className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 py-2 text-sm">
             <dt>{label}</dt>
             <dd className="flex flex-wrap items-baseline gap-x-3 tabular-nums">
-              <span>{measure ?? "標準化平均差"} {value}</span>
+              <span>{measure} {value}</span>
               <span className="text-muted">95%信頼区間 {interval}</span>
             </dd>
           </div>

@@ -439,6 +439,8 @@ export const PAGE_REVISIONS: Record<string, string> = {
     ...TRADITIONAL_SYMPTOMS.map(({ href }) => href),
     ...['li4', 'lu5', 'lu7', 'pc6', 'st10', 'st11'].map(code => '/tsubo/' + code),
   ].map(route => [route, '2026-12-22'])),
+  // 正中の詳細穴の片側表示、機能性ディスペプシア・頸性頭痛の研究カード本文を改訂。
+  ...Object.fromEntries(["cv4","gv20","cv12","st42","st40","st36","st34","st38","st35","st33","st32","bl21","gb40","gb37","gb36","gb34","te16","bl10","gb20","gb12","li4","lr3","gb41"].map(code => [`/tsubo/${code}`, '2026-12-24'])),
 };
 export const SITE_UPDATES: readonly {
   date: string;

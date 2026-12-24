@@ -72,7 +72,7 @@ export default function AcupointAtlasArticle({ point, article, marker, meridianP
   const quickWarning = pointWarning ?? article.cautions[0];
   const otherCautions = Array.from(new Set([...article.cautions, ...article.selfCare]))
     .filter(text => text !== quickCare && text !== quickWarning && text !== symptomWarning);
-  const isMidline = point.meridianId === "governor-vessel" || point.meridianId === "conception-vessel";
+  const isMidline = ["governor-vessel", "conception-vessel", "governor", "conception"].includes(point.meridianId);
   const hasPairs = hasPointPairs(point);
   const hasSymptomTiles = Boolean(TRADITIONAL_POINT_USES[point.codeLower]);
   const hasTraditional = hasSymptomTiles || article.traditional.length > 0;
