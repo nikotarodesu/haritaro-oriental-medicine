@@ -11,6 +11,7 @@ import AuthorSupervisorCard, { ArticleByline } from "@/components/common/AuthorS
 import DoseResponseFigure from "@/components/research/DoseResponseFigure";
 import MetaAnalysisFigure from "@/components/research/MetaAnalysisFigure";
 import ProcedureFigure from "@/components/research/ProcedureFigure";
+import TimelineFigure from "@/components/research/TimelineFigure";
 import NeedleDepthAnimation from "@/components/research/NeedleDepthAnimation";
 import ResearchFlowAnimation from "@/components/research/ResearchFlowAnimation";
 import PageBreadcrumb from "@/components/design/PageBreadcrumb";
@@ -168,6 +169,11 @@ export default async function ResearchDetailPage({ params }: Props) {
             {section.id === "about" && article.procedureFigure && (
               <div className="mt-4">
                 <ProcedureFigure figure={article.procedureFigure} />
+              </div>
+            )}
+            {section.id === "about" && article.timelineFigure && (
+              <div className="mt-4">
+                <TimelineFigure figure={article.timelineFigure} />
               </div>
             )}
             {section.id === "results" && article.doseFigure && (

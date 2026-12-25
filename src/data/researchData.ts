@@ -69,8 +69,20 @@ export interface ResearchProcedureFigure {
 export interface ResearchMetaFigure {
   /** 図の見出し（例: 16の試験・1,369人をまとめた統合結果）。 */
   caption: string;
-  /** 指標の種類は出典で確認し、不明なら単位を断定しない表示を明記する。 */
-  estimates: readonly { label: string; value: string; interval: string; measure: string }[];
+  /** 指標の種類は出典で確認し、不明なら単位を断定しない表示を明記する。certainty は原著の GRADE 評価がある指標だけに付ける。 */
+  estimates: readonly { label: string; value: string; interval: string; measure: string; certainty?: string }[];
+  note: string;
+}
+
+/** 治療期間と追跡期間を1本の時間軸で示す静止図のデータ。位置は全体（最終時点=100%）に対する割合。 */
+export interface ResearchTimelineFigure {
+  /** 図の見出し。 */
+  caption: string;
+  /** 期間の帯（例: 治療期間）。fromPct〜toPct の範囲に帯を引く。 */
+  segments: readonly { label: string; detail: string; fromPct: number; toPct: number }[];
+  /** 時点の目印（例: 測定時点）。 */
+  points: readonly { label: string; detail: string; pct: number }[];
+  /** 図の下に小さく出す注記。 */
   note: string;
 }
 
@@ -123,6 +135,8 @@ export interface ResearchArticle {
   metaFigure?: ResearchMetaFigure;
   /** 介入の手順図（静止図）。「どんな研究か」に表示する。手順・仕組みが主題の記事だけに持たせる。 */
   procedureFigure?: ResearchProcedureFigure;
+  /** 治療期間と追跡期間のタイムライン図（静止図）。「どんな研究か」に表示する。追跡の長さが読みどころの記事だけに持たせる。 */
+  timelineFigure?: ResearchTimelineFigure;
   /** ①どんな研究か */
   about: readonly string[];
   /** ②結果 */
@@ -136,6 +150,112 @@ export interface ResearchArticle {
 export const RESEARCH_DESCRIPTION = "鍼灸の研究を症状別に探せます。論文の抄録や本文をもとに、何を比べたか、結果とその限界を解説します。";
 
 export const RESEARCH_ARTICLES: readonly ResearchArticle[] = [
+  {
+    slug: "cyclical-mastalgia-acupuncture",
+    title: "生理周期に伴う乳房の痛みへの鍼、偽鍼との差は治療後も続くか｜108人・36週の試験",
+    summary:
+      "生理周期に伴って起こる乳房の痛み（周期性乳房痛）のある女性108人を、中国の3施設で手技鍼と偽鍼に分けて比べたランダム化試験です。12週間の治療が終わった時点で痛みの差があり、治療を終えてから24週間たった36週時点でも差が続いていました。最後まで残ったのは94人で、群ごとの完了人数は公表されていません。",
+    publishedAt: "2026-12-25",
+    abstractCheckedAt: "2026-12-25",
+    symptomTags: ["乳房痛"],
+    design: "ランダム化比較試験",
+    population: "周期性乳房痛の成人女性108人",
+    journal: "BMC Complementary Medicine and Therapies",
+    paperPublishedAt: "2026-10",
+    paperTitle:
+      "The long-term effects of acupuncture for cyclic mastalgia: a multicenter randomized clinical trial",
+    authors: "Yu C, Shen B, Li X ほか（中国）",
+    pmid: "43224328",
+    doi: "10.1186/s12906-026-05622-w",
+    points: [],
+    about: [
+      "中国の3施設で行われた、多施設のランダム化比較試験です。生理周期に伴って乳房が痛む「周期性乳房痛」のある成人女性108人を、手技鍼群54人と偽鍼（シャム）群54人に1対1で無作為に分けました。試験はClinicalTrials.gov（NCT05408377）に登録されています。",
+      "治療は両群とも12週間で18回です。最後まで残ったのは108人中94人（87.0%）で、どちらの群から何人残ったかは抄録では公表されていません。",
+      "主な評価は、乳房の痛みを線の長さで示すVAS（VAS-BP）の、開始時から12週時点までの変化です。痛みのあった日数や、生活の質（WHOQOL-BREF）も調べ、36週時点まで追跡しました。",
+    ],
+    results: [
+      "12週時点で、VAS-BPの低下は手技鍼群の方が偽鍼群より大きく、群間差は−2.0（95%信頼区間 −2.5〜−1.4）でした。治療が終わってから24週間たった36週時点でも、群間差は−2.2（−2.8〜−1.6）と続いていました。",
+      "痛みのあった日数も、12週で−2.0日（−3.0〜−1.0）、36週で−3.0日（−4.0〜−2.0）の群間差がありました。改善した人の割合（反応率）は12週で手技鍼群72.2%（54人中39人）、偽鍼群22.2%（54人中12人）で、生活の質（WHOQOL-BREF）の合計にも13.5点（5.1〜21.7）の差がありました。",
+      "有害事象は、手技鍼群で軽いものが3件報告され、偽鍼群では報告がありませんでした。",
+    ],
+    limitations: [
+      "最後まで残ったのは108人中94人で、群ごとの完了人数は公表されていません。途中でやめた人がどちらかの群に偏っていた場合、その影響までは読み取れません。",
+      "対象は周期性乳房痛の女性だけで、行われたのは中国の3施設です。周期に伴わない乳房の痛みや、ほかの国や医療環境に当てはまるかは分かりません。",
+      "鍼をする側は、どちらの治療か分からないようにすることはできません。参加者側の盲検の詳しい手順も、抄録からは確認できません。",
+    ],
+    comment: [
+      "偽鍼と比べた多施設試験で、治療を終えたあと24週間まで追いかけた点が読みどころです。差が治療後も続いたという結果ですが、対象は周期性乳房痛の女性に限られ、完了人数の内訳も分かりません。その範囲の話として読むのが妥当だと思います。",
+    ],
+    flow: {
+      population: "周期性乳房痛の成人女性 108人",
+      splitLabel: "くじ引きのように2群に分ける",
+      groups: [
+        { name: "手技鍼群 54人", detail: "通常の手技鍼", completed: "未公表", completedNote: "群別の完了人数" },
+        { name: "偽鍼群 54人", detail: "見かけだけの鍼", completed: "未公表", completedNote: "群別の完了人数" },
+      ],
+      schedule: "18回 × 12週間",
+      measureLabel: "乳房の痛み（VAS）を測る",
+      measurePoints: ["開始時", "12週（主）", "36週まで追跡"],
+    },
+    timelineFigure: {
+      caption: "治療12週間と、その後24週間の追跡",
+      segments: [
+        { label: "治療期間 12週間", detail: "両群とも18回", fromPct: 0, toPct: 33 },
+      ],
+      points: [
+        { label: "開始時", detail: "痛みを測る", pct: 0 },
+        { label: "12週", detail: "治療終了・主な測定", pct: 33 },
+        { label: "36週", detail: "最後の測定", pct: 100 },
+      ],
+      note: "治療が終わったあとも24週間測り続けた試験です。最後まで残ったのは両群あわせて94人（群別の人数は未公表）。",
+    },
+  },
+  {
+    slug: "neuropathic-pain-acupuncture-meta-analysis",
+    title: "神経の痛みへの鍼、22の試験をまとめると｜痛みは下がったが証拠の確実さは低いという分析",
+    summary:
+      "神経の障害に伴う痛み（神経障害性疼痛）を対象に、鍼と対照を比べたランダム化試験22本・1,845人をまとめたメタアナリシスです。治療終了時の痛みは鍼側が低い統合結果でしたが、著者らの評価では根拠の確実さは「低い」で、22試験のうち12試験はバイアスリスクが「高」と判定されています。長期の痛みと不安には、有意な改善は見られませんでした。",
+    publishedAt: "2026-12-25",
+    abstractCheckedAt: "2026-12-25",
+    symptomTags: ["神経の痛み"],
+    design: "システマティックレビュー・メタアナリシス",
+    population: "神経障害性疼痛を対象にした22試験・1,845人",
+    journal: "Journal of Pain Research",
+    paperPublishedAt: "2026-12-16",
+    paperTitle:
+      "Efficacy and Safety of Acupuncture for Neuropathic Pain: A Systematic Review and Meta-Analysis of Randomized Controlled Trials",
+    authors: "Wang XJ, Wang SA, Pang YZ ほか（中国）",
+    pmid: "43219446",
+    doi: "10.2147/JPR.S670215",
+    points: [],
+    about: [
+      "神経の障害に伴う痛み（神経障害性疼痛）を対象に、鍼と対照を比べたランダム化比較試験だけを集めた、システマティックレビューとメタアナリシスです。8つのデータベースを2026年10月1日まで検索し、集まったのは22試験・1,845人です。",
+      "集めた試験の偏り（バイアスリスク）はCochrane RoB 2で、根拠全体の確実さはGRADEという方法で評価されています。比べたのは、治療終了時と追跡中の痛み、睡眠の質、不安、有害事象です。",
+    ],
+    results: [
+      "治療終了時の痛みは、鍼側が低い結果でした（19試験、標準化平均差 −1.01、95%信頼区間 −1.36〜−0.67）。ただし著者らのGRADE評価では、この根拠の確実さは「低い」とされています。",
+      "短期の痛み（−0.67、−1.23〜−0.11）と睡眠の質（平均差 −1.72、−2.98〜−0.47）も良い方向でしたが、確実さはどちらも「非常に低い」で、個々の試験を1本ずつ除く感度分析では結果が揺らぎました。",
+      "長期の痛みと不安には、有意な改善は見られませんでした。有害事象は9試験の統合で、群のあいだに有意な差はありませんでした（リスク比 1.13、0.43〜2.92）。",
+    ],
+    limitations: [
+      "22試験のうち12試験が、バイアスリスク「高」と判定されています。試験の進め方に偏りの心配があるものが半数を超えています。",
+      "研究のあいだのばらつきが大きく（痛みで I²=82.8%、有害事象で I²=80.2%）、統合値ひとつで全体を代表させるには無理があります。短期の結果は、感度分析で個別の試験に左右される不安定さもありました。",
+      "長期の効果と安全性については、著者ら自身が「限られた証拠しかない」と述べています。数字が良い方向でも、確実さの評価とセットで読む必要がある分析です。",
+    ],
+    comment: [
+      "統合値だけ見ると良い数字ですが、この分析の読みどころは、著者らが確実さを「低い」「非常に低い」と自分で格付けしている点です。痛みが下がったという結果と、その結果をどこまで信じられるかは別の話で、この記事では両方を並べて読めるようにしました。",
+    ],
+    metaFigure: {
+      caption: "22の試験・1,845人をまとめた統合結果",
+      estimates: [
+        { label: "治療終了時の痛み（19試験）", value: "−1.01", interval: "−1.36 〜 −0.67", measure: "標準化平均差", certainty: "低い" },
+        { label: "短期の痛み", value: "−0.67", interval: "−1.23 〜 −0.11", measure: "標準化平均差", certainty: "非常に低い" },
+        { label: "睡眠の質", value: "−1.72", interval: "−2.98 〜 −0.47", measure: "平均差", certainty: "非常に低い" },
+        { label: "有害事象（9試験）", value: "1.13", interval: "0.43 〜 2.92", measure: "リスク比" },
+      ],
+      note: "確実さは著者らのGRADE評価。長期の痛みは統合値が抄録にないため、図には入れていません。研究間のばらつきは大きく（痛み I²=82.8%）、22試験中12試験はバイアスリスク「高」でした。",
+    },
+  },
   {
     slug: "dry-needling-neck-pain",
     title: "首の筋膜性疼痛へのドライニードリング、血流が増えても痛みの差は小さいか｜150人の偽鍼対照試験",
