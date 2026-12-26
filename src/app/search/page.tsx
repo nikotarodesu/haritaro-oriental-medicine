@@ -81,7 +81,7 @@ export default async function SearchPage({ searchParams }: {
           {hasResultsInOtherCategories ? <Link href={searchResultsHref(query, "all", 1, requestedPurpose)} className="ui-text-link inline-flex min-h-11 items-center break-all">
             「{query}」の全{allResults.length}件を見る
           </Link> : <>
-            <p className="ui-muted">ツボは名前（合谷）、読み方（ごうこく）、経穴コード（LI4）で検索できます。症状は「肩こり」のように短く入力するか、<Link href="/symptoms" className="ui-text-link">症状別ガイド</Link>から探してください。</p>
+            <p className="ui-muted"><Link href="/symptoms" className="ui-text-link">症状別ガイド</Link>からも探せます。</p>
             <a href="/search#platform-query" className="ui-text-link inline-flex min-h-11 items-center">別の言葉で検索する</a>
           </>}
         </div> : (

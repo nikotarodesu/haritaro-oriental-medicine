@@ -80,8 +80,8 @@ export default function HomePage() {
         <div className="platform-container cover">
           <div className="cover-copy">
             <h1 className="sr-only md:not-sr-only cover-site-heading">{homeBrandHeading}</h1>
-            <p className="cover-tagline">現役の鍼灸師が運営する、361穴すべてを図解したツボ図鑑</p>
-            <PlatformSearchForm label="ツボ・症状・東洋医学の用語を探す" placeholder="合谷、肩こり、陰陽など" />
+            <p className="cover-tagline">現役の鍼灸師が運営する、361穴のツボ図鑑</p>
+            <PlatformSearchForm label="ツボ・症状・東洋医学の用語を探す" labelHidden placeholder="合谷、肩こり、陰陽など" />
             <fieldset className="cover-modes">
               <legend className="sr-only">目的から探す</legend>
               {modes.map(({ label, icon: Icon }, i) => (

@@ -69,6 +69,10 @@
   font-weight: 400;
   letter-spacing: normal;
   line-height: 1.8;
+  white-space: nowrap;
+}
+@media (max-width: 47.999rem) {
+  .header .intro { font-size: .8125rem; }
 }
 .header .intro::before { display: none; }
 

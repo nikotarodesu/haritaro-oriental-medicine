@@ -539,9 +539,9 @@ export default function GlobalSearchModal({
               <p className="text-sm font-bold">
                 {activeCategory === "all" ? "タイトル・読み方・関連語に一致する候補はありません" : `「${activeCategoryLabel}」に一致する候補はありません`}
               </p>
-              <p className="text-sm leading-relaxed text-[var(--text-secondary)]">
-                {activeCategory !== "all" ? "「すべて」を対象にすると、ほかの分類のページも検索できます。" : "ツボなら「合谷」「ごうこく」「LI4」、症状なら「肩こり」など、名前や読みで探せます。"}
-              </p>
+              {activeCategory !== "all" && <p className="text-sm leading-relaxed text-[var(--text-secondary)]">
+                「すべて」を対象にすると、ほかの分類のページも検索できます。
+              </p>}
               <div className="flex flex-wrap justify-center gap-2 pt-1">
                 {activeCategory !== "all" && <button type="button" onClick={searchAllCategories} className="ui-button ui-button-primary text-sm">種類の絞り込みを解除</button>}
                 <button type="button" onClick={() => { setActiveCategory("all"); setSearchPurpose("auto"); clearQueryAndFocus(); }} className="ui-button ui-button-outline text-sm">条件をクリア</button>

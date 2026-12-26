@@ -157,6 +157,7 @@
   font-size: .875rem;
   line-height: 1.7;
   letter-spacing: .05em;
+  white-space: nowrap;
 }
 .cover-copy > .platform-search { gap: .4rem; max-width: none; margin-block: .45rem .65rem; }
 .cover .platform-search label { font-size: .875rem; font-weight: 500; color: var(--text-secondary); }
