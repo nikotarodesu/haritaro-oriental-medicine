@@ -84,6 +84,7 @@ export default function TsuboPage() {
             <Link href="/tsubo/compare?empty=1" prefetch={false} className="atlas-source-link" aria-label="ツボを比較する">比較</Link>
           </p>
           <h1>{SERIES.dictionary.name}</h1>
+          <p className={styles.intro}>標準361穴すべてに図解があります。運営しているのは、現役の鍼灸師のはり太郎です。</p>
         </header>
       } symptomSearch={
         <Link href={TSUBO_SYMPTOM_INDEX_PATH} className="dictionary-comparison-link">

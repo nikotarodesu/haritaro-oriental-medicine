@@ -19,6 +19,7 @@ export default function Footer() {
     <footer className="site-footer mt-auto print:hidden">
       <div className="site-footer-inner">
         <Link href="/" aria-label={SITE_NAME} className="site-footer-brand"><BrandLogo symbolClassName="h-8 w-8" wordmarkClassName="font-serif text-lg font-bold" /></Link>
+        <p className="site-footer-operator">運営：<Link href="/about">はり太郎</Link>（現役の鍼灸師）</p>
         <nav aria-label="主な入口" className="site-footer-primary">
           {[{ href: SERIES.dictionary.href, label: "調べる" }, { href: SERIES.reading.href, label: "学ぶ" }, { href: SERIES.practice.href, label: "練習する" }].map(({ href, label }) => <Link key={href} href={href}>{label}</Link>)}
           <Link href={ALL_NAV_ITEMS.symptoms.href}>{ALL_NAV_ITEMS.symptoms.label}</Link>

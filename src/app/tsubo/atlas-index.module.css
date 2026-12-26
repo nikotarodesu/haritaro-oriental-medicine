@@ -61,6 +61,16 @@
   font: 600 clamp(1.52rem, 8.2vw, 2.55rem)/1.35 var(--font-serif);
   letter-spacing: .025em;
 }
+.header .intro {
+  display: block;
+  margin-top: .55rem;
+  color: var(--text-secondary);
+  font-size: .9375rem;
+  font-weight: 400;
+  letter-spacing: normal;
+  line-height: 1.8;
+}
+.header .intro::before { display: none; }
 
 .index :global(.atlas-query-field) {
   display: flex;

@@ -151,6 +151,13 @@
 @media (max-width: 47.999rem) {
   .cover-action h2 { font-size: clamp(1.25rem, 5vw, 1.55rem); line-height: 1.35; }
 }
+.cover-tagline {
+  margin: .15rem 0 .3rem;
+  color: var(--text-secondary);
+  font-size: .875rem;
+  line-height: 1.7;
+  letter-spacing: .05em;
+}
 .cover-copy > .platform-search { gap: .4rem; max-width: none; margin-block: .45rem .65rem; }
 .cover .platform-search label { font-size: .875rem; font-weight: 500; color: var(--text-secondary); }
 .cover .platform-search input { min-height: 2.75rem; font-size: 1rem; }
@@ -327,6 +334,7 @@
     font: 650 1rem/1.5 var(--font-serif);
     letter-spacing: .065em;
   }
+  .cover-tagline { margin-top: -.25rem; font-size: .9375rem; }
   .cover-action h2 { margin-block: clamp(.9rem, 1.8vw, 1.5rem); font-size: clamp(1.8rem, 3vw, 2.6rem); line-height: 1.42; }
   .cover .platform-search input { min-height: 3.05rem; }
   .cover .platform-search button { padding-inline: 1.55rem; }

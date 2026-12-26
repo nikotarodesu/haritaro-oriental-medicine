@@ -60,6 +60,8 @@ a.page-link-card:is(:hover, :focus-visible) :is(h2, h3) { text-decoration: under
 .site-footer a { display: inline-flex; align-items: center; min-height: 44px; }
 .site-footer a:hover { color: var(--accent-readable); text-decoration: underline; text-underline-offset: 4px; }
 .site-footer a:focus-visible { outline: 2px solid var(--accent-readable); outline-offset: 3px; }
+.site-footer-operator { margin-bottom: 12px; font-size: .875rem; line-height: 1.8; }
+.site-footer-operator a { min-height: 0; color: var(--accent-readable); text-decoration: underline; text-underline-offset: 4px; }
 .site-footer-notice { border-top: 1px solid var(--border-washi); margin-top: 12px; padding-top: 16px; font-size: .875rem; line-height: 1.8; }
 .site-footer-legal { display: flex; flex-wrap: wrap; gap: 0 20px; margin-top: 8px; }
 .site-footer-copyright { margin-top: 8px; font-size: .75rem; }

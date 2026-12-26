@@ -36,8 +36,8 @@
 @media (min-width: 48rem) {
   .site-footer-inner { display: grid; grid-template-columns: auto 1fr; column-gap: 1.5rem; align-items: center; }
   .site-footer .site-footer-brand { justify-self: start; }
-  .site-footer-primary { justify-self: end; }
-  .site-footer-inner > :is(.site-footer-groups, .site-footer-notice, .site-footer-legal, .site-footer-copyright) { grid-column: 1 / -1; }
+  .site-footer-primary { justify-self: end; grid-column: 2; grid-row: 1; }
+  .site-footer-inner > :is(.site-footer-operator, .site-footer-groups, .site-footer-notice, .site-footer-legal, .site-footer-copyright) { grid-column: 1 / -1; }
 }
 @supports (animation-timeline: scroll()) {
   @media (prefers-reduced-motion: no-preference) {
