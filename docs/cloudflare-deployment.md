@@ -2,14 +2,22 @@
 
 本番の正規URLは https://www.haritaro.jp/ 。CloudflareのWorker名は haritaro-oriental-medicine。検証用の workers.dev ホストではページに X-Robots-Tag で noindex を付ける。独自ドメインではこのヘッダーが付かないことを確認する。
 
-## 更新時
+## 自動公開
 
-1. main の最新コミットを取得する。Node.js 24 と npm で npm ci を実行する。
-2. 本番用の公開設定をビルド環境に用意する。NEXT_PUBLIC_GA_ID、NEXT_PUBLIC_CLARITY_ID、ADSENSE_ENABLED、ADSENSE_PUBLISHER_ID、ADSENSE_ARTICLE_SLOT_ID を確認する。NEXT_PUBLIC_ENABLE_SUBSCRIPTION_SALES は false。秘密鍵や .env.local はコミットしない。
-3. npm run build、npm run test:site、npm run test:seo、npm run build:vinext の順に実行する。npm run start:vinext でローカル版を確認する。
-4. 本番の配信先が Workers になっている場合、GitHub への push だけでは Worker の更新を確認できない。認証済みの環境から npx cf deploy --prebuilt --dry-run を実行し、Worker 名と成果物を確認してから npx cf deploy --prebuilt で反映する。公開後はバージョンIDと公開URLを記録する。
-5. /、/tsubo、/tsubo/li4、/tsubo/compare、/search、/robots.txt、/sitemap.xml、旧URL /tsubo/LI4 と存在しないページを確認する。計測タグ、広告用メタタグ、シェア画像、検索、印刷画面も変更箇所に応じて確認する。
+GitHub Actions の Haritaro Cloudflare が main への push と main からの手動実行を受け付ける。本番専用環境 haritaro-cloudflare のデプロイ許可は main ブランチのみ。環境の設定を変更する場合、タグや他のブランチに許可を広げない。
 
+1. Node.js 24 と npm ci で依存関係を固定し、npm run build:cloudflare で公開設定、ビルド、型、SEO、検索、ナビゲーション、学習データの保存を検査する。
+2. main の先頭とビルドしたコミットが一致した場合だけ、検査済みの成果物を npm run deploy:cloudflare で公開する。公開時のタグは git- とコミット先頭12文字。並列公開を防ぐため、一度に実行するのは1件。
+3. npm run verify:production で主要5ページ、正規URL、検索への掲載設定、robots.txt、サイトマップを確認する。検索結果ページ /search は noindex が正常。公開前の失敗では現在の配信が継続する。公開後の検査が失敗した場合は既に反映されている可能性があるため、下記の復旧手順で対処する。
+4. GitHub Actions の実行結果と Cloudflare Workers のデプロイ履歴を照合する。手動再実行には最新の main を使う。Vercel の完了通知だけでは本番反映を判断できない。
+
+## 設定
+
+環境変数は CLOUDFLARE_ACCOUNT_ID、NEXT_PUBLIC_GA_ID、NEXT_PUBLIC_CLARITY_ID、ADSENSE_ENABLED、ADSENSE_PUBLISHER_ID、ADSENSE_ARTICLE_SLOT_ID、NEXT_PUBLIC_ENABLE_SUBSCRIPTION_SALES。サブスクリプション販売は false。CLOUDFLARE_API_TOKEN は対象 Worker 限定の環境シークレットとして登録し、デプロイのステップだけに渡す。APIトークンや .env.local をコミットしない。
+
+## 手動での確認
+
+ローカルでは npm run build で従来の Next.js ビルドも確認する。Cloudflare の確認は npm run build:cloudflare と npm run start:vinext を使う。デプロイ前の確認だけを行う場合は npx cf deploy --prebuilt --dry-run を使う。
 経穴のペン画4点には public/illustrations/responsive の既存AVIFを使う。原画を差し替える場合、同名のサイズ別ファイルと worker.mjs、PointPenPortrait.tsx の幅一覧も合わせて確認する。
 
 ## 復旧

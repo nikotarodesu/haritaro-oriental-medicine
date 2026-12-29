@@ -10,4 +10,4 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 
 ## 開発・デプロイルール
 - コードの作成・変更を行った際は、必ず `npm run build` で静的ビルドと型チェックを検証する。
-- 検証にパスしたら、都度 git commit および `git push origin main` を行い、本番環境（Vercel / haritaro.jp）へ反映する。
+- 検証にパスしたら、都度 git commit および `git push origin main` を行い、GitHub Actions「Haritaro Cloudflare」の成功と https://www.haritaro.jp/ の反映を確認する。詳細は docs/cloudflare-deployment.md を参照する。

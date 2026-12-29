@@ -32,7 +32,10 @@
     "build:vinext": "vite build",
     "start:vinext": "vite preview",
     "deploy:vinext": "vinext-cloudflare deploy",
-    "prebuild:vinext": "npm run prebuild"
+    "prebuild:vinext": "npm run prebuild",
+    "build:cloudflare": "node scripts/check-production.mjs && npm run build:vinext && tsc --noEmit && npm run test:seo && npm run test:site && node scripts/public-client-loading-regression.cjs",
+    "deploy:cloudflare": "cf deploy --prebuilt",
+    "verify:production": "node scripts/verify-production.mjs"
   },
   "dependencies": {
     "@google-analytics/data": "^7.2.1",
