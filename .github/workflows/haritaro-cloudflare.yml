@@ -1,0 +1,52 @@
+name: Haritaro Cloudflare
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: haritaro-production
+  cancel-in-progress: false
+
+jobs:
+  production:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    environment:
+      name: haritaro-cloudflare
+      url: https://www.haritaro.jp
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@a0853c24544627f65ddf259abe73b1d18a591444 # v5
+        with:
+          node-version: '24'
+          cache: npm
+      - run: npm ci --no-fund --no-audit
+      - name: Build and validate production
+        run: npm run build:cloudflare
+        env:
+          NEXT_PUBLIC_GA_ID: ${{ vars.NEXT_PUBLIC_GA_ID }}
+          NEXT_PUBLIC_CLARITY_ID: ${{ vars.NEXT_PUBLIC_CLARITY_ID }}
+          ADSENSE_ENABLED: ${{ vars.ADSENSE_ENABLED }}
+          ADSENSE_PUBLISHER_ID: ${{ vars.ADSENSE_PUBLISHER_ID }}
+          ADSENSE_ARTICLE_SLOT_ID: ${{ vars.ADSENSE_ARTICLE_SLOT_ID }}
+          NEXT_PUBLIC_ENABLE_SUBSCRIPTION_SALES: ${{ vars.NEXT_PUBLIC_ENABLE_SUBSCRIPTION_SALES }}
+      - name: Check that this commit is still main
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: test "$(gh api repos/$GITHUB_REPOSITORY/commits/main --jq .sha)" = "$GITHUB_SHA"
+      - name: Deploy verified output
+        env:
+          CLOUDFLARE_ACCOUNT_ID: ${{ vars.CLOUDFLARE_ACCOUNT_ID }}
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+        run: |
+          test -n "$CLOUDFLARE_API_TOKEN"
+          npm run deploy:cloudflare -- --tag "git-${GITHUB_SHA:0:12}"
+      - name: Check the public site
+        run: npm run verify:production
