@@ -18,16 +18,16 @@ export default function Footer() {
   return (
     <footer className="site-footer mt-auto print:hidden">
       <div className="site-footer-inner">
-        <Link href="/" aria-label={SITE_NAME} className="site-footer-brand"><BrandLogo symbolClassName="h-8 w-8" wordmarkClassName="font-serif text-lg font-bold" /></Link>
-        <p className="site-footer-operator">運営：<Link href="/about">はり太郎</Link>（現役の鍼灸師）</p>
+        <Link prefetch={false} href="/" aria-label={SITE_NAME} className="site-footer-brand"><BrandLogo symbolClassName="h-8 w-8" wordmarkClassName="font-serif text-lg font-bold" /></Link>
+        <p className="site-footer-operator">運営：<Link prefetch={false} href="/about">はり太郎</Link>（現役の鍼灸師）</p>
         <nav aria-label="主な入口" className="site-footer-primary">
-          {[{ href: SERIES.dictionary.href, label: "調べる" }, { href: SERIES.reading.href, label: "学ぶ" }, { href: SERIES.practice.href, label: "練習する" }].map(({ href, label }) => <Link key={href} href={href}>{label}</Link>)}
-          <Link href={ALL_NAV_ITEMS.symptoms.href}>{ALL_NAV_ITEMS.symptoms.label}</Link>
+          {[{ href: SERIES.dictionary.href, label: "調べる" }, { href: SERIES.reading.href, label: "学ぶ" }, { href: SERIES.practice.href, label: "練習する" }].map(({ href, label }) => <Link prefetch={false} key={href} href={href}>{label}</Link>)}
+          <Link prefetch={false} href={ALL_NAV_ITEMS.symptoms.href}>{ALL_NAV_ITEMS.symptoms.label}</Link>
         </nav>
         <div className="site-footer-groups site-footer-groups--compact">
           {groups.map(group => <details key={group.title} className="site-footer-disclosure">
             <summary><span>{group.title}</span><ChevronDown aria-hidden="true" /></summary>
-            <nav aria-label={group.title}><ul>{group.links.map(([href, label]) => <li key={href}><Link href={href}>{label}</Link></li>)}</ul></nav>
+            <nav aria-label={group.title}><ul>{group.links.map(([href, label]) => <li key={href}><Link prefetch={false} href={href}>{label}</Link></li>)}</ul></nav>
           </details>)}
         </div>
         <div className="site-footer-notice">
@@ -36,9 +36,9 @@ export default function Footer() {
         <div className="site-footer-legal">
           <a href="https://note.com/hari_taro" target="_blank" rel="noopener noreferrer">note（はり太郎）</a>
           <a href="https://www.instagram.com/haritaro.jp" target="_blank" rel="noopener noreferrer">Instagram（はり太郎）</a>
-          <Link href="/terms">利用規約</Link>
-          <Link href="/tokushoho">特定商取引法に基づく表記</Link>
-          <Link href="/privacy">プライバシーポリシー</Link>
+          <Link prefetch={false} href="/terms">利用規約</Link>
+          <Link prefetch={false} href="/tokushoho">特定商取引法に基づく表記</Link>
+          <Link prefetch={false} href="/privacy">プライバシーポリシー</Link>
         </div>
         <p className="site-footer-copyright"><Copyright>© {new Date().getFullYear()} {SITE_NAME}</Copyright></p>
       </div>

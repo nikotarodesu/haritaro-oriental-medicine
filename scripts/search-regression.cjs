@@ -293,7 +293,7 @@ for (const [query, href] of [
   ['経穴 比較', '/tsubo/compare'], ['お問い合わせ', '/contact'], ['編集方針', '/editorial-policy'],
   ['受診の目安', '/safety'], ['更新履歴', '/updates'], ['プライバシーポリシー', '/privacy'],
   ['ツボの一覧', '/tsubo'], ['経穴の一覧', '/tsubo'],
-  ['PSQI', '/research/insomnia-acupuncture-dose-response'], ['CET', '/research/chronic-cough-acupuncture-depth'],
+  ['PSQI', '/research/insomnia-acupuncture-autonomic-meta-analysis'], ['CET', '/research/chronic-cough-acupuncture-depth'],
   ['VAS 炎症', '/research/acute-cholecystitis-gb34-pilot'],
 ]) {
   assert.equal(findPublicReadingResults(query)[0]?.href, href, query + ' full results');

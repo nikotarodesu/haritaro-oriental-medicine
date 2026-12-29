@@ -123,7 +123,6 @@ export default async function TsuboComparePage({ searchParams }: { searchParams:
         </header>
       </div>
       <CompareClient
-        choices={comparisonChoices}
         selectedTsubos={selectedTsubos}
         showFacts={params.section === "facts"}
         origin={origin}

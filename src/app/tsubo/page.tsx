@@ -52,10 +52,10 @@ const DESCRIPTION = `標準361経穴を名前・部位・経絡から探せる�
 export default function TsuboPage() {
   const guideLinks = (
     <nav aria-label="ツボ図鑑の資料とガイド" className="atlas-directory-actions atlas-directory-guides">
-      <Link href="/tsubo/basics" className="atlas-text-action">図鑑の読み方</Link>
-      <Link href={ACUPOINT_NAME_INDEX_PATH} className="atlas-text-action">漢字から探す</Link>
-      <Link href="/tsubo/basics/bone-cun" className="atlas-text-action"><Ruler size={17} aria-hidden="true" />寸の測り方</Link>
-      <Link href={ACUPUNCTURE_GUIDE.href} className="atlas-text-action"><BookOpen size={17} aria-hidden="true" />{ACUPUNCTURE_GUIDE.label}</Link>
+      <Link prefetch={false} href="/tsubo/basics" className="atlas-text-action">図鑑の読み方</Link>
+      <Link prefetch={false} href={ACUPOINT_NAME_INDEX_PATH} className="atlas-text-action">漢字から探す</Link>
+      <Link prefetch={false} href="/tsubo/basics/bone-cun" className="atlas-text-action"><Ruler size={17} aria-hidden="true" />寸の測り方</Link>
+      <Link prefetch={false} href={ACUPUNCTURE_GUIDE.href} className="atlas-text-action"><BookOpen size={17} aria-hidden="true" />{ACUPUNCTURE_GUIDE.label}</Link>
     </nav>
   );
   const indexLinks = (
@@ -63,9 +63,9 @@ export default function TsuboPage() {
       <summary>資料・ガイド</summary>
       <nav aria-label="ツボ図鑑の関連資料">
         <a href="#atlas-research-index" className="atlas-search-index-link">研究から探す</a>
-        <Link href="/symptoms" className="atlas-search-index-link">受診の目安を調べる</Link>
-        <Link href={KEY_POINT_TYPES_GUIDE} className="atlas-text-action"><ListFilter size={16} aria-hidden="true" />要穴の分類</Link>
-        <Link href={EXTRA_POINTS_PATH} className="atlas-text-action"><MapPinned size={16} aria-hidden="true" />奇穴の図鑑（{EXTRA_POINTS.length}項目）</Link>
+        <Link prefetch={false} href="/symptoms" className="atlas-search-index-link">受診の目安を調べる</Link>
+        <Link prefetch={false} href={KEY_POINT_TYPES_GUIDE} className="atlas-text-action"><ListFilter size={16} aria-hidden="true" />要穴の分類</Link>
+        <Link prefetch={false} href={EXTRA_POINTS_PATH} className="atlas-text-action"><MapPinned size={16} aria-hidden="true" />奇穴の図鑑（{EXTRA_POINTS.length}項目）</Link>
       </nav>
     </details>
   );
@@ -87,7 +87,7 @@ export default function TsuboPage() {
           <p className={styles.intro}>361穴すべてを図解。運営は現役の鍼灸師のはり太郎です。</p>
         </header>
       } symptomSearch={
-        <Link href={TSUBO_SYMPTOM_INDEX_PATH} className="dictionary-comparison-link">
+        <Link prefetch={false} href={TSUBO_SYMPTOM_INDEX_PATH} className="dictionary-comparison-link">
           <span>{TSUBO_SYMPTOM_INDEX_TITLE}</span><ArrowRight size={16} aria-hidden="true" />
         </Link>
       } featuredPoints={
@@ -193,7 +193,7 @@ export default function TsuboPage() {
 
       <HashTargetDetails id="atlas-research-index" className="atlas-disclosure atlas-target dictionary-index-disclosure" summary={<h2 id="atlas-research-index-title"><FlaskConical size={17} aria-hidden="true" />研究から探す</h2>}>
         <div className={styles.learning}>
-        <Link href={ACUPUNCTURE_RESEARCH.href} className="atlas-text-action">鍼灸の研究を読む</Link>
+        <Link prefetch={false} href={ACUPUNCTURE_RESEARCH.href} className="atlas-text-action">鍼灸の研究を読む</Link>
         {studyGroups.map(({ label, studies }) => (
           <details key={label} className="atlas-disclosure atlas-region-index">
             <summary>{label}（{studies.length}件）</summary>
@@ -229,7 +229,7 @@ export default function TsuboPage() {
           <PublicLectureIndex series="dictionary" />
           <TsuboReviewEntry placement="dictionary" />
           <nav className="dictionary-tools" aria-label="経穴の学習ツール">
-            <Link href="/kikei">奇経八脈<ArrowRight aria-hidden="true" size={16} /></Link>
+            <Link prefetch={false} href="/kikei">奇経八脈<ArrowRight aria-hidden="true" size={16} /></Link>
           </nav>
           <ClinicalPairsSection />
         </div>

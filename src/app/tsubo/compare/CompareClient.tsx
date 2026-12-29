@@ -2,6 +2,7 @@
 
 import React, { useState, useMemo, useEffect, useRef, useTransition, type ReactNode } from "react";
 import Link from "next/link";
+import { comparisonChoices } from "@/data/comparisonChoices.generated";
 import { useRouter } from "next/navigation";
 import {
   Search,
@@ -34,7 +35,7 @@ type SharedForearmNotices = { caution: string; symptomWarning: string; codes: re
 const SEARCH_BATCH = 10;
 
 type CompareProps = {
-  choices: readonly ComparisonChoice[];
+  choices?: readonly ComparisonChoice[];
   selectedTsubos: readonly ComparisonPoint[];
   showFacts?: boolean;
   origin?: ComparisonPairOrigin;
@@ -99,7 +100,7 @@ function renderNotices(points: readonly ComparisonPoint[], field: "caution" | "s
   );
 }
 
-export default function CompareClient({ choices, selectedTsubos, showFacts = false, origin, unavailableCount = 0, sharedDiagram, sharedForearmNotices }: CompareProps) {
+export default function CompareClient({ choices = comparisonChoices, selectedTsubos, showFacts = false, origin, unavailableCount = 0, sharedDiagram, sharedForearmNotices }: CompareProps) {
   const router = useRouter();
   const [isPending, startTransition] = useTransition();
   const focusAfterNavigation = useRef<"search" | "results" | null>(null);

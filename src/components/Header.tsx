@@ -72,7 +72,7 @@ function HeaderLinks({ links, pathname, onNavigate, plain = false }: { links: re
     const active = link.id ? isNavigationItemActive(link.id, pathname, searchParams)
       : pathname === linkPath.split("#")[0] && Array.from(new URLSearchParams(query)).every(([key, value]) => searchParams?.get(key) === value);
     return <li key={link.href}>
-      <Link href={link.href} onClick={onNavigate} aria-current={active ? "page" : undefined} className={[`site-nav-link ${plain ? 'clinical-menu-row' : ''} flex min-h-[44px] items-center justify-between rounded-lg px-3 py-2 text-sm leading-relaxed hover:bg-[var(--accent-soft)]`, FOCUS_STYLE, active ? 'bg-[var(--accent-soft)] font-semibold' : ''].join(' ')}>
+      <Link prefetch={false} href={link.href} onClick={onNavigate} aria-current={active ? "page" : undefined} className={[`site-nav-link ${plain ? 'clinical-menu-row' : ''} flex min-h-[44px] items-center justify-between rounded-lg px-3 py-2 text-sm leading-relaxed hover:bg-[var(--accent-soft)]`, FOCUS_STYLE, active ? 'bg-[var(--accent-soft)] font-semibold' : ''].join(' ')}>
         {plain ? null : <span className="site-nav-link-icon"><Icon aria-hidden="true" /></span>}
         <span className="min-w-0 flex-1"><span className="block">{link.label}</span>{link.description && !plain ? <span className="block text-xs font-normal text-[#59615D] dark:text-[#A0B0BC]">{link.description}</span> : null}</span>
         <ArrowRight aria-hidden="true" className="h-4 w-4 shrink-0 opacity-50" />
@@ -84,7 +84,7 @@ function HeaderLinks({ links, pathname, onNavigate, plain = false }: { links: re
 function ClinicalMenu({ pathname, onNavigate, compact = false }: { pathname: string; onNavigate: () => void; compact?: boolean }) {
   const practiceActive = CLINICAL_PRACTICE_ITEMS.some(item => pathname === item.href || pathname.startsWith(item.href + "/"));
   return <div className="clinical-nav-menu">
-    <Link href="/clinical" onClick={onNavigate} aria-current={pathname === "/clinical" ? "page" : undefined} className={`clinical-menu-home ${FOCUS_STYLE}`}>
+    <Link prefetch={false} href="/clinical" onClick={onNavigate} aria-current={pathname === "/clinical" ? "page" : undefined} className={`clinical-menu-home ${FOCUS_STYLE}`}>
       <span>{SERIES.practice.name}</span><ArrowRight aria-hidden="true" />
     </Link>
     <HeaderLinks links={CLINICAL_PRIMARY_ITEMS} pathname={pathname} onNavigate={onNavigate} plain />
@@ -325,7 +325,7 @@ export default function Header() {
     <header ref={headerRef} className={`sticky top-0 z-50 border-b text-[var(--text-sumi)] print:hidden ${HEADER_PANEL}`}>
       <div className="site-header-container">
         <div className="flex flex-wrap min-h-[60px] items-center justify-between gap-3 py-1 xl:min-h-[68px]">
-          <Link href="/" aria-label="はり太郎 トップへ" onClick={closeNavigation} className={`inline-flex min-h-[44px] shrink-0 items-center rounded-lg ${FOCUS_STYLE}`}>
+          <Link prefetch={false} href="/" aria-label="はり太郎 トップへ" onClick={closeNavigation} className={`inline-flex min-h-[44px] shrink-0 items-center rounded-lg ${FOCUS_STYLE}`}>
             <BrandLogo className="gap-2.5" symbolClassName="h-[34px]! w-[34px]! shrink-0" wordmarkClassName="header-wordmark text-xl! font-semibold tracking-[0.025em]!" />
           </Link>
           <nav aria-label="主要ナビゲーション" className={`${DESKTOP_LAYOUT} shrink-0 items-center gap-2 whitespace-nowrap`}>
@@ -365,7 +365,7 @@ export default function Header() {
               { item: ALL_NAV_ITEMS.tsubo, active: dictionaryActive && !symptomsActive },
               { item: ALL_NAV_ITEMS.symptoms, active: symptomsActive },
             ].map(({ item, active }) => (
-              <Link key={item.id} href={item.href} onClick={closeNavigation} aria-current={active ? (pathname === item.href ? "page" : "location") : undefined} className={`flex min-h-[44px] items-center justify-between rounded-lg px-3 py-2.5 text-base font-semibold ${FOCUS_STYLE} ${active ? "bg-[var(--accent-soft)]" : ""}`}>
+              <Link prefetch={false} key={item.id} href={item.href} onClick={closeNavigation} aria-current={active ? (pathname === item.href ? "page" : "location") : undefined} className={`flex min-h-[44px] items-center justify-between rounded-lg px-3 py-2.5 text-base font-semibold ${FOCUS_STYLE} ${active ? "bg-[var(--accent-soft)]" : ""}`}>
                 {item.label}<ArrowRight aria-hidden="true" className="h-4 w-4 shrink-0" />
               </Link>
             ))}

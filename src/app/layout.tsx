@@ -7,7 +7,7 @@ import Footer from "@/components/Footer";
 import { ThemeProvider } from "@/components/ThemeProvider";
 import { FontSizeProvider } from "@/contexts/FontSizeContext";
 import { SeasonalThemeProvider } from "@/contexts/SeasonalThemeContext";
-import { CurriculumProgressProvider } from "@/contexts/CurriculumProgressContext";
+import { SharedProgressProvider } from "@/contexts/SharedProgressProvider";
 import { LearningSyncProvider } from "@/contexts/LearningSyncContext";
 import MobileBottomNav from "@/components/navigation/MobileBottomNav";
 import PwaRegister from "@/components/pwa/PwaRegister";
@@ -17,7 +17,6 @@ import { SHARED_OG_IMAGES, SITE_AUTHOR, SITE_NAME, SITE_ORIGIN, SITE_TITLE } fro
 import { BRAND_INK } from "@/config/brand";
 import { PLATFORM_DESCRIPTION } from "@/config/series";
 import { getAdSensePublisherId } from "@/components/ads/config";
-import { getLearningProgressCatalog } from "@/data/learningProgressCatalog";
 
 const notoSerifJP = Noto_Serif_JP({
   variable: "--font-noto-serif",
@@ -178,7 +177,7 @@ export default function RootLayout({
           <FontSizeProvider>
             <SeasonalThemeProvider>
               <LearningSyncProvider>
-                <CurriculumProgressProvider catalog={getLearningProgressCatalog()}>
+                <SharedProgressProvider>
                   <div data-clarity-sensitive className="contents"><Header /></div>
                   <main id="main-content" tabIndex={-1} className="flex-1 min-w-0">
                     {children}
@@ -187,7 +186,7 @@ export default function RootLayout({
                   <div data-clarity-sensitive className="contents"><MobileBottomNav /></div>
                   <PwaInstallPrompt />
                   <PwaRegister />
-                </CurriculumProgressProvider>
+                </SharedProgressProvider>
               </LearningSyncProvider>
             </SeasonalThemeProvider>
           </FontSizeProvider>

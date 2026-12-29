@@ -178,6 +178,7 @@ const dialog = { open: false, showModal() { this.open = true; }, close() { this.
 const comparisonRouter = { replace(href, options) { assert.equal(options.scroll, false); comparisonHref = href; } };
 const AtlasLocationCheck = () => null;
 const compare = client('src/app/tsubo/compare/CompareClient.tsx', {
+  '@/data/comparisonChoices.generated': load('src/data/comparisonChoices.generated'),
   './presets': load('src/app/tsubo/compare/presets'),
   './selection': comparisonSelection,
   'next/link': { __esModule: true, default: Link },

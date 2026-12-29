@@ -80,7 +80,7 @@ function MobileBottomNavContent() {
           const current = active ? (pathname === item.href.split(/[?#]/)[0] ? "page" : "location") : undefined;
           return item.isAction
             ? <button key={item.id + index} type="button" onClick={handleOpenSearch} className="mobile-nav-item" aria-label={item.label} aria-haspopup="dialog"><Icon aria-hidden="true" /><span>{item.shortLabel}</span></button>
-            : <Link key={item.id + index} href={item.href} onNavigate={item.id === "tsubo" ? returnToAtlas : undefined} className="mobile-nav-item" aria-label={item.label} aria-current={current}><Icon aria-hidden="true" className={active ? "stroke-[2.5]" : "stroke-2"} /><span>{item.shortLabel}</span></Link>;
+            : <Link prefetch={false} key={item.id + index} href={item.href} onNavigate={item.id === "tsubo" ? returnToAtlas : undefined} className="mobile-nav-item" aria-label={item.label} aria-current={current}><Icon aria-hidden="true" className={active ? "stroke-[2.5]" : "stroke-2"} /><span>{item.shortLabel}</span></Link>;
         })}
         <button id="mobile-more-trigger" type="button" onClick={() => window.dispatchEvent(new CustomEvent(SITE_MENU_TOGGLE_EVENT, { detail: { triggerId: "mobile-more-trigger" } }))} className="mobile-nav-item" aria-label={isMenuOpen ? "メニューを閉じる" : "その他メニューを開く"} aria-controls={SITE_MENU_ID} aria-expanded={isMenuOpen}>
           <MoreHorizontal aria-hidden="true" /><span>その他</span>

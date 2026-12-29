@@ -93,10 +93,10 @@ export default function HomePage() {
             </fieldset>
             <section className="cover-action cover-find" aria-labelledby="find-title">
               <h2 id="find-title">ツボを図で探す</h2>
-              <Link className="reading-start" href="/tsubo" data-analytics-action="home_atlas"><strong>ツボ図鑑へ</strong><ArrowRight aria-hidden="true" /></Link>
+              <Link prefetch={false} className="reading-start" href="/tsubo" data-analytics-action="home_atlas"><strong>ツボ図鑑へ</strong><ArrowRight aria-hidden="true" /></Link>
               <HomeResume />
               <nav className="cover-examples" aria-label="ほかの調べ方">
-                <Link href="/symptoms">症状から探す<ArrowRight size={15} aria-hidden="true" /></Link>
+                <Link prefetch={false} href="/symptoms">症状から探す<ArrowRight size={15} aria-hidden="true" /></Link>
               </nav>
             </section>
             <section className="cover-action cover-study" aria-labelledby="study-title">
@@ -108,15 +108,15 @@ export default function HomePage() {
             </section>
             <section className="cover-action cover-practice" aria-labelledby="practice-title">
               <h2 id="practice-title">症例で見立てを練習</h2>
-              <Link href={firstCase ? `/cases/${firstCase.id}` : "/clinical"} className="reading-start" data-analytics-action="home_clinical"><strong>頭痛の初級5問を解く</strong><ArrowRight aria-hidden="true" /></Link>
+              <Link prefetch={false} href={firstCase ? `/cases/${firstCase.id}` : "/clinical"} className="reading-start" data-analytics-action="home_clinical"><strong>頭痛の初級5問を解く</strong><ArrowRight aria-hidden="true" /></Link>
               <nav className="cover-examples" aria-label="ほかの練習を選ぶ">
-                <Link href="/clinical">臨床演習の一覧<ArrowRight size={15} aria-hidden="true" /></Link>
+                <Link prefetch={false} href="/clinical">臨床演習の一覧<ArrowRight size={15} aria-hidden="true" /></Link>
               </nav>
             </section>
           </div>
           <Portraits />
           <div className="cover-game">
-            <Link href="/clinical/simulation" className="cover-game-link">
+            <Link prefetch={false} href="/clinical/simulation" className="cover-game-link">
               <Image
                 src="/clinical-simulation/assets/home-clinic.webp"
                 alt=""
@@ -143,7 +143,7 @@ export default function HomePage() {
           <ul className="platform-series-grid">
             {resources.map(({ art, href, label, description }) => (
               <li key={href} className="platform-series-card">
-                <Link href={href} className="platform-series-action">
+                <Link prefetch={false} href={href} className="platform-series-action">
                   <ResourceDrawing kind={art} />
                   <div className="platform-series-copy">
                     <h3 className="platform-series-label">{label}</h3>
@@ -154,7 +154,7 @@ export default function HomePage() {
               </li>
             ))}
           </ul>
-          <Link href="/note" className="ui-text-link mt-3 inline-flex min-h-11 items-center gap-2">はり太郎のnote記事を読む<ArrowRight size={16} aria-hidden="true" /></Link>
+          <Link prefetch={false} href="/note" className="ui-text-link mt-3 inline-flex min-h-11 items-center gap-2">はり太郎のnote記事を読む<ArrowRight size={16} aria-hidden="true" /></Link>
         </div>
       </nav>
     </HomeEntryNavigation>

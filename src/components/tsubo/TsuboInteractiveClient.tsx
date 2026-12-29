@@ -410,7 +410,7 @@ export default function TsuboInteractiveClient({ bodyMapChoices, heading, featur
         {resultTerms.map(term => `「${term}」`).join("と")}{extraPoint ? `に該当する経穴は0件です。${extraPoint.name}は奇穴です。` : "に該当するツボは0件です"}
       </h3>
       {extraPoint ? (
-        <Link href={`${extraPoint.href}#extra-point-location`} className="atlas-text-action">{extraPoint.name}の位置図を見る <ArrowRight size={16} aria-hidden="true" /></Link>
+        <Link prefetch={false} href={`${extraPoint.href}#extra-point-location`} className="atlas-text-action">{extraPoint.name}の位置図を見る <ArrowRight size={16} aria-hidden="true" /></Link>
       ) : recoveryLabel ? (
         singleRecovery ? <Link href={`/tsubo/${singleRecovery.codeLower}#acupoint-diagram`} onNavigate={recoverMatches} prefetch={false} className="atlas-text-action">
           {recoveryLabel}<ArrowRight size={16} aria-hidden="true" />
@@ -445,7 +445,7 @@ export default function TsuboInteractiveClient({ bodyMapChoices, heading, featur
           <span>部位別の比較図</span><ArrowRight size={16} aria-hidden="true" />
         </a>
       )}
-      <Link href="/tsubo/compare?empty=1" className="dictionary-comparison-link">
+      <Link prefetch={false} href="/tsubo/compare?empty=1" className="dictionary-comparison-link">
         <span>自分で選んで比べる<small>最大3穴</small></span><ArrowRight size={16} aria-hidden="true" />
       </Link>
     </nav>
@@ -511,7 +511,7 @@ export default function TsuboInteractiveClient({ bodyMapChoices, heading, featur
           </p>
           {extraPoint && totalItems > 0 && (
             <div className="rounded-lg border border-frame bg-panel-selected px-3">
-              <Link href={extraPoint.href} className="atlas-text-action">
+              <Link prefetch={false} href={extraPoint.href} className="atlas-text-action">
                 奇穴の索引で{extraPoint.name}（{extraPoint.code}）を見る <ArrowRight size={15} aria-hidden="true" />
               </Link>
             </div>
@@ -591,7 +591,7 @@ export default function TsuboInteractiveClient({ bodyMapChoices, heading, featur
                   <span>全{allPoints.length}穴を見る</span><ArrowRight size={16} aria-hidden="true" />
                 </a>
               )}
-              <Link href={TSUBO_SYMPTOM_INDEX_PATH}>
+              <Link prefetch={false} href={TSUBO_SYMPTOM_INDEX_PATH}>
                 <span>{TSUBO_SYMPTOM_INDEX_TITLE}</span><ArrowRight size={16} aria-hidden="true" />
               </Link>
               {nearbyComparisons && (
@@ -599,7 +599,7 @@ export default function TsuboInteractiveClient({ bodyMapChoices, heading, featur
                   <span>部位別の比較図</span><ArrowRight size={16} aria-hidden="true" />
                 </a>
               )}
-              <Link href="/tsubo/compare?empty=1">
+              <Link prefetch={false} href="/tsubo/compare?empty=1">
                 <span>自分で選んで比べる<small>最大3穴</small></span><ArrowRight size={16} aria-hidden="true" />
               </Link>
             </nav>
@@ -713,7 +713,7 @@ export default function TsuboInteractiveClient({ bodyMapChoices, heading, featur
               {paginatedTsubos.some(point => /\d寸/.test(point.locationSimple)) && (
                 <caption className="px-3 py-2 text-left font-normal">
                   寸は、体の二つの目印の間を等分して表す長さです。{" "}
-                  <Link href="/tsubo/basics/bone-cun" className="atlas-source-link">寸の測り方</Link>
+                  <Link prefetch={false} href="/tsubo/basics/bone-cun" className="atlas-source-link">寸の測り方</Link>
                 </caption>
               )}
               <thead className="bg-paper  border-b border-linen  text-[var(--text-secondary)]">
