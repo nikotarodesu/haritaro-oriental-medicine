@@ -1,4 +1,4 @@
-import Image from "next/image";
+// Use the same responsive widths and existing AVIF illustrations on both hosts.
 
 // Positions are calibrated on each uncropped 768×1152 pen drawing, not the
 // separate atlas close-up. The close-up remains the source for locating a point.
@@ -28,9 +28,15 @@ export default function PointPenPortrait({ code, className, sizes, alt = "", cov
   eager?: boolean;
 }) {
   const { file, x, y } = portraits[code];
+  const source = "/illustrations/" + file;
+  const widths = [32, 48, 64, 96, 128, 256, 384, 640, 750, 828];
+  const candidates = widths.map(width =>
+    "/_next/image?url=" + encodeURIComponent(source) + "&w=" + width + "&q=75 " + width + "w"
+  ).join(", ");
   return (
     <span className={`point-pen-portrait ${className ?? ""}`} data-portrait={code}>
-      <Image src={`/illustrations/${file}`} width={768} height={1152} sizes={sizes} alt={alt}
+      {/* eslint-disable-next-line @next/next/no-img-element -- pre-optimized local assets */}
+      <img decoding="async" style={{ color: "transparent" }} srcSet={candidates} src={source} width={768} height={1152} sizes={sizes} alt={alt}
         loading={cover || eager ? "eager" : "lazy"} fetchPriority={cover ? "high" : eager ? "low" : undefined} />
       <span className="platform-hand-point" style={{ left: x, top: y }} aria-hidden="true" />
     </span>

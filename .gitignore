@@ -50,3 +50,6 @@ credentials/
 *service-account*.json
 *ga4*.json
 
+/dist/
+.vinext/
+.cloudflare/

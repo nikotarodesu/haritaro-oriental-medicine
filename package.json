@@ -27,29 +27,45 @@
     "check:billing": "node scripts/billing-readiness.cjs",
     "check:analytics": "node scripts/growth-report.mjs --dry-run",
     "test:analytics": "node scripts/analytics-regression.cjs && node scripts/analytics-guides-regression.cjs && node scripts/subscription-relay-regression.cjs",
-    "report:analytics": "node scripts/growth-report.mjs"
+    "report:analytics": "node scripts/growth-report.mjs",
+    "dev:vinext": "vite dev --port 3001",
+    "build:vinext": "vite build",
+    "start:vinext": "vite preview",
+    "deploy:vinext": "vinext-cloudflare deploy",
+    "prebuild:vinext": "npm run prebuild"
   },
   "dependencies": {
     "@google-analytics/data": "^7.2.1",
     "@supabase/ssr": "^0.12.7",
     "@supabase/supabase-js": "^2.116.0",
+    "@vinext/cloudflare": "^1.5.1",
     "clarity-js": "0.8.71",
     "googleapis": "^182.0.0",
     "lucide-react": "^1.43.0",
     "next": "16.3.4",
-    "react": "19.2.8",
-    "react-dom": "19.2.8",
-    "stripe": "^22.6.2"
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "react-server-dom-webpack": "^19.3.1",
+    "stripe": "^22.6.2",
+    "vinext": "^1.4.9"
   },
   "devDependencies": {
+    "@cloudflare/vite-plugin": "^2.2.3",
     "@electric-sql/pglite": "0.5.8",
     "@tailwindcss/postcss": "^4",
     "@types/node": "^20",
     "@types/react": "^19",
     "@types/react-dom": "^19",
+    "@vitejs/plugin-react": "^6.4.0",
+    "@vitejs/plugin-rsc": "^0.5.41",
+    "cf": "^1.4.0",
     "eslint": "^9",
     "eslint-config-next": "16.3.4",
+    "postcss": "^8.5.35",
     "tailwindcss": "^4",
-    "typescript": "^5"
-  }
+    "typescript": "^5",
+    "vite": "^8.4.6",
+    "vite-css-modules": "^1.16.1"
+  },
+  "type": "module"
 }
