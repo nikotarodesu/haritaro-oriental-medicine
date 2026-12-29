@@ -124,6 +124,7 @@ export function analyticsDocumentPath(pathname: string, hasQuery: boolean): stri
 
 let disabledForRoute = false;
 export function setAnalyticsDisabled(disabled: boolean): void {
+  if (typeof window === "undefined") return;
   const measurementId = process.env.NEXT_PUBLIC_GA_ID;
   if (!measurementId) return;
   const flags = window as unknown as Record<string, unknown>;
