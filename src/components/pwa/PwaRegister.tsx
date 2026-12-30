@@ -9,16 +9,15 @@ export default function PwaRegister() {
       "serviceWorker" in navigator &&
       process.env.NODE_ENV === "production"
     ) {
-      window.addEventListener("load", () => {
-        navigator.serviceWorker
-          .register("/sw.js")
-          .then((registration) => {
-            // Service Worker registered successfully
-          })
-          .catch((err) => {
-            console.warn("ServiceWorker registration failed: ", err);
-          });
-      });
+      const register = () => {
+        navigator.serviceWorker.register("/sw.js").catch((err) => {
+          console.warn("ServiceWorker registration failed: ", err);
+        });
+      };
+      // Hydration can finish after load when the document is already cached.
+      if (document.readyState === "complete") register();
+      else window.addEventListener("load", register, { once: true });
+      return () => window.removeEventListener("load", register);
     }
   }, []);
 

@@ -1,7 +1,7 @@
 import { PUBLIC_CLINICAL_GUIDE_PATHS, PUBLIC_READING_LECTURE_PATHS, PUBLIC_RESEARCH_PATHS, PUBLIC_SYMPTOM_PATHS } from '@/config/publicGuideRoutes';
 import { SUBSCRIPTION_CONFIG } from '@/config/subscription';
 import { whoAtlasPages } from '@/data/tsubo/atlas/whoAtlasPages';
-import { EXTRA_POINTS } from '@/data/tsubo/extraPoints';
+import { PUBLIC_EXTRA_POINT_PATHS } from '@/config/publicGuideRoutes';
 import { BODY_REGIONS } from '@/data/tsubo/regionsData';
 import { MERIDIANS } from '@/data/tsubo/meridiansData';
 
@@ -95,7 +95,7 @@ export function sanitizeAnalyticsParams(params: AnalyticsEventParams = {}): Reco
   return safe;
 }
 
-const EXTRA_POINT_PATHS = new Set<string>(EXTRA_POINTS.map(point => point.href));
+const EXTRA_POINT_PATHS = new Set<string>(PUBLIC_EXTRA_POINT_PATHS);
 const READING_LECTURE_PATHS = new Set<string>(PUBLIC_READING_LECTURE_PATHS);
 const PUBLIC_PAGES = new Set([
   "/", "/about", "/contact", "/editorial-policy", "/clinical", "/diagnosis", "/articles",

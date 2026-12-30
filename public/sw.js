@@ -1,33 +1,11 @@
 // はり太郎 Service Worker
 const CACHE_NAME = "haritaro-cache-v5-platform";
-const OFFLINE_URLS = [
-  "/",
-  "/tsubo",
-  "/symptoms",
-  "/kokushi",
-  "/curriculum",
-  "/diagnosis",
-  "/simulator",
-  "/practice/haiketsu",
-  "/tsubo/basics/bone-cun",
-  "/llms.txt",
-  "/icon.png",
-  "/apple-icon.png",
-  "/favicon.svg",
-  "/icon-192.png",
-  "/icon-512.png",
-  "/apple-touch-icon.png",
-  "/manifest.webmanifest",
-];
-
-// インストール時に基本アセットをプリキャッシュ
+// 初回はオフライン時の遷移先だけを確保し、他のページは閲覧時に保存する。
 self.addEventListener("install", (event) => {
   event.waitUntil(
-    caches.open(CACHE_NAME).then((cache) => {
-      return cache.addAll(OFFLINE_URLS).catch((err) => {
-        console.warn("PWA pre-cache warning:", err);
-      });
-    })
+    caches.open(CACHE_NAME).then(async (cache) => {
+      if (!(await cache.match("/"))) await cache.add("/");
+    }).catch((err) => console.warn("PWA pre-cache warning:", err))
   );
   self.skipWaiting();
 });
@@ -60,34 +38,33 @@ self.addEventListener("fetch", (event) => {
     return;
   }
 
-  event.respondWith(
-    fetch(event.request)
-      .then((networkResponse) => {
-        // 正常レスポンスならキャッシュを更新（静的アセットやページ）
-        if (
-          networkResponse &&
-          networkResponse.status === 200 &&
-          networkResponse.type === "basic"
-        ) {
-          const responseToCache = networkResponse.clone();
-          caches.open(CACHE_NAME).then((cache) => {
-            cache.put(event.request, responseToCache);
-          });
-        }
-        return networkResponse;
-      })
-      .catch(() => {
-        // オフライン時はキャッシュから返却
-        return caches.match(event.request).then((cachedResponse) => {
-          if (cachedResponse) {
-            return cachedResponse;
-          }
-          // ナビゲーションリクエスト（HTMLページ）のフォールバック
-          if (event.request.mode === "navigate") {
-            return caches.match("/");
-          }
-          return new Response("Offline", { status: 503, statusText: "Offline" });
-        });
-      })
-  );
+  // バージョン固定の静的ファイルだけを再利用。HTMLは常にネットワーク優先。
+  const request = event.request;
+  const versioned = url.pathname.startsWith("/_next/static/") &&
+    /\.(?:js|css|woff2)$/.test(url.pathname) && !url.search &&
+    !request.headers.has("range") && request.cache === "default";
+  event.respondWith((async () => {
+    if (versioned) {
+      const cached = await caches.match(request, { cacheName: CACHE_NAME }).catch(() => null);
+      if (cached && /\bimmutable\b/i.test(cached.headers.get("Cache-Control") || "")) return cached;
+    }
+
+    let response;
+    try {
+      response = await fetch(request);
+    } catch {
+      const cached = await caches.match(request);
+      if (cached) return cached;
+      if (request.mode === "navigate") {
+        const home = await caches.match("/");
+        if (home) return home;
+      }
+      return new Response("Offline", { status: 503, statusText: "Offline" });
+    }
+    if (response.status === 200 && response.type === "basic") {
+      const copy = response.clone();
+      event.waitUntil(caches.open(CACHE_NAME).then(cache => cache.put(request, copy)).catch(() => {}));
+    }
+    return response;
+  })());
 });
