@@ -86,6 +86,39 @@ export interface ResearchTimelineFigure {
   note: string;
 }
 
+/** 2×2要因デザインの組み合わせ表（静止図）のデータ。どの組み合わせ同士を比べたかを示し、結果の数値は入れない。 */
+export interface ResearchFactorialFigure {
+  /** 図の見出し。 */
+  caption: string;
+  /** 横軸の条件（例: セルトラリン／プラセボ薬）。 */
+  colLabels: readonly string[];
+  /** 縦軸の条件ごとの行。cells は colLabels と同じ順に並べる。 */
+  rows: readonly { label: string; cells: readonly { name: string; detail: string }[] }[];
+  /** どの組み合わせ同士を比べたか。 */
+  comparisons: readonly string[];
+  /** 図の下に小さく出す注記。 */
+  note: string;
+}
+
+/** 使ったツボの位置図（静止図）のデータ。丸印の位置はコンポーネントの横向き頭部模式図に合わせた割合。 */
+export interface ResearchPointsFigure {
+  /** 図の見出し。 */
+  caption: string;
+  points: readonly {
+    name: string;
+    codeLabel: string;
+    /** 位置の説明（例: 頭のてっぺんの中央）。 */
+    location: string;
+    /** 模式図上の丸印の位置（左・上からの %）。 */
+    xPct: number;
+    yPct: number;
+    /** ラベルを丸印のどちら側に置くか。 */
+    labelSide: "left" | "right" | "top";
+  }[];
+  /** 図の下に小さく出す注記。 */
+  note: string;
+}
+
 export interface ResearchPointLink {
   /** ツボページのコード（小文字）。/tsubo/<code> へリンクする。 */
   code: string;
@@ -137,6 +170,10 @@ export interface ResearchArticle {
   procedureFigure?: ResearchProcedureFigure;
   /** 治療期間と追跡期間のタイムライン図（静止図）。「どんな研究か」に表示する。追跡の長さが読みどころの記事だけに持たせる。 */
   timelineFigure?: ResearchTimelineFigure;
+  /** 2×2要因デザインの組み合わせ表（静止図）。「どんな研究か」に表示する。要因デザインの記事だけに持たせる。 */
+  factorialFigure?: ResearchFactorialFigure;
+  /** 使ったツボの位置図（静止図）。「どんな研究か」に表示する。頭部のツボが主題の記事だけに持たせる。 */
+  pointsFigure?: ResearchPointsFigure;
   /** ①どんな研究か */
   about: readonly string[];
   /** ②結果 */
@@ -150,6 +187,139 @@ export interface ResearchArticle {
 export const RESEARCH_DESCRIPTION = "鍼灸の研究を症状別に探せます。論文の抄録や本文をもとに、何を比べたか、結果とその限界を解説します。";
 
 export const RESEARCH_ARTICLES: readonly ResearchArticle[] = [
+  {
+    slug: "depression-integrated-acupuncture-factorial-rct",
+    title: "中等度のうつへの「統合鍼治療」、偽鍼との差はどれくらいか｜613人・9病院の試験",
+    summary:
+      "中等度のうつ病の成人613人を、中国の9病院で「統合鍼治療」と偽鍼、抗うつ薬セルトラリンとプラセボ薬の組み合わせ4群に分けた、2×2要因デザインのランダム化比較試験です。12週時点でうつの指標の低下は鍼側が大きい結果でしたが、差は平均1.24点と控えめで、薬との相乗効果は認められませんでした。解析対象は539人で、無作為化時点の群ごとの人数と完了人数は抄録で公表されていません。",
+    publishedAt: "2026-12-30",
+    abstractCheckedAt: "2026-12-30",
+    symptomTags: ["うつ"],
+    design: "ランダム化比較試験（2×2要因デザイン）",
+    population: "中等度のうつ病の成人613人",
+    journal: "JAMA Network Open",
+    paperPublishedAt: "2026-12-01",
+    paperTitle: "Integrated Acupuncture for Moderate Depression: A Randomized Clinical Trial",
+    authors: "Ning B, Wu Q, Su S ほか（中国）",
+    pmid: "43245249",
+    doi: "10.1001/jamanetworkopen.2026.50331",
+    points: [],
+    about: [
+      "中国の9病院で行われた、多施設・プラセボ対照の2×2要因ランダム化試験です。中等度のうつ病（うつの重さを点数化したHAMD-17が18〜24点）の成人（18〜65歳）613人を、①統合鍼治療＋セルトラリン、②統合鍼治療＋プラセボ薬、③偽鍼＋セルトラリン、④偽鍼＋プラセボ薬の、4つの組み合わせに割り付けました。試験は中国の臨床試験登録（ChiCTR2100042841）に登録されています。",
+      "鍼と偽鍼は週3回・12週間、薬とプラセボ薬はセルトラリン50mg相当を毎日12週間です。主な評価は、12週時点のHAMD-17の変化で、鍼の2群を合わせた側と、偽鍼の2群を合わせた側で比べました。あわせて、鍼と薬を組み合わせると上乗せがあるか（交互作用）も検定しています。",
+      "解析の対象（修正ITT）は539人で、内訳は①152人、②156人、③153人、④78人でした。無作為化した時点の群ごとの人数と、最後まで残った人数は、抄録では公表されていません。",
+    ],
+    results: [
+      "12週時点のHAMD-17の低下は、①11.0点（95%信頼区間 9.8〜12.1）、②10.7点（9.5〜11.8）、③10.0点（8.8〜11.1）、④9.2点（7.8〜10.5）でした。鍼の2群と偽鍼の2群を比べた主な結果では、低下は鍼側が平均1.24点大きく（0.50〜1.99、P=.001）、統計的には差がある結果でした。",
+      "偽鍼＋プラセボ薬の群と比べると、①で1.77点（0.63〜2.90、P=.002）、②で1.48点（0.34〜2.63、P=.01）の差がありました。一方で、鍼とセルトラリンの相乗効果（交互作用）は認められず、薬と組み合わせたからといって上乗せがあるとは言えない結果でした。",
+      "不安症状は改善方向でしたが、自分で記入する形式のうつ評価、睡眠の質、活動量計の指標には、群のあいだの差がありませんでした。有害事象は63人（10.7%）に起き、群のあいだで差はありませんでした。",
+    ],
+    limitations: [
+      "主な差は平均1.24点で、大きさとしては控えめです。「統計的に差があった」と「体感できるほど違う」は、分けて読む必要があります。",
+      "無作為化した613人のうち解析対象は539人で、無作為化時点の群ごとの人数と、最後まで残った人数は抄録で公表されていません。偽鍼＋プラセボ薬の群だけ解析人数が78人と他（150人台）より少なく、割り付けや脱落の内訳は抄録からは読み取れません。",
+      "対象は中等度のうつに限られ、行われたのは中国の病院のみです。追跡は12週までで、その先は分かりません。鍼をする側は、どちらの治療か分からないようにすることはできません。",
+    ],
+    comment: [
+      "4つの組み合わせに分けて、鍼の差と薬の上乗せを同時に確かめた設計が読みどころです。結果は「鍼側が平均1.24点よい方向。ただし薬との相乗効果はなし」で、差の大きさ自体は控えめでした。薬をやめて鍼に替える、という読み方をする試験ではありません。",
+    ],
+    flow: {
+      population: "中等度のうつ病の成人 613人",
+      splitLabel: "くじ引きのように4群に分ける",
+      groups: [
+        { name: "鍼＋薬の群", detail: "解析対象 152人", schedule: "週3回 × 12週間", completed: "未公表", completedNote: "完了人数" },
+        { name: "鍼＋偽薬の群", detail: "解析対象 156人", schedule: "週3回 × 12週間", completed: "未公表", completedNote: "完了人数" },
+        { name: "偽鍼＋薬の群", detail: "解析対象 153人", schedule: "週3回 × 12週間", completed: "未公表", completedNote: "完了人数" },
+        { name: "偽鍼＋偽薬の群", detail: "解析対象 78人", schedule: "週3回 × 12週間", completed: "未公表", completedNote: "完了人数" },
+      ],
+      schedule: "鍼・偽鍼は週3回、薬・偽薬は毎日、いずれも12週間",
+      measureLabel: "うつの重さ（HAMD-17）を測る",
+      measurePoints: ["開始時", "12週（主）"],
+    },
+    factorialFigure: {
+      caption: "2×2の組み合わせ（縦＝鍼か偽鍼か、横＝薬かプラセボ薬か）",
+      colLabels: ["セルトラリン（抗うつ薬）", "プラセボ薬"],
+      rows: [
+        {
+          label: "統合鍼治療",
+          cells: [
+            { name: "統合鍼＋セルトラリン", detail: "解析対象 152人" },
+            { name: "統合鍼＋プラセボ薬", detail: "解析対象 156人" },
+          ],
+        },
+        {
+          label: "偽鍼",
+          cells: [
+            { name: "偽鍼＋セルトラリン", detail: "解析対象 153人" },
+            { name: "偽鍼＋プラセボ薬", detail: "解析対象 78人" },
+          ],
+        },
+      ],
+      comparisons: [
+        "主な比較：鍼の2群（152＋156＝308人）と偽鍼の2群（153＋78＝231人）で、12週時点のHAMD-17の低下を比べた",
+        "相乗効果の検定：鍼とセルトラリンの組み合わせで、単独より上乗せがあるかを確かめた（認められなかった）",
+      ],
+      note: "人数は解析対象（修正ITT）の内訳です。無作為化時点の群ごとの人数と完了人数は、抄録では公表されていません。",
+    },
+  },
+  {
+    slug: "cancer-related-fatigue-acupuncture-rct",
+    title: "がんに伴う疲れへの鍼、偽鍼と比べてどうか｜60人・10回の試験",
+    summary:
+      "がんに伴う疲れ（がん関連疲労）のある患者60人を、鍼群と偽鍼群に分けたランダム化比較試験です。主穴は百会・神庭・大椎で、1回30分・計10回行い、14日後に比べました。疲労と生活の質は鍼群が有意によい方向でしたが、睡眠の質には差がなく、点数の差そのものは抄録に示されていません。",
+    publishedAt: "2026-12-30",
+    abstractCheckedAt: "2026-12-30",
+    symptomTags: ["がんの疲れ"],
+    design: "ランダム化比較試験",
+    population: "がん関連疲労の患者60人",
+    journal: "鍼刺研究（Zhen Ci Yan Jiu）",
+    paperPublishedAt: "2026-12-25",
+    paperTitle: "\"Tongdu Tiaoshen\" acupuncture for cancer-related fatigue: a randomized controlled trial",
+    authors: "Guo Z, Yang F, Cui S ほか（中国）",
+    pmid: "43251241",
+    doi: "10.13702/j.1000-0607.20251416",
+    points: [
+      { code: "gv20", name: "百会", codeLabel: "GV20" },
+      { code: "gv24", name: "神庭", codeLabel: "GV24" },
+      { code: "gv14", name: "大椎", codeLabel: "GV14" },
+    ],
+    about: [
+      "がんに伴う疲れ（がん関連疲労）のある患者60人を対象にしたランダム化比較試験です。中央無作為化システムで鍼群30人と偽鍼群30人に分け、両群とも通常のケアを受けました。行われた施設が1か所か複数かは、抄録からは確認できません。",
+      "鍼群は「通督調神」という考え方に基づき、主穴として百会（GV20）、神庭（GV24）、大椎（GV14）を使いました。1回30分、鍼を置いたままにし（留鍼）、計10回行いました。偽鍼群は同じツボに、刺す感覚をまねた偽鍼デバイスを使っています。",
+      "主な評価は疲労の尺度FACIT-Fatigueで、ほかに簡易疲労尺度BFI、睡眠の質PSQI、生活の質EORTC QLQ-C30を、開始時と治療14日後に測りました。盲検が成り立ったかは、James Blinding Indexという指標で評価されています。脱落は各群3人ずつでした。",
+    ],
+    results: [
+      "14日後、偽鍼群と比べて鍼群では、FACIT-Fatigueの点数が有意に上がり（疲労が軽い方向、P<0.01）、BFIは有意に下がり（P<0.05）、生活の質（EORTC QLQ-C30）も有意に上がりました（P<0.01）。一方、睡眠の質（PSQI）には有意な差がありませんでした。",
+      "盲検は成り立っていたと判定され、有害事象に群のあいだの有意な差はありませんでした。なお、点数が何点違ったかという差の大きさは、抄録には示されていません。",
+    ],
+    limitations: [
+      "60人だけの小規模な試験で、比べた期間も14日と短く、その後の経過は追っていません。",
+      "抄録にあるのはP値だけで、点数の差や信頼区間が読み取れません。「どれくらい疲れが違ったか」という効果の大きさは、本文を確認しないと分かりません。",
+      "施設が1か所か複数か、がんの種類や治療内容の内訳は、抄録からは確認できません。睡眠については差が出ていない点も含めて読むべき試験です。",
+    ],
+    comment: [
+      "偽鍼と比べて、盲検が成り立ったかまで確かめている点は丁寧ですが、60人・14日という規模と、点数の差が抄録にない点が残ります。「有意な差があった」と「どれくらい違ったか」は別の話で、この記事では差の大きさは分からないと明記して読みます。",
+    ],
+    flow: {
+      population: "がん関連疲労の患者 60人",
+      splitLabel: "くじ引きのように2群に分ける",
+      groups: [
+        { name: "鍼群 30人", detail: "百会・神庭・大椎", schedule: "1回30分・全10回", completed: "27人", completedNote: "完了人数" },
+        { name: "偽鍼群 30人", detail: "偽鍼デバイス", schedule: "1回30分・全10回", completed: "27人", completedNote: "完了人数" },
+      ],
+      schedule: "1回30分・全10回（14日間）",
+      measureLabel: "疲れと生活の質を測る",
+      measurePoints: ["開始時", "14日後"],
+    },
+    pointsFigure: {
+      caption: "主穴3つの位置（百会・神庭・大椎）",
+      points: [
+        { name: "神庭", codeLabel: "GV24", location: "額の生え際の中央", xPct: 32, yPct: 21, labelSide: "left" },
+        { name: "百会", codeLabel: "GV20", location: "頭のてっぺんの中央", xPct: 49, yPct: 8, labelSide: "right" },
+        { name: "大椎", codeLabel: "GV14", location: "首の一番下で、出っ張る骨のすぐ下", xPct: 76, yPct: 70, labelSide: "right" },
+      ],
+      note: "位置は模式図です。3穴とも体の中央の線（督脈）の上に並びます。偽鍼群も同じ3穴に偽鍼デバイスを使いました。",
+    },
+  },
   {
     slug: "insomnia-acupuncture-autonomic-meta-analysis",
     title: "不眠への鍼と自律神経・睡眠の質｜11の試験・762人をまとめた分析",

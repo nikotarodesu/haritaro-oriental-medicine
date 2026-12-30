@@ -9,6 +9,8 @@ import { getResearchArticle, getResearchArticlesNewestFirst, RESEARCH_ARTICLES }
 import ContentEndAd from "@/components/ads/ContentEndAd";
 import AuthorSupervisorCard, { ArticleByline } from "@/components/common/AuthorSupervisorCard";
 import DoseResponseFigure from "@/components/research/DoseResponseFigure";
+import FactorialFigure from "@/components/research/FactorialFigure";
+import PointsFigure from "@/components/research/PointsFigure";
 import MetaAnalysisFigure from "@/components/research/MetaAnalysisFigure";
 import ProcedureFigure from "@/components/research/ProcedureFigure";
 import TimelineFigure from "@/components/research/TimelineFigure";
@@ -174,6 +176,16 @@ export default async function ResearchDetailPage({ params }: Props) {
             {section.id === "about" && article.timelineFigure && (
               <div className="mt-4">
                 <TimelineFigure figure={article.timelineFigure} />
+              </div>
+            )}
+            {section.id === "about" && article.factorialFigure && (
+              <div className="mt-4">
+                <FactorialFigure figure={article.factorialFigure} />
+              </div>
+            )}
+            {section.id === "about" && article.pointsFigure && (
+              <div className="mt-4">
+                <PointsFigure figure={article.pointsFigure} />
               </div>
             )}
             {section.id === "results" && article.doseFigure && (
