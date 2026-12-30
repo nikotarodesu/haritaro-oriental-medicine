@@ -5,6 +5,8 @@ export const approvedIntroId = "lecture-intro-1";
 export const approvedIntroReferences = [
   { name: "日本東洋医学会「養生について」「漢方の歴史」", url: "https://www.jsom.or.jp/kampo/about/note02.html", scope: "大陸から伝わった医学の日本での展開と、漢方・鍼灸・養生の位置づけ" },
   { name: "日本東洋医学会「気および気の異常」", url: "https://www.jsom.or.jp/kampo/consultation/ki.html", scope: "漢方での気虚の意味" },
+  { name: "日本東洋医学会「血および血の異常」", url: "https://www.jsom.or.jp/kampo/consultation/ketu.html", scope: "日本漢方で血が養う働きを表す説明を参照。伝統医学の用語であり、血液検査による診断や施術の効果の証明ではありません。" },
+  { name: "日本東洋医学会「水および水の異常」", url: "https://www.jsom.or.jp/kampo/consultation/sui.html", scope: "日本漢方の水の概念と、体を潤す働き。津液との厳密な同義や現代医学の体液量との一致を示すものではありません。" },
   { name: "日本東洋医学会「四診総論」", url: "https://www.jsom.or.jp/kampo/consultation/howto.html", scope: "話を聞くなど、診察で確かめること" },
   { name: "厚生労働省 e-ヘルスネット「Hb／血色素量」", url: "https://kennet.mhlw.go.jp/information/information/dictionary/metabolic/ym-074.html", scope: "ヘモグロビンの働きと、貧血を調べるときに見る値" },
   { name: "厚生労働省 eJIM「統合医療とは？」", url: "https://www.ejim.mhlw.go.jp/public/about/", scope: "現代医学の診療に伝統医学が組み合わされる例" },
@@ -32,7 +34,7 @@ export const approvedIntro: PublicLectureArticle = {
       "paragraphs": [
         "「貧血」は、血液検査などをもとに調べる現代医学の診断名です。「気虚」は、体の働きをどう捉えたかを表す伝統医学の言葉です。日本では、医師が現代医学の診療を行いながら、必要に応じて漢方の見方を取り入れることもあります。",
         "東洋医学の本では、ほかにも「陰陽（いんよう）」や「経絡（けいらく）」という言葉に出会います。陰陽は、明暗や動きのように性質を比べる言葉です。たとえば40℃のお湯は、氷水と比べれば温かい側（陽）、沸いたお湯と比べればぬるい側（陰）になります。比べる相手で見方が変わるのが陰陽の特徴です。",
-        "気・血・津液（き・けつ・しんえき）は、体の働きを三つに分けて説明する言葉です。気は体を動かし、支える働き。血（けつ）は、血管の中を巡って全身を養うもの。津液は、唾液や涙のように体を潤す水分のことです。血が「養う」のに対して、津液は「潤す」点が違います。この三つをまとめて「気血水（きけっすい）」と呼ぶこともあります（水は津液のことです）。",
+        "気・血・津液（き・けつ・しんえき）は、体の働きを三つに分けて説明する言葉です。気は体を動かし、支える働き。血（けつ）は、血管の中を巡って全身を養うもの。津液は、唾液や涙のように体を潤す水分のことです。血が「養う」のに対して、津液は「潤す」点が違います。日本漢方では、津液に近い概念を「水（すい）」と呼び、気・血と合わせて「気血水（きけっすい）」と整理します。いずれも伝統医学の分類で、現代医学で測る血液の成分や体液量とは区別して学びます。",
         "経絡は、体のつながりを道筋で表したものです。ツボ（経穴）は、その道筋の上に並ぶ地点として整理されてきました。"
       ],
       "links": [{ "href": ACUPUNCTURE_GUIDE.href, "label": "はり・お灸・ツボ押しの違いを図で見る" }]
@@ -47,6 +49,14 @@ export const approvedIntro: PublicLectureArticle = {
         {
           "href": "/diagnosis",
           "label": "気血水の体質チェック"
+        },
+        {
+          "href": "/glossary",
+          "label": "気虚などの用語を調べる"
+        },
+        {
+          "href": "/learn/lectures/reading-evidence",
+          "label": "研究結果の読み方を学ぶ"
         }
       ]
     }

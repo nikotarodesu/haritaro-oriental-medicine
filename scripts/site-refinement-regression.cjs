@@ -148,7 +148,7 @@ for (const clinicalCase of CLINICAL_CASES) {
   assert(html.includes(`· 全${clinicalCase.reasoningSteps.length}問`), clinicalCase.id + ': the case header shows the question count');
   for (const step of clinicalCase.reasoningSteps) {
     if (step.termNote) assert(html.includes(step.termNote), clinicalCase.id + ' explains the term before answering');
-    if (step.studyLink) assert(html.includes('href="' + step.studyLink.href + '"'), clinicalCase.id + ' links to the relevant diagram');
+    if (step.studyLink) assert(html.includes('href="' + step.studyLink.href.replaceAll('&', '&amp;') + '"'), clinicalCase.id + ' links to the relevant diagram');
   }
   assert(html.includes('href="#case-examination"') && html.includes('id="case-examination"'), clinicalCase.id);
   assert(html.includes('href="#case-reasoning"') && html.includes('id="case-reasoning"'), clinicalCase.id);
@@ -272,7 +272,9 @@ for (const route of ATLAS_STUDY_ROUTES) {
 }
 assert.equal(atlasStudyExercise(ATLAS_STUDY_ROUTES.find(route => route.codes.includes('PC6'))).href, '/cases/case-06-gerd-liver-stomach#case-question-4');
 const kneeCase = CLINICAL_CASES.find(study => study.id === KNEE_ATLAS_STUDY_ROUTE.caseId);
-assert.equal(kneeCase.reasoningSteps.find(step => step.stepTitle === KNEE_ATLAS_STUDY_ROUTE.stepTitle).studyLink.href, KNEE_POINT_COMPARISON_HREF);
+// The clinical question compares SP9 and GB34; the lecture still uses its three medial-knee landmarks.
+assert.equal(kneeCase.reasoningSteps.find(step => step.stepTitle === KNEE_ATLAS_STUDY_ROUTE.stepTitle).studyLink.href, '/tsubo/compare?a=gb34&b=sp9');
+assert.equal(KNEE_POINT_COMPARISON_HREF, '/tsubo/sp10#acupoint-nearby');
 for (const pair of ATLAS_LEARNING_PAIRS) {
   assert(PUBLIC_CASE_STUDY_IDS.includes(pair.caseId), pair.caseId);
   assert.equal(getAtlasLearningPair(pair.codes), pair);

@@ -21,6 +21,8 @@
 .week-path .checked b { color: #bdf0d8; background: #214344; border-color: #7ea8a2; }
 .week-path [aria-current] b { color: #493018; background: var(--sun); box-shadow: 0 0 13px #eaa14766; border-color: #ffedb3; }
 .week-path [aria-current] small, .pay-info, .business strong, .visit-earnings { color: var(--glint); }
+.week-reflection { margin: .35rem 0 0; color: var(--dim); font-size: .78rem; line-height: 1.5; overflow-wrap: anywhere; }
+.week-reflection b { color: var(--glint); }
 .pay-info { margin-bottom: .5rem; font-size: .85rem; }
 .roadmap, .business { margin-top: .75rem; padding: .3rem 1rem; border: 1px solid var(--border); border-radius: 12px; background: #152939c9; }
 .roadmap summary, .business summary { min-height: 44px; padding: .62rem 0; color: var(--accent); font: 700 .93rem/1.5 var(--heading); }
@@ -216,6 +218,7 @@
 .basis-marks:empty { display: none; }
 .basis-marks i { font: bold .71rem/1.45 sans-serif; text-align: center; min-width: 1.35em; border-radius: 4px; background: #ffd280; color: #412811; }
 .basis-marks .other { background: #95f1dd; color: #0d4039; }
+.overlap-scroll:focus-visible { outline: 2px solid var(--glint); outline-offset: 2px; }
 .overlap-scroll th { min-width: 3.35rem; }
 .overlap-scroll th:first-child { min-width: 5rem; position: sticky; left: 0; background: var(--surface-alt); }
 .overlap-scroll .companion-column, .pair-flow .support, .pair-review .other strong { color: #98ebdc; }

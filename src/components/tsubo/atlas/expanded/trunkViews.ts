@@ -1,7 +1,8 @@
-import { chestRibLandmarks, flankLandmarks, groinLandmarks, subclavicularLandmarks } from "@/data/tsubo/atlas/expanded/trunk";
+import { chestRibLandmarks, flankLandmarks, groinLandmarks, lowerAbdomenLandmarks, subclavicularLandmarks } from "@/data/tsubo/atlas/expanded/trunk";
 import { feature as f, type View } from "./views";
 
 const { pubicBorderY, inguinalCreaseX } = groinLandmarks;
+const { asis } = lowerAbdomenLandmarks;
 const { firstGapY, ribSpacing } = chestRibLandmarks;
 const { coracoidMedialX } = subclavicularLandmarks;
 const { midaxillaryX, fourthGapY, sixthGapY, ribElevenTip, lastRibTip, navelY } = flankLandmarks;
@@ -40,7 +41,7 @@ export const trunkViews = {
       chestBottom: f("胸骨の下のつなぎ目", 89, 28, "M98 24V32H114V24M100 33L106 47L112 33"),
       abdomenMid: f("おなかの中央線", 96, 95, "M106 42V136M106 152V239", "guide"),
       pubis: f("下腹部の骨（恥骨）", 122, 252, "M66 247Q87 240 102 240H110Q125 240 146 247"),
-      anteriorIliac: f("骨盤の前の出っ張り", 191, 195, "M189 174Q176 185 174 204L181 210M23 174Q36 185 38 204L31 210"),
+      anteriorIliac: f("骨盤の前の出っ張り", 191, 195, `M189 174Q176 185 ${asis.join(" ")}L181 210M23 174Q36 185 ${212 - asis[0]} ${asis[1]}L31 210`),
     },
   },
   flank: {

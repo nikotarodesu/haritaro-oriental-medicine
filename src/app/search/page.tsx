@@ -82,7 +82,7 @@ export default async function SearchPage({ searchParams }: {
             「{query}」の全{allResults.length}件を見る
           </Link> : <>
             <p className="ui-muted"><Link href="/symptoms" className="ui-text-link">症状別ガイド</Link>からも探せます。</p>
-            <a href="/search#platform-query" className="ui-text-link inline-flex min-h-11 items-center">別の言葉で検索する</a>
+            <a href="#platform-query" className="ui-text-link inline-flex min-h-11 items-center">別の言葉で検索する</a>
           </>}
         </div> : (
           <ul className="platform-result-list">

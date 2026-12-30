@@ -92,10 +92,8 @@ export default async function ExtraPointPage({ params }: Props) {
   const point = await pointFromParams(params);
   const code = point.code.toLowerCase();
   const anatomySection = getRegionalSection(code);
-  const revisedAt = point.code === "EX-HN15"
-    ? PAGE_REVISIONS[point.href] ?? EXTRA_POINTS_REVISED_AT
-    : EXTRA_POINTS_REVISED_AT;
-  const [nameSource, positionSource] = point.sources;
+  const revisedAt = [PAGE_REVISIONS[point.href], EXTRA_POINTS_REVISED_AT].filter(Boolean).sort().at(-1) ?? EXTRA_POINTS_REVISED_AT;
+  const [nameSource, positionSource, ...previousSources] = point.sources;
   const url = SITE_ORIGIN + point.href;
   const image = getExtraPointLocationImage(point);
   const figure = getExtraPointFigure(point.code);
@@ -243,6 +241,12 @@ export default async function ExtraPointPage({ params }: Props) {
             <a href={nameSource.href}>{nameSource.title}<ExternalLink size={15} aria-hidden="true" /></a>
             <p>{nameSource.note}</p>
           </li>
+          {previousSources.map(source => (
+            <li key={source.href}>
+              <a href={source.href}>{source.title}<ExternalLink size={15} aria-hidden="true" /></a>
+              <p>{source.note}</p>
+            </li>
+          ))}
         </ul>
       </section>
 

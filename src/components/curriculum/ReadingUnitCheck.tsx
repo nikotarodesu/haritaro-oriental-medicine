@@ -114,7 +114,7 @@ function ReadingQuestion({ question, number }: { question: ReadingUnitQuestion; 
       <noscript>
         <details className="lecture-check-fallback">
           <summary>答えと解説を見る</summary>
-          <p>{options[correctIndex]}。{explanation}</p>
+          <p><strong>正解は「{options[correctIndex]}」です。</strong>{" "}{explanation}</p>
           {explanationAction}
           <a href={reviewHref} className="ui-text-link inline-flex min-h-11 items-center">
             {reviewLabel}

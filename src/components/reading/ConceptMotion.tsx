@@ -135,9 +135,9 @@ function Patterns() {
   return (
     <Panels>
       <Shortage /><Blocked />
-      <Panel label="逆向き">
-        <path d="M16 25h68m-8-7 8 7-8 7" strokeDasharray="4 3" />
-        <Trace d="M84 47H16m8-7-8 7 8 7" />
+      <Panel label="上逆">
+        <path d="M30 12v46m-7-8 7 8 7-8" strokeDasharray="4 3" />
+        <Trace d="M70 58V12m-7 8 7-8 7 8" />
       </Panel>
       <Panel label="下へ沈む">
         <path d="M17 17h66M17 58h66" strokeDasharray="4 4" />

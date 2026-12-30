@@ -49,15 +49,18 @@ assert.equal(reading.readArticleReadingPosition({ 'settings:article-reading:othe
 const unchangedHeadings = [
   ['science-of-meridians-network', '0a1b6846', 'fb409aae', 'article-heading-6'],
   ['science-of-meridians-network', '1f65844e', 'fb409aae', 'article-heading-11'],
-  ['science-of-qi-blood-fluid', 'ab46bfd6', 'ac8de3f6', 'article-heading-31'],
-  ['science-of-qi-blood-fluid', '7b115f29', 'ac8de3f6', 'article-heading-12'],
+  ['science-of-qi-blood-fluid', 'ab46bfd6', 'a1777ab2', 'article-heading-31'],
+  ['science-of-qi-blood-fluid', '7b115f29', 'a1777ab2', 'article-heading-12'],
+  ['science-of-qi-blood-fluid', 'ac8de3f6', 'a1777ab2', 'article-heading-12'],
   ['science-of-yinyang-gogyo', '9315f92e', '5a9674cb', 'article-heading-50'],
   ['east-west-integrative-gerd-gastric', '49b7c9e3', 'ecdd8e7c', 'article-heading-13'],
   ['east-west-integrative-gerd-gastric', '2fa667c0', 'ecdd8e7c', 'article-heading-6'],
   ['east-west-integrative-gerd-gastric', 'a26ee6e3', 'ecdd8e7c', 'article-heading-17'],
-  ['science-of-abdominal-diagnosis', '2e1f70e6', '9083fe3e', 'article-heading-7'],
+  ['science-of-abdominal-diagnosis', '2e1f70e6', 'bd56dec3', 'article-heading-7'],
+  ['science-of-abdominal-diagnosis', '9083fe3e', 'bd56dec3', 'article-heading-7'],
   ['science-of-oriental-medicine-history', '4a9426c3', '3dc35e22', 'article-heading-22'],
-  ['science-of-pulse-diagnosis', '090fd1cc', '13eb8df2', 'article-heading-7'],
+  ['science-of-pulse-diagnosis', '090fd1cc', 'b41d4073', 'article-heading-7'],
+  ['science-of-pulse-diagnosis', '13eb8df2', 'b41d4073', 'article-heading-7'],
   ['east-west-integrative-unified-theory', '69ae1aee', 'b61727c6', 'article-heading-6'],
 ];
 const savedBeforeCopyEdit = {};

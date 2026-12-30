@@ -104,7 +104,7 @@ export const PRACTICE_CONCEPT_ART: Readonly<Record<string, WordlessArtDefinition
     </Drawing>,
   },
   'lecture-treatment-5': {
-    afterHeading: '第3節：気の運動方向の制御 ― 昇降の力学',
+    afterHeading: '第3節：気の昇降と現代医学を区別する',
     variant: 'treatment-ascent-descent-metaphors',
     title: '昇と降という伝統的な方向を比べる',
     description: '上向きと下向きの二つの曲線を、独立した囲みの中で比べる図。伝統用語の方向の比喩であり、神経伝導や実際の体内物質の動きを描いたものではありません。',
@@ -239,7 +239,7 @@ export const PRACTICE_CONCEPT_ART: Readonly<Record<string, WordlessArtDefinition
     afterHeading: '2. 手順の遵守（プロトコル）と自己修正ループ',
     variant: 'practice-reasoning-review-loop',
     title: '新しい情報から前の判断へ戻る',
-    description: '対話、観察、記録を回る曲線と、途中から戻る矢印で、必要に応じて判断を見直す流れを表した図。実技の実施手順ではありません。',
+    description: '対話、観察、記録を回る曲線と、途中から戻る矢印で判断の見直しを示す図。急な異常のときは施術を進めず、救急対応を優先します。実技の実施手順ではありません。',
     artwork: <Drawing>
       <Arrow d="M143 80C221 25 322 54 363 119" x={363} y={119} angle={57} color={accent} />
       <Arrow d="M367 170c-20 73-166 97-243 30" x={124} y={200} angle={220} color={water} />

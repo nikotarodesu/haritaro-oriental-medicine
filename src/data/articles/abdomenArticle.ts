@@ -6,9 +6,9 @@ export const ABDOMEN_ARTICLE: Article = {
   subtitle: "抵抗・圧痛などの触知所見を、病名や処方適応と分けて読む",
   category: "論文・文献抄読",
   publishedAt: "2026-03-11",
-  updatedAt: "2026-11-23",
+  updatedAt: "2026-12-30",
   readTime: "12分",
-  summary: "心下痞、胸脇苦満、小腹不仁など、腹診で用いる言葉を観察所見として整理します。伝統的な腹証を胃排出障害・胆道疾患・神経障害へ固定対応させず、診察の再現性、研究の対象、安全な受診判断を学びます。",
+  summary: "心下痞、胸脇苦満、小腹不仁など、腹診で用いる言葉を観察所見として整理します。伝統的な腹証を胃排出障害・胆道疾患・神経障害と一対一に結びつけず、診察の再現性、研究の対象、安全な受診判断を学びます。",
   tags: ["腹診", "腹証", "胸脇苦満", "心下痞", "方証相対", "受診判断"],
   author: { name: "はり太郎", role: "鍼灸師／鍼灸院院長" },
   keyPoints: [
@@ -40,7 +40,7 @@ export const ABDOMEN_ARTICLE: Article = {
       source: "Integrative Medicine Research", year: 2021, doi: "10.1016/j.imr.2021.100742",
       url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC8185239/",
       studyDesign: "腹部の硬さと圧痛を機器で比較した観察研究",
-      bibliographyStatus: "matched", claimsStatus: "source-checked", sourceCheckedAt: "2026-11-23",
+      bibliographyStatus: "matched", claimsStatus: "source-checked", sourceCheckedAt: "2026-12-24",
       note: "本文の対象、腹部の硬さ・圧痛の評価と表2〜4。機器の測定値を人による触診所見と照合しています。"
     },
     {
@@ -87,7 +87,7 @@ export const ABDOMEN_ARTICLE: Article = {
 
 矢久保らは、抵抗・抵抗減弱・振水音などの腹証を模型で体験できる教育用シミュレータを開発しました。[^yakubo-abdominal-simulator-2008] 触れて学ぶ感触を模型で再現しようとした、教育方法の研究です。
 
-人を対象にしたKoらの研究では、韓医学の医師が、機能性ディスペプシアの44人と健康な44人を評価しました。機器で腹部の沈み込みと、本人が痛いと感じ始めた圧を別々に測りました。医師が硬さを感じた人と感じなかった人を比べると、測定した5か所のうち4か所で沈み込みの値に差がありました。[^ko-abdominal-algometer-2021]
+人を対象にしたKoらの研究では、韓医学の医師が、機能性ディスペプシアの44人と健康な44人を評価しました。機器で腹部の沈み込みと、本人が痛いと感じ始めた圧を別々に測りました。韓医学の医師3人が独立して診察し、2人以上の判断が一致した所見を基準に比べると、硬さの有無で5か所中4か所の沈み込みに、圧痛の有無で12か所すべての痛みが始まる圧（疼痛閾値）に統計的な差がありました。[^ko-abdominal-algometer-2021]
 
 模型の研究は腹診を学ぶ方法を扱い、機器の研究は所見を数値にする方法を調べています。腹部の数値から病気を判別できるかを知るには、病気の有無を確かめる別の基準と、異なる人たちでの検証が必要です。
 

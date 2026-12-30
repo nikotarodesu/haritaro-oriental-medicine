@@ -1,5 +1,15 @@
 import { onView } from "./types";
 
+// Schematic lower-abdomen coordinates. WHO p.185: GB27 is level with CV4 and
+// medial to ASIS; GB28 is medioinferior to both, approximately half a B-cun.
+// On this drawing 1 lower-abdomen B-cun is 19 units. Both half-cun spans are
+// sqrt(89) units (about 9.43), not a literal patient measurement.
+export const lowerAbdomenLandmarks = {
+  asis: [174, 204],
+  gb27: [171, 201],
+  gb28: [166, 209],
+} as const;
+
 export const groinLandmarks = { pubicBorderY: 142, inguinalCreaseX: 153 } as const;
 
 // Use the same vertical landmarks in the drawing and the point profiles.
@@ -84,15 +94,15 @@ export const trunkPoints = {
   ...onView("abdomen", [
     ["cv2", 106, 235, "pubis abdomenMid", "下腹部の中央線で、恥骨のつなぎ目のすぐ上", "おへそから真下に続く線を図で見て、下腹部の骨の上端に視線を移します。中央の中極は、そこよりおへそ寄りにあります。"],
     ["cv15", 106, 46, "chestBottom abdomenMid", "胸骨の本体と下の細い骨のつなぎ目より1寸下、中央線上", "みぞおちの図で、胸骨の下端にあるつなぎ目を確かめます。おへそから横へ寄らず、その中央線を少し下がります。巨闕より胸に近い位置です。"],
-    ["gb27", 159, 201, "navel anteriorIliac", "おへそより3寸下で、骨盤の前の出っ張りより体の中央寄り", "おへそから3寸下の高さを、正面の図で見ます。骨盤の前の出っ張りから、おなかの中央線に向かう側にある点です。"],
-    ["gb28", 168, 211, "anteriorIliac abdomenMid", "骨盤の前の出っ張りから0.5寸、体の中央へ斜め下", "正面の図で腰骨の先端に注目します。その先端から、へそを通る中央線の方へ少し寄りながら脚の方へ下がると丸印があります。"],
+    ["gb27", ...lowerAbdomenLandmarks.gb27, "navel anteriorIliac", "おへそより3寸下で、骨盤の前の出っ張りより体の中央寄り", "へそから骨度法で3寸下の高さ（関元（CV4）と同じ高さ）で、骨盤の前の出っ張り（上前腸骨棘）より体の中央寄りの点です。"],
+    ["gb28", ...lowerAbdomenLandmarks.gb28, "anteriorIliac abdomenMid", "骨盤の前の出っ張りから0.5寸、体の中央へ斜め下", "正面の図で腰骨の先端に注目します。その先端より中央寄りで下方にあり、五枢（GB27）よりも内下方です。図では骨度法の位置関係を示しています。"],
   ]),
   ...onView("flank", [
     ["sp21", midaxillaryX, sixthGapY, "axillaLine sideRibs", "わきの中央から真下に下りた線で、第6肋間", "わきの中央を真下に通る線（中腋窩線）と第6肋間が交わるところです。淵腋（GB22）は同じ線上で、二つ上の第4肋間にあります。"],
-    ["gb22", midaxillaryX, fourthGapY, "axillaLine sideRibs", "わきの中央から真下に下りた線で、第4肋間", "体の横からわきの中央に縦線を置き、上から数えた第4肋骨と第5肋骨の間の高さを見ます。輒筋より背中寄りです。"],
-    ["gb23", midaxillaryX + 19, fourthGapY, "axillaLine sideRibs", "第4肋間の高さで、わきの中央を通る縦線より1寸前", "淵腋と同じ肋骨の間を見ます。そこから高さを変えず、腹側へわずかに進みます。わきの真下にある淵腋との違いは横方向です。"],
-    ["gb25", lastRibTip.x, lastRibTip.y + 9, "lastRib flankHip", "体の横で、一番下の第12肋骨の先端のすぐ下", "肋骨の下端が前で一続きに見えるところではなく、横から後ろに回った短い肋骨の終わりを図で見ます。そのすぐ下で、骨盤の上より高い位置です。"],
-    ["gb26", ribElevenTip.x, navelY, "ribEleven levelNavel", "体の横で、第11肋骨の先端より下、おへそと同じ高さ", "体の前のおへそから横へ同じ高さを保つ線を図で見ます。第11肋骨の先端の直下にある章門より下がった、おへそにそろう高さの点です。"],
+    ["gb22", midaxillaryX, fourthGapY, "axillaLine sideRibs", "わきの中央から真下に下りた線で、第4肋間", "体の横からわきの中央に縦線を置き、上から数えた第4肋骨と第5肋骨の間の高さを見ます。同じ第4肋間にある輒筋（GB23）より、骨度法で1寸背中寄りです。"],
+    ["gb23", midaxillaryX + 19, fourthGapY, "axillaLine sideRibs", "第4肋間の高さで、わきの中央を通る縦線より1寸前", "淵腋と同じ肋骨の間を見ます。図の高さを変えず、淵腋より胸の前側へ骨度法の1寸分に当たる位置です。高さではなく前後が異なります。"],
+    ["gb25", lastRibTip.x, lastRibTip.y + 9, "lastRib flankHip", "体の横で、一番下の第12肋骨の先端のすぐ下", "第12肋骨の自由端は後腋窩線（わきの後ろの縁を通る縦線）より背中側が目印です。京門はその先端のすぐ下で、第11肋骨が目印の章門（LR13）とは別の肋骨です。"],
+    ["gb26", ribElevenTip.x, navelY, "ribEleven levelNavel", "体の横で、第11肋骨の先端より下、おへそと同じ高さ", "体の前のおへそから横へ同じ高さを保つ線を図で見ます。第11肋骨の先端の直下にある章門（LR13）より下方で、神闕（CV8）と同じ高さです。"],
     ["lr13", ribElevenTip.x, ribElevenTip.y + 9, "ribEleven lastRib", "体の横で、第11肋骨の自由に終わる先端のすぐ下", "一番下の短い第12肋骨と、その一つ上の第11肋骨を図で見比べます。章門は第11肋骨の自由端のすぐ下です。第12肋骨が目印の京門とは別の骨です。"],
   ]),
   ...onView("hip", [
@@ -116,8 +126,8 @@ export const trunkPoints = {
     ["lr11", 151, 73, "thighSt30 innerThigh", "気衝からひざへ2寸、太ももの内側の付け根寄り", "下腹部の気衝から脚へ向かう方向を図で見ます。同じ太ももの内側でも、足五里より付け根のしわに近い位置です。"],
   ]),
   ...onView("thighSide", [
-    ["gb31", 114, 134, "outerBand outerKnee", "直立して腕を下げたときの中指先の高さで、太ももの外側のすじの後ろ", "体を安定させて腕を自然に下げ、指先の高さを図の太もも外側と比べます。太ももの外を縦に通る帯状のすじの少し背中側です。"],
-    ["gb32", 113, 169, "outerBand outerKneeCrease", "ひざ裏のしわより7寸上で、太ももの外を通る帯状のすじの後ろ", "ひざ裏のしわの高さから腰側に進み、太ももの外のすじの後ろを見ます。腕を下ろした指先で探す風市よりひざ寄りで、ひざの骨のすぐ上の膝陽関より上です。"],
-    ["gb33", 111, 215, "outerKnee outerTendons", "ひざ外側の骨の出っ張りの後ろ上で、太ももの外のすじと後ろの腱の間", "ひざの外側に出る硬い骨を先に見ます。その後ろ上にある、外側の帯状のすじと太ももの後ろの腱の間です。陽陵泉はひざより下の別の骨が目印です。"],
+    ["gb31", 114, 134, "outerBand outerKnee", "直立して腕を下げたときの中指先の高さで、太ももの外側の帯状のすじ（腸脛靱帯）の後ろのくぼみ", "体を安定させて腕を自然に下げ、指先の高さを図の太もも外側と比べます。太ももの外を縦に通る帯状のすじの少し背中側です。"],
+    ["gb32", 113, 169, "outerBand outerKneeCrease", "ひざ裏のしわより骨度法で7寸上で、太ももの外を通る帯状のすじの後ろ", "ひざ裏のしわの高さから腰側に進み、太ももの外のすじの後ろを見ます。腕を下ろした指先で探す風市よりひざ寄りで、ひざの骨のすぐ上の膝陽関より上です。"],
+    ["gb33", 111, 215, "outerKnee outerTendons", "ひざ外側の骨の出っ張りの後ろ上で、太ももの外のすじと後ろの腱の間", "ひざの外側に出る硬い骨を先に見ます。その後ろ上にある、外側の帯状のすじと太ももの後ろの腱の間です。陽陵泉はひざより下の腓骨頭の前下方です。"],
   ]),
 };

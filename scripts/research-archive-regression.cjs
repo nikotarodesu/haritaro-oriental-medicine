@@ -67,8 +67,33 @@ async function run() {
     assert.equal(full.split('](' + data.url + ')').length, 2, 'Each article is indexed once');
     assert.equal(short.includes('](' + data.url + ')'), position < 3);
     assert(full.includes(article.summary) && full.includes(data.citation.url));
+    const estimates = (article.metaFigure ?? article.doseFigure)?.estimates;
+    if (estimates) {
+      const plots = html.match(/viewBox="0 0 300 49"/g) ?? [];
+      assert.equal(plots.length, estimates.length, path + ' interval plots');
+      for (const estimate of estimates) assert(html.includes(estimate.interval), path);
+    } else {
+      assert(html.includes('rf-diagram'), path + ' study flow');
+    }
     rendered.set(article.pmid, html);
   }
+  const { timelineLabelRanges } = load('src/components/research/TimelineFigure');
+  const breastPainTimeline = articles.find(article => article.slug === 'cyclical-mastalgia-acupuncture').timelineFigure;
+  assert.deepEqual(Array.from(breastPainTimeline.points, point => point.pct), [0, 33, 100]);
+  for (const points of [breastPainTimeline.points, [{ pct: 0 }, { pct: 15 }, { pct: 45 }, { pct: 100 }]]) {
+    const ranges = timelineLabelRanges(points);
+    for (const [index, range] of ranges.entries()) {
+      const pct = points[index].pct;
+      assert(range.start >= 0 && range.end <= 100 && range.end > range.start);
+      assert(index === 0 || range.start >= ranges[index - 1].end);
+      assert.equal(range.align === 'left' ? range.start : range.align === 'right' ? range.end : (range.start + range.end) / 2, pct);
+    }
+  }
+  const breastPain = rendered.get('43224328');
+  assert.match(breastPain, /left:33%/);
+  assert.match(breastPain, /width:33%;margin-left:0%;text-align:center/);
+  assert.match(breastPain, /12週.*治療終了・主な測定/);
+  assert.match(breastPain, /class="sr-only"/);
   const cancerPain = rendered.get('43217484');
   assert.match(cancerPain, /抄録と本文の表・図を照合/);
   assert.match(cancerPain, /抄録では標準化平均差とも表記/);
@@ -77,6 +102,12 @@ async function run() {
   assert.match(insomnia, /20回.*週5回.*29分/);
   assert.match(insomnia, /95%信頼区間/);
   assert.doesNotMatch(insomnia, /回数の上限の目安|dr-curve/);
+  const autonomicInsomnia = rendered.get('43240722');
+  assert.match(autonomicInsomnia, /11試験・762人/);
+  assert.match(autonomicInsomnia, /LF\/HF比だけで交感・副交感神経のバランスや自律神経全体の改善を断定できません/);
+  assert.match(autonomicInsomnia, /総有効率.*治癒率ではありません/);
+  assert.match(autonomicInsomnia, /長期効果、有害事象の収集方法は抄録から確認できません/);
+  assert.match(autonomicInsomnia, /10\.1152\/ajpheart\.00041\.2026/);
   const pilot = rendered.get('43159559');
   assert.match(pilot, /p=0\.002/);
   assert.match(pilot, /p=0\.201/);

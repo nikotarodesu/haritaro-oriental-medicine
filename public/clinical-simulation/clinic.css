@@ -181,7 +181,9 @@ button, a, summary { -webkit-tap-highlight-color: transparent; }
 .consultation-footer div:last-child button { background: var(--action); color: white; padding-inline: .4rem; }
 .consultation-footer div:last-child button:disabled { color: var(--dim); background: var(--surface-alt); opacity: 1; font-size: .94rem; }
 .next-glow { animation: none; box-shadow: none; }
-.leave-prompt { position: fixed; inset: 0; z-index: 90; display: grid; place-items: center; background: #081819a1; padding: 1rem; }
+.game-modal.leave-prompt { position: fixed; inset: 0; background: transparent; padding: 1rem; }
+.game-modal.leave-prompt[open] { display: grid; justify-items: center; align-items: safe center; }
+.game-modal.leave-prompt::backdrop { background: #081819a1; }
 .leave-prompt > div { max-width: 24rem; padding: 1.4rem; border-radius: 12px; background: var(--surface); }
 .leave-prompt h2 { font-weight: 700; font-size: 1.2rem; }
 .leave-prompt p { margin: 1rem 0; }

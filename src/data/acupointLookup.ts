@@ -1972,14 +1972,14 @@ export const ACUPOINT_LOOKUP = [
     "name": "風市",
     "code": "GB31",
     "meridianShort": "胆経",
-    "locationSimple": "直立して腕を下げたときの中指先の高さで、太ももの外側のすじの後ろ。"
+    "locationSimple": "直立して腕を下げたときの中指先の高さで、太ももの外側の帯状のすじ（腸脛靱帯）の後ろのくぼみ。"
   },
   {
     "id": "gb32",
     "name": "中涜",
     "code": "GB32",
     "meridianShort": "胆経",
-    "locationSimple": "ひざ裏のしわより7寸上で、太ももの外を通る帯状のすじの後ろ。寸は体の区間を等分した位置の目安です。"
+    "locationSimple": "ひざ裏のしわより骨度法で7寸上で、太ももの外を通る帯状のすじの後ろ。寸は体の区間を等分した位置の目安です。"
   },
   {
     "id": "gb33",
@@ -2168,14 +2168,14 @@ export const ACUPOINT_LOOKUP = [
     "name": "長強",
     "code": "GV1",
     "meridianShort": "督脈",
-    "locationSimple": "尾骨の先端と肛門との間の中点。"
+    "locationSimple": "尾骨先端より下で、尾骨の先端と肛門を結ぶ線の中点。"
   },
   {
     "id": "gv2",
     "name": "腰兪",
     "code": "GV2",
     "meridianShort": "督脈",
-    "locationSimple": "腰の下にある仙骨の下部の開きの位置で、背中の中央線上。"
+    "locationSimple": "仙骨の下部、臀裂のすぐ上にある仙骨裂孔で、背中の中央線上。"
   },
   {
     "id": "gv3",
@@ -2287,49 +2287,49 @@ export const ACUPOINT_LOOKUP = [
     "name": "強間",
     "code": "GV18",
     "meridianShort": "督脈",
-    "locationSimple": "後ろの生え際から頭頂側へ4寸の中央線上。寸は体の区間を等分した位置の目安です。"
+    "locationSimple": "後ろの生え際から頭頂側へ4寸（骨度法）の中央線上。寸は体の区間を等分した位置の目安です。"
   },
   {
     "id": "gv19",
     "name": "後頂",
     "code": "GV19",
     "meridianShort": "督脈",
-    "locationSimple": "後ろの生え際から頭頂側へ5.5寸の中央線上。寸は体の区間を等分した位置の目安です。"
+    "locationSimple": "後ろの生え際から頭頂側へ5.5寸（骨度法）の中央線上。寸は体の区間を等分した位置の目安です。"
   },
   {
     "id": "hyakue",
     "name": "百会",
     "code": "GV20",
     "meridianShort": "督脈",
-    "locationSimple": "前の生え際の中央から5寸、頭頂の中央線上。寸は体の区間を等分した位置の目安です。"
+    "locationSimple": "前の生え際の中央から頭頂側へ5寸（骨度法）、頭の中央線上。寸は体の区間を等分した位置の目安です。"
   },
   {
     "id": "gv21",
     "name": "前頂",
     "code": "GV21",
     "meridianShort": "督脈",
-    "locationSimple": "前の生え際から頭頂側へ3.5寸の中央線上。寸は体の区間を等分した位置の目安です。"
+    "locationSimple": "前の生え際の中央から頭頂側へ3.5寸（骨度法）、頭の中央線上。寸は体の区間を等分した位置の目安です。"
   },
   {
     "id": "gv22",
     "name": "顖会",
     "code": "GV22",
     "meridianShort": "督脈",
-    "locationSimple": "前の生え際から頭頂側へ2寸の中央線上。寸は体の区間を等分した位置の目安です。"
+    "locationSimple": "前の生え際の中央から頭頂側へ2寸（骨度法）、頭の中央線上。寸は体の区間を等分した位置の目安です。"
   },
   {
     "id": "gv23",
     "name": "上星",
     "code": "GV23",
     "meridianShort": "督脈",
-    "locationSimple": "前の生え際から頭頂側へ1寸の中央線上。寸は体の区間を等分した位置の目安です。"
+    "locationSimple": "前の生え際の中央から頭頂側へ1寸（骨度法）、頭の中央線上。寸は体の区間を等分した位置の目安です。"
   },
   {
     "id": "gv24",
     "name": "神庭",
     "code": "GV24",
     "meridianShort": "督脈",
-    "locationSimple": "前の生え際の中央から頭皮へ0.5寸入ったところ。寸は体の区間を等分した位置の目安です。"
+    "locationSimple": "前の生え際の中央から頭頂側へ0.5寸（骨度法）、頭の中央線上。寸は体の区間を等分した位置の目安です。"
   },
   {
     "id": "gv25",
@@ -2350,7 +2350,7 @@ export const ACUPOINT_LOOKUP = [
     "name": "兌端",
     "code": "GV27",
     "meridianShort": "督脈",
-    "locationSimple": "上唇の中央の小さなふくらみの上縁。"
+    "locationSimple": "上唇の中央の小さなふくらみの上縁の中点。"
   },
   {
     "id": "gv28",

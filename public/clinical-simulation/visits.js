@@ -86,7 +86,9 @@ function clinicNote(person, visit) {
 const original = key => profiles.find(item => item.id === key);
 export const patientName = row => people[row.patientId ?? days[row.day - 1]?.patientId]?.name ?? original(row.caseId)?.name;
 export const chief = row => row.complaint ?? original(row.caseId)?.chiefComplaint;
-export const resultLabel = row => ({ interrupted: "中断", gaveup: "見送り" })[row.result] ?? row.score + "点";
+export const resultLabel = row => row.safetyDecision === "refer" ? "安全対応（救急優先）"
+  : row.safetyDecision === "reassess" ? "安全対応（本人の希望）"
+  : ({ interrupted: "中断", gaveup: "見送り" })[row.result] ?? row.score + "点";
 
 export function compareVisit(prior, focus, person) {
   if (!prior) return null;
@@ -94,24 +96,33 @@ export function compareVisit(prior, focus, person) {
   const concern = was ? lessons[was.split("+")[0]]?.subject ?? themes[was[0]]?.[Number(was[1])]?.[0] : "前の訴え";
   const family = key => original(caseIds[key[0]])?.correctPattern ?? key.split("+")[0];
   const shift = (was ? family(was) : original(prior.caseId)?.correctPattern) !== family(focus);
-  const settled = prior.result === "cleared";
   const casual = person?.sex === "male" && person.id !== "iwa";
-  const line = casual ? (
-    prior.result === "interrupted" ? "前にうまく話せなかったこと、もう一度いいかい。"
-    : prior.result === "gaveup" ? "話しそびれたことを、書いてきたよ。"
-    : !settled ? "前に話した「" + concern + "」もまだ気になるよ。"
-    : shift ? "前のことは少し落ち着いてきた。今日は別のことなんだ。"
-    : prior.listened ? "一緒に話してから、楽な日もあることに気づいてね。"
-    : "前のこと、日によって違いがあるんだ。"
-  ) : prior.result === "interrupted" ? "前はうまく話せなかったので、今日はもう一度聞いてほしくて。"
-    : prior.result === "gaveup" ? "前に話しきれなかったことをメモしてきました。"
-    : !settled ? "前に話した「" + concern + "」もまだ気になります。"
-    : shift && prior.listened ? "前に一緒に振り返ったことは、少し落ち着いてきました。"
-    : shift ? "前と少し違うことが気になってきたんです。"
-    : prior.listened ? "あれから記録を続けてみたら、楽な日もあると分かりました。"
-    : "前のこと、日によって違いがあるみたいです。";
+  // A game score or a successful interview is not a patient symptom outcome.
+  // A legacy record without an explicit reaction remains unassessed.
+  const reaction = prior.clinicalOutcome;
+  let line;
+  if (prior.safetyDecision === "refer") {
+    line = casual ? "前回は施術せず、急な症状への対応を優先してもらったね。その後のことを話すよ。" : "前回は施術をせず、急な症状への対応が先でした。その後のことをお話しします。";
+  } else if (prior.safetyDecision === "reassess") {
+    line = casual ? "前回はわしの希望で施術を見送ってもらったね。今日は改めて話すよ。" : "前回は私の希望で施術を見送りました。今日は改めてお話しします。";
+  } else if (reaction === "discomfort") {
+    line = casual ? "前回の施術のあと、気になる違和感があったんだ。" : "前回の施術のあと、違和感が気になりました。";
+  } else if (reaction === "unchanged") {
+    line = casual ? "前に話した「" + concern + "」は、まだ変化を感じないよ。" : "前に話した「" + concern + "」は、まだ変化を感じません。";
+  } else if (reaction === "deferred") {
+    line = casual ? "前回は施術を見送ったから、その後の様子を話すよ。" : "前回は施術を見送ったので、その後の様子をお話しします。";
+  } else if (reaction === "improved") {
+    line = casual ? "前回は少し楽になったよ。その後のことも話すよ。" : "前回は少し楽に感じました。その後のこともお話しします。";
+  } else if (prior.result === "interrupted") {
+    line = casual ? "前にうまく話せなかったこと、もう一度いいかい。" : "前はうまく話せなかったので、今日はもう一度聞いてほしくて。";
+  } else if (prior.result === "gaveup") {
+    line = casual ? "話しそびれたことを、書いてきたよ。" : "前に話しきれなかったことをメモしてきました。";
+  } else {
+    line = casual ? "前のこと、その後の様子も伝えておくよ。" : "前に話したことが、その後どうだったかお話しします。";
+  }
+  if (shift) line += casual ? "今日は別のことも気になってね。" : "今日は別のことも気になっています。";
   return { concern, line, shift, bonus: followupBonus(prior),
-    status: !settled ? "前回の続き" : shift ? "別の訴え" : "経過を確認" };
+    status: prior.safetyDecision ? "安全対応後の確認" : shift ? "別の訴え" : "経過を確認" };
 }
 
 // A symptom the player chose to track can resurface several visits later.
@@ -206,6 +217,8 @@ export function visitCase(visit, story, event = null, prior = priorVisit(story, 
     day: prior.day, caseId: prior.caseId, focus: prior.focus, listened: prior.listened,
     pattern: prior.pattern, complaint: chief(prior), result: prior.result,
     score: prior.score, selected: prior.selected, evidence: prior.evidence, tracking: prior.tracking,
+    clinicalOutcome: prior.clinicalOutcome, clinicalAction: prior.clinicalAction, clinicalAdjustment: prior.clinicalAdjustment,
+    safetyDecision: prior.safetyDecision, monthlySafetyCredit: prior.monthlySafetyCredit,
   };
   const comparison = compareVisit(prior, focus, person);
   const [subject, complaint, question, answer] = base.theme ?? themes[focus[0]][Number(focus[1])];
@@ -235,9 +248,17 @@ export function visitCase(visit, story, event = null, prior = priorVisit(story, 
   const secondary = lessons[base.companion]?.other;
   const course = opening + (opening && secondary ? "" : detail) +
     (secondary ? (notes?.topic === secondary[0] ? "" : "それと、") + secondary[1] : "");
+  // A conversation about everyday life or a previous visit is important,
+  // but cannot support a current pattern without a stated current symptom.
+  // A compound encounter appends a real scripted secondary complaint above;
+  // only that specific answer can supply decisive evidence for the background.
+  const courseIsDecisive = typeof secondary?.[1] === "string" && !!secondary[1].trim();
   const background = {
     id: "course", label: isReturn ? "前回からの変化" : "最近の出来事",
-    relevance: "key", answer: "「" + course + "」", keyword: subject, supports: [base.companion ?? base.correctPattern],
+    relevance: courseIsDecisive ? "key" : "low", answer: "「" + course + "」",
+    keyword: courseIsDecisive ? subject : undefined,
+    supports: courseIsDecisive ? [base.companion] : [],
+    ...(!courseIsDecisive && mission.id === "listen" ? {freeContext:true} : {}),
     press: { answer: "「" + (base.notes?.[0] ?? complaint) + "」", relevance: "useful", supports: [base.correctPattern] },
   };
   const questions = base.questions.map(q => {
@@ -271,7 +292,7 @@ export function visitCase(visit, story, event = null, prior = priorVisit(story, 
   });
   // At least three distinct questions + two chart entries remain available
   // even without skill unlocks. A shortage never blocks ordinary days.
-  const decisiveIds = [background.id, ...questions.filter(q => q.relevance === "key").map(q => q.id),
+  const decisiveIds = [...(courseIsDecisive ? [background.id] : []), ...questions.filter(q => q.relevance === "key").map(q => q.id),
     ...exams.filter(e => e.relevance === "key").map(e => e.id)];
   const hiddenIds = [question, ...base.hiddenIds.filter(id => id !== question && id !== "tq3").slice(0, 2)];
   const preserve = day === 5;
@@ -313,9 +334,11 @@ export function replayFor(row, story) {
 
 export function summaryFor(story) {
   const rows = story.outcomes.filter(row => row.day <= finalDay);
-  const successes = rows.filter(row => row.result === "cleared");
-  return { completed: rows.length, cleared: successes.length,
+  const safety = rows.filter(row => ["refer", "reassess"].includes(row.safetyDecision));
+  const assessed = rows.filter(row => !["refer", "reassess"].includes(row.safetyDecision));
+  const successes = assessed.filter(row => row.result === "cleared");
+  return { completed: rows.length, cleared: successes.length, assessed: assessed.length, safety: safety.length,
     patients: new Set(rows.map(row => patientName(row))).size,
-    average: rows.length ? Math.round(rows.reduce((sum, row) => sum +
-      (row.result === "interrupted" || row.result === "gaveup" ? 0 : row.score), 0) / rows.length) : 0 };
+    average: assessed.length ? Math.round(assessed.reduce((sum, row) => sum +
+      (row.result === "interrupted" || row.result === "gaveup" ? 0 : row.score), 0) / assessed.length) : 0 };
 }

@@ -6,7 +6,7 @@ export const TONGUE_ARTICLE: Article = {
   subtitle: "伝統的な分類と、口腔の医学的評価を分けて学ぶ",
   category: "論文・文献抄読",
   publishedAt: "2026-03-11",
-  updatedAt: "2026-11-23",
+  updatedAt: "2026-12-30",
   readTime: "5分",
   summary: "同じ舌の写真を見ても、舌苔の色と舌そのものの色では、評価の一致度が異なりました。写真の研究を読みながら、舌の観察条件をどう残すかと、口の乾燥や白い斑点で受診を考える目安を確認します。",
   tags: ["舌診", "望診", "口腔乾燥", "舌苔", "観察", "出典確認"],
@@ -23,7 +23,7 @@ export const TONGUE_ARTICLE: Article = {
       source: "JMIR mHealth and uHealth", year: 2020, doi: "10.2196/16018",
       url: "https://mhealth.jmir.org/2020/7/e16018/",
       studyDesign: "舌の画像を使った評価の一致度の研究",
-      bibliographyStatus: "matched", claimsStatus: "source-checked", sourceCheckedAt: "2026-11-23",
+      bibliographyStatus: "matched", claimsStatus: "source-checked", sourceCheckedAt: "2026-12-24",
       note: "本文の写真の選び方、結果の表3・4を確認。指標は同じ人・異なる人の評価がどれだけ一致したかを示します。"
     },
     { id: "nidcr-dry-mouth", type: "guideline", title: "Dry Mouth（口腔乾燥の公的な患者向け情報）", source: "米国国立歯科・頭蓋顔面研究所（NIDCR）", url: "https://www.nidcr.nih.gov/health-info/dry-mouth", note: "Overview・Causes・Symptoms・Diagnosisを2026年10月2日に確認。伝統的な証の診断精度を検証した研究ではありません。" },
@@ -61,7 +61,7 @@ NHSは、舌の痛みが消えない・悪化する場合や、舌に白い斑�
 
 ## 4. 写真・デジタル解析をどう読むか
 
-Wangらは、撮り方をそろえたスマートフォンの写真から24枚を選び、舌の色や苔の評価がどのくらい一致するかを調べました。評価者同士の一致を表す指標（GwetのAC2）は、舌苔の色で0.49、苔の性状で0.55、舌そのものの色で0.34でした。同じ評価者が別の日に同じ写真を見ても、舌そのものの色や、苔の湿り気が多く見えるかでは一致が低い結果でした。[^wang-tongue-image-agreement-2020]
+Wangらは、撮り方をそろえたスマートフォンの写真から24枚を選び、舌の色や苔の評価がどのくらい一致するかを調べました。評価者同士の一致を表す指標（GwetのAC2）は、舌苔の色で0.49、苔の性状で0.55、舌そのものの色と形などの特徴ではいずれも0.34でした。一方、同じ評価者が24時間以上あけて同じ写真を見る比較では、別の指標（Cohenのκ）で、舌そのものの色は0.22、舌面の水分が多く見える滑苔は0.10と、どちらも一致が低い結果でした。[^wang-tongue-image-agreement-2020]
 
 調べたのは見え方の分類がどれくらいそろうかです。病気の判定と比べた結果ではなく、0.49を「病気を49％当てた」とは読めません。実習では、照明、撮影時刻、直前の飲食を記録し、写真に写った違いと、条件の違いを先に確認します。見立てが分かれたときの考え方は[同じ症例で弁証を比べる演習](/learn/acupuncture/research/pattern-diagnosis-agreement)で練習できます。
 

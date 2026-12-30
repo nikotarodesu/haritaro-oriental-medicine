@@ -146,12 +146,12 @@ export const POINT_GUIDES: Readonly<Partial<Record<string, PointGuide>>> = {
       {
         "name": "水溝",
         "code": "GV26",
-        "note": "鼻と上唇の間の溝の上3分の1付近の正中"
+        "note": "鼻と上唇の間の溝の正中の中点（別法は上1/3と下2/3の境界）"
       },
       {
         "name": "兌端",
         "code": "GV27",
-        "note": "上唇の赤いふちのすぐ上、正中"
+        "note": "上唇結節の上縁の中点（日本語公式版の訂正に準拠）"
       },
       {
         "name": "迎香",
@@ -189,7 +189,7 @@ export const POINT_GUIDES: Readonly<Partial<Record<string, PointGuide>>> = {
       {
         "name": "日月",
         "code": "GB24",
-        "note": "前胸部の肋骨間で乳頭線（鎖骨の真下からの垂線）付近"
+        "note": "第7肋間、前正中線から横へ骨度法で4寸"
       },
       {
         "name": "陽陵泉",
@@ -541,7 +541,7 @@ export const POINT_GUIDES: Readonly<Partial<Record<string, PointGuide>>> = {
     ]
   },
   "lr9": {
-    "finding": "太ももの内側で、ひざのお皿の上縁（膝蓋骨底）から上へ4寸。縫工筋と薄筋の間です。",
+    "finding": "太ももの内側で、ひざのお皿の上縁（膝蓋骨底）から上へ4寸（骨度法）。縫工筋と薄筋の間で、縫工筋の後方です。",
     "tradition": "東洋医学では「肝は疏泄を主どり、筋をつかさどる」とされ、ストレスで気のめぐりが乱れると内ももや鼠径が張りやすいと考えられてきました。陰包は太ももの要所で、伝統的に情緒の高ぶり、目の充血、月経トラブルとの関連が語られます。",
     "classification": [
       "肝経の走行部に関する疼痛・腫脹・運動制限（経絡の走行部に共通する学習分類）",
@@ -644,7 +644,7 @@ export const POINT_GUIDES: Readonly<Partial<Record<string, PointGuide>>> = {
       {
         "name": "日月",
         "code": "GB24",
-        "note": "第7肋間の鎖骨中線上、前胸部やや下方"
+        "note": "第7肋間、前正中線から横へ骨度法で4寸"
       },
       {
         "name": "京門",
@@ -734,7 +734,7 @@ export const POINT_GUIDES: Readonly<Partial<Record<string, PointGuide>>> = {
       {
         "name": "水溝",
         "code": "GV26",
-        "note": "鼻と上唇のあいだの正中、人中溝のやや上"
+        "note": "鼻と上唇の間の溝の正中の中点（別法は上1/3と下2/3の境界）"
       },
       {
         "name": "承漿",
@@ -884,7 +884,7 @@ export const POINT_GUIDES: Readonly<Partial<Record<string, PointGuide>>> = {
       {
         "name": "水溝",
         "code": "GV26",
-        "note": "鼻と上唇の間の溝の上方1/3付近、正中"
+        "note": "鼻と上唇の間の縦溝の中点、正中。WHOの代替位置は上1/3と下2/3の境目"
       },
       {
         "name": "迎香",

@@ -157,7 +157,7 @@
   font-size: .875rem;
   line-height: 1.7;
   letter-spacing: .05em;
-  white-space: nowrap;
+  white-space: normal;
 }
 .cover-copy > .platform-search { gap: .4rem; max-width: none; margin-block: .45rem .65rem; }
 .cover .platform-search label { font-size: .875rem; font-weight: 500; color: var(--text-secondary); }
@@ -183,14 +183,21 @@
 .cover-direct { display: flex; gap: .15rem 1.5rem; flex-wrap: wrap; margin-top: .35rem; }
 .cover-direct .cover-row { gap: .6rem; font-size: .9375rem; border: 0; }
 .cover-examples {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 0 clamp(.875rem, 4vw, 1.4rem);
-  color: var(--text-secondary);
+  display: grid;
+  color: var(--accent-readable);
   border-top: 1px solid var(--border-washi);
 }
-.cover-examples a { display: inline-flex; align-items: center; min-height: 2.75rem; font-size: .875rem; }
+.cover-examples a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: .5rem;
+  min-height: 2.75rem;
+  padding-block: .3rem;
+  font-size: .9375rem;
+  font-weight: 600;
+}
+.cover-examples a > svg { flex: none; color: var(--cover-rust); }
 .cover-row:hover, .cover-examples a:hover, .cover-portrait:hover .cover-point-link,
 .platform-series-action:hover .platform-series-label { text-decoration: underline; text-underline-offset: .27em; }
 .cover .cover-copy .reading-start {
@@ -212,7 +219,8 @@
 }
 .cover-game-link {
   display: grid;
-  grid-template-columns: clamp(64px, 25vw, 104px) minmax(0, 1fr) auto;
+  grid-template-columns: minmax(0, 1fr) clamp(60px, 20vw, 90px) auto;
+  grid-template-areas: "copy art arrow";
   align-items: center;
   gap: .7rem;
   padding: .65rem;
@@ -225,19 +233,19 @@
   text-underline-offset: .25em;
 }
 .cover-game-link img {
+  grid-area: art;
   display: block;
   width: 100%;
   height: auto;
   border-radius: var(--radius-tag);
 }
-.cover-game-copy { display: grid; gap: .2rem; min-width: 0; }
+.cover-game-copy { grid-area: copy; display: grid; gap: .2rem; min-width: 0; }
 .cover-game-copy strong { font: 650 clamp(1rem, 2.3vw, 1.6rem)/1.45 var(--font-serif); }
 .cover-game-copy > span { font-size: .8125rem; line-height: 1.5; color: var(--text-secondary); }
-.cover-game-link > svg { color: var(--cover-rust); }
+.cover-game-link > svg { grid-area: arrow; color: var(--cover-rust); }
 @media (min-width: 48rem) {
   .cover-game { margin-inline-start: var(--cover-pad); max-width: 28rem; padding-block: 1.75rem 2rem; }
-  .cover-game-link { grid-template-columns: minmax(0, 1fr) auto; gap: .85rem; padding: .95rem; }
-  .cover-game-link img { grid-column: 1 / -1; }
+  .cover-game-link { grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "art art" "copy arrow"; gap: .85rem; padding: .95rem; }
   .cover-game-copy > span { font-size: .875rem; }
 }
 
@@ -320,7 +328,6 @@
   .cover-modes svg { display: none; }
   .cover-direct { justify-content: space-between; column-gap: .4rem; }
   .cover-direct .cover-row { font-size: .875rem; gap: .2rem; }
-  .cover-examples { column-gap: .7rem; }
 }
 @media (min-width: 48rem) {
   .cover { grid-template-columns: repeat(2, minmax(0, 1fr)); }

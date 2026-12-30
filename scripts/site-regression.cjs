@@ -25,12 +25,20 @@ const { CURRICULUM_QUIZZES } = load('src/data/curriculumQuizzes');
 const { PROGRESSIVE_CASES } = load('src/data/progressiveCases');
 const lectureIds=new Set(CURRICULUM_DATA.flatMap(chapter=>chapter.lectures).map(lecture=>lecture.id));
 const fourCommandReview = 'four-command-points-review';
+// Actual editorial revisions, not the deployment date of the entire site.
+const revisedArticles = {
+  'east-west-integrative-gerd-gastric': '2026-12-24',
+  'science-of-qi-blood-fluid': '2026-12-30',
+  'science-of-pulse-diagnosis': '2026-12-30',
+  'science-of-abdominal-diagnosis': '2026-12-30',
+  'science-of-tongue-diagnosis': '2026-12-30',
+};
 for(const article of ARTICLES) {
  const guide=ARTICLE_LEARNING_GUIDES[article.id]; assert(guide,article.id);
  assert(lectureIds.has(guide.lectureId),article.id+' lecture'); assert(CURRICULUM_QUIZZES[guide.lectureId],article.id+' quiz');
  assert(PROGRESSIVE_CASES.some(c=>c.id===guide.caseId),article.id+' case');
  assert.equal(article.summary,guide.summary);
- assert.equal(article.updatedAt, article.id === 'east-west-integrative-gerd-gastric' ? '2026-12-24' : '2026-12-02', article.id);
+ assert.equal(article.updatedAt, revisedArticles[article.id] ?? '2026-12-02', article.id);
 }
 const { GLOSSARY_TERMS } = load('src/data/glossaryData');
 const terms=Object.values(GLOSSARY_TERMS); assert.equal(new Set(terms.map(term=>term.term)).size,terms.length);

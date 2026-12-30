@@ -285,6 +285,23 @@ for (const code of ['gb27', 'gb28']) {
   assert.equal(expandedPoints[code].view, 'abdomen', code + ' must show direction relative to the midline');
   assert(expandedPoints[code].landmarks.includes('anteriorIliac'), code);
 }
+// WHO p.185: preserve both location relationships in the same schematic.
+const { lowerAbdomenLandmarks } = load('src/data/tsubo/atlas/expanded/trunk');
+const [asisX, asisY] = lowerAbdomenLandmarks.asis;
+const wushu = expandedPoints.gb27, weidao = expandedPoints.gb28;
+assert.equal(wushu.y, expandedPoints.cv4.y, 'GB27 level with CV4');
+assert(wushu.x < asisX, 'GB27 medial to ASIS');
+assert(weidao.x < wushu.x && weidao.y > wushu.y, 'GB28 inferomedial to GB27');
+assert(weidao.x < asisX && weidao.y > asisY, 'GB28 inferomedial to ASIS');
+const halfCun = (expandedPoints.cv3.y - expandedPoints.cv4.y) / 2;
+for (const [x, y] of [lowerAbdomenLandmarks.asis, [wushu.x, wushu.y]]) {
+  assert(Math.abs(Math.hypot(weidao.x - x, weidao.y - y) - halfCun) < 1,
+    'GB28 half B-cun schematic span from both landmarks');
+}
+assert(expandedViews.abdomen.features.anteriorIliac.path.includes(` ${asisX} ${asisY}L`));
+const weidaoMeasurement = measuredCloseUp('gb28').measurements[0];
+assert.deepEqual(Array.from(weidaoMeasurement.origin), Array.from(lowerAbdomenLandmarks.asis));
+assert.deepEqual(Array.from(weidaoMeasurement.destination), [weidao.x, weidao.y]);
 // Sample the visible rib paths so a marker cannot pass a coordinate check while touching a rib.
 function assertIntercostalMarkers(view, feature, pathsPerRib, firstRibNumber, cases) {
   const ribPaths = [...expandedViews[view].features[feature].path.matchAll(/M(\d+(?:\.\d+)?) (\d+(?:\.\d+)?)Q(\d+(?:\.\d+)?) (\d+(?:\.\d+)?) (\d+(?:\.\d+)?) (\d+(?:\.\d+)?)/g)]

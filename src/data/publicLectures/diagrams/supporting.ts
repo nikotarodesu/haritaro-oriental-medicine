@@ -12,9 +12,9 @@ export const supportingLectureDiagrams: Readonly<Partial<Record<string, readonly
       title: "四つの対を、順番に当ててみる",
       layout: "flow",
       items: [
-        ["表裏", "不調が体の表と内のどちらに関わる話かを置く。"],
-        ["寒熱", "冷えと熱のどちらの特徴があるかを置く。"],
-        ["虚実", "働きの不足と、過剰や滞りのどちらが強いかを置く。"],
+        ["表裏", "病位の手がかりを整理する。"],
+        ["寒熱", "寒・熱の特徴を整理し、混在や不明も残す。"],
+        ["虚実", "正気の不足と邪気の強さの関係を整理し、併存や不明も残す。"],
         ["陰陽", "ここまでの特徴をまとめて捉える。"],
       ],
       note: "分からない項目には「まだ情報がない」と書き、次に聞くことを考えます。",
@@ -40,7 +40,7 @@ export const supportingLectureDiagrams: Readonly<Partial<Record<string, readonly
       illustration: "meridian-branch",
       layout: "compare",
       items: [
-        ["経脈", "主な道筋。太い線で描かれ、経穴の多くはこの上に並びます。"],
+        ["経脈", "主な道筋。この図では太い線で描きます。十四経脈の経穴と奇穴は別の分類です。"],
         ["絡脈", "本筋から分かれる道筋。細い線や短い枝で描かれます。"],
       ],
       note: "図を開いたら、凡例で線の太さや種類が何を表すかを先に確かめます。",
@@ -50,28 +50,28 @@ export const supportingLectureDiagrams: Readonly<Partial<Record<string, readonly
     {
       anchor: "pathomechanism-two-columns",
       afterSection: 4,
-      title: "一人の記録を、正気と邪気の二列に分ける",
+      title: "一人の記録を、体調・生活と外的な条件の二列に分ける",
       layout: "matrix",
-      columns: ["左の列（体の側）", "右の列（外から）"],
+      columns: ["左の列（体調・生活）", "右の列（外的な条件）"],
       rows: [
         { label: "書くこと", cells: ["睡眠、食事、その日の体調", "天気、気温、人混みや残業"] },
         { label: "記録の例", cells: ["睡眠5時間、朝食なし", "雨、気温12度、残業2時間"] },
       ],
-      note: "古典の正気は左の列、邪気は右の列に対応させて読めます。二列に分けると、どちらの列の情報が足りないかが見えます。",
+      note: "二列は聞き取りを整理するためのものです。古典の正気と邪気に一対一で対応するわけではありません。",
     },
   ],
   "lecture-pathomechanism-7": [
     {
       anchor: "pathomechanism-stage-clues",
       afterSection: 3,
-      title: "六経と衛気営血は、段の数と手がかりが違う",
+      title: "六経と衛気営血は、異なる分類体系",
       layout: "matrix",
       columns: ["六経", "衛気営血"],
       rows: [
-        { label: "段の数", cells: ["六つ", "四つ"] },
-        { label: "手がかりの例", cells: ["寒さや熱の出方を見る", "意識や出血の様子まで含める"] },
+        { label: "分類", cells: ["太陽・陽明・少陽・太陰・少陰・厥陰", "衛分・気分・営分・血分"] },
+        { label: "学習範囲", cells: ["発熱性の病以外にも用いる体系", "流行性の発熱性疾患の経過を扱う体系"] },
       ],
-      note: "段の名前を覚えるための図ではありません。資料がどちらの分類を使っているかで、同じ経過でも置かれる段が変わります。",
+      note: "同じ経過を一対一に対応させたり、全員が順に進む段階とみなしたりしません。感染症の診断・重症度判定とは別です。",
     },
   ],
   "lecture-qiblood-1": [
@@ -88,7 +88,7 @@ export const supportingLectureDiagrams: Readonly<Partial<Record<string, readonly
         { label: "固摂", cells: ["汗が出すぎないように保たれる"] },
         { label: "気化", cells: ["汗のもとになる水分が変わって外へ出る"] },
       ],
-      note: "一つの場面でも、どの働きに注目するかで言葉が変わります。",
+      note: "伝統用語の比較例です。実際の発汗の生理機構を示す図ではありません。",
     },
   ],
   "lecture-intro-1": [

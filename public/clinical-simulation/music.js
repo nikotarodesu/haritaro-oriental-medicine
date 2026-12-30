@@ -11,9 +11,11 @@ export function saveMusic(enabled) {
 export function MusicSwitch({ music, muted, onToggleMusic }) {
   return jsx("button", {
     type: "button", className: "music-switch", onClick: onToggleMusic,
-    "aria-label": "BGMのオン・オフ", "aria-pressed": music && !muted,
-    title: muted ? "全体の音をオンにしてBGMを再生" : "BGMのオン・オフ",
-    children: [jsx("span", { "aria-hidden": true, children: music && !muted ? "♫" : "♪" }), "BGM"],
+    "aria-label": muted ? "ゲーム音全体をオンにしてBGMを再生" : "BGMのオン・オフ",
+    "aria-pressed": muted ? undefined : music,
+    "data-master-muted": muted ? "true" : undefined,
+    title: muted ? "ゲーム音全体をオンにしてBGMを再生" : "BGMのオン・オフ",
+    children: [jsx("span", { "aria-hidden": true, children: music && !muted ? "♫" : "♪" }), muted ? "音+BGM" : "BGM"],
   });
 }
 

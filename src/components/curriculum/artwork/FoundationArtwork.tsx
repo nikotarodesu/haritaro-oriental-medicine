@@ -115,13 +115,13 @@ export const FOUNDATION_CONCEPT_ART: Readonly<Record<string, WordlessArtDefiniti
     artwork: <><path d="m239 76-113 122h228Z" fill={accent} fillOpacity=".035" stroke={accent} strokeOpacity=".3" strokeWidth="1.8" strokeDasharray="5 7" /><Disk x={240} y={69} r={50}><Glyph name="thought" x={209} y={37} color={gold} /></Disk><Disk x={121} y={201} r={50}><Vessel x={95} y={171} scale={.7} color={water} /></Disk><Disk x={359} y={201} r={50}><Wind x={329} y={188} scale={.85} /></Disk></>,
   },
   "lecture-lifedynamics-3": {
-    afterHeading: "第3節：宗気（そうき）の形成 ― 拍動と呼吸のエンジン", variant: "foundation-food-and-breath",
+    afterHeading: "第3節：宗気（そうき）の生成と働き", variant: "foundation-food-and-breath",
     title: "飲食と呼吸に由来するものを関連づける",
     description: "穂で表した飲食と風で表した呼吸の二つの入口が、一つの輪へ集まる。宗気を説明する伝統的な形成モデルの比喩で、胸部の解剖や代謝経路ではない。",
     artwork: <><Disk x={115} y={72} r={45}><Glyph name="grain" x={84} y={41} scale={.98} color={gold} /></Disk><Disk x={115} y={208} r={45}><Wind x={85} y={195} scale={.85} color={water} /></Disk><Arrow d="M167 72c59 0 62 59 111 64" x={278} y={136} angle={8} color={gold} /><Arrow d="M167 208c59 0 62-59 111-64" x={278} y={144} angle={-8} color={water} /><circle cx="350" cy="140" r="63" fill={accent} fillOpacity=".06" stroke={accent} strokeWidth="2" /><path d="M316 140c0-25 35-38 35-12s35 13 35-12M316 140c0 25 35 38 35 12s35-13 35 12" fill="none" stroke={accent} strokeWidth="2.4" strokeLinecap="round" /></>,
   },
   "lecture-lifedynamics-4": {
-    afterHeading: "第3節：営衛協調 ― 「如環無端」の二重循環ループ", variant: "foundation-inner-nourish-outer-guard",
+    afterHeading: "第3節：営衛協調 ― 「如環無端」と役割の比較", variant: "foundation-inner-nourish-outer-guard",
     title: "内を養う役割と外を守る役割を重ねて考える",
     description: "葉を内側の輪に、盾を外側の輪に置き、二つの輪が続く形で描く。営気・衛気の役割を内外の比喩で示し、体内の実際の経路や免疫の測定結果は示さない。",
     artwork: <><ellipse cx="240" cy="145" rx="158" ry="99" stroke={accent} strokeWidth="2" fill={accent} fillOpacity=".025" /><ellipse cx="240" cy="145" rx="87" ry="56" stroke={water} strokeWidth="2" fill={water} fillOpacity=".055" /><circle cx="240" cy="145" r="35" fill={surface} /><Glyph name="leaf" x={208} y={113} color={water} /><circle cx="343" cy="71" r="34" fill={surface} /><Glyph name="shield" x={316} y={44} scale={.85} color={accent} /><Arrow x={83} y={145} angle={-90} /><Arrow x={397} y={145} angle={90} /><Arrow x={240} y={89} color={water} /><Arrow x={240} y={201} angle={180} color={water} /></>,
@@ -139,7 +139,7 @@ export const FOUNDATION_CONCEPT_ART: Readonly<Record<string, WordlessArtDefiniti
     artwork: <><rect x="44" y="119" width="392" height="44" rx="22" fill={accent} fillOpacity=".055" /><path d="M45 141h390" stroke={accent} strokeWidth="1" strokeOpacity=".25" strokeDasharray="4 6" /><path d="M45 142c18-29 28 27 47 0s28 20 44-2 23-62 46-76 41 1 49 46 21 85 45 66 22-52 47-30 25 2 41-6 27 9 44 0 22 0 29 0" fill="none" stroke={accent} strokeWidth="3" strokeLinecap="round" /><circle cx="184" cy="63" r="6" fill={gold} /><Arrow d="M55 222h371" x={426} y={222} color={ink} opacity={.35} /></>,
   },
   "lecture-lifedynamics-11": {
-    afterHeading: "第2節：多重サポート構造（冗長性）の神秘", variant: "foundation-shared-role-network",
+    afterHeading: "第2節：津液に関わる複数の役割", variant: "foundation-shared-role-network",
     title: "一つの働きを複数の役割から説明する",
     description: "中央の水滴に、上・左右・下に置いた四つの異なる形をつなぐ。津液を複数の臓腑や三焦と関連づけて学ぶ概念図で、臓器の位置や病気を代わりに補う仕組みではない。",
     artwork: <><path d="M240 53v60M99 140h98M283 140h98M240 171v61" stroke={accent} strokeWidth="2" strokeOpacity=".45" /><path d="M112 108q128-97 256 0M112 173q128 97 256 0" stroke={accent} strokeWidth="1.3" fill="none" strokeOpacity=".2" strokeDasharray="5 7" /><circle cx="240" cy="140" r="44" fill={surface} stroke={water} strokeWidth="2" /><Glyph name="drop" x={212} y={110} scale={.9} color={water} /><circle cx="240" cy="47" r="23" stroke={accent} strokeWidth="2" fill={accent} fillOpacity=".12" /><rect x="64" y="114" width="52" height="52" rx="12" stroke={gold} strokeWidth="2" fill={gold} fillOpacity=".1" /><path d="m390 109 31 31-31 31-31-31Z" stroke={water} strokeWidth="2" fill={water} fillOpacity=".08" /><rect x="213" y="217" width="54" height="24" rx="12" stroke={accent} strokeWidth="2" fill={surface} /></>,
@@ -183,7 +183,7 @@ export const FOUNDATION_CONCEPT_ART: Readonly<Record<string, WordlessArtDefiniti
   "lecture-meridians-2": {
     afterHeading: "十二と十四を区別する", variant: "foundation-twelve-and-two",
     title: "四群の十二経脈と、追加する二つの経脈を区別する",
-    description: "三つずつをまとめた四群の円を大きな囲みに収め、別の囲みに二つの円を置く。十二経脈と任脈・督脈を加えた十四経脈の分類を数える図で、人体上の走行は示していない。",
+    description: "三つずつをまとめた四群の円を大きな囲みに収め、別の囲みに二つの円を置く。十二経脈に任脈・督脈を加えた十四経脈の分類を数える図。この二つは奇経八脈にも含まれる。人体上の走行は示していない。",
     artwork: <><rect x="43" y="41" width="283" height="198" rx="26" fill={accent} fillOpacity=".025" stroke={accent} strokeOpacity=".35" strokeWidth="1.5" />{[79, 146, 213, 280].map((x, group) => <g key={x}><rect x={x - 24} y="65" width="48" height="150" rx="23" fill={group < 2 ? water : gold} fillOpacity=".055" /><g fill={surface} stroke={group < 2 ? water : gold} strokeWidth="2"><circle cx={x} cy="94" r="13" /><circle cx={x} cy="140" r="13" /><circle cx={x} cy="186" r="13" /></g></g>)}<rect x="356" y="65" width="81" height="150" rx="25" fill={surface} stroke={accent} strokeWidth="1.5" /><circle cx="397" cy="108" r="22" fill={accent} fillOpacity=".12" stroke={accent} strokeWidth="2" /><circle cx="397" cy="172" r="22" fill={accent} fillOpacity=".12" stroke={accent} strokeWidth="2" /></>,
   },
   "lecture-meridians-4": {

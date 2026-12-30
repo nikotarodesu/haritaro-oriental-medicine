@@ -114,7 +114,9 @@ async function main() {
   const dryEye = eyeResearch.match(/id="bl1-moderate-severe-dry-eye"[\s\S]*?<\/article>/)?.[0] ?? '';
   assert.match(eyeResearch, /単穴の比較あり/);
   assert.equal(eyeResearch.match(/class="atlas-study-card[^>]+id="([^"]+)"/)?.[1], 'bl1-moderate-severe-dry-eye');
-  assert.match(dryEye, /5\.23 mm.*NRS[\s\S]*?32週時点.*5例/);
+  assert.match(dryEye, /5\.23 mm.*95%信頼区間1\.34〜9\.12.*P＝0\.01.*NRS[\s\S]*?32週.*P＝0\.066.*不整合.*5\/60人（8\.3%）/);
+  assert.match(dryEye, /全120人を解析し、110人が追跡まで完了/);
+  assert.match(dryEye, /通常の眼科診療の代替は確認できません。眼周囲への自己施術を想定した研究ではありません/);
   const breech = renderResearch('bl67').match(/id="bl67-breech"[\s\S]*?<\/article>/)?.[0] ?? '';
   assert.match(breech, /13試験・2,181人.*7試験・1,152人/);
   assert.match(renderResearch('st17'), /研究の掲載状況[\s\S]*?このページでは未掲載です/);

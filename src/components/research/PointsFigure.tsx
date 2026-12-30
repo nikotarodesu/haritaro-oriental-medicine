@@ -39,7 +39,7 @@ export default function PointsFigure({ figure }: { figure: ResearchPointsFigure 
               className="absolute text-xs font-semibold whitespace-nowrap text-ink"
               style={{ left: `${point.xPct}%`, top: `${point.yPct}%`, transform: LABEL_TRANSFORM[point.labelSide] }}
             >
-              {point.name}（{point.codeLabel}）
+              {point.name}<span className={point.codeLabel === "GV20" ? "ml-1" : "block text-muted"}>{point.codeLabel}</span>
             </span>
           </span>
         ))}

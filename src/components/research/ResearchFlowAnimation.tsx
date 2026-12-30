@@ -67,7 +67,7 @@ function layoutLane(group: ResearchFlowGroup, fallbackSchedule: string, top: num
   );
   const boxWidth = Math.min(boxLimit, Math.max(118, contentWidth + 18));
   const pillX = LANE_X + boxWidth + 8;
-  const height = nameLines.length > 1 ? 52 : 38;
+  const height = 30 + nameLines.length * 19;
   return { group, top, height, boxWidth, nameLines, pillX, pillWidth, pillLabel };
 }
 
@@ -117,18 +117,20 @@ export default function ResearchFlowAnimation({ flow }: { flow: ResearchFlow }) 
         <text x="18" y={lanes[0].top + 24} className="rf-num rf-t3">3</text>
         {lanes.map((lane) => {
           const { group, top, height: laneHeight, boxWidth, nameLines, pillX, pillWidth, pillLabel } = lane;
-          const detailY = top + 17 + nameLines.length * 13;
+          const detailY = top + 19 + nameLines.length * 19;
           return (
             <g key={group.name}>
               <rect x={LANE_X} y={top} width={boxWidth} height={laneHeight} rx="6" className="rf-box rf-s3" />
               {nameLines.map((line, lineIndex) => (
-                <text key={lineIndex} x={LANE_X + 10} y={top + 17 + lineIndex * 13} className="rf-lbl-l">{line}</text>
+                <text key={lineIndex} x={LANE_X + 10} y={top + 19 + lineIndex * 19} className="rf-lbl-l">{line}</text>
               ))}
               <text x={LANE_X + 10} y={detailY} className="rf-sub-l">{group.detail}</text>
               <rect x={pillX} y={top + (laneHeight - 20) / 2} width={pillWidth} height="20" rx="10" className="rf-bar" />
               <text x={pillX + pillWidth / 2} y={top + laneHeight / 2 + 4} className="rf-bar-label">{pillLabel}</text>
-              <text x={DONE_X} y={top + laneHeight / 2 - 2} className="rf-done">{group.completed}</text>
-              <text x={DONE_X} y={top + laneHeight / 2 + 11} className="rf-sub-l">{group.completedNote}</text>
+              <text x={DONE_X} y={top + laneHeight / 2 - 5} className="rf-done">{group.completed}</text>
+              <text x={DONE_X} y={top + laneHeight / 2 + 14} className="rf-sub-l"
+                textLength={textWidth(group.completedNote, 11) > 65 ? 65 : undefined}
+                lengthAdjust="spacingAndGlyphs">{group.completedNote}</text>
             </g>
           );
         })}

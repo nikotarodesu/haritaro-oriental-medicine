@@ -78,6 +78,35 @@ assert(!homePractice.includes('href="/cases#case-catalog"'), 'The catalog is not
 assert(home.includes('href="/learn/acupuncture"'), 'The acupuncture guide remains available from home');
 assert(home.indexOf('role="search"') < home.indexOf('href="/symptoms"'));
 assert(home.indexOf('href="/symptoms"') < home.indexOf('class="platform-series-grid"'), 'The general guide follows search and precedes the learning paths');
+for (const mode of [homeFind, homeStudy, homePractice]) {
+  assert.equal((mode.match(/class="reading-start"/g) ?? []).length, 1, 'One primary action per mode');
+  assert.equal((mode.match(/class="cover-examples"/g) ?? []).length, 1, 'One shared secondary action per mode');
+  assert(mode.indexOf('class="reading-start"') < mode.indexOf('class="cover-examples"'), 'Primary precedes secondary');
+}
+const homeGame = home.split('class="cover-game-link"')[1].split('</a>')[0];
+assert(homeGame.indexOf('ゲームで問診を体験') < homeGame.indexOf('<img'), 'Mobile game entry starts with its accessible title, not decorative art');
+const coverCss = fs.readFileSync(path.join(root, 'src/app/platform.css'), 'utf8');
+assert.match(coverCss, /\.cover-tagline\s*\{[^}]*white-space:\s*normal;/,
+  'Short tagline wraps only when needed instead of overflowing narrow or enlarged text');
+const atlasIndexCss = fs.readFileSync(path.join(root, 'src/app/tsubo/atlas-index.module.css'), 'utf8');
+assert.match(atlasIndexCss, /\.header \.intro\s*\{[^}]*white-space:\s*normal;/,
+  'Atlas introduction can reflow at narrow widths and large text');
+
+assert.match(coverCss, /\.cover-examples\s*\{[^}]*color:\s*var\(--accent-readable\)/);
+assert.match(coverCss, /\.cover-examples a\s*\{[^}]*justify-content:\s*space-between;[^}]*min-height:\s*2\.75rem/);
+assert.match(coverCss, /grid-template-areas:\s*"copy art arrow"/);
+assert.match(coverCss, /grid-template-areas:\s*"art art" "copy arrow"/);
+const knownReading = load('src/data/publicLectures/readingUnits').readingUnits[2];
+progress.isMounted = true;
+progress.lastVisitedLectureId = knownReading.parts[0].lectureId;
+progress.quizResults = {};
+const homeWithHistory = renderToStaticMarkup(React.createElement(load('src/app/page').default));
+const returningFind = homeWithHistory.split('aria-labelledby="find-title"')[1].split('</section>')[0];
+assert(returningFind.indexOf('href="/symptoms"') < returningFind.indexOf('続きから読む'), 'Symptom entry is prioritized over personalized lecture resumption');
+assert(returningFind.includes('続きから読む'), 'Keep the optional resume feature for returning learners');
+progress.isMounted = false;
+delete progress.lastVisitedLectureId;
+
 const figure = home.match(/<a[^>]+href="\/tsubo\/li4#acupoint-diagram"[^>]*>[\s\S]*?<\/a>/)?.[0];
 assert(figure?.includes('hegu-ink.webp') && figure.includes('platform-hand-point'), 'The cover links the marked hand illustration to the position diagram');
 for (const [code, name, reading] of [['st36', '足三里', 'あしさんり'], ['pc6', '内関', 'ないかん'], ['lr3', '太衝', 'たいしょう']]) {
@@ -188,3 +217,88 @@ diagrams.forEach(([, attributes], index) => {
 });
 assert.equal((essentials.match(/data-study-diagram="/g) || []).length, 12);
 console.log(`Passed: three public series, the single reading index and legacy bookmarks, 12 examples, diagrams and section links, and ${readingOrder.length} consolidated lectures in index order.`);
+
+// Exercise real HomeEntryNavigation effect and event props without a browser or persistent storage.
+const homeNavigationCode = ts.transpileModule(fs.readFileSync(path.join(root, 'src/components/home/HomeEntryNavigation.tsx'), 'utf8'), {
+  compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2022, jsx: ts.JsxEmit.ReactJSX },
+}).outputText;
+function homeNavigationMock(saved, { active = 'body', hidden = false } = {}) {
+  let focusCount = 0;
+  const listeners = new Map();
+  const body = { id: 'body' };
+  const doc = { body, activeElement: body };
+  class Element {
+    closest() { return null; }
+    getClientRects() { return hidden ? [] : [{}]; }
+    focus(options) { assert.equal(options.preventScroll, true); doc.activeElement = this; focusCount++; }
+  }
+  class HTMLElement extends Element {}
+  class HTMLInputElement extends HTMLElement { constructor() { super(); this.type = 'search'; this.value = '合谷'; } closest(s) { return s === 'form.platform-search' ? form : null; } }
+  class HTMLButtonElement extends HTMLElement { constructor() { super(); this.type = 'submit'; } closest(s) { return s === 'form.platform-search' ? form : null; } }
+  class HTMLFormElement extends HTMLElement {
+    classList = { contains: s => s === 'platform-search' };
+    querySelector(s) { return s.includes('input') ? input : button; }
+  }
+  const form = new HTMLFormElement(), input = new HTMLInputElement(), button = new HTMLButtonElement();
+  const details = { open: false }, link = new HTMLElement();
+  link.getAttribute = () => '/learn';
+  link.closest = () => details;
+  const radio = [{ value: '学ぶ', checked: false }, { value: 'pc6', checked: false }];
+  const home = {
+    querySelectorAll: s => s === 'a[href]' ? [link] : radio,
+    querySelector: s => s.includes('cover-mode') ? radio[0] : s.includes('cover-point') ? radio[1] : s.includes('input') ? input : button,
+  };
+  const window = {
+    history: { state: { router: true, ...(saved ? { homeEntry: saved } : {}) }, replaceState(state) { this.state = state; } },
+    addEventListener(type, handler) { listeners.set(type, handler); },
+    removeEventListener(type, handler) { assert.equal(listeners.get(type), handler); listeners.delete(type); },
+  };
+  doc.activeElement = { body, input, button, link }[active];
+  const effects = [];
+  let refCount = 0;
+  const exports = {};
+  vm.runInNewContext(homeNavigationCode, { exports, window, document: doc, HTMLElement, HTMLInputElement, HTMLButtonElement, HTMLFormElement, Element,
+    require: id => id === 'react' ? { useRef: initial => ({ current: refCount++ ? initial : home }), useEffect: f => effects.push(f) } : require(id) });
+  const props = exports.default({ children: null }).props;
+  const cleanup = effects[0]();
+  const prepare = () => { focusCount = 0; doc.activeElement = body; };
+  const key = (target, key, extra = {}) => props.onKeyDownCapture({ target, key, nativeEvent: {}, ...extra });
+  const submit = () => props.onSubmitCapture({ target: form, currentTarget: home });
+  return { doc, window, props, form, input, button, body, link, details, radio, key, submit, prepare, cleanup,
+    restore: () => listeners.get('pageshow')?.(), focusCount: () => focusCount };
+}
+const searchReturn = { index: -1, href: '/search', mode: '学ぶ', point: 'pc6', keyboard: false, searchControl: 'input' };
+for (const [control, active, hidden, expected] of [
+  ['input','body',false,'input'], ['button','body',false,'button'],
+  ['input','link',false,'link'], ['input','body',true,'body'],
+  [undefined,'body',false,'body'], ['unknown','body',false,'body'],
+]) {
+  const mock = homeNavigationMock({ ...searchReturn, searchControl: control }, { active, hidden });
+  assert.equal(mock.doc.activeElement, mock[expected]);
+  assert(mock.radio.every(r => r.checked), 'Mode and point survive a search');
+  assert.equal(mock.window.history.state.homeEntry, undefined);
+  assert.equal(mock.window.history.state.router, true);
+  const count = mock.focusCount(); mock.restore(); assert.equal(mock.focusCount(), count, 'Marker consumed once');
+  mock.cleanup();
+}
+for (const [control, key, pointer, composing, expected] of [
+  ['input','Enter',false,false,'input'], ['button','Enter',false,false,'button'], ['button',' ',false,false,'button'],
+  ['input','Enter',true,false,undefined], ['input','Enter',false,true,undefined],
+  ['input','Tab',false,false,undefined], ['button','Tab',false,false,undefined],
+]) {
+  const mock = homeNavigationMock();
+  mock.doc.activeElement = mock[control];
+  mock.key(mock[control], key, { nativeEvent: { isComposing: composing } });
+  if (pointer) mock.props.onPointerDownCapture();
+  mock.submit();
+  assert.equal(mock.window.history.state.homeEntry.searchControl, expected);
+  assert(!JSON.stringify(mock.window.history.state).includes('合谷'), 'No query stored in history state');
+  mock.prepare(); mock.restore();
+  assert.equal(mock.doc.activeElement, expected ? mock[expected] : mock.body, 'Cache restore respects input modality');
+  mock.cleanup();
+}
+const linkReturn = homeNavigationMock({ index: 0, href: '/learn', mode: '学ぶ', point: 'pc6', keyboard: true });
+assert.equal(linkReturn.doc.activeElement, linkReturn.link);
+assert.equal(linkReturn.details.open, true);
+linkReturn.cleanup();
+console.log('Home keyboard search return: 14 real-component mock conditions; remount/cache restore, pointer, IME, visible focus, no query retention and link restoration passed.');

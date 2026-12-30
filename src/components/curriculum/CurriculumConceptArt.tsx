@@ -87,7 +87,7 @@ const ORIGINAL_CONCEPT_ART: Readonly<Record<string, ConceptArtDefinition>> = {
     description: "太陽と動く人、月と眠る人を対にして、活動と休息の時間を比べる。陰陽と神経活動が同じであると示す図ではない。",
   },
   "lecture-lifedynamics-9": {
-    afterHeading: "第1節：五季における自然の気と身体の重心移動", variant: "seasons",
+    afterHeading: "第1節：四季と五時を表す伝統的な言葉", variant: "seasons",
     title: "春・夏・長夏・秋・冬の自然のイメージ",
     description: "芽、太陽、穂、落ち葉、雪を円周に配置し、伝統的な五季の移り変わりを表す。季節から身体の状態や病気を予測する図ではない。",
   },

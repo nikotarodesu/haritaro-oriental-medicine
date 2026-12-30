@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { normalizePlayerName, readPlayerName, savePlayerName } from "../public/clinical-simulation/player-name.mjs";
 import { cases, days, store, storyFor, tutorialCase, unlocked, pointScore, pulseFor, pulseBand, visualClues } from "../public/clinical-simulation/engine.js";
-import { samplePulse, depths, cameraStops } from "../public/clinical-simulation/exams.js";
+import { samplePulse, depths, cameraStops, watchPulseRelease } from "../public/clinical-simulation/exams.js";
 import { scoreSteps } from "../public/clinical-simulation/report.js";
 import { passedTrial, graduationMemories } from "../public/clinical-simulation/milestones.js";
 import { learnedSkill, scoreAward } from "../public/clinical-simulation/rewards.js";
@@ -11,7 +11,7 @@ import { trainingFor, paths, train, prepare, technique, schools, rewardMastery }
 import "../public/clinical-simulation/academy.js";
 import { points as catalog, unlockedCount, skillList } from "../public/clinical-simulation/engine.js";
 import { additions } from "../public/clinical-simulation/point-deck.mjs";
-import { notesAt, startScore, readMusic, saveMusic } from "../public/clinical-simulation/music.js";
+import { MusicSwitch, notesAt, startScore, readMusic, saveMusic } from "../public/clinical-simulation/music.js";
 import { completedCases, encounterFor, isTemporary } from "../public/clinical-simulation/progress.mjs";
 import { compareVisit, visitCase, replayFor, metObjective, summaryFor } from "../public/clinical-simulation/visits.js";
 import { chapters, eventFor, dayLabel, people, levelSteps, caseIds } from "../public/clinical-simulation/campaign.mjs";
@@ -19,9 +19,12 @@ import { levelFor, availableSkills } from "../public/clinical-simulation/engine.
 import { tongueFor, abdomenFor, examKind } from "../public/clinical-simulation/engine.js";
 import { singleRounds, doubleRounds } from "../public/clinical-simulation/rounds.mjs";
 import { profiles } from "../public/clinical-simulation/patterns.mjs";
-import { trainingCase } from "../public/clinical-simulation/journey.js";
+import { findingsFor } from "../public/clinical-simulation/findings.mjs";
+import { spotZoneIds } from "../public/clinical-simulation/exam-spots.mjs";
+import { trainingCase, Week, JourneyMap } from "../public/clinical-simulation/journey.js";
+import { weeklyReflection, resultReflection } from "../public/clinical-simulation/weekly-reflections.mjs";
 import { sequenceBonus } from "../public/clinical-simulation/episodes.js";
-import { checkPair, placeCard, coversBoth, labelFor, decisiveKeys } from "../public/clinical-simulation/reasoning.mjs";
+import { checkPair, placeCard, coversBoth, labelFor, decisiveKeys, completeProposal, proposalSnapshot, confirmationScope } from "../public/clinical-simulation/reasoning.mjs";
 import "../public/clinical-simulation/consultation.js";
 import "../public/clinical-simulation/lobby.js";
 
@@ -35,6 +38,23 @@ assert.equal(readPlayerName(), "試験 太郎");
 assert.equal([...normalizePlayerName("🌱".repeat(25))].length, 24);
 assert.deepEqual(savePlayerName("　"), { name: "", persisted: true });
 assert.equal(readPlayerName(), "");
+
+// A muted global audio switch makes this a combined enable action, not a
+// BGM-only toggle. Expose the same action to touch and screen-reader users.
+let audioSwitchCalls = 0;
+for (const muted of [false, true]) {
+  for (const music of [false, true]) {
+    const control = MusicSwitch({ muted, music, onToggleMusic: () => { audioSwitchCalls++; } });
+    assert.equal(control.type, "button");
+    assert.equal(control.props["aria-pressed"], muted ? undefined : music);
+    assert.equal(control.props["data-master-muted"], muted ? "true" : undefined);
+    assert.equal(control.props.children[1], muted ? "音+BGM" : "BGM");
+    assert.equal(control.props["aria-label"], muted ? "ゲーム音全体をオンにしてBGMを再生" : "BGMのオン・オフ");
+    assert.equal(control.props.children[0].props["aria-hidden"], true);
+    control.props.onClick();
+  }
+}
+assert.equal(audioSwitchCalls, 4);
 
 const lookup = (mode, day) => encounterFor(mode, storyFor(day), cases, tutorialCase);
 const firstLesson = lookup("tutorial", 1).active;
@@ -145,15 +165,15 @@ const saveAt = async lv => {
   return store.getPlayer({});
 };
 await saveAt(18);
-assert.equal(train("learn","probe"),false);
+assert.equal(await train("learn","probe"),false);
 await saveAt(19);
-assert.equal(train("learn","talk"),false);
-assert.ok(train("learn","probe"));
-assert.equal(train("learn","calm"),false);
-assert.ok(train("reset"));
+assert.equal(await train("learn","talk"),false);
+assert.ok(await train("learn","probe"));
+assert.equal(await train("learn","calm"),false);
+assert.ok(await train("reset"));
 await saveAt(30);
-assert.equal(train("school","moon"),false);
-for (const [,branch] of paths) for (const [id] of branch) assert.ok(train("learn",id));
+assert.equal(await train("school","moon"),false);
+for (const [,branch] of paths) for (const [id] of branch) assert.ok(await train("learn",id));
 const trained = trainingFor(await store.getPlayer({}),30);
 assert.equal(trained.skills.length,12);
 assert.equal(trained.remaining,0);
@@ -163,7 +183,7 @@ assert.equal(lesson.examLimit,Math.min(cases[0].exams.length,cases[0].examLimit+
 await saveAt(51);
 const cards = ["a","b","c","d"].map(name=>({name,method:"either",effectiveness:2}));
 for (const school of schools) {
-  assert.ok(train("school",school.id));
+  assert.ok(await train("school",school.id));
   const player = await store.getPlayer({});
   const t = trainingFor(player,51);
   const sequence = {wind:"hhh",sun:"kkk",moon:"hkhk"}[school.id].split("").map((x,i)=>({name:cards[i].name,method:x==="h"?"hari":"kyu"}));
@@ -195,6 +215,49 @@ for (const card of additions) {
   assert.equal(unlocked(card.name, card.unlockLevel - 1), false);
   assert.equal(unlocked(card.name, card.unlockLevel), true);
 }
+// Every fictional observation template must use the same features in its
+// close-up, readout, evidence map and persisted region IDs. Test all distinct
+// main/companion combinations even if a pair is not used in the campaign.
+let findingContexts=0,findingChecks=0;
+const profileNames=Object.keys(profiles);
+const verifyFinding=(condition,message)=>{findingChecks++;assert.ok(condition,message)};
+for(const main of profileNames)for(const companion of [undefined,...profileNames.filter(name=>name!==main)]){
+  findingContexts++;
+  const patient=findingsFor(main,companion),[tongueKey,,faceKey,bellyKey]=profiles[main].exams,
+    secondary=profiles[companion??main].exams,
+    featureKeys=[tongueKey,secondary[1],bellyKey==="平"?secondary[3]:bellyKey,faceKey],
+    featureIndices=[0,1,3,2];
+  const [tongue,pulse,abdomen,visual]=patient.exams;
+  verifyFinding(patient.exams.map(examKind).join(",")==="tongue,pulse,abdomen,visual","exam kind");
+  for(const [index,exam] of patient.exams.entries()){
+    const expected=profileNames.filter(name=>profiles[name].exams[featureIndices[index]]===featureKeys[index]);
+    verifyFinding(JSON.stringify(exam.supports)===JSON.stringify(expected),"matching shared game signs only");
+    verifyFinding(typeof exam.finding==="string"&&!exam.finding.includes("undefined"),"valid readout");
+  }
+  const t=tongueFor(patient),p=pulseFor(patient),a=abdomenFor(patient),v=visualClues(patient);
+  verifyFinding([t.bodyLabel,t.shapeLabel,t.coatingLabel].every(label=>tongue.finding.includes(label)),"tongue labels");
+  verifyFinding(Boolean(t.redEdges)===tongue.finding.includes("縁は紅い"),"tongue edge");
+  verifyFinding(p.labels.every(label=>pulse.finding.includes(label)),"pulse labels");
+  verifyFinding(a.length===4&&new Set(a.map(zone=>zone.id)).size===4,"abdomen regions");
+  verifyFinding(JSON.stringify(spotZoneIds("abdomen",patient))===JSON.stringify(a.map(zone=>zone.id)),"checkpoint region IDs");
+  verifyFinding(spotZoneIds("tongue",patient).join(",")==="shape,coat,edge,tip","tongue region IDs");
+  verifyFinding(spotZoneIds("pulse",patient).length===0&&spotZoneIds("visual",patient).length===0,"nonspot modes");
+  verifyFinding(a.every(zone=>zone.detail.includes(zone.label)&&zone.detail.includes(zone.reaction)),"abdomen reaction labels");
+  verifyFinding((featureKeys[2]==="平")===(abdomen.relevance==="low"),"neutral abdomen relevance");
+  verifyFinding(v.every(clue=>cameraStops.some(([,y])=>Math.abs(y-clue.y)<=30)),"reachable visual signs");
+  verifyFinding(visual.finding.includes(v[0].label)&&visual.finding.includes(v[0].body),"visual readout");
+  const target=pulseBand(p.depth);
+  for(const level of [0,1,2,3]){
+    let reading={depth:0,elapsed:0,beats:0,seen:[]};
+    for(let i=0;i<65;i++)reading=samplePulse(reading,p,level,3200,50,depths[target],true);
+    verifyFinding(reading.elapsed===3200&&reading.seen.includes(target),"measurable pulse");
+    const released=samplePulse(reading,p,level,3200,50,0,false);
+    verifyFinding(released.elapsed===reading.elapsed,"no sample after release");
+  }
+}
+assert.equal(findingContexts,225);
+console.log("Observation source/readout/region integrity",findingContexts,findingChecks);
+
 const plans = days.map(day => visitCase(day, { outcomes: [], career: { run: 1, rooms: [] } }));
 for (const card of catalog) {
   assert.ok(plans.some(plan => plan.points.some(p => p.name === card.name && p.effectiveness > 0)), card.name);
@@ -275,6 +338,22 @@ for (const caseDef of [tutorialCase, ...cases, ...plans]) {
       previous = step.sum;
     }
     assert.equal(previous, total, "Tally matches the recorded score even at the cap");
+  }
+}
+// The tally advances through both positive and negative rows before showing the report.
+{
+  const source = readFileSync(new URL("../public/clinical-simulation/report.js", import.meta.url), "utf8");
+  const tally = source.slice(source.indexOf("function Tally(props)"), source.indexOf("function FinalReport(props)"));
+  const rows = [{part:"証立て", title:"所見", score:50, sum:50}, {part:"安全", title:"安全上限", score:-10, sum:40}];
+  const jsx = (tag, props) => ({tag, ...props});
+  const el = (tag, className, ...children) => jsx(tag, {className, children});
+  for (let count = 0; count <= rows.length; count++) {
+    let stateIndex = 0;
+    const useState = () => [stateIndex++ === 0 ? rows : count, () => {}];
+    const render = new Function("useState", "useEffect", "el", "jsx", "button", tally + ";return Tally({})");
+    const tree = render(useState, () => {}, el, jsx, () => ({}));
+    const board = tree.children.find(item => item.className === "tally-board");
+    assert.equal(board["aria-label"], count === rows.length ? "診察結果を表示" : "次の集計項目を表示");
   }
 }
 assert.equal(lookup("tutorial", 1).storyMode, null);
@@ -451,13 +530,13 @@ assert.equal(await store.openClinic(), true);
 assert.equal(await store.openClinic(), false);
 const untrainedClinic = values.get(key);
 await saveAt(51);
-assert.ok(train("school","moon"));
+assert.ok(await train("school","moon"));
 const played = {...storyFor(91), result:"cleared", score:90, specialty:true, school:"moon",art:true};
 assert.equal((await store.completeDay(played)).mastery.gain,3);
 assert.equal(await store.completeDay(played),false);
-assert.ok(train("school","wind"));
+assert.ok(await train("school","wind"));
 assert.equal(trainingFor(await store.getPlayer({}),51).marks,0);
-assert.ok(train("school","moon"));
+assert.ok(await train("school","moon"));
 assert.equal(trainingFor(await store.getPlayer({}),51).marks,3);
 values.set(key,untrainedClinic);
 const wallet = (await store.getPlayer({})).wallet;
@@ -507,7 +586,7 @@ assert.equal(Object.keys(year.career.clients).length, 22);
 assert.ok(storyFor(100000).independent);
 assert.ok(values.get(key).length < 200000);
 assert.equal(await count(), 4, "Repeat visits count once");
-await store.resetStory({});
+assert.equal((await store.resetStory({run:year.career.run,day:year.currentDay})).currentDay,1);
 assert.equal((await store.getStory({})).currentDay, 1);
 assert.equal((await store.getStory({})).career.run, 2);
 assert.equal((await store.getStory({})).career.best, 30);
@@ -515,6 +594,224 @@ assert.equal(visitCase(storyFor(8), await store.getStory({})).questionLimit, 4);
 assert.equal((await store.getPlayer({})).xp, 55);
 assert.equal(await count(), 4);
 assert.equal(isTemporary(), false);
+
+// An older opened clinic can omit rooms. The visible career snapshot already
+// supplies an empty list; the purchase action must accept that same legacy shape.
+const originalCareerSave = values.get(key);
+const legacyClinic = {caseResults:[],nextResultId:1,
+  story:{currentDay:91,outcomes:"[]",career:{opened:true,best:9}},
+  player:{xp:42,reputation:1,wallet:20000}};
+const clinicRaw = JSON.stringify(legacyClinic);
+values.set(key,clinicRaw);
+assert.deepEqual((await store.getStory({})).career.rooms,[]);
+assert.equal(await store.buyRoom("unknown"),false);
+assert.equal(await store.buyRoom("garden"),false);
+assert.equal(values.get(key),clinicRaw,"denied purchases preserve the legacy save");
+assert.equal(await store.buyRoom("desk"),true);
+const clinicSaved = JSON.parse(values.get(key));
+assert.deepEqual(clinicSaved.story.career,{opened:true,best:9,rooms:["desk"]});
+assert.deepEqual(clinicSaved.player,{xp:42,reputation:1,wallet:4000});
+assert.equal(await store.buyRoom("desk"),false);
+assert.equal(values.get(key),JSON.stringify(clinicSaved),"duplicate purchase preserves save");
+// Explicit nullable collections were accepted by the v1 recognizer, but
+// the clinic view and settlement previously tried to use null as an array.
+const nullableClinic = {...legacyClinic,story:{...legacyClinic.story,calMonth:1,calDay:1,
+  career:{opened:true,best:9,rooms:null,trials:null,clients:null}}};
+const nullableRaw = JSON.stringify(nullableClinic);
+values.set(key,nullableRaw);
+const nullableStory = await store.getStory({});
+assert.deepEqual(nullableStory.career.rooms,[]);
+assert.deepEqual(nullableStory.career.trials,[]);
+assert.deepEqual(nullableStory.career.clients,{});
+assert.equal(values.get(key),nullableRaw,"read-only legacy repair");
+const nullableResult = await store.completeDay({...storyFor(91),score:80,result:"cleared"});
+assert.equal(nullableResult.income,2300);
+const repaired = JSON.parse(values.get(key));
+assert.deepEqual(repaired.story.career.rooms,[]);
+assert.deepEqual(repaired.story.career.trials,[]);
+assert.equal(Object.keys(repaired.story.career.clients).length,1);
+assert.equal(repaired.story.career.best,9);
+assert.deepEqual(repaired.player,{xp:42,reputation:1,wallet:22300,respecOpen:0});
+// The recognizer accepts a legacy outcomes array as well as encoded JSON.
+// It must remain visible and survive appending the next appointment.
+const firstOutcome = {...storyFor(1),score:79,result:"cleared"};
+for(const outcomes of [[firstOutcome],JSON.stringify([firstOutcome])]){
+  const legacyOutcomes = JSON.stringify({caseResults:[],nextResultId:1,
+    story:{currentDay:2,outcomes,calDay:2,calMonth:4,monthResults:"[79]"},
+    player:{xp:42,reputation:1,wallet:20000}});
+  values.set(key,legacyOutcomes);
+  assert.deepEqual((await store.getStory({})).outcomes,[firstOutcome]);
+  assert.equal(values.get(key),legacyOutcomes,"reading legacy outcomes does not write");
+  assert.ok(await store.completeDay({...storyFor(2),score:80,result:"cleared"}));
+  const settled = JSON.parse(values.get(key));
+  const history = JSON.parse(settled.story.outcomes);
+  assert.equal(history.length,2);
+  assert.deepEqual(history[0],firstOutcome);
+  assert.equal(history[1].day,2);
+  assert.deepEqual(JSON.parse(settled.story.monthResults),[79,80]);
+  assert.deepEqual(settled.player,{xp:42,reputation:1,wallet:20000,respecOpen:0});
+}
+// A partial v1 player is valid; missing numeric counters must not crash
+// wallet formatting or poison subsequent XP/reputation arithmetic.
+for (const [index,partial] of [{xp:42,reputation:1},{wallet:20000},{xp:0,wallet:0},{}].entries()) {
+  const raw = JSON.stringify({caseResults:[],nextResultId:1,story:null,player:partial});
+  values.set(key,raw);
+  const isolated = await import("../public/clinical-simulation/progress.mjs?partial-player-"+index);
+  const expected = {xp:0,reputation:0,wallet:0,...partial};
+  assert.deepEqual(isolated.readGame().player,expected);
+  assert.equal(isolated.isTemporary(),false);
+  const player = await store.getPlayer({});
+  for(const key of ["xp","reputation","wallet"]) assert.equal(player[key],expected[key]);
+  assert.doesNotThrow(()=>player.wallet.toLocaleString());
+  assert.equal(values.get(key),raw,"reading a partial player does not rewrite storage");
+  await store.awardXp({amount:3});
+  await store.awardReputation({delta:2});
+  const after = await store.getPlayer({});
+  assert.equal(after.xp,expected.xp+3);
+  assert.equal(after.reputation,expected.reputation+2);
+  assert.equal(after.wallet,expected.wallet);
+}
+
+values.set(key,originalCareerSave);
+
+// The displayed book is cumulative even when its source report is no longer
+// in the recent 200 details. Older on-device saves seed only retained rows,
+// including the pre-campaign section; reading never writes the migration.
+const beforePointLedgerTests=values.get(key);
+const pointReport = (caseId, names, totalScore=80) => ({
+  caseId, patternChosen:"気滞", patternCorrect:true, patternScore:40, pointScore:25,
+  totalScore, selectedPoints:names, questionsAsked:3,
+});
+const pointRow = (id,caseId,names,totalScore=80) => ({
+  ...pointReport(caseId,names,totalScore), id, playedAt:id,
+  selectedPoints:JSON.stringify(names), patternCorrect:1,
+});
+const firstPoints=["太衝","百会","膈兪"], laterPoints=["腎兪","命門","太渓"];
+const firstCase="case-1-kisho", laterCase="case-2-jinkyo";
+const rowA=pointRow(1,firstCase,firstPoints,45);
+const more=Array.from({length:199},(_,i)=>pointRow(i+2,laterCase,laterPoints));
+const frozenPlayer={xp:42,reputation:1,wallet:20000,skills:"[]",items:"[]"};
+let pointRaw=JSON.stringify({caseResults:[rowA,...more],nextResultId:201,legacyCount:0,
+  story:null,player:frozenPlayer});
+values.set(key,pointRaw);
+const ledgerView=async()=>{
+  const p=await store.getProgress({});
+  return {p, points:new Map(p.pointLedger.points.map(([name,count,stage])=>[name,{count,stage}])),
+    used:new Map(p.pointLedger.cases)};
+};
+let view=await ledgerView();
+assert.equal(values.get(key),pointRaw,"legacy read does not rewrite data");
+assert.deepEqual(view.points.get("太衝"),{count:1,stage:2});
+assert.deepEqual(view.points.get("百会"),{count:1,stage:1});
+assert.deepEqual(view.used.get(firstCase),firstPoints);
+const settlement={id:"point-ledger-regression-201",xp:0,reputation:0,report:pointReport(laterCase,laterPoints)};
+assert.equal((await store.finalizeVisit(settlement)).status,"committed");
+view=await ledgerView();
+assert.equal(view.p.results.length,200);
+assert.ok(!view.p.results.some(row=>row.id===1));
+assert.deepEqual(view.points.get("太衝"),{count:1,stage:2},"old point stays mastered");
+assert.deepEqual(view.points.get("百会"),{count:1,stage:1});
+assert.deepEqual(view.used.get(firstCase),firstPoints,"case chips stay visible");
+assert.deepEqual(view.points.get("腎兪"),{count:200,stage:2});
+const saved201=values.get(key);
+assert.equal((await store.finalizeVisit(settlement)).status,"duplicate");
+assert.equal(values.get(key),saved201,"retry does not count twice");
+assert.deepEqual(JSON.parse(saved201).player,frozenPlayer);
+assert.equal(JSON.parse(saved201).caseResults.length,200);
+assert.equal(JSON.parse(saved201).legacyCount,0);
+for(let i=0;i<800;i++)await store.saveResult(pointReport(laterCase,laterPoints));
+view=await ledgerView();
+assert.equal(view.p.results.length,200);
+assert.deepEqual(view.points.get("腎兪"),{count:1000,stage:2});
+assert.deepEqual(view.points.get("太衝"),{count:1,stage:2});
+assert.deepEqual(view.used.get(firstCase),firstPoints);
+assert.deepEqual(JSON.parse(values.get(key)).player,frozenPlayer);
+assert.equal(JSON.parse(values.get(key)).caseResults.length,200);
+assert.equal(view.p.pointLedger.points.length,6);
+assert.equal(view.p.pointLedger.cases.length,2);
+await store.saveResult(pointReport(firstCase,["百会","太衝","肩井"],80));
+view=await ledgerView();
+assert.deepEqual(view.points.get("百会"),{count:2,stage:2});
+assert.deepEqual(view.used.get(firstCase),["百会","太衝","肩井","膈兪"]);
+await store.saveResult(pointReport(firstCase,firstPoints,10));
+view=await ledgerView();
+assert.deepEqual(view.points.get("百会"),{count:3,stage:2},"stage never regresses");
+assert.equal(view.points.get("太衝").count,3);
+assert.deepEqual(JSON.parse(values.get(key)).player,frozenPlayer);
+// A failed report can't alter a previously durable ledger.
+const beforeInvalid=values.get(key);
+await assert.rejects(store.finalizeVisit({id:"bad-ledger",xp:0,reputation:0,report:pointReport(firstCase,["太衝","百会","not-a-point"])}));
+assert.equal(values.get(key),beforeInvalid);
+// Pre-campaign history outside the most recent 200 still seeds achievements.
+// Duplicate/unknown/missing names in old rows cannot inflate or create them.
+const legacyRows=[{...rowA,selectedPoints:JSON.stringify(["太衝","太衝","謎","百会","膈兪"])},
+  pointRow(2,firstCase,[],60), ...Array.from({length:240},(_,i)=>pointRow(i+3,laterCase,laterPoints))];
+pointRaw=JSON.stringify({caseResults:legacyRows,nextResultId:243,legacyCount:42,
+  story:null,player:frozenPlayer,basicStats:{[firstCase]:{attempts:999,bestScore:90,lastPlayedAt:2}}});
+values.set(key,pointRaw);
+view=await ledgerView();
+assert.equal(values.get(key),pointRaw);
+assert.equal(view.p.results.length,200);
+assert.deepEqual(view.points.get("太衝"),{count:1,stage:2},"do not infer from historical attempt total");
+assert.ok(!view.points.has("謎"));
+assert.equal(view.points.get("腎兪").count,240);
+await store.saveResult(pointReport(laterCase,laterPoints));
+view=await ledgerView();
+assert.equal(view.points.get("腎兪").count,241);
+assert.equal(view.points.get("太衝").count,1);
+assert.equal(JSON.parse(values.get(key)).caseResults.length,242);
+assert.deepEqual(JSON.parse(values.get(key)).caseResults.slice(0,42),legacyRows.slice(0,42));
+assert.deepEqual(JSON.parse(values.get(key)).player,frozenPlayer);
+// Once written, a malformed aggregate must never be silently rebuilt from
+// fewer details or overwrite the original. Use fresh module instances to
+// exercise the recognizer without touching the actual browser save.
+// The exact view's aggregation reads the saved ledger rather than the recent
+// rows, while an old cached result still uses the original fallback.
+const bundledBook=readFileSync(new URL("../public/clinical-simulation/engine.js",import.meta.url),"utf8");
+const viewStart=bundledBook.indexOf("function Ok({player:e,progress:t,onClose:a})");
+const viewEnd=bundledBook.indexOf(";return s(",viewStart);
+assert.ok(viewStart>=0&&viewEnd>viewStart);
+const bookView=new Function("t","q1",`const e={xp:0}, E=x=>[x,()=>{}], Ni=()=>1, ga=fn=>fn(), as={}, Sa=[];
+  ${bundledBook.slice(bundledBook.indexOf('{let',viewStart)+1,viewEnd)}
+  return {r,d};`);
+const oldOnly={caseId:laterCase,selectedPoints:laterPoints,totalScore:80};
+const mapped=bookView({pointLedger:{version:1,points:[["太衝",1,2]],cases:[[firstCase,["太衝"]]]},results:[oldOnly]},()=>{throw Error("recent-only fallback must not run");});
+assert.deepEqual(mapped.r.get("太衝"),{count:1,stage:2});
+assert.deepEqual(mapped.d.get(firstCase),["太衝"]);
+assert.ok(!mapped.d.has(laterCase));
+const fallback=bookView({results:[oldOnly]},rows=>new Map([[rows[0].selectedPoints[0],{count:1,stage:2}]]));
+assert.deepEqual(fallback.r.get("腎兪"),{count:1,stage:2});
+assert.deepEqual(fallback.d.get(laterCase),laterPoints);
+// Safe integer saturation avoids replacing an earned stage or corrupting the
+// aggregate even for an impossible-in-practice lifetime counter.
+const maxLedger={version:1,points:[["太衝",Number.MAX_SAFE_INTEGER,2]],cases:[[firstCase,["太衝"]]]};
+values.set(key,JSON.stringify({caseResults:[],nextResultId:1,story:null,player:frozenPlayer,pointLedger:maxLedger}));
+await store.saveResult(pointReport(firstCase,firstPoints,10));
+view=await ledgerView();
+assert.deepEqual(view.points.get("太衝"),{count:Number.MAX_SAFE_INTEGER,stage:2});
+assert.deepEqual(JSON.parse(values.get(key)).player,frozenPlayer);
+const goodLedger={version:1,points:[["太衝",1,2]],cases:[[firstCase,["太衝"]]]};
+const badLedgers=[
+  {}, {...goodLedger,version:2}, {...goodLedger,points:[["太衝",-1,2]]},
+  {...goodLedger,points:[["太衝",1,0]]}, {...goodLedger,points:[["太衝",1,3]]},
+  {...goodLedger,points:[["太衝",0,2]]}, {...goodLedger,points:[["太衝","1",2]]},
+  {...goodLedger,points:[["太衝",1,2],["太衝",1,1]]},
+  {...goodLedger,cases:[[firstCase,["太衝","太衝"]]]},
+  {...goodLedger,cases:[[firstCase,["太衝"]],[firstCase,["太衝"]]]},
+  {...goodLedger,cases:[[firstCase,["合谷"]]]},
+];
+for(const [index,pointLedger] of badLedgers.entries()){
+  const raw=JSON.stringify({caseResults:[],nextResultId:201,legacyCount:0,pointLedger,
+    story:null,player:frozenPlayer});
+  values.set(key,raw);
+  const isolated=await import("../public/clinical-simulation/progress.mjs?point-ledger-shape-"+index);
+  const game=isolated.readGame();
+  assert.equal(isolated.isTemporary(),true,JSON.stringify(pointLedger));
+  isolated.writeGame({...game,player:{xp:500}});
+  assert.equal(values.get(key),raw,"damaged ledger bytes stay untouched");
+}
+
+values.set(key,beforePointLedgerTests);
 
 const lastGoodSave = values.get(key);
 storage.setItem = () => { throw new Error("quota exceeded"); };
@@ -531,7 +828,247 @@ values.set(key, "{");
 assert.deepEqual(fresh.readGame().caseResults, []);
 assert.ok(fresh.isTemporary());
 assert.equal(values.get(key), "{");
+// A malformed optional advanced-training field used to pass recognition
+// and throw in trainingFor, or corrupt the subsequent mastery arithmetic.
+const trainingFixtures = [
+  ["missing", undefined, true], ["null", null, true], ["empty", {}, true],
+  ["legacy partial", {skills:["probe"]}, true],
+  ["complete", {skills:["probe"],school:"wind",marks:{wind:0,moon:13}}, true],
+  ["null optional", {skills:null,marks:null,school:null}, true],
+  ["object skills", {skills:{probe:true}}, false],
+  ["number skills", {skills:[1]}, false], ["string skills", {skills:"probe"}, false],
+  ["primitive training", 1, false], ["array training", [], false],
+  ["string marks", {marks:{wind:"2"}}, false], ["negative marks", {marks:{moon:-1}}, false],
+  ["array marks", {marks:[1]}, false], ["invalid school", {school:{}}, false],
+];
+// Restore working storage so the original preservation assertion cannot
+// pass merely because the previous simulated quota failure still blocks writes.
+let trainingWrites = 0;
+storage.setItem = (name,value) => { trainingWrites++; values.set(name,value); };
+for(const [index,[label,training,valid]] of trainingFixtures.entries()){
+  const fixture = {caseResults:[],nextResultId:1,story:null,player:{xp:30000,wallet:5000,reputation:0,training}};
+  const raw = JSON.stringify(fixture);
+  values.set(key,raw);
+  const isolated = await import("../public/clinical-simulation/progress.mjs?training-shape-"+index);
+  const game = isolated.readGame();
+  assert.equal(isolated.isTemporary(),!valid,label);
+  if(valid){
+    assert.equal(game.player.xp,fixture.player.xp,label);
+    assert.doesNotThrow(()=>trainingFor(game.player,31),label);
+  }else{
+    assert.equal(game.player,null,label);
+    isolated.writeGame({...game,player:{xp:10}});
+  }
+  assert.equal(values.get(key),raw,label+" untouched original");
+}
+// Non-null malformed collections cannot be interpreted safely.
+const careerFixtures = [
+  ["object rooms",{rooms:{} }], ["text rooms",{rooms:"desk"}],
+  ["numeric room",{rooms:[7]}], ["object trials",{trials:{}}],
+  ["text trials",{trials:"30"}], ["invalid day",{trials:[0]}],
+];
+for(const [index,[label,career]] of careerFixtures.entries()){
+  const raw = JSON.stringify({...legacyClinic,story:{...legacyClinic.story,career}});
+  values.set(key,raw);
+  const isolated = await import("../public/clinical-simulation/progress.mjs?career-shape-"+index);
+  const game = isolated.readGame();
+  assert.equal(isolated.isTemporary(),true,label);
+  assert.equal(game.story,null,label);
+  isolated.writeGame({...game,player:{xp:10}});
+  assert.equal(values.get(key),raw,label+" untouched original");
+}
+// The history boundary must be a real index inside the existing save.
+// In the old code -1 passed recognition; appending result #251 then
+// spliced that same result out, despite updating its basic best.
+const oldRows = Array.from({length:250},(_,i)=>({
+  id:i+1,caseId:"case-x",playedAt:0,totalScore:80,
+}));
+const historyFixtures = [
+  [undefined,true,250], [null,true,250], [0,true,0], [250,true,250], [50,true,50],
+  [-1,false], [1.5,false], ["50",false], [251,false], [{},false], [true,false],
+];
+for(const [index,[legacyCount,valid,boundary]] of historyFixtures.entries()){
+  const raw = JSON.stringify({caseResults:oldRows,nextResultId:251,legacyCount,story:null,player:{xp:42,wallet:20000,reputation:1}});
+  values.set(key,raw);
+  const isolated = await import("../public/clinical-simulation/progress.mjs?history-boundary-"+index);
+  const game = isolated.readGame();
+  assert.equal(isolated.isTemporary(),!valid,String(legacyCount));
+  if(valid){
+    isolated.appendResult(game,{id:251,caseId:"case-x",playedAt:0,totalScore:90});
+    assert.equal(game.legacyCount,boundary);
+    assert.equal(game.caseResults.length,Math.min(251,boundary+200));
+    assert.equal(game.caseResults.at(-1).id,251);
+    assert.deepEqual(game.caseResults.slice(0,boundary),oldRows.slice(0,boundary));
+    assert.equal(game.basicStats["case-x"].bestScore,90);
+    assert.deepEqual(game.player,{xp:42,wallet:20000,reputation:1});
+  }else{
+    isolated.appendResult(game,{id:1,caseId:"case-x",playedAt:0,totalScore:90});
+    isolated.writeGame(game);
+  }
+  assert.equal(values.get(key),raw,"original history is untouched");
+}
+// A partial lifetime aggregate formerly passed recognition. Adding a new
+// successful result then serialized NaN attempts and best score as null,
+// and marked the case uncleared. The compacted history cannot recover
+// those lifetime statistics: preserve the original bytes in temporary mode.
+const aggregateFixtures = [
+  ["missing", undefined, true, 1, 90],
+  ["null", null, true, 1, 90],
+  ["empty", {}, true, 1, 90],
+  ["valid", {"case-x":{attempts:7,bestScore:80,lastPlayedAt:0}}, true, 8, 90],
+  ["best retained", {"case-x":{attempts:7,bestScore:100,lastPlayedAt:0}}, true, 8, 100],
+  ["zero", {"case-x":{attempts:0,bestScore:null,lastPlayedAt:0}}, true, 1, 90],
+  ["partial", {"case-x":{bestScore:"unknown",lastPlayedAt:0}}, false],
+  ["missing count", {"case-x":{bestScore:80,lastPlayedAt:0}}, false],
+  ["missing best", {"case-x":{attempts:7,lastPlayedAt:0}}, false],
+  ["negative count", {"case-x":{attempts:-1,bestScore:80,lastPlayedAt:0}}, false],
+  ["text count", {"case-x":{attempts:"7",bestScore:80,lastPlayedAt:0}}, false],
+  ["overflow", {"case-x":{attempts:Number.MAX_SAFE_INTEGER,bestScore:80,lastPlayedAt:0}}, false],
+  ["text score", {"case-x":{attempts:7,bestScore:"80",lastPlayedAt:0}}, false],
+  ["invalid score", {"case-x":{attempts:7,bestScore:101,lastPlayedAt:0}}, false],
+  ["missing score with attempts", {"case-x":{attempts:7,bestScore:null,lastPlayedAt:0}}, false],
+];
+for(const [index,[label,basicStats,valid,attempts,bestScore]] of aggregateFixtures.entries()){
+  const raw = JSON.stringify({caseResults:[],nextResultId:2,basicStats,story:null,player:{xp:42,wallet:20000,reputation:1}});
+  values.set(key,raw);
+  const isolated = await import("../public/clinical-simulation/progress.mjs?aggregate-shape-"+index);
+  const game = isolated.readGame();
+  assert.equal(isolated.isTemporary(),!valid,label);
+  isolated.appendResult(game,{id:2,caseId:"case-x",playedAt:0,totalScore:90});
+  if(valid){
+    const summary=isolated.progressFor(game,["case-x"],()=>[]).summary[0];
+    assert.equal(summary.attempts,attempts,label);
+    assert.equal(summary.bestScore,bestScore,label);
+    assert.equal(summary.cleared,true,label);
+    assert.deepEqual(game.player,{xp:42,wallet:20000,reputation:1});
+  }else isolated.writeGame(game);
+  assert.equal(values.get(key),raw,label+" untouched original");
+}
+// A malformed individual detail poisons the reconstructed lifetime best even
+// when the aggregate is absent. The original validation admits these rows.
+const savedScoreFixtures = [
+  [0,true], [59,true], [60,true], [100,true],
+  [undefined,false], [null,false], ["80",false], ["unknown",false],
+  [-1,false], [101,false], [0.5,false], [true,false], [{},false],
+];
+for(const [index,[score,valid]] of savedScoreFixtures.entries()){
+  const row={id:1,caseId:"case-x",playedAt:0,totalScore:score};
+  const raw=JSON.stringify({caseResults:[row],nextResultId:2,story:null,player:{xp:42,wallet:20000,reputation:1}});
+  values.set(key,raw);
+  const isolated=await import("../public/clinical-simulation/progress.mjs?saved-score-"+index);
+  const game=isolated.readGame();
+  assert.equal(isolated.isTemporary(),!valid,String(score));
+  isolated.appendResult(game,{id:2,caseId:"case-x",playedAt:1,totalScore:90});
+  const summary=isolated.progressFor(game,["case-x"],()=>[]).summary[0];
+  assert.equal(summary.bestScore,valid?Math.max(score,90):90);
+  assert.equal(summary.attempts,valid?2:1);
+  assert.equal(summary.cleared,true);
+  if(valid)assert.deepEqual(game.player,{xp:42,wallet:20000,reputation:1});
+  else isolated.writeGame(game);
+  assert.equal(values.get(key),raw,"saved detail remains untouched");
+}
+assert.equal(trainingWrites,0,"damaged saves remain entirely unwritten");
 const html = readFileSync(new URL("../public/clinical-simulation/index.html", import.meta.url), "utf8");
 assert.ok(html.includes('lang="ja"') && !html.includes("user-scalable=no"));
 assert.match(readFileSync(new URL("../src/data/searchCatalog.ts", import.meta.url), "utf8"), /"url":"\/clinical\/simulation"/);
+// Completeness (including paired candidates) is not a correctness check.
+for(const candidate of [null,"A"]) for(const other of [null,"B"]) for(const companion of [false,true])
+for(const evidence of [[],["a"],["a","b"],["a","b","c"]]) for(const accepted of [null,"A"]) for(const safetyCue of [null,{}]){
+  assert.equal(completeProposal({candidate,other,companion,evidence,accepted,safetyCue}),
+    !!candidate && !accepted && !safetyCue && (!companion || !!other) && evidence.length>=2);
+}
+const checkedProposal=proposalSnapshot("A","B",["b","a"]);
+assert.equal(confirmationScope(checkedProposal,"A","B",["a","b"]),"current");
+assert.equal(confirmationScope(checkedProposal,"A","B",["a","c"]),"historical");
+assert.equal(confirmationScope(checkedProposal,"B","A",["a","b"]),"historical");
+assert.equal(confirmationScope(null,"A","B",["a","b"]),"historical");
+assert.equal(confirmationScope(checkedProposal,"A","B",["b","a"]),"current");
+// Optional independent-clinic reflection: same calendar, no score or state writes.
+// The roadmap respects the resolved clinic name and identifies the current
+// chapter programmatically without changing the story or its calendar.
+{
+  const walk=(n,p)=>Array.isArray(n)?n.flatMap(x=>walk(x,p)):n?.props?[...(p(n)?[n]:[]),...walk(n.props.children,p)]:[];
+  const text=n=>Array.isArray(n)?n.map(text).join(""):n?.props?text(n.props.children):typeof n==="string"||typeof n==="number"?String(n):"";
+  const ranges=[1,6,16,31,61,91];
+  for(let currentDay=1;currentDay<=455;currentDay++)for(const clinicName of ["架空鍼灸院","わたしの院","田中鍼灸院",""]){
+    const story=Object.freeze({currentDay,career:Object.freeze({run:1,stamps:2,trials:Object.freeze([])}),outcomes:Object.freeze([])});
+    const tree=JourneyMap({story,clinicName});
+    const rows=walk(tree,n=>n.type==="li");
+    assert.equal(rows.length,6);
+    const active=ranges.findLastIndex(d=>d<=currentDay);
+    for(let i=0;i<6;i++){
+      assert.equal(rows[i].props.className,i<active?"passed":i===active?"here":"");
+      assert.equal(rows[i].props["aria-current"],i===active?"step":undefined);
+      if(i===5)assert.ok(text(rows[i]).includes(clinicName||"自分の鍼灸院"));
+    }
+    assert.doesNotMatch(text(tree),/NaN|Infinity/);
+  }
+  assert.match(readFileSync(new URL("../public/clinical-simulation/lobby.js",import.meta.url),"utf8"),/jsx\(JourneyMap, \{ story, clinicName: props.clinicName \}\)/);
+  console.log("Journey roadmap passed: 1,820 conditions; current chapter and resolved clinic name.");
+}
+
+const themesByWeek = new Set();
+const mockWeekStory = Object.freeze({ career: Object.freeze({ stamps: 2 }), outcomes: Object.freeze([]), pendingEvening: false });
+for (let d = 1; d <= 455; d++) {
+  const visit = Object.freeze(storyFor(d));
+  const theme = weeklyReflection(visit);
+  const week = Week({day: visit, story: mockWeekStory});
+  assert.equal(week.props.children[1].props.children.length, d > 90 ? 7 : Math.min(7, 91 - (d - (d - 1) % 7)));
+  if (d <= 90) assert.equal(theme, null);
+  else {
+    const weekStart = 91 + Math.floor((d - 91) / 7) * 7;
+    assert.equal(theme.label, weeklyReflection(storyFor(weekStart)).label);
+    themesByWeek.add(theme.label);
+    assert.match(week.props.children[2].props.children[0].props.children.join(""), /任意・得点なし/);
+    assert.equal(Week({day: visit, story: {...mockWeekStory, pendingEvening: true}}).props.children[2], false);
+  }
+  for (const settlementStatus of ["pending","error","stale","committed","duplicate"]) {
+    const opts = Object.freeze({visit, companion: false, storyResult:"cleared", settlementStatus});
+    const visible = d > 90 && ["committed","duplicate"].includes(settlementStatus);
+    assert.equal(!!resultReflection(opts), visible);
+    for (const delta of [{storyResult:null},{interrupted:true},{gaveUp:true},{deferredDecision:"refer"}]) {
+      assert.equal(resultReflection({...opts,...delta}), null);
+    }
+    if (visible) {
+      const reflection = resultReflection(opts);
+      assert.equal(reflection.label, theme.label);
+      assert.ok(reflection.prompt.length > 0);
+    }
+  }
+}
+assert.equal(themesByWeek.size, 4);
+assert.equal(resultReflection({visit:{day:91,independent:true,previous:null},storyResult:"cleared",settlementStatus:"committed"}).prompt, "次回と比べたい今日の所見を一つ振り返ろう。");
+assert.match(resultReflection({visit:{day:91,independent:true,previous:{}},storyResult:"cleared",settlementStatus:"committed"}).prompt,/前回と今回/);
+assert.match(resultReflection({visit:{day:98,independent:true},companion:true,storyResult:"cleared",settlementStatus:"committed"}).prompt,/主証と兼証/);
+assert.match(resultReflection({visit:{day:98,independent:true},companion:false,storyResult:"cleared",settlementStatus:"committed"}).prompt,/決め手/);
+assert.equal(weeklyReflection({day:NaN,independent:true}), null);
+console.log("Weekly reflection passed: 455 days, four rotating themes, 11,375 result conditions, no safety/practice/stale display.");
 console.log("Simulation passed: 18 patterns, 29 paired lessons, partial retries, tally, legacy saves, 90 days, follow-ups, 4 trials, salaries, 365 days of independent practice, upgrades, replay, reset, storage failures and search entry.");
+
+// A long press must not continue automatically after the document is hidden
+// or the window loses focus. Existing measurements survive, and choosing a
+// depth explicitly still works after returning.
+{
+  const doc = new EventTarget(), win = new EventTarget();
+  doc.hidden = false;
+  let held = true, releases = 0;
+  const stop = watchPulseRelease(doc, win, () => { held = false; releases++; });
+  doc.dispatchEvent(new Event("visibilitychange"));
+  assert.equal(held, true);
+  doc.hidden = true; doc.dispatchEvent(new Event("visibilitychange"));
+  assert.equal(held, false);
+  doc.hidden = false; doc.dispatchEvent(new Event("visibilitychange"));
+  assert.equal(releases, 1);
+  const profile = pulseFor(tutorialCase);
+  const sample = { depth: profile.depth, elapsed: 900, beats: 1, seen: [pulseBand(profile.depth)], strength: 0.5 };
+  assert.equal(samplePulse(sample, profile, 1, 3200, 50, profile.depth, held).elapsed, 900);
+  held = true; win.dispatchEvent(new Event("blur"));
+  assert.equal(held, false);
+  assert.equal(releases, 2);
+  assert.equal(samplePulse(sample, profile, 1, 3200, 50, profile.depth, true).elapsed, 950);
+  stop(); held = true;
+  win.dispatchEvent(new Event("blur")); doc.hidden = true; doc.dispatchEvent(new Event("visibilitychange"));
+  assert.equal(held, true);
+  assert.equal(releases, 2);
+}
+console.log("Interrupted pulse contact stops on hidden document or blur; previous sampling and explicit presets remain intact.");

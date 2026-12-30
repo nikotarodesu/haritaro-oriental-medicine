@@ -16,6 +16,11 @@ const windowStub = {
   sessionStorage: { getItem: key => storage.get(key) || null, setItem: (key, value) => storage.set(key, value), removeItem: key => storage.delete(key) },
 };
 const { createDataLoader } = require('./data-loader.cjs');
+// CI and SSR can have a configured measurement ID without a browser. The
+// route guard should be a no-op there; real browser opt-out is tested below.
+const serverAnalytics = createDataLoader()('src/utils/analytics');
+assert.doesNotThrow(() => serverAnalytics.setAnalyticsDisabled(true));
+assert.doesNotThrow(() => serverAnalytics.setAnalyticsDisabled(false));
 const navigatorStub = {};
 const load = createDataLoader({ window: windowStub, navigator: navigatorStub, document: { referrer: 'https://www.haritaro.jp/notes?patient=private#private' }, URL, console, Date, setTimeout, clearTimeout });
 const analytics = load('src/utils/analytics');

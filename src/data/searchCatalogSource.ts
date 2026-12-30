@@ -53,7 +53,11 @@ const researchEntries = RESEARCH_ARTICLES.map((article): SearchResultItem => {
     subtitle: article.summary, badge: "研究アーカイブ", url: `/research/${article.slug}`,
     // An outcome explained in both the study overview and the results is a direct
     // lookup. Incidental mentions remain searchable, regardless of article order.
-    exactTerms: researchTerms.filter(term => about.includes(term) && results.includes(term)),
+    exactTerms: researchTerms.filter(term => {
+      // PSQI was a secondary measure in the fatigue trial. Keep it in tags below.
+      if (term === "PSQI" && article.slug === "cancer-related-fatigue-acupuncture-rct") return false;
+      return about.includes(term) && results.includes(term);
+    }),
     tags: [article.title, article.paperTitle, article.authors, article.design, article.journal,
       article.paperPublishedAt, "PMID " + article.pmid, "DOI " + article.doi, ...article.symptomTags,
       "研究", "論文", ...article.points.flatMap(point => [point.name, point.codeLabel]),

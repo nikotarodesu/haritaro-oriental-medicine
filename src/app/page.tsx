@@ -94,10 +94,10 @@ export default function HomePage() {
             <section className="cover-action cover-find" aria-labelledby="find-title">
               <h2 id="find-title">ツボを図で探す</h2>
               <Link prefetch={false} className="reading-start" href="/tsubo" data-analytics-action="home_atlas"><strong>ツボ図鑑へ</strong><ArrowRight aria-hidden="true" /></Link>
-              <HomeResume />
               <nav className="cover-examples" aria-label="ほかの調べ方">
                 <Link prefetch={false} href="/symptoms">症状から探す<ArrowRight size={15} aria-hidden="true" /></Link>
               </nav>
+              <HomeResume />
             </section>
             <section className="cover-action cover-study" aria-labelledby="study-title">
               <h2 id="study-title">東洋医学を学ぶ</h2>
@@ -117,6 +117,10 @@ export default function HomePage() {
           <Portraits />
           <div className="cover-game">
             <Link prefetch={false} href="/clinical/simulation" className="cover-game-link">
+              <span className="cover-game-copy">
+                <strong>ゲームで問診を体験</strong>
+                <span>架空の患者さんを診る臨床シミュレーション</span>
+              </span>
               <Image
                 src="/clinical-simulation/assets/home-clinic.webp"
                 alt=""
@@ -124,10 +128,6 @@ export default function HomePage() {
                 height={320}
                 unoptimized
               />
-              <span className="cover-game-copy">
-                <strong>ゲームで問診を体験</strong>
-                <span>架空の患者さんを診る臨床シミュレーション</span>
-              </span>
               <ArrowRight size={20} aria-hidden="true" />
             </Link>
           </div>

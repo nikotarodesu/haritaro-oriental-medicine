@@ -137,6 +137,7 @@ const diagnosis = lectures.find(lecture => lecture.id === 'lecture-diagnosis-8')
 assert(diagnosis.includes('血虚は貧血や造血障害、瘀血は血栓や凝固した血の同義語ではありません'));
 assert(diagnosis.includes('対象集団と判定基準を定めた検証が必要'));
 const treatment = lectures.find(lecture => lecture.id === 'lecture-treatment-7').contentMarkdown;
-assert(treatment.includes('マウス') && treatment.includes('確認は抄録に限り'));
-assert(treatment.includes('人の過敏性腸症候群への配穴効果や木克土の同一性を証明する研究として引用しません'));
+assert(treatment.includes('マウス') && treatment.includes('https://www.nature.com/articles/s41586-021-04001-4'));
+assert(treatment.includes('人の過敏性腸症候群への配穴効果や木克土の同一性を証明しません'));
+assert(treatment.includes('人に用いる刺激量の指示でもありません'));
 console.log(`Passed: four published legacy figures render real captions and ${exercisedButtons} native button flows; known temperature/drug/procedure claims stay removed, and diagnosis/research boundaries remain explicit.`);

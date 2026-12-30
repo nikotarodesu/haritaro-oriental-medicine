@@ -90,7 +90,7 @@ export default function SimulationPlayer() {
         </button>
       </header>
       <p className={styles.saveNote}>
-        架空症例の学習用です。記録はこのブラウザに保存され、診察中に閉じるとその日の最初から再開します。{" "}
+        架空症例の学習用です。記録はこのブラウザに保存され、本編は安定した段階で「保存して拠点へ」を選ぶと途中から再開できます。途中保存は手動です。{" "}
         <a href="#game-save" onClick={() => document.getElementById("game-save")?.setAttribute("open", "")}>保存の注意</a>
       </p>
       {failed && <p role="alert">読み込みに失敗しました。<a href={gamePath}>ゲームを直接開く</a></p>}

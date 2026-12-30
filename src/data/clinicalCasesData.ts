@@ -1,5 +1,4 @@
 import type { CaseSafetyGuidance, ClinicalCase } from "@/types/clinicalCase";
-import { KNEE_POINT_COMPARISON_HREF } from "@/config/acupunctureLearning";
 
 const CASE_MODELS: ClinicalCase[] = [
   // ==========================================
@@ -1783,7 +1782,7 @@ const CASE_MODELS: ClinicalCase[] = [
                 stepNumber: 3,
                 stepTitle: "膝の近くにあるツボと要穴を比べる",
                 termNote: "要穴（ようけつ）は、伝統的な分類で役割が付いたツボです。",
-                studyLink: { href: KNEE_POINT_COMPARISON_HREF, label: "ひざの比較図で位置を確かめる" },
+                studyLink: { href: "/tsubo/compare?a=gb34&b=sp9", label: "陰陵泉・陽陵泉の位置と要穴分類を比べる" },
                 question: "膝の周囲にある二穴と、脾経の合水穴・胆の下合穴を合わせた配穴例はどれですか。",
                 options: [
                       {

@@ -293,7 +293,7 @@ for (const [query, href] of [
   ['経穴 比較', '/tsubo/compare'], ['お問い合わせ', '/contact'], ['編集方針', '/editorial-policy'],
   ['受診の目安', '/safety'], ['更新履歴', '/updates'], ['プライバシーポリシー', '/privacy'],
   ['ツボの一覧', '/tsubo'], ['経穴の一覧', '/tsubo'],
-  ['PSQI', '/research/insomnia-acupuncture-autonomic-meta-analysis'], ['CET', '/research/chronic-cough-acupuncture-depth'],
+  ['CET', '/research/chronic-cough-acupuncture-depth'],
   ['VAS 炎症', '/research/acute-cholecystitis-gb34-pilot'],
 ]) {
   assert.equal(findPublicReadingResults(query)[0]?.href, href, query + ' full results');
@@ -302,9 +302,11 @@ for (const [query, href] of [
 for (const query of ['PSQI', 'ｐｓｑｉ']) {
   assert.match(render(query), /研究の概要と結果に「PSQI」を掲載/);
   for (const urls of [optionUrls(render(query)), findPublicReadingResults(query).map(item => item.href)]) {
-    const main = urls.indexOf('/research/insomnia-acupuncture-dose-response');
+    const analyses = ['/research/insomnia-acupuncture-dose-response', '/research/insomnia-acupuncture-autonomic-meta-analysis'];
+    const dedicated = analyses.map(url => urls.indexOf(url));
     const secondary = urls.indexOf('/research/insomnia-acupuncture-course-duration');
-    assert(main >= 0 && secondary > main, 'Keep the secondary outcome discoverable after the dedicated analysis');
+    assert(analyses.includes(urls[0]), 'A dedicated PSQI analysis ranks first');
+    assert(dedicated.every(position => position >= 0 && secondary > position), 'Keep both dedicated analyses and the secondary outcome discoverable');
   }
 }
 assert.equal(findPublicReadingResults('合谷 ツボ 未収録語').length, 0, 'Unrelated terms retain AND matching');
@@ -421,6 +423,11 @@ async function checkSearchPage() {
   const none = await page({ q: 'zzzz-not-found-2026' });
   assert(none.includes('0件') && none.includes('一致するページが見つかりませんでした。'));
   assert(!none.includes('data-result-type'));
+  // An unsuccessful search should return to the existing input, not discard the query.
+  assert.match(none, /href="#platform-query"[^>]*>別の言葉で検索する/);
+  assert.match(none, /id="platform-query"[^>]*value="zzzz-not-found-2026"/);
+  assert(!none.includes('href="/search#platform-query"'));
+
   assert(!(await page({})).includes('platform-search-filters'));
 }
 checkSearchPage().then(() => {

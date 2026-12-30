@@ -6,7 +6,7 @@ export const KIKETSUSUI_ARTICLE: Article = {
   subtitle: "気虚・血虚・水滞を、検査値や病名と同一視しない",
   category: "論文・文献抄読",
   publishedAt: "2026-03-11",
-  updatedAt: "2026-10-15",
+  updatedAt: "2026-12-30",
   readTime: "9分",
   summary: "気・血・津液の伝統的な役割と、気虚・気滞・気逆・血虚・瘀血・水滞などの分類を整理します。日本漢方でいう気血水との関係を学び、疲労・めまい・むくみを特定の証だけで説明せず、貧血・脱水などの医学的評価につなげる考え方を紹介します。",
   tags: ["気血津液", "気血水", "伝統理論", "気虚", "血虚", "水滞", "医学的評価"],
@@ -20,6 +20,14 @@ export const KIKETSUSUI_ARTICLE: Article = {
     "疲労やめまい、むくみには医学的な原因評価が必要な場合がある。証だけで服薬や水分摂取を変更しない。"
   ],
   references: [
+    {
+      id: "who-tcm-sweating",
+      type: "guideline",
+      title: "WHO international standard terminologies on traditional Chinese medicine",
+      source: "WHO", year: 2022,
+      url: "https://www.who.int/publications/i/item/9789240042322",
+      note: "p.242（WGM2 #1748・1749）。自汗・盗汗の伝統的な標準用語の定義を確認。原因や医療上の診断を確定するものではありません。",
+    },
     {
       id: "jsom-qi-patterns",
       type: "guideline",
@@ -99,7 +107,7 @@ export const KIKETSUSUI_ARTICLE: Article = {
 
 元気・宗気・営気・衛気などは、由来や役割に注目して気を区別する呼び名です。「何をする作用か」と「どんな種類の気か」は、別の問いとしてノートに分けましょう。
 
-発汗の用語にも注意が必要です。**自汗は睡眠中の汗だけを指す用語ではありません。**夜間の発汗を含め、続く症状は問診や医学的な原因評価につなげます。
+発汗の用語にも注意が必要です。WHOの中医学標準用語では、**自汗（じかん）**は運動や暑さなどでは説明できない日中の発汗、**盗汗（とうかん）**は眠っている間に出て、目覚めると止まる汗を指します。[^who-tcm-sweating] 夜間の発汗を含め、続く症状は問診や医学的な原因評価につなげます。
 
 ---
 

@@ -109,7 +109,7 @@ function Character({ game, view, className, children }) {
 function Guidance({ game, points }) {
   const level = game.skill("keiraku");
   const branch = game.branch("keiraku");
-  if (!level || points.length < 2) return null;
+  if (game.selfJudge || !level || points.length < 2) return null;
   const relevant = points.filter(item => item.effectiveness >= 2);
   const center = key => relevant.reduce((sum, item) => sum + item[key], 0) / relevant.length;
   return jsx("g", {
@@ -244,7 +244,12 @@ export function PointPlan({ game }) {
           children: [el("small", "", i + 1, " ", methodName(method)), el("strong", "", name)],
         }) : el("span", "", i + 1, el("small", "", i < 3 ? "必須" : "任意")) }, i);
     })),
-    school && el("p","art-hint",school.name,"・",school.art,"　",ready?"◆ 発動可能":school.rule),
+    school && !game.selfJudge && el("p","art-hint",school.name,"・",school.art,"　",ready?"◆ 発動可能":school.rule),
+    game.caseDef.methodContext === "heat-awareness" && el("p","plan-help","ほてりや乾燥の訴えがある架空症例。刺激方法を一律に勧めず、灸の奥義加点は行いません。"),
+    !game.chosen.length && game.priorPlan?.length > 0 && el("div","plan-help",
+      jsx("button",{type:"button",className:"secondary",onClick:game.restorePriorPlan,children:(game.caseDef.visit?.previous?.clinicalOutcome === "deferred" ? "前回の案（未施術）" : !game.caseDef.visit?.previous?.clinicalOutcome ? "前回選んだツボ" : "前回の配穴")+"を仮置き（"+game.priorPlan.length+"点）"}),
+      el("small","",(game.caseDef.visit?.previous?.clinicalOutcome === "deferred" ? "前回選んだ方法も案として引き継ぎます。" : !game.caseDef.visit?.previous?.clinicalOutcome ? "施術の有無は未確認です。前回選んだ方法も案として引き継ぎます。" : "前回の方法も引き継ぎます。")+"今日の所見で見直し、変更してください。")),
+    !game.tutorial && game.defer && jsx("button",{type:"button",className:"secondary",onClick:()=>game.defer("reassess"),children:"今日は施術を見送る"}),
     el("p", "plan-help", game.chosen.length === 5 ? "5点選択中。入れ替えるには、上の枠から1点外そう。" :
       game.chosen.length ? "選んだ枠をタップで方法・順番の変更や取り消し" : "図か下の一覧から3〜5点。枠をタップで編集。"),
     game.tutorial && el("details", "pattern-guide",
@@ -253,11 +258,11 @@ export function PointPlan({ game }) {
       choices.filter(p => p.effectiveness === 3).map(p =>
         el("p", "", game.chosen.includes(p.name) ? "✓ " : "◇ ", sideName(p.view), "　", el("b", "", p.name),
           p.method === "either" ? "鍼・灸どちらでも" : methodName(p.method)))),
-    game.caseDef.companion && el("div", "pair-flow", ["main", "support"].map((role, i) =>
+    !game.selfJudge && game.caseDef.companion && el("div", "pair-flow", ["main", "support"].map((role, i) =>
       el("span", role, game.chosen.some(name => find(game, name).role === role) ? "◆ " : "◇ ",
         i ? "兼証 " + game.caseDef.companion : "主証 " + game.accepted))),
-    game.caseDef.order && (game.chosen.length >= 2 || game.caseDef.companion) && el("p", "flow-hint", game.caseDef.order.note,
-      game.order.state === "match" ? "　✓ 流れに合っています" : game.order.state === "mixed" ? "　逆の順番です" : ""),
+    !game.selfJudge && game.caseDef.order && (game.chosen.length >= 2 || game.caseDef.companion) && el("p", "flow-hint", game.caseDef.order.note,
+      game.order.state === "match" ? "　✓ 流れに合っています" : game.order.state === "mixed" ? "　順番を見直しましょう" : ""),
     choices.length > 9 && el("div", "list-mode", ["前後別", "部位別"].map((label, i) => jsx("button", {
       type: "button", "aria-pressed": byArea === !!i, onClick: () => { setByArea(!!i); playSelect(); }, children: label,
     }, label))),
@@ -279,7 +284,7 @@ export function PointPlan({ game }) {
     }),
     locked.length > 0 && el("details", "locked-points", el("summary", "", "これから使えるツボ　" + locked.length + "点"),
       el("p", "", locked.map(point => point.name + " Lv." + unlockLevel(point.name)).join(" ／ "))),
-    game.skill("keiraku") > 0 && el("p", "equipment", "経絡 Lv." + game.skill("keiraku") + "　図に経絡のラインを表示中"));
+    game.skill("keiraku") > 0 && el("p", "equipment", "経絡 Lv." + game.skill("keiraku") + (game.selfJudge ? "　自己判断モードでは補助表示なし" : "　図の経絡ライン補助")));
 }
 
 // Newly opened confirmation buttons must not inherit the second tap from
@@ -302,7 +307,7 @@ export function ConfirmPlan({ game }) {
       el("h2","","配穴の確認"),
       el("p","",game.caseDef.patternLabel ?? game.accepted),
       el("ol","",game.chosen.map((name,i)=>el("li","",el("b","",i+1,"　",name),methodName(game.methods[name])))),
-      school && el("p","art-hint",school.name,"・",school.art,"　",ready?game.techniqueResult.reward.label:school.rule+"。全点の相性と方法も確認しよう。"),
+      school && (ready || !game.selfJudge) && el("p","art-hint",school.name,"・",school.art,"　",ready?game.techniqueResult.reward.label:school.rule+"。全点の相性と方法も確認しよう。"),
       ready && jsx("button",{type:"button",className:"primary",disabled:locked,onClick:()=>game.treat(true),children:"奥義「"+school.art+"」を発動"}),
       jsx("button",{type:"button",className:ready?"secondary":"primary",disabled:locked,onClick:()=>game.treat(false),children:ready?"通常の施術にする":"施術を確定する"}),
       jsx("button",{type:"button",className:"secondary",onClick:cancel,children:"戻って選び直す"}))});
@@ -313,7 +318,7 @@ export function MethodPicker({ game }) {
   const name = game.pendingPoint;
   const index = game.chosen.indexOf(name);
   const editing = index >= 0;
-  const cancel = () => game.setPendingPoint(null);
+  const cancel = game.cancelPoint;
   const options = game.nearby;
   if (options.length > 1) return jsx(Modal, {
     className:"method-modal", label:"近くのツボから選ぶ", onCancel:cancel,
@@ -330,8 +335,8 @@ export function MethodPicker({ game }) {
       el("h2", "", name),
       find(game, name).code && el("p", "point-code", find(game, name).meridian, "　", find(game, name).code,
         "　／　", regionFor(find(game, name))),
-      game.caseDef.order?.lead && find(game, name).role && el("p", "point-focus",
-        find(game, name).role === "main" ? "主訴のカード　" + game.accepted
+      !game.selfJudge && game.caseDef.order?.lead && find(game, name).role && el("p", "point-focus",
+        find(game, name).role === "main" ? "主証のカード　" + game.accepted
           : game.caseDef.companion ? "兼証のカード　" + game.caseDef.companion : "補助のカード"),
       el("p", "", editing ? "方法や順番を変更できます。" : "どちらの方法にする？"),
       el("div", "methods", ["hari", "kyu"].map(method => jsx("button", {
@@ -410,7 +415,8 @@ function Crest({ school, step }) {
   });
 }
 
-export function beatDuration(index, count, art, reduced) {
+export function beatDuration(index, count, art, reduced, short = false) {
+  if (short) return 140;
   if (reduced) return 500;
   if (index === count - 1) return 900;
   if (index === 0) return art ? 960 : 810;
@@ -437,18 +443,18 @@ export function TreatmentShow({ game }) {
   useEffect(() => { callbackRef.current = game.resolveTreatment; }, [game.resolveTreatment]);
   useEffect(() => {
     if (finished) {
-      const timer = setTimeout(() => callbackRef.current(), 220);
+      const timer = setTimeout(() => callbackRef.current(), game.shortAnimation ? 0 : 220);
       return () => clearTimeout(timer);
     }
     playPoint(method, step, schoolId, last);
     vibrate(last ? 32 : method === "hari" ? 14 : 24);
-    const timer = setTimeout(() => setStep(i => Math.min(i + 1, count)), beatDuration(step, count, !!schoolId, reduced));
+    const timer = setTimeout(() => setStep(i => Math.min(i + 1, count)), beatDuration(step, count, !!schoolId, reduced, game.shortAnimation));
     return () => clearTimeout(timer);
-  }, [count, step, method, finished, reduced, schoolId, last]);
+  }, [count, step, method, finished, reduced, schoolId, last, game.shortAnimation]);
   const done = () => setSkipped(true);
   const previous = route.slice(0, current).filter(item => item.view === point.view);
   return jsx(Modal, {
-    className: "performance " + method + (finished ? " ending" : ""), label: "施術の演出", onCancel: done,
+    className: "performance " + method + (game.shortAnimation ? " short-show" : "") + (finished ? " ending" : ""), label: "施術の演出", onCancel: done,
     children: el("div", "performance-stage",
         el("div", "show-top", el("span", "cut-label", (school ? school.name + " 奥義" : "施術") + "　" + (current + 1) + " / " + count),
           jsx("button", { type: "button", className: "skip", onClick: done, disabled: finished, children: "演出をスキップ ≫" })),
@@ -475,25 +481,26 @@ export function TreatmentShow({ game }) {
 }
 
 export function Adjustment({ game }) {
-  const { feel } = game.caseDef;
-  const mismatch = game.chosen.some(name => find(game, name).effectiveness === 0);
+  const feel = game.adjustmentPlan;
+  if (!feel) return null;
+  const response = game.treatmentResponse;
   return jsx(Modal, {
-    className: "method-modal", label: feel.prompt ?? "手応えの微調整", onCancel: () => game.adjust(null),
+    className: "method-modal", label: feel.prompt, onCancel: () => game.adjust(null),
     children: el("section", "method-panel adjust-panel",
       el("span", "cut-label", "患者さんの反応"),
       el("div", "adjust-line",
-        jsx(Portrait, { figure: game.caseDef.figure, tone: game.caseDef.face, sex: game.caseDef.sex, mood: mismatch ? "anxiety" : "hopeful", still: true, bust: true }),
+        jsx(Portrait, { figure: game.caseDef.figure, tone: game.caseDef.face, sex: game.caseDef.sex, mood: feel.warning ? "anxiety" : "hopeful", still: true, bust: true }),
         el("p", "", feel.reaction)),
-      mismatch && el("p", "adjust-warning", game.tutorial
-        ? "途中で顔をしかめたけれど、院長がフォローしてくれた。"
-        : "途中で顔をしかめた。合わないツボがあったようだ。"),
-      el("h2", "", feel.prompt ?? "最後にどうする？"),
-      el("p", "", feel.prompt ? "次の診察に向けて、記録を一つ選びます。" : "微調整は1回だけできます。"),
+      el("details","",el("summary","","今回の施術（"+response.history.length+"点）"),
+        el("ol","",response.history.map(item=>el("li","",item.name,"（",methodName(item.method),"）")))),
+      feel.warning && el("p","adjust-warning","追加せず、患者さんの状態と必要な対応を確認します。"),
+      el("h2", "", feel.prompt),
+      el("p", "", feel.record ? "次の診察に向けて、記録を一つ選びます。" : "反応を確かめ、追加の要否を判断しましょう。"),
       el("div", "adjust-picks", feel.options.map((option, i) => jsx("button", {
-        type: "button", "aria-label": (feel.prompt ? "記録 " : "微調整：") + option.label, onClick: () => game.adjust(option),
-        children: [el("span", "", i + 1), option.label],
+        type: "button", "aria-label": option.label, onClick: () => game.adjust(option),
+        children: [jsx("span", { "aria-hidden": true, children: i + 1 }), option.label],
       }, option.id))),
-      jsx("button", { type: "button", className: "cancel-method", onClick: () => game.adjust(null),
-        "aria-label": feel.prompt ? "振り返らずに施術を終える" : "微調整しないで施術を終える", children: feel.prompt ? "今回は見送る" : "調整しないで終える" })),
+      !feel.options.some(item=>item.id === feel.cancel.id) && jsx("button", { type: "button", className: "cancel-method", onClick: () => game.adjust(null),
+        "aria-label": feel.cancel.label, children: feel.cancel.label })),
   });
 }

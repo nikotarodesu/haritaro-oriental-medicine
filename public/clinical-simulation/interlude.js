@@ -1,5 +1,6 @@
 import { jsx, useEffect, useRef, useState, Portrait, Director, director } from "./engine.js";
 import { playInsight } from "./music.js";
+import { readPlayPreferences } from "./play-preferences.mjs";
 
 const el = (tag, className, ...children) => jsx(tag, { className, children });
 
@@ -64,14 +65,15 @@ function PatternSeals({ patient }) {
 export function CutIn({ caseDef, cutin, onDone, discovery }) {
   const { kind, title, sub } = cutin;
   const [closing, setClosing] = useState(false);
+  const short = readPlayPreferences().shortAnimation || window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   const dismiss = () => setClosing(true);
   const callbackRef = useRef(onDone);
   useEffect(() => { callbackRef.current = onDone; }, [onDone]);
   useEffect(() => {
     if (!closing) return;
-    const timer = setTimeout(() => callbackRef.current(), 260);
+    const timer = setTimeout(() => callbackRef.current(), short ? 0 : 260);
     return () => clearTimeout(timer);
-  }, [closing]);
+  }, [closing, short]);
   const mood = cutin.mood ?? (kind === "correct" ? "joy" : kind === "wrong" ? "anxiety" : "neutral");
   const correct = kind === "correct";
   const paired = correct && !!caseDef.companion;

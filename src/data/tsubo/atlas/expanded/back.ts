@@ -63,7 +63,7 @@ export const backPoints = {
   ...onView("sacrum", lumbar.map(([code, level, offset]) => {
     const { levelText, guide } = vertebraLocation(level, offset, "腰椎");
     const tipY = spinalLevels.lumbar.first + (level - 1) * spinalLevels.lumbar.spacing;
-    return [code, midlineX + offset * 19, tipY + (offset ? 0 : spinalLevels.depressionOffset), `pelvicMid lumbar${level}`, levelText, guide];
+    return [code, midlineX + offset * 19, tipY + (offset ? 0 : spinalLevels.depressionOffset), `pelvicMid lumbar${level}`, levelText, code === "gv3" ? `${guide}WHOでは左右の腸骨稜の最高点を結んだ高さを第4腰椎の目安としています。ただし体表の目印だけで椎骨の高さを確定できるとは限りません。` : guide];
   })),
   ...onView("sacrum", sacralRows.map(([code, level, offset]) => [
     code, midlineX + offset * 19, sacralForamina[level - 1].y, `pelvicMid hole${level}`,
@@ -89,10 +89,10 @@ export const backPoints = {
     ["gb30", trochanter.x + (hiatus.x - trochanter.x) / 3, trochanter.y + (hiatus.y - trochanter.y) / 3,
       "sacralNotch trochanterBack", "太ももの外側の骨と仙骨下部の中央を結ぶ線で、外側から3分の1", "お尻を後ろから見た図で、太ももの外の骨の出っ張りと、仙骨の下部の中央を確認します。二点を結び、太ももの外側の骨から3分の1の位置です。",
       `M${hiatus.x} ${hiatus.y}L${trochanter.x} ${trochanter.y}`],
-    ["gv2", hiatus.x, hiatus.y, "sacralNotch pelvicMid", "腰の下にある仙骨の下部の開きの位置で、背中の中央線上", "腰の中央を下へたどり、尾骨につながる手前の仙骨の下部を図で確認します。腰陽関よりずっと下で、左右にある仙骨の孔より中央です。"],
+    ["gv2", hiatus.x, hiatus.y, "sacralNotch pelvicMid", "仙骨の下部、臀裂のすぐ上にある仙骨裂孔で、背中の中央線上", "腰の中央を下へたどり、尾骨につながる手前の仙骨の下部を図で確認します。腰陽関よりずっと下で、左右にある仙骨の孔より中央です。"],
   ]),
   ...onView("pelvis", [
-    ["gv1", 106, 217, "perineumBack tailTip", "尾骨の先端と肛門との間の中点", "体の後ろ側の基準を示す図で、背骨の最後にある尾骨の先端と肛門を確認します。外性器と肛門を基準にする会陰とは、肛門をはさんだ前後が違います。"],
+    ["gv1", 106, 217, "perineumBack tailTip", "尾骨先端より下で、尾骨の先端と肛門を結ぶ線の中点", "体の後ろ側の基準を示す図で、背骨の最後にある尾骨の先端と肛門を確認します。外性器と肛門を基準にする会陰とは、肛門をはさんだ前後が違います。"],
   ]),
   ...onView("thighBack", [
     ["bl36", glutealMidpoint.x, glutealMidpoint.y, "gluteFold hamstrings", "お尻と太ももの裏がつながる横じわの真ん中", "お尻の下端で横に伸びるしわを図で見ます。しわの内側の端や外側の端ではなく途中の中央です。殷門はそこからひざへ下がります。"],

@@ -1,4 +1,5 @@
 import { readGame, writeGame } from "./progress.mjs";
+import { withLoadoutChange } from "./completion.mjs";
 import { levelSteps } from "./campaign.mjs";
 
 export const paths = [
@@ -52,6 +53,7 @@ export function trainingFor(player, level) {
 
 // Apply one change to the latest local save. Switching never discards proficiency.
 export function train(action, id) {
+  return withLoadoutChange(() => {
   const game = readGame();
   const player = game.player;
   if (!player) return false;
@@ -65,6 +67,7 @@ export function train(action, id) {
   else return false;
   writeGame(game);
   return true;
+  });
 }
 
 export function prepare(patient, training) {

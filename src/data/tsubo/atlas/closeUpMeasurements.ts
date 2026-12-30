@@ -2,7 +2,7 @@ import { digitGeometry } from "./digits";
 import { forearmWristCreaseY, posteriorShoulder } from "./expanded/arms";
 import { posteriorThigh } from "./expanded/back";
 import { faceLandmarks } from "./expanded/head";
-import { flankLandmarks } from "./expanded/trunk";
+import { flankLandmarks, lowerAbdomenLandmarks } from "./expanded/trunk";
 import type { ExpandedView } from "./expanded/types";
 import { footLandmarks, medialFootLandmarks } from "./footLandmarks";
 import { lateralAnkleY, legLandmarks, medialAnkleY, outerShinAnkle, poplitealY, posteriorAnkleY, shinEndpoints, tiaokouReference, type LegView } from "./legLandmarks";
@@ -88,7 +88,7 @@ const expandedPlacements: Partial<Record<ExpandedView, Place>> = {
       ...fromMidline(marker),
       label: measure.amount === .5 ? [145, marker.y - 25] : undefined,
     };
-    if (code === "gb28") return { origin: [174, 204], rail: { axis: "parallel", shift: [13, -23] }, label: [163, 171] };
+    if (code === "gb28") return { origin: lowerAbdomenLandmarks.asis, rail: { axis: "parallel", shift: [13, -23] }, label: [163, 171] };
     if (code === "cv15") return vertical([centerX, 32], 49);
     return vertical(navel, 65, code === "gb27" ? undefined : [centerX, marker.y]);
   },

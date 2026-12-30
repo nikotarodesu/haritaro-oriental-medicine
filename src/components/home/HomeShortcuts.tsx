@@ -35,7 +35,7 @@ export function HomeResume() {
   const part = lastVisitedLectureId;
   const unit = part && getReadingUnitForLecture(part);
   if (!review && !unit) return null;
-  return <div className="flex items-center justify-between border-b border-frame text-sm">
+  return <div className="flex items-center justify-between border-t border-frame text-sm">
     {review ? <Link className="ui-text-link inline-flex min-h-11 items-center" href="/learn/review">間違えた問題を復習する →</Link>
       : unit && part && <Link className="ui-text-link inline-flex min-h-11 items-center" href={readingPartHref(part)}>第{readingUnits.indexOf(unit) + 1}講の続きから読む →</Link>}
     <button className="min-h-11 min-w-11" type="button" onClick={() => setHidden(true)} aria-label="今回の学習案内を閉じる">×</button>

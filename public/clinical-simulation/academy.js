@@ -21,8 +21,9 @@ export function Academy({ player, level, onClose, celebration }) {
   const [latest, markLatest] = useState(null);
   const [reset, confirm] = useState(false);
   useEffect(() => { if (celebration) playReward("level"); },[celebration]);
-  const spend = (action,id,text) => {
-    if (!train(action,id)) return;
+  const spend = async (action,id,text) => {
+    try { if (!await train(action,id)) return; }
+    catch (error) { say(error instanceof Error ? error.message : "変更できませんでした"); confirm(false); return; }
     markLatest(action === "learn" ? id : null);
     if (action !== "learn") playBonus();
     say(action === "learn" ? "" : text);

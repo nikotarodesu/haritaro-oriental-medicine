@@ -48,7 +48,7 @@ export function FollowupChance({ game }) {
 
 export function Interview({ game }) {
   const [review, setReview] = useState(null);
-  const left = game.limit - game.asked.length;
+  const left = game.limit - (game.diagnosticAsked ?? game.asked.length);
   const follow = game.followupLimit - game.followups.length;
   const extra = game.answers.filter(item => item.press && item.id !== game.cue && !game.followups.includes(item.id));
   return jsx("div", {
@@ -62,15 +62,16 @@ export function Interview({ game }) {
         const answer = game.answers.find(q => q.id === item.id);
         const label = shortLabel(item.label);
         return jsx("button", {
-          type: "button", className: answer ? "answered" : "", disabled: !answer && left === 0,
-          "aria-label": answer ? label + "の答えを読み返す" : label,
+          type: "button", className: answer ? "answered" : "", disabled: !answer && !item.freeContext && left === 0,
+          "aria-label": answer ? label + "の答えを読み返す" : label + (item.freeContext ? "（質問回数を使わない経過確認）" : ""),
           onClick: () => {
             if (answer) { playOpen(); setReview(answer); }
             else game.ask(item);
           },
-          children: [seal(answer ? "check" : symbol(label)), el("span", "", label)],
+          children: [seal(answer ? "check" : symbol(label)), el("span", "", label + (item.freeContext ? "（別枠）" : ""))],
         }, item.id);
       })),
+      game.caseDef.questions.some(item=>item.freeContext) && el("p","review-note","経過確認の別枠は、残りの診断質問回数を使いません。"),
       extra.length > 0 && follow > 0 && el("section", "followups",
         el("h4", "", seal("star"), "深掘り　あと" + follow + "回", el("small", "", "質問回数は減りません")),
         extra.map(item => jsx("button", {
@@ -122,7 +123,7 @@ const basics = {
 
 export function Candidates({ game }) {
   const keyClues = game.clues.filter(item => item.relevance === "key");
-  const hidden = game.caseDef.visit?.rules.blind;
+  const hidden = !!game.selfJudge || game.caseDef.visit?.rules.blind;
   const paired = !!game.caseDef.companion;
   return el("section", "candidates",
     el("div", "command-heading", el("h3", "", el("span", "step-no", "1"), paired ? "主証と兼証を選ぶ" : "証を選ぶ"),
@@ -144,8 +145,8 @@ export function Candidates({ game }) {
         ],
       }, name);
     })),
-    el("p", "match-legend", hidden ? "上級課題　所見の数は非表示。重なりマップで比べよう。" : "◆ は候補を支える主な所見の数（最大3件）"),
-    (game.caseDef.visit || game.tutorial) && el("details", "pattern-guide",
+    el("p", "match-legend", game.selfJudge ? "自己判断モード　所見を読み、候補を自分で見比べよう。" : hidden ? "上級課題　所見の数は非表示。重なりマップで比べよう。" : "◆ は候補を支える主な所見の数（最大3件）"),
+    !game.selfJudge && (game.caseDef.visit || game.tutorial) && el("details", "pattern-guide",
       el("summary", "", "証の手引き　候補を見比べる"),
       game.caseDef.patternOptions.map(name => el("p", "", el("b", "", name), profiles[name]?.contrast ?? basics[name]))),
     el("p", "decisive-line", "決め手　", game.decisiveCount,
@@ -172,13 +173,13 @@ export function Evidence({ game }) {
           game.setEvidence(ids => ids.includes(item.id) ? ids.filter(id => id !== item.id) : [...ids, item.id]);
         },
         children: [slot < 0 ? seal(kind) : el("b", "", slot + 1), el("span", "", item.title),
-          paired && el("span", "basis-marks",
+          paired && !game.selfJudge && el("span", "basis-marks",
             item.supports.includes(game.candidate) && el("i", "main", "主"),
             item.supports.includes(game.slots.other) && el("i", "other", "兼"))],
       }, item.id);
     })),
-    paired && (!goal || !game.slots.other || !game.candidate) && el("p", "pair-hint", "主・兼の印は選んだ証と所見の重なりです。"),
+    paired && !game.selfJudge && (!goal || !game.slots.other || !game.candidate) && el("p", "pair-hint", "主・兼の印は選んだ証と所見の重なりです。"),
     goal && game.candidate && (!paired || game.slots.other) &&
-      (game.linked ? el("p", "ready-line", seal("check"), paired ? "主証と兼証の根拠がそろいました" : "「" + game.candidate + "」の根拠を" + game.evidence.length + "個選択中")
+      (game.selfJudge && !game.accepted ? el("p", "ready-line", "選択した根拠を確認してから確定しよう。") : game.linked ? el("p", "ready-line", seal("check"), paired ? "主証と兼証の根拠がそろいました" : "「" + game.candidate + "」の根拠を" + game.evidence.length + "個選択中")
         : el("p", "pair-hint missing-link", "片方の根拠が不足しています。このままでは証立ては最大30点です。")));
 }

@@ -1,3 +1,4 @@
+import { spotZoneIds } from "./exam-spots.mjs";
 import {
   jsx, useState, useEffect, useRef, playSelect, vibrate, Portrait, visualClues,
   tongueFor, abdomenFor, pulseFor, pulseStrength, pulseWave, pulseBand,
@@ -40,8 +41,8 @@ function reading(label, body) {
   return jsx("div", { className: "reading", role: "status", children: [el("strong", "", label), el("p", "", body)] });
 }
 
-function SpotExam({ kind, caseDef, level, branch, light, onDone, onCancel }) {
-  const [seen, setSeen] = useState([]);
+function SpotExam({ kind, caseDef, level, branch, light, alreadySeen = [], onDone, onCancel }) {
+  const [seen, setSeen] = useState(() => [...new Set(alreadySeen)].filter(id=>spotZoneIds(kind,caseDef).includes(id)));
   const [selected, select] = useState(null);
   const tongue = kind === "tongue" && tongueFor(caseDef);
   const detail = Math.min(3, level + (light ? 1 : 0));
@@ -81,10 +82,11 @@ function SpotExam({ kind, caseDef, level, branch, light, onDone, onCancel }) {
     children: [el("span", seen.includes(zone.id) ? "visited" : "", seen.includes(zone.id) ? "✓" : i + 1), zone.label],
   }, zone.id)));
   const feedback = active ? reading(active.label + "　" + active.reaction,
-    active.detail || (seen.length === zones.length ? "すべての部位を確認しました。" : "ほかの部位も見てみよう。"))
+    [active.detail, seen.length === zones.length ? "すべての部位を確認しました。" : "まだ見ていない部位があります。"].filter(Boolean).join(" "))
     : reading("どこから診る？", "図の中でも、部位の名前でも選べます。");
   return jsx(Exam, {
-    kind, onCancel, onDone, stage, ready: !!active,
+    kind, onCancel, onDone: () => onDone([...seen], zones.length), stage, ready: !!active,
+    action: seen.length < zones.length ? "確認した部位だけ記録" : "記録して戻る",
     progress: "確認 " + seen.length + " / " + zones.length,
     equipment: !level ? titles[kind] + "Lv.1で詳しい所見を記録できます。" : light ? "LED舌診ライト使用中" : null,
     hint: tongue ? "部位をタップして、色や形を見比べよう。" : "部位を押して、お腹の反応を確かめよう。",
@@ -129,6 +131,7 @@ export function Inspection({ caseDef, skillLevel, branch, loupe, alreadyFound, o
       setCenter(clampCamera(drag.center + (drag.y - event.clientY) / 1.5));
     },
     onLostPointerCapture: () => { setDrag(null); },
+    onPointerCancel: () => { setDrag(null); },
     children: [
       jsx("div", { className: "subject", style: { transform: "translateY(" + (-center * 1.5) + "px)" },
         children: jsx(Portrait, { figure: caseDef.figure, tone: caseDef.face, sex: caseDef.sex, still: true }) }),
@@ -136,7 +139,8 @@ export function Inspection({ caseDef, skillLevel, branch, loupe, alreadyFound, o
     ],
   });
   return jsx(Exam, {
-    kind: "visual", onCancel, ready: found.length > 0, onDone: () => onDone(found),
+    kind: "visual", onCancel, ready: found.length > 0, onDone: () => onDone([...found], clues.length),
+    action: found.length < clues.length ? "発見した所見だけ記録" : "記録して戻る",
     progress: "発見 " + found.length + " / " + clues.length,
     hint: "上下にスワイプして、特徴を探そう。",
     equipment: loupe ? "ルーペで視野が広がっています" : null,
@@ -190,13 +194,31 @@ export function samplePulse(prev, profile, level, duration, dt, pressure, sampli
   };
 }
 
+// An interrupted hand contact is not a continuous press. Preserve the
+// measurement already collected, but require a fresh press after leaving the
+// tab or window. Explicit depth presets remain available for keyboard use.
+export function watchPulseRelease(doc, win, release) {
+  const visibility = () => { if (doc.hidden) release(); };
+  doc.addEventListener("visibilitychange", visibility);
+  win.addEventListener("blur", release);
+  return () => {
+    doc.removeEventListener("visibilitychange", visibility);
+    win.removeEventListener("blur", release);
+  };
+}
+
 export function Pulse({ caseDef, level, branch, stable, onDone, onCancel }) {
   const [profile] = useState(() => pulseFor(caseDef));
   const [readingState, setReading] = useState({ depth: 0, elapsed: 0, beats: 0, seen: [], strength: 0 });
   const [preset, setPreset] = useState(null);
-  const [touch, setTouch] = useState(null);
   const touchRef = useRef(null);
-  useEffect(() => { touchRef.current = touch; }, [touch]);
+  const updateTouch = next => {
+    touchRef.current = next;
+  };
+  useEffect(() => watchPulseRelease(document, window, () => {
+    // Update the ref synchronously, before any subsequent timer tick.
+    touchRef.current = null;
+  }), []);
   const { depth, elapsed, beats, seen, strength } = readingState;
   const speed = stable ? 0.85 : 1;
   const duration = (level >= 3 ? 2000 : level >= 2 ? 2500 : 3200) * speed;
@@ -232,9 +254,9 @@ export function Pulse({ caseDef, level, branch, stable, onDone, onCancel }) {
   }, [beat, strength]);
   const press = (y, time) => {
     setPreset(null);
-    setTouch({ y, depth, time, drag: depth });
+    updateTouch({ y, depth, time, drag: depth });
   };
-  const release = () => setTouch(null);
+  const release = () => updateTouch(null);
   const signal = !reduced && !ready ? pulseWave(beats % 1, profile) * Math.min(1, strength * 1.6) : 0;
   const sampling = jsx("button", {
     type: "button", className: "pulse-pad", disabled: ready, "aria-label": "指を当てる（長押し）",
@@ -244,7 +266,10 @@ export function Pulse({ caseDef, level, branch, stable, onDone, onCancel }) {
       press(event.clientY, event.timeStamp);
     },
     onPointerMove: event => {
-      if (touch && event.isPrimary) setTouch({ ...touch, drag: Math.min(1, touch.depth + (event.clientY - touch.y) / 130) });
+      if (touchRef.current && event.isPrimary) {
+        const current = touchRef.current;
+        updateTouch({ ...current, drag: Math.min(1, current.depth + (event.clientY - current.y) / 130) });
+      }
     },
     onLostPointerCapture: release, onPointerCancel: release, onBlur: release,
     onKeyDown: event => {

@@ -14,6 +14,8 @@
 .music-switch span { font-family: sans-serif; font-size: 1.12rem; }
 .music-switch[aria-pressed=true] { color: var(--sun); background: #1f364a; }
 .music-switch[aria-pressed=false] { text-decoration: line-through; }
+/* When global sound is muted, the BGM control is a combined enable action. */
+.music-switch[data-master-muted=true] { color: var(--dim); text-decoration: none; white-space: nowrap; }
 .clinic-status .music-switch { flex-shrink: 0; }
 .consultation > header .turn-steps { justify-content: space-around; font-weight: 700; }
 .turn-steps [data-passed=true] :is(span:last-child, button)::before { content: "✓ "; color: var(--mint); }
@@ -151,6 +153,7 @@
 /* Placement board and the editable five-slot treatment plan. */
 .consultation[data-phase=treatment] .workbench { grid-template-columns: minmax(0, 1.02fr) minmax(0,1fr); }
 .consultation[data-phase=treatment] .conversation > section { margin: 0; }
+.treatment-cue { flex-shrink: 0; margin: .35rem .55rem 0; color: var(--gold); font-size: .85rem; line-height: 1.45; font-weight: 600; overflow-wrap: anywhere; }
 .point-map {
   display: flex; flex-direction: column; min-height: 0; min-width: 0; overflow: hidden;
   border-radius: 14px; background: #122435; border: 1px solid #ccae72; box-shadow: var(--frame);
@@ -419,3 +422,10 @@
 @media (prefers-reduced-motion: reduce) {
   .orbit, .point-spark, .point-ring { display: none; }
 }
+/* A 140ms beat is shorter than the point-name entrance animation. Keep
+   the selected point, name and order immediately legible in short mode. */
+.performance.short-show *, .performance.short-show *::before, .performance.short-show *::after {
+  animation: none !important;
+  transition: none !important;
+}
+.performance.short-show :is(.orbit, .point-spark, .point-ring) { display: none; }

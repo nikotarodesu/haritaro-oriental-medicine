@@ -162,7 +162,7 @@ export default function QiBloodTriangle() {
                 </span>
               </div>
               <p className="text-xs text-[#59615D] dark:text-[#A0B0BC] leading-relaxed">
-                「気為血之帥」は、血の巡りを気の推動作用と関連づける伝統的な説明です。気が物理的に血液を引っ張ることや、心臓・血管の働きの機序を示すものではありません。
+                「気為血之帥」は、血の生成・巡り・保持を気の働きと関連づける伝統的な説明です。気が物理的に血液を引っ張ることや、心臓・血管の働きの機序を示すものではありません。
               </p>
               <div className="p-3 rounded-xl bg-paper  border border-[#E8E1D1] dark:border-[#2A3B4A] text-xs">
                 <strong className="text-[#C62828] block mb-1">【伝統的な関連例】気滞と瘀血</strong>
@@ -175,14 +175,14 @@ export default function QiBloodTriangle() {
             <div className="p-5 rounded-2xl bg-white dark:bg-[#1A2530] border-2 border-[#D32F2F]/50 shadow-sm space-y-3">
               <div className="flex items-center justify-between">
                 <span className="font-serif font-bold text-base text-[#D32F2F]">
-                  【血為気之母（けつはきのはは）】
+                  【血為気之母（けつはきのぼ）】
                 </span>
                 <span className="text-[10px] px-2 py-0.5 rounded-full bg-[#FDECEC] text-[#D32F2F] font-bold">
                   血が気を支える関係
                 </span>
               </div>
               <p className="text-xs text-[#59615D] dark:text-[#A0B0BC] leading-relaxed">
-                「血為気之母」は、血の滋養と気の働きを相互に関連づける伝統的な説明です。「器・乗り物」は記憶を助ける比喩で、気が空気中へ霧散するという物理現象を意味しません。
+                「血為気之母」は、血が気を生み、載せて支えるという伝統的な説明です。「器・乗り物」は記憶を助ける比喩で、気が空気中へ霧散するという物理現象を意味しません。
               </p>
               <div className="p-3 rounded-xl bg-paper  border border-[#E8E1D1] dark:border-[#2A3B4A] text-xs">
                 <strong className="text-[#D32F2F] block mb-1">【用語と安全性】気随血脱</strong>
@@ -222,7 +222,7 @@ export default function QiBloodTriangle() {
                 </span>
               </div>
               <p className="text-xs text-[#59615D] dark:text-[#A0B0BC] leading-relaxed">
-                「津血同源」は、津液と血の生成・滋養を共通の由来から説明する伝統的な概念です。津液を血漿と同一視したり、血管内外の液体の交換をこの概念だけで説明したりしません。
+                「津血同源」は、津液と血が飲食に由来し、互いの生成にも関わるという伝統的な概念です。津液を血漿と同一視したり、血管内外の液体の交換をこの概念だけで説明したりしません。
               </p>
               <div className="p-3 rounded-xl bg-paper  border border-[#E8E1D1] dark:border-[#2A3B4A] text-xs">
                 <strong className="text-[#7B1FA2] block mb-1">【古典の読み方】汗と血の喪失を関連づける記述</strong>

@@ -15,7 +15,7 @@ export const APPLIED_ARTICLE_FIGURES: Record<string, ReadingInsert[]> = {
           { label: "苔の性状", description: "", icon: "eye" },
           { label: "舌そのものの色", description: "", icon: "eye" },
         ],
-        caption: "GwetのAC2で、同じ写真の特徴を評価者どうしがどの程度同じように分類したかを示します。棒の表示範囲は0〜1です。病気を判定する精度は別の比較で調べます。",
+        caption: "評価者どうしの一致度（GwetのAC2）から、原著の3項目を抜粋しています。棒の表示範囲は0〜1です。病気を判定する精度は別の比較で調べます。",
       },
     },
   ],

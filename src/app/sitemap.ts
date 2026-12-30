@@ -107,9 +107,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: baseUrl + EXTRA_POINTS_PATH, lastModified: new Date(EXTRA_POINTS_REVISED_AT) },
     ...EXTRA_POINTS.map(point => ({
       url: baseUrl + point.href,
-      lastModified: new Date(point.code === "EX-HN15"
-        ? PAGE_REVISIONS[point.href] ?? EXTRA_POINTS_REVISED_AT
-        : EXTRA_POINTS_REVISED_AT),
+      lastModified: new Date([PAGE_REVISIONS[point.href], EXTRA_POINTS_REVISED_AT].filter(Boolean).sort().at(-1) ?? EXTRA_POINTS_REVISED_AT),
       images: [baseUrl + getExtraPointLocationImage(point).src],
     })),
     {

@@ -39,4 +39,11 @@ for (const [code, [neighbor, text]] of Object.entries(POINT_CONTRASTS)) {
   }
 }
 assert.equal(getPointContrast('missing', 'missing'), undefined);
+// WHO 2009 p.185: GB28 is inferomedial to ASIS, not anteroinferior.
+const gb28=load('src/data/tsubo/acupointsMaster').ACUPOINTS_MASTER.find(p=>p.codeLower==='gb28');
+assert.match(gb28.locationSimple,/中央寄りへ斜め下に0.5寸/);
+assert.match(gb28.locationDetail,/内下方0.5寸（骨度法）。五枢（GB27）の内下方0.5寸/);
+assert.match(whoLocations.gb28,/内下方へ0.5寸/);
+assert.doesNotMatch(gb28.locationDetail,/前下方/);
+
 console.log('Atlas contrasts:', summaries.size, 'cards;', missingStudy.length, 'articles without a study;', sparse.length, 'articles with one study and no traditional use label covered.');

@@ -1,6 +1,7 @@
 import { cases, tutorialCase, unlocked } from "./engine.js";
 import { profiles } from "./patterns.mjs";
 import { findingsFor } from "./findings.mjs";
+import { methodContextFor, generatedPointMethod } from "./clinical-logic.mjs";
 
 const original = [...cases, tutorialCase];
 const markers = new Map();
@@ -23,6 +24,7 @@ function plan(main, companion, seed, practice) {
   const lead = pair(first);
   const support = pair(second.filter(name => !lead.includes(name)));
   const related = new Set([...first, ...second]);
+  const methodContext = methodContextFor(main, companion);
   const options = [...related];
   const others = [...markers.keys()].filter(name => !related.has(name));
   const offset = seed % others.length;
@@ -36,9 +38,12 @@ function plan(main, companion, seed, practice) {
       (role === "main" ? "主訴" : companion ? "背景の訴え" : "補助") + "の枠で加点されます。"
       : effectiveness ? "今回の組み合わせでは補助点。要穴を優先すると配穴の評価が上がります。"
       : "今回の課題に対応するカードではありません。";
-    return { ...anchor, reason, role, effectiveness };
+    const method = generatedPointMethod(methodContext, role, name);
+    // The anchor supplies artwork only; never inherit its previous clinical method or reason.
+    return {name, view:anchor.view, x:anchor.x, y:anchor.y, code:anchor.code,
+      method, reason: reason + (method === 'either' ? ' 刺激方法は今回の設定で限定しません。' : ' 冷えのある架空症例の課題として灸を評価します。'), role, effectiveness };
   });
-  return { points, order: { lead, support,
+  return { points, methodContext, order: { lead, support,
     note: companion ? "主証の要穴から兼証の要穴へつなぐと＋3点。" : "主訴の要穴から補助のカードへつなぐと＋3点。" } };
 }
 

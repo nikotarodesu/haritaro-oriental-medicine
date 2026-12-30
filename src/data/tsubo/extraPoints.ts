@@ -34,18 +34,21 @@ const originalPoints = [
     position: "左右の眉の内側の端を結んだ線の中央、眉間のくぼみです。",
     figureDescription: "顔を正面から見た図。左右の眉頭を白丸で、ちょうど中間にある印堂を橙色の丸で示しています。",
     figureCaption: "正面から見た顔",
-    nearby: [{ name: "攅竹", code: "BL2", href: "/tsubo/bl2", distinction: "左右それぞれの眉頭のくぼみ。" }],
+    nearby: [
+      { name: "攅竹", code: "BL2", href: "/tsubo/bl2", distinction: "左右それぞれの眉頭のくぼみ。" },
+      { name: "魚腰", code: "EX-HN4", href: `${EXTRA_POINTS_PATH}/yuyao`, distinction: "左右それぞれの眉の中央、正面を向いた瞳の真上。" },
+    ],
     sources: [
       whoNomenclature,
       {
         title: "中国国家規格 GB/T 12346—2021『経穴名称と位置』",
         href: "https://www.ntcamsac.ac.cn/upload/std_info/202306192125376309.pdf#page=43",
-        note: "第5.13.25項で、印堂の位置と督脈でのコード（GV24+）を確認しました。",
-        checkedAt: "2026-11-25",
+        note: "第5.13.25項では左右の眉の内側端の間のくぼみとし、左右の攅竹（BL2）を結ぶ線の中点と補足しています。コードはGV24+です。",
+        checkedAt: "2026-12-26",
       },
     ],
     caution: "目やまぶたは押さず、眉頭の位置を図で確認してください。",
-    distinction: "眉頭の左右にある攅竹とは異なり、印堂は眉頭を結んだ中央の1か所です。",
+    distinction: "攅竹は左右それぞれの眉頭、魚腰は左右それぞれの眉の中央です。印堂は左右の攅竹を結ぶ線の中点に1か所あります。",
     classification: "WHOの名称案では奇穴「EX-HN3」、中国の2021年版規格では督脈の「GV24+」と表記されています。どちらも眉間の印堂を指します。",
   },
   {
@@ -64,7 +67,7 @@ const originalPoints = [
     bodyPart: "こめかみ",
     description: "太陽は、眉尻と目尻の中間から耳の方に寄った、こめかみのくぼみです。顔を横から見た図で位置を確かめます。",
     landmark: "眉尻と目尻",
-    position: "眉尻（眉の外側の端）と目尻の中間から、耳の方へ中指の横幅ほど進んだくぼみです。左右のこめかみにあります。",
+    position: "眉尻の糸竹空（TE23）と目尻の外側の瞳子髎（GB1）を結ぶ線の中点から、耳の方へ中指の横幅ほど離れたくぼみです。左右のこめかみにあります。規格の目安は約一横指で、骨度寸とは異なります。",
     figureDescription: "顔を横から見た図。眉尻と目尻を白丸で、その中間より耳の方にある太陽を橙色の丸で示しています。",
     figureCaption: "横から見た顔（鼻が左、耳が右）",
     nearby: [
@@ -75,9 +78,9 @@ const originalPoints = [
       whoNomenclature,
       {
         title: "中国国家規格 GB/T 40997—2021『経外奇穴名称と位置』",
-        href: "https://zynj.shutcm.edu.cn/_upload/article/files/66/b4/b34a95604d04b0bf686251b2d317/72823dbe-8f55-4e2b-b98b-ff106160f598.pdf#page=6",
-        note: "第7.1.4項で、太陽の位置と目印を確認しました。",
-        checkedAt: "2026-11-25",
+        href: "https://www.ntcamsac.ac.cn/upload/std_info/202306192147233032.pdf#page=6",
+        note: "第7.1.4項の注記では糸竹空（TE23）と瞳子髎（GB1）を結ぶ線の中点から外側へ約一横指（中指）と説明しています。",
+        checkedAt: "2026-12-26",
       },
     ],
     caution: "こめかみや目の周りを強く押して、くぼみを探さないでください。",
@@ -91,7 +94,7 @@ export type ExtraPoint = {
   slug: string; href: string; name: string; kana: string; code: string;
   alternateCodes: readonly string[]; aliases?: readonly string[]; pinyin: string;
   nameNote: { text: string; source: string; href: string };
-  sources: readonly [Source, Source];
+  sources: readonly [Source, Source, ...Source[]];
   bodyPart: string; description: string; landmark: string; position: string;
   figureDescription: string; figureCaption: string;
   nearby: readonly { name: string; code: string; href: string; distinction: string }[];
@@ -100,8 +103,9 @@ export type ExtraPoint = {
 
 type Content = {
   code: string; name: string; kana: string; pinyin: string; location: string; landmark: string;
-  distinguish: string; caution: string; sourceUrl: string; sourceLabel: string;
+  distinguish: string; caution: string; sourceUrl: string; sourceLabel: string; positionCheckedAt?: string;
   aliases?: string[]; priorNames?: string[]; classification?: string; history?: string; historyUrl?: string; historyLabel?: string;
+  previousSourceUrl?: string; previousSourceLabel?: string;
   bodyPart?: string; nearby?: { name: string; code: string; href: string; distinction: string }[];
 };
 
@@ -175,7 +179,8 @@ const writePoint = (row: Content): ExtraPoint => {
     nearby: row.nearby?.length ? row.nearby : neighbor ? [{ name: neighbor[0], code: neighbor[1], href: "/tsubo/" + neighbor[1].toLowerCase(), distinction: neighbor[2] }] : [],
     distinction: row.distinguish, caution: row.caution,
     nameNote: { text: row.history ?? `WHO名称案では「${row.name}（${row.code}）」と表記されます。`, href: row.historyUrl ?? nameSource.href, source: row.historyLabel ?? nameSource.title },
-    sources: [nameSource, { title: row.sourceLabel, href: row.sourceUrl, note: "位置の根拠にした資料です。WHOの名称案は名称・コードの資料として区別しています。", checkedAt: EXTRA_POINTS_REVISED_AT }],
+    sources: [nameSource, { title: row.sourceLabel, href: row.sourceUrl, note: "位置の根拠にした資料です。WHOの名称案は名称・コードの資料として区別しています。", checkedAt: row.positionCheckedAt ?? EXTRA_POINTS_REVISED_AT },
+      ...(row.previousSourceUrl && row.previousSourceLabel ? [{ title: row.previousSourceLabel, href: row.previousSourceUrl, note: "現行の位置とは異なる旧版の記載を確認するための資料です。", checkedAt: row.positionCheckedAt ?? EXTRA_POINTS_REVISED_AT }] : [])],
     classification: row.classification ?? null,
   };
 };

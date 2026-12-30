@@ -378,3 +378,28 @@ body:has(.game-modal[open], .fixed[role=dialog]) { overflow: hidden; }
 @media (prefers-reduced-motion: reduce) {
   #game *, #game *::before, #game *::after { animation: none !important; transition: none !important; }
 }
+
+/* Long-session preferences and progress targets. */
+.play-settings { display:grid; gap:.7rem; padding-top:.5rem; }
+.play-settings h3 { margin:.3rem 0; }
+.preference-row { display:grid; grid-template-columns:1.8rem minmax(0,1fr); align-items:start; gap:.6rem; min-height:44px; padding:.5rem; }
+.preference-row input { width:1.25rem; height:1.25rem; margin:.2rem; accent-color:#e6bb69; }
+.preference-row span { display:grid; gap:.18rem; }
+.preference-row small, .growth-target small { line-height:1.5; }
+.clinic-name-settings { display:grid; gap:.5rem; }
+.clinic-name-settings input { min-width:0; min-height:44px; width:100%; box-sizing:border-box; font:inherit; border:1px solid currentColor; border-radius:6px; padding:.45rem .6rem; color:inherit; background:transparent; }
+.growth-target { display:grid; gap:.2rem; padding:.55rem .65rem; margin:.45rem 0; border:1px solid currentColor; border-radius:8px; }
+.growth-target small { font-size:.8em; }
+.growth-target summary { min-height:44px; align-content:center; cursor:pointer; font-weight:700; }
+.growth-target p { margin:.35rem 0; }
+.recognition { display:block; margin:.7rem 0; overflow-wrap:anywhere; }
+.seal-row button { min-height:44px; min-width:0; max-width:100%; overflow-wrap:anywhere; margin:.3rem auto 0; }
+.shop-sign h2, .inscription h2 { overflow-wrap:anywhere; }
+
+/* Story checkpoint UI. No transient clinical dialog is saved. */
+.checkpoint-panel { display:grid; gap:.5rem; padding:.7rem; margin:.45rem 0; border:1px solid var(--border); background:var(--surface); border-radius:var(--radius); }
+.checkpoint-panel h3,.checkpoint-panel p { margin:0; overflow-wrap:anywhere; line-height:1.5; }
+.checkpoint-panel button { min-height:44px; }
+.checkpoint-panel [role="status"]:empty { display:none; }
+.checkpoint-discard { display:grid; gap:.4rem; }
+.leave-prompt [role="status"] { font-size:.9rem; color:var(--dim); }

@@ -448,6 +448,40 @@ export const PAGE_REVISIONS: Record<string, string> = {
   ].map(route => [route, '2026-12-24'])),
   // 正中の詳細穴の片側表示、機能性ディスペプシア・頸性頭痛の研究カード本文を改訂。
   ...Object.fromEntries(["cv4","gv20","cv12","st42","st40","st36","st34","st38","st35","st33","st32","bl21","gb40","gb37","gb36","gb34","te16","bl10","gb20","gb12","li4","lr3","gb41"].map(code => [`/tsubo/${code}`, '2026-12-24'])),
+  // 2026-12-30 一括更新したページのみ。
+  ...Object.fromEntries([
+    // 本文・公開解説・確認問題・図に変更があった講義のみ。
+    '/curriculum/lecture-lifedynamics-3', '/curriculum/lecture-lifedynamics-4', '/curriculum/lecture-lifedynamics-5', '/curriculum/lecture-lifedynamics-6', '/curriculum/lecture-lifedynamics-7', '/curriculum/lecture-lifedynamics-8', '/curriculum/lecture-lifedynamics-9', '/curriculum/lecture-lifedynamics-10', '/curriculum/lecture-lifedynamics-11', '/curriculum/lecture-lifedynamics-12', '/curriculum/lecture-wuxing-1', '/curriculum/lecture-wuxing-2', '/curriculum/lecture-wuxing-3', '/curriculum/lecture-wuxing-4', '/curriculum/lecture-wuxing-5', '/curriculum/lecture-wuxing-6', '/curriculum/lecture-wuxing-7', '/curriculum/lecture-wuxing-8', '/learn/lectures/five-elements', '/learn/lectures/daily-and-seasonal-changes',
+    '/curriculum/lecture-zangfu-1', '/curriculum/lecture-zangfu-2', '/curriculum/lecture-zangfu-3', '/curriculum/lecture-zangfu-4', '/curriculum/lecture-zangfu-5', '/curriculum/lecture-meridians-1', '/curriculum/lecture-meridians-2', '/curriculum/lecture-meridians-3', '/curriculum/lecture-meridians-4', '/learn/lectures/zangfu-basics', '/curriculum/lecture-qiblood-1', '/curriculum/lecture-qiblood-2', '/curriculum/lecture-qiblood-3', '/curriculum/lecture-qiblood-4', '/curriculum/lecture-qiblood-5', '/learn/lectures/qi-blood-fluids', '/curriculum/lecture-lifedynamics-1', '/curriculum/lecture-lifedynamics-2', '/learn/lectures/body-functions', '/learn/lectures/triple-burner-and-movement',
+    ...["lecture-pathomechanism-1", "lecture-pathomechanism-2", "lecture-pathomechanism-3", "lecture-pathomechanism-4", "lecture-pathomechanism-5", "lecture-pathomechanism-6", "lecture-pathomechanism-7", "lecture-pathomechanism-8", "lecture-pathomechanism-9", "lecture-pathomechanism-10", "lecture-pathomechanism-11", "lecture-pathomechanism-12"].map(id => '/curriculum/' + id),
+    ...["lecture-diagnosis-1", "lecture-diagnosis-2", "lecture-diagnosis-3", "lecture-diagnosis-4", "lecture-diagnosis-5", "lecture-diagnosis-6", "lecture-diagnosis-7", "lecture-diagnosis-8", "lecture-diagnosis-9", "lecture-diagnosis-10", "lecture-diagnosis-11", "lecture-diagnosis-12"].map(id => '/curriculum/' + id),
+    ...["lecture-treatment-1", "lecture-treatment-2", "lecture-treatment-3", "lecture-treatment-4", "lecture-treatment-5", "lecture-treatment-6", "lecture-treatment-7", "lecture-treatment-8", "lecture-treatment-9", "lecture-treatment-10", "lecture-treatment-11", "lecture-treatment-12"].map(id => '/curriculum/' + id),
+    ...["lecture-practice-1", "lecture-practice-2", "lecture-practice-3", "lecture-practice-4", "lecture-practice-5", "lecture-practice-6", "lecture-practice-7", "lecture-practice-8", "lecture-practice-9", "lecture-practice-10", "lecture-practice-11", "lecture-practice-12"].map(id => '/curriculum/' + id),
+    '/tsubo/ht1', '/tsubo/te4', '/tsubo/te10',
+    '/tsubo/ki12', '/tsubo/ki15', '/tsubo/st29', '/tsubo/st28', '/tsubo/sp13', '/tsubo/st15', '/tsubo/st18', '/tsubo/si5', '/tsubo/si8', '/tsubo/bl43', '/tsubo/ht2', '/tsubo/bl59', '/tsubo/ki8', '/tsubo/ki14', '/tsubo/bl30', '/tsubo/sp8', '/tsubo/bl25', '/tsubo/li3', '/tsubo/gb24', '/tsubo/st30', '/tsubo/ki13', '/tsubo/ki17',   '/tsubo/gb29',
+    '/tsubo/st27',
+    '/tsubo/li17',
+    '/tsubo/st5', '/tsubo/li2',
+    '/tsubo/st19', '/tsubo/sp4',
+    '/tsubo/sp12', '/tsubo/ki5',
+    '/tsubo/cv22', '/tsubo/st9', '/tsubo/li7', '/tsubo/li13', '/tsubo/lu2', '/tsubo/lu7', '/tsubo/bl55', '/tsubo/bl56', '/tsubo/bl57', '/tsubo/bl12', '/tsubo/cv14',
+    '/tsubo/bl27', '/tsubo/bl24', '/tsubo/bl35', '/tsubo/cv8',
+    '/tsubo/st3', '/tsubo/li6', '/tsubo/bl1',
+    '/tsubo/st24', '/tsubo/st26',
+    '/tsubo/te8', '/tsubo/bl36', '/tsubo/bl26',
+    '/tsubo/bl4', '/tsubo/bl31', '/tsubo/bl33', '/tsubo/bl34', '/tsubo/bl54',
+    '/tsubo/ki11',
+    '/tsubo/te13', '/tsubo/pc4', '/tsubo/pairs', '/tsubo/te18', '/tsubo/te19', '/tsubo/te20', '/tsubo/te22', ...["li16","te15","te14","li11","li14","li15","li12","pc2"].map(code => '/tsubo/' + code),
+    '/tsubo/extra-points/sishencong', '/tsubo/extra-points/dangyang', '/tsubo/extra-points/yintang', '/tsubo/extra-points/yuyao', '/tsubo/extra-points/taiyang', '/tsubo/extra-points/erjian', '/tsubo/extra-points/qiuhou', '/tsubo/extra-points/shangyingxiang', '/tsubo/extra-points/neiyingxiang', '/tsubo/extra-points/juquan', '/tsubo/extra-points/haiquan', '/tsubo/extra-points/jinjin', '/tsubo/extra-points/yuye', '/tsubo/extra-points/yiming', '/tsubo/extra-points/jingbailao', '/tsubo/extra-points/zigong', '/tsubo/extra-points/dingchuan', '/tsubo/extra-points/jiaji', '/tsubo/extra-points/weiwanxiashu', '/tsubo/extra-points/pigen', '/tsubo/extra-points/xiazhishi', '/tsubo/extra-points/yaoyi', '/tsubo/extra-points/yaoyan', '/tsubo/extra-points/shiqizhui', '/tsubo/extra-points/zhoujian', '/tsubo/extra-points/erbai', '/tsubo/extra-points/zhongquan', '/tsubo/extra-points/yaoqi', '/tsubo/extra-points/zhongkui', '/tsubo/extra-points/dagukong', '/tsubo/extra-points/xiaogukong', '/tsubo/extra-points/yaotongdian', '/tsubo/extra-points/wailaogong', '/tsubo/extra-points/baxie', '/tsubo/extra-points/sifeng', '/tsubo/extra-points/shixuan', '/tsubo/extra-points/kuangu', '/tsubo/extra-points/heding', '/tsubo/extra-points/xinei', '/tsubo/extra-points/neixiyan', '/tsubo/extra-points/xiyan', '/tsubo/extra-points/dannang', '/tsubo/extra-points/lanwei', '/tsubo/extra-points/neihuaijian', '/tsubo/extra-points/waihuaijian', '/tsubo/extra-points/bafeng', '/tsubo/extra-points/duyin', '/tsubo/extra-points/qiduan', '/tsubo/si17', '/tsubo/te6', '/tsubo/te16', '/symptoms/allergic-rhinitis-hayfever', '/tsubo/li20', '/tsubo/li19', '/tsubo/gv23', '/tsubo/bl13', '/tsubo/bl20', '/tsubo/bl23', '/tsubo/gb1', '/tsubo/si18', '/tsubo/gb5', '/tsubo/bl2', '/tsubo/st4', '/tsubo/st6', '/tsubo/st7', '/tsubo/gb20', '/tsubo/li4', '/tsubo/st36', '/tsubo/ht4', '/tsubo/bl44', '/tsubo/cv23', '/tsubo/bl32', '/tsubo/bl39', '/tsubo/bl28', '/tsubo/st35', '/tsubo/ki10', '/symptoms/knee-joint-pain', '/tsubo/pc5', '/tsubo/ht7', '/symptoms/stress-insomnia',
+    '/', '/clinical/simulation', '/updates', '/learn/lectures/meridians-and-points', '/articles/science-of-tongue-diagnosis', '/articles/science-of-pulse-diagnosis', '/articles/science-of-abdominal-diagnosis', '/articles/science-of-qi-blood-fluid', '/learn/lectures/pathomechanism-basics', '/learn/lectures/qi-blood-and-patterns',
+    '/curriculum/lecture-intro-1', '/learn/lectures/getting-started', '/learn/lectures/reading-evidence', '/learn/lectures/yin-yang-basics', '/cases/case-14-knee-osteoarthritis', '/learn/lectures/how-patterns-change', '/learn/lectures/assessment-basics', '/learn/lectures/assessment-frameworks', '/learn/lectures/principles-and-goals',
+    ...["lu1","lu9","li18","cv4","cv12","st36","ki3","gb12","bl13","bl20","bl23","ki16","gv24","gb13","sp6","sp10","gv17","gv18","gv19","gv21","gv22","gv23","gv25","gv26","gv27","gv28","gb3","st7","bl62","st6","cv24","pc8","bl5","bl6","bl7","bl8","gb19","gb22","gb23","gb25","gb26","gb27","gb28","gb31","gb32","gb33","gb35","gb36","gb37","bl61","gb38","lr2","st41","bl40","gb30","gb40","gv1","gv4","gv5","gv6","gv7","gv8","gv9","gv10","gv11","gv12","gv13","gv3","gb39","gb41","gb42","st40","lr3","bl14","bl15","bl17","gb14","st1","te23","gb18","gb15","gb8","gb20","gv14","gv20","gb16","li4","pc6","st2","bl2","si12","si6","gb21","gb34","si3","si9","si10","si11","si13","si14","si15","te3","bl60","st8","gb4","gb5","gb6","gb7","gb9","gb10","gb11","bl9","bl10","te17","gb2","si19","te21","gv16","gv15","ki2","ki6","ht9","lu11","li1","st45","sp1","si1","bl67","ki1","pc9","te1","gb44","lr1","bl65","bl66","st44","st43","gb43","sp2","sp3","cv16","st42","bl21","ht8","bl18","lr14","cv17","te5","pc7","ht3","pc3","si4","li5","li10","lu5","lr4","sp5","lr5","lr6","lr7","lr8","lr11","lr12","lr9","lr10","st31","st34","sp10","sp9","sp6","gb34","st36","st37","st39","lr13","gv2","cv15","cv9","cv6","st25","st21","sp15","sp14","sp9","bl52","bl22","cv3","cv5","cv7","bl37","cv1","cv2","sp16","ki19","st20","st23","cv10","cv13"].map(code => '/tsubo/' + code),
+    '/symptoms/constipation-ibs',
+    '/tsubo/ki9', '/tsubo/si7', '/tsubo/sp7', '/tsubo/li9', '/tsubo/bl3', '/tsubo/lu10', '/curriculum/lecture-intro-2',
+    '/tsubo/st12', '/curriculum/lecture-intro-3',
+    '/tsubo/st11', '/tsubo/st10', '/curriculum/lecture-intro-4',
+    '/tsubo/sp21', '/curriculum/lecture-yinyang-1', '/curriculum/lecture-yinyang-2', '/curriculum/lecture-yinyang-3', '/curriculum/lecture-yinyang-4', '/curriculum/lecture-yinyang-5', '/curriculum/lecture-yinyang-6', '/curriculum/lecture-yinyang-7', '/tsubo/te9', '/curriculum/lecture-yinyang-8', '/tsubo/lu3',
+  ].map(route => [route, '2026-12-30'])),
 };
 export const SITE_UPDATES: readonly {
   date: string;
@@ -457,6 +491,11 @@ export const SITE_UPDATES: readonly {
   href?: string;
   links?: readonly { href: string; label: string }[];
 }[] = [
+  {
+    date: '2026-12-30', label: '臨床ゲームの安全な判断・採点・途中保存を改善',
+    text: '鍼灸の方法や患者さんの反応に応じてゲーム内の判断を見直せるようにしました。本編の途中保存と再開、採点と修業認定、記録の扱いを整理し、図鑑と講義の説明を見直し、研究アーカイブに推定値と95%信頼区間の図を加えました。トップの検索後の選択肢と練習への導線も見直しました。',
+    links: [{ href: '/clinical/simulation', label: '臨床シミュレーション' }, { href: '/tsubo/gb13', label: '本神の研究' }, { href: '/learn/lectures/qi-blood-and-patterns', label: '気血と証の講義' }],
+  },
   {
     date: '2026-12-24', label: '図鑑・講義・臨床演習の導線と解説を見直し',
     text: '図鑑の検索と比較、講義・症例の復習導線を整理し、受診の目安を読みやすくしました。養生ガイド、施術録の解説、研究記事も出典と照合し、記述や図を修正しました。',

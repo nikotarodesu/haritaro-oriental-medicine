@@ -20,11 +20,11 @@ export const chapterFor = day => chapters.findLast(([start]) => day >= start);
 export const dayLabel = day => day > finalDay ? "開業 " + (day - finalDay) + "日目" : day + "日目";
 export const exams = new Set([15, 30, 60, 90]);
 export const levelSteps = [0, 100, 240, 420, 650, 950, 1310, 1730, 2210, 2750, 3350, 4010, 4730, 5510, 6350, 7250, 8210, 9230];
-export const titles = ["見習い","一人前","頼れる先生","熟練","名医","伝説の鍼灸師","指南役","師範","名手","達人","大師範","名匠","師匠","大師匠","大家","巨匠","大名人","生きる伝説"];
+export const titles = ["入門I","入門II","入門III","基礎I","基礎II","基礎III","基礎修練","初級修練","初級実践","初級応用","中級修練","中級実践","中級応用","中級深化","上級準備一","上級準備二","上級準備三","上級入門準備"];
 
 // Keep all original XP thresholds, including overflow from old capped saves.
-const honors = [[19,"上級門人"],[23,"上級師範"],[27,"師範代"],[31,"流派の継承者"],
-  [35,"奥義の使い手"],[40,"流派師範"],[45,"免許皆伝"],[50,"宗家"],[51,"百錬の師"],
+const honors = [[19,"上級門人"],[23,"上級修練"],[27,"上級応用"],[31,"流派入門"],
+  [35,"流派修練"],[40,"流派実践"],[45,"流派応用"],[50,"流派研鑽"],[51,"百錬の師"],
   [60,"街の名匠"],[70,"一門の柱"],[80,"無双の師"],[90,"東方の至宝"],[99,"天下の大宗師"]];
 for (let lv = 19; lv <= 99; lv++) {
   const cost = lv <= 30 ? 320 + 10 * (lv - 19) : lv <= 50 ? 500 + 15 * (lv - 31) : 900 + 20 * (lv - 51);
@@ -32,6 +32,22 @@ for (let lv = 19; lv <= 99; lv++) {
   titles.push(honors.findLast(([start]) => lv >= start)[1]);
 }
 
+// The experience requirements and saved numeric XP remain unchanged. These
+// targets expose concrete rewards through the long early intervals.
+const growthTargets = [
+  [5, "新しいツボカードが開く"], [18, "基本ツボ・基本技能の段階を修了できる"],
+  [19, "上級スキル解放"], [30, "上級ポイントの獲得完了"],
+  [31, "流派選択と奥義解放"], [35, "流派の得意施術が強化"],
+  [40, "得意施術で経験値獲得"], [45, "奥義の評価が強化"],
+  [50, "奥義の経験値が増える"], [51, "開業後の熟練度獲得が増える"],
+  [60, "街の名匠"], [70, "一門の柱"], [80, "無双の師"], [90, "東方の至宝"], [99, "最高レベル"]
+];
+export function nextGrowthTarget(level) {
+  const target = growthTargets.find(([lv]) => lv > level);
+  if (!target) return null;
+  const [lv, label] = target;
+  return { level: lv, label, xp: levelSteps[lv - 1] };
+}
 // Name, reading, age, occupation, possible presentations, hair, jacket and routine.
 const roster = [
   ["yama","山田 こりえ","やまだ こりえ",34,"事務職","WWE","bob","#dfe7ee","新人と二人で月末の書類を片づけました。"],
