@@ -41,7 +41,6 @@ const OTHER_LINKS: readonly HeaderLink[] = [
   { href: "/glossary", label: "東洋医学の用語集" },
   { href: "/tsubo/practice", label: "経穴の復習" },
   { href: "/kikei", label: "奇経八脈" },
-  ALL_NAV_ITEMS.diagnosis,
   ALL_NAV_ITEMS.gorou,
   { href: "/safety", label: "安全性と受診の目安" },
 ];
@@ -369,6 +368,11 @@ export default function Header() {
                 {item.label}<ArrowRight aria-hidden="true" className="h-4 w-4 shrink-0" />
               </Link>
             ))}
+            <div className="flex flex-wrap gap-x-4 px-3 text-sm">
+              <Link prefetch={false} href="/tsubo/compare" className="ui-text-link min-h-11" onClick={closeNavigation}>ツボを比べる</Link>
+              <Link prefetch={false} href="/tsubo/extra-points" className="ui-text-link min-h-11" onClick={closeNavigation}>奇穴の図鑑</Link>
+              <Link prefetch={false} href="/tsubo/pairs" className="ui-text-link min-h-11" onClick={closeNavigation}>組み合わせ</Link>
+            </div>
           </section>
           <details className="border-b border-[var(--border-subtle)] pb-2"><summary className={`min-h-[44px] cursor-pointer rounded-lg px-3 py-2.5 text-base font-semibold ${FOCUS_STYLE}`}>学ぶ{learnActive ? <span className="ml-2 text-sm font-normal">（現在のカテゴリ）</span> : null}</summary><HeaderLinks links={LEARN_LINKS} pathname={pathname} onNavigate={closeNavigation} /></details>
           <details className="border-b border-[var(--border-subtle)] pb-2"><summary className={`min-h-[44px] cursor-pointer rounded-lg px-3 py-2.5 text-base font-semibold ${FOCUS_STYLE}`}>練習する{clinicalActive ? <span className="ml-2 text-sm font-normal">（現在のカテゴリ）</span> : null}</summary><ClinicalMenu pathname={pathname} onNavigate={closeNavigation} compact /></details>

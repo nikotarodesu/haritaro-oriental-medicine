@@ -1,6 +1,6 @@
 import { BookOpen, ClipboardList, MapPin } from "lucide-react";
 
-export const PLATFORM_DESCRIPTION = "361のツボを図で調べられます。東洋医学の基本は講義で学び、模擬症例で練習できます。";
+export const PLATFORM_DESCRIPTION = "鍼灸師が361のツボの位置と注意点を図で解説します。東洋医学の講義と模擬症例で学び、鍼灸研究の結果と限界を出典付きで読めます。";
 export const DICTIONARY_TAGLINE = "ツボのぜんぶが、ここにある。";
 
 export const SERIES = {

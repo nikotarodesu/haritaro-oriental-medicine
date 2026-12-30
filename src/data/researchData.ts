@@ -184,7 +184,7 @@ export interface ResearchArticle {
   comment: readonly string[];
 }
 
-export const RESEARCH_DESCRIPTION = "鍼灸の研究を症状別に探せます。論文の抄録や本文をもとに、何を比べたか、結果とその限界を解説します。";
+export const RESEARCH_DESCRIPTION = "鍼灸の研究を症状やツボ名、PMID、DOIから探せます。研究の対象と比較方法、結果と限界を図で解説し、原著と照合した範囲を示します。";
 
 export const RESEARCH_ARTICLES: readonly ResearchArticle[] = [
   {

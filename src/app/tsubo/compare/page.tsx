@@ -1,4 +1,4 @@
-import { pageSocialMetadata, seriesPageTitle } from "@/config/seo";
+import { collectionPageJsonLd, pageSocialMetadata, seriesPageTitle } from "@/config/seo";
 import Link from "next/link";
 import AtlasDictionaryReturnLink from "@/components/tsubo/AtlasDictionaryReturnLink";
 import { heguAtlasReading } from "@/components/tsubo/HeguAtlasPreview";
@@ -104,6 +104,10 @@ export default async function TsuboComparePage({ searchParams }: { searchParams:
 
   return (
     <div className="tsubo-compare-page atlas-page min-h-screen">
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: collectionPageJsonLd(
+        "/tsubo/compare", "ツボを比べる", description, "近くのツボを同じ図で見る",
+        ATLAS_COMPARISON_GUIDES.map(guide => ({ name: guide.title, href: guide.href })),
+      ) }} />
       <div className="page-layout page-layout--intro">
         <header className="tsubo-compare-header">
           <nav aria-label="図鑑への移動" className="atlas-breadcrumb print:hidden">

@@ -58,6 +58,12 @@ async function run() {
     assert.equal(data.image, data.url + '/opengraph-image');
     assert.equal(data.description, article.summary);
     assert.equal(data.citation.datePublished, article.paperPublishedAt);
+    assert.equal(data.citation.identifier.find(item => item.propertyID === 'PMID').value, article.pmid);
+    assert.equal(data.citation.identifier.find(item => item.propertyID === 'DOI').value, article.doi);
+    for (const target of ['results', 'limitations', 'source']) {
+      const id = article.slug + '-' + target;
+      assert(index.includes('href="' + path + '#' + id + '"') && html.includes('id="' + id + '"'), id);
+    }
     assert.equal(data.citation.name, article.paperTitle);
     assert.equal(data.citation.url, 'https://pubmed.ncbi.nlm.nih.gov/' + article.pmid + '/');
     assert.equal(data.citation.sameAs, 'https://doi.org/' + article.doi);

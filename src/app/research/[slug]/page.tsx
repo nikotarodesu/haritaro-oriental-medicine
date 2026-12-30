@@ -81,6 +81,8 @@ export default async function ResearchDetailPage({ params }: Props) {
     image: `${url}/opengraph-image`,
     mainEntityOfPage: url,
     articleSection: "研究アーカイブ",
+    keywords: article.symptomTags,
+    publisher: { "@id": SITE_ORIGIN + "/#organization" },
     description: article.summary,
     inLanguage: "ja",
     author: SITE_AUTHOR,
@@ -89,6 +91,11 @@ export default async function ResearchDetailPage({ params }: Props) {
     isPartOf: { "@type": "CollectionPage", "@id": SITE_ORIGIN + "/research" },
     citation: {
       "@type": "ScholarlyArticle",
+      "@id": `https://doi.org/${article.doi}`,
+      identifier: [
+        { "@type": "PropertyValue", propertyID: "PMID", value: article.pmid },
+        { "@type": "PropertyValue", propertyID: "DOI", value: article.doi },
+      ],
       name: article.paperTitle,
       datePublished: article.paperPublishedAt,
       url: `https://pubmed.ncbi.nlm.nih.gov/${article.pmid}/`,
@@ -115,6 +122,11 @@ export default async function ResearchDetailPage({ params }: Props) {
       <PageIntro eyebrow={`研究アーカイブ・${article.symptomTags.join("・")}`} title={article.title} description={article.summary} art="reading" compact />
 
       <ArticleByline className="mt-4" />
+      <nav aria-label="研究記事の目次" className="research-section-links">
+        {[...sections, { id: "source", heading: "出典" }].map(({ id, heading }) => (
+          <a key={id} href={`#${article.slug}-${id}`}>{id === "comment" ? "読み方" : heading}</a>
+        ))}
+      </nav>
       <dl className="mt-5 grid gap-2 border-y border-frame py-4 text-sm leading-relaxed text-muted [&_dt]:shrink-0 [&_dt]:w-24">
         <div className="flex gap-2">
           <dt className="font-semibold">確認範囲</dt>
@@ -144,12 +156,6 @@ export default async function ResearchDetailPage({ params }: Props) {
           </div>
         )}
       </dl>
-
-      <nav className="flex flex-wrap gap-2" aria-label="研究記事の目次">
-        {[...sections, { id: "source", heading: "出典" }].map(({ id, heading }) => (
-          <a key={id} className="flex min-h-11 items-center rounded-lg border border-frame bg-panel px-3 py-2 text-sm font-semibold text-accent hover:border-accent focus-visible:outline-2 focus-visible:outline-offset-2" href={`#${article.slug}-${id}`}>{heading}</a>
-        ))}
-      </nav>
 
       <div className="mt-8 space-y-8 leading-loose [&_h2]:scroll-mt-28">
         {sections.map((section) => (

@@ -6,6 +6,7 @@ import ResearchIndexClient from "./ResearchIndexClient";
 import { getResearchArticlesNewestFirst, RESEARCH_SYMPTOM_TAGS, RESEARCH_DESCRIPTION as description } from "@/data/researchData";
 import { collectionPageJsonLd, SITE_AUTHOR } from "@/config/seo";
 import { PAGE_REVISIONS, PUBLIC_COPY_REVISED_AT } from "@/config/contentUpdates";
+import { normalizeSearchText } from "@/utils/search";
 
 const title = "研究アーカイブ";
 export default function ResearchIndexPage() {
@@ -22,9 +23,16 @@ export default function ResearchIndexPage() {
       <PageIntro title={title} description={description} art="reading" compact />
 
       <ResearchIndexClient
-        articles={articles.map(({ slug, title, publishedAt, symptomTags, design, summary }) => (
-          { slug, title, publishedAt, symptomTags, design, summary }
-        ))}
+        articles={articles.map(article => ({
+          slug: article.slug, title: article.title, publishedAt: article.publishedAt,
+          symptomTags: article.symptomTags, design: article.design, summary: article.summary,
+          pmid: article.pmid, fullTextChecked: article.fullTextChecked,
+          search: normalizeSearchText([
+            article.title, article.paperTitle, article.authors, article.paperPublishedAt, article.design,
+            article.journal, article.pmid, article.doi, article.population, ...article.symptomTags,
+            ...article.points.map(point => point.name),
+          ].join(" ")),
+        }))}
         tags={RESEARCH_SYMPTOM_TAGS}
       />
 

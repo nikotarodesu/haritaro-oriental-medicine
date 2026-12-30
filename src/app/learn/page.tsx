@@ -79,7 +79,10 @@ export default function LearnGuidePage() {
         <p className={styles.intro}>{introduction}</p>
         <div className={styles.actions}>
           <PublicReadingStart firstHref={readingUnits[0].href} className="reading-start" />
-          <Link href="#reading-topics" className="ui-text-link">全{readingUnits.length}講から選ぶ<ArrowRight size={16} aria-hidden="true" /></Link>
+          <div className="flex flex-wrap gap-x-6">
+            <Link href="#reading-topics" className="ui-text-link">全{readingUnits.length}講から選ぶ<ArrowRight size={16} aria-hidden="true" /></Link>
+            <Link href="/learn/essentials" prefetch={false} className="ui-text-link">要点を図で見る<ArrowRight size={16} aria-hidden="true" /></Link>
+          </div>
         </div>
         <FiveElementsPlate />
       </header>

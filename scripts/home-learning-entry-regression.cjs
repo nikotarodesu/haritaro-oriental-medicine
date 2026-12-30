@@ -52,7 +52,9 @@ assert(!/<details[^>]*\bopen\b/.test(home));
 assert.match(home, /href="\/symptoms"[^>]*>症状から探す/);
 assert.doesNotMatch(home, /aria-label="気になる症状から探す"/, 'Use one path to the symptoms guide instead of repeated shortcuts');
 assert.doesNotMatch(home, />\s*知\s*</);
-assert.match(home, /<h1 class="sr-only md:not-sr-only cover-site-heading">はり太郎の東洋医学<\/h1>/);
+assert.match(home, /<h1 class="cover-site-heading">はり太郎の東洋医学<\/h1>/);
+const latest = load('src/data/researchData').getResearchArticlesNewestFirst().slice(0, 3);
+for (const { slug } of latest) assert(home.includes('href="/research/' + slug + '"'));
 for (const heading of ['ツボを図で探す', '東洋医学を学ぶ', '症例で見立てを練習']) assert(home.includes(`>${heading}</h2>`));
 const firstCase = load('src/data/cases/caseStudyCatalog').CASE_STUDY_DESCRIPTORS[0];
 const homeFind = home.split('aria-labelledby="find-title"')[1].split('</section>')[0];
@@ -199,8 +201,16 @@ const resumed = renderToStaticMarkup(React.createElement(load('src/app/learn/pag
 assert(resumed.includes('続きから読む') && resumed.includes(`href="${readingPartHref(progress.lastVisitedLectureId)}"`));
 assert(!reading.includes('学習履歴を確認中') && !reading.includes('href="/notes"'));
 const essentials = renderToStaticMarkup(React.createElement(load('src/app/learn/essentials/page').default));
-const essentialTopics = [...essentials.matchAll(/<article[^>]*class="essentials-topic"[^>]*>/g)];
+const essentialTopics = [...essentials.matchAll(/<article[^>]*class="essentials-topic(?: [^"]*)?"[^>]*>/g)];
 assert.equal(essentialTopics.length, 12);
+const terms = JSON.parse(essentials.match(/<script type="application\/ld\+json">(.*?)<\/script>/)[1]);
+assert.equal(terms['@type'], 'DefinedTermSet');
+assert.equal(terms.hasDefinedTerm.length, essentialTopics.length);
+for (const term of terms.hasDefinedTerm) {
+  const id = new URL(term['@id']).hash.slice(1);
+  assert(essentialTopics.some(([opening]) => opening.includes(`id="${id}"`)));
+  assert(essentials.includes(`<p>${term.description}</p>`), term.name);
+}
 for (const [, anchor] of essentials.matchAll(/href="#([^"]+)"/g)) {
   assert(essentials.includes(`id="${anchor}"`), anchor + ' is a live topic group');
 }

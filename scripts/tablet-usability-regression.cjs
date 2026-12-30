@@ -508,7 +508,7 @@ async function checkComparisonHeader() {
   const DictionaryReturnLink = () => null;
   const choices = [...TSUBOS, tsubo('LI15', '肩髃'), tsubo('TE14', '肩髎'), tsubo('PC6', '内関'), tsubo('PC5', '間使'), tsubo('ST37', '上巨虚')];
   const page = client('src/app/tsubo/compare/page.tsx', {
-    '@/config/seo': { pageSocialMetadata: () => ({}), seriesPageTitle: title => title },
+    '@/config/seo': load('src/config/seo'),
     '@/components/tsubo/AtlasDictionaryReturnLink': { __esModule: true, default: DictionaryReturnLink },
     '@/components/tsubo/HeguAtlasPreview': { heguAtlasReading: { traditional: '', caution: '' } },
     '@/components/tsubo/atlas/ComparisonGuideFigure': { ComparisonGuideFigure: () => null },

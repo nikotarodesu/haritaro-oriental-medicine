@@ -4,7 +4,7 @@ import type { Metadata } from "next";
 import React from "react";
 import "./research.css";
 
-const title = "研究アーカイブ｜はり太郎の東洋医学";
+const title = "鍼灸の研究アーカイブ｜症状・ツボから論文の結果と限界を読む｜はり太郎";
 export const metadata: Metadata = {
   title,
   description,

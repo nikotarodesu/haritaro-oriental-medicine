@@ -3,7 +3,7 @@ import Link from "next/link";
 import PageIntro from "@/components/design/PageIntro";
 import { ACUPUNCTURE_RESEARCH_ARTICLES } from "@/data/acupunctureResearch";
 import { acupunctureResearchHref, ACUPUNCTURE_RESEARCH } from "@/config/acupunctureLearning";
-import { pageSocialMetadata, seriesPageTitle } from "@/config/seo";
+import { collectionPageJsonLd, pageSocialMetadata, seriesPageTitle, SITE_AUTHOR } from "@/config/seo";
 import { VERIFIED_PAPERS } from "@/data/references/papersData";
 import { CLASSICAL_TEXTS } from "@/data/classicalTextsData";
 import { CLINICAL_CASES } from "@/data/clinicalCasesData";
@@ -23,18 +23,25 @@ export const metadata: Metadata = {
 };
 
 export default function LibraryPage() {
+  const groups = getLibraryGroups();
   const abstracts = VERIFIED_PAPERS.filter(paper => paper.verificationScope === "abstract").length;
   const fullTexts = VERIFIED_PAPERS.filter(paper => paper.verificationScope === "selected_full_text").length;
   const bibliography = VERIFIED_PAPERS.length - abstracts - fullTexts;
 
   return <div className="library-page page-layout text-base leading-relaxed">
+    <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: collectionPageJsonLd(
+      "/library", "文献・古典・症例教材", description, "資料の分類",
+      groups.map(group => ({ name: group.title, href: `/library#library-${group.id}` })),
+      { author: { "@id": SITE_AUTHOR["@id"] } },
+    ) }} />
     <PageIntro title="文献・古典・症例教材" description="研究の結果と限界、古典の引用と現代語解説、学習用の模擬症例を探せます。" art="reading" compact>
       <span className="flex flex-wrap gap-x-6 gap-y-1 text-sm">
         <Link href={ACUPUNCTURE_RESEARCH.href} className="ui-text-link min-h-11">{ACUPUNCTURE_RESEARCH.title}</Link>
-        <Link href="/research" className="ui-text-link min-h-11">新しい研究の紹介</Link>
+        <Link href="/research" className="ui-text-link min-h-11">研究アーカイブ</Link>
+        <Link href="/editorial-policy" className="ui-text-link min-h-11">出典の確認方針</Link>
       </span>
     </PageIntro>
-    <LibraryClient groups={getLibraryGroups()} archive={RESEARCH_ARTICLES.map(article => ({
+    <LibraryClient groups={groups} archive={RESEARCH_ARTICLES.map(article => ({
       title: article.title, pmid: article.pmid, href: "/research/" + article.slug,
       search: normalizeSearchText([article.title, article.summary, article.paperTitle, article.authors, article.journal,
         article.pmid, article.doi, article.paperPublishedAt, ...article.symptomTags, ...article.points.map(point => point.name)].join(" ")),

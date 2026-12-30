@@ -7,7 +7,7 @@ import Link from "next/link";
 import { ArrowDown, ArrowLeft, ArrowRight, BookOpen, ChevronDown } from "lucide-react";
 import PageIntro from "@/components/design/PageIntro";
 import StudyDiagram from "@/components/reading/StudyDiagram";
-import { pageSocialMetadata, seriesPageTitle } from "@/config/seo";
+import { pageSocialMetadata, seriesPageTitle, SITE_AUTHOR, SITE_ORIGIN } from "@/config/seo";
 import type { LectureDiagram } from "@/data/publicLectures/diagrams/types";
 import { readingPartHref, readingUnits } from "@/data/publicLectures/readingUnits";
 
@@ -217,12 +217,33 @@ const groups: readonly { id: string; title: string; topics: readonly Topic[] }[]
 ];
 
 export default function EssentialsPage() {
+  const url = SITE_ORIGIN + path;
+  const terms = {
+    "@context": "https://schema.org",
+    "@type": "DefinedTermSet",
+    "@id": url,
+    url,
+    name: heading,
+    description,
+    inLanguage: "ja",
+    author: { "@id": SITE_AUTHOR["@id"] },
+    isPartOf: { "@id": SITE_ORIGIN + "/#website" },
+    hasDefinedTerm: groups.flatMap(group => group.topics.map(topic => ({
+      "@type": "DefinedTerm",
+      "@id": `${url}#term-${topic.lectureId}`,
+      url: `${url}#term-${topic.lectureId}`,
+      name: topic.term,
+      description: topic.answer,
+      inDefinedTermSet: { "@id": url },
+    }))),
+  };
   return (
     <div className="page-layout essentials-page">
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(terms).replace(/</g, "\\u003c") }} />
       <div className="learning-guide-intro">
         <Link href="/learn" className="reader-back"><ArrowLeft aria-hidden="true" />東洋医学の学習案内へ</Link>
         <PageIntro title={heading} description={description} />
-        <nav className="essentials-index" aria-label="要点のテーマ">
+        <nav id="topic-index" className="essentials-index scroll-mt-28" aria-label="要点のテーマ">
           {groups.map(group => (
             <a key={group.id} href={`#${group.id}`} className="page-secondary-action">{group.title}<ArrowDown size={16} aria-hidden="true" /></a>
           ))}
@@ -234,8 +255,8 @@ export default function EssentialsPage() {
           <h2 id={`${group.id}-title`} className="reader-section-title">{group.title}</h2>
           <div className="essentials-topics">
             {group.topics.map((topic, topicIndex) => (
-              <article key={topic.lectureId} className="essentials-topic">
-                <h3>{topic.question}</h3>
+              <article key={topic.lectureId} id={`term-${topic.lectureId}`} className="essentials-topic scroll-mt-28">
+                <h3><a href={`#term-${topic.lectureId}`} className="hover:underline underline-offset-4">{topic.question}</a></h3>
                 <p>{topic.answer}</p>
                 <p className="essentials-example"><strong>身近な例</strong> {topic.example}</p>
                 <div className="essentials-actions">
@@ -250,6 +271,7 @@ export default function EssentialsPage() {
               </article>
             ))}
           </div>
+          <a href="#topic-index" className="ui-text-link min-h-11 text-sm">テーマ一覧に戻る ↑</a>
         </section>
       ))}
 

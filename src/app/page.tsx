@@ -10,9 +10,10 @@ import PointPenPortrait from "@/components/tsubo/PointPenPortrait";
 import PublicLectureIndex from "@/components/curriculum/PublicLectureIndex";
 import PublicReadingStart from "@/components/curriculum/PublicReadingStart";
 import { CASE_STUDY_DESCRIPTORS } from "@/data/cases/caseStudyCatalog";
+import { getResearchArticlesNewestFirst } from "@/data/researchData";
 import { readingUnits } from "@/data/publicLectures/readingUnits";
 import { ACUPUNCTURE_GUIDE } from "@/config/acupunctureLearning";
-import { collectionPageJsonLd, SITE_NAME } from "@/config/seo";
+import { collectionPageJsonLd, SITE_AUTHOR, SITE_NAME } from "@/config/seo";
 import { PLATFORM_DESCRIPTION, SERIES } from "@/config/series";
 
 const homeBrandHeading = `${SITE_NAME}の東洋医学`;
@@ -66,21 +67,21 @@ function Portraits() {
 
 const resources = [
   { art: "moxa", href: ACUPUNCTURE_GUIDE.href, label: ACUPUNCTURE_GUIDE.label, description: "鍼とお灸の基本を知る" },
-  { art: "study", href: "/research", label: "研究アーカイブ", description: "研究の結果と限界を読む" },
+  { art: "study", href: "/learn/essentials", label: "東洋医学の要点", description: "陰陽や経絡を図と例で学ぶ" },
   { art: "books", href: "/library", label: "文献ライブラリ", description: "古典や論文の出典をたどる" },
 ] as const;
 
 export default function HomePage() {
   const firstCase = CASE_STUDY_DESCRIPTORS[0];
+  const research = getResearchArticlesNewestFirst();
   return (
     <HomeEntryNavigation>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: collectionPageJsonLd("/", homeBrandHeading, PLATFORM_DESCRIPTION, "目的から探す", Object.values(SERIES)) }} />
-      <SoloCampaign />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: collectionPageJsonLd("/", homeBrandHeading, PLATFORM_DESCRIPTION, "目的から探す", Object.values(SERIES), { author: { "@id": SITE_AUTHOR["@id"] } }) }} />
       <div className="cover-spread">
         <div className="platform-container cover">
           <div className="cover-copy">
-            <h1 className="sr-only md:not-sr-only cover-site-heading">{homeBrandHeading}</h1>
-            <p className="cover-tagline">現役の鍼灸師が運営する、361穴のツボ図鑑</p>
+            <h1 className="cover-site-heading">{homeBrandHeading}</h1>
+            <p className="cover-tagline"><Link prefetch={false} href="/about#about-operator" aria-label="運営する鍼灸師のプロフィール">鍼灸師</Link>が解説する、361穴のツボ図鑑と全{readingUnits.length}講</p>
             <PlatformSearchForm label="ツボ・症状・東洋医学の用語を探す" labelHidden placeholder="合谷、肩こり、陰陽など" />
             <fieldset className="cover-modes">
               <legend className="sr-only">目的から探す</legend>
@@ -93,9 +94,10 @@ export default function HomePage() {
             </fieldset>
             <section className="cover-action cover-find" aria-labelledby="find-title">
               <h2 id="find-title">ツボを図で探す</h2>
-              <Link prefetch={false} className="reading-start" href="/tsubo" data-analytics-action="home_atlas"><strong>ツボ図鑑へ</strong><ArrowRight aria-hidden="true" /></Link>
+              <Link prefetch={false} className="reading-start" href="/tsubo" data-analytics-action="home_atlas"><strong>ツボ図鑑へ</strong><span className="cover-method">人体図・経絡から選ぶ</span><ArrowRight aria-hidden="true" /></Link>
               <nav className="cover-examples" aria-label="ほかの調べ方">
                 <Link prefetch={false} href="/symptoms">症状から探す<ArrowRight size={15} aria-hidden="true" /></Link>
+                <Link prefetch={false} href="/tsubo/compare">ツボを比べる<ArrowRight size={15} aria-hidden="true" /></Link>
               </nav>
               <HomeResume />
             </section>
@@ -104,6 +106,7 @@ export default function HomePage() {
               <PublicReadingStart firstHref={readingUnits[0].href} className="reading-start" />
               <nav className="cover-examples" aria-label="講義を選ぶ">
                 <a href="/learn#reading-topics" data-home-scroll-target="cover-contents" data-analytics-action="home_reading">全{readingUnits.length}講から選ぶ<ArrowRight size={15} aria-hidden="true" /></a>
+                <Link prefetch={false} href="/glossary">用語を調べる<ArrowRight size={15} aria-hidden="true" /></Link>
               </nav>
             </section>
             <section className="cover-action cover-practice" aria-labelledby="practice-title">
@@ -111,6 +114,7 @@ export default function HomePage() {
               <Link prefetch={false} href={firstCase ? `/cases/${firstCase.id}` : "/clinical"} className="reading-start" data-analytics-action="home_clinical"><strong>頭痛の初級5問を解く</strong><ArrowRight aria-hidden="true" /></Link>
               <nav className="cover-examples" aria-label="ほかの練習を選ぶ">
                 <Link prefetch={false} href="/clinical">臨床演習の一覧<ArrowRight size={15} aria-hidden="true" /></Link>
+                <Link prefetch={false} href="/tsubo/practice">経穴の復習<ArrowRight size={15} aria-hidden="true" /></Link>
               </nav>
             </section>
           </div>
@@ -137,6 +141,27 @@ export default function HomePage() {
           </section>
         </div>
       </div>
+      <SoloCampaign />
+      <section className="platform-container home-research" aria-labelledby="new-studies">
+        <div className="home-research-heading">
+          <h2 id="new-studies">鍼灸研究の新着</h2>
+          <Link href="/research" prefetch={false}>研究アーカイブ（{research.length}件）<ArrowRight size={17} aria-hidden="true" /></Link>
+        </div>
+        <ul className="home-study-list">
+          {research.slice(0, 3).map(article => (
+            <li key={article.slug}>
+              <Link href={`/research/${article.slug}`} prefetch={false}>
+                <span className="home-study-meta">
+                  <strong>{article.symptomTags.join("・")}</strong>
+                  <time dateTime={article.publishedAt}>{article.publishedAt.replaceAll("-", ".")}</time>
+                </span>
+                <h3>{article.title}</h3>
+                <ArrowRight size={17} aria-hidden="true" />
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </section>
       <nav className="platform-series" aria-labelledby="platform-series-title">
         <div className="platform-container">
           <h2 id="platform-series-title">鍼灸をもっと知る</h2>
@@ -154,7 +179,11 @@ export default function HomePage() {
               </li>
             ))}
           </ul>
-          <Link prefetch={false} href="/note" className="ui-text-link mt-3 inline-flex min-h-11 items-center gap-2">はり太郎のnote記事を読む<ArrowRight size={16} aria-hidden="true" /></Link>
+          <div className="flex flex-wrap gap-x-6 mt-3 text-sm">
+            <Link prefetch={false} href="/editorial-policy" className="ui-text-link min-h-11">出典と確認方針</Link>
+            <Link prefetch={false} href="/safety" className="ui-text-link min-h-11">受診の目安と安全性</Link>
+            <Link prefetch={false} href="/note" className="ui-text-link min-h-11">はり太郎のnote記事を読む<ArrowRight size={16} aria-hidden="true" /></Link>
+          </div>
         </div>
       </nav>
     </HomeEntryNavigation>

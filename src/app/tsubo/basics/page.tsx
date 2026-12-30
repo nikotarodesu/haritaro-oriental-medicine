@@ -2,7 +2,8 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowRight, BookOpen, GitFork, Layers, Ruler, ScanSearch } from "lucide-react";
 import PageIntro from "@/components/design/PageIntro";
-import { pageSocialMetadata, seriesPageTitle } from "@/config/seo";
+import { collectionPageJsonLd, pageSocialMetadata, seriesPageTitle } from "@/config/seo";
+import PageBreadcrumb from "@/components/design/PageBreadcrumb";
 import { KEY_POINT_TYPES_GUIDE } from "@/data/tsubo/keyPointTypes";
 import { TSUBO_SYMPTOM_INDEX_PATH, TSUBO_SYMPTOM_INDEX_TITLE } from "@/data/tsubo/atlas/traditionalSymptomIndex";
 
@@ -53,6 +54,11 @@ const GUIDES = [
 export default function TsuboBasicsPage() {
   return (
     <div className="page-layout page-layout--reading space-y-7">
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: collectionPageJsonLd(
+        path, "ツボ図鑑の読み方", description, "図鑑のガイド",
+        GUIDES.map(guide => ({ name: guide.title, href: guide.href })),
+      ) }} />
+      <PageBreadcrumb items={[{ href: "/tsubo", name: "ツボ図鑑" }, { href: path, name: "図鑑の読み方" }]} />
       <PageIntro title="ツボ図鑑の読み方" description="図鑑の各ページに出てくる測り方・分類・比べ方の入口をまとめました。" art="points" compact />
       <ul className="page-link-grid">
         {GUIDES.map(guide => (
