@@ -1,0 +1,25 @@
+name: Acupoint JS compatibility
+on:
+  pull_request:
+    paths:
+      - 'src/data/acupointLookup.ts'
+      - 'scripts/verify-acupoint-js.mjs'
+      - '.github/workflows/acupoint-js-compatibility.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          repository: nikotarodesu/acupoint-js
+          ref: 2b1b8915585da212b5a47fefd0e76412583bfe57
+          path: .acupoint-js-check
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node scripts/verify-acupoint-js.mjs .acupoint-js-check/src/index.js
