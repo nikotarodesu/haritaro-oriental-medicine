@@ -2,6 +2,7 @@ import { getPointContrast } from "@/data/tsubo/atlas/pointContrasts";
 import Link from "next/link";
 import { comparisonSelectionHref } from "@/app/tsubo/compare/selection";
 import { getAcupointByCode } from "@/data/tsubo";
+import { EXTRA_POINTS } from "@/data/tsubo/extraPoints";
 import { atlasLocationWithoutUnitNote } from "@/data/tsubo/friendlyLocations";
 import type { AcupointMaster } from "@/data/tsubo/types";
 import type { ReactNode } from "react";
@@ -20,7 +21,10 @@ export default function AcupointLocationComparison({ point, related, byName = fa
     const contrast = byName ? undefined : getPointContrast(point.codeLower, other.codeLower);
     return [{ other, description: contrast ?? relation + location }];
   });
-  if (!entries.length && !children) return null;
+  const nearbyExtras = byName ? [] : EXTRA_POINTS.filter(extra =>
+    extra.nearby.some(neighbor => neighbor.href === `/tsubo/${point.codeLower}`)
+  );
+  if (!entries.length && !children && !nearbyExtras.length) return null;
   const Heading = byName ? "h4" : "h3";
 
   return (
@@ -56,6 +60,23 @@ export default function AcupointLocationComparison({ point, related, byName = fa
       )}
       {children && <div id={!byName && !entries.length ? "acupoint-compare-title" : undefined}
         className="atlas-target atlas-point-compare-extras">{children}</div>}
+      {nearbyExtras.length > 0 && (
+        <section className="mt-4" aria-labelledby="nearby-extra-points">
+          <h3 id="nearby-extra-points" className="font-semibold">{point.name}に近い奇穴</h3>
+          <ul className="atlas-point-compare-grid" role="list">
+            {nearbyExtras.map(extra => (
+              <li key={extra.code} className="atlas-point-compare-card">
+                <h4>
+                  <Link href={extra.href} prefetch={false}>
+                    {extra.name}（{extra.kana}） <span>{extra.code}</span>
+                  </Link>
+                </h4>
+                <p>{extra.position}</p>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
     </div>
   );
 }

@@ -14,7 +14,7 @@ import { ACUPUNCTURE_GUIDE, ACUPUNCTURE_RESEARCH } from "@/config/acupunctureLea
 import styles from "./learning-entry.module.css";
 
 const heading = "東洋医学の講義";
-const title = seriesPageTitle(`${heading}｜全${readingUnits.length}講と要点まとめ`, "reading");
+const title = seriesPageTitle(`東洋医学の入門講座｜陰陽・五行から問診まで全${readingUnits.length}講`, "reading");
 const introduction = "眠りや食事、夕方の疲れを例に、陰陽・五行の基礎から問診までを学びます。各講に要点まとめと確認問題があります。";
 const minutes = readingUnits.map(unit => unit.minutes);
 const description = `全${readingUnits.length}講。${introduction}`;
