@@ -302,6 +302,11 @@ export default async function ReadingLecturePage({ params }: Props) {
           <a href="#lecture-contents" className="ui-text-link inline-flex min-h-11 items-center text-sm print:hidden">この講の目次に戻る</a>
         </section>
 
+        {unit.slug === "meridians-and-points" && (
+          <a className="ui-text-link inline-flex min-h-11 items-center print:hidden" href="/tsubo/basics#landmark-practice">
+            肩・ひじ・ひざ・股関節の位置図で復習する
+          </a>
+        )}
         {practice && (
           <div className="print:hidden">
             <ContentNavigationLink

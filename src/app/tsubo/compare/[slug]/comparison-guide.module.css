@@ -86,3 +86,25 @@
   color: var(--atlas-muted);
   font-size: .875rem;
 }
+
+.worksheet { display: none; }
+
+@media print {
+  :global(html[data-print-worksheet]) .guide {
+    display: block;
+    margin: 0 auto;
+    padding: 0;
+    font-size: 10pt;
+    line-height: 1.5;
+    color: #111;
+  }
+  :global(html[data-print-worksheet]) .guide > :not(.header, figure, .worksheet),
+  :global(html[data-print-worksheet]) .guide figure [data-comparison-note] { display: none !important; }
+  :global(html[data-print-worksheet]) .guide > .header { display: block !important; }
+  :global(html[data-print-worksheet]) .guide h1 { font-size: 16pt; text-align: center; }
+  :global(html[data-print-worksheet]) .guide h1::before { content: "復習シート　"; font-size: 11pt; }
+  :global(html[data-print-worksheet]) .guide figure { margin: 3mm auto; max-width: 106mm; }
+  :global(html[data-print-worksheet]) .guide figure svg { max-height: 104mm; }
+  :global(html[data-print-worksheet]) .worksheet { display: grid; gap: 4mm; overflow-wrap: anywhere; }
+  .line { min-height: 16mm; border-bottom: 1px solid #687671; font-weight: bold; }
+}

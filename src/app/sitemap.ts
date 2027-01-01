@@ -1,4 +1,4 @@
-import { ATLAS_READABILITY_REVISED_AT, PAGE_REVISIONS, SITE_REVISED_AT, ACUPOINT_PAGE_REVISED_AT, PUBLIC_COPY_REVISED_AT, PUBLIC_VISUALS_REVISED_AT } from "@/config/contentUpdates";
+import { ATLAS_READABILITY_REVISED_AT, PAGE_REVISIONS, SITE_REVISED_AT, ACUPOINT_PAGE_REVISED_AT, PUBLIC_COPY_REVISED_AT } from "@/config/contentUpdates";
 import { ACUPUNCTURE_GUIDE, ACUPUNCTURE_RESEARCH, acupunctureResearchHref } from "@/config/acupunctureLearning";
 import { SITE_ORIGIN } from "@/config/seo";
 import type { MetadataRoute } from "next";
@@ -74,7 +74,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     },
     {
       url: `${baseUrl}/tsubo/compare`,
-      lastModified: new Date(PUBLIC_VISUALS_REVISED_AT),
+      lastModified: new Date(PAGE_REVISIONS["/tsubo/compare"]),
     },
     ...ATLAS_COMPARISON_GUIDES.map(guide => ({
       url: baseUrl + guide.href,
@@ -144,7 +144,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     },
     {
       url: `${baseUrl}/privacy`,
-      lastModified: new Date("2026-09-26"),
+      lastModified: new Date(PAGE_REVISIONS["/privacy"]),
     },
     {
       url: `${baseUrl}/terms`,

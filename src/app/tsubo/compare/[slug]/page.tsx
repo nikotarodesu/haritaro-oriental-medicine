@@ -13,6 +13,9 @@ import { nearbyPracticeReview } from "@/data/tsubo/atlas/practiceReviews";
 import { WHO_ATLAS_PDF, whoAtlasPages } from "@/data/tsubo/atlas/whoAtlasPages";
 import { comparisonSelectionHref } from "../selection";
 import styles from "./comparison-guide.module.css";
+import PrintWorksheet from "./PrintWorksheet";
+import CitationCopy from "@/components/common/CitationCopy";
+import { regionSections } from "../../directorySections";
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -60,6 +63,14 @@ export default async function ComparisonGuidePage({ params }: Props) {
     name: `WHO標準経穴部位 p.${page - 9}（${sourcePoints.filter(({ code }) => whoAtlasPages[code] === page).map(({ name }) => name).join("・")}、PDF）`,
   }));
   const url = SITE_ORIGIN + guide.href;
+  const citation = `${SITE_AUTHOR.name}「${guide.title}」ツボ図鑑（${guide.revisedAt}） ${url}`;
+  const region = Object.values(regionSections).flat().find(([, codes]) =>
+    points.every(point => codes.split(" ").includes(point.code))
+  );
+  const otherPoints = region?.[1].split(" ").flatMap(code => {
+    const point = getAcupointByCode(code);
+    return point && !sourcePoints.some(p => p.code === code) ? [point] : [];
+  });
   const schema = {
     "@context": "https://schema.org",
     "@graph": [
@@ -99,6 +110,12 @@ export default async function ComparisonGuidePage({ params }: Props) {
       </header>
 
       <ComparisonGuideFigure comparison={comparison} guide={guide} />
+      <section className={styles.worksheet} aria-label="印刷用の復習シート">
+        <p>図を見て、位置を区別する目印を一つずつ書いてみましょう。</p>
+        {points.map(point => <p className={styles.line} key={point.code}>{point.name}（{point.codeLabel}）</p>)}
+        <p>図の基準　{sources.map(source => source.name).join("、")}</p>
+        <p>作成・解説　{citation}</p>
+      </section>
       {practice && <Link href={practice.href} className="atlas-text-action justify-self-start" prefetch={false}>図で位置を当てる（1問）</Link>}
 
       <section aria-labelledby="compared-points">
@@ -141,7 +158,28 @@ export default async function ComparisonGuidePage({ params }: Props) {
           {sources.map(source => <li key={source.url}><a href={source.url} className="atlas-text-action">{source.name}</a></li>)}
         </ul>
         <p>図はWHOの位置基準をもとにした模式図です。</p>
+        <details className="atlas-disclosure mt-3 print:hidden" id="study-sheet">
+          <summary>復習シートを印刷・出典をコピー</summary>
+          <div className="grid justify-items-start gap-3 py-3">
+            <p>図と書き込み欄、出典を印刷できます。各ツボの目印を書き出し、図の丸を選んで答え合わせをしてください。</p>
+            <PrintWorksheet />
+            <CitationCopy label="比較図の出典をコピー" text={citation} />
+            <Link className="atlas-text-action" href="/privacy#policy-section-7">図や文章の利用条件を確認する</Link>
+          </div>
+        </details>
       </section>
+      {region && otherPoints && otherPoints.length > 0 && (
+        <details className="atlas-disclosure print:hidden">
+          <summary>{region[0]}のほかの経穴を探す</summary>
+          <ul className="grid grid-cols-2 gap-x-2 py-2 sm:grid-cols-3">
+            {otherPoints.map(point => <li key={point.code}>
+              <Link href={`/tsubo/${point.codeLower}#acupoint-location`} className="atlas-text-action inline-flex min-h-11 items-center text-sm" prefetch={false}>
+                {point.name}（{point.code}）
+              </Link>
+            </li>)}
+          </ul>
+        </details>
+      )}
     </article>
   );
 }

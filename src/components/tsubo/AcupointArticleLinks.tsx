@@ -109,7 +109,8 @@ export function AcupointReadingLinks({ code, editorialLinks }: {
     <HashTargetDetails id="acupoint-related-reading" className="atlas-disclosure atlas-reference-row atlas-target" summary="講義・模擬症例・症状ガイド">
       <div className="atlas-reference-content">
         <ul className="text-sm">
-          {Array.from(links, ([href, label]) => <li key={href}><Link href={href} className={linkClass} prefetch={false}>{label}</Link></li>)}
+          {Array.from(links, ([href, label]) => <li key={href}><Link href={href} className={linkClass} prefetch={false}
+            data-analytics-action={href.startsWith("/learn/") ? "atlas_lesson" : undefined}>{label}</Link></li>)}
         </ul>
       </div>
     </HashTargetDetails>

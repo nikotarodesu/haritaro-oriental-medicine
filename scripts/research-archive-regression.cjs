@@ -67,6 +67,8 @@ async function run() {
     assert.equal(data.citation.name, article.paperTitle);
     assert.equal(data.citation.url, 'https://pubmed.ncbi.nlm.nih.gov/' + article.pmid + '/');
     assert.equal(data.citation.sameAs, 'https://doi.org/' + article.doi);
+    assert(html.includes('原著の書誌情報をコピー') && html.includes('はり太郎の解説の出典をコピー'));
+    assert(html.includes('PMID: ' + article.pmid) && html.includes('href="/learn/lectures/reading-evidence"'));
     assert(html.includes('href="' + data.citation.url + '"') && html.includes('href="' + data.citation.sameAs + '"'));
     assert(html.includes(article.paperIssueMonth ? '原著の先行公開日' : '原著の掲載日') && html.includes('記事の公開日') && html.includes('抄録を確認'));
     assert(index.includes('href="' + path + '"'));

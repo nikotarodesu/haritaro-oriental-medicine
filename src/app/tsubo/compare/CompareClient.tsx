@@ -388,6 +388,13 @@ export default function CompareClient({ choices = comparisonChoices, selectedTsu
               ))}
             </ul>
             {sharedDiagram && <Link href={sharedDiagram.guideHref} className="tsubo-compare-guide-link atlas-text-action">{sharedDiagram.guideLabel}<ArrowRight aria-hidden="true" size={15} /></Link>}
+            <nav aria-label="比較から学習へ" className="flex flex-wrap gap-x-4 text-sm print:hidden">
+              {selectedTsubos.filter(point => point.hasResearch).map(point => (
+                <Link key={point.id} prefetch={false} className="atlas-text-action inline-flex min-h-11 items-center"
+                  href={`/tsubo/${point.code.toLowerCase()}#acupoint-research`} data-analytics-action="compare_atlas">{point.name}の研究と出典</Link>
+              ))}
+              <Link href="/learn/lectures/meridians-and-points" prefetch={false} className="atlas-text-action inline-flex min-h-11 items-center">経絡とツボの講義へ</Link>
+            </nav>
             <details className="tsubo-compare-facts atlas-disclosure" open={showFacts}>
               <summary id="tsubo-compare-facts-title" className="atlas-target">ツボごとの注意・経絡・出典を比べる</summary>
               <div className="tsubo-compare-notices">

@@ -4,6 +4,7 @@ import Script from "next/script";
 import { usePathname, useSearchParams } from "next/navigation";
 import { useEffect, useState, useRef } from "react";
 import WebVitalsReporter from "@/components/WebVitalsReporter";
+import { ANALYTICS_OPT_OUT, analyticsExcluded } from "@/utils/analytics";
 import { analyticsDocumentPath, analyticsReferrer, flushAnalyticsEvents, setAnalyticsDisabled, trackLearningPageView, trackPublicNavigationAction } from "@/utils/analytics";
 
 export default function GoogleAnalytics() {
@@ -11,11 +12,29 @@ export default function GoogleAnalytics() {
   const pathname = usePathname();
   const searchParams = useSearchParams();
   const [ready, setReady] = useState(false);
-  const safePath = pathname ? analyticsDocumentPath(pathname, Boolean(searchParams?.size)) : null;
-  const [documentPath] = useState(safePath);
+  const [enabled, setEnabled] = useState(false);
+  const safePath = enabled && pathname ? analyticsDocumentPath(pathname, Boolean(searchParams?.size)) : null;
+  const [documentPath, setDocumentPath] = useState<string | null>(null);
   const previousPath = useRef<string | null>(null);
   // A verified property may reuse a previously configured measurement ID.
   const validId = !!gaId && /^G-[A-Z0-9]+$/.test(gaId) && gaId !== "G-XXXXXXXXXX";
+
+  useEffect(() => {
+    const check = () => {
+      const excluded = analyticsExcluded();
+      if (excluded) setAnalyticsDisabled(true);
+      setEnabled(!excluded);
+    };
+    check();
+    setDocumentPath(analyticsDocumentPath(window.location.pathname, Boolean(window.location.search)));
+    const sync = (e: StorageEvent) => { if (e.key === ANALYTICS_OPT_OUT || e.key === null) check(); };
+    window.addEventListener("storage", sync);
+    window.addEventListener("pageshow", check);
+    return () => {
+      window.removeEventListener("storage", sync);
+      window.removeEventListener("pageshow", check);
+    };
+  }, []);
 
   useEffect(() => {
     if (!validId || !safePath) return;
@@ -84,6 +103,6 @@ export default function GoogleAnalytics() {
           allow_ad_personalization_signals: false
         });
       ` }} />}
-    {ready && documentPath && <WebVitalsReporter landingPath={documentPath} />}
+    {enabled && ready && documentPath && <WebVitalsReporter landingPath={documentPath} />}
   </>;
 }

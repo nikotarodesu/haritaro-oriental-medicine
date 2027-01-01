@@ -5,6 +5,7 @@ import type { ReadingUnitQuestion } from "@/data/publicLectures/readingUnitQuest
 import { ChevronDown } from "lucide-react";
 import Link from "next/link";
 import { useRef, useState } from "react";
+import { trackEvent } from "@/utils/analytics";
 
 export default function ReadingUnitCheck({ unitId, questions }: {
   unitId: string;
@@ -14,7 +15,7 @@ export default function ReadingUnitCheck({ unitId, questions }: {
   if (!first) return null;
   return (
     <div className="lecture-check-questions" data-reading-unit-check={unitId}>
-      <ReadingQuestion key={first.id} question={first} number={1} />
+      <ReadingQuestion key={first.id} question={first} number={1} unitId={unitId} questions={questions} />
       {additional.length > 0 && (
         <details className="lecture-check">
           <summary>
@@ -24,7 +25,7 @@ export default function ReadingUnitCheck({ unitId, questions }: {
           </summary>
           <div className="lecture-check-questions">
             {additional.map((question, index) => (
-              <ReadingQuestion key={question.id} question={question} number={index + 2} />
+              <ReadingQuestion key={question.id} question={question} number={index + 2} unitId={unitId} questions={questions} />
             ))}
           </div>
         </details>
@@ -33,7 +34,9 @@ export default function ReadingUnitCheck({ unitId, questions }: {
   );
 }
 
-function ReadingQuestion({ question, number }: { question: ReadingUnitQuestion; number: number }) {
+function ReadingQuestion({ question, number, unitId, questions }: {
+  question: ReadingUnitQuestion; number: number; unitId: string; questions: readonly ReadingUnitQuestion[];
+}) {
   const { isMounted, quizResults, saveQuizResult } = useCurriculumProgress();
   const { id, options, correctIndex, explanation, explanationLink, reviewHref, reviewLabel } = question;
   // An empty retry is distinct from the confirmed answer already in the history.
@@ -68,6 +71,14 @@ function ReadingQuestion({ question, number }: { question: ReadingUnitQuestion; 
       kind: question.kind,
       practiceHref: question.href,
     });
+    // Measure new confirmations only. Reloading saved work and retrying a question are not new completions.
+    if (saved === undefined) {
+      const answered = questions.filter(q => quizResults[q.id]?.userAnswerIndex !== undefined).length;
+      const params = { tool_id: "curriculum_quiz", placement: "reading_unit_check", lecture_id: unitId, total: questions.length } as const;
+      if (answered === 0) trackEvent("quiz_start", params);
+      trackEvent("quiz_answer", params);
+      if (answered + 1 === questions.length) trackEvent("quiz_complete", params);
+    }
     setDraft(undefined);
     requestAnimationFrame(() => feedback.current?.focus({ preventScroll: true }));
   }

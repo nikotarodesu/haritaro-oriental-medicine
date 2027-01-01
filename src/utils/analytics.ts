@@ -49,7 +49,7 @@ export type AnalyticsEventName =
   | "case_stage_complete"
   | "case_training_complete"
   | "atlas_compare_open" | "atlas_location_check_start" | "compare_case_open" | "case_study_start" | "case_study_complete"
-  | "atlas_anatomy_open" | "atlas_research_open"
+  | "atlas_anatomy_open" | "atlas_research_open" | "atlas_lesson_open" | "atlas_archive_open"
   | `atlas_${"region" | "meridian"}_${"index" | "point"}_open`
   | "home_series_open" | "compare_atlas_open" | "research_source_open" | "gorou_examples_open"
   | "lecture_view" | "article_view" | "learning_activity" | "learning_return_7d"
@@ -116,8 +116,18 @@ export function publicAnalyticsPath(value: string): string | null {
   return PUBLIC_PAGES.has(pathname) || PUBLIC_DETAIL.test(pathname) ? pathname : null;
 }
 
+export const ANALYTICS_OPT_OUT = "haritaro:ga4:off";
+
+export function analyticsExcluded(): boolean {
+  if (typeof navigator !== "undefined" && navigator.webdriver) return true;
+  if (typeof window === "undefined") return false;
+  try { return window.localStorage.getItem(ANALYTICS_OPT_OUT) === "1"; }
+  catch { return false; }
+}
+
 /** GA's own site-search measurement can inspect page URLs. Keep result documents out. */
 export function analyticsDocumentPath(pathname: string, hasQuery: boolean): string | null {
+  if (analyticsExcluded()) return null;
   const path = publicAnalyticsPath(pathname);
   return hasQuery && (path === "/search" || path === "/tsubo" || path === "/tsubo/pairs" || (path && EXTRA_POINT_PATHS.has(path))) ? null : path;
 }
@@ -131,8 +141,8 @@ export function setAnalyticsDisabled(disabled: boolean): void {
   const key = `ga-disable-${measurementId}`;
   // Never clear an opt-out set independently of our route guard.
   if (!disabledForRoute && flags[key] === true) return;
-  flags[key] = disabled;
-  disabledForRoute = disabled;
+  flags[key] = disabled || analyticsExcluded();
+  disabledForRoute = Boolean(flags[key]);
 }
 
 const ACUPOINT_DETAIL_PATH = /^\/tsubo\/[a-z]{2}\d{1,2}$/;
@@ -147,6 +157,8 @@ const NAVIGATION_ACTIONS: Readonly<Partial<Record<string, {
   home_clinical: { event: "home_series_open", placement: "clinical", allowedOn: path => path === "/" },
   platform_search: { event: "search_submit", placement: "platform_search", allowedOn: path => path === "/" || path === "/search" },
   atlas_compare: { event: "atlas_compare_open", placement: "atlas_location", allowedOn: path => ACUPOINT_DETAIL_PATH.test(path) },
+  atlas_lesson: { event: "atlas_lesson_open", placement: "atlas_reading", allowedOn: path => ACUPOINT_DETAIL_PATH.test(path) },
+  atlas_archive: { event: "atlas_archive_open", placement: "atlas_research", allowedOn: path => ACUPOINT_DETAIL_PATH.test(path) },
   compare_case: { event: "compare_case_open", placement: "compare_result", allowedOn: path => path === "/tsubo/compare" },
   compare_atlas: { event: "compare_atlas_open", placement: "point_detail", allowedOn: path => path === "/tsubo/compare" },
   topic_source: { event: "research_source_open", placement: "research_article", allowedOn: path => path.startsWith("/learn/acupuncture/research/") },
@@ -230,6 +242,7 @@ const COUNT_GROUPS = new Set(["zero", "one", "two_to_ten", "over_ten"]);
 type SearchPlacement = "global_search" | "platform_search";
 
 function canMeasureSearch() {
+  if (analyticsExcluded()) return false;
   const id = process.env.NEXT_PUBLIC_GA_ID;
   if (!id || !/^G-[A-Z0-9]+$/.test(id) || id === "G-XXXXXXXXXX") return false;
   if (typeof navigator !== "undefined" && ((navigator as Navigator & { globalPrivacyControl?: boolean }).globalPrivacyControl || navigator.doNotTrack === "1")) return false;
@@ -274,6 +287,7 @@ export function trackSearchAction(placement: SearchPlacement, value: number | st
 }
 
 function emit(event: SafeEvent): void {
+  if (analyticsExcluded()) { event.onDrop?.(); return; }
   // Privacy preferences may have changed while the tag was loading.
   if (event.name.startsWith("search_") && !canMeasureSearch()) return;
   if (!window.gtag) {
@@ -348,6 +362,7 @@ function relayLoginStep(name: LoginStep, plan: BillingPlan): Promise<void> {
   });
 }
 export function trackSubscriptionStep(name: 'upgrade_click' | 'checkout_login_required' | 'begin_checkout' | 'checkout_error', plan: BillingPlan, failure?: 'request_failed' | 'network_error'): Promise<void> {
+  if (analyticsExcluded()) return Promise.resolve();
   if (typeof window === 'undefined' || publicAnalyticsPath(window.location.pathname) !== '/pricing' || !['monthly', 'yearly'].includes(plan)) return Promise.resolve();
   // The relay's fixed URL and document survive login's private-route opt-out.
   // Its schema accepts only two public action names and the selected plan.

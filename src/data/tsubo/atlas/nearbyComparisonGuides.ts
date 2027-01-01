@@ -1,7 +1,6 @@
 import type { NearbyComparison } from "./nearbyComparisons";
 
-const firstGuidesRevisedAt = "2026-12-02";
-const newGuidesRevisedAt = "2026-12-16";
+const worksheetRevisedAt = "2027-01-01";
 
 type ComparisonGuideContent = {
   id: NearbyComparison["id"];
@@ -74,7 +73,6 @@ const guides: readonly ComparisonGuideContent[] = [
       si19: "耳珠の中央と同じ高さで、その前",
       gb2: "耳珠より下の切れ込みの前",
     },
-    revisedAt: newGuidesRevisedAt,
     practice: true,
   },
   {
@@ -91,7 +89,6 @@ const guides: readonly ComparisonGuideContent[] = [
       ki6: "内くるぶしの出っ張りから1寸下",
       lr4: "内くるぶしの前、足首を起こすすじの内側",
     },
-    revisedAt: newGuidesRevisedAt,
     practice: true,
   },
   {
@@ -107,7 +104,6 @@ const guides: readonly ComparisonGuideContent[] = [
       li15: "肩峰の前にできる胸側のくぼみ",
       te14: "肩峰の後ろにできる背中側のくぼみ",
     },
-    revisedAt: newGuidesRevisedAt,
     practice: true,
     referenceCode: "gb21",
   },
@@ -116,7 +112,7 @@ const guides: readonly ComparisonGuideContent[] = [
 export const ATLAS_COMPARISON_GUIDES = guides.map(guide => ({
   ...guide,
   href: `/tsubo/compare/${guide.slug}`,
-  revisedAt: guide.revisedAt ?? firstGuidesRevisedAt,
+  revisedAt: guide.revisedAt ?? worksheetRevisedAt,
 }));
 
 export type AtlasComparisonGuide = (typeof ATLAS_COMPARISON_GUIDES)[number];

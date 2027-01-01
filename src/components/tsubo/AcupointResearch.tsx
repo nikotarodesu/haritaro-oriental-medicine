@@ -3,6 +3,7 @@ import { ACUPUNCTURE_TRIAL_COMPARISON_HREF, RADIATION_DRY_MOUTH_RESEARCH_HREF, S
 import { BookOpen, FlaskConical } from "lucide-react";
 import { getAcupointByCode } from "@/data/tsubo";
 import { EXTRA_POINTS } from "@/data/tsubo/extraPoints";
+import { RESEARCH_ARTICLES } from "@/data/researchData";
 import { getAcupointStudyPresentation, getAtlasStudyPoint, getStudyPointRole, getStudyScopeLabel } from "@/data/tsubo/atlas/evidence";
 import { ATLAS_LITERATURE_SEARCH_COUNTS, ATLAS_LITERATURE_SEARCH_DATE } from "@/data/tsubo/atlas/literatureSearch";
 import { TRADITIONAL_POINT_USES } from "@/data/tsubo/atlas/traditionalUses";
@@ -135,6 +136,7 @@ export default function AcupointResearch({ point, context, anchorId }: {
   });
   const background = point.codeLower === "li4" || point.codeLower === "st36" ? point.researchEvidence : undefined;
   const searched = Object.hasOwn(ATLAS_LITERATURE_SEARCH_COUNTS, point.codeLower);
+  const archive = RESEARCH_ARTICLES.filter(article => article.points.some(p => p.code === point.codeLower));
 
   return (
     <HashTargetDetails
@@ -171,6 +173,13 @@ export default function AcupointResearch({ point, context, anchorId }: {
         <ul className="atlas-evidence-empty space-y-2">
           {researchLinks.map(({ href, label }) => <li key={href}><Link href={href} className="atlas-source-link">{label}</Link></li>)}
         </ul>
+      )}
+      {archive.length > 0 && (
+        <div className="atlas-evidence-empty">
+          <p className="font-semibold">研究アーカイブで方法と限界を読む</p>
+          {archive.map(article => <Link key={article.slug} href={`/research/${article.slug}`} prefetch={false}
+            className="atlas-source-link inline-flex min-h-11 items-center" data-analytics-action="atlas_archive">{article.title}</Link>)}
+        </div>
       )}
       {searched && (
         <p className="atlas-evidence-empty">

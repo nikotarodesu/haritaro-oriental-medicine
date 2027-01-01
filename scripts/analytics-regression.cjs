@@ -36,6 +36,18 @@ assert.equal(publicAnalyticsPath('/learn/courses/yinyang-foundations?query=priva
 assert.equal(publicAnalyticsPath(lecturePath + '?query=private#answer'), lecturePath);
 assert.equal(publicAnalyticsPath('/learn/lectures/private-draft'), null);
 assert.equal(analyticsDocumentPath('/search', false), '/search', 'The bare search landing page can be measured');
+storage.set(analytics.ANALYTICS_OPT_OUT, '1');
+assert.equal(analyticsDocumentPath(lecturePath, false), null);
+analytics.setAnalyticsDisabled(false);
+assert.equal(windowStub['ga-disable-G-HARITARO123'], true);
+trackEvent('quiz_start');
+storage.delete(analytics.ANALYTICS_OPT_OUT);
+analytics.setAnalyticsDisabled(false);
+assert.equal(windowStub['ga-disable-G-HARITARO123'], false);
+navigatorStub.webdriver = true;
+assert.equal(analyticsDocumentPath('/tsubo/st36', false), null);
+delete navigatorStub.webdriver;
+assert.equal(analyticsDocumentPath(lecturePath, false), lecturePath);
 assert.equal(analyticsDocumentPath('/search', true), null, 'Query-bearing results are outside Google tag initialization');
 assert.equal(analyticsDocumentPath('/tsubo', true), null, 'The atlas search also accepts private search text');
 assert.equal(analyticsDocumentPath('/tsubo/pairs', true), null, 'Pair filters also accept search text');
@@ -95,6 +107,8 @@ for (const [pathname, action, eventName, placement] of [
   ['/tsubo/compare', 'compare_atlas', 'compare_atlas_open', 'point_detail'],
   ['/learn/acupuncture/research/urinary-incontinence', 'topic_source', 'research_source_open', 'research_article'],
   ['/tsubo/st36', 'atlas_source', 'research_source_open', 'atlas'],
+  ['/tsubo/st36', 'atlas_lesson', 'atlas_lesson_open', 'atlas_reading'],
+  ['/tsubo/pc6', 'atlas_archive', 'atlas_archive_open', 'atlas_research'],
   ['/diagnosis', 'gorou_examples', 'gorou_examples_open', 'rest_examples'],
 ]) {
   windowStub.location.pathname = pathname;

@@ -131,6 +131,7 @@ export default async function Page({ params }: Props) {
     </section>
     <ClinicalEvidenceKey sourceKeys={item.sourceKeys} />
     {researchLink && <p><Link href={researchLink.href} className="ui-text-link">{researchLink.label}</Link></p>}
+    {slug === 'headache' && <p><Link href="/curriculum/lecture-treatment-12" className="ui-text-link">頭痛の架空例で、施術方法の決定を保留する理由を考える</Link></p>}
     {archiveArticles.map(article => <p key={article.slug}><Link href={`/research/${article.slug}`} className="ui-text-link">{article.title}（研究アーカイブ）</Link></p>)}
     {slug === 'back' && <p><Link href={PATTERN_AGREEMENT_HREF} className="ui-text-link">腰痛の所見から、二人の見立てを比べる</Link></p>}
     <AuthorSupervisorCard revisedAt={revisedAt} />

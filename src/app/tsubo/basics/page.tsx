@@ -4,6 +4,8 @@ import { ArrowRight, BookOpen, GitFork, Layers, Ruler, ScanSearch } from "lucide
 import PageIntro from "@/components/design/PageIntro";
 import { collectionPageJsonLd, pageSocialMetadata, seriesPageTitle } from "@/config/seo";
 import PageBreadcrumb from "@/components/design/PageBreadcrumb";
+import { getAcupointByCode } from "@/data/tsubo";
+import { ATLAS_COMPARISON_GUIDES } from "@/data/tsubo/atlas/nearbyComparisonGuides";
 import { KEY_POINT_TYPES_GUIDE } from "@/data/tsubo/keyPointTypes";
 import { TSUBO_SYMPTOM_INDEX_PATH, TSUBO_SYMPTOM_INDEX_TITLE } from "@/data/tsubo/atlas/traditionalSymptomIndex";
 
@@ -51,6 +53,13 @@ const GUIDES = [
   },
 ] as const;
 
+const drills = [
+  ["肩", "肩の前と後ろ、どちらのくぼみ？", "li15", "te14"],
+  ["ひじと前腕", "ひじのしわから手首側へたどると？", "li11", "li10"],
+  ["ひざ", "ひざのお皿の内側と外側で、何を目印にする？", "sp10", "st34"],
+  ["股関節", "太ももの外側の骨から、どの線をたどる？", "gb29", "gb30"],
+] as const;
+
 export default function TsuboBasicsPage() {
   return (
     <div className="page-layout page-layout--reading space-y-7">
@@ -74,6 +83,31 @@ export default function TsuboBasicsPage() {
           </li>
         ))}
       </ul>
+      <section id="landmark-practice" className="scroll-mt-28 space-y-3">
+        <h2 className="page-section-heading">図で見分ける練習</h2>
+        <p>まず一方の位置図を開き、目印になる骨やしわを探します。次に、もう一方との違いを自分の言葉で説明してみましょう。</p>
+        <ul className="grid gap-3 sm:grid-cols-2">
+          {drills.map(([area, question, a, b]) => (
+            <li key={area} className="rounded-xl border border-frame bg-panel p-4">
+              <h3 className="font-semibold">{area}</h3>
+              <p className="text-sm">{question}</p>
+              <div className="flex flex-wrap gap-x-3 text-sm">
+                {[a, b].map(code => <Link className="ui-text-link inline-flex min-h-11 items-center" prefetch={false}
+                  href={`/tsubo/${code}#acupoint-location`} key={code}>{getAcupointByCode(code)?.name}（{code.toUpperCase()}）</Link>)}
+              </div>
+              <Link className="ui-text-link inline-flex min-h-11 items-center" prefetch={false}
+                href={`/tsubo/compare?a=${a}&b=${b}`}>2穴を並べて見る</Link>
+            </li>
+          ))}
+        </ul>
+        <h3 className="font-semibold">印刷して使える復習シート</h3>
+        <p className="text-sm">各比較図の「復習シートを印刷・出典をコピー」を開くと、目印を書き込めるシートを印刷できます。</p>
+        <ul className="grid gap-x-4 sm:grid-cols-2">
+          {ATLAS_COMPARISON_GUIDES.map(guide => <li key={guide.id}>
+            <Link href={guide.href} prefetch={false} className="ui-text-link inline-flex min-h-11 items-center">{guide.title}</Link>
+          </li>)}
+        </ul>
+      </section>
       <p><Link href="/tsubo" className="ui-text-link">ツボ図鑑トップへ戻る</Link></p>
     </div>
   );

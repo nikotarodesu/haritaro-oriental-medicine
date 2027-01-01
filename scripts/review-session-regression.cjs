@@ -124,6 +124,7 @@ const fakeReact = { ...React, useMemo: compute => compute(), useEffect() {},
 const Link = () => null;
 const FocusReview = () => null;
 const SyncStatus = () => null;
+const recordedChecks = [];
 function client(relative, { react = fakeReact, browserGlobals = {} } = {}) {
   const file = path.join(root, relative);
   const exports = {};
@@ -135,7 +136,9 @@ function client(relative, { react = fakeReact, browserGlobals = {} } = {}) {
     if (name === '@/contexts/AuthContext') return { useAuth: () => auth };
     if (name === '@/contexts/CurriculumProgressContext') return { useCurriculumProgress: () => progress };
     if (name === '@/contexts/LearningSyncContext') return { useLearningSync: () => sync };
-    if (name === '@/utils/analytics') return { trackEvent() {} };
+    if (name === '@/utils/analytics') return { trackEvent(name, params) {
+      if (params?.placement === 'reading_unit_check') recordedChecks.push({name, params});
+    } };
     if (name === '@/data/tsubo/studyStorage') return { recordAnswerInStore() {} };
     if (name === './LearningFocusReview') return FocusReview;
     if (name === './LearningSyncStatus') return SyncStatus;
@@ -513,6 +516,10 @@ assert(button('回答を確定').props.disabled && !choices().some(option => opt
 assert.equal(answersSaved, 1);
 choices()[0].props.onChange(); renderReading(); button('回答を確定').props.onClick(); renderReading();
 assert.equal(answersSaved, 2, 'An explicitly confirmed retry adds one new attempt');
+assert.deepEqual(recordedChecks.map(event => event.name), ['quiz_start', 'quiz_answer', 'quiz_complete']);
+for (const event of recordedChecks) {
+  assert.deepEqual(Object.keys(event.params).sort(), ['lecture_id', 'placement', 'tool_id', 'total']);
+}
 
 // A jump within the published lecture changes its URL but only body parts are reading positions.
 const lessonWindow = Object.assign(new EventTarget(), {

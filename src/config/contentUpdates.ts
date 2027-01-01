@@ -483,6 +483,9 @@ export const PAGE_REVISIONS: Record<string, string> = {
     '/tsubo/st11', '/tsubo/st10', '/curriculum/lecture-intro-4',
     '/tsubo/sp21', '/curriculum/lecture-yinyang-1', '/curriculum/lecture-yinyang-2', '/curriculum/lecture-yinyang-3', '/curriculum/lecture-yinyang-4', '/curriculum/lecture-yinyang-5', '/curriculum/lecture-yinyang-6', '/curriculum/lecture-yinyang-7', '/tsubo/te9', '/curriculum/lecture-yinyang-8', '/tsubo/lu3',
   ].map(route => [route, '2026-12-30'])),
+  ...Object.fromEntries([
+    '/updates', '/tsubo/basics', '/tsubo/compare', '/privacy',
+  ].map(route => [route, '2027-01-01'])),
 };
 export const SITE_UPDATES: readonly {
   date: string;
@@ -492,6 +495,11 @@ export const SITE_UPDATES: readonly {
   href?: string;
   links?: readonly { href: string; label: string }[];
 }[] = [
+  {
+    date: '2027-01-01', label: '経穴の比較図に復習シートを追加',
+    text: '6組の比較図を記入欄と出典付きで印刷できます。研究アーカイブでは、原著とはり太郎の解説を分けて書誌情報をコピーできます。',
+    links: [{ href: '/tsubo/basics#landmark-practice', label: '位置図で復習する' }, { href: '/research', label: '研究アーカイブ' }],
+  },
   {
     date: '2026-12-30', label: '臨床ゲームの安全な判断・採点・途中保存を改善',
     text: '鍼灸の方法や患者さんの反応に応じてゲーム内の判断を見直せるようにしました。本編の途中保存と再開、採点と修業認定、記録の扱いを整理し、図鑑と講義の説明を見直し、研究アーカイブに推定値と95%信頼区間の図を加えました。トップの検索後の選択肢と練習への導線も見直しました。',

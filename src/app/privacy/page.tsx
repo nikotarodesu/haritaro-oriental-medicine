@@ -1,6 +1,7 @@
 import { Metadata } from "next";
 import Link from "next/link";
 import PageIntro from "@/components/design/PageIntro";
+import AnalyticsPreference from "@/components/AnalyticsPreference";
 import { Lock, Eye, AlertCircle, ArrowLeft, Mail, UserCheck } from "lucide-react";
 import { pageSocialMetadata, seriesPageTitle } from "@/config/seo";
 
@@ -134,6 +135,8 @@ export default function PrivacyPage() {
               詳しくは<Link href="https://privacy.microsoft.com/ja-jp/privacystatement" className="underline underline-offset-4">Microsoftのプライバシー声明</Link>をご確認ください。
             </p>
           </section>
+
+          <AnalyticsPreference />
 
           {/* 6. 免責事項 */}
           <section id="policy-section-6" className="scroll-mt-28 space-y-3">

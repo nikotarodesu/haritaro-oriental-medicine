@@ -1,4 +1,5 @@
 import DiagramPlayer from "@/components/design/DiagramPlayer";
+import CitationCopy from "@/components/common/CitationCopy";
 import { pageSocialMetadata, SITE_AUTHOR, SITE_ORIGIN } from "@/config/seo";
 import { PAGE_REVISIONS } from "@/config/contentUpdates";
 import Link from "next/link";
@@ -71,6 +72,10 @@ export default async function ResearchDetailPage({ params }: Props) {
   const index = ordered.findIndex((candidate) => candidate.slug === article.slug);
   const newerArticle = ordered[index - 1];
   const olderArticle = ordered[index + 1];
+  const related = ordered.filter(other => other.slug !== slug && other.symptomTags.some(tag =>
+    article.symptomTags.some(current => current === tag || (current.startsWith("がん") && tag.startsWith("がん"))
+      || (current.startsWith("脳卒中") && tag.startsWith("脳卒中")))
+  ));
 
   const jsonLd = {
     "@context": "https://schema.org",
@@ -226,6 +231,16 @@ export default async function ResearchDetailPage({ params }: Props) {
 
         <section aria-labelledby={`${article.slug}-source`}>
           <h2 id={`${article.slug}-source`} className="page-section-heading">出典</h2>
+          <details className="rounded-xl border border-frame p-3 print:hidden">
+            <summary className="cursor-pointer py-2 font-semibold">引用用の書誌情報をコピー</summary>
+            <div className="mt-2 grid gap-3">
+              <CitationCopy label="原著の書誌情報をコピー"
+                text={`${article.authors}. ${article.paperTitle} ${article.journal}. ${(article.paperIssueMonth ?? article.paperPublishedAt).slice(0, 4)}. https://doi.org/${article.doi} PMID: ${article.pmid}`} />
+              <CitationCopy label="はり太郎の解説の出典をコピー"
+                text={`${SITE_AUTHOR.name}「${article.title}」研究アーカイブ（${revisedAt}） ${url}`} />
+              <p className="text-sm">論文の結果を紹介するときは原著を、図や解説に言及するときはこのページを示してください。<Link className="ui-text-link" href="/learn/lectures/reading-evidence">論文の読み方を学ぶ</Link></p>
+            </div>
+          </details>
           <nav className="flex flex-wrap gap-x-5 text-sm" aria-label="出典の照会">
             <Link className="ui-text-link inline-flex min-h-11 items-center" href={"/library#pmid-" + article.pmid}>文献ライブラリでこのPMIDを探す</Link>
             <Link className="ui-text-link inline-flex min-h-11 items-center" prefetch={false} href={"/contact?source=" + encodeURIComponent(path)}>この記事の掲載内容・出典の訂正を依頼する</Link>
@@ -249,6 +264,14 @@ export default async function ResearchDetailPage({ params }: Props) {
             </li>
           </ul>
         </section>
+        {related.length > 0 && (
+          <section aria-labelledby="related-studies" className="print:hidden">
+            <h2 className="page-section-heading" id="related-studies">関連する研究を読み比べる</h2>
+            <ul>{related.map(other => <li key={other.slug}>
+              <Link className="ui-text-link inline-flex min-h-11 items-center" href={`/research/${other.slug}`} prefetch={false}>{other.title}</Link>
+            </li>)}</ul>
+          </section>
+        )}
       </div>
 
       <nav aria-label="ほかの研究紹介" className="reader-navigation mt-10">
