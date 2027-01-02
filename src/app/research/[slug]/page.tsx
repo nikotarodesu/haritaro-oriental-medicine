@@ -11,6 +11,7 @@ import ContentEndAd from "@/components/ads/ContentEndAd";
 import AuthorSupervisorCard, { ArticleByline } from "@/components/common/AuthorSupervisorCard";
 import DoseResponseFigure from "@/components/research/DoseResponseFigure";
 import FactorialFigure from "@/components/research/FactorialFigure";
+import ShamMatrixFigure from "@/components/research/ShamMatrixFigure";
 import PointsFigure from "@/components/research/PointsFigure";
 import MetaAnalysisFigure from "@/components/research/MetaAnalysisFigure";
 import ProcedureFigure from "@/components/research/ProcedureFigure";
@@ -192,6 +193,11 @@ export default async function ResearchDetailPage({ params }: Props) {
             {section.id === "about" && article.factorialFigure && (
               <div className="mt-4">
                 <FactorialFigure figure={article.factorialFigure} />
+              </div>
+            )}
+            {section.id === "about" && article.shamMatrixFigure && (
+              <div className="mt-4">
+                <ShamMatrixFigure figure={article.shamMatrixFigure} />
               </div>
             )}
             {section.id === "about" && article.pointsFigure && (
